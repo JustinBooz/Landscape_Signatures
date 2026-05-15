@@ -74,7 +74,7 @@ def main():
             continue
 
         logger.info(f"\n{'=' * 70}")
-        logger.info(f"  STEP {step_num:02d}: {description}")
+        logger.info(f"  STEP {step_num:04.1f}: {description}")
         logger.info(f"{'=' * 70}")
 
         t_step = time.time()

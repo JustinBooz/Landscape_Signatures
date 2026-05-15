@@ -89,6 +89,16 @@ def run():
 
     t0 = time.time()
 
+    # --- Phase 1: Parallel Leiden computation ---
+    # leiden_parallel.main() runs up to LEIDEN_MAX_PARALLEL workers
+    # simultaneously, with checkpoint skipping and crash retry logic.
+    # All label .npy files are saved atomically; the consolidation
+    # phase below will pick them up as cached.
+    import leiden_parallel
+    logger.info(f"Running parallel Leiden ({config.LEIDEN_MAX_PARALLEL} workers)...")
+    leiden_parallel.main()
+
+    # --- Phase 2: Consolidation ---
     # Import fractional grid
     from leiden_parallel import JOBS
 
@@ -119,10 +129,16 @@ def run():
         g = None
         if pending:
             graph_file = config.graph_path(graph_type_j, k_j, pca_dim_j)
-            logger.info(f"Loading graph: {graph_file}")
-            graph_sparse = sparse.load_npz(graph_file)
-            g = _sparse_to_igraph(graph_sparse)
-            del graph_sparse
+            if not os.path.exists(graph_file):
+                logger.warning(f"  Graph file not found: {graph_file}. "
+                               f"Skipping {len(pending)} Leiden runs for "
+                               f"k={k_j}, g={graph_type_j}.")
+                pending = []  # clear pending so we only process cached
+            else:
+                logger.info(f"Loading graph: {graph_file}")
+                graph_sparse = sparse.load_npz(graph_file)
+                g = _sparse_to_igraph(graph_sparse)
+                del graph_sparse
 
         for res, seed, label_path in pending:
             labels = _run_leiden_single(g, res, seed, pca_dim_j, k_j, graph_type_j)

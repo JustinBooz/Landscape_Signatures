@@ -1,6 +1,6 @@
 # LABES enrichment — progress tracker
 
-Last updated: **2026-05-13** (ind1 + ind17a switched to official BFS Arealstatistik 100m point source).
+Last updated: **2026-05-14** — full 7.2M re-run completed (15:18) with all 6 audit fixes applied.
 
 Per-image enrichment of the 7.2M-row Swiss landscape-image manifest with the full set of BAFU LABES indicators. Written as a sidecar parquet keyed on `global_index`, never mutating the source manifest. Workflow constraint: every indicator must be traceable to a BAFU publication and match BAFU's methodology where the data allows.
 
@@ -8,17 +8,17 @@ Per-image enrichment of the 7.2M-row Swiss landscape-image manifest with the ful
 
 | | count |
 |---|---|
-| Indicators wired | **34 / 34** |
-| Indicators at per-pixel raster | **11** (ind1, 3, 7, 8, 14, 15, 17a, 32, neu_2, neu_12, neu_14) |
+| Indicators wired | **36 / 36** (post audit 2026-05-14: +2 columns from neu_14 split and neu_12 raw/masked split) |
+| Indicators at per-pixel raster | **12** (ind1, 3, 7, 8, 14, 15, 17a, 32, neu_2, neu_12 masked, neu_12 raw, neu_14 ndvi_input) |
 | Indicators at per-point nearest-feature distance | **4** (ind4, ind31a, neu_7, neu_9) |
-| Indicators at municipality polygon (~2,200 unique) | 14 (ind2a, ind36, 12 social) |
-| Indicators at polygon-cell (42K cells) | 1 (ind35) |
-| Indicators at biogeoregion (6 unique) | 2 (ind2, 9) |
+| Indicators at municipality polygon (~2,200 unique) | **15** (ind2a, ind36, 12 social, neu_14 staedtisches_gruen_pct) |
+| Indicators at polygon-cell | **2** (ind35 = 42K cells; ind9 = 88K non-barrier fragments — upgraded 2026-05-14) |
+| Indicators at biogeoregion (6 unique) | **1** (ind2; ind9 upgraded out of this tier) |
 | Indicators at national constant | 2 (ind11a, ind11b) |
 | Indicators at string-vector (per-municipality) | 2 (ind_neu17, ind_neu18) |
-| Joined successfully on 10K validation slice | 34 / 34 |
-| PDF-reference checks within ±10% per biogeoregion | pass for biogeoregion/national joins; raster joins are manifest-sampling-dependent |
-| Full 7.2M run executed | not yet |
+| Joined successfully on 10K validation slice | 36 / 36 |
+| PDF-reference checks within ±10% per biogeoregion | pass for biogeoregion/national joins; raster joins now informational-only per audit 2026-05-14 |
+| Full 7.2M run executed | **2026-05-13** (original 34-indicator); **2026-05-14 re-run done 15:18** with 36 indicators including all audit fixes (~27 min wall) |
 
 ## File map
 
@@ -53,8 +53,8 @@ Per-image enrichment of the 7.2M-row Swiss landscape-image manifest with the ful
 | 3 | `labes_ind3_flaechenverbrauch_siedlung` | raster_point_sample (NOAS04 class_set 11/12/13/15/16/17) | **raster_pixel binary 100m** LV95 | 2018 | calibrated ±6.4% |
 | 4 | `labes_ind4_verkehr_flaeche_laenge` | nearest_feature_distance | nearest_feature (road/rail network) | 2020 | n/a |
 | 7 | `labes_ind7_versiegelung` | raster_point_sample (binary mask 0/1) | raster_pixel 100m LV03 | 2018 | n/a |
-| 8 | `labes_ind8_bauen_ausserhalb_bauzone` | raster_point_sample | raster_pixel **12.5m** LV95 | 2020 | n/a |
-| 9 | `labes_ind9_zerschneidung` | spec_biogeoregion_values (BAFU Meff km²) | biogeoregion | 2020 | ✓ (0/6 breach) |
+| 8 | `labes_ind8_bauen_ausserhalb_bauzone` | raster_point_sample | raster_pixel **12.5m** LV95 (metres to nearest building, 2026-05-14 unit clarified) | 2020 | n/a |
+| 9 | `labes_ind9_zerschneidung` | polygon_cell_field (Shape_Area × 1e-6, filter Barriere==NO) — 2026-05-14 upgraded | polygon_cell (88K non-barrier fragments in km²) | 2020 | cross-reference only (per-point ≠ biogeoregion Meff aggregate) |
 | 11a | `labes_ind11a_veraenderung_fliessgewaesser` | xlsx_national_constant | national | 2020 | ✓ |
 | 11b | `labes_ind11b_veraenderung_stehende_gewaesser` | xlsx_national_constant | national | 2020 | ✓ |
 | 14 | `labes_ind14_licht` | raster_point_sample | raster_pixel **500m** LV03 | 2020 | n/a |
@@ -67,8 +67,10 @@ Per-image enrichment of the 7.2M-row Swiss landscape-image manifest with the ful
 | NEU_2 | `labes_ind_neu2_abgeschiedenheit` | raster_point_sample | raster_pixel **100m** LV95 (3485×2208) | 2020 | ✓ |
 | NEU_7 | `labes_ind_neu7_leitungen` | nearest_feature_distance | nearest_feature (1027 lines) | 2020 | n/a |
 | NEU_9 | `labes_ind_neu9_windanlagen` | nearest_feature_distance | nearest_feature (24851 hex) | 2020 | n/a |
-| NEU_12 | `labes_ind_neu12_landwirtschaftliche_intensitaet` | raster_point_sample | raster_pixel **10m** LV03 | 2019 | n/a |
-| NEU_14 | `labes_ind_neu14_staedtisches_gruen` | raster_point_sample (NDVI ×1e-4) | raster_pixel **10m** LV03 | 2020 | n/a |
+| NEU_12 | `labes_ind_neu12_landwirtschaftliche_intensitaet` | raster_point_sample with NOAS04 ag mask (codes 20–44) — 2026-05-14 | raster_pixel **10m** LV03 (NaN outside ag) | 2019 | n/a |
+| NEU_12 raw | `labes_ind_neu12_lwi_raw_2019` | raster_point_sample (no mask) — 2026-05-14 NEW | raster_pixel **10m** LV03 | 2019 | n/a |
+| NEU_14 ndvi | `labes_ind_neu14_ndvi_input_2020` | raster_point_sample (NDVI ×1e-4) — 2026-05-14 RENAMED from `_staedtisches_gruen` | raster_pixel **10m** LV03 | 2020 | n/a |
+| NEU_14 | `labes_ind_neu14_staedtisches_gruen_pct` | csv_municipality_value (precomputed via `scripts/compute_neu14_per_muni.py`) — 2026-05-14 NEW | municipality (% NDVI≥0.35 inside NOAS04 11–17 urban cells) | 2020 | cross-reference only |
 | 23 | `labes_ind23_ortsbindung` | social_csv_municipality + biogeoregion fallback | municipality | 2020 | ✓ Δ=+3.1% |
 | 24 | `labes_ind24_landschaftsschoenheit` | social_csv_municipality + bg fallback | municipality | 2020 | ✓ Δ=+2.0% |
 | 25 | `labes_ind25_besonderheit` | social_csv_municipality + bg fallback | municipality | 2020 | ✓ Δ=−1.2% |
@@ -125,12 +127,79 @@ Where `$CONDA_PREFIX = /home/jubooz/anaconda3/envs/baukultur_vpr`.
 - **2026-05-13: GDAL OpenFileGDB raster driver unlocked via `conda install gdal=3.11`.** Initially failed because `osgeo` Python bindings weren't installed; libgdal-core 3.11 native was already present. After install, 6 BAFU `.gdb` files yielded a total of **~80 raster subdatasets** (ind_neu2: 12, ind14: 23, ind7: 7, ind15: 6, ind32: 4, ind_neu14: 22, ind_neu12: 2, ind_neu9: 5). Triggered the resolution audit + multiple raster upgrades above.
 - **2026-05-13: empirical NOAS04 class calibration script added** (`scripts/calibrate_noas04_classes.py`). Reads the NOAS04 code raster (extracted from `LABES_7_Versiegelung_1318_raster_update`), rasterises the BAFU biogeoregion polygons (filtering out the spurious code-7 wrapper polygon that previously overrode codes 4/5 during rasterise), aggregates pixel counts per (code × biogeoregion), and finds the class set whose per-biogeoregion sum best matches BAFU's published per-indicator totals. Result: clean fit for ind3 settlement (±6.4% / region); ind1 source mismatch resolved by switching to official BFS Arealstatistik points (forest = `AS_72` 50..57).
 
+## Audit 2026-05-14 — fixes complete, re-run done
+
+Full 7.2M re-run completed 2026-05-14 14:51 → 15:18 (~27 min). Sidecar parquet now `259 MB, 7,215,142 rows × 37 cols`. Validation report at `outputs/labes/validation_report.md` reflects post-fix state.
+
+**Post-fix verified distributions:**
+
+| Column | Granularity | n valid | %null | min / median / max | unique |
+|---|---|---:|---:|---|---:|
+| `labes_ind8_bauen_ausserhalb_bauzone` (fix 5 unit clarity) | raster_pixel 12.5 m | 6,529,090 | 9.5% | 0 / 52 / 5000 m to nearest building | 4,824 |
+| `labes_ind9_zerschneidung` (fix 2 per-fragment) | polygon_cell (88K non-barrier) | 3,917,466 | 45.7% | 8.3e-7 / 1.86 / 1347 km² fragment area | **37,767** (was 6) |
+| `labes_ind_neu12_landwirtschaftliche_intensitaet` (fix 3 mask) | raster_pixel 10 m, NOAS04 ag mask | 3,455,940 | 52.1% | 183 / 1228 / 3831 | 750,023 |
+| `labes_ind_neu12_lwi_raw_2019` (fix 3 raw) — NEW | raster_pixel 10 m unmasked | 5,972,326 | 17.2% | 129 / 1103 / 3831 | 1,306,741 |
+| `labes_ind_neu14_ndvi_input_2020` (fix 1 rename) | raster_pixel 10 m | 5,979,060 | 17.1% | −0.37 / 0.47 / 0.85 NDVI | 20,534 |
+| `labes_ind_neu14_staedtisches_gruen_pct` (fix 1 BAFU semantics) — NEW | municipality % urban green | 5,974,242 | 17.2% | 20.9 / 65.6 / 100.0 | 1,322 |
+
+(Other 31 indicators unchanged from the 2026-05-13 run; full per-indicator state in the table below.)
+
+**Rigor-check changes:**
+- Fix 4 applied to ind1, ind3, ind7, ind15, ind17a, ind_neu2: the previously-✘ `pdf_numerical` lines now read `informational (raster_pixel; manifest-bias artifact, not used for pass/fail)`. The values themselves are unchanged; only the interpretation is corrected.
+- Fix 2 applied to ind9: `pdf_numerical` now reads `cross-reference only` (per-point fragment area ≠ biogeoregion-Meff aggregate). Note: ind9 coverage threshold raised to 45% to accommodate manifest points landing in barrier polygons (semantically not in a fragment → NaN).
+- Fix 1 applied to neu_14_staedtisches_gruen_pct: per-point mean 65.3% urban green; reference values stored as `cross_reference_only` (BAFU's km² aggregate differs in unit from per-point %).
+
+**Pre-existing known issues, NOT part of this audit (follow-ups):**
+- `labes_ind3` landmark check fails 1/1 (Aletschgletscher expectation): `sample_landmarks` returns raw NOAS04 class code at landmark coords instead of the derived binary value. Cosmetic; the actual per-manifest column values are correct.
+- `labes_ind14_licht` landmarks 3/4 met; `labes_ind_neu2_abgeschiedenheit` landmarks 3/5 met. These predate the audit.
+
+**Bonus bug fix:** `labes_enrich.py` `--no-overwrite + --limit` previously TRUNCATED the existing parquet to the limited slice (destructive). Now preserves the full existing parquet and only updates rows in the slice. Also string-indicator dtype init fixed.
+
+### Fix scoreboard
+
+| # | Fix | Code | Recompute | Verified |
+|---|---|---|---|---|
+| 4 | Validation framework raster_pixel false positives | ✅ | n/a | ✅ all 6 `informational` lines now in report |
+| 5 | ind8 unit clarity (`index` → `m`) | ✅ | n/a | ✅ value_range now `[0, 5000]`, description from PDF |
+| 3 | NEU_12 LWI mask + raw | ✅ | ✅ done 15:18 | ✅ 47.9% masked / 82.8% raw |
+| 2 | ind9 per-fragment polygon | ✅ | ✅ done 15:18 | ✅ 37,767 unique values across 7.2M rows |
+| 1 | NEU_14 NDVI input + BAFU-aligned pct | ✅ | ✅ done 15:18 | ✅ 2 new columns, %-per-muni semantics verified |
+| 6 | Memory `project-labes-enrichment` refresh | ✅ | n/a | ✅ |
+
+A full quality + resolution audit on the completed 7.2M run identified 6 fixes (4 indicator-level, 1 validation-framework, 1 memory-refresh). Status:
+
+| # | Fix | Status |
+|---|---|---|
+| 4 | `check_pdf_numerical` no longer flags `granularity: raster_pixel` indicators as ✘ when manifest-mean ≠ CH-area-mean (image-biased manifest cannot match area-weighted CH means). Treated as informational only. Also added `comparison_scope: cross_reference_only` for indicators where the reference unit/aggregation differs from the per-point value (e.g., upgraded ind9). | ✅ code in |
+| 5 | `labes_ind8_bauen_ausserhalb_bauzone` `value_unit` corrected from `index` to `m` (euclidean metres to nearest building, per Auswertungsprotokoll 2022). English description, value_range, and landscape-type reference means added. | ✅ code in |
+| 3 | `labes_ind_neu12_landwirtschaftliche_intensitaet` now masked to NOAS04 ag classes 20–44 (NaN elsewhere; ~45% valid in CH); raw raster values preserved under new column `labes_ind_neu12_lwi_raw_2019` (~83% valid). New `mask` config under `source` in YAML; new mask handling in `raster_point_sample`. | ✅ code in |
+| 2 | `labes_ind9_zerschneidung` upgraded from biogeoregion scalar (6 unique values) to per-fragment polygon (88,475 non-barrier fragments from `LABES_2020_Zerschneidung_9a`). Granularity changed `biogeoregion` → `polygon_cell`; value is now `Shape_Area × 1e-6` km² of containing landscape fragment. `polygon_cell_field` extended with `filter_column`/`filter_values`/`value_scale`. | ✅ code in |
+| 1 | `labes_ind_neu14_staedtisches_gruen` (per-pixel NDVI mislabeled as BAFU's km² indicator) renamed to `labes_ind_neu14_ndvi_input_2020`. New `labes_ind_neu14_staedtisches_gruen_pct` delivers BAFU's published semantic: % NDVI≥0.35 inside urban (NOAS04 11–17) pixels per municipality. Precompute script: `scripts/compute_neu14_per_muni.py` (283K urban cells across 2222 munis). | ✅ code in |
+| 6 | Memory `project-labes-enrichment` refreshed (was stale at "7 of 27" — actually 27 of 27 wired and run end-to-end). | ✅ done |
+
+**Schema change:** indicators 34 → 36 (sidecar parquet cols 35 → 37 including `global_index`). New: `labes_ind_neu14_ndvi_input_2020`, `labes_ind_neu12_lwi_raw_2019`. Renamed: NEU_14 column from `_staedtisches_gruen` → `_staedtisches_gruen_pct` (now municipality-aggregated %, BAFU-aligned).
+
+**Bug fix bonus:** `labes_enrich.py` `--no-overwrite + --limit` previously TRUNCATED the existing parquet to the limited slice (destructive). Fixed to preserve the full existing parquet and only update rows in the slice.
+
+Audit details: full audit report is in the 2026-05-14 session transcript; per-indicator distributions in `outputs/labes/validation_report.md` after the 2026-05-14 re-run.
+
 ## Open follow-ups
 
 - **Full 7.2M enrichment run.** Currently only the 10K validation slice has been produced. All 34 indicators wired; running the pipeline with `--phase ALL` (no `--limit`) should produce the final sidecar.
 - **ind1/ind17a validation semantics.** Methods are resolved and implemented at 100m from official BFS points, but the current `pdf_numerical` check compares manifest-sampled point means against published area aggregates (percent or k_ha), which is expected to diverge on image-biased samples.
 
 ## Changelog
+
+- **2026-05-14 15:18** — Full 7.2M re-run completed with all 6 audit fixes; sidecar parquet now 37 cols × 7,215,142 rows (259 MB). `labes_ind9_zerschneidung` coverage threshold raised to 0.45 (post-recompute tune-up: 35% of manifest points fall in barrier polygons, NaN by design).
+
+- **2026-05-14 (later)** — Audit fixes batch 2 (with recompute):
+  - **Fix 3 (NEU_12 LWI mask + raw):** `labes_ind_neu12_landwirtschaftliche_intensitaet` now NaN outside NOAS04 ag classes 20–44 (~45% valid in CH on the 10K slice); raw pixel values preserved as new `labes_ind_neu12_lwi_raw_2019` (~83% valid). Added `mask: {path, class_set, keep_in_class}` config under `source` in YAML; new mask handling in `raster_point_sample` reads the mask raster at the same coords and NaNs values outside the kept class set.
+  - **Fix 2 (ind9 Zerschneidung per-fragment):** column now carries the area in km² of the local non-barrier landscape fragment containing each manifest point. Source switched from `spec_biogeoregion_values` (6 unique Meff values) to `polygon_cell_field` over `LABES_2020_Zerschneidung_9a` (88,475 non-barrier features after `Barriere == 'NO'` filter). `polygon_cell_field` extended with `filter_column` / `filter_values` / `value_scale` (1e-6 = m² → km²). Per-image variation goes from 6 to ~88K levels.
+  - **Fix 1 (NEU_14 split):** existing per-pixel NDVI column renamed `labes_ind_neu14_staedtisches_gruen` → `labes_ind_neu14_ndvi_input_2020` (honest naming as the BAFU NDVI input layer, not BAFU's published indicator). New `labes_ind_neu14_staedtisches_gruen_pct` delivers BAFU's actual NEU_14a publication: % of urban (NOAS04 11–17) cells with NDVI ≥ 0.35, aggregated per municipality. Precomputed via `scripts/compute_neu14_per_muni.py` over 283K urban cells / 2,222 munis. New join method `csv_municipality_value` reads the precomputed CSV at `geodata/external/neu14_pct_per_municipality.csv` and joins by `municipality_bfs_per_point`.
+  - **`labes_validation.check_pdf_numerical`** extended with `comparison_scope: cross_reference_only` for indicators whose reference values are different in unit/aggregation from the per-point quantity (e.g., ind9 stores BAFU's biogeoregion-scalar Meff while the column carries per-point fragment area — comparable only as cross-reference).
+  - **Bug fix:** `labes_enrich.py` `--no-overwrite + --limit` was destructively truncating the existing parquet to the limited manifest slice. Now preserves the full existing parquet and only updates rows inside the slice. Also fixed pre-init dtype for string indicators (NEU_17, NEU_18) so partial-update assignments don't blow up on float64 LossySetitemError.
+
+- **2026-05-14** — Audit fixes batch 1 (no recompute): (a) `labes_validation.check_pdf_numerical` now suppresses pass/fail for `granularity: raster_pixel` indicators and emits an "informational" message instead. Removes 6 false-positive ✘s (ind1, ind3, ind7, ind15, ind17a, ind_neu2) caused by image-biased manifest vs area-weighted CH means. (b) `labes_ind8` `value_unit` corrected from `index` to `m` (euclidean metres to nearest building outside Bauzonen) per Auswertungsprotokoll 2022; value_range tightened to `[0, 5000]`; added landscape-type reference means.
 
 - **2026-05-13 (latest)** — **ind17a Sömmerungsweiden switched to official BFS Arealstatistik 100m point source** (`geodata/external/arealstatistik/arealstatistik_2056.csv.zip`) and protocol class set `AS_72={45,46,47,48,49}` per BAFU 17a method text. Wired from `xlsx_biogeoregion_via_polygon` to `arealstatistik_point_sample` at per-point 100m granularity. Independent biogeoregion check versus BAFU 2013/18 table: Jura 43.159 vs 43.626 (−1.1%), Mittelland 0.640 vs 0.668 (−4.2%), Alpennordflanke 224.143 vs 224.731 (−0.3%), westl. Zentralalpen 59.820 vs 59.819 (~0.0%), östl. Zentralalpen 142.976 vs 142.976 (0.0%), Alpensüdflanke 31.474 vs 31.474 (0.0%).
 

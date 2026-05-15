@@ -203,6 +203,29 @@ def social_csv_municipality(ctx: JoinContext, spec: Mapping) -> pd.Series:
     return pd.Series(values.values, index=ctx.manifest["global_index"].values, name=spec["column_name"])
 
 
+def csv_municipality_value(ctx: JoinContext, spec: Mapping) -> pd.Series:
+    """Map a precomputed per-municipality scalar (2-column CSV) to manifest points.
+
+    Source spec:
+      path:         CSV with at least bfs_column and value_column
+      bfs_column:   name of the municipality-ID column (BFS-Nr)
+      value_column: name of the value column
+    """
+    src = spec["source"]
+    path = PROJECT_ROOT / src["path"]
+    bfs_col = src.get("bfs_column", "bfs_nummer")
+    value_col = src["value_column"]
+    df = pd.read_csv(path)
+    df[bfs_col] = pd.to_numeric(df[bfs_col], errors="coerce").astype("Int64")
+    df[value_col] = pd.to_numeric(df[value_col], errors="coerce")
+    df = df.dropna(subset=[bfs_col])
+    table = df.set_index(bfs_col)[value_col]
+    table = table[~table.index.duplicated(keep="first")]
+    bfs_per_point = ctx.municipality_bfs_per_point.reindex(ctx.manifest["global_index"].values)
+    values = bfs_per_point.map(table.to_dict())
+    return pd.Series(values.values, index=ctx.manifest["global_index"].values, name=spec["column_name"])
+
+
 def polygon_municipality_field(ctx: JoinContext, spec: Mapping) -> pd.Series:
     src = spec["source"]
     path = PROJECT_ROOT / src["path"]
@@ -236,12 +259,30 @@ def polygon_biogeoregion_field(ctx: JoinContext, spec: Mapping) -> pd.Series:
 
 
 def polygon_cell_field(ctx: JoinContext, spec: Mapping) -> pd.Series:
-    """Point-in-polygon over a fine cell coverage (not a municipality boundary)."""
+    """Point-in-polygon over a fine cell coverage (not a municipality boundary).
+
+    Optional spec keys (under `source`):
+      filter_column / filter_values  — keep only features where column is in values
+                                       (e.g., ind9 uses Barriere=='NO' to drop the
+                                       road/rail barrier polygons before joining).
+      value_scale                    — multiply the field by this scalar after
+                                       the join (e.g., 1e-6 for m² → km²).
+    """
     src = spec["source"]
     path = PROJECT_ROOT / src["path"]
     layer = src.get("layer")
     value_col = src.get("value_column")
+    filter_col = src.get("filter_column")
+    filter_vals = src.get("filter_values")
+    scale = float(src.get("value_scale", 1.0))
     gdf = _read_layer(path, layer=layer)
+    if filter_col and filter_vals is not None:
+        before = len(gdf)
+        gdf = gdf[gdf[filter_col].isin(filter_vals)].copy()
+        logger.info(
+            "[%s] filter %s ∈ %s: %s → %s features",
+            spec["column_name"], filter_col, filter_vals, f"{before:,}", f"{len(gdf):,}",
+        )
     if value_col is None:
         # auto-pick the first numeric non-geometry column
         candidates = [
@@ -257,8 +298,11 @@ def polygon_cell_field(ctx: JoinContext, spec: Mapping) -> pd.Series:
     points = _points_gdf(ctx.manifest)
     joined = gpd.sjoin(points, keep, how="left", predicate="within")
     joined = joined[~joined.index.duplicated(keep="first")]
+    values = joined[value_col].values
+    if scale != 1.0:
+        values = values.astype(np.float64) * scale
     return pd.Series(
-        joined[value_col].values,
+        values,
         index=joined["global_index"].values,
         name=spec["column_name"],
     )
@@ -274,6 +318,9 @@ def raster_point_sample(ctx: JoinContext, spec: Mapping) -> pd.Series:
     # (NaN preserved). Used to derive binary indicators from categorical land-use
     # rasters (e.g., ind3 settlement from NOAS04 codes {11, 12, 13, 15, 16, 17}).
     class_set = src.get("class_set")
+    # Optional external mask raster: sample a second raster at the same points,
+    # NaN the main value if mask not in mask.class_set (or in, if keep_in_class=False).
+    mask_cfg = src.get("mask")
 
     with rasterio.open(path) as ds:
         src_crs = ds.crs
@@ -312,6 +359,41 @@ def raster_point_sample(ctx: JoinContext, spec: Mapping) -> pd.Series:
         values = out
     if scale != 1.0 or offset != 0.0:
         values = values * scale + offset
+
+    # Optional external class mask: NaN values where the mask raster's class
+    # does not match the configured set. Used to restrict per-pixel rasters
+    # (e.g., LWI) to their semantically meaningful subdomain (e.g., NOAS04 ag).
+    if mask_cfg:
+        mask_path = PROJECT_ROOT / mask_cfg["path"]
+        mask_class_set = set(int(c) for c in mask_cfg.get("class_set", []))
+        keep_in_class = bool(mask_cfg.get("keep_in_class", True))
+        if not mask_class_set:
+            raise ValueError(f"{spec['column_name']} mask requires non-empty class_set")
+        with rasterio.open(mask_path) as mds:
+            m_crs = mds.crs
+            if m_crs is None:
+                m_crs = rasterio.crs.CRS.from_string(TARGET_CRS)
+            if str(m_crs) == TARGET_CRS or (hasattr(m_crs, "to_epsg") and m_crs.to_epsg() == 2056):
+                mxs = manifest["lv95_easting"].to_numpy()
+                mys = manifest["lv95_northing"].to_numpy()
+            else:
+                mxs, mys = rio_transform(
+                    rasterio.crs.CRS.from_string(TARGET_CRS), m_crs,
+                    manifest["lv95_easting"].to_numpy(),
+                    manifest["lv95_northing"].to_numpy(),
+                )
+            m_sample = list(mds.sample(zip(mxs, mys), masked=False))
+        m_vals = np.array(
+            [s[0] if s is not None else -1 for s in m_sample], dtype=np.int64
+        )
+        in_set = np.array([int(v) in mask_class_set for v in m_vals], dtype=bool)
+        keep = in_set if keep_in_class else ~in_set
+        values = np.where(keep, values, np.nan)
+        logger.info(
+            "[%s] applied mask %s class_set=%d codes; kept %.1f%% of points",
+            spec["column_name"], mask_path.name, len(mask_class_set),
+            100.0 * keep.mean(),
+        )
     return pd.Series(values, index=manifest["global_index"].values, name=spec["column_name"])
 
 
@@ -821,6 +903,7 @@ def _unsupported(ctx: JoinContext, spec: Mapping) -> pd.Series:
 
 JOIN_DISPATCH = {
     "social_csv_municipality": social_csv_municipality,
+    "csv_municipality_value": csv_municipality_value,
     "polygon_municipality_field": polygon_municipality_field,
     "polygon_biogeoregion_field": polygon_biogeoregion_field,
     "polygon_cell_field": polygon_cell_field,

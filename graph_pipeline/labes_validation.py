@@ -206,6 +206,7 @@ def check_pdf_numerical(
     reference: Mapping,
     biogeoregion_keys: Mapping[str, int],
     tolerance_pct: float = 10.0,
+    granularity: Optional[str] = None,
 ) -> CheckResult:
     if not reference:
         return CheckResult(
@@ -224,6 +225,12 @@ def check_pdf_numerical(
             details={},
         )
     comparison_scope = reference.get("comparison_scope", "biogeoregion")
+
+    # For per-pixel indicators, comparing manifest-mean to CH-area-mean is
+    # methodologically invalid: the manifest is image-biased (concentrated on
+    # roads/settlements). Report the delta as informational context, but do
+    # not fail the check on it. (Reference: 2026-05-14 audit.)
+    pixel_bias_indicator = (granularity == "raster_pixel")
 
     biogeo_id = pd.to_numeric(biogeo_id, errors="coerce")
     df = pd.DataFrame({"v": pd.to_numeric(values, errors="coerce"), "b": biogeo_id})
@@ -255,7 +262,28 @@ def check_pdf_numerical(
         nat_delta = (nat_ours - nat_ref) / abs(nat_ref) * 100.0
     nat_delta_str = f"{nat_delta:.1f}%" if nat_delta is not None else "n/a"
 
-    if comparison_scope == "national_only" or not biogeo_refs:
+    if comparison_scope == "cross_reference_only":
+        # Reference values stored only as a cross-reference (different unit/aggregation
+        # from the per-point indicator). Never used for pass/fail. See e.g. ind9 where
+        # the column carries per-point fragment area in km² and the reference holds
+        # BAFU's biogeoregion-scalar Meff also in km² but as a weighted aggregate.
+        passed = True
+        summary = (
+            f"cross-reference only (reference unit/aggregation differs from per-point value): "
+            f"per-point mean={nat_ours}"
+            + (f" vs biogeoregion-Meff aggregate ref={nat_ref}" if nat_ref is not None else "")
+        )
+    elif pixel_bias_indicator:
+        # Pass-through informational only: per-pixel sampling on an image-biased
+        # manifest cannot equal CH-area-weighted means.
+        passed = True
+        summary = (
+            f"informational (raster_pixel; manifest-bias artifact, not used for pass/fail): "
+            f"ours={nat_ours}"
+            + (f" vs CH-area ref={nat_ref} (Δ={nat_delta_str})" if nat_ref is not None else "")
+            + (f"; {n_breaches} bioregion(s) outside ±{tolerance_pct:.0f}%" if biogeo_refs else "")
+        )
+    elif comparison_scope == "national_only" or not biogeo_refs:
         passed = nat_delta is None or abs(nat_delta) <= tolerance_pct
         summary = (
             f"national: ours={nat_ours} vs ref={nat_ref} "
@@ -452,6 +480,7 @@ def validate_indicator(
                 enriched[biogeoregion_id_col],
                 indicator_spec.get("reference_values") or {},
                 biogeoregion_keys,
+                granularity=indicator_spec.get("granularity"),
             )
         )
     if values_at_landmarks is not None:

@@ -72,8 +72,9 @@ REF_RES = 1.0
 REF_SEED = 0
 
 # Number of concurrent Leiden workers in leiden_parallel.py.
-# Each worker holds ~18 GB during the heaviest jobs (k=200 graph).
-LEIDEN_MAX_PARALLEL = 3
+# Each worker holds ~12-15 GB (graph load + igraph + Leiden working memory).
+# 5 × 15 GB = 75 GB peak, leaving ~50 GB headroom to prevent SIGSEGV.
+LEIDEN_MAX_PARALLEL = 5
 
 # ---------------------------------------------------------------------------
 # HDBSCAN auxiliary parameters

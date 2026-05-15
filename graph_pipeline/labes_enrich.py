@@ -64,6 +64,7 @@ PHASE_GROUPS = {
         "polygon_municipality_field",
         "polygon_biogeoregion_field",
         "polygon_cell_field",
+        "csv_municipality_value",
         "xlsx_biogeoregion_via_polygon",
         "xlsx_biogeoregion_rows",
         "sample_based_biogeoregion",
@@ -216,14 +217,27 @@ def main(args: argparse.Namespace) -> int:
     runs: list[dict] = []
     enriched_all: Optional[pd.DataFrame] = None
     if args.no_overwrite and OUTPUT_PATH.exists():
+        # Preserve the FULL existing parquet (all rows, all columns). When
+        # --limit is also set, only the limited manifest slice will be
+        # recomputed; existing rows outside the slice keep their stored
+        # values. Truncating the parquet to the limited slice (the old
+        # behavior) was destructive and is no longer allowed.
         enriched_all = pd.read_parquet(OUTPUT_PATH)
-        # restrict to current limit
-        enriched_all = enriched_all[enriched_all["global_index"].isin(manifest["global_index"])].copy()
+        logger.info(
+            "[--no-overwrite] preserving existing parquet: %s rows × %s cols",
+            f"{len(enriched_all):,}", len(enriched_all.columns),
+        )
     else:
         enriched_all = manifest[["global_index"]].copy()
-        # initialize every spec'd column as null (stable schema)
+        # initialize every spec'd column as null (stable schema). Use object
+        # dtype for declared-string indicators so the dispatch loop's later
+        # partial-update assignments don't fail with float64 LossySetitemError.
         for ind in spec["indicators"]:
-            enriched_all[ind["column_name"]] = np.nan
+            col_name = ind["column_name"]
+            if ind.get("value_unit") == "pipe_delimited_slugs":
+                enriched_all[col_name] = pd.Series([None] * len(enriched_all), dtype=object)
+            else:
+                enriched_all[col_name] = np.nan
 
     for phase in phases:
         indicators = select_indicators(spec, phase=phase, ind_filter=args.ind)
@@ -237,9 +251,23 @@ def main(args: argparse.Namespace) -> int:
         for col in phase_out.columns:
             if col == "global_index":
                 continue
-            enriched_all[col] = phase_out.set_index("global_index")[col].reindex(
-                enriched_all["global_index"]
-            ).values
+            update_map = phase_out.set_index("global_index")[col]
+            mask = enriched_all["global_index"].isin(update_map.index)
+            mapped = enriched_all.loc[mask, "global_index"].map(update_map.to_dict())
+            # When the entire enriched_all is in the slice (no --limit / full
+            # manifest), replace the column wholesale so the dtype matches the
+            # source. Avoids LossySetitemError when, e.g., the pre-initialized
+            # float64 column gets a string update.
+            if not args.no_overwrite and mask.all():
+                enriched_all[col] = mapped.values
+            else:
+                if col not in enriched_all.columns:
+                    enriched_all[col] = pd.NA
+                # If dtype mismatch, upgrade the existing column to object so
+                # the partial assignment can hold either floats or strings.
+                if mapped.dtype == object and enriched_all[col].dtype != object:
+                    enriched_all[col] = enriched_all[col].astype(object)
+                enriched_all.loc[mask, col] = mapped.values
 
     write_outputs(enriched_all, runs, args)
     return 0

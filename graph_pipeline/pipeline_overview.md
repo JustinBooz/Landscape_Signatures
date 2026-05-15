@@ -25,11 +25,12 @@ This document defines the technical architecture and current status of the 14-st
     *   **Result**: Selected **256D** as the optimal dimension after testing 128/256/512 tiers. Achieved ~67% neighbor preservation recall@50.
 
 ### Phase 2: Graph Construction
-*   **Step 04: FAISS kNN Search (`s04_faiss_knn.py`)** **[ACTIVE BOTTLENECK]**
+*   **Step 04: FAISS kNN Search (`s04_faiss_knn.py`)** [COMPLETE]
     *   **Configuration**: GPU-accelerated `IVFFlat` index ($k=50, 100, 200$, $nlist=4096, nprobe=128$).
-    *   **Status**: Currently searching `k=50` for 7.2M vectors (~380 vectors/second).
-*   **Step 05: Graph Construction (`s05_graph.py`)** [READY]
+    *   **Status**: All $k$ values ($k=50, 100, 200$) successfully computed and saved as `.npy` files.
+*   **Step 05: Graph Construction (`s05_graph.py`)** **[ACTIVE BOTTLENECK]**
     *   Generates shared-nearest-neighbor (SNN) sparse adjacency matrices.
+    *   **Status**: Crashed during SNN graph assembly (1.1B edges) after successful chunked computation. Memory optimization required.
 
 ### Phase 3: Community Detection & Stability
 *   **Step 06: Leiden Community Detection (`leiden_parallel.py`)** [READY]

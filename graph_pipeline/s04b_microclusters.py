@@ -30,48 +30,78 @@ def run():
     centroids_path = config.microcluster_centroids_path()
     assignments_path = config.microcluster_assignments_path()
 
-    if os.path.exists(centroids_path) and os.path.exists(assignments_path):
-        logger.info("[CHECKPOINT] Microclusters already computed.")
+    k = getattr(config, 'MICROCLUSTER_K', 50000)
+    centroids = None
+    if os.path.exists(centroids_path):
+        logger.info("[CHECKPOINT] Centroids already exist. Skipping training.")
+        if not os.path.exists(assignments_path):
+            centroids = np.load(centroids_path)
+    
+    if centroids is None and not os.path.exists(assignments_path):
+        pca_dim = config.get_selected_pca_dim()
+        logger.info(f"Using PCA-{pca_dim} embeddings for microclustering.")
+
+        pca_mmap = config.load_memmap(
+            config.pca_path(pca_dim),
+            config.pca_shape_path(pca_dim),
+            dtype='float32', mode='r'
+        )
+        n = pca_mmap.shape[0]
+        
+        # K-means clustering on embeddings
+        logger.info(f"Loading {n:,} embeddings into RAM for k-means (k={k})...")
+        data = np.array(pca_mmap, dtype=np.float32)
+        
+        # Spherical k-means requires L2-normalized data
+        norms = np.linalg.norm(data, axis=1, keepdims=True)
+        norms = np.maximum(norms, 1e-12)
+        data = data / norms
+
+        logger.info("Running FAISS spherical K-means...")
+        kmeans = faiss.Kmeans(d=pca_dim, k=k, spherical=True, niter=20, verbose=True, nredo=1)
+        
+        # Use GPU if available
+        ngpus = faiss.get_num_gpus()
+        if ngpus > 0:
+            logger.info(f"Using {ngpus} GPUs for k-means.")
+            kmeans.gpu = True
+        else:
+            logger.info("Using CPU for k-means.")
+            
+        kmeans.train(data)
+        centroids = kmeans.centroids
+        logger.info(f"Found {len(centroids)} centroids. Saving...")
+        
+        # Save centroids
+        tmp_centroids = centroids_path + ".tmp.npy"
+        np.save(tmp_centroids, centroids)
+        os.rename(tmp_centroids, centroids_path)
+    
+    if os.path.exists(assignments_path):
+        logger.info("[CHECKPOINT] Assignments already exist.")
         return
 
-    pca_dim = config.get_selected_pca_dim()
-    logger.info(f"Using PCA-{pca_dim} embeddings for microclustering.")
+    # If we reached here, assignments are missing. 
+    # We need to reload data if we skipped training
+    if 'data' not in locals():
+        pca_dim = config.get_selected_pca_dim()
+        pca_mmap = config.load_memmap(
+            config.pca_path(pca_dim),
+            config.pca_shape_path(pca_dim),
+            dtype='float32', mode='r'
+        )
+        n = pca_mmap.shape[0]
+        logger.info(f"Reloading {n:,} embeddings for assignments...")
+        data = np.array(pca_mmap, dtype=np.float32)
+        norms = np.linalg.norm(data, axis=1, keepdims=True)
+        norms = np.maximum(norms, 1e-12)
+        data = data / norms
 
-    pca_mmap = config.load_memmap(
-        config.pca_path(pca_dim),
-        config.pca_shape_path(pca_dim),
-        dtype='float32', mode='r'
-    )
-    n = pca_mmap.shape[0]
+    logger.info(f"Computing final assignments for {n:,} points...")
     
-    # K-means clustering on embeddings
-    k = getattr(config, 'MICROCLUSTER_K', 50000)
-    logger.info(f"Loading {n:,} embeddings into RAM for k-means (k={k})...")
-    data = np.array(pca_mmap, dtype=np.float32)
-    
-    # Spherical k-means requires L2-normalized data
-    norms = np.linalg.norm(data, axis=1, keepdims=True)
-    norms = np.maximum(norms, 1e-12)
-    data = data / norms
-
-    logger.info("Running FAISS spherical K-means...")
-    kmeans = faiss.Kmeans(d=pca_dim, k=k, spherical=True, niter=20, verbose=True, nredo=1)
-    
-    # Use GPU if available
-    ngpus = faiss.get_num_gpus()
-    if ngpus > 0:
-        logger.info(f"Using {ngpus} GPUs for k-means.")
-        kmeans.gpu = True
-    else:
-        logger.info("Using CPU for k-means.")
-        
-    kmeans.train(data)
-
-    centroids = kmeans.centroids
-    logger.info(f"Found {len(centroids)} centroids. Computing final assignments...")
-
     # Compute assignments (closest centroid)
-    # Using the inner product index since spherical means normalized
+    ngpus = faiss.get_num_gpus()
+    pca_dim = centroids.shape[1]
     index = faiss.IndexFlatIP(pca_dim)
     if ngpus > 0:
         gpu_res = faiss.StandardGpuResources()
@@ -90,10 +120,7 @@ def run():
         all_D[start:end] = D.flatten()
         all_I[start:end] = I.flatten()
 
-    # Save outputs
-    logger.info("Saving results...")
-    np.save(centroids_path + ".tmp", centroids)
-    os.rename(centroids_path + ".tmp", centroids_path)
+    # Save assignments logic moved below assignments block
 
     df = pd.DataFrame({
         'global_index': np.arange(n),
@@ -101,6 +128,8 @@ def run():
         'distance_to_centroid': 1.0 - all_D  # Convert cosine similarity to distance
     })
     
+    # Save assignments
+    logger.info("Saving assignments...")
     df.to_parquet(assignments_path + ".tmp")
     os.rename(assignments_path + ".tmp", assignments_path)
     

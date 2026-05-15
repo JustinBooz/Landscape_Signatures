@@ -15,6 +15,7 @@ import sys
 import time
 import numpy as np
 import pandas as pd
+import gc
 from scipy import sparse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -23,7 +24,7 @@ import config
 logger = config.setup_logging("s05_graph")
 
 
-def _snn_jaccard_edgewise(A, n, edge_mask=None, chunk_size=5_000):
+def _snn_jaccard_edgewise(A, n, edge_mask=None, chunk_size=5_000, checkpoint_dir=None):
     """Compute SNN-Jaccard weights on the edges of `edge_mask` (defaults to A)
     without materialising the full A·A. Processes A in row chunks; the
     `.multiply(edge_mask_chunk)` immediately prunes to existing edges so the
@@ -47,23 +48,48 @@ def _snn_jaccard_edgewise(A, n, edge_mask=None, chunk_size=5_000):
 
     t_start = time.time()
     n_chunks = (n + chunk_size - 1) // chunk_size
+
+    if checkpoint_dir:
+        os.makedirs(checkpoint_dir, exist_ok=True)
+
     for ci, start in enumerate(range(0, n, chunk_size)):
         end = min(start + chunk_size, n)
+        
+        # Checkpoint: load if exists
+        chunk_file = None
+        if checkpoint_dir:
+            chunk_file = os.path.join(checkpoint_dir, f"chunk_{ci:04d}.npz")
+            if os.path.exists(chunk_file):
+                data = np.load(chunk_file)
+                rows_out.append(data['rows'])
+                cols_out.append(data['cols'])
+                vals_out.append(data['vals'])
+                continue
+
         # |N(i) ∩ N(j)| = (A · A^T)[i, j] when A is binary
         chunk_inter = A[start:end].dot(A_T)
         # Restrict to existing edges immediately to bound memory
         chunk_inter = chunk_inter.multiply(edge_mask_csr[start:end]).tocoo()
-        if chunk_inter.nnz == 0:
-            continue
-        local_rows = chunk_inter.row.astype(np.int64) + start
-        local_cols = chunk_inter.col.astype(np.int64)
-        inter_vals = chunk_inter.data.astype(np.float32)
-        union_vals = (row_sums[local_rows] + row_sums[local_cols] - inter_vals).astype(np.float32)
-        jaccard = inter_vals / np.maximum(union_vals, 1.0)
+        
+        if chunk_inter.nnz > 0:
+            local_rows = chunk_inter.row.astype(np.int32) + start
+            local_cols = chunk_inter.col.astype(np.int32)
+            inter_vals = chunk_inter.data.astype(np.float32)
+            union_vals = (row_sums[local_rows] + row_sums[local_cols] - inter_vals).astype(np.float32)
+            jaccard = inter_vals / np.maximum(union_vals, 1.0)
 
-        rows_out.append(local_rows)
-        cols_out.append(local_cols)
-        vals_out.append(jaccard)
+            rows_out.append(local_rows)
+            cols_out.append(local_cols)
+            vals_out.append(jaccard)
+
+            # Save checkpoint
+            if checkpoint_dir:
+                np.savez_compressed(chunk_file, rows=local_rows, cols=local_cols, vals=jaccard)
+        elif checkpoint_dir:
+            # Save empty placeholder to skip next time
+            np.savez_compressed(chunk_file, rows=np.array([], dtype=np.int32), 
+                                            cols=np.array([], dtype=np.int32), 
+                                            vals=np.array([], dtype=np.float32))
 
         if (ci + 1) % 20 == 0 or ci + 1 == n_chunks:
             so_far = sum(len(v) for v in vals_out)
@@ -73,9 +99,19 @@ def _snn_jaccard_edgewise(A, n, edge_mask=None, chunk_size=5_000):
     if not vals_out:
         return sparse.csr_matrix((n, n), dtype=np.float32)
 
-    rows_all = np.concatenate(rows_out)
-    cols_all = np.concatenate(cols_out)
+    # Free A and A_T before the memory-intensive concatenation
+    del A, A_T
+    gc.collect()
+
+    logger.info(f"    Finalizing SNN matrix assembly ({sum(len(v) for v in vals_out):,} edges)...")
+    rows_all = np.concatenate(rows_out).astype(np.int32, copy=False)
+    cols_all = np.concatenate(cols_out).astype(np.int32, copy=False)
     vals_all = np.concatenate(vals_out)
+    
+    # Clear chunk lists
+    del rows_out, cols_out, vals_out
+    gc.collect()
+
     return sparse.csr_matrix((vals_all, (rows_all, cols_all)), shape=(n, n))
 
 
@@ -125,7 +161,17 @@ def _build_graphs(neighbors, distances, n, k, pca_dim):
         elif graph_type == "snn_jaccard":
             # Build symmetric adjacency A (1 where i or j has the other as neighbor)
             A = (directed.maximum(directed.T) > 0).astype(np.int32).tocsr()
-            graph = _snn_jaccard_edgewise(A, n)
+            # Delete directed before entering heavy SNN computation
+            del directed
+            gc.collect()
+            
+            cp_dir = os.path.join(config.OUTPUT_DIR, f"checkpoints_snn_k{k}_pca{pca_dim}")
+            graph = _snn_jaccard_edgewise(A, n, checkpoint_dir=cp_dir)
+            
+            # Clean up checkpoints on success
+            import shutil
+            if os.path.exists(cp_dir):
+                shutil.rmtree(cp_dir)
             del A
 
         elif graph_type == "mutual_snn_jaccard":
@@ -137,7 +183,17 @@ def _build_graphs(neighbors, distances, n, k, pca_dim):
             # Use the full symmetric adjacency for the neighborhood sets, but
             # only score the edges that survive the mutual filter.
             A = (directed.maximum(directed.T) > 0).astype(np.int32).tocsr()
-            graph = _snn_jaccard_edgewise(A, n, edge_mask=mutual_mask)
+            # Delete directed before entering heavy SNN computation
+            del directed
+            gc.collect()
+            
+            cp_dir = os.path.join(config.OUTPUT_DIR, f"checkpoints_mutual_snn_k{k}_pca{pca_dim}")
+            graph = _snn_jaccard_edgewise(A, n, edge_mask=mutual_mask, checkpoint_dir=cp_dir)
+            
+            # Clean up checkpoints on success
+            import shutil
+            if os.path.exists(cp_dir):
+                shutil.rmtree(cp_dir)
             del A, mask_ij, mutual_mask
 
         # Ensure no self-loops
@@ -152,7 +208,7 @@ def _build_graphs(neighbors, distances, n, k, pca_dim):
         logger.info(f"    Saved: {graph_file}")
         results[graph_type] = graph
 
-        del rows, cols, weights, directed
+        del rows, cols, weights
 
     return results
 
