@@ -1,0 +1,709 @@
+"""
+LABES enrichment sidecar for the graph manifest.
+
+This script does not modify manifest.parquet. It writes a separate parquet
+keyed by global_index so the result can be inspected before any merge.
+"""
+
+import argparse
+import json
+import os
+import re
+import sys
+import time
+from pathlib import Path
+
+import geopandas as gpd
+import numpy as np
+import pandas as pd
+from shapely import affinity
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import config
+
+
+logger = config.setup_logging(
+    "labes_enrich",
+    log_file=os.path.join(config.BASE_DIR, "labes_enrich.log"),
+)
+
+GEODATA_DIR = Path("/home/jubooz/landscape_signatures/geodata")
+LABES_DIR = GEODATA_DIR / "LABES"
+OUTPUT_DIR = Path(config.OUTPUT_DIR) / "labes"
+OUTPUT_PATH = OUTPUT_DIR / "labes_enriched.parquet"
+REGISTRY_PATH = OUTPUT_DIR / "labes_join_registry.json"
+
+TARGET_CRS = "EPSG:2056"
+
+MANIFEST_COLUMNS = ["global_index", "lv95_easting", "lv95_northing"]
+
+LABES_MAPPING = {
+    "LABES_1_Wald": ("AS4", "labes_ind1_forest_area_pct"),
+    "LABES_2_Veraenderung_LW_Flaeche": ("AS4", "labes_ind2_agricultural_area_pct"),
+    "LABES_2a_Nutzungsvielfalt_in_der_LW_Flaeche": ("2018", "labes_ind2a_ag_use_diversity_index"),
+    "LABES_3_Flaechenverbrauch_siedlung": ("AS4", "labes_ind3_settlement_area_pct"),
+    "LABES_4_VerkehrFlaecheLaenge": ("Flaeche_2020", "labes_ind4_transport_area_ha"),
+    "LABES_5_Hochstammobstbaeume": ("2018", "labes_ind5_standard_fruit_trees_count"),
+    "LABES_6_Bedeutung_Gewaesser": ("TLM_Gewaesser_Flaeche", "labes_ind6_water_body_area_pct"),
+    "LABES_7_Versiegelung": ("AS4", "labes_ind7_soil_sealing_pct"),
+    "LABES_8_Bauen_ausserhalb_Bauzone_neue_Berechnung": ("mean_dist_2020", "labes_ind8_dist_to_bldg_outside_zone_m"),
+    "LABES_9_Zerschneidung": ("meff_2020", "labes_ind9_effective_mesh_size_km2"),
+    "LABES_10_Zersiedelung": ("Zersiedelung_2020", "labes_ind10_urban_sprawl_wup"),
+    "LABES_11_Landschaftspraegende_Bauten": ("Anzahl_Bauten_2020", "labes_ind11_landscape_shaping_bldgs_count"),
+    "LABES_12_Zugaenglichkeit_Seeufer": ("Zugaenglichkeit_2020", "labes_ind12_lake_shore_accessibility_pct"),
+    "LABES_13_Laermbelastung_Erholungsraeume": ("Laerm_2020", "labes_ind13_noise_pollution_recreation_areas"),
+    "LABES_14_Lichtemissionen": ("Licht_2020", "labes_ind14_light_emissions_index"),
+    "LABES_15_Kulturland_Topografie": ("AS4", "labes_ind15_cultivated_land_topography"),
+    "LABES_20_Landschaftsschoenheit": ("mean_Schoenheit", "labes_ind20_perceived_landscape_beauty"),
+    "Landschaftsidentitaet": ("mean_Identitaet", "labes_ind21_landscape_identity"),
+    "LABES_22_Alltagslandschaft": ("mean_Alltag", "labes_ind22_everyday_landscape_quality"),
+    "LABES_23_Erholungswert": ("mean_Erholung", "labes_ind23_recreational_value"),
+    "LABES_24_Kulturelles_Erbe": ("mean_Erbe", "labes_ind24_cultural_heritage_value"),
+    "LABES_25_Naturverbindung": ("mean_Natur", "labes_ind25_nature_connection"),
+    "LABES_26_Wandel_Akzeptanz": ("mean_Akzeptanz", "labes_ind26_acceptance_of_change"),
+    "LABES_27_Verantwortung": ("mean_Verantwortung", "labes_ind27_responsibility_feeling"),
+    "LABES_28_Beteiligung": ("mean_Beteiligung", "labes_ind28_public_participation"),
+    "LABES_29_Zufriedenheit_Entwicklung": ("mean_Zufriedenheit", "labes_ind29_satisfaction_development"),
+    "LABES_30_Landschaftsqualitaet_Gesamt": ("mean_Gesamt", "labes_ind30_overall_landscape_quality"),
+}
+
+OUTPUT_INDICATOR_COLUMNS = [standard for _, standard in LABES_MAPPING.values()]
+
+
+POLYGON_SOURCES = [
+    {
+        "name": "labes36_2018_municipality",
+        "kind": "spatial_contains",
+        "path": LABES_DIR / "labes_36_zersiedlung/LABES_36_GIS/LABES_36_Zersiedlung_2018.gdb",
+        "layer": "Zersiedlung_2018_Gemeinde",
+        "key_column": "bfs_nummer",
+        "columns": {
+            "bfs_nummer": "bfs_nummer",
+            "name": "name",
+            "bezirksnummer": "district_number",
+            "kantonsnummer": "canton_number",
+            "arbpop": "arbpop",
+            "DIS": "dispersion",
+            "w1DIS": "weighted_dispersion",
+            "TS": "settlement_area",
+            "UP": "urban_permeation",
+            "UD": "utilization_density",
+            "w2UD": "weighted_utilization_density",
+            "WUP": "weighted_urban_permeation",
+        },
+    },
+    {
+        "name": "labes36_2014_municipality",
+        "kind": "spatial_contains",
+        "path": LABES_DIR / "labes_36_zersiedlung/LABES_36_GIS/LABES_36_Zersiedlung_2014.gdb",
+        "layer": "Zersiedlung_2014_Gemeinde",
+        "key_column": "bfs_nummer",
+        "columns": {
+            "bfs_nummer": "bfs_nummer",
+            "name": "name",
+            "bezirksnummer": "district_number",
+            "kantonsnummer": "canton_number",
+            "arbpop": "arbpop",
+            "DIS": "dispersion",
+            "w1DIS": "weighted_dispersion",
+            "TS": "settlement_area",
+            "UP": "urban_permeation",
+            "UD": "utilization_density",
+            "w2UD": "weighted_utilization_density",
+            "WUP": "weighted_urban_permeation",
+        },
+    },
+    {
+        "name": "labes36_2018_biogeoregion",
+        "kind": "spatial_contains",
+        "path": LABES_DIR / "labes_36_zersiedlung/LABES_36_GIS/LABES_36_Zersiedlung_2018.gdb",
+        "layer": "biogeoregio_2018",
+        "key_column": "biogreg_c6",
+        "columns": {
+            "biogreg_c6": "biogreg_c6",
+            "arbpop": "arbpop",
+            "DIS": "dispersion",
+            "w1DIS": "weighted_dispersion",
+            "TS": "settlement_area",
+            "UP": "urban_permeation",
+            "UD": "utilization_density",
+            "w2UD": "weighted_utilization_density",
+            "WUP": "weighted_urban_permeation",
+        },
+    },
+    {
+        "name": "labes36_2018_municipality_type",
+        "kind": "spatial_contains",
+        "path": LABES_DIR / "labes_36_zersiedlung/LABES_36_GIS/LABES_36_Zersiedlung_2018.gdb",
+        "layer": "gemeindetyp_2018",
+        "key_column": "gem_typ_20",
+        "columns": {
+            "gem_typ_20": "municipality_type",
+            "arbpop": "arbpop",
+            "DIS": "dispersion",
+            "w1DIS": "weighted_dispersion",
+            "TS": "settlement_area",
+            "UP": "urban_permeation",
+            "UD": "utilization_density",
+            "w2UD": "weighted_utilization_density",
+            "WUP": "weighted_urban_permeation",
+        },
+    },
+    {
+        "name": "labes2a_agricultural_use_diversity_2018",
+        "kind": "spatial_contains",
+        "path": LABES_DIR / (
+            "labes_2a_nutzungsvielfalt_in_der_lw_flaeche/"
+            "LABES_2a_GIS/LABES_2a_Nutzungsvielfalt_in_der_LW_Flaeche_shapes/"
+            "karte_anzahl_nutzungen_2018.shp"
+        ),
+        "layer": None,
+        "key_column": "bfs_nummer",
+        "columns": {
+            "bfs_nummer": "bfs_nummer",
+            "name": "municipality_name",
+            "FREQUENCY": "agri_cells_count",
+            "SUM_KULT_6": "agri_uses_sum_6class",
+            "FREQUENC_1": "agri_cells_count_3class",
+            "SUM_KULT_3": "agri_uses_sum_3class",
+        },
+    },
+    {
+        "name": "labes2a_agricultural_land_2018",
+        "kind": "spatial_contains",
+        "path": LABES_DIR / (
+            "labes_2a_nutzungsvielfalt_in_der_lw_flaeche/"
+            "LABES_2a_GIS/LABES_2a_Nutzungsvielfalt_in_der_LW_Flaeche_shapes/"
+            "karte_lw_2018t.shp"
+        ),
+        "layer": None,
+        "key_column": "bfs_nummer",
+        "columns": {
+            "bfs_nummer": "bfs_nummer",
+            "name": "municipality_name",
+            "DURCHSCHNI": "agri_average_uses",
+            "JAHR": "year",
+        },
+    },
+]
+
+
+SOCIAL_CSV = LABES_DIR / (
+    "labes_all_social_indicators_23_24_25_27_29_30_neu16_neu17_neu18_neu20_neu22_neu23/"
+    "LABES_Rep_2020.csv"
+)
+
+SOCIAL_INDICATOR_COLUMNS = [
+    "Indikator_Authentizität",
+    "Indikator_Eigenart",
+    "Indikator_Vergangenheitsbezug",
+    "Indikator_Besonderheit",
+    "Indikator_Mysteriosität",
+    "Indikator_Faszination",
+    "Indikator_Kohärenz",
+    "Indikator_Komplexität",
+    "Indikator_Lesbarkeit",
+    "Indikator_Ortsbindung",
+    "Indikator_Schönheit",
+    "Indikator_Gesamturteil",
+    "Indikator_KulturelleLandschaftswerte",
+    "Indikator_Qualität_Siedlungsfläche",
+    "Indikator_Qualität_Landwirtschaftsfläche",
+    "Indikator_Qualität_Gewässer",
+    "Indikator_Qualität_Wald",
+    "Erholungsindex_Landwirtschaft",
+    "Erholungsindex_Pärke",
+    "Erholungsindex_Wald",
+    "Erholungsindex_Gewässer",
+    "Erholungsindex_Hügel",
+]
+
+BIOGEOREGION_NAMES = {
+    1: "Jura",
+    2: "Mittelland",
+    3: "Alpennordflanke",
+    4: "Westliche Zentralalpen",
+    5: "Östliche Zentralalpen",
+    6: "Alpensüdflanke",
+}
+
+BIOGEO_KEY_COLUMN = "labes36_2018_biogeoregion_biogreg_c6"
+BIOGEO_NAME_COLUMN = "labes36_2018_biogeoregion_name"
+BIOGEO_NAME_KEY_COLUMN = "labes36_2018_biogeoregion_name_key"
+
+
+def _slug(text):
+    text = str(text).strip()
+    text = (
+        text.replace("ä", "ae")
+        .replace("ö", "oe")
+        .replace("ü", "ue")
+        .replace("Ä", "Ae")
+        .replace("Ö", "Oe")
+        .replace("Ü", "Ue")
+        .replace("ß", "ss")
+    )
+    text = text.replace("Westl.", "Westliche").replace("Oestl.", "Oestliche")
+    text = text.replace("Westl", "Westliche").replace("Oestl", "Oestliche")
+    text = re.sub(r"[^0-9A-Za-z]+", "_", text).strip("_").lower()
+    return text
+
+
+def _clean_col(text):
+    return _slug(text) or "value"
+
+
+def _load_manifest(limit=None):
+    logger.info("Loading manifest coordinates...")
+    df = pd.read_parquet(config.manifest_path(), columns=MANIFEST_COLUMNS)
+    if limit is not None:
+        df = df.head(limit).copy()
+    logger.info("  Loaded %s rows", f"{len(df):,}")
+    return df
+
+
+def _read_layer(source):
+    kwargs = {}
+    if source["layer"]:
+        kwargs["layer"] = source["layer"]
+    gdf = gpd.read_file(source["path"], **kwargs)
+    gdf = gdf[[c for c in source["columns"] if c in gdf.columns] + ["geometry"]].copy()
+    if gdf.crs is None:
+        raise ValueError(f"{source['name']} has no CRS")
+    try:
+        projected = gdf.to_crs(TARGET_CRS)
+        if np.isfinite(projected.total_bounds).all():
+            return projected
+    except Exception:
+        pass
+
+    # Some local LABES LV03 layers cannot be transformed because PROJ grid
+    # resources are missing. Their coordinates are plainly CH1903/LV03, so use
+    # the standard LV95 false-origin offset as a deterministic fallback.
+    epsg = gdf.crs.to_epsg() if gdf.crs is not None else None
+    if epsg == 21781:
+        logger.warning("[%s] Falling back to LV03 -> LV95 coordinate offset", source["name"])
+        gdf = gdf.copy()
+        gdf.geometry = gdf.geometry.apply(lambda geom: affinity.translate(geom, xoff=2_000_000, yoff=1_000_000))
+        return gdf.set_crs(TARGET_CRS, allow_override=True)
+
+    raise ValueError(f"{source['name']} could not be transformed to {TARGET_CRS}")
+
+
+def _points_batch(batch):
+    return gpd.GeoDataFrame(
+        batch[["global_index"]].copy(),
+        geometry=gpd.points_from_xy(batch["lv95_easting"], batch["lv95_northing"]),
+        crs=TARGET_CRS,
+    )
+
+
+def _spatial_contains_join(manifest, source, batch_size):
+    logger.info("[%s] Loading source layer...", source["name"])
+    polygons = _read_layer(source)
+    source_cols = [c for c in source["columns"] if c in polygons.columns]
+    if not source_cols:
+        raise ValueError(f"{source['name']} has no configured columns present")
+
+    renamed = {src: f"{source['name']}_{dst}" for src, dst in source["columns"].items()}
+    chunks = []
+    n = len(manifest)
+    logger.info("[%s] Spatial contains join: %s polygons", source["name"], f"{len(polygons):,}")
+
+    for start in range(0, n, batch_size):
+        end = min(start + batch_size, n)
+        points = _points_batch(manifest.iloc[start:end])
+        joined = gpd.sjoin(
+            points,
+            polygons[source_cols + ["geometry"]],
+            how="left",
+            predicate="within",
+        )
+        joined = joined[~joined.index.duplicated(keep="first")]
+        out = joined[["global_index"] + source_cols].rename(columns=renamed)
+        out[f"{source['name']}_inside"] = joined["index_right"].notna().to_numpy()
+        chunks.append(pd.DataFrame(out).reset_index(drop=True))
+        logger.info("  [%s] %s/%s", source["name"], f"{end:,}", f"{n:,}")
+
+    return pd.concat(chunks, ignore_index=True)
+
+
+def _to_number(series):
+    if series.dtype.kind in "biufc":
+        return series
+    return pd.to_numeric(
+        series.astype(str).str.replace(",", ".", regex=False).str.strip(),
+        errors="coerce",
+    )
+
+
+def _add_biogeo_name_keys(enriched):
+    if BIOGEO_KEY_COLUMN not in enriched.columns:
+        return enriched
+    codes = pd.to_numeric(enriched[BIOGEO_KEY_COLUMN], errors="coerce").astype("Int64")
+    enriched[BIOGEO_NAME_COLUMN] = codes.map(BIOGEOREGION_NAMES)
+    enriched[BIOGEO_NAME_KEY_COLUMN] = enriched[BIOGEO_NAME_COLUMN].map(_slug)
+    return enriched
+
+
+def _load_social_by_municipality():
+    logger.info("[labes_social_2020] Loading social indicator CSV...")
+    df = pd.read_csv(SOCIAL_CSV, sep=None, engine="python", encoding="utf-8-sig")
+    if "Gemnr" not in df.columns:
+        raise ValueError("LABES social CSV does not contain Gemnr")
+
+    cols = [c for c in SOCIAL_INDICATOR_COLUMNS if c in df.columns]
+    out = df[["Gemnr"] + cols].copy()
+    out["Gemnr"] = _to_number(out["Gemnr"]).astype("Int64")
+    for col in cols:
+        out[col] = _to_number(out[col])
+
+    grouped = out.groupby("Gemnr", dropna=True)[cols].mean().reset_index()
+    counts = out.groupby("Gemnr", dropna=True).size().rename("labes_social_2020_response_count")
+    grouped = grouped.merge(counts, left_on="Gemnr", right_index=True, how="left")
+    grouped = grouped.rename(
+        columns={
+            "Gemnr": "labes36_2018_municipality_bfs_nummer",
+            **{c: f"labes_social_2020_{c}" for c in cols},
+        }
+    )
+    logger.info("  Aggregated %s municipalities", f"{len(grouped):,}")
+    return grouped
+
+
+def _add_social_derived_indicators(enriched):
+    beauty = "labes_social_2020_Indikator_Schönheit"
+    attachment = "labes_social_2020_Indikator_Ortsbindung"
+    overall = "labes_social_2020_Indikator_Gesamturteil"
+    cultural = "labes_social_2020_Indikator_KulturelleLandschaftswerte"
+    recreation_parts = [
+        "labes_social_2020_Erholungsindex_Landwirtschaft",
+        "labes_social_2020_Erholungsindex_Pärke",
+        "labes_social_2020_Erholungsindex_Wald",
+        "labes_social_2020_Erholungsindex_Gewässer",
+        "labes_social_2020_Erholungsindex_Hügel",
+    ]
+
+    if beauty in enriched.columns:
+        enriched["labes_ind20_perceived_landscape_beauty"] = enriched[beauty]
+    if attachment in enriched.columns:
+        # Best available local LABES survey proxy for landscape identity/place attachment.
+        enriched["labes_ind21_landscape_identity"] = enriched[attachment]
+    present_recreation = [c for c in recreation_parts if c in enriched.columns]
+    if present_recreation:
+        enriched["labes_ind23_recreational_value"] = enriched[present_recreation].mean(axis=1)
+    if cultural in enriched.columns:
+        enriched["labes_ind24_cultural_heritage_value"] = enriched[cultural]
+    if overall in enriched.columns:
+        enriched["labes_ind30_overall_landscape_quality"] = enriched[overall]
+    return enriched
+
+
+def _merge_social(enriched):
+    if "labes36_2018_municipality_bfs_nummer" not in enriched.columns:
+        logger.warning("[labes_social_2020] Municipality key missing; skipping social join")
+        return enriched
+    social = _load_social_by_municipality()
+    key = "labes36_2018_municipality_bfs_nummer"
+    enriched[key] = pd.to_numeric(enriched[key], errors="coerce").astype("Int64")
+    enriched = enriched.merge(social, on=key, how="left")
+    return _add_social_derived_indicators(enriched)
+
+
+def _add_spatial_derived_indicators(enriched):
+    source_map = {
+        "labes_ind2a_ag_use_diversity_index": "labes2a_agricultural_land_2018_agri_average_uses",
+        "labes_ind10_urban_sprawl_wup": "labes36_2018_municipality_weighted_urban_permeation",
+    }
+    for out_col, src_col in source_map.items():
+        if src_col in enriched.columns:
+            enriched[out_col] = enriched[src_col]
+    return enriched
+
+
+def _merge_biogeo_table(enriched, table, name, status):
+    if BIOGEO_NAME_KEY_COLUMN not in enriched.columns:
+        status.append({"name": name, "status": "skipped", "reason": "biogeoregion key missing"})
+        return enriched
+    before_cols = set(enriched.columns)
+    enriched = enriched.merge(table, on=BIOGEO_NAME_KEY_COLUMN, how="left")
+    status.append(
+        {
+            "name": name,
+            "status": "joined",
+            "join_key": BIOGEO_NAME_KEY_COLUMN,
+            "columns_added": len(set(enriched.columns) - before_cols),
+        }
+    )
+    return enriched
+
+
+def _load_labes_neu2_remoteness():
+    path = LABES_DIR / "labes_neu_2_abgeschiedenheit/LABES_NEU_2_Results/ZonalStats_Abgeschiedenheit_20142020.xlsx"
+    frames = []
+    for year in ["2000", "2014", "2020"]:
+        df = pd.read_excel(path, sheet_name=year)
+        if "biogreg_c6" not in df.columns:
+            continue
+        cols = ["biogreg_c6"]
+        for col in ["MEAN", "STD", "COUNT", "AREA"]:
+            if col in df.columns:
+                cols.append(col)
+        part = df[cols].copy()
+        part["biogreg_c6"] = pd.to_numeric(part["biogreg_c6"], errors="coerce").astype("Int64")
+        part[BIOGEO_NAME_KEY_COLUMN] = part["biogreg_c6"].map(BIOGEOREGION_NAMES).map(_slug)
+        part = part.drop(columns=["biogreg_c6"])
+        part = part.rename(columns={c: f"labes_neu2_remoteness_{year}_{_clean_col(c)}" for c in part.columns if c != BIOGEO_NAME_KEY_COLUMN})
+        frames.append(part)
+    out = frames[0]
+    for frame in frames[1:]:
+        out = out.merge(frame, on=BIOGEO_NAME_KEY_COLUMN, how="outer")
+    return out
+
+
+def _load_labes35_hiking_accessibility():
+    path = LABES_DIR / "labes_35_erschliessungfusswanderwege/LABES_35_Results/LABES_35_Statistik.xlsx"
+    frames = []
+    for year in ["2014", "2020"]:
+        df = pd.read_excel(path, sheet_name=year)
+        region_col = df.columns[0]
+        df = df[df[region_col].notna()].copy()
+        df = df[~df[region_col].astype(str).str.contains("Schweiz", case=False, na=False)]
+        df[BIOGEO_NAME_KEY_COLUMN] = df[region_col].map(_slug)
+        value_cols = [c for c in df.columns[1:] if pd.api.types.is_numeric_dtype(df[c])]
+        part = df[[BIOGEO_NAME_KEY_COLUMN] + value_cols].copy()
+        part = part.rename(columns={c: f"labes35_hiking_access_{year}_{_clean_col(c)}" for c in value_cols})
+        frames.append(part)
+    out = frames[0]
+    for frame in frames[1:]:
+        out = out.merge(frame, on=BIOGEO_NAME_KEY_COLUMN, how="outer")
+    return out
+
+
+def _load_labes32_installation_free():
+    path = LABES_DIR / "labes_32_anlagefrei/LABES_32_Results/LABES_32_Statistik.xlsx"
+    frames = []
+    for year in ["2014", "2020"]:
+        sheet = f"stats {year} PERCENT"
+        df = pd.read_excel(path, sheet_name=sheet)
+        region_col = df.columns[0]
+        df = df[df[region_col].notna()].copy()
+        df = df[~df[region_col].astype(str).str.contains("Schweiz", case=False, na=False)]
+        df[BIOGEO_NAME_KEY_COLUMN] = df[region_col].map(_slug)
+        value_cols = [c for c in df.columns[1:] if pd.api.types.is_numeric_dtype(df[c])]
+        part = df[[BIOGEO_NAME_KEY_COLUMN] + value_cols].copy()
+        part = part.rename(columns={c: f"labes32_installation_free_{year}_pct_{_clean_col(c)}" for c in value_cols})
+        frames.append(part)
+    out = frames[0]
+    for frame in frames[1:]:
+        out = out.merge(frame, on=BIOGEO_NAME_KEY_COLUMN, how="outer")
+    return out
+
+
+def _load_labes_neu12_agricultural_intensity():
+    path = LABES_DIR / "labes_neu_12_landwirtschaftliche_intensitaet/LABES_NEU_12_Results/ZonalStats_LWI_20162019_classed.xlsx"
+    df = pd.read_excel(path, sheet_name="graph_new")
+    region_col = df.columns[0]
+    df = df[df[region_col].notna()].copy()
+    df[BIOGEO_NAME_KEY_COLUMN] = df[region_col].map(_slug)
+    value_cols = [c for c in df.columns[1:] if pd.api.types.is_numeric_dtype(df[c])]
+    out = df[[BIOGEO_NAME_KEY_COLUMN] + value_cols].copy()
+    return out.rename(columns={c: f"labes_neu12_lwi_{_clean_col(c)}" for c in value_cols})
+
+
+def _merge_xlsx_tables(enriched, status):
+    loaders = [
+        ("labes_neu2_remoteness", _load_labes_neu2_remoteness),
+        ("labes35_hiking_accessibility", _load_labes35_hiking_accessibility),
+        ("labes32_installation_free", _load_labes32_installation_free),
+        ("labes_neu12_agricultural_intensity", _load_labes_neu12_agricultural_intensity),
+    ]
+    for name, loader in loaders:
+        t0 = time.time()
+        try:
+            table = loader()
+            enriched = _merge_biogeo_table(enriched, table, name, status)
+            status[-1]["seconds"] = round(time.time() - t0, 2)
+        except Exception as exc:
+            logger.exception("[%s] Failed; continuing", name)
+            status.append({"name": name, "status": "failed", "error": str(exc)})
+    return enriched
+
+
+def _compact_output(enriched):
+    compact = enriched[["global_index"]].copy()
+    for col in OUTPUT_INDICATOR_COLUMNS:
+        if col in enriched.columns:
+            compact[col] = enriched[col]
+        else:
+            compact[col] = np.nan
+    return compact
+
+
+def _indicator_source_status(enriched):
+    source_notes = {
+        "labes_ind2a_ag_use_diversity_index": {
+            "status": "resolved",
+            "source": "LABES 2a GIS municipality polygon field DURCHSCHNI, spatially joined by point-in-municipality",
+        },
+        "labes_ind10_urban_sprawl_wup": {
+            "status": "resolved",
+            "source": "LABES 36 Zersiedlung 2018 municipality layer field WUP, spatially joined by point-in-municipality",
+        },
+        "labes_ind20_perceived_landscape_beauty": {
+            "status": "resolved",
+            "source": "LABES_Rep_2020.csv, municipality mean of Indikator_Schönheit joined via Gemnr/BFS",
+        },
+        "labes_ind21_landscape_identity": {
+            "status": "proxy",
+            "source": "LABES_Rep_2020.csv, municipality mean of Indikator_Ortsbindung used as local landscape-identity/place-attachment proxy",
+        },
+        "labes_ind23_recreational_value": {
+            "status": "derived",
+            "source": "Mean of LABES_Rep_2020 municipality Erholungsindex_* columns joined via Gemnr/BFS",
+        },
+        "labes_ind24_cultural_heritage_value": {
+            "status": "resolved",
+            "source": "LABES_Rep_2020.csv, municipality mean of Indikator_KulturelleLandschaftswerte joined via Gemnr/BFS",
+        },
+        "labes_ind30_overall_landscape_quality": {
+            "status": "resolved",
+            "source": "LABES_Rep_2020.csv, municipality mean of Indikator_Gesamturteil joined via Gemnr/BFS",
+        },
+    }
+    for col in OUTPUT_INDICATOR_COLUMNS:
+        if col not in source_notes:
+            source_notes[col] = {
+                "status": "unresolved",
+                "source": "No unambiguous latest-value source was wired in this pass; column emitted as null to preserve requested schema",
+            }
+        elif col not in enriched.columns:
+            source_notes[col]["status"] = "unresolved"
+            source_notes[col]["source"] += " (source column was not produced)"
+    return source_notes
+
+
+def _registry_dict(args, status, indicator_sources):
+    return {
+        "created_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "manifest": config.manifest_path(),
+        "output": str(OUTPUT_PATH),
+        "target_crs": TARGET_CRS,
+        "batch_size": args.batch_size,
+        "limit": args.limit,
+        "output_schema": ["global_index"] + OUTPUT_INDICATOR_COLUMNS,
+        "indicator_sources": indicator_sources,
+        "join_sources": [
+            {
+                "name": s["name"],
+                "kind": s["kind"],
+                "path": str(s["path"]),
+                "layer": s["layer"],
+                "key_column": s["key_column"],
+                "columns": s["columns"],
+            }
+            for s in POLYGON_SOURCES
+        ],
+        "tabular_sources": [
+            {
+                "name": "labes_social_2020",
+                "path": str(SOCIAL_CSV),
+                "join_key": "Gemnr -> labes36_2018_municipality_bfs_nummer",
+                "aggregation": "municipality mean of configured indicator columns",
+            },
+            {
+                "name": "labes_neu2_remoteness",
+                "path": str(LABES_DIR / "labes_neu_2_abgeschiedenheit/LABES_NEU_2_Results/ZonalStats_Abgeschiedenheit_20142020.xlsx"),
+                "join_key": "biogreg_c6/name -> labes36_2018_biogeoregion",
+            },
+            {
+                "name": "labes35_hiking_accessibility",
+                "path": str(LABES_DIR / "labes_35_erschliessungfusswanderwege/LABES_35_Results/LABES_35_Statistik.xlsx"),
+                "join_key": "biogeographic region name -> labes36_2018_biogeoregion",
+            },
+            {
+                "name": "labes32_installation_free",
+                "path": str(LABES_DIR / "labes_32_anlagefrei/LABES_32_Results/LABES_32_Statistik.xlsx"),
+                "join_key": "biogeographic region name -> labes36_2018_biogeoregion",
+            },
+            {
+                "name": "labes_neu12_agricultural_intensity",
+                "path": str(LABES_DIR / "labes_neu_12_landwirtschaftliche_intensitaet/LABES_NEU_12_Results/ZonalStats_LWI_20162019_classed.xlsx"),
+                "join_key": "biogeographic region name -> labes36_2018_biogeoregion",
+            }
+        ],
+        "not_yet_joined": [
+            {
+                "reason": "Several XLSX workbooks have figure/presentation layouts or no unambiguous spatial unit in the first pass",
+                "pattern": str(LABES_DIR / "**/*.xlsx"),
+            },
+            {
+                "reason": "Large line/raster sources need a separate distance/zonal pass to avoid blocking the active graph pipeline",
+                "examples": [
+                    "LABES_31a water accessibility line layers",
+                    "LABES_8, LABES_14 and other raster/grid-style indicators",
+                ],
+            },
+        ],
+        "status": status,
+    }
+
+
+def run(args):
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    manifest = _load_manifest(args.limit)
+    result = manifest[["global_index"]].copy()
+    status = []
+
+    for source in POLYGON_SOURCES:
+        t0 = time.time()
+        try:
+            joined = _spatial_contains_join(manifest, source, args.batch_size)
+            result = result.merge(joined, on="global_index", how="left")
+            status.append(
+                {
+                    "name": source["name"],
+                    "status": "joined",
+                    "seconds": round(time.time() - t0, 2),
+                    "columns_added": len(joined.columns) - 1,
+                }
+            )
+        except Exception as exc:
+            logger.exception("[%s] Failed; continuing", source["name"])
+            status.append({"name": source["name"], "status": "failed", "error": str(exc)})
+
+    result = _add_spatial_derived_indicators(result)
+    result = _add_biogeo_name_keys(result)
+
+    try:
+        result = _merge_social(result)
+        status.append({"name": "labes_social_2020", "status": "joined"})
+    except Exception as exc:
+        logger.exception("[labes_social_2020] Failed; continuing")
+        status.append({"name": "labes_social_2020", "status": "failed", "error": str(exc)})
+
+    result = _merge_xlsx_tables(result, status)
+    indicator_sources = _indicator_source_status(result)
+    compact = _compact_output(result)
+
+    tmp = OUTPUT_PATH.with_suffix(".parquet.tmp")
+    compact.to_parquet(tmp, index=False)
+    os.rename(tmp, OUTPUT_PATH)
+
+    with open(REGISTRY_PATH, "w", encoding="utf-8") as f:
+        json.dump(_registry_dict(args, status, indicator_sources), f, ensure_ascii=False, indent=2)
+
+    logger.info("Saved %s rows, %s columns to %s", f"{len(compact):,}", len(compact.columns), OUTPUT_PATH)
+    logger.info("Saved join registry to %s", REGISTRY_PATH)
+    return compact
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(description="Build LABES sidecar enrichment for manifest rows.")
+    parser.add_argument("--limit", type=int, default=None, help="Only process the first N manifest rows.")
+    parser.add_argument("--batch-size", type=int, default=250_000, help="Manifest rows per spatial join batch.")
+    return parser.parse_args()
+
+
+if __name__ == "__main__":
+    run(parse_args())
