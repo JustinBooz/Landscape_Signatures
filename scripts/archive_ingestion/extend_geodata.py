@@ -7,7 +7,7 @@ import os, sys, time
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'graph_pipeline'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'graph_pipeline'))
 import config
 
 # Reuse all the domain functions from geodata_enrich_v2
@@ -49,15 +49,27 @@ def run_domain_incremental(domain_func, domain_name, gidx_new, coords_new):
     import geodata_enrich_v2 as gev2
     orig_cp_path = gev2._checkpoint_path
     orig_domain_done = gev2._domain_done
+    orig_save_domain = gev2._save_domain
     gev2._checkpoint_path = _inc_checkpoint_path
     gev2._domain_done = lambda d, expected_n=None: _inc_done(d)
     gev2._save_domain = _inc_save
+
+    v1_terrain = os.path.join(config.OUTPUT_DIR, "geodata_checkpoints", "geodata_terrain.parquet")
+    hidden = False
+    if domain_name == "terrain" and os.path.exists(v1_terrain):
+        logger.info("  [terrain] Temporarily hiding v1 terrain checkpoint to compute ONLY on new points...")
+        os.rename(v1_terrain, v1_terrain + ".tmp_hide")
+        hidden = True
 
     try:
         domain_func(gidx_new, coords_new)
     finally:
         gev2._checkpoint_path = orig_cp_path
         gev2._domain_done = orig_domain_done
+        gev2._save_domain = orig_save_domain
+        if hidden:
+            logger.info("  [terrain] Restoring v1 terrain checkpoint...")
+            os.rename(v1_terrain + ".tmp_hide", v1_terrain)
 
 
 def merge_incremental():

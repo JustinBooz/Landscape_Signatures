@@ -27,14 +27,13 @@ STEPS = [
     (2,  "s02_normalize",         "Embedding Normalization"),
     (3,  "s03_pca",               "PCA Compression & Diagnostics"),
     (4,  "s04_faiss_knn",         "FAISS kNN Search"),
-    (4.5,"s04b_microclusters",    "Microclustering"),
     (5,  "s05_graph",             "Graph Construction"),
     (6,  "s06_leiden",            "Leiden Community Detection"),
     (7,  "s07_stability",         "Cluster Stability Diagnostics"),
     (7.5,"s07b_cluster_confidence","Per-Cluster Confidence"),
     (8,  "s08_medoids",           "Medoid Extraction"),
     (9,  "s09_hdbscan_aux",       "Auxiliary HDBSCAN"),
-    (9.5,"s09b_aux_comparators",  "Auxiliary Comparators (Microclusters)"),
+    (9.5,"s09b_aux_comparators",  "FINCH comparator (full-data)"),
     (10, "s10_umap_viz",          "UMAP Visualization"),
     (11, "s11_spatial",           "Spatial Validation"),
     (12, "s12_external",          "External Validation"),
@@ -103,7 +102,7 @@ def main():
     for step_num, module_name, description in STEPS:
         if step_num in step_times:
             t = step_times[step_num]
-            logger.info(f"    {step_num:02d}. {description:40s} {t / 60:8.1f} min")
+            logger.info(f"    {step_num:04.1f}. {description:40s} {t / 60:8.1f} min")
     logger.info(f"\n  Outputs: {config.OUTPUT_DIR}")
     logger.info(f"  Master parquet: {config.master_parquet_path()}")
     logger.info(f"  Method summary: {config.method_summary_path()}")

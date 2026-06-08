@@ -134,7 +134,7 @@ def run():
     # Load Leiden labels (reference resolution + reference seed for sampling)
     k = config.KNN_DEFAULT_K
     gt = config.GRAPH_DEFAULT_TYPE
-    primary_leiden_path = config.leiden_labels_path(pca_dim, k, gt, 1.0, REF_SEED)
+    primary_leiden_path = config.leiden_labels_path_tag(config.active_reduction_tag(), k, gt, 1.0, REF_SEED)
     if os.path.exists(primary_leiden_path):
         primary_labels = np.load(primary_leiden_path)
     else:
@@ -173,7 +173,7 @@ def run():
 
         # Add Leiden labels for available resolutions
         for res in config.LEIDEN_RESOLUTIONS:
-            label_path = config.leiden_labels_path(pca_dim, k, gt, res, REF_SEED)
+            label_path = config.leiden_labels_path_tag(config.active_reduction_tag(), k, gt, res, REF_SEED)
             if os.path.exists(label_path):
                 all_labels = np.load(label_path)
                 res_str = f"{res:.2f}".replace(".", "")

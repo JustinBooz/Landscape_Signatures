@@ -132,7 +132,19 @@ def _run_pca_for_dim(dim, emb_mmap):
 
 
 def _run_neighbor_preservation(emb_mmap):
-    """Compare kNN overlap between original space and PCA compressions."""
+    """kNN-overlap (recall) of PCA compressions vs the original embedding space.
+
+    Methodological notes (audit 2026-05-31, items 7/8):
+      * Ground-truth neighbors are the QUERY points' nearest neighbors within a
+        large reference POOL (default 1M), NOT within the query sample itself.
+        A 100k within-sample kNN is ~70x too sparse vs the 7.2M graph the
+        pipeline actually builds, which biases dim selection. A 1M pool brings
+        the "true" k=50 neighborhood ~10x closer to the global one.
+      * Both spaces are L2-normalized before inner-product search, exactly as the
+        production kNN (s04) does, so the diagnostic measures the SAME (cosine)
+        neighbor structure the graph is built on. Previously the original space
+        used cosine but PCA used raw inner-product, conflating metric with DR.
+    """
     output_path = config.pca_neighbor_preservation_path()
     if os.path.exists(output_path):
         logger.info(f"[CHECKPOINT] Neighbor preservation already exists")
@@ -140,26 +152,33 @@ def _run_neighbor_preservation(emb_mmap):
 
     import faiss
 
-    n_sample = min(config.PCA_NEIGHBOR_SAMPLE_SIZE, emb_mmap.shape[0])
-    k_eval = 100  # compute neighbors up to k=100
+    n = emb_mmap.shape[0]
+    n_pool = min(config.PCA_NEIGHBOR_POOL_SIZE, n)
+    n_query = min(config.PCA_NEIGHBOR_SAMPLE_SIZE, n_pool)
+    k_eval = 100
 
-    logger.info(f"Neighbor preservation diagnostics: sampling {n_sample:,}")
+    logger.info(f"Neighbor preservation: pool={n_pool:,} query={n_query:,} "
+                f"(cosine / normalized, pool-based ground truth)")
     rng = np.random.RandomState(config.RANDOM_STATE)
-    sample_idx = rng.choice(emb_mmap.shape[0], n_sample, replace=False)
-    sample_idx.sort()
+    pool_idx = np.sort(rng.choice(n, n_pool, replace=False))
+    # Queries are a subset of the pool so their true neighbors live in the pool.
+    query_pos = np.sort(rng.choice(n_pool, n_query, replace=False))
 
-    # Get original 4096D sample vectors
-    logger.info("  Loading original 4096D sample...")
-    orig_sample = emb_mmap[sample_idx].astype(np.float32)
+    def _exact_knn_norm(pool_vecs, query_vecs, dim):
+        v = np.ascontiguousarray(pool_vecs, dtype=np.float32)
+        q = np.ascontiguousarray(query_vecs, dtype=np.float32)
+        faiss.normalize_L2(v)
+        faiss.normalize_L2(q)
+        idx = faiss.IndexFlatIP(dim)
+        idx.add(v)
+        _, nbr = idx.search(q, k_eval + 1)
+        del idx
+        return nbr[:, 1:]  # drop self (query is in the pool)
 
-    # Exact kNN in original space
-    logger.info("  Computing exact kNN in 4096D space...")
-    index_orig = faiss.IndexFlatIP(config.EMBEDDING_DIM)
-    index_orig.add(orig_sample)
-    _, orig_neighbors = index_orig.search(orig_sample, k_eval + 1)
-    # Remove self (first column)
-    orig_neighbors = orig_neighbors[:, 1:]  # [n_sample, k_eval]
-    del index_orig
+    logger.info("  Loading original-space pool + computing ground-truth kNN...")
+    orig_pool = emb_mmap[pool_idx].astype(np.float32)
+    truth = _exact_knn_norm(orig_pool, orig_pool[query_pos], config.EMBEDDING_DIM)
+    del orig_pool
     gc.collect()
 
     results = []
@@ -169,47 +188,32 @@ def _run_neighbor_preservation(emb_mmap):
             logger.warning(f"  PCA-{dim} not yet computed, skipping")
             continue
 
-        # Load PCA embeddings for sample
-        pca_mmap = config.load_memmap(
-            config.pca_path(dim), pca_shape_path,
-            dtype='float32', mode='r'
-        )
-        pca_sample = pca_mmap[sample_idx].copy()
+        pca_mmap = config.load_memmap(config.pca_path(dim), pca_shape_path,
+                                      dtype='float32', mode='r')
+        pca_pool = pca_mmap[pool_idx].copy()
+        logger.info(f"  Computing kNN in PCA-{dim} (normalized)...")
+        approx = _exact_knn_norm(pca_pool, pca_pool[query_pos], dim)
+        del pca_pool
 
-        # Exact kNN in PCA space
-        logger.info(f"  Computing exact kNN in PCA-{dim} space...")
-        index_pca = faiss.IndexFlatIP(dim)
-        index_pca.add(pca_sample)
-        _, pca_neighbors = index_pca.search(pca_sample, k_eval + 1)
-        pca_neighbors = pca_neighbors[:, 1:]  # remove self
-        del index_pca, pca_sample
-
-        # Compute overlap at various k
         for k in [10, 50, 100]:
-            orig_set = orig_neighbors[:, :k]
-            pca_set = pca_neighbors[:, :k]
-            overlaps = []
-            for i in range(n_sample):
-                ov = len(set(orig_set[i]) & set(pca_set[i]))
-                overlaps.append(ov / k)
-            mean_overlap = np.mean(overlaps)
-            median_overlap = np.median(overlaps)
+            ov = np.fromiter(
+                (len(set(truth[i, :k]) & set(approx[i, :k])) / k
+                 for i in range(n_query)), dtype=np.float64, count=n_query)
             results.append({
-                'pca_dim': dim,
-                'k': k,
-                'mean_overlap': mean_overlap,
-                'median_overlap': median_overlap,
-                'std_overlap': np.std(overlaps),
-                'min_overlap': np.min(overlaps),
-                'p10_overlap': np.percentile(overlaps, 10),
+                'pca_dim': dim, 'k': k,
+                'mean_overlap': float(ov.mean()),
+                'median_overlap': float(np.median(ov)),
+                'std_overlap': float(ov.std()),
+                'min_overlap': float(ov.min()),
+                'p10_overlap': float(np.percentile(ov, 10)),
+                'n_pool': int(n_pool), 'n_query': int(n_query),
             })
-            logger.info(f"    PCA-{dim} overlap@{k}: mean={mean_overlap:.4f} "
-                        f"median={median_overlap:.4f}")
-
-        del pca_neighbors
+            logger.info(f"    PCA-{dim} recall@{k}: mean={ov.mean():.4f} "
+                        f"median={np.median(ov):.4f}")
+        del approx
         gc.collect()
 
-    del orig_sample, orig_neighbors
+    del truth
     gc.collect()
 
     df = pd.DataFrame(results)
@@ -219,7 +223,9 @@ def _run_neighbor_preservation(emb_mmap):
 
 
 def _select_pca_dim(preservation_df):
-    """Select PCA dimension based on neighbor preservation."""
+    """Designate the legacy PCA baseline anchor dimension (written to pca_selected_dim.txt).
+    Note: The canonical pipeline clusters raw embeddings directly; this selection is only
+    to define the reference PCA tier used for secondary diagnostic comparisons."""
     output_path = config.pca_selected_dim_path()
 
     # Check PCA-128 recall@50
@@ -233,18 +239,18 @@ def _select_pca_dim(preservation_df):
         if recall_128 >= config.PCA_RECALL_THRESHOLD:
             selected = 128
             logger.info(f"PCA-128 recall@50 = {recall_128:.4f} >= "
-                        f"{config.PCA_RECALL_THRESHOLD} → selecting PCA-128")
+                        f"{config.PCA_RECALL_THRESHOLD} → designating PCA-128 baseline")
         else:
             selected = 256
             logger.info(f"PCA-128 recall@50 = {recall_128:.4f} < "
-                        f"{config.PCA_RECALL_THRESHOLD} → selecting PCA-256")
+                        f"{config.PCA_RECALL_THRESHOLD} → designating PCA-256 baseline")
     else:
         selected = config.PCA_DEFAULT_DIM
-        logger.info(f"No PCA-128 data found → defaulting to PCA-{selected}")
+        logger.info(f"No PCA-128 data found → defaulting to PCA-{selected} baseline")
 
     with open(output_path, 'w') as f:
         f.write(str(selected))
-    logger.info(f"Selected PCA dimension: {selected} → {output_path}")
+    logger.info(f"Designated PCA baseline anchor dimension: {selected} → {output_path}")
     return selected
 
 

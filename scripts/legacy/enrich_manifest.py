@@ -47,6 +47,7 @@ import pandas as pd
 from pyproj import Transformer
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'graph_pipeline'))
 import config
 
 logger = config.setup_logging("enrich_manifest")

@@ -18,12 +18,13 @@ from scipy.spatial import distance
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config
+import rigor
 from leiden_parallel import REF_PCA, REF_K, REF_GRAPH, REF_RES, REF_SEED
 
 logger = config.setup_logging("s13_negative_controls")
 
 def get_labels(pca_dim, k, graph_type, res, seed):
-    path = config.leiden_labels_path(pca_dim, k, graph_type, res, seed)
+    path = config.leiden_labels_path_tag(config.active_reduction_tag(), k, graph_type, res, seed)
     if not os.path.exists(path):
         return None
     return np.load(path)
@@ -35,6 +36,67 @@ SIZE_BINS = np.array([0, 10, 30, 100, 300, 1_000, 3_000, 10_000,
 def _size_bin(n):
     """Return the index of the size bin a cluster of size n falls into."""
     return int(np.searchsorted(SIZE_BINS, n, side='right') - 1)
+
+
+def _purity_from_codes(codes):
+    if len(codes) == 0:
+        return 0.0
+    return float(np.bincount(codes).max() / len(codes))
+
+
+def build_spatial_pools(df, cell_m):
+    """Map coarse spatial cell -> array of category codes of all points in it.
+
+    Used by the spatially-matched null: a null cluster reproduces a true cluster's
+    exact distribution over these cells but draws random members, so it shares the
+    cluster's geography while discarding its visual identity. Beating it shows the
+    geodata coherence is driven by visual structure, not mere spatial proximity.
+    """
+    cells = (np.floor(df['lv95_easting'].to_numpy() / cell_m).astype(np.int64) * 100003
+             + np.floor(df['lv95_northing'].to_numpy() / cell_m).astype(np.int64))
+    cats = (df['landcover_class'].astype(str) + " / "
+            + df['nearest_building_category'].astype(str))
+    codes = pd.factorize(cats)[0].astype(np.int64)
+    # factorize emits -1 for any missing/NaN category; remap to its own bucket so
+    # np.bincount (which forbids negatives) is happy and "missing" is a real class.
+    if (codes < 0).any():
+        codes[codes < 0] = int(codes.max()) + 1
+    pools = {}
+    order = np.argsort(cells, kind="stable")
+    cs, co = cells[order], codes[order]
+    uniq, starts = np.unique(cs, return_index=True)
+    ends = np.append(starts[1:], len(cs))
+    for u, a, b in zip(uniq, starts, ends):
+        pools[int(u)] = co[a:b]
+    return cells, codes, pools
+
+
+def spatial_matched_purity_pvalue(member_cells, member_codes, pools, rng,
+                                  n_eval=10000, K=200):
+    """Right-tailed p for geodata purity vs spatially-matched random draws.
+
+    Both the true purity and the null draws use the SAME sample size and the SAME
+    per-cell footprint (only visual membership differs), so the comparison is
+    size-matched and unbiased. ``n_eval`` caps that matched size: it is a compute
+    bound on the K null draws (each draws n_eval points across the footprint cells,
+    repeated K times per cluster), NOT a frivolous statistic — at n_eval=10000 the
+    purity standard error is ~0.5%, far below the enrichment effect sizes of interest.
+    Clusters smaller than n_eval use all their members.
+    """
+    m = len(member_codes)
+    if m > n_eval:
+        sub = rng.choice(m, n_eval, replace=False)
+        cells, codes = member_cells[sub], member_codes[sub]
+    else:
+        cells, codes = member_cells, member_codes
+    true_pur = _purity_from_codes(codes)
+    uc, cnts = np.unique(cells, return_counts=True)
+    null = np.empty(K)
+    for it in range(K):
+        drawn = [pools[int(c)][rng.integers(0, len(pools[int(c)]), size=int(n))]
+                 for c, n in zip(uc, cnts) if int(c) in pools and len(pools[int(c)])]
+        null[it] = _purity_from_codes(np.concatenate(drawn)) if drawn else 0.0
+    return rigor.gpd_tail_pvalue(null, true_pur, tail="right"), true_pur
 
 
 def compute_null_iteration(df, rng, all_clusters):
@@ -107,6 +169,19 @@ def run():
 
     all_clusters = df['cluster_id'].unique()
 
+    # Spatially-matched null prep (audit follow-up): per-cell category pools and
+    # per-cluster (cell, code) member arrays, so we can test geodata purity
+    # against geographically-matched random sets — controlling for the spatial
+    # autocorrelation of geodata that the label-permutation null ignores.
+    logger.info("Building spatially-matched null pools...")
+    member_cells_all, member_codes_all, cell_pools = build_spatial_pools(
+        df, config.SPATIAL_NULL_CELL_M)
+    cl_arr = df['cluster_id'].to_numpy()
+    cluster_members = {}
+    for c in all_clusters:
+        m = np.nonzero(cl_arr == c)[0]
+        cluster_members[int(c)] = (member_cells_all[m], member_codes_all[m])
+
     rng = np.random.default_rng(config.RANDOM_STATE)
     n_iterations = 100
     logger.info(f"Running {n_iterations} size-stratified null permutations...")
@@ -152,12 +227,26 @@ def run():
         if len(pur_null) < 20:
             pur_null = np.concatenate(list(null_pur_by_bin.values())) if null_pur_by_bin else np.array([])
 
-        # Empirical p-values (with pseudo-count).
-        # spatial coherence: smaller is better → p = P(null ≤ true)
-        # geodata purity:    larger is better → p = P(null ≥ true)
-        p_coh = (np.sum(coh_null <= true_coh) + 1) / (len(coh_null) + 1) if len(coh_null) else 1.0
-        p_pur = (np.sum(pur_null >= true_pur) + 1) / (len(pur_null) + 1) if len(pur_null) else 1.0
-        p_combined = max(p_coh, p_pur)
+        # Empirical p-values via the shared, tested estimator (audit items 13/15).
+        # spatial coherence: smaller is better → left tail; purity: right tail.
+        # When the observation beats every null draw (empirical p hits its
+        # 1/(N+1) floor — which a large cluster's sparse size-bin may exceed the
+        # 0.01 gate with), a Generalized-Pareto tail fit resolves below the floor
+        # instead of reporting it.
+        p_coh = rigor.gpd_tail_pvalue(coh_null, true_coh, tail="left") if len(coh_null) else 1.0
+        p_pur = rigor.gpd_tail_pvalue(pur_null, true_pur, tail="right") if len(pur_null) else 1.0
+        # Stricter purity test vs the spatially-MATCHED null: random sets with this
+        # cluster's exact 10km footprint. Beating it means the geodata coherence is
+        # driven by visual membership, not by the cluster's geography (nearby points
+        # trivially share geodata). This is the test that licenses "landscape".
+        if int(c) in cluster_members:
+            mc, mco = cluster_members[int(c)]
+            p_pur_spatial, _ = spatial_matched_purity_pvalue(mc, mco, cell_pools, rng)
+        else:
+            p_pur_spatial = 1.0
+        # A cluster must beat the random-label null (spatial non-randomness) AND the
+        # spatially-matched null (excess geodata purity beyond its geography).
+        p_combined = max(p_coh, p_pur, p_pur_spatial)
 
         pvalues.append({
             'cluster_id': c,
@@ -165,13 +254,23 @@ def run():
             'size_bin': b,
             'pvalue_spatial_coherence': p_coh,
             'pvalue_geodata_purity': p_pur,
+            'pvalue_geodata_purity_spatial_matched': p_pur_spatial,
             'negative_control_pvalue': p_combined,
             'n_null_samples_in_bin': int(len(coh_null)),
+            'pvalue_floor_in_bin': rigor.pvalue_floor(len(coh_null)),
         })
 
     res_df = pd.DataFrame(pvalues)
+    # Benjamini-Hochberg FDR across all clusters (audit item 4): with 157 clusters
+    # tested, the raw-p<=alpha gate has uncontrolled family-wise error. Downstream
+    # (s14) should gate on the q-value, not the raw p.
+    res_df['negative_control_qvalue'] = rigor.benjamini_hochberg(
+        res_df['negative_control_pvalue'].values)
     res_df.to_parquet(out_path, index=False)
     logger.info(f"Saved negative control p-values to {out_path}")
+    n_floored = int((res_df['negative_control_pvalue'] <= res_df['pvalue_floor_in_bin'] + 1e-12).sum())
+    logger.info(f"  {n_floored}/{len(res_df)} clusters were at/under their p-value floor "
+                f"(GPD tail applied where possible); BH q-values added.")
 
     # Diagnostic: report null distribution percentiles per size bin
     logger.info("=" * 60)

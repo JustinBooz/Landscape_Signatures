@@ -946,6 +946,12 @@ def sample_landmarks(
     if spec.get("join_method") == "raster_point_sample":
         src = spec["source"]
         path = PROJECT_ROOT / src["path"]
+        scale = float(src.get("value_scale", 1.0))
+        offset = float(src.get("value_offset", 0.0))
+        nodata_sentinel_threshold = float(src.get("nodata_above", 1e30))
+        class_set = src.get("class_set")
+        mask_cfg = src.get("mask")
+
         try:
             with rasterio.open(path) as ds:
                 lons = np.array([lm["lon"] for lm in landmarks], dtype=np.float64)
@@ -959,12 +965,48 @@ def sample_landmarks(
                     )
                 else:
                     xs, ys = lons, lats
-                samples = list(ds.sample(zip(xs, ys), masked=True))
-                for lm, sample in zip(landmarks, samples):
-                    if sample is None or (hasattr(sample, "mask") and bool(np.any(sample.mask))):
-                        out[lm["id"]] = None
+                samples = list(ds.sample(zip(xs, ys), masked=False))
+                nodata = ds.nodata
+
+            values = np.array([s[0] if s is not None else np.nan for s in samples], dtype=np.float64)
+            values = np.where(np.abs(values) > nodata_sentinel_threshold, np.nan, values)
+            if nodata is not None:
+                values = np.where(values == nodata, np.nan, values)
+            if class_set is not None:
+                allowed = set(int(c) for c in class_set)
+                mask_indices = ~np.isnan(values)
+                out_vals = np.full_like(values, np.nan, dtype=np.float64)
+                ints = np.where(mask_indices, values.astype(np.int64), -1)
+                out_vals[mask_indices] = np.array([1.0 if int(v) in allowed else 0.0 for v in ints[mask_indices]])
+                values = out_vals
+            if scale != 1.0 or offset != 0.0:
+                values = values * scale + offset
+
+            if mask_cfg:
+                mask_path = PROJECT_ROOT / mask_cfg["path"]
+                mask_class_set = set(int(c) for c in mask_cfg.get("class_set", []))
+                keep_in_class = bool(mask_cfg.get("keep_in_class", True))
+                with rasterio.open(mask_path) as mds:
+                    m_crs = mds.crs or rasterio.crs.CRS.from_string(TARGET_CRS)
+                    if str(m_crs) != "EPSG:4326":
+                        mxs, mys = rio_transform(
+                            rasterio.crs.CRS.from_string("EPSG:4326"), m_crs, lons, lats
+                        )
                     else:
-                        out[lm["id"]] = float(sample[0])
+                        mxs, mys = lons, lats
+                    m_sample = list(mds.sample(zip(mxs, mys), masked=False))
+                m_vals = np.array(
+                    [s[0] if s is not None else -1 for s in m_sample], dtype=np.int64
+                )
+                in_set = np.array([int(v) in mask_class_set for v in m_vals], dtype=bool)
+                keep = in_set if keep_in_class else ~in_set
+                values = np.where(keep, values, np.nan)
+
+            for lm, val in zip(landmarks, values):
+                if np.isnan(val):
+                    out[lm["id"]] = None
+                else:
+                    out[lm["id"]] = float(val)
         except Exception as exc:
             logger.warning("[%s] landmark raster sample failed: %s", spec.get("column_name"), exc)
         return out

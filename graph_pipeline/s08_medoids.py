@@ -206,18 +206,16 @@ def run():
 
     t0 = time.time()
 
-    pca_dim = config.get_selected_pca_dim()
+    tag = config.active_reduction_tag()
     k = config.KNN_DEFAULT_K
     graph_type = config.GRAPH_DEFAULT_TYPE
 
-    # Load PCA data
-    logger.info(f"Loading PCA-{pca_dim} embeddings...")
-    pca_data = config.load_memmap(
-        config.pca_path(pca_dim),
-        config.pca_shape_path(pca_dim),
-        dtype='float32', mode='r'
-    )
-    logger.info(f"  Shape: {pca_data.shape}")
+    # Medoids are computed in the ACTIVE-tag space (the canonical native embeddings),
+    # NOT a pca baseline. _compute_medoid/_get_nearest_to_medoid cast per-sample to
+    # float32, so the fp16 native memmap is fine.
+    logger.info(f"Loading {tag} embeddings for medoid distances...")
+    pca_data = config.load_reduced(tag, mode='r')
+    logger.info(f"  Shape: {pca_data.shape} ({pca_data.dtype})")
 
     # Load manifest
     manifest_df = pd.read_parquet(config.manifest_path())
@@ -226,7 +224,7 @@ def run():
     seed = REF_SEED
     for res in config.LEIDEN_RESOLUTIONS:
         logger.info(f"\n--- Resolution {res} ---")
-        label_path = config.leiden_labels_path(pca_dim, k, graph_type, res, seed)
+        label_path = config.leiden_labels_path_tag(config.active_reduction_tag(), k, graph_type, res, seed)
         if not os.path.exists(label_path):
             logger.warning(f"  Labels not found for res={res}, seed={seed}")
             continue

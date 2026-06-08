@@ -24,6 +24,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 # Reuse all the fetch/processing functions from unified_ingestion
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '../..'))
 from baukultur_vpr.data.unified_ingestion import (
     worker_init, fetch_apple, fetch_google, fetch_bing, fetch_mapillary,
     haversine, is_in_switzerland, robust_get, download_image
@@ -142,7 +143,17 @@ async def main():
     token = cfg["api"]["mapillary_access_token"]
 
     # Load missing cells
-    missing_coords = np.load("baukultur_vpr/data/h3_coords_missing_ch.npy")
+    coords_path = "baukultur_vpr/data/h3_coords_missing_ch.npy"
+    if not os.path.exists(coords_path):
+        coords_path = "baukultur_vpr/data/missing_h3_coords.npy"
+    
+    if not os.path.exists(coords_path):
+        logger.error(f"Coordinates file not found at: baukultur_vpr/data/h3_coords_missing_ch.npy or missing_h3_coords.npy")
+        logger.info("Please ensure you symlink the baukultur_vpr folder from New Volume:")
+        logger.info("ln -s \"/media/jubooz/New Volume/landscape_signatures/baukultur_vpr\" ./baukultur_vpr")
+        sys.exit(1)
+
+    missing_coords = np.load(coords_path)
     logger.info(f"{'='*60}")
     logger.info(f"SCRAPE MISSING SWISS CELLS")
     logger.info(f"{'='*60}")
@@ -157,6 +168,10 @@ async def main():
 
     # Output shards — continue from existing shard numbering
     shard_dir = "baukultur_vpr/data/shards"
+    if not os.path.exists(shard_dir) and os.path.exists("baukultur_vpr/data/finished_shards"):
+        shard_dir = "baukultur_vpr/data/finished_shards"
+    
+    os.makedirs(shard_dir, exist_ok=True)
     existing_shards = [f for f in os.listdir(shard_dir) if f.endswith(".tar")]
     start_shard = max([int(s.split("-")[-1].split(".")[0]) for s in existing_shards]) + 1 if existing_shards else 0
     logger.info(f"Starting at shard index {start_shard}")

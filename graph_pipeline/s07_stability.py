@@ -23,7 +23,7 @@ from leiden_parallel import REF_PCA, REF_K, REF_GRAPH, REF_RES, REF_SEED
 logger = config.setup_logging("s07_stability")
 
 def get_labels(pca_dim, k, graph_type, res, seed):
-    path = config.leiden_labels_path(pca_dim, k, graph_type, res, seed)
+    path = config.leiden_labels_path_tag(config.active_reduction_tag(), k, graph_type, res, seed)
     if not os.path.exists(path):
         return None
     return np.load(path)
@@ -76,7 +76,7 @@ def run():
         return
 
     # Load reference metadata
-    ref_meta_path = config.leiden_labels_path(REF_PCA, REF_K, REF_GRAPH, REF_RES, REF_SEED).replace(".npy", ".meta.json")
+    ref_meta_path = config.leiden_labels_path_tag(config.active_reduction_tag(), REF_K, REF_GRAPH, REF_RES, REF_SEED).replace(".npy", ".meta.json")
     import json
     ref_meta = {}
     if os.path.exists(ref_meta_path):
