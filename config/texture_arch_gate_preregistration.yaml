@@ -1,0 +1,74 @@
+# Texture & Architecture recoverability gate — PRE-REGISTRATION
+# Spec: texture_architecture_signatures_spec.md §4.  Written 2026-06-19, BEFORE running.
+# Purpose: per axis x per backbone, decide the regime
+#   already_dominant / recoverable_but_buried / not_resolvable
+# by testing whether frozen z_img predicts an EXTERNAL, location-derived target
+# beyond geography (and, for texture, beyond NDVI+elevation), on held-out SPATIAL blocks.
+# Targets are validation targets ONLY (leakage contract); they never enter z_img or any channel.
+
+axes:
+  architecture:
+    support: built_subset            # architecture is only defined where buildings exist
+    subset_filter:
+      nearest_gwr_distance_m_max: 50 # frame must be "about" a building
+      building_density_100m_min: 1
+    targets:
+      primary:    {col: nearest_building_year, type: continuous, valid_range: [1850, 2025]}
+      secondary:  [{col: nearest_building_category, type: categorical, drop_rare_below: 0.01},
+                   {col: nearest_building_class,    type: categorical, drop_rare_below: 0.01}]
+    source: graph_pipeline/outputs/geodata_enriched.parquet   # already on disk (GWR join)
+
+  texture:
+    support: composition_cells        # frames in cells with >=5 records & >=3 pattern (28.5%)
+    targets:
+      primary:   {cols: [axis_1, axis_2, axis_3, axis_4, axis_5, axis_6], type: continuous}
+      headline:  [axis_2, axis_3, axis_4, axis_5, axis_6]   # composition BEYOND the elevation gradient
+    source: graph_pipeline/outputs/floristic/floristic_enriched.parquet  # BUILT + validated 2026-06-19
+    notes: >
+      axis_1 ~ elevation (r=+0.75) is near-trivially geographic; the novel claim is the finer
+      compositional axes. Moran's I(axis_1)=0.935 => interpolation baseline is strong => the
+      spatial-CV buffer is load-bearing.
+
+backbones: [7b, vith16plus, vjepa2]          # representation-general check
+embedding: raw native tag (native4096/native1280/native1664), frozen; NO DR, ever.
+
+probe:
+  primary:   {kind: knn, k: [25, 50, 100], weights: distance}  # non-parametric, no training (eval_field-style)
+  secondary: {kind: ridge, alpha: [1.0, 10.0]}                 # more generous estimator
+  dedup: collapse_duplicate_coords + pano_burst   # s07j convention; before splitting
+
+baselines:
+  spatial_interpolation: {kind: knn_on_coords, k: [25, 50, 100]}   # = geography (make-or-break)
+  coverage_prior:        marginal_target_distribution             # floor
+  texture_only_controls:   {NDVI: labes_ind_neu14_ndvi_input_2020, elevation: elevation_m}
+  # texture "recoverable" reported at TWO bars: (i) beat geography; (ii) beat geography+NDVI+elevation
+
+spatial_cv:
+  scheme: contiguous_square_blocks
+  block_km: 20
+  block_km_sweep: [10, 20, 40]      # report verdict-sensitivity (s07k spirit)
+  folds: 5
+  buffer_km: 5                      # exclude a ring around each test block (autocorrelation guard)
+
+sampling:
+  subsample: spatial_stratified
+  n: 300000                         # a VERDICT, not a deliverable (full-data is Stages 2/3)
+  stratify_by: [block, elevation_band]
+
+metrics:
+  continuous:   [r2, spearman]
+  categorical:  [balanced_accuracy, macro_f1, auroc_ovr]
+  skill_ratio:  "(score_img - score_interp) / (1 - score_interp)"   # fraction of the geography-residual the image explains
+  significance: spatial_block_bootstrap   # respects autocorrelation; not iid
+  alpha: 0.05
+
+# REGIME THRESHOLDS (pre-registered; review before running)
+regimes:
+  not_resolvable:        skill_ratio <= 0.05  OR  p >= alpha
+  recoverable_but_buried: 0.05 < skill_ratio <= 0.30  AND  p < alpha
+  already_dominant:      skill_ratio > 0.30  OR  (r2_img > 0.5 AND skill_ratio > 0.10)
+
+decision:
+  architecture: build v_arch channel if recoverable_but_buried; if already_dominant -> decompose only
+  texture:        build full v_texture teacher (§2.4) ONLY if HEADLINE axes are recoverable_but_buried+
+                at the stringent bar (beat geography+NDVI+elevation); else honest negative.

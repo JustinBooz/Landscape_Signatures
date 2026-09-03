@@ -1,0 +1,82 @@
+{
+  "probe_cifar": {
+    "n_bank": 2000,
+    "n_query": 2000,
+    "n_classes": 10,
+    "majority_class_baseline": 0.1,
+    "readouts": {
+      "aim_attentive": {
+        "knn_top1": 0.97,
+        "ci95": [
+          0.9625,
+          0.977
+        ],
+        "dim": 4096
+      },
+      "aim_meanpool_best": {
+        "knn_top1": 0.719,
+        "ci95": [
+          0.699,
+          0.74
+        ],
+        "dim": 4096
+      },
+      "aim_meanpool_last": {
+        "knn_top1": 0.382,
+        "ci95": [
+          0.3615,
+          0.4005
+        ],
+        "dim": 4096
+      },
+      "dinov3_cls": {
+        "knn_top1": 0.9935,
+        "ci95": [
+          0.9895,
+          0.9965
+        ],
+        "dim": 4096
+      }
+    }
+  },
+  "probe_stl": {
+    "n_bank": 3243,
+    "n_query": 3300,
+    "n_classes": 33,
+    "majority_class_baseline": 0.0303,
+    "readouts": {
+      "aim_attentive": {
+        "knn_top1": 0.2358,
+        "ci95": [
+          0.2212,
+          0.2521
+        ],
+        "dim": 4096
+      },
+      "aim_meanpool_best": {
+        "knn_top1": 0.1961,
+        "ci95": [
+          0.1836,
+          0.2097
+        ],
+        "dim": 4096
+      },
+      "aim_meanpool_last": {
+        "knn_top1": 0.1842,
+        "ci95": [
+          0.1712,
+          0.1955
+        ],
+        "dim": 4096
+      },
+      "dinov3_cls": {
+        "knn_top1": 0.3,
+        "ci95": [
+          0.2827,
+          0.3161
+        ],
+        "dim": 4096
+      }
+    }
+  }
+}

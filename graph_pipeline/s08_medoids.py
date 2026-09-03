@@ -141,8 +141,24 @@ def _process_resolution(labels, pca_data, manifest_df, resolution):
 
     coords = manifest_df[['norm_easting', 'norm_northing']].values
     image_ids = manifest_df['image_id'].values
+    # image_uid (the v2 join key) is carried through when present — image_id is
+    # NOT unique across providers, so downstream consumers must resolve members
+    # via image_uid / global_index, never image_id alone.
+    image_uids = (manifest_df['image_uid'].values
+                  if 'image_uid' in manifest_df.columns else None)
 
-    unique_labels = np.unique(labels)
+    unique_labels, _counts = np.unique(labels, return_counts=True)
+    floor = int(os.environ.get("MEDOID_MIN_SIZE", "0"))
+    if floor > 1:
+        kept = _counts >= floor
+        # v2 fragment policy (same registered pattern as SOFTMIX_KREF_FLOOR):
+        # medoids only for communities >= floor members — 194,521 of v2's
+        # 194,845 raw labels are dust (<100 rows, 1.2% of data) and the
+        # O(N)-scan-per-cluster loop would spend ~30 h on them. Default 0
+        # keeps v1 byte-identical.
+        logger.info(f"    MEDOID_MIN_SIZE={floor}: {int(kept.sum())}/"
+                    f"{len(unique_labels)} clusters kept")
+        unique_labels = unique_labels[kept]
     n_clusters = len(unique_labels)
     logger.info(f"  Resolution {resolution}: {n_clusters} clusters")
 
@@ -188,6 +204,14 @@ def _process_resolution(labels, pca_data, manifest_df, resolution):
             'random_sample_image_ids': ','.join(image_ids[i] for i in random_ids[:100]),
             'spatial_sample_image_ids': ','.join(image_ids[i] for i in spatial_ids[:100]),
         }
+        if image_uids is not None:
+            record['medoid_image_uid'] = image_uids[medoid_idx]
+            record['top_nearest_image_uids'] = ','.join(
+                str(image_uids[i]) for i in top_nearest)
+            record['random_sample_image_uids'] = ','.join(
+                str(image_uids[i]) for i in random_ids[:100])
+            record['spatial_sample_image_uids'] = ','.join(
+                str(image_uids[i]) for i in spatial_ids[:100])
         record.update(sim_stats)
         records.append(record)
 
@@ -217,8 +241,14 @@ def run():
     pca_data = config.load_reduced(tag, mode='r')
     logger.info(f"  Shape: {pca_data.shape} ({pca_data.dtype})")
 
-    # Load manifest
+    # Load manifest (v2 contract: image_uid must be present — B1 schema)
     manifest_df = pd.read_parquet(config.manifest_path())
+    if config.VARIANT.endswith("_v2") and 'image_uid' not in manifest_df.columns:
+        raise RuntimeError(
+            f"s08: manifest {config.manifest_path()} has no image_uid column "
+            f"under v2 variant {config.VARIANT!r} — medoid outputs keyed on the "
+            f"colliding image_id alone are not resolvable; rebuild the manifest "
+            f"with build_corrected_manifest.py.")
 
     # Process each resolution using the reference seed
     seed = REF_SEED

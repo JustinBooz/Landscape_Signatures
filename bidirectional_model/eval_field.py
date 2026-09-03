@@ -38,6 +38,13 @@ Metrics
 All metrics are computed on **subsamples** (no dense all-pairs, no N×N over 7.2M —
 per the project constraint). kNN is rectangular query×reference retrieval, chunked.
 
+Split + exclusion (2026-07-06 audit finding 1): the default query/ref split is the
+buffered ``spatial_block_split`` (no ref within the buffer of a query block);
+``--split burst`` reproduces the legacy reports, whose burst split let co-located
+captures cross the split. ``--exclude-radius-m R`` additionally drops conditional-KDE
+neighbors within R metres of the query's true location, so the gain cannot come from
+exact-spot recognition at all — the strictest, generalization-only variant.
+
 Usage
 -----
     conda run -n baukultur_vpr python -m bidirectional_model.eval_field \
@@ -84,11 +91,45 @@ class EvalConfig:
     knn_temperature: float = 0.05  # softmax temp on cosine sims for neighbor weights
     space: str = "both"           # "raw" | "joint" | "both"
     val_fraction: float = 0.02
+    # Query/ref split. "spatial_block" (default) = the buffered spatial holdout
+    # (train.spatial_block_split), so no ref sits within the buffer of a query
+    # block; "burst" reproduces the legacy reports (leaky: co-located captures
+    # cross the split — 2026-07-06 audit finding 1).
+    split: str = "spatial_block"
+    split_block_m: float = 2000.0
+    split_buffer_m: float = 1000.0
+    # >0: drop conditional-KDE neighbors within this many metres of the query's
+    # true location. Removes the trivial place-recognition channel (a co-located
+    # twin in the ref bank) so the gain measures generalization: "the embedding
+    # says where this KIND of place is", not "I have seen this exact spot".
+    exclude_radius_m: float = 0.0
+    # >0: shrink the conditional KDE toward the prior, p^ = (1-eps)*KDE + eps*prior.
+    # Repairs the estimator's unbounded log-loss: without it, one confidently-
+    # wrong query (all k neighbors in another region) contributes tens of
+    # negative nats — under the leak-free spatial split those queries are no
+    # longer rescued by co-located twins and a ~26% tail flipped the MEAN gain
+    # sign (2026-07-06: mean -0.762 vs median +1.51, 73.5% positive). Bounds the
+    # per-query gain at log(eps); positives shrink by at most log(1-eps); a
+    # coverage-only field still cannot pass (gain stays ~0 < the 0.1 gate).
+    prior_floor_eps: float = 0.0
     seed: int = 0
     device: str = "cuda" if torch.cuda.is_available() else "cpu"
     q_chunk: int = 512            # query rows per kNN matmul block
     labes_indicators: int = 12    # how many LABES indicators to score for alignment
     out: str = "bidirectional_model/eval/field_report"
+    # --- post-hoc MDN density calibration (v2 retrain, §B2 item 1) ---
+    # `--calibrate-density` switches this script into the standalone variance-
+    # temperature scaler: fit a single scalar s (Sigma -> s^2 Sigma on every
+    # mixture component) on one half of the held-out val queries so HPD coverage
+    # at the nominal level hits its target, and report before/after cov@50/90 on
+    # the OTHER half. Complements the in-training --cov-calib-weight term.
+    calibrate_density: bool = False
+    calib_n_query: int = 4_000        # val queries (split into fit/report halves)
+    calib_n_samples: int = 512        # Monte-Carlo draws per query for HPD mass
+    calib_target_level: float = 0.9   # the nominal level the fit targets
+    calib_s_min: float = 0.5
+    calib_s_max: float = 8.0
+    calib_s_steps: int = 25           # log-spaced temperature grid
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -111,6 +152,9 @@ class _Sources:
 def _load_sources(want_labes: bool) -> _Sources:
     import pyarrow.parquet as pq
 
+    # F8 gate: refuse pre-repair manifest meta (coords would be misaligned
+    # with embedding rows; same contract as the training data layer).
+    _data.require_alignment_repair()
     gp = _data.gp_config
     cols = [
         "global_index",
@@ -253,6 +297,41 @@ def _knn(
         idx_out[s : s + q.shape[0]] = topi.cpu().numpy()
         sim_out[s : s + q.shape[0]] = topv.cpu().numpy()
     return idx_out, sim_out
+
+
+def _mask_excluded_neighbors(
+    nbr_sim: np.ndarray,      # (Q, k)
+    nbr_lv95: np.ndarray,     # (Q, k, 2)
+    query_lv95: np.ndarray,   # (Q, 2)
+    radius_m: float,
+) -> tuple[np.ndarray, np.ndarray]:
+    """-inf the similarity of neighbors within ``radius_m`` of the query's true location.
+
+    With a positive radius, a <=radius co-located twin of the query capture in
+    the ref bank cannot carry the conditional KDE — the gain then measures what
+    the embedding knows about where this KIND of place is (generalization),
+    not exact-spot recognition (2026-07-06 audit finding 1). Returns the masked
+    sims and a per-query "still has >=1 neighbor" validity mask.
+    """
+    if radius_m <= 0:
+        return nbr_sim, np.ones(nbr_sim.shape[0], dtype=bool)
+    d = np.linalg.norm(nbr_lv95 - query_lv95[:, None, :], axis=2)
+    keep = d >= radius_m
+    masked = np.where(keep, nbr_sim, -np.inf).astype(np.float32)
+    return masked, keep.any(axis=1)
+
+
+def _apply_prior_floor(cond: np.ndarray, prior: np.ndarray, eps: float) -> np.ndarray:
+    """log((1-eps) * p_cond + eps * p_prior), elementwise over queries.
+
+    The eps-mixture shrinkage toward the prior (see EvalConfig.prior_floor_eps):
+    bounds each query's conditional-minus-prior gain below at log(eps), leaves
+    positive gains nearly untouched (shrink <= |log(1-eps)|), and cannot make a
+    coverage-only field pass the gate (its gain stays ~0).
+    """
+    if eps <= 0:
+        return cond
+    return np.logaddexp(math.log1p(-eps) + cond, math.log(eps) + prior)
 
 
 # ---------------------------------------------------------------------------
@@ -433,13 +512,35 @@ def _evaluate_space(
         _l2norm(q_vec), _l2norm(ref_vec), cfg.k, device=cfg.device, q_chunk=cfg.q_chunk
     )
     nbr_lv95 = ref_lv95[nbr_idx]                 # (Q, k, 2)
-    top1_pos = nbr_idx[:, 0]                      # position into ref_idx
+
+    # Optional exclusion radius: co-located refs cannot carry the conditional
+    # KDE. Queries with every neighbor excluded are dropped from the metrics
+    # (counted below) — they carry no estimate, not a zero.
+    nbr_sim, valid_q = _mask_excluded_neighbors(
+        nbr_sim, nbr_lv95, q_lv95, cfg.exclude_radius_m
+    )
+    n_dropped = int((~valid_q).sum())
+    if n_dropped:
+        q_idx = q_idx[valid_q]
+        q_lv95 = q_lv95[valid_q]
+        nbr_idx = nbr_idx[valid_q]
+        nbr_sim = nbr_sim[valid_q]
+        nbr_lv95 = nbr_lv95[valid_q]
+
+    # Top-1 = highest-similarity NON-EXCLUDED neighbor (with radius 0 this is
+    # column 0, byte-identical to the pre-audit behavior).
+    top1_col = np.argmax(nbr_sim, axis=1)
+    top1_pos = nbr_idx[np.arange(len(nbr_idx)), top1_col]  # position into ref_idx
     top1_lv95 = ref_lv95[top1_pos]
     top1_g = ref_idx[top1_pos]
 
     cond = _conditional_logp(q_lv95, nbr_lv95, nbr_sim, cfg.bandwidth_m, cfg.knn_temperature)
     prior = _prior_logp(q_lv95, prior_lv95, cfg.bandwidth_m, device=cfg.device)
+    cond = _apply_prior_floor(cond, prior, cfg.prior_floor_eps)
     gain = cond - prior
+
+    # Tail forensics: how often is the retrieval a confident regional miss?
+    d_top1 = np.linalg.norm(q_lv95 - top1_lv95, axis=1)
 
     out = {
         "headline_conditional_minus_prior": {
@@ -447,9 +548,17 @@ def _evaluate_space(
             "mean_gain_bits": float(np.mean(gain) / LN2),
             "median_gain_nats": float(np.median(gain)),
             "frac_queries_positive_gain": float((gain > 0).mean()),
+            "gain_quantiles_nats": {
+                f"p{q:02d}": float(np.percentile(gain, q)) for q in (5, 25, 75, 95)
+            },
+            "frac_top1_neighbor_beyond_20km": float((d_top1 > 20_000.0).mean()),
             "mean_cond_logp": float(np.mean(cond)),
             "mean_prior_logp": float(np.mean(prior)),
             "bandwidth_m": cfg.bandwidth_m,
+            "exclude_radius_m": cfg.exclude_radius_m,
+            "prior_floor_eps": cfg.prior_floor_eps,
+            "n_queries_scored": int(len(q_idx)),
+            "n_queries_dropped_all_neighbors_excluded": n_dropped,
         },
         "spatial_neighbor_preservation": _neighbor_vs_random_distance(
             q_lv95, top1_lv95, ref_lv95, rng
@@ -468,10 +577,283 @@ def _evaluate_space(
 
 
 # ---------------------------------------------------------------------------
+# Post-hoc MDN density calibration (v2 retrain, DEFERRED_BACKLOG §B2 item 1)
+# ---------------------------------------------------------------------------
+# The trained density is overconfident: HPD coverage at nominal 90% sat at
+# ~0.69-0.70 across phases 4-6 (the single standing quantitative open item).
+# This is the POST-HOC half of the two-pronged fix: fit ONE scalar variance
+# temperature s (Sigma_k -> s^2 Sigma_k, i.e. scale_tril -> s * scale_tril, on
+# every component incl. the hedge) on held-out val queries, so that the HPD
+# coverage at the nominal target level hits its target. The mixture means,
+# weights and mode locations are untouched — only the spread is re-scaled, so
+# localization deliverables are invariant and only calibration moves.
+#
+# The per-query calibration quantity u (the HPD mass needed to cover the truth)
+# is estimated by Monte Carlo from the mixture itself: u = P_{x~q}(q(x) >=
+# q(truth)). eval_field_deliverables computes the same u by grid enumeration
+# normalized over the CH grid; the MC estimate includes off-grid mass (a
+# near-negligible difference for a field over Switzerland) and needs no grid,
+# which also makes it exactly testable on synthetic mixtures (--selftest).
+def _scale_mdn_variance(params, s: float):
+    """MDNParams with every component's covariance scaled by s^2 (tril by s)."""
+    from .model import MDNParams
+
+    return MDNParams(
+        logits=params.logits,
+        means=params.means,
+        scale_tril=params.scale_tril * float(s),
+    )
+
+
+@torch.no_grad()
+def _mc_hpd_mass(params, coords_normed: torch.Tensor, *, n_samples: int, seed: int) -> np.ndarray:
+    """Hard-indicator Monte-Carlo HPD mass at the truth, deterministic per seed."""
+    from .loss import mdn_hpd_mass_at_truth
+
+    gen_state = torch.random.get_rng_state()
+    try:
+        torch.manual_seed(seed)
+        u = mdn_hpd_mass_at_truth(
+            params, coords_normed, n_samples=n_samples, logp_temp=0.0
+        )
+    finally:
+        torch.random.set_rng_state(gen_state)
+    return u.cpu().numpy().astype(np.float64)
+
+
+def _coverage_stats(u: np.ndarray) -> dict:
+    us = np.sort(u)
+    ecdf_dev = float(np.mean(np.abs(us - (np.arange(1, len(us) + 1) / len(us)))))
+    return {
+        "coverage_at_nominal_50": float((u <= 0.5).mean()),
+        "coverage_at_nominal_80": float((u <= 0.8).mean()),
+        "coverage_at_nominal_90": float((u <= 0.9).mean()),
+        "mean_abs_ecdf_deviation": ecdf_dev,
+    }
+
+
+def fit_variance_temperature(
+    params,
+    coords_normed: torch.Tensor,
+    *,
+    target_level: float = 0.9,
+    s_min: float = 0.5,
+    s_max: float = 8.0,
+    s_steps: int = 25,
+    n_samples: int = 512,
+    seed: int = 0,
+) -> tuple[float, list[dict]]:
+    """Grid-fit the scalar variance temperature on (params, truths).
+
+    Chooses the s whose coverage at ``target_level`` is closest to the target;
+    ties broken by the smaller mean |ECDF deviation| (full-distribution
+    calibration). Returns ``(s_best, per-s table)``. Coverage@level is
+    monotone-increasing in s in practice (wider density => smaller u), so a
+    log-spaced grid brackets the crossing; s_steps=25 resolves it to ~10%.
+    """
+    if not (0.0 < target_level < 1.0):
+        raise ValueError(f"target_level must be in (0, 1), got {target_level}")
+    if not (0.0 < s_min < s_max):
+        raise ValueError(f"need 0 < s_min < s_max, got {s_min}, {s_max}")
+    table: list[dict] = []
+    grid = np.logspace(math.log10(s_min), math.log10(s_max), s_steps)
+    for s in grid:
+        u = _mc_hpd_mass(
+            _scale_mdn_variance(params, float(s)), coords_normed,
+            n_samples=n_samples, seed=seed,
+        )
+        st = _coverage_stats(u)
+        cov = float((u <= target_level).mean())
+        table.append({"s": float(s), f"coverage_at_{target_level:g}": cov, **st})
+    errs = np.array([abs(row[f"coverage_at_{target_level:g}"] - target_level) for row in table])
+    devs = np.array([row["mean_abs_ecdf_deviation"] for row in table])
+    # closest coverage; break near-ties (within half a query's worth) on ECDF dev
+    tol = 0.5 / max(coords_normed.shape[0], 1)
+    near = errs <= errs.min() + tol
+    cand = np.where(near)[0]
+    best = int(cand[np.argmin(devs[cand])])
+    return float(table[best]["s"]), table
+
+
+def run_density_calibration(cfg: EvalConfig) -> dict:
+    """Standalone post-hoc scaler: fit s on half the val queries, report the rest.
+
+    Loads the checkpoint's MDN, draws ``calib_n_query`` held-out val queries from
+    the leak-free spatial split, fits the variance temperature on the first half
+    and reports before/after coverage on the second (never the fit half — the
+    reported numbers are honest held-out calibration). Writes
+    ``<out>_calibration.json`` (incl. the fitted ``variance_temperature`` for
+    inference-side use) and ``<out>_calibration.md``.
+    """
+    from .inference import image_location_density, load_model_from_checkpoint
+    from .train import spatial_block_split
+
+    t0 = time.time()
+    print(f"[calibrate] config: {json.dumps(cfg.to_dict(), indent=2)}")
+    src = _load_sources(want_labes=False)
+    if cfg.split != "spatial_block":
+        raise ValueError(
+            "density calibration must run on the leak-free spatial_block split "
+            f"(got --split {cfg.split!r}); the burst split's co-located twins "
+            "would understate the miscalibration being fixed"
+        )
+    _train_idx, val_idx = spatial_block_split(
+        src.burst_keys, src.lv95_xy, cfg.val_fraction,
+        block_m=cfg.split_block_m, buffer_m=cfg.split_buffer_m, seed=cfg.seed,
+    )
+    rng = np.random.default_rng(cfg.seed)
+    q_idx = np.sort(rng.choice(val_idx, size=min(cfg.calib_n_query, len(val_idx)), replace=False))
+    # fit/report halves are disjoint by a random permutation of the queries
+    perm = rng.permutation(len(q_idx))
+    half = len(q_idx) // 2
+    fit_rows, rep_rows = perm[:half], perm[half:]
+    print(f"[calibrate] val queries: {len(q_idx):,} ({len(fit_rows):,} fit / "
+          f"{len(rep_rows):,} report)")
+
+    model, _spec, payload = load_model_from_checkpoint(cfg.ckpt, map_location=cfg.device)
+    if model.density_head is None:
+        raise RuntimeError(f"{cfg.ckpt} has no density head — nothing to calibrate")
+
+    q_raw = _gather_embeddings(src.embeddings, q_idx)
+    params = image_location_density(model, q_raw, batch_size=1024, device=cfg.device)
+    coords = torch.as_tensor(src.norm_xy[q_idx], dtype=torch.float32)
+
+    def _rows(params_all, rows):
+        from .model import MDNParams
+
+        r = torch.as_tensor(rows, dtype=torch.long)
+        return MDNParams(
+            logits=params_all.logits[r],
+            means=params_all.means[r],
+            scale_tril=params_all.scale_tril[r],
+        )
+
+    s_best, table = fit_variance_temperature(
+        _rows(params, fit_rows), coords[fit_rows],
+        target_level=cfg.calib_target_level,
+        s_min=cfg.calib_s_min, s_max=cfg.calib_s_max, s_steps=cfg.calib_s_steps,
+        n_samples=cfg.calib_n_samples, seed=cfg.seed,
+    )
+    rep_params = _rows(params, rep_rows)
+    rep_coords = coords[rep_rows]
+    before = _coverage_stats(_mc_hpd_mass(
+        rep_params, rep_coords, n_samples=cfg.calib_n_samples, seed=cfg.seed + 1))
+    after = _coverage_stats(_mc_hpd_mass(
+        _scale_mdn_variance(rep_params, s_best), rep_coords,
+        n_samples=cfg.calib_n_samples, seed=cfg.seed + 1))
+    # NLL cost of the widening (per-row exact density, normed measure).
+    from .loss import mdn_nll
+
+    nll_before = float(mdn_nll(rep_params, rep_coords).item())
+    nll_after = float(mdn_nll(_scale_mdn_variance(rep_params, s_best), rep_coords).item())
+
+    results = {
+        "config": cfg.to_dict(),
+        "checkpoint": cfg.ckpt,
+        "checkpoint_step": payload.get("step"),
+        "variance_temperature": s_best,
+        "target_level": cfg.calib_target_level,
+        "n_fit": int(len(fit_rows)),
+        "n_report": int(len(rep_rows)),
+        "report_before": {**before, "mean_nll_normed": nll_before},
+        "report_after": {**after, "mean_nll_normed": nll_after},
+        "fit_table": table,
+        "note": (
+            "u estimated by Monte-Carlo HPD from the mixture itself (off-grid mass "
+            "included); eval_field_deliverables' grid HPD is the CH-normalized twin. "
+            "Apply at inference as scale_tril *= variance_temperature."
+        ),
+        "elapsed_s": round(time.time() - t0, 1),
+    }
+    out = cfg.out + "_calibration"
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    with open(out + ".json", "w") as f:
+        json.dump(results, f, indent=2)
+    md = [
+        "# Post-hoc MDN variance-temperature calibration",
+        "",
+        f"- checkpoint: `{cfg.ckpt}` (step {results['checkpoint_step']})",
+        f"- fitted variance temperature s = **{s_best:.3f}** "
+        f"(target: coverage@{cfg.calib_target_level:g} = {cfg.calib_target_level:g}; "
+        f"{len(fit_rows):,} fit / {len(rep_rows):,} report queries, spatial split)",
+        "",
+        "| metric (report half) | before | after |",
+        "|---|---|---|",
+        f"| coverage@50% | {before['coverage_at_nominal_50']:.3f} | {after['coverage_at_nominal_50']:.3f} |",
+        f"| coverage@80% | {before['coverage_at_nominal_80']:.3f} | {after['coverage_at_nominal_80']:.3f} |",
+        f"| coverage@90% | {before['coverage_at_nominal_90']:.3f} | {after['coverage_at_nominal_90']:.3f} |",
+        f"| mean abs ECDF dev | {before['mean_abs_ecdf_deviation']:.3f} | {after['mean_abs_ecdf_deviation']:.3f} |",
+        f"| mean NLL (normed) | {nll_before:.3f} | {nll_after:.3f} |",
+        "",
+        "> Means / weights / modes are untouched (only Sigma is scaled): mode "
+        "localization is invariant, only the density's honesty about its own "
+        "uncertainty changes.",
+    ]
+    with open(out + ".md", "w") as f:
+        f.write("\n".join(md) + "\n")
+    print(f"[calibrate] s={s_best:.3f}  cov@90 {before['coverage_at_nominal_90']:.3f} "
+          f"-> {after['coverage_at_nominal_90']:.3f}  (wrote {out}.json/.md, "
+          f"{results['elapsed_s']}s)")
+    return results
+
+
+def selftest_calibration(device: str = "cpu") -> None:
+    """Known-answer smoke of the post-hoc scaler on a synthetic mixture.
+
+    Truths are drawn from a K-component 2-D mixture with scales sigma_true; the
+    'model' is handed the SAME mixture but 2x overconfident (scale_tril / 2).
+    A correct scaler must (a) read the overconfidence (cov@90 well below 0.9
+    before), (b) recover s ~ 2, (c) restore cov@90 ~ 0.9 after. Fails loudly.
+    CPU-only, seconds.
+    """
+    from .model import MDNParams
+
+    torch.manual_seed(0)
+    B, K = 600, 3
+    logits = torch.randn(B, K) * 0.5
+    means = (torch.rand(B, K, 2) - 0.5) * 1.0
+    sig = 0.02 + 0.06 * torch.rand(B, K)
+    tril_true = torch.zeros(B, K, 2, 2)
+    tril_true[..., 0, 0] = sig
+    tril_true[..., 1, 1] = sig
+    true_params = MDNParams(logits=logits, means=means, scale_tril=tril_true)
+    mix = torch.distributions.Categorical(logits=logits)
+    comp = torch.distributions.MultivariateNormal(loc=means, scale_tril=tril_true)
+    truths = torch.distributions.MixtureSameFamily(mix, comp).sample()  # (B, 2)
+
+    overconf = _scale_mdn_variance(true_params, 0.5)  # 2x too tight
+    before = _coverage_stats(_mc_hpd_mass(overconf, truths, n_samples=512, seed=1))
+    s_best, _table = fit_variance_temperature(
+        overconf, truths, target_level=0.9, s_min=0.5, s_max=8.0, s_steps=25,
+        n_samples=512, seed=1,
+    )
+    after = _coverage_stats(_mc_hpd_mass(
+        _scale_mdn_variance(overconf, s_best), truths, n_samples=512, seed=2))
+    print(f"[selftest] overconfident cov@90 = {before['coverage_at_nominal_90']:.3f} "
+          f"(expected << 0.9)")
+    print(f"[selftest] fitted s = {s_best:.3f} (expected ~2)")
+    print(f"[selftest] calibrated cov@90 = {after['coverage_at_nominal_90']:.3f} "
+          f"(expected ~0.9)")
+    assert before["coverage_at_nominal_90"] < 0.75, (
+        f"selftest: the 2x-overconfident mixture should read cov@90 << 0.9, got "
+        f"{before['coverage_at_nominal_90']:.3f}"
+    )
+    assert 1.5 <= s_best <= 3.0, (
+        f"selftest: fitted temperature {s_best:.3f} outside [1.5, 3.0] — the "
+        "scaler did not recover the injected 2x overconfidence"
+    )
+    assert abs(after["coverage_at_nominal_90"] - 0.9) <= 0.05, (
+        f"selftest: calibrated cov@90 {after['coverage_at_nominal_90']:.3f} not "
+        "within 0.05 of 0.9"
+    )
+    print("[selftest] density-calibration selftest PASSED")
+
+
+# ---------------------------------------------------------------------------
 # Driver
 # ---------------------------------------------------------------------------
 def run(cfg: EvalConfig) -> dict:
-    from .train import burst_aware_split
+    from .train import burst_aware_split, spatial_block_split
 
     t0 = time.time()
     print(f"[eval_field] config: {json.dumps(cfg.to_dict(), indent=2)}")
@@ -481,8 +863,19 @@ def run(cfg: EvalConfig) -> dict:
     print(f"[eval_field] loaded {n:,} rows in {time.time() - t0:.1f}s "
           f"(labes={'yes' if src.labes_path else 'no'}, stl={'yes' if src.stl is not None else 'no'})")
 
-    # Same burst-aware split as training so queries are genuinely held out.
-    train_idx, val_idx = burst_aware_split(src.burst_keys, cfg.val_fraction, seed=cfg.seed)
+    # Query/ref split mirrors training. "spatial_block" (default) is the
+    # leak-free split of record; "burst" reproduces the legacy reports.
+    if cfg.split == "spatial_block":
+        train_idx, val_idx = spatial_block_split(
+            src.burst_keys, src.lv95_xy, cfg.val_fraction,
+            block_m=cfg.split_block_m, buffer_m=cfg.split_buffer_m, seed=cfg.seed,
+        )
+    elif cfg.split == "burst":
+        print("[eval_field] WARNING: legacy 'burst' split — co-located captures "
+              "cross the split (audit finding 1); reproduction runs only")
+        train_idx, val_idx = burst_aware_split(src.burst_keys, cfg.val_fraction, seed=cfg.seed)
+    else:
+        raise ValueError(f"unknown split: {cfg.split!r}")
     rng = np.random.default_rng(cfg.seed)
     ref_idx = np.sort(rng.choice(train_idx, size=min(cfg.n_ref, len(train_idx)), replace=False))
     q_idx = np.sort(rng.choice(val_idx, size=min(cfg.n_query, len(val_idx)), replace=False))
@@ -534,6 +927,11 @@ def _write_reports(cfg: EvalConfig, results: dict) -> None:
     lines = ["# Section 6.3 field evaluation: landscape-driven vs coverage-driven", ""]
     lines.append(f"- rows={results['n_rows']:,}  ref={results['n_ref']:,}  query={results['n_query']:,}")
     lines.append(f"- bandwidth={cfg.bandwidth_m:.0f} m  k={cfg.k}  elapsed={results['elapsed_s']}s")
+    lines.append(
+        f"- split={cfg.split}  exclude_radius={cfg.exclude_radius_m:.0f} m"
+        f"  prior_floor_eps={cfg.prior_floor_eps:g}"
+        + ("  (legacy leaky split — reproduction only)" if cfg.split == "burst" else "")
+    )
     lines.append("")
     for space, r in results["spaces"].items():
         h = r["headline_conditional_minus_prior"]
@@ -575,7 +973,7 @@ def _write_reports(cfg: EvalConfig, results: dict) -> None:
 # ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
-def _parse_args() -> EvalConfig:
+def _parse_args() -> tuple[EvalConfig, bool]:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--ckpt", default=EvalConfig.ckpt)
     p.add_argument("--n-ref", type=int, default=EvalConfig.n_ref)
@@ -586,21 +984,64 @@ def _parse_args() -> EvalConfig:
     p.add_argument("--knn-temperature", type=float, default=EvalConfig.knn_temperature)
     p.add_argument("--space", choices=("raw", "joint", "both"), default=EvalConfig.space)
     p.add_argument("--val-fraction", type=float, default=EvalConfig.val_fraction)
+    p.add_argument("--split", choices=("spatial_block", "burst"), default=EvalConfig.split,
+                   help="'spatial_block' (default) = buffered leak-free holdout; "
+                        "'burst' reproduces the legacy (leaky) reports")
+    p.add_argument("--split-block-m", type=float, default=EvalConfig.split_block_m)
+    p.add_argument("--split-buffer-m", type=float, default=EvalConfig.split_buffer_m)
+    p.add_argument("--exclude-radius-m", type=float, default=EvalConfig.exclude_radius_m,
+                   help=">0 drops conditional-KDE neighbors within this many metres "
+                        "of the query's true location (no exact-spot recognition)")
+    p.add_argument("--prior-floor-eps", type=float, default=EvalConfig.prior_floor_eps,
+                   help=">0 shrinks the conditional KDE toward the prior, "
+                        "p^=(1-eps)*KDE+eps*prior — bounds the unbounded log-loss "
+                        "tail (confident regional misses) at log(eps)")
     p.add_argument("--seed", type=int, default=EvalConfig.seed)
     p.add_argument("--device", default=EvalConfig.device)
     p.add_argument("--labes-indicators", type=int, default=EvalConfig.labes_indicators)
     p.add_argument("--out", default=EvalConfig.out)
+    # Post-hoc MDN calibration mode (v2 retrain, §B2 item 1).
+    # `--fit-sigma-temp` is the B2-spec spelling; both set the same mode.
+    p.add_argument("--calibrate-density", "--fit-sigma-temp",
+                   dest="calibrate_density", action="store_true",
+                   help="run the standalone post-hoc variance-temperature scaler "
+                        "on the checkpoint's MDN instead of the kNN probe: fit s "
+                        "on half the val queries, report before/after cov@50/90 "
+                        "on the other half; writes <out>_calibration.json/.md")
+    p.add_argument("--selftest-calibration", action="store_true",
+                   help="known-answer smoke of the scaler on a synthetic 2x-"
+                        "overconfident mixture (CPU, seconds, no data touched)")
+    p.add_argument("--calib-n-query", type=int, default=EvalConfig.calib_n_query)
+    p.add_argument("--calib-n-samples", type=int, default=EvalConfig.calib_n_samples)
+    p.add_argument("--calib-target-level", type=float, default=EvalConfig.calib_target_level)
+    p.add_argument("--calib-s-min", type=float, default=EvalConfig.calib_s_min)
+    p.add_argument("--calib-s-max", type=float, default=EvalConfig.calib_s_max)
+    p.add_argument("--calib-s-steps", type=int, default=EvalConfig.calib_s_steps)
     a = p.parse_args()
     return EvalConfig(
         ckpt=a.ckpt, n_ref=a.n_ref, n_query=a.n_query, n_prior=a.n_prior, k=a.k,
         bandwidth_m=a.bandwidth_m, knn_temperature=a.knn_temperature, space=a.space,
-        val_fraction=a.val_fraction, seed=a.seed, device=a.device,
+        val_fraction=a.val_fraction, split=a.split, split_block_m=a.split_block_m,
+        split_buffer_m=a.split_buffer_m, exclude_radius_m=a.exclude_radius_m,
+        prior_floor_eps=a.prior_floor_eps,
+        seed=a.seed, device=a.device,
         labes_indicators=a.labes_indicators, out=a.out,
-    )
+        calibrate_density=a.calibrate_density,
+        calib_n_query=a.calib_n_query, calib_n_samples=a.calib_n_samples,
+        calib_target_level=a.calib_target_level, calib_s_min=a.calib_s_min,
+        calib_s_max=a.calib_s_max, calib_s_steps=a.calib_s_steps,
+    ), a.selftest_calibration
 
 
 def main() -> None:
-    run(_parse_args())
+    cfg, selftest = _parse_args()
+    if selftest:
+        selftest_calibration()
+        return
+    if cfg.calibrate_density:
+        run_density_calibration(cfg)
+        return
+    run(cfg)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,109 @@
+# Pre-registered candidate-signature criteria — v2 EDITION (Dataset-v2 rebuild,
+# variants 7b_v2 / aim_v2 / vjepa2_v2; see v2/PREREGISTRATION.md + v2/DECISIONS_2026-07-15.md).
+#
+# PROVENANCE: s14._assert_reference_consistency asserts, at runtime, that this
+# file's reference_configuration equals the pipeline's executed reference
+# (config.REF_K/REF_GRAPH/REF_RES/REF_SEED + the ACTIVE reduction tag). Under
+# *_v2 the tag check is EXACT per variant via tag_by_variant below — the v1
+# native-wildcard (any native* matches any native*) is a provenance hole and is
+# NOT honored for v2 runs. NOTE the deliberate tag collision: aim_v2 and 7b_v2
+# share the STRING "native4096" while the spaces are unrelated (autoregressive-
+# pixel @224 vs self-distillation @518); disambiguation is by VARIANT, never by
+# tag (config.py aim_v2 block).
+#
+# CALIBRATION STATUS: the numeric thresholds below are CLONED from the v1
+# edition as PROVISIONAL values. Per WSF_READINESS (B3 backlog / WP4) the v2
+# edition must be RECALIBRATED from the v2 M1 s13 null before any v2 candidate
+# list is quoted — including activating the two TBD gates (spatial_coherence_min,
+# geodata_purity_min) from that null's percentiles. THE TOOL:
+# graph_pipeline/calibrate_criteria_v2.py (run under LANDSCAPE_VARIANT=7b_v2
+# after phase-1 s13, before the phase-3 terminal s14 --require-gates) reads
+# s13's persisted null distributions (negative_control_null_distributions.parquet),
+# activates the two gates from the pre-registered percentiles (coherence p1
+# left tail / purity p99 right tail), rewrites THIS file in place (comments
+# preserved) and appends a machine-managed `calibration:` provenance block.
+# Recalibration is a dated entry in v2/PREREG_AMENDMENTS.md (drafted in
+# v2/PREREG_AMENDMENTS_DRAFTS.md; the tool prints the draft text); until then
+# s14 output is engineering-grade, not a scored result.
+#
+# CANONICAL = THE RAW NATIVE CLUSTERING (zero DR), unchanged from v1: candidate
+# signatures are confirmed by persistence of the RAW clustering across the
+# diagnostic baselines, the v2 backbone trio, AND the co-equal clustering
+# paradigms (Leiden, HDBSCAN, k-means, soft-mixture; s09/s09c/s07e/s07h) plus
+# the full-data topology/clusterability checks (s07g/s07i). AIM-7B is a
+# DELIBERATELY-WEAKER one-directional robustness control (PREREG_AMENDMENTS #4):
+# AIM recovering a community is falsifier-grade support only and must never be
+# cited as positive cross-backbone confirmation on its own.
+
+generation: v2
+calibration_status: PROVISIONAL_V1_VALUES_PENDING_V2_M1_S13_NULL
+
+reference_configuration:
+  # Per-variant EXACT reference tag (s14 raises if the active variant is absent
+  # or the active tag differs). Gates are SCORED on 7b_v2 (PREREGISTRATION §0);
+  # the other variants run the same reference config for the robustness layer.
+  tag_by_variant:
+    7b_v2: native4096
+    aim_v2: native4096      # same STRING as 7b_v2's — unrelated space; see header
+    vjepa2_v2: native1664
+  k: 100
+  graph_type: snn_jaccard
+  resolution: 1.0
+  seed: 0
+
+candidate_signature_thresholds:
+  # Per-cluster stability (mean best-match Jaccard across each perturbation axis).
+  # PROVISIONAL (v1 values) — recalibrate against the v2 M1 s13 null.
+  seed_stability_min: 0.70
+  k_stability_min: 0.60
+  graph_stability_min: 0.60
+  resolution_stability_min: 0.50
+
+  # Negative control: gate on the Benjamini-Hochberg FDR q-value (s13 emits
+  # negative_control_qvalue; s14 --require-gates REFUSES to fall back to raw p
+  # under *_v2). negative_control_p_max retained only for non-gated dev runs.
+  fdr_alpha: 0.05
+  negative_control_p_max: 0.01
+
+  # Spatial / geodata gates: TBD until calibrated from the v2 M1 s13 null —
+  # activating them from that null is part of the registered v2 recalibration
+  # (they were never activated in v1). While TBD they are reported as INACTIVE
+  # by s14 (not silently passed).
+  spatial_coherence_min: TBD
+  geodata_purity_min: TBD
+
+  # Chance-corrected STL alignment (s12b stl_enrichment). TBD/absent -> gate
+  # inactive (and inactive if s12b has not been run).
+  stl_log2_enrichment_min: TBD
+
+  # Nuisance control (s11b): exclude clusters that are capture artifacts. The
+  # gate is the boolean ``nuisance_confounded`` flag (always applied when s11b
+  # has run; REQUIRED under *_v2 via s14 --require-gates); these thresholds
+  # define that flag inside s11b. The v2 registered nuisance battery ADDS
+  # camera_type, crop_version, license and BINNED fov to the v1 fields
+  # (config.NUISANCE_FIELDS; s11b hard-fails under *_v2 if any registered
+  # column is missing from the manifest).
+  nuisance_confound_log2_enrichment_max: 1.0   # >=2x marginal AND
+  nuisance_confound_purity_max: 0.80           # >=80% one value -> confounded
+
+  # Cross-paradigm gate (s07h): REQUIRED under *_v2 (s14 --require-gates).
+  cross_paradigm_hdbscan_jaccard_min: 0.50     # density recovery: best-match Jaccard
+  cross_paradigm_hdbscan_noise_max: 0.50       #   AND <=50% of members are HDBSCAN noise
+  cross_paradigm_modal_responsibility_min: 0.50  # soft modal separation (vs gradient slice)
+
+# Cross-method persistence (s07e cross_method_consensus): reported alongside the
+# flag, not a hard gate. v2 REPORTING RULE: consensus axes are split per partner
+# variant (7b_v2<->vjepa2_v2 is the headline cross-paradigm comparison;
+# 7b_v2<->aim_v2 is the one-directional falsifier and is never pooled into a
+# blended cross-backbone score).
+cross_method_consensus_strong: 0.50
+
+scope_caveat: |
+  These criteria establish robustness conditional on the frozen SSL embeddings
+  (DINOv3-7B / AIM-7B / V-JEPA2 on the corrected v2 corpus). They do not
+  validate the embeddings against human perceptual structure (separate, gaze
+  tracking). All v2 candidate scoring is additionally subject to the G1-G7
+  provider-locking gates and the D15 decision layer (v2/PREREGISTRATION.md):
+  a HALT there supersedes any candidate list produced here. AIM-7B evidence is
+  one-directional (falsifier only). Numeric thresholds are PROVISIONAL until
+  the v2 M1 s13-null recalibration is logged.

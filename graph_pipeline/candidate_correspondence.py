@@ -25,6 +25,13 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config  # noqa: E402
+import interp_common  # noqa: E402
+
+# EXCLUDED from v2 (WSF §2): this script exists to correct a v1-specific F8
+# claim (7b vs vith16plus); vith16plus has no v2 counterpart.
+interp_common.refuse_v2(
+    "candidate_correspondence",
+    "a v1-only forensic correction (7b vs vith16plus; no vith16plus_v2 exists)")
 
 GP = os.path.dirname(os.path.abspath(__file__))
 OUT7, OUTV = os.path.join(GP, "outputs"), os.path.join(GP, "outputs_vith16plus")

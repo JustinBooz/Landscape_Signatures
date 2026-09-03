@@ -149,8 +149,8 @@ async def main():
     
     if not os.path.exists(coords_path):
         logger.error(f"Coordinates file not found at: baukultur_vpr/data/h3_coords_missing_ch.npy or missing_h3_coords.npy")
-        logger.info("Please ensure you symlink the baukultur_vpr folder from New Volume:")
-        logger.info("ln -s \"/media/jubooz/New Volume/landscape_signatures/baukultur_vpr\" ./baukultur_vpr")
+        logger.info("Please ensure you symlink the baukultur_vpr folder from DISK_1:")
+        logger.info("ln -s \"/media/jubooz/DISK_1/landscape_signatures/baukultur_vpr\" ./baukultur_vpr")
         sys.exit(1)
 
     missing_coords = np.load(coords_path)

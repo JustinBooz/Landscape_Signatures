@@ -28,41 +28,12 @@ def get_labels(pca_dim, k, graph_type, res, seed):
     return np.load(path)
 
 def compute_best_jaccard(ref_labels, pert_labels, ref_clusters):
-    """Compute best matching Jaccard for each cluster in ref_clusters against pert_labels."""
-    # Build dataframe of assignments
-    df = pd.DataFrame({'ref': ref_labels, 'pert': pert_labels})
-    
-    # Cross-tabulate intersection sizes
-    intersection = pd.crosstab(df['ref'], df['pert'])
-    
-    ref_sizes = df.groupby('ref').size()
-    pert_sizes = df.groupby('pert').size()
-    
-    jaccards = {}
-    for c_ref in ref_clusters:
-        if c_ref not in intersection.index:
-            jaccards[c_ref] = 0.0
-            continue
-            
-        # Get intersection row for this reference cluster
-        inter_row = intersection.loc[c_ref]
-        # Only check non-zero intersections
-        non_zero = inter_row[inter_row > 0]
-        
-        if len(non_zero) == 0:
-            jaccards[c_ref] = 0.0
-            continue
-            
-        best_j = 0.0
-        for c_pert, inter_size in non_zero.items():
-            union_size = ref_sizes[c_ref] + pert_sizes[c_pert] - inter_size
-            j_sim = inter_size / union_size
-            if j_sim > best_j:
-                best_j = j_sim
-        
-        jaccards[c_ref] = best_j
-        
-    return jaccards
+    """Best matching Jaccard per ref cluster. Delegates to the sparse-safe
+    audit primitive (numerically identical to the dense crosstab it replaces
+    — a dense K x K crosstab allocates 282 GiB at v2's fragment-heavy
+    K=194,577 and can never be materialized)."""
+    j = rigor.best_match_jaccard(ref_labels, pert_labels)
+    return {c: float(j.get(c, 0.0)) for c in ref_clusters}
 
 def run():
     logger.info("=" * 60)
@@ -125,20 +96,35 @@ def run():
         if l2 is not None:
             _accumulate(l2, res_scores, res_bd)
 
-    # Aggregate
+    # Aggregate. An axis with ZERO perturbation runs is UNMEASURED, not
+    # perfectly unstable: it must be NaN, never 0.0 (a silent 0.0 k_stability
+    # from missing k=50/200 graphs poisoned the overall confidence downstream —
+    # WSF_READINESS §2 core). The overall confidence averages only the MEASURED
+    # axes (nanmean); it is NaN iff no axis was measured at all.
+    missing_axes = [name for name, store in
+                    (("seed", seed_scores), ("k_value", k_scores),
+                     ("graph", graph_scores), ("resolution", res_scores))
+                    if not store[ref_clusters[0]]]
+    for name in missing_axes:
+        logger.warning(
+            f"AXIS '{name}' HAS ZERO PERTURBATION RUNS — emitting NaN (not 0.0) "
+            f"for its per-cluster stability; overall_cluster_confidence averages "
+            f"the measured axes only. Run the missing perturbation configs "
+            f"before treating confidence as complete.")
+
     records = []
     for c in ref_clusters:
-        s_seed = np.mean(seed_scores[c]) if seed_scores[c] else 0.0
-        s_k = np.mean(k_scores[c]) if k_scores[c] else 0.0
-        s_graph = np.mean(graph_scores[c]) if graph_scores[c] else 0.0
-        s_res = np.mean(res_scores[c]) if res_scores[c] else 0.0
-        overall = (s_seed + s_k + s_graph + s_res) / 4.0
+        s_seed = np.mean(seed_scores[c]) if seed_scores[c] else float('nan')
+        s_k = np.mean(k_scores[c]) if k_scores[c] else float('nan')
+        s_graph = np.mean(graph_scores[c]) if graph_scores[c] else float('nan')
+        s_res = np.mean(res_scores[c]) if res_scores[c] else float('nan')
+        overall = float(np.nanmean([s_seed, s_k, s_graph, s_res]))
 
-        b_seed = np.mean(seed_bd[c]) if seed_bd[c] else 0.0
-        b_k = np.mean(k_bd[c]) if k_bd[c] else 0.0
-        b_graph = np.mean(graph_bd[c]) if graph_bd[c] else 0.0
-        b_res = np.mean(res_bd[c]) if res_bd[c] else 0.0
-        overall_bd = (b_seed + b_k + b_graph + b_res) / 4.0
+        b_seed = np.mean(seed_bd[c]) if seed_bd[c] else float('nan')
+        b_k = np.mean(k_bd[c]) if k_bd[c] else float('nan')
+        b_graph = np.mean(graph_bd[c]) if graph_bd[c] else float('nan')
+        b_res = np.mean(res_bd[c]) if res_bd[c] else float('nan')
+        overall_bd = float(np.nanmean([b_seed, b_k, b_graph, b_res]))
 
         records.append({
             'cluster_id': c,

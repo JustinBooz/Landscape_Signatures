@@ -22,6 +22,92 @@ import config
 logger = config.setup_logging("s01_manifest")
 
 
+def _detect_source(fname):
+    """Map a .pt file name to (source_dataset, is_legacy).
+
+    Legacy stems ('dataset-unified-*', 'dataset-apple-recovery-*') keep the
+    exact v1 behavior so their image_ids stay byte-identical. v2-era stems
+    ('corrected-<source>-*', 'expansion-*') get their source token extracted
+    properly (audit V2-28) instead of collapsing to 'unknown'.
+    """
+    stem = fname[:-3] if fname.endswith('.pt') else fname
+    if stem.startswith('corrected-'):
+        toks = stem.split('-')
+        if len(toks) >= 2 and toks[1] and not toks[1].isdigit():
+            return f'corrected-{toks[1]}', False
+        return 'unknown', False
+    if stem.startswith('expansion-'):
+        toks = stem.split('-')
+        if len(toks) >= 2 and toks[1] and not toks[1].isdigit():
+            return f'expansion-{toks[1]}', False
+        return 'expansion', False
+    if 'apple-recovery' in fname:
+        return 'apple-recovery', True
+    if 'unified' in fname:
+        return 'unified', True
+    return 'unknown', False
+
+
+def _image_id(fname, source_dataset, is_legacy, file_index, row_idx):
+    """Stable per-row id. Legacy stems keep the v1 scheme byte-identical
+    (source_dataset + last dash token). Non-legacy stems use the FULL stem:
+    the last dash token alone collides across corrected-<source>-* files
+    (audit V2-28), the full stem is unique per file."""
+    stem = fname[:-3] if fname.endswith('.pt') else fname
+    if is_legacy:
+        parts = stem.split('-')
+        file_number = parts[-1] if parts else str(file_index)
+        return f"{source_dataset}_{file_number}_{row_idx:06d}"
+    return f"{stem}_{row_idx:06d}"
+
+
+def _check_v2_stems(pt_files):
+    """Hard-fail on v2-era stems (review C13): per the v2 register (V2-28 /
+    D16), v2 manifests are built by build_corrected_manifest.py — which carries
+    the image_uid/crop_version/resolve-status identity payload — NOT by s01.
+    s01 silently building a manifest over corrected-*/expansion-* .pts would
+    produce a lossy v2 manifest that the manifest-exists checkpoint then makes
+    sticky. S01_ALLOW_V2_STEMS=1 is the explicit escape hatch
+    (S01_ALLOW_UNKNOWN stays for genuinely unknown stems)."""
+    def _is_v2(stem):
+        return (stem.startswith(('corrected-', 'expansion-'))
+                or '__corrected-' in stem or '__expansion-' in stem)
+    v2 = [os.path.basename(p) for p in pt_files
+          if _is_v2(os.path.basename(p)[:-3] if p.endswith('.pt')
+                    else os.path.basename(p))]
+    if not v2:
+        return
+    if os.environ.get("S01_ALLOW_V2_STEMS", "") == "1":
+        logger.warning(f"S01_ALLOW_V2_STEMS=1: proceeding over {len(v2)} v2-era "
+                       f"stem(s) (e.g. {v2[0]}) — the resulting manifest will "
+                       f"LACK the v2 identity payload (image_uid/crop_version)")
+        return
+    raise RuntimeError(
+        f"s01: {len(v2)} .pt file(s) have v2-era stems (corrected-*/expansion-*, "
+        f"e.g. {v2[:3]}). v2 manifests must be built by build_corrected_manifest.py "
+        f"(register V2-28 / D16), not s01 — s01 would drop the image_uid/"
+        f"crop_version provenance chain. Set S01_ALLOW_V2_STEMS=1 to proceed "
+        f"anyway (explicitly lossy).")
+
+
+def _check_unknown_sources(pt_files):
+    """Hard-fail on unrecognized stems (V2-28) unless S01_ALLOW_UNKNOWN=1."""
+    unknown = [os.path.basename(p) for p in pt_files
+               if _detect_source(os.path.basename(p))[0] == 'unknown']
+    if not unknown:
+        return
+    if os.environ.get("S01_ALLOW_UNKNOWN", "") == "1":
+        logger.warning(f"S01_ALLOW_UNKNOWN=1: proceeding with {len(unknown)} "
+                       f"unrecognized stem(s) mapped to source_dataset='unknown' "
+                       f"(e.g. {unknown[0]})")
+        return
+    raise RuntimeError(
+        f"s01: {len(unknown)} .pt file(s) have unrecognized stems (e.g. "
+        f"{unknown[:3]}) and would get source_dataset='unknown' + collision-prone "
+        f"image_ids. Note: v2 manifests are built by build_corrected_manifest.py, "
+        f"not s01. Set S01_ALLOW_UNKNOWN=1 to proceed anyway.")
+
+
 def run():
     output_path = config.manifest_path()
     if os.path.exists(output_path):
@@ -32,6 +118,8 @@ def run():
 
     pt_files = sorted(glob.glob(os.path.join(config.PT_DIR, "*.pt")))
     logger.info(f"Found {len(pt_files)} .pt files in {config.PT_DIR}")
+    _check_v2_stems(pt_files)
+    _check_unknown_sources(pt_files)
 
     t0 = time.time()
 
@@ -65,17 +153,9 @@ def run():
         fname = fi['file_name']
         n = fi['n_rows']
 
-        # Determine source dataset
-        if 'apple-recovery' in fname:
-            source_dataset = 'apple-recovery'
-        elif 'unified' in fname:
-            source_dataset = 'unified'
-        else:
-            source_dataset = 'unknown'
-
-        # Extract file number from name
-        parts = fname.replace('.pt', '').split('-')
-        file_number = parts[-1] if parts else str(fi['file_index'])
+        # Determine source dataset (legacy stems byte-identical; v2 stems
+        # get proper source extraction + collision-safe ids — see V2-28)
+        source_dataset, is_legacy = _detect_source(fname)
 
         d = torch.load(pt_path, map_location='cpu', weights_only=False)
         embeddings = d['embeddings']  # bfloat16
@@ -93,7 +173,8 @@ def run():
             lv95_e = (ne + 1.0) / 2.0 * (config.MAX_EASTING - config.MIN_EASTING) + config.MIN_EASTING
             lv95_n = (nn + 1.0) / 2.0 * (config.MAX_NORTHING - config.MIN_NORTHING) + config.MIN_NORTHING
 
-            image_id = f"{source_dataset}_{file_number}_{row_idx:06d}"
+            image_id = _image_id(fname, source_dataset, is_legacy,
+                                 fi['file_index'], row_idx)
 
             records.append({
                 'image_id': image_id,

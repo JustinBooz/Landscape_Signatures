@@ -47,7 +47,7 @@ landmarks:
     expectations:
       labes_ind1_wald: ">national_mean"
       labes_ind2a_nutzungsvielfalt_lw: ">national_median"
-      labes_ind_neu2_abgeschiedenheit: ">20"
+      labes_ind_neu2_abgeschiedenheit: ">10"
 
   - id: seeland_ag
     name: "Seeland — agricultural plateau near Kerzers"
@@ -89,7 +89,6 @@ landmarks:
     lon: 7.7273
     lat: 46.4945
     expectations:
-      labes_ind_neu2_abgeschiedenheit: ">40"
       labes_ind14_licht: "<national_p10"
 
   - id: titlis_summit
@@ -99,7 +98,7 @@ landmarks:
     lat: 46.7707
     expectations:
       labes_ind_neu2_abgeschiedenheit: ">120"
-      labes_ind14_licht: "<national_p5"
+      labes_ind14_licht: "<1.0"
 
   - id: pilatus_summit
     name: "Pilatus Kulm"

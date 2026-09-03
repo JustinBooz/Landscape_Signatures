@@ -556,6 +556,16 @@ if __name__ == "__main__":
     elif args.from_raw:
         input_tag = f"native{config.EMBEDDING_DIM}"
     else:
+        if args.input_tag is None and config.VARIANT.endswith("_v2"):
+            # v2 GUARD (WSF_READINESS minors: s03b default-input foot-gun): the
+            # implicit default silently picks a PCA front-end for high-D
+            # backbones — under v2 (where PCA is a demoted diagnostic and may
+            # not even exist on disk) the input must be an explicit choice.
+            raise SystemExit(
+                f"s03b under LANDSCAPE_VARIANT={config.VARIANT!r} requires an "
+                f"explicit input: pass --input-tag, --from-raw, or "
+                f"--precomputed-knn (the defensible full-data raw route). The "
+                f"implicit default would silently select a PCA front-end.")
         input_tag = args.input_tag or _default_input()
     run(methods=methods, dims=args.dims, input_tag=input_tag,
         n_neighbors=args.n_neighbors, metric=args.metric, seed=args.seed,

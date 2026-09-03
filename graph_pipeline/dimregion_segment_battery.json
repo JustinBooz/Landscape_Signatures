@@ -1,0 +1,44 @@
+{
+  "certified": true,
+  "code_sha1": "97d09e7f698a2a42d11ed222f1deecfdf99cdcc3",
+  "date": "2026-08-13",
+  "battery": {
+    "step": {
+      "basins": 17,
+      "primary_regions": 2,
+      "purity": 0.9865,
+      "pass": true
+    },
+    "step_moderate": {
+      "basins": 10,
+      "primary_regions": 2,
+      "purity": 0.9874,
+      "pass": true
+    },
+    "ramp": {
+      "basins": 24,
+      "primary_regions": 1,
+      "pass": true
+    },
+    "constant": {
+      "basins": 16,
+      "primary_regions": 1,
+      "pass": true
+    },
+    "step_plus_ramp": {
+      "basins": 18,
+      "primary_regions": 2,
+      "boundary_cols": [
+        23,
+        24,
+        25
+      ],
+      "pass": true
+    }
+  },
+  "params": {
+    "noise_mult": 1.5,
+    "exceed_pct": 90.0,
+    "morph_sims": 200
+  }
+}

@@ -1,0 +1,966 @@
+# Registered acquisition manifest for the Rodewald-indicator proxy lane.
+#
+# Consumed by scripts/archive_ingestion/acquire_proxies.py.  One entry per dataset.
+# Source of record: v2/swiss_spatial_data_inventory.md (§2 rows, §3 coverage matrix,
+# §5 acquisition plan) and v2/indicator_derivation_plan.md (§1 image routes, §2 proxy-only).
+#
+# tier        1 = small/medium, high value, load-bearing -> DOWNLOAD NOW
+#             2 = very large national raster / point cloud -> RECORD + SIZE ONLY, never auto-fetched
+#             3 = not openly downloadable (Group B/C/D/E) -> RECORD ONLY, needs a request
+# size_class  tiny  <10 MB | small <100 MB | medium <2 GB | large <50 GB | huge >50 GB
+# labes_risk  clean | amber | red  (red is never listed here — red is excluded outright)
+# inventory   the row number in v2/swiss_spatial_data_inventory.md §2
+#
+# `source.kind` selects the fetch adapter:
+#   http               direct HTTPS file(s)
+#   stac               data.geo.admin.ch STAC  (collection -> item -> assets)
+#   ckan               CKAN package_show      (opendata.swiss, data.stadt-zuerich.ch, EnviDat)
+#   bfs_dam            BFS DAM asset search by title -> /master
+#   pxweb              BFS PX-Web cube bulk file
+#   ods                Opendatasoft Explore v2.1 export
+#   sparql             SPARQL endpoint, paged, JSON out
+#   geoadmin_identify  api3.geo.admin.ch MapServer identify, paged, JSON out
+#   none               nothing to fetch (tier 3 / deferred record)
+
+version: 1
+generated: "2026-08-04"
+project_contact: justinbooz@gmail.com
+
+defaults:
+  user_agent: "swiss-landscape-signatures-research/1.0 (+https://github.com/ ; justinbooz@gmail.com) python-requests"
+  min_interval_s: 1.0
+  timeout_s: 120
+  retries: 3
+
+datasets:
+
+  # ---------------------------------------------------------------- TIER 1 ----
+  # national registers and statistics (the ID_22/23/24/25/28/29 spine)
+
+  - id: gwr_regbl_bulk
+    name: GWR / RegBL — Federal Register of Buildings & Dwellings, national bulk export
+    inventory: 2
+    indicators: [ID_01, ID_06, ID_18, ID_19, ID_21, ID_25, ID_29]
+    tier: 1
+    size_class: medium
+    size_estimate_bytes: 944992499
+    license: "Open data, no registration (BFS / public.madd.bfs.admin.ch). Free reuse, attribution BFS."
+    labes_risk: clean
+    note: "Refreshed daily; `gstat` status codes take ID_29 from commune to ~10 m."
+    source:
+      kind: http
+      urls:
+        - url: https://public.madd.bfs.admin.ch/ch.zip
+          filename: gwr_regbl_ch.zip
+
+  - id: statpop_hectare
+    name: STATPOP — population & households, hectare geodata (incl. residence duration / prior residence)
+    inventory: 163
+    indicators: [ID_22, ID_23, ID_24]
+    tier: 1
+    size_class: medium
+    license: "BFS GEOSTAT open download. Absolute values 1–3 are clustered to '3'; unclustered hectare data only under a data-protection agreement."
+    labes_risk: clean
+    note: "Closes ID_22 (Anwesenheitsdauer in der Gemeinde, Wohnort vor einem Jahr). The geo.admin STAC CSV carries inhabitant counts ONLY — the full variable set is this DAM bulk."
+    source:
+      kind: bfs_dam
+      title: STATPOP
+      match: "Geodaten\\s+\\d{4}"
+      pick: newest
+      filename: statpop_geodaten_latest.zip
+
+  - id: statent_hectare
+    name: STATENT — structural business statistics, hectare geodata (NOGA employment / establishments)
+    inventory: 165
+    indicators: [ID_24, ID_25, ID_28]
+    tier: 1
+    size_class: medium
+    license: "BFS GEOSTAT open download. Values 1–4 clustered to '4'; unclustered on justified request under a data-protection agreement."
+    labes_risk: clean
+    note: "794 NOGA activities -> Simpson index per hectare for ID_25."
+    source:
+      kind: bfs_dam
+      title: STATENT
+      match: "Besch.ftigte und Arbeitsst.tten:\\s*Geodaten"
+      pick: newest
+      filename: statent_geodaten_latest.zip
+
+  - id: bfs_erreichbarkeit
+    name: BFS "Dienstleistungen für die Bevölkerung – Erreichbarkeit" (35 service categories per inhabited hectare)
+    inventory: 170
+    indicators: [ID_28, ID_24, ID_25]
+    tier: 1
+    size_class: medium
+    license: "BFS GEOSTAT open download (opendata.swiss OPEN)."
+    labes_risk: clean
+    note: "Ready-made national ID_28; inputs are STATENT + ARE + swissTLM3D only."
+    source:
+      kind: stac
+      collection: ch.bfs.erreichbarkeit
+      item: latest
+      asset_patterns: ["\\.csv$", "\\.gpkg$", "^erreichbarkeit\\.zip$"]
+
+  - id: bfs_erreichbarkeit_2018
+    name: BFS Erreichbarkeit — 2018 edition (back-series for change)
+    inventory: 170
+    indicators: [ID_28]
+    tier: 1
+    size_class: small
+    license: "BFS GEOSTAT open download."
+    labes_risk: clean
+    source:
+      kind: bfs_dam
+      title: Erreichbarkeit
+      match: "Erreichbarkeit: Geodaten 2018 \\(CSV\\)"
+      pick: newest
+      filename: bfs_erreichbarkeit_2018.zip
+
+  - id: bfs_bildungsstand_hectare
+    name: Bildungsstand (educational attainment) — hectare / USPAT / commune
+    inventory: 169
+    indicators: [ID_23]
+    tier: 1
+    size_class: small
+    license: "BFS GEOSTAT open download (swisstopo BGDI distribution)."
+    labes_risk: clean
+    note: "The open ladder for ID_23 while the Swiss-SEP request (Group C) is pending."
+    source:
+      kind: stac
+      collection: ch.bfs.bildungsstand
+      item: latest
+      asset_patterns: ["_ha_2056\\.csv$", "_uspat_2056\\.csv$", "_gmde_2056\\.csv$"]
+
+  - id: bfs_uspat_units
+    name: USPAT / USPAT2 — basic spatial statistical units (sub-communal, merger-stable)
+    inventory: 175
+    indicators: []
+    tier: 1
+    size_class: tiny
+    license: "BFS open download."
+    labes_risk: clean
+    note: "Unit-of-analysis geometry, not a proxy: finer than commune and stable across commune mergers."
+    source:
+      kind: ckan
+      base: https://opendata.swiss
+      package: raumbezogene-statistische-grundeinheiten-uspat-geodaten-geopackage
+      resource_patterns: ["dam-api\\.bfs\\.admin\\.ch"]
+
+  - id: bfs_gemeindegrenzen
+    name: Generalisierte Gemeindegrenzen — commune / district / canton geometry
+    inventory: 203
+    indicators: [ID_18, ID_30]
+    tier: 1
+    size_class: tiny
+    license: "BFS open download."
+    labes_risk: clean
+    note: "Join geometry for every commune-level proxy (turnout, Swissvotes, language shares)."
+    source:
+      kind: ckan
+      base: https://opendata.swiss
+      package: generalisierte-gemeindegrenzen-geodaten2
+      resource_patterns: ["dam-api\\.bfs\\.admin\\.ch"]
+
+  # ---- named-object / heritage layers (ID_13, ID_16, ID_18, ID_20, ID_21) ----
+
+  - id: swissnames3d
+    name: swissNAMES3D — ~490,000 named objects (points / lines / polygons) with type and name language
+    inventory: 14
+    indicators: [ID_13, ID_16, ID_18, ID_21, ID_03]
+    tier: 1
+    size_class: medium
+    license: "swisstopo OGD — free use with source attribution. (STAC `license` field reads 'proprietary'; the product page states free OGD.)"
+    labes_risk: clean
+    note: "Off-the-shelf Lynchian landmark field; the computed type-profile rarity route for ID_05/ID_16."
+    source:
+      kind: stac
+      collection: ch.swisstopo.swissnames3d
+      item: latest
+      asset_patterns: ["\\.shp\\.zip$", "\\.csv\\.zip$"]
+
+  - id: kgs_inventar
+    name: KGS — Kulturgüterschutzinventar, A-objects (national significance)
+    inventory: 16
+    indicators: [ID_20, ID_18, ID_05]
+    tier: 1
+    size_class: tiny
+    license: "Open via geo.admin / opendata.swiss (BABS). B-objects are held by cantons — Group C."
+    labes_risk: clean
+    note: "BABS civil-protection lineage, NOT BAFU landscape policy -> clean, unlike ISOS."
+    source:
+      kind: stac
+      collection: ch.babs.kulturgueter
+      item: latest
+      asset_patterns: ["\\.xtf\\.zip$"]
+
+  - id: ivs_nat
+    name: IVS — Inventar historischer Verkehrswege, national significance
+    inventory: 17
+    indicators: [ID_20, ID_21, ID_27]
+    tier: 1
+    size_class: small
+    license: "Open download via BGDI (ASTRA / ViaStoria)."
+    labes_risk: clean
+    source:
+      kind: stac
+      collection: ch.astra.ivs-nat
+      item: latest
+      asset_patterns: ["\\.xtf\\.zip$", "\\.mdb\\.zip$"]
+
+  - id: ivs_reg_loc
+    name: IVS — regional and local significance (much denser than the national set)
+    inventory: 18
+    indicators: [ID_20, ID_21, ID_27]
+    tier: 1
+    size_class: small
+    license: "Open download via BGDI (ASTRA / cantons)."
+    labes_risk: clean
+    source:
+      kind: stac
+      collection: ch.astra.ivs-reg_loc
+      item: latest
+      asset_patterns: ["\\.xtf\\.zip$", "\\.mdb\\.zip$"]
+
+  # ---- governance / participation (ID_30, ID_31) ----
+
+  - id: bfs_referendum_commune
+    name: Volksabstimmungen — results at commune level since 1960 (PX cube px-x-1703030000_101)
+    inventory: 192
+    indicators: [ID_30]
+    tier: 1
+    size_class: small
+    size_estimate_bytes: 52597777
+    license: "BFS open data (PX-Web), free reuse with attribution."
+    labes_risk: clean
+    note: "Eligible voters, turnout and yes-share per proposal per commune — the cleanest ID_30 spine."
+    source:
+      kind: pxweb
+      cube: px-x-1703030000_101
+      filename: volksabstimmungen_gemeinde_seit1960.px
+
+  - id: swissvotes
+    name: Swissvotes — every federal ballot 1848→ with commune-level results and per-proposal metadata
+    inventory: 193
+    indicators: [ID_30, ID_18, ID_31]
+    tier: 1
+    size_class: tiny
+    license: "Open download (Année Politique Suisse, Universität Bern). Citation required."
+    labes_risk: clean
+    source:
+      kind: http
+      urls:
+        - url: https://swissvotes.ch/page/dataset/swissvotes_dataset.csv
+          filename: swissvotes_dataset.csv
+        - url: https://swissvotes.ch/page/dataset/swissvotes_dataset.xlsx
+          filename: swissvotes_dataset.xlsx
+        - url: https://swissvotes.ch/page/dataset/codebook-de.pdf
+          filename: swissvotes_codebook_de.pdf
+
+  - id: zh_abstimmungen_seit1933
+    name: Abstimmungsresultate Stadt Zürich seit 1933 (Wahlkreis-level, sub-communal)
+    inventory: 183
+    indicators: [ID_30]
+    tier: 1
+    size_class: tiny
+    license: "Open data Stadt Zürich, CC0."
+    labes_risk: clean
+    note: "Fine test for whether within-commune turnout variation is large enough to matter."
+    source:
+      kind: ckan
+      base: https://data.stadt-zuerich.ch
+      package: politik_abstimmungen_seit1933
+      resource_patterns: ["\\.csv$"]
+
+  - id: oereb_access_points
+    name: ÖREB-Kataster — per-commune availability and the responsible data-office access point (name, address, service URL)
+    inventory: 4
+    indicators: [ID_31, ID_29, ID_25]
+    tier: 1
+    size_class: tiny
+    license: "geo.admin.ch open data (swisstopo / cadastre.ch layer ch.swisstopo-vd.stand-oerebkataster)."
+    labes_risk: amber
+    note: "AMBER wherever the restriction read out is zoning-based (LABES neu_20 upstream). This is the ACCESS-POINT directory, not the parcel extracts: bulk ÖREB vector varies by canton and the per-parcel extract is an M2M call per parcel."
+    source:
+      kind: geoadmin_identify
+      layer: ch.swisstopo-vd.stand-oerebkataster
+      bbox: [2485000, 1075000, 2834000, 1296000]
+      page_size: 200
+      filename: oereb_access_points.json
+
+  - id: geodienste_service_matrix
+    name: geodienste.ch — harmonised cantonal service/access matrix (AV, Nutzungsplanung, LWB, …)
+    inventory: 1
+    indicators: [ID_31, ID_27, ID_06, ID_29]
+    tier: 1
+    size_class: small
+    license: "Open metadata (KGK-CGC). The underlying AV/NPL bulk files are per-canton: 20 cantons free, 6 require Freigabe (JU, LU, NE, NW, OW, VD)."
+    labes_risk: clean
+    note: "AV parcel bulk is NOT a single URL — geodienste issues per-canton download packages. This entry acquires the machine-readable access matrix so the per-canton fetch can be driven from data instead of guesswork; the AV bulk itself is recorded as av_parcels_bulk (tier 3)."
+    source:
+      kind: http
+      urls:
+        - url: https://www.geodienste.ch/info/services.json
+          filename: geodienste_services.json
+
+  # ---- OSM + global open POI (ID_02, ID_04, ID_11, ID_14, ID_24-28) ----
+
+  - id: osm_switzerland
+    name: OpenStreetMap Switzerland full extract (Geofabrik)
+    inventory: 19
+    indicators: [ID_02, ID_04, ID_11, ID_12, ID_13, ID_14, ID_15, ID_19, ID_24, ID_25, ID_26, ID_27, ID_28]
+    tier: 1
+    size_class: medium
+    size_estimate_bytes: 541000000
+    license: "ODbL 1.0 (share-alike). Derived databases must be released under ODbL."
+    labes_risk: clean
+    note: "Construct overlap with LABES ind35 for the footpath layers — usable, declare the overlap. Contributor-biased: rural sparsity is 'not mapped', not 'not there' (ID_14/ID_15 completeness function must be estimated against the Zürich cadastres)."
+    source:
+      kind: http
+      urls:
+        - url: https://download.geofabrik.de/europe/switzerland-latest.osm.pbf
+          filename: switzerland-latest.osm.pbf
+
+  # ---- Zurich object cadastres (ID_14, ID_15, ID_26, ID_04, ID_07) ----
+
+  - id: zh_sitzbankkataster
+    name: Sitzbankkataster Zürich — every public bench with model type
+    inventory: 54
+    indicators: [ID_15, ID_26, ID_14, ID_24]
+    tier: 1
+    size_class: tiny
+    license: "Open Data Stadt Zürich, CC0."
+    labes_risk: clean
+    note: "The only physical measurement of the Gehl-derived appropriation construct in the country (with GE and Lausanne)."
+    source:
+      kind: wfs
+      base: https://www.ogd.stadt-zuerich.ch/wfs/geoportal/Sitzbankkataster_OGD
+      typenames: [bankstandorte_ogd]
+
+  - id: zh_oeffentliche_beleuchtung
+    name: Öffentliche Beleuchtung Zürich — every luminaire with type and orientation angle
+    inventory: 55
+    indicators: [ID_14, ID_09, ID_08]
+    tier: 1
+    size_class: tiny
+    license: "Open Data Stadt Zürich, CC0. Weekly update."
+    labes_risk: clean
+    note: "Conceptual overlap only with the LABES VIIRS night-light indicator — fixture geometry vs satellite radiance is a different measurement."
+    source:
+      kind: wfs
+      base: https://www.ogd.stadt-zuerich.ch/wfs/geoportal/Oeffentliche_Beleuchtung_der_Stadt_Zuerich
+      typenames: [ewz_brennstelle_p]
+
+  - id: zh_baumhoehen_chm_2022
+    name: Baumhöhen 2022 Zürich — 50 cm LiDAR canopy height model
+    inventory: 116
+    indicators: [ID_04, ID_07, ID_02, ID_06, ID_21]
+    tier: 3
+    size_class: medium
+    license: "Open Data Stadt Zürich, CC0."
+    labes_risk: clean
+    access_group: A_portal_defect
+    note: "Structurally independent of the LABES NDVI greening indicators (LiDAR height vs spectral index). The urban-canopy validator for the national VHM."
+    blocked_reason: "PORTAL DEFECT, verified 2026-08-04: the GeoTIFF download URL published in the CKAN metadata (www.stadt-zuerich.ch/geodaten/download/Baumhoehen_2022__CHM_aus_Lidar_?format=10010) returns the geoportal's JavaScript application shell — a 27 KB HTML page served with HTTP 200 — not the raster. The same defect affects every www.stadt-zuerich.ch/geodaten/download/ URL. For the VECTOR layers the WFS endpoint is the working substitute (used here); for this RASTER there is no WFS and no WCS (checked: /wcs/geoportal/... returns 404), only WMS/WMTS."
+    next_action: "Request the GeoTIFF directly from GIS Stadt Zürich, or accept the WMS/WMTS tiles. Do NOT re-derive a height model from map tiles."
+    source: {kind: none}
+
+  - id: zh_gruenflaechen
+    name: Grünflächen Zürich — green-space polygons
+    inventory: 58
+    indicators: [ID_04, ID_28, ID_26]
+    tier: 1
+    size_class: tiny
+    license: "Open Data Stadt Zürich, CC0."
+    labes_risk: clean
+    source:
+      kind: wfs
+      base: https://www.ogd.stadt-zuerich.ch/wfs/geoportal/Gruenflaechen
+      typenames: [gruenflaechen]
+
+  - id: zh_baumkataster
+    name: Baumkataster Stadt Zürich — individual tree points (<1 cm–30 cm accuracy)
+    inventory: 49
+    indicators: [ID_04, ID_09, ID_26, ID_07]
+    tier: 1
+    size_class: tiny
+    license: "Open Data Stadt Zürich, CC0."
+    labes_risk: clean
+    source:
+      kind: wfs
+      base: https://www.ogd.stadt-zuerich.ch/wfs/geoportal/Baumkataster
+      typenames: [baumkataster_baumstandorte, baumkataster_kronendurchmesser]
+
+  - id: zh_bauminventar
+    name: Bauminventar Zürich — tree points + 3D crown model
+    inventory: 50
+    indicators: [ID_04, ID_07, ID_02]
+    tier: 1
+    size_class: small
+    license: "Open Data Stadt Zürich, CC0."
+    labes_risk: clean
+    source:
+      kind: wfs
+      base: https://www.ogd.stadt-zuerich.ch/wfs/geoportal/Bauminventar
+      typenames: [bauminventar, bauminventar_3d]
+
+  - id: zh_spielplaetze
+    name: POI öffentliche Spielplätze Zürich
+    inventory: 57
+    indicators: [ID_26, ID_28, ID_24]
+    tier: 1
+    size_class: tiny
+    license: "Open Data Stadt Zürich, CC0."
+    labes_risk: clean
+    source:
+      kind: wfs
+      base: https://www.ogd.stadt-zuerich.ch/wfs/geoportal/POI_oeffentliche_Spielplaetze
+      typenames: [poi_spielplatz_view, poi_spielplatz_att]
+
+  - id: zh_bevoelkerungsbefragung
+    name: Bevölkerungsbefragung Stadt Zürich — 200+ attributes, Stadtquartier level, 1999–2025
+    inventory: 185
+    indicators: [ID_10, ID_14, ID_22, ID_24, ID_25, ID_28, ID_30]
+    tier: 1
+    size_class: tiny
+    license: "Open Data Stadt Zürich, CC0 — fully open, no request procedure."
+    labes_risk: clean
+    note: "LOAD-BEARING. Every national landscape-perception survey is RED (LABES/OPS, Kienast 2020, WSL characteristic landscapes), so this is the only open, repeated Swiss human-rating series available for ID_10 / ID_14. City-only — report as an urban finding."
+    source:
+      kind: ckan
+      base: https://data.stadt-zuerich.ch
+      package: prd_stez_bevoelkerungsbefragungen_seit2019_od4732
+      resource_patterns: ["\\.csv$", "fragebogen_bvb_2025\\.pdf$"]
+
+  # ---- Geneva SITG equivalents (ID_04, ID_15, ID_21, ID_27, ID_29) ----
+
+  - id: ge_arbres_isoles
+    name: Inventaire cantonal des arbres isolés GE — every non-forest tree, 29 attributes, 1976→ weekly
+    inventory: 74
+    indicators: [ID_04, ID_07, ID_02, ID_21, ID_10]
+    tier: 1
+    size_class: tiny
+    license: "SITG accès libre (federal diffusion level A)."
+    labes_risk: clean
+    note: "The only source that can calibrate what the national VHM/Habitat raster is actually seeing (planted vs self-seeded)."
+    source:
+      kind: http
+      urls:
+        - url: https://ge.ch/sitg/geodata/SITG/OPENDATA/SIPV_ICA_ARBRE_ISOLE-SHP.zip
+          filename: SIPV_ICA_ARBRE_ISOLE-SHP.zip
+
+  - id: ge_mobilier_urbain
+    name: Mobilier urbain GE — benches, shelters, bins, barriers
+    inventory: 75
+    indicators: [ID_15, ID_26, ID_14]
+    tier: 1
+    size_class: tiny
+    license: "SITG accès libre."
+    labes_risk: clean
+    note: "Inventory URL points at the OTC marquage/mobilier layer; the open bulk file is OTC_MARQUAGE_REG_MOBILIER."
+    source:
+      kind: http
+      urls:
+        - url: https://ge.ch/sitg/geodata/SITG/OPENDATA/OTC_MARQUAGE_REG_MOBILIER-SHP.zip
+          filename: OTC_MARQUAGE_REG_MOBILIER-SHP.zip
+
+  - id: ge_cad_batiment_histo
+    name: Historique des bâtiments GE (CAD_BATIMENT_HISTO) — every building change since Dec 2003
+    inventory: 77
+    indicators: [ID_21, ID_29]
+    tier: 1
+    size_class: tiny
+    license: "SITG accès libre."
+    labes_risk: clean
+    note: "The completeness check on GWR's demolition field, which is its known weakness."
+    source:
+      kind: http
+      urls:
+        - url: https://ge.ch/sitg/geodata/SITG/OPENDATA/CAD_BATIMENT_HISTO-SHP.zip
+          filename: CAD_BATIMENT_HISTO-SHP.zip
+
+  - id: ge_cad_bati_projet
+    name: Bâtiments projetés GE (CAD_BATI_PROJET) — planned / permitted but unbuilt
+    inventory: 78
+    indicators: [ID_29, ID_21]
+    tier: 1
+    size_class: tiny
+    license: "SITG accès libre."
+    labes_risk: clean
+    source:
+      kind: http
+      urls:
+        - url: https://ge.ch/sitg/geodata/SITG/OPENDATA/CAD_BATI_PROJET-SHP.zip
+          filename: CAD_BATI_PROJET-SHP.zip
+
+  - id: ge_cad_batiment_horsol
+    name: Bâtiments hors-sol GE (CAD_BATIMENT_HORSOL) — building polygons with construction period
+    inventory: 76
+    indicators: [ID_21, ID_20, ID_06]
+    tier: 1
+    size_class: tiny
+    license: "SITG accès libre."
+    labes_risk: clean
+    source:
+      kind: http
+      urls:
+        - url: https://ge.ch/sitg/geodata/SITG/OPENDATA/CAD_BATIMENT_HORSOL-SHP.zip
+          filename: CAD_BATIMENT_HORSOL-SHP.zip
+
+  - id: ge_gmo_carrefour
+    name: Graphe de la mobilité GE — junctions (GMO_CARREFOUR)
+    inventory: 80
+    indicators: [ID_27, ID_28]
+    tier: 1
+    size_class: tiny
+    license: "SITG accès libre."
+    labes_risk: clean
+    note: "Explicit node degree for a formal permeability metric (ID_27)."
+    source:
+      kind: http
+      urls:
+        - url: https://ge.ch/sitg/geodata/SITG/OPENDATA/GMO_CARREFOUR-SHP.zip
+          filename: GMO_CARREFOUR-SHP.zip
+
+  # ---- Wikidata / attention proxies (ID_05, ID_11, ID_16, ID_18, ID_20) ----
+
+  - id: wikidata_ch_geo_entities
+    name: Wikidata Swiss geo-entities — every item with country=Switzerland and a coordinate
+    inventory: 31
+    indicators: [ID_05, ID_11, ID_16, ID_18, ID_20]
+    tier: 1
+    size_class: small
+    license: "CC0 (Wikidata)."
+    labes_risk: clean
+    note: "Also the join key to Wikipedia pageviews (ID_11) via the sitelink — see wikipedia_pageviews (tier 3, API harvest)."
+    source:
+      kind: sparql
+      endpoint: https://query.wikidata.org/sparql
+      page_size: 10000
+      max_pages: 20
+      timeout_s: 200
+      # WDQS returns 502/504 for a single wide query over these ~75k entities (OPTIONAL joins and
+      # the label service are what blow the time budget). Three narrow queries return in seconds
+      # each and join on ?item afterwards.
+      queries:
+        - name: entities
+          query: |
+            SELECT ?item ?coord WHERE { ?item wdt:P17 wd:Q39 ; wdt:P625 ?coord }
+            ORDER BY ?item
+        - name: types
+          query: |
+            SELECT ?item ?type WHERE { ?item wdt:P17 wd:Q39 ; wdt:P625 ?coord ; wdt:P31 ?type }
+            ORDER BY ?item
+        - name: dewiki_sitelinks
+          query: |
+            SELECT ?item ?article WHERE {
+              ?item wdt:P17 wd:Q39 ; wdt:P625 ?coord .
+              ?article schema:about ?item ; schema:isPartOf <https://de.wikipedia.org/> .
+            }
+            ORDER BY ?item
+
+  # ---- Basel measured sound: the clean falsifier for every modelled-noise result ----
+
+  - id: bs_schallpegel_measured
+    name: Smart Climate Schallpegelmessungen BS (100087) — MEASURED hourly Leq
+    inventory: 141
+    indicators: [ID_09, ID_14]
+    tier: 1
+    size_class: small
+    license: "Open data Kanton Basel-Stadt (data.bs.ch), free reuse with attribution."
+    labes_risk: clean
+    note: "The ONLY physical sound measurement in the survey — fully independent of the sonBASE/sonROAD modelled lineage. Use it to falsify every modelled-noise result."
+    source:
+      kind: ods
+      base: https://data.bs.ch
+      dataset: "100087"
+      formats: [csv]
+
+  # ---------------------------------------------------------------- TIER 2 ----
+  # RECORD + SIZE ONLY. Never fetched by the runner; disk is the binding constraint.
+
+  - id: swissalti3d_05m
+    name: swissALTI3D — 0.5 m bare-earth DTM, national
+    inventory: 112
+    indicators: [ID_03, ID_07, ID_06]
+    tier: 2
+    size_class: huge
+    license: "swisstopo OGD, free."
+    labes_risk: clean
+    note: "The repo already holds the tile-URL list geodata/ch.swisstopo.swissalti3d-IpCuIEGd.csv (43,649 tiles, 2 m level) and dem_cache/ is EMPTY. Recommended: take the 2 m level nationally, or clip 0.5 m to a buffer around the corpus frames."
+    sizing:
+      kind: stac_sample
+      collection: ch.swisstopo.swissalti3d
+      asset_patterns: ["_0\\.5_2056_5728\\.tif$"]
+      n_sample: 12
+      tile_count: 43649
+      tile_count_source: "geodata/ch.swisstopo.swissalti3d-IpCuIEGd.csv line count"
+
+  - id: swissalti3d_2m
+    name: swissALTI3D — 2 m DTM, national (the affordable level of the same product)
+    inventory: 112
+    indicators: [ID_03, ID_07, ID_06]
+    tier: 2
+    size_class: large
+    license: "swisstopo OGD, free."
+    labes_risk: clean
+    note: "Same product, 16x fewer bytes per tile. 2 m is already far below any plausible perceptual scale and below the h3 r6/r7 join unit — this, not 0.5 m, is the defensible national take. The held tile list is ALREADY the 2 m URL set, so this needs no new resolution."
+    sizing:
+      kind: stac_sample
+      collection: ch.swisstopo.swissalti3d
+      asset_patterns: ["_2_2056_5728\\.tif$"]
+      n_sample: 12
+      tile_count: 43649
+      tile_count_source: "geodata/ch.swisstopo.swissalti3d-IpCuIEGd.csv line count"
+
+  - id: swisssurface3d_lidar
+    name: swissSURFACE3D — classified LiDAR point cloud, national
+    inventory: 113
+    indicators: [ID_07, ID_06, ID_02, ID_03]
+    tier: 2
+    size_class: huge
+    license: "swisstopo OGD, free since 2021-03-01."
+    labes_risk: clean
+    note: "Tens of TB nationally. Do NOT mirror. Sky-view-factor / viewshed work must run on a corpus-buffer clip, or on the swisssurface3d-raster derivative."
+    sizing:
+      kind: stac_sample
+      collection: ch.swisstopo.swisssurface3d
+      asset_patterns: ["\\.las\\.zip$", "\\.copc\\.laz$"]
+      n_sample: 12
+      tile_count: 43649
+      tile_count_source: "1 km2 tiling of CH, taken equal to the swissALTI3D tile count"
+
+  - id: vhm_lfi_1m
+    name: Vegetationshöhenmodell NFI (VHM) — 1 m vegetation height, national
+    inventory: 115
+    indicators: [ID_07, ID_06, ID_04, ID_12]
+    tier: 2
+    size_class: large
+    license: "Open (opendata.swiss / EnviDat / BGDI)."
+    labes_risk: clean
+    note: "~1/6 of CH refreshed annually, leaf-on; a historical VHM also exists. Distributed as one national file per epoch, so the size class is per-epoch, not per-tile."
+    sizing:
+      kind: stac_sample
+      collection: ch.bafu.landesforstinventar-vegetationshoehenmodell
+      asset_patterns: ["\\.tif$", "\\.zip$"]
+      n_sample: 4
+      tile_count: 1
+      tile_count_source: "one national raster per epoch"
+
+  - id: habitat_map_v1_1
+    name: Habitat Map of Switzerland v1.1 (WSL, TypoCH) — 1 m wall-to-wall habitat raster
+    inventory: 114
+    indicators: [ID_02, ID_04, ID_05]
+    tier: 2
+    size_class: large
+    license: "EnviDat, 'WSL Data Policy' — CONFIRM before publication (inventory §5 Group C item 11 lists this as a licence confirmation to obtain)."
+    labes_risk: clean
+    note: "Remote-sensing-derived, so causally clean exactly where LABES greenness/naturalness would not be. Take the GeoTIFF, not the 13.9 GB file geodatabase."
+    sizing:
+      kind: ckan_declared
+      base: https://www.envidat.ch
+      package: the-habitat-map-of-switzerland-v1-1
+      resource_patterns: ["\\.tif$", "\\.gdb\\.zip", "raster tif"]
+
+  - id: swissimage_10cm
+    name: swissIMAGE 10 cm orthophoto mosaic, national
+    inventory: 111
+    indicators: [ID_02, ID_04, ID_07]
+    tier: 2
+    size_class: huge
+    license: "swisstopo OGD, free (≥2017; older by e-mail order to geodata@swisstopo.ch)."
+    labes_risk: clean
+    note: "Multi-TB. Plan-view complement only; not required by any indicator route in the derivation plan. Clip if ever needed."
+    sizing:
+      kind: stac_sample
+      collection: ch.swisstopo.swissimage-dop10
+      asset_patterns: ["_0\\.1_2056\\.tif$"]
+      n_sample: 8
+      tile_count: 43649
+      tile_count_source: "1 km2 tiling of CH"
+
+  - id: sonbase_noise
+    name: sonBASE — road and rail noise, 10 m raster, national (day + night)
+    inventory: 120
+    indicators: [ID_09, ID_14, ID_08]
+    tier: 2
+    size_class: medium
+    license: "Open (Opendata BY), BAFU."
+    labes_risk: amber
+    note: "AMBER only if a LABES quiet-area/noise indicator is invoked. Measured here rather than downloaded because it is a judgement call, not because it is big: at ~0.5 GB per layer it is comfortably affordable and is a strong candidate for promotion to tier 1 alongside the Basel measured-Leq falsifier."
+    sizing:
+      kind: stac_sample
+      collection: ch.bafu.laerm-strassenlaerm_tag
+      asset_patterns: ["\\.tif$"]
+      n_sample: 2
+      tile_count: 4
+      tile_count_source: "road day + road night + rail day + rail night"
+
+  # ---------------------------------------------------------------- TIER 3 ----
+  # Not openly downloadable. Recorded so the report can state what still needs a request.
+
+  - id: av_parcels_bulk
+    name: Amtliche Vermessung (AV) — cadastral parcels, building footprints, address points
+    inventory: 1
+    indicators: [ID_31, ID_27, ID_06, ID_29]
+    tier: 3
+    size_class: large
+    license: "Free in 20 cantons (AG, AI, AR, BE, BL, BS, FR, GE, GL, GR, SG, SH, SO, SZ, TG, TI, UR, VS, ZG, ZH + LI); Freigabe required in JU, LU, NE, NW, OW, VD."
+    labes_risk: clean
+    access_group: A_per_canton
+    blocked_reason: "geodienste.ch does not expose a single stable bulk URL per theme: downloads are assembled per canton behind a request/token form, and 6 cantons additionally require an approval. Drive the per-canton fetch from geodienste_services.json (acquired in tier 1), then run one request per free canton."
+    next_action: "Parse geodienste_services.json for theme=av, select the 20 free cantons, and script the per-canton package request. Submit Freigabe forms for JU/LU/NE/NW/OW/VD (inventory §5 Group C item 4)."
+    source: {kind: none}
+
+  - id: gemeindemonitoring
+    name: Gemeindeschreiberbefragung / Nationales Gemeindemonitoring — census of all ~2,100 communes, 7 waves 1988–2023
+    inventory: 194
+    indicators: [ID_30, ID_31, ID_29]
+    tier: 3
+    size_class: tiny
+    license: "SWISSUbase (2017 wave) — SWITCH edu-ID + usage contract. Older waves via A. Ladner's site."
+    labes_risk: clean
+    access_group: B
+    blocked_reason: "Not on Harvard Dataverse under either 'Gemeindeschreiberbefragung' or 'Gemeindemonitoring' (both searched 2026-08-04, 0 hits). The open route is SWISSUbase registration, i.e. Group B, not Group A."
+    next_action: "Register a SWITCH edu-ID and sign the SWISSUbase usage contract — it also unlocks SHP, MOSAiCH, Selects, VOTO and the Environmental Panel. Highest-value Group-B item (inventory §5)."
+    source: {kind: none}
+
+  - id: wikipedia_pageviews
+    name: Wikipedia pageviews per geolocated article (daily since 2015)
+    inventory: 152
+    indicators: [ID_11, ID_16, ID_18]
+    tier: 3
+    size_class: medium
+    license: "Wikimedia REST API, CC0 aggregate counts, no key."
+    labes_risk: clean
+    access_group: A_api_harvest
+    blocked_reason: "Not a file: one REST call per article per period. Requires the article list first, which comes from wikidata_ch_geo_entities (tier 1, acquired)."
+    next_action: "After wikidata_ch_geo_entities lands, extract the de/fr/it sitelinks and harvest https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/... at ~50 req/s ceiling. Declare the construct distance: this is RECORDED, directed attention, not Kaplan fascination (inventory §6)."
+    source: {kind: none}
+
+  - id: swiss_sep
+    name: Swiss-SEP — socio-economic index on the 50 nearest households around every geocoded building
+    inventory: 44
+    indicators: [ID_23, ID_29]
+    tier: 3
+    size_class: tiny
+    license: "Restricted — SNC project application + data-transfer agreement."
+    labes_risk: clean
+    access_group: C
+    blocked_reason: "Formal request with the longest latency in the whole plan."
+    next_action: "Start the SNC/Swiss-SEP application NOW (inventory §5 Group C item 1); run on bfs_bildungsstand_hectare meanwhile and treat Swiss-SEP as the confirmatory pass."
+    source: {kind: none}
+
+  - id: bfs_unclustered_hectare
+    name: BFS unclustered hectare data (STATPOP + STATENT without the 1–3→3 / 1–4→4 suppression)
+    inventory: 163
+    indicators: [ID_22, ID_23, ID_24, ID_25]
+    tier: 3
+    size_class: medium
+    license: "Data-protection agreement with BFS."
+    labes_risk: clean
+    access_group: C
+    blocked_reason: "The clustered public files suppress exactly the sparse rural hectares where the corpus is most distinctive."
+    next_action: "Draft the BFS data-protection agreement (inventory §5 Group C item 2)."
+    source: {kind: none}
+
+  - id: kgs_b_objects
+    name: KGS B-objects (~10,000 regional-significance cultural properties)
+    inventory: 16
+    indicators: [ID_20, ID_18, ID_05]
+    tier: 3
+    size_class: tiny
+    license: "Held by cantons, not centrally published — request per canton."
+    labes_risk: clean
+    access_group: C
+    blocked_reason: "Only A-objects (3,400) are federally published; those are acquired as kgs_inventar."
+    next_action: "Per-canton request (inventory §5 Group C item 5)."
+    source: {kind: none}
+
+  - id: grundbuch_ownership
+    name: Grundbuch / registre foncier — parcel ownership records
+    inventory: 5
+    indicators: [ID_31]
+    tier: 3
+    size_class: tiny
+    license: "Not open data. Single-parcel enquiry only."
+    labes_risk: clean
+    access_group: E
+    blocked_reason: "No bulk owner extract exists at any price. This is a hard constraint on ID_31, not a TODO."
+    next_action: "None. Use AV parcel fragmentation (av_parcels_bulk) as the causally independent substitute and report the ownership half as unmeasurable in Switzerland."
+    source: {kind: none}
+
+# =====================================================================================
+# Corrections to v2/swiss_spatial_data_inventory.md, established BY ACQUISITION on
+# 2026-08-04. Every item here was verified by an actual fetch, not by reading a page.
+# Rendered into v2/proxy_acquisition_report.md §6.
+# =====================================================================================
+
+inventory_corrections:
+
+  - id: zh_geodaten_download_app_shell
+    severity: silent-corruption
+    inventory_rows: [49, 50, 54, 55, 57, 58, 116]
+    finding: >
+      Every `https://www.stadt-zuerich.ch/geodaten/download/<Layer>?format=NNNNN` URL — the download
+      URL that data.stadt-zuerich.ch itself publishes in its CKAN resource metadata — returns the
+      geoportal's JavaScript APPLICATION SHELL: a 27–40 KB HTML page, served with HTTP 200 and no
+      error of any kind. A naive fetcher stores that HTML under the requested name and reports
+      success; `Sitzbankkataster_OGD.gpkg` is then a web page. This lane hit it on all seven Zurich
+      layers and caught it only by inspecting file sizes afterwards.
+    correction: >
+      Use the WFS endpoint instead - `https://www.ogd.stadt-zuerich.ch/wfs/geoportal/<Layer>` with
+      `request=GetFeature&outputFormat=GeoJSON`, feature types discoverable from GetCapabilities.
+      Verified working for all six vector layers (7,267 benches; 42,390 luminaires; 61,247 green
+      spaces; 188 playgrounds; tree cadastre and inventory incl. 3-D crowns). For the RASTER layer
+      (row 116, Baumhöhen 2022 CHM) there is no WFS and no WCS (`/wcs/geoportal/...` -> 404), only
+      WMS/WMTS - that one now needs a direct request to GIS Stadt Zürich.
+
+  - id: kgs_url_points_at_fribourg
+    severity: wrong-url
+    inventory_rows: [16]
+    finding: >
+      `https://opendata.swiss/de/dataset/kgs-inventar` is a CANTON OF FRIBOURG PBC record ("Inventaire
+      PBC (Fribourg)") whose four resources are all HTML links to the Fribourg geoportal. It is not
+      the national KGS A-object inventory and carries no downloadable national data.
+    correction: >
+      The national A-objects are the geo.admin STAC collection `ch.babs.kulturgueter`, single item,
+      asset `kulturgueter_2056.xtf.zip` (INTERLIS, 474 KB) - acquired here.
+
+  - id: statpop_stac_is_counts_only
+    severity: wrong-url
+    inventory_rows: [163, 164]
+    finding: >
+      Row 164 - the entry that closes ID_22 - points at opendata.swiss `bevolkerungsstatistik-einwohner`,
+      whose only machine-readable geodata is the geo.admin collection
+      `ch.bfs.volkszaehlung-bevoelkerungsstatistik_einwohner`. That CSV has FIVE columns
+      (`RELI;E_KOORD;N_KOORD;NUMMER;CLASS`) - inhabitant counts per hectare and nothing else. The
+      residence-duration and prior-residence variables are NOT in it.
+    correction: >
+      They are in the BFS DAM bulk "Statistik der Bevölkerung und Haushalte (STATPOP), Geodaten 2024"
+      (damId 36171301): `STATPOP2024.csv`, 82 columns, of which `BB41`-`BB46` are Anwesenheitsdauer
+      (<1 y / 1-5 / 6-10 / >10 / seit Geburt / ohne Angabe) and `BB51`-`BB56` are Wohnort vor einem
+      Jahr (gleiche Gemeinde / gleicher Kanton / anderer Kanton / Ausland / noch nicht geboren /
+      nicht zuteilbar). VERIFIED against the shipped variable list. ID_22 is genuinely closed at
+      hectare resolution.
+
+  - id: bfs_geostat_needs_dam_api
+    severity: access-route
+    inventory_rows: [163, 165, 167, 168, 169, 170]
+    finding: >
+      No BFS GEOSTAT hectare product is exposed as a direct download resource on opendata.swiss: the
+      CKAN resources are `.html` landing pages, and the download list on the bfs.admin.ch page is
+      rendered client-side by a `wgl-bfs-asset-list` web component, so it is invisible to a scraper.
+    correction: >
+      The machine route is the BFS DAM API - `https://dam-api.bfs.admin.ch/hub/api/dam/assets?title=<T>`
+      then `.../assets/<damId>/master`. NOTE: `title` is the only filter that works; `q`, `searchText`,
+      `text` and `fullText` are accepted and silently ignored, returning the whole 186,408-asset
+      catalogue. Resolved this way: STATPOP 36171301, STATENT 36073031, Erreichbarkeit-2018 17704273,
+      USPAT 32013008, Gemeindegrenzen 34367751.
+
+  - id: ivs_nat_and_regloc_share_one_mdb
+    severity: duplicate
+    inventory_rows: [17, 18]
+    finding: >
+      The `.mdb.zip` asset of `ch.astra.ivs-nat` and of `ch.astra.ivs-reg_loc` are the SAME FILE -
+      identical 49,914,004 bytes, identical sha256 95c98bd7e99e19bd…085f. Only the INTERLIS `.xtf`
+      differs (13.5 MB national vs 24.6 MB regional/local).
+    correction: >
+      Treat rows 17 and 18 as one attribute database with two geometry exports. Take the two `.xtf`
+      files and exactly one `.mdb`; the second `.mdb` is 47.6 MB of pure duplication.
+
+  - id: oereb_cadastre_host_dead
+    severity: dead-url
+    inventory_rows: [4]
+    finding: >
+      `https://oereb.cadastre.ch/` does not resolve (DNS NXDOMAIN), and `www.cadastre.ch/.../oereb.html`
+      returns 404. There is no single national ÖREB bulk endpoint.
+    correction: >
+      The working national access-point directory is the geo.admin layer
+      `ch.swisstopo-vd.stand-oerebkataster`, harvested through the api3 MapServer `identify` endpoint:
+      2,297 commune records, each with ÖREB introduction status, the responsible office, postal
+      address, telephone, e-mail and the cantonal ÖREB service URL. Acquired here as the driver table
+      for any per-parcel extract campaign.
+
+  - id: geodienste_no_bulk_url
+    severity: access-route
+    inventory_rows: [1, 6, 9, 11, 109]
+    finding: >
+      `https://www.geodienste.ch/downloads/av` is a human page carrying three links (two locale
+      switches and an ATOM feed); there is no stable per-theme, per-canton bulk URL. The §5 claim that
+      geodienste "converts 26 acquisitions into one" is true for HARMONISATION, not for fetching.
+    correction: >
+      `https://www.geodienste.ch/info/services.json` (3.4 MB) is the machine-readable per-canton,
+      per-theme access matrix - acquired here. Drive the per-canton package requests from it. AV bulk
+      itself remains a per-canton request (20 free, 6 requiring Freigabe).
+
+  - id: gemeindemonitoring_not_on_dataverse
+    severity: wrong-access-group
+    inventory_rows: [194]
+    finding: >
+      Row 194 states the waves are available via "SWISSUbase (2017) + Harvard Dataverse". Harvard
+      Dataverse returns ZERO datasets for both `Gemeindeschreiberbefragung` and `Gemeindemonitoring`
+      (searched 2026-08-04).
+    correction: >
+      Reclassify as Group B only (SWISSUbase, SWITCH edu-ID + usage contract). This raises the
+      priority of the SWISSUbase registration, which is already the highest-value Group-B item.
+
+  - id: wikidata_single_query_unservable
+    severity: access-route
+    inventory_rows: [31]
+    finding: >
+      WDQS cannot serve one wide query over the Swiss geo-entity set: adding either an `OPTIONAL`
+      join on P31 or the label service to the coordinate query returns HTTP 502/504 every time,
+      including on retry. Measured entity count is now 74,886 (row 31 records 73,749).
+    correction: >
+      Split into narrow queries joined on `?item` afterwards - acquired here as three files:
+      74,886 entities+coordinates, 101,805 P31 type statements, 16,861 de-Wikipedia sitelinks. The
+      sitelink file is the input the ID_11 pageview harvest needs and did not previously exist.
+
+  - id: sitg_bulk_pattern
+    severity: access-route
+    inventory_rows: [74, 75, 76, 77, 78, 80]
+    finding: >
+      The SITG URLs in the inventory are dataset portal pages. The bulk files follow an undocumented
+      but completely regular pattern.
+    correction: >
+      `https://ge.ch/sitg/geodata/SITG/OPENDATA/<LAYER_NAME>-SHP.zip` (also `-CSV.zip`, `-GDB.zip`).
+      Verified for SIPV_ICA_ARBRE_ISOLE, OTC_MARQUAGE_REG_MOBILIER, CAD_BATIMENT_HISTO,
+      CAD_BATI_PROJET, CAD_BATIMENT_HORSOL, GMO_CARREFOUR. Row 75's "Mobilier urbain" is published
+      as OTC_MARQUAGE_REG_MOBILIER; the names MOBILIER_URBAIN and VDG_MOBILIER_URBAIN both 404.
+
+  - id: habitat_map_size_and_licence
+    severity: size-correction
+    inventory_rows: [114]
+    finding: >
+      Row 114 estimates 10-30 GB and flags the licence as unconfirmed. Measured on EnviDat: GeoTIFF
+      4.28 GB, FileGDB 13.9 GB, raster-tif ZIP 3.25 GB. The declared licence field reads
+      "WSL Data Policy" - not a standard open licence.
+    correction: >
+      Take the 4.28 GB GeoTIFF, not the 13.9 GB geodatabase; the useful size is at the bottom of the
+      estimated band, so this is affordable today. The licence confirmation (§5 Group C item 11)
+      remains outstanding and is required before publication.
+
+  - id: swissalti3d_two_levels
+    severity: size-correction
+    inventory_rows: [112]
+    finding: >
+      Row 112 prices swissALTI3D as "hundreds of GB" without distinguishing the two published levels.
+      Measured by tile sampling over the 43,649-tile national grid: 0.5 m ~ 439 GB (mean tile
+      10.1 MB), 2 m ~ 28 GB (mean tile 0.65 MB).
+    correction: >
+      The 2 m level is 16x cheaper, is already the level in the repo's held tile list
+      (`geodata/ch.swisstopo.swissalti3d-IpCuIEGd.csv`), and is still far below both the perceptual
+      scale and the h3 r6/r7 join unit. It, not 0.5 m, is the defensible national take;
+      reserve 0.5 m for a corpus-buffer clip.
+
+  - id: tier2_measured_sizes
+    severity: size-correction
+    inventory_rows: [111, 113, 115, 120]
+    finding: >
+      Measured rather than estimated, by HEAD-sampling the STAC tiles: swissSURFACE3D ~ 2.58 TB
+      (mean tile 59 MB), swissIMAGE 10 cm ~ 1.95 TB (mean tile 45 MB), VHM ~ 6.9 GB (a single
+      national raster per epoch, not tiled), sonBASE ~ 2.2 GB for all four national layers.
+    correction: >
+      "Do not mirror swissSURFACE3D or swissIMAGE" is confirmed with numbers. VHM and sonBASE are
+      NOT in the same class as the other three - both are comfortably affordable and are candidates
+      for promotion to tier 1 (sonBASE with its AMBER caveat, paired with the Basel measured-Leq
+      falsifier already acquired).

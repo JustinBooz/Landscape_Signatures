@@ -1,0 +1,113 @@
+{
+  "ckpt_trunk_width": 4096,
+  "ckpt_patch_size": 14,
+  "ckpt_n_blocks": 32,
+  "ckpt_has_cls_token": false,
+  "ckpt_has_learned_pos_embed": false,
+  "ckpt_param_count_backbone": 6445404160,
+  "ckpt_dtype": "torch.float32",
+  "head_keys": [
+    "head.bn.num_batches_tracked",
+    "head.bn.running_mean",
+    "head.bn.running_var",
+    "head.cls_token",
+    "head.k.weight",
+    "head.linear.bias",
+    "head.linear.weight",
+    "head.v.weight"
+  ],
+  "head_param_count": 37663721,
+  "ckpt_qkv_shape": [
+    12288,
+    4096
+  ],
+  "load_report": {
+    "missing": [],
+    "unexpected": [
+      "head.linear.bias"
+    ]
+  },
+  "load_seconds": 27.7,
+  "vram_after_load_GB": 12.97,
+  "model_cls_token_is_none": true,
+  "pos_embed_class": "SinCosPosEmbed",
+  "probe_layers_best": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "attn_is_causal_at_inference": false,
+  "pos_embed_tokens_at_224": [
+    256,
+    4096
+  ],
+  "pos_embed_is_parameter": false,
+  "readout_meanpool_best_shape": [
+    8,
+    4096
+  ],
+  "readout_meanpool_best_finite": true,
+  "readout_meanpool_last_shape": [
+    8,
+    4096
+  ],
+  "readout_meanpool_last_finite": true,
+  "readout_attentive_shape": [
+    8,
+    4096
+  ],
+  "readout_attentive_finite": true,
+  "n_tokens_at_224": 256,
+  "attn_interception_max_abs_diff_vs_head": 0.0,
+  "attn_interception_matches_model_forward": 0.0,
+  "imagenet_top1_class_agreement": 1.0,
+  "unpatched_bf16_runs": false,
+  "unpatched_bf16_error": "expected scalar type Float but found BFloat16",
+  "vram_fp32_weights_GB": 26.54,
+  "dtype_cos_fp32_vs_autocast_meanpool_best": 0.999932,
+  "dtype_cos_fp32_vs_bf16patched_meanpool_best": 0.999982,
+  "dtype_cos_autocast_vs_bf16patched_meanpool_best": 0.99995,
+  "dtype_cos_fp32_vs_autocast_meanpool_last": 0.999986,
+  "dtype_cos_fp32_vs_bf16patched_meanpool_last": 0.99998,
+  "dtype_cos_autocast_vs_bf16patched_meanpool_last": 0.999978,
+  "dtype_cos_fp32_vs_autocast_attentive": 0.999752,
+  "dtype_cos_fp32_vs_bf16patched_attentive": 0.999396,
+  "dtype_cos_autocast_vs_bf16patched_attentive": 0.999285,
+  "bench": {
+    "B32_full32": {
+      "img_per_s": 63.8,
+      "gpu_days_13.8M": 2.5,
+      "peak_vram_GB": 16.41
+    },
+    "B32_stop_at_best19": {
+      "img_per_s": 101.4,
+      "gpu_days_13.8M": 1.58,
+      "peak_vram_GB": 15.6
+    },
+    "B64_full32": {
+      "img_per_s": 66.1,
+      "gpu_days_13.8M": 2.41,
+      "peak_vram_GB": 19.24
+    },
+    "B64_stop_at_best19": {
+      "img_per_s": 104.9,
+      "gpu_days_13.8M": 1.52,
+      "peak_vram_GB": 17.62
+    },
+    "B128_full32": {
+      "img_per_s": 67.0,
+      "gpu_days_13.8M": 2.38,
+      "peak_vram_GB": 24.89
+    },
+    "B128_stop_at_best19": {
+      "img_per_s": 106.2,
+      "gpu_days_13.8M": 1.5,
+      "peak_vram_GB": 21.67
+    },
+    "B256_full32": "OOM",
+    "B256_stop_at_best19": "OOM"
+  }
+}

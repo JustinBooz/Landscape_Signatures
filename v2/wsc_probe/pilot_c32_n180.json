@@ -1,0 +1,33 @@
+{
+  "n_requested": 180,
+  "concurrency_start": 32,
+  "concurrency_end": 32,
+  "graph_rate_cap_req_s": 2.0,
+  "wall_s_total": 5.92,
+  "wall_s_metadata": 3.53,
+  "wall_s_download": 2.34,
+  "graph_requests": 4,
+  "graph_batch_fallbacks": 0,
+  "graph_429": 0,
+  "graph_5xx": 0,
+  "meta_ok": 180,
+  "meta_missing_url": 0,
+  "dl_ok": 180,
+  "dl_fail": 0,
+  "dl_429": 0,
+  "dl_5xx": 0,
+  "camera_type": {
+    "perspective": 168,
+    "<null>": 8,
+    "fisheye": 4
+  },
+  "aimd_decreases": 0,
+  "bytes_median": 79234,
+  "bytes_mean": 84066,
+  "bytes_p10": 50167,
+  "bytes_p90": 117323,
+  "bytes_total": 15131899,
+  "frames_per_s_download_only": 76.952,
+  "frames_per_s_end_to_end": 30.405,
+  "MB_per_s": 6.47
+}

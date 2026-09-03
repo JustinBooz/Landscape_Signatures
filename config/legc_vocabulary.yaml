@@ -1,0 +1,190 @@
+# Leg-C controlled vocabulary — the RODEWALD INDICATOR FRAMEWORK
+# (registered 2026-08-04; STRIPPED 2026-08-05 per the named-never-coded ruling + LEGC_DESIGN D8).
+#
+# The 31 indicators are the ONLY admissible target vocabulary for the language analysis
+# (user rulings 2026-08-05). Indicators are cited by NAME in all reporting — the `id` field is a
+# machine join key for file provenance only and never appears in user-facing text. This
+# supersedes the earlier "results tie back to the indicator scheme by ID" instruction here and
+# the "ID codes as registered identifiers" phrasing in v2/ANALYSIS_REFRAME.md §5c (2026-08-04).
+#
+# The positive/negative/neutral sentiment codes (code_name) belong to the PARALLEL HUMAN-CODING
+# STUDY's scheme and were removed from this file; the shared construct set remains the bridge
+# between image-derived and human-coded measurements.
+# The retired curated-probe fields (probe_policy_default, probe_dir, image_derivable proposals)
+# are gone with the design that needed them: supervision now comes from the approved registry
+# (v2/legc_probe_supervision_registry.md), and stage-3 classification consumes name + definition
+# only (v2/LEGC_DESIGN.md §3.2).
+indicators:
+- id: ID_01
+  indicator: Landscape coherence
+  dimension: Landscape characteristics (physical properties)
+  definition: Extent to which the various elements are organised, form a unified and harmonious whole,
+    and can thus be understood as a coherent whole (e.g. between historical buildings and new buildings).
+    Refers to the integration between the existing open landscape, infrastructure, settlement structures,
+    density patterns, building typologies, volumes, materials, colours and the specific history of the
+    context, as well as their consistency with the historical and the cultural context of the place.
+- id: ID_02
+  indicator: Complexity/diversity of landscape elements
+  dimension: Landscape characteristics (physical properties)
+  definition: Number of different landscape elements present, as well as the visual richness of the landscape.
+    Complex landscapes can contribute to visual interest and exploratory potential, or be perceived as
+    chaotic and elicit a negative response.
+- id: ID_03
+  indicator: Specific topography/geomorphology
+  dimension: Landscape characteristics (physical properties)
+  definition: Topography, landforms and physical structures shaping spatial organisation, uses and perception
+    of a place
+- id: ID_04
+  indicator: Nature-related elements
+  dimension: Landscape characteristics (physical properties)
+  definition: Presence and role of elements associated with nature within the landscape, including both
+    natural and human-modified components, and their contribution to the perception of naturalness in
+    the place.
+- id: ID_05
+  indicator: Objective rarity
+  dimension: Landscape characteristics (physical properties)
+  definition: Degree to which a specific landscape, element, or heritage site is scarce or unique within
+    a defined geographic area (objective rarity).
+- id: ID_06
+  indicator: Scale
+  dimension: Landscape characteristics (physical properties)
+  definition: Degree to which the dimensions and proportions of a place are perceived relative to the
+    human body and surrounding built or natural elements, influencing feelings of intimacy, monumentality,
+    or comfort - and the lack thereof.
+- id: ID_07
+  indicator: Openness / Enclosure
+  dimension: Landscape characteristics (physical properties)
+  definition: Degree to which a place is perceived as spatially open or enclosed, reflecting the configuration
+    and composition of built and natural elements that define the spatial volume and field of view.
+- id: ID_08
+  indicator: Atmosphere/Ambience
+  dimension: Perceived qualities (experiential dimension)
+  definition: Overall sensory and affective experience of a place, often unnoticed and typically not brought
+    forward to conscious awareness, that cannot be identified by vision (or other senses) alone but incorporates
+    a wide range of lived qualities reflecting the integrated emotional and experiential impression arising
+    from the interaction of sensory, spatial, and social qualities. It captures how a place feels rather
+    than any specific environmental attribute.
+- id: ID_09
+  indicator: Environment
+  dimension: Perceived qualities (experiential dimension)
+  definition: Perceptible environmental conditions that shape the experience of a place through measurable
+    or directly observable sensory characteristics, such as noise, smells, thermal comfort, wind, light,
+    air quality, and the presence or absence of disturbances.
+- id: ID_10
+  indicator: Beauty
+  dimension: Perceived qualities (experiential dimension)
+  definition: Perceived aesthetic quality that influences the perceptual experience of pleasure or satisfaction,
+    leading to feelings of attraction and emotional well-being or the lack thereof.
+- id: ID_11
+  indicator: Fascination
+  dimension: Perceived qualities (experiential dimension)
+  definition: Capacity of landscape elements to capture one’s undirected attention (for example, a raging
+    torrent or an imposing building), encapsulating the idea that landscapes can restore our attentional
+    capacity by effortlessly capturing our attention and thus aid recovery from mental fatigue.
+- id: ID_12
+  indicator: Mystery/potential for discovery
+  dimension: Perceived qualities (experiential dimension)
+  definition: Sense of anticipation and exploration generated by landscapes that are partially hidden
+    or reveal themselves progressively, suggesting the possibility of further discovery.
+- id: ID_13
+  indicator: Readability/legibility
+  dimension: Perceived qualities (experiential dimension)
+  definition: The ease with which a landscape can be understood, navigated, and oriented within.
+- id: ID_14
+  indicator: Safety and comfort
+  dimension: Perceived qualities (experiential dimension)
+  definition: The degree to which a place is perceived as safe, comfortable, and conducive to staying,
+    reflecting feelings of physical and psychological security, ease, and freedom from environmental or
+    social discomforts such as traffic, noise, poor maintenance, crowding, or perceived threats.
+- id: ID_15
+  indicator: Appropriation and Perceived Publicness/Privateness
+  dimension: Perceived qualities (experiential dimension)
+  definition: Degree to which a place is perceived as collectively or individually appropriated through
+    everyday use, care, occupation, and the sense that people are welcome to stay and use it.
+- id: ID_16
+  indicator: Distinctiveness/specific character
+  dimension: Place identity
+  definition: 'Extent to which a place is perceived as distinct, recognisable and non-interchangeable
+    compared to others, as opposed to faceless settlements and landscapes. (N.B.: this is different from
+    objective rarity)'
+- id: ID_17
+  indicator: Authenticity
+  dimension: Place identity
+  definition: The degree to which landscape features are perceived as genuine, characteristic of the place,
+    and rooted in its historical, ecological, and cultural context.
+- id: ID_18
+  indicator: Cultural identity/meaning
+  dimension: Place identity
+  definition: Shared meanings, symbols, practices, and cultural references associated with a place that
+    contribute to a sense of collective identity, belonging, and lived significance.
+- id: ID_19
+  indicator: Locally adapted solutions
+  dimension: Place identity
+  definition: Presence of locally adapted, non-standardised architectural or spatial solutions reflecting
+    local identity and craftsmanship.
+- id: ID_20
+  indicator: Cultural heritage elements
+  dimension: Memory/temporality
+  definition: Presence and role of built or material elements inherited from the past that contribute
+    to the identity, legibility and symbolic meaning of the landscape.
+- id: ID_21
+  indicator: Place-referent continuity
+  dimension: Memory/temporality
+  definition: Perceived connection between a place and its past, including memories and lived experiences,
+    percieved transformations such as urbanisation, densification, loss or gain of natural or cultural
+    elements and the continuity of the place’s characteristics over time
+- id: ID_22
+  indicator: Familiarity
+  dimension: Memory/temporality
+  definition: Degree of personal knowledge, awareness and habitual engagement with a place. Personal aspects
+    here distinguish it from collective identity/meaning.
+- id: ID_23
+  indicator: Social inclusivity
+  dimension: Social dimension
+  definition: Extent to which a place accommodates diverse social groups, ethnic origins, age groups,
+    abilities and disabilities, and avoids exclusion, segregation, gentrification and ghettoisation of
+    specific groups in certain areas.
+- id: ID_24
+  indicator: Interactions/activity/vitality
+  dimension: Social dimension
+  definition: Presence, diversity, intensity, and quality of human activities and social interactions
+    taking place, including movement, staying, recreation, commerce, and informal encounters, and the
+    extent to which these contribute to the perceived liveliness and vitality of the place.
+- id: ID_25
+  indicator: Mixed uses/practices
+  dimension: Functionality
+  definition: Coexistence of multiple functions and practices (residential, recreational, commercial),
+    facilitating interaction and social cohesion. Potentially also considering adaptability and flexibility
+    of a place.
+- id: ID_26
+  indicator: Functional compatibility
+  dimension: Functionality
+  definition: Degree to which the physical characteristics of a place (e.g., spatial configuration, seating,
+    shade, shelter, vegetation, or available space) support, constrain, or provide opportunities for current
+    or potential (e.g., future) functions and patterns of use, such as staying, walking, social interaction,
+    play, commerce, or cultural activities.
+- id: ID_27
+  indicator: Crossability / Permeability
+  dimension: Functionality
+  definition: Degree to which a place can be physically traversed, reflecting the continuity and connectivity
+    of routes and the extent to which barriers (e.g., roads, fences, private property, waterways, or infrastructure)
+    facilitate or restrict movement.
+- id: ID_28
+  indicator: Accessibility to services
+  dimension: Functionality
+  definition: Ease of access to key resources, including services, public spaces and natural amenities.
+- id: ID_29
+  indicator: Consistency with the carrying capacity
+  dimension: Functionality
+  definition: Degree to which the intensity of use or development exceeds or respects the physical and
+    social capacity of the place.
+- id: ID_30
+  indicator: Inclusive/participative governance
+  dimension: Governance
+  definition: Extent to which planning and management processes facilitate public engagement and care
+    for the place.
+- id: ID_31
+  indicator: Institutional resource regime
+  dimension: Governance
+  definition: Legal and institutional status of spaces, including ownership, access rights, and regulations
+    governing their use and relative impact on accessibility, use and perception of the landscape.

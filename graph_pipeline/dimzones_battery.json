@@ -1,0 +1,21 @@
+{
+  "certified": true,
+  "code_sha1": "409537409177b0b7e14f35350ca99593458534cb",
+  "date": "2026-08-13",
+  "battery": {
+    "levels2_no_wall": {
+      "K": 2,
+      "purity_outside_ramp": 0.994,
+      "pass": true
+    },
+    "constant": {
+      "K": 1,
+      "pass": true
+    }
+  },
+  "params": {
+    "ari_bar": 0.6,
+    "n_reps": 12,
+    "k_max": 48
+  }
+}

@@ -1,0 +1,131 @@
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+
+
+<HTML lang="de">
+
+<head>
+	<title>Geodaten-Shop Kanton Basel-Stadt</title>
+
+	<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1" />
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="description" content="Geodaten-Shop des Kantons Basel-Stadt.">
+	<meta charset="utf-8">
+
+	<link rel="shortcut icon" type="image/x-icon" href="gfx/favicon.ico">
+	<link rel="stylesheet" type="text/css" href="css/main.css" />
+	<link rel="stylesheet" type="text/css" href="css/modal.css" />
+	<link rel="stylesheet" type="text/css" href="css/produkte.css" />
+	<link rel="stylesheet" type="text/css" href="css/abschluss.css" />
+
+	<script type="text/javascript" src="js/ajax.js"></script>
+	<script type="text/javascript" src="js/login.js"></script>
+	<script type="text/javascript" src="js/jquery/jquery-1.7.js"></script>
+	<script type="text/javascript" src="js/jquery/jquery.highlight.js"></script>
+	<script type="text/javascript" src="js/modal.js"></script>
+	<script type="text/javascript" src="js/bestellung.js"></script>
+	<script type="text/javascript" src="js/abschluss.js"></script>
+	<script type="text/javascript" src="js/produkte.js"></script>
+	<script type="text/javascript" src="js/suche.js"></script>
+	<script type="text/javascript" src="js/checkFormular.js"></script>
+	<script type="text/javascript" src="js/warenkorb.js"></script>
+	<script type="text/javascript" src="js/letzteBestellung.js"></script>
+	<script type="text/javascript" src="js/keycloak.js"></script>
+	<script type="text/javascript" src="js/app.js"></script>
+	<script type="text/javascript" src="js/mobile.js"></script>
+	<script type="module" crossorigin src="https://api.geo.bs.ch/mapbs-api/v1/mapbs-api.js?apikey=wBFGkQCg4RUbvSSxG9fzrTmHurF1dbxn41xQRc4"></script>
+
+</head>
+
+<body>
+	<div class="main" id="main">
+		<div class="header">
+    <a class="geoportalLink" href="https://www.geo.bs.ch/">
+        <img alt="Geoportal" src="gfx/stab.svg" border="0">
+        <div class="dividerVertical"></div>
+        <div class="geoportalTitle">Geoportal</div>
+    </a>
+    <div class="subheader">
+        <a href="https://formulare.bs.ch/geo/formular-kontakt" class="defaultLink ml-2" target="_blank">Kontakt</a>
+        <a id="not-authenticated" name="loginBtn" class="defaultLink pointer" onclick="keycloak.login()">Login</a>
+        <a id="authenticated" name="logoutBtn" class="defaultLink pointer" onclick="keycloak.logout()">Logout</a>
+    </div>
+</div>
+<div class="Haupttitel">
+    <div class="titel">
+        Geodaten-Shop
+    </div>
+    <div class="login" id="login">
+        <div class="message" id="message"></div>
+    </div>
+</div>		<div class="txtpaddingleft Titelinfo">
+			<span class="wichtig" id="titelInfo"></span>
+		</div>
+		<div class="links mb-1 columnActive" id="linksRows">
+			<div class="sucheContainer">
+								<input type="text" class="suchtext" name="txtSuche" id="txtSuche" value="Suche" size="50" onkeyup="javascript:ProduktSuche();" onclick="javascript:suchtextClick();" onblur="javascript:suchtextBlur();" />
+				<a class="loeschfeld" href="#" onclick="javascript:SucheLoeschen();">
+					<img src="gfx/close.svg" alt="Suche zur&uuml;cksetzen" border="0" />
+				</a>
+			</div>
+
+			<!-- Info and Cart Buttons (mobile only) -->
+			<div class="infoMobileContainer">
+				<div class="infoMobile" id="infoButton" onclick="javascript:showPopup('info');">
+					<div class="infoButtonContainer">
+						<span class="infoButton">i</span>
+					</div>
+				</div>
+				<div class="infoMobile" id="warenkorbButton" onclick="javascript:showPopup('warenkorb');">
+					<img src="gfx/cart_green.svg" height="15px" width="15px" alt="Bestellung öffnen" border="0">
+				</div>
+			</div>
+
+			<div class="produktliste" id="contentprodukte"></div>
+		</div>
+
+
+		<div class="rechts" id="rechtsRows">
+			<!--letzte Bestellung / Info Container -->
+			<div class="sectionContainer itemActive" id="letzteBestellung">
+				<span class="sectionTitle" id="letzteBestellung_title">Letzte Bestellungen</span>
+				<div class="sectionContent" id="contentletzteBestellung">
+					            <b>Herzlich Willkommen beim Geodaten-Shop des Kantons Basel-Stadt!</b></br>
+            <p>Sie haben die Möglichkeit <b>ohne</b> sich zu registrieren eine Vielzahl von Geodaten des Kantons Basel-Stadt <b>kostenfrei</b> zu bestellen.</p>
+            <p>Die bestellten Daten werden via Email geliefert.</p>
+            <p>Weitere Informationen sind <a target="blank" href="https://www.geo.bs.ch/geodatenbezug">hier</a> zu finden.</p>
+            <p>Datenschutzerklärung: <a target="blank" href=" https://geo.bs.ch/datenschutz"> https://geo.bs.ch/datenschutz</a> </p>
+        				</div>
+			</div>
+			<div class="sectionContainer itemActive" id="warenkorb">
+				<div id="contentwarenkorb"></div>
+			</div>
+			<div id="boxes">
+				<!-- #customize your modal window here -->
+				<div id="dialog" class="window">
+				</div>
+			</div>
+			
+			
+			<div class="sectionContainer itemActive" id="nichtFuendig">
+								<span class="sectionTitle">Nicht fündig geworden?</span>
+				<div class="sectionContent">
+					<span class="normal">Gibt es einen Datensatz im <a href="https://www.geo.bs.ch/katalog" target="_blank">Geodaten-Katalog</a>, den Sie hier im Shop nicht bestellen können? In diesem Fall haben die Daten eine erhöhte Zugangsbeschränkung. Sie können <a href="https://www.geo.bs.ch/erweiterte-berechtigung" target="_blank">hier</a> einen Zugang darauf beantragen.</span>
+				</div>
+
+			</div>
+			
+			<!-- back button for mobile -->
+			<div class="backButtonContainer" id="backButtonContainer">
+				<div class="backbutton" id="backButton" onclick="javascript:showDefault();">
+					<img src="gfx/arrow-west.svg" alt="zurück">
+					<span>Zurück</span>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+
+</HTML>

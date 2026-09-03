@@ -1,0 +1,25 @@
+{
+  "certified": "2026-08-09 09:11:25",
+  "scale": "full",
+  "n": 20000,
+  "L": 192,
+  "k": 15,
+  "fold_defaults": {
+    "fold_amb_q": 0.5,
+    "fold_geo_q": 0.75,
+    "fold_min_ratio": 2.0,
+    "worm_amb_q": 0.75,
+    "worm_geo_q": 0.25
+  },
+  "verdict_constants": {
+    "fold_frac_min": 0.002,
+    "iso_p95_max": 1.6
+  },
+  "verdict_rule": "v1.1: 'folded' if fold_pair_fraction >= 0.002; 'near-isometric' if p95 geodesic/ambient ratio <= 1.6 AND fold_pair_fraction < 0.0005; else 'intermediate'. Fold flag = ambient <= Q(amb_q) AND geodesic >= Q(geo_q) AND ratio >= min_ratio over finite landmark pairs (kept landmarks only). All pair fractions/quantiles live in FPS-LANDMARK-pair space (FPS is volume-weighted over the manifold's extent and over-represents the sparse periphery) \u2014 NOT corpus-image-mass-weighted; the battery certifies this same space, and the verdict is certified ONLY at the default thresholds.",
+  "summary": {
+    "PASS": 26,
+    "FAIL": 0,
+    "INFO": 1
+  },
+  "report": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_synthetic/geodesics_battery/geodesics_battery_report.json"
+}

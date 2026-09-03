@@ -21,37 +21,94 @@ import config
 logger = config.setup_logging("s02_normalize")
 
 
+def _load_counts_checkpoint(counts_path, current_fp):
+    """Load the row-count checkpoint and enforce the input fingerprint rule
+    (audit V2-07 / D16): legacy checkpoint without a fingerprint = warn and
+    proceed; recorded-but-mismatched fingerprint = raise (the .pt set changed
+    under this checkpoint — resuming would write a corrupt mmap).
+
+    Corruption rule (review C12): the counts json is the fingerprint CARRIER
+    guarding the mmap + pass-2 progress. If it EXISTS but is unreadable while
+    either of those artifacts persists, that is a HARD ERROR — a truncated/
+    corrupted cache must not silently disable the guard over stale outputs.
+    A MISSING counts json stays legacy-tolerant (the canonical 7B outputs
+    predate the cache file); the caller warns on that path."""
+    if not os.path.exists(counts_path):
+        return None
+    try:
+        with open(counts_path) as f:
+            cached = json.load(f)
+    except Exception as e:
+        mmap_exists = os.path.exists(config.normed_embeddings_path())
+        progress_exists = os.path.exists(
+            os.path.join(config.OUTPUT_DIR, "normalize_progress.json"))
+        if mmap_exists or progress_exists:
+            raise RuntimeError(
+                f"s02: counts checkpoint {counts_path} exists but is unreadable "
+                f"({type(e).__name__}: {e}) while "
+                f"{'the normalized mmap' if mmap_exists else 'a pass-2 progress file'}"
+                f" persists. The counts json carries the input fingerprint guarding "
+                f"those artifacts — refusing to proceed with the guard disabled "
+                f"(review C12). Restore the counts json, or delete ALL stale "
+                f"artifacts (normalize_row_counts.json, normalize_progress.json, "
+                f"embeddings_normed.mmap + shape json) and re-run to rebuild.") from e
+        logger.warning(f"counts checkpoint {counts_path} unreadable ({e}); no "
+                       f"mmap/progress artifacts present — rebuilding from scratch")
+        return None
+    # Outside the try: a fingerprint mismatch must RAISE, never be swallowed.
+    config.check_input_fingerprint(
+        cached.get('pt_fingerprint'), current_fp,
+        "s02 normalize checkpoint (normalize_row_counts.json)", log=logger,
+        rebuild_hint="normalize_row_counts.json, normalize_progress.json, "
+                     "embeddings_normed.mmap + shape json")
+    return cached
+
+
 def run():
     mmap_path = config.normed_embeddings_path()
     shape_path = config.normed_embeddings_shape_path()
     progress_path = os.path.join(config.OUTPUT_DIR, "normalize_progress.json")
+    counts_path = os.path.join(config.OUTPUT_DIR, "normalize_row_counts.json")
+
+    # Patch sidecars (.patch16x256.pt / .patchfull256.pt) live beside the embedding shards and
+    # are NOT rows of this memmap — including them would offset every row index against the
+    # manifest (2026-08-02, glob-pollution class; the manifest builder excludes them identically).
+    pt_files = sorted(f for f in glob.glob(os.path.join(config.PT_DIR, "*.pt"))
+                      if not f.endswith((".patch16x256.pt", ".patchfull256.pt")))
+    current_fp = config.pt_set_fingerprint(pt_files)
 
     # Check if already complete
     if os.path.exists(mmap_path) and os.path.exists(shape_path):
         with open(shape_path, 'r') as f:
             meta = json.load(f)
         if meta.get('complete', False):
+            # Fingerprint guard on the skip path (V2-07): a changed .pt set
+            # must not be silently certified by a stale complete marker.
+            # An unreadable counts json raises inside (C12); a MISSING one is
+            # legacy-possible (canonical 7B predates the cache) — warn loudly
+            # so a deleted fingerprint carrier is at least visible.
+            if _load_counts_checkpoint(counts_path, current_fp) is None:
+                logger.warning(
+                    f"[FINGERPRINT] s02 complete-skip WITHOUT counts checkpoint "
+                    f"({counts_path} missing): the fingerprint guard has no "
+                    f"recorded value for this mmap (legacy layout, or the "
+                    f"carrier was deleted) — certifying on the 'complete' "
+                    f"marker alone.")
             logger.info(f"[CHECKPOINT] Normalized embeddings already exist: "
                         f"{meta['shape']}")
             return
 
-    pt_files = sorted(glob.glob(os.path.join(config.PT_DIR, "*.pt")))
     logger.info(f"Found {len(pt_files)} .pt files")
 
     t0 = time.time()
 
     # ---- Pass 1: Count total rows (cached across restarts) ----
-    counts_path = os.path.join(config.OUTPUT_DIR, "normalize_row_counts.json")
     row_counts = None
-    if os.path.exists(counts_path):
-        try:
-            with open(counts_path) as f:
-                cached = json.load(f)
-            if cached.get('n_files') == len(pt_files) and cached.get('total'):
-                row_counts = cached['row_counts']
-                logger.info(f"  Loaded cached row counts: total={cached['total']:,}")
-        except Exception:
-            row_counts = None
+    cached = _load_counts_checkpoint(counts_path, current_fp)
+    if cached is not None:
+        if cached.get('n_files') == len(pt_files) and cached.get('total'):
+            row_counts = cached['row_counts']
+            logger.info(f"  Loaded cached row counts: total={cached['total']:,}")
 
     if row_counts is None:
         logger.info("Pass 1: Counting rows...")
@@ -64,9 +121,13 @@ def run():
                 logger.info(f"  Counted {i + 1}/{len(pt_files)} files")
         total = sum(row_counts)
         logger.info(f"  Total: {total:,} embeddings")
-        with open(counts_path, 'w') as f:
+        # Atomic write (review C12): a crash mid-write must not manufacture a
+        # corrupt fingerprint carrier next to a live mmap/progress file.
+        with open(counts_path + ".tmp", 'w') as f:
             json.dump({'n_files': len(pt_files), 'total': total,
-                       'row_counts': row_counts}, f)
+                       'row_counts': row_counts,
+                       'pt_fingerprint': current_fp}, f)
+        os.replace(counts_path + ".tmp", counts_path)
     else:
         total = sum(row_counts)
 

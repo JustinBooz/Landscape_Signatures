@@ -1,0 +1,134 @@
+# Statistical-rigor extension pre-registration — equivalence/MDE, block-bootstrap
+# CIs, effective-n audit, PERMANOVA variance decomposition.
+# FIXED BEFORE THE RUN; consumed by s21_equivalence_mde.py, s22_bootstrap_ci.py,
+# s23_neff_audit.py, s24_permanova.py (echoed verbatim into their reports).
+# Amend HERE, not in code; amendments after the first real run must be dated +
+# justified. Same contract as ws1_preregistration.yaml.
+#
+# Registered 2026-06-09. Motivation (audit of the existing battery):
+#   (1) the continuum verdict is a stack of NON-rejections — it needs an
+#       equivalence-style minimum-detectable-effect bound, not just agreement;
+#   (2) headline scalars (cross-backbone AMI/CKA/Spearman, STL AMI) carry no
+#       uncertainty, and image-level resampling would be dishonest under
+#       street-sequence spatial autocorrelation -> spatial BLOCK bootstrap;
+#   (3) all image-level permutation p-values are anti-conservative if the
+#       effective sample size n_eff << n; n_eff must be measured, not assumed;
+#   (4) "landscape-driven, not capture-driven" needs a single global variance
+#       decomposition (PERMANOVA), not only per-cluster nuisance flags (s11b).
+
+seed: 42
+
+# ---- s23 effective-n / spatial-autocorrelation audit --------------------------
+# Fields audited: top c_G global-frame components (the s18 ruler — the same
+# components WS1/WS2 interpret) projected on a registered subsample, plus the
+# s15 localizability field when present. Moran's I uses a kNN spatial weight
+# (row-standardised, k = moran_k) on the subsample; significance by label
+# permutation (moran_permutations). TWO registered n_eff definitions are both
+# reported (no promotion):
+#   neff_ar1    = n * (1 - I) / (1 + I)        (AR(1)/Cressie first-order)
+#   neff_blocks = number of occupied variogram-range-sized cells over ALL rows
+# Variogram: empirical semivariogram on subsampled pairs; range = first lag
+# whose monotone-smoothed gamma reaches sill_fraction * sill.
+neff_audit:
+  subsample: 1500000
+  moran_k: 8
+  moran_permutations: 99
+  variogram_pairs: 2000000
+  variogram_lags: 40            # log-spaced
+  variogram_min_m: 50
+  variogram_max_m: 100000
+  sill_fraction: 0.95
+  components: 8                 # = c_G of the s18 frame (ws1 prereg)
+
+# ---- s22 spatial block-bootstrap CIs ------------------------------------------
+# Blocks = 10 km LV95 grid cells (primary; sensitivity 1 km is a registered
+# optional rerun, not a free choice afterwards). Each bootstrap replicate
+# resamples CELLS with replacement and concatenates their member rows; CIs are
+# percentile (alpha below). Image-level bootstrap is registered as INVALID here
+# (sequence autocorrelation) and is not computed.
+# Metrics (per backbone): ref-Leiden vs STL AMI; seed-ceiling AMI (REF config
+# seed0 vs seed1) when a second seed exists. (per aligned pair, confident rows
+# only, translated through cross_variant_alignment.parquet — F8 rule): cross-
+# backbone AMI; debiased linear CKA; RBF CKA; SVCCA; orthogonal-Procrustes m2;
+# pairwise-distance Spearman. Plus the unpaired bootstrap difference
+# (ceiling AMI - cross AMI): the "same algorithm, different representation"
+# gap is real iff its CI excludes 0.
+block_bootstrap:
+  cell_km: 10
+  cell_km_sensitivity: 1        # optional registered rerun
+  alpha: 0.05                   # percentile CI 2.5/97.5
+  n_boot_labels: 200            # AMI-type metrics (full-row label gathers)
+  n_boot_geometry: 60           # CKA/SVCCA/Procrustes/Spearman (row samples)
+  rows_geometry: 6000           # rows per geometry bootstrap (amended from
+                                # 20000 PRE-RUN 2026-06-09: Gram-based CKA is
+                                # O(n^2 d) per replicate; 6000 keeps 60 boots
+                                # x 3 pairs CPU-tractable. Sensitivity 12000
+                                # registered as optional single rerun.)
+  rows_geometry_sensitivity: 12000
+  rbf_max_n: 6000
+  svcca_rank: 256
+  procrustes_rank: 256
+  spearman_pairs: 2000000       # random pairs within the per-boot row sample
+
+# ---- s24 PERMANOVA variance decomposition -------------------------------------
+# Distance = cosine (squared chord on the unit sphere) on RAW native embeddings
+# (never DR). Sample: stratified by 50 km LV95 cell (cap per cell so the total
+# ~= n_sample), one PERMANOVA per factor (one-way R2 + pseudo-F + permutation
+# p), n_perm permutations, replicated over `replicates` independent seeds.
+# Restricted permutations (confounding control): geography is ALSO tested
+# permuting only WITHIN source strata, and source only WITHIN geography strata.
+# Factors (from manifest only — no location-derived sidecars, leakage-safe):
+#   geo_cell50 (50 km LV95 cell)   - the geography factor
+#   source, image_type, is_ugc     - capture nuisances (config.NUISANCE_FIELDS)
+#   season (DJF/MAM/JJA/SON from capture_date)
+# VERDICT (registered): "landscape-driven" iff in EVERY replicate
+#   R2(geo_cell50) > max R2(nuisance factors)  AND  p(geo_cell50) <= 0.001.
+# The restricted-permutation geography p must ALSO be <= 0.001 (confound-robust).
+permanova:
+  n_sample: 8000
+  cell_km: 50
+  n_perm: 999
+  replicates: 5
+  factors: [geo_cell50, source, image_type, is_ugc, season]
+  p_threshold: 0.001
+
+# v2 edition (AMENDMENT, registered 2026-07-31 from v2/PREREG_AMENDMENTS_DRAFTS.md WP-block,
+# drafted 2026-07-16 pre-outcome — no v2 result existed at drafting or registration).
+# s24_permanova.py HARD-FAILS under *_v2 variants until this block exists: the v1 factor
+# list must never silently score a v2 corpus. Factors = v1 list + the registered v2
+# nuisances; fov binned by the SINGLE pinned recipe config.bin_fov with
+# FOV_BIN_EDGES=(0,45,60,80,100,180) — deterministic edges bracketing measured apple ~45deg,
+# the fov72/fov90 reprojection modes, and variable native frames (same recipe as s11b).
+# No threshold changes.
+permanova_v2:
+  n_sample: 8000
+  cell_km: 50
+  n_perm: 999
+  replicates: 5
+  factors: [geo_cell50, source, image_type, is_ugc, season,
+            camera_type, crop_version, license, fov_binned]
+  p_threshold: 0.001
+
+# ---- s21 equivalence / minimum-detectable-effect ------------------------------
+# Converts the continuum verdict from "no instrument fired" into a BOUNDED
+# claim. Detection events are harvested from the EXISTING certified synthetic
+# battery overlap sweep (K=8 equal-mass orthogonal vMF-ish modes in D=64,
+# n=150k, noise sigma in overlap_sigmas; separation ratio = sqrt(2)/sigma,
+# the distance between orthonormal centers over the noise scale).
+# Registered detection definitions (computed per sigma, no post-hoc choice):
+#   suite  : s07g verdict string begins with "archipelago"
+#   h0     : 2 <= h0_n_persistent <= 3K   (a sane persistent-mode count;
+#            the degenerate ~n count at full merge is a non-detection)
+# MDE bracket per instrument = [largest separation MISSED, smallest separation
+# DETECTED] on the registered grid; monotonicity violations are reported, not
+# hidden. The equivalence statement quotes the SUITE bracket (conservative).
+# SCOPE (stated in the report, not fine print): equal-mass K=8, isotropic
+# noise, n=150k <= real n (power at 7.2M is >= battery power, so the bound is
+# conservative); unequal-mass / anisotropic structure is NOT covered.
+mde_equivalence:
+  overlap_sigmas: [0.10, 0.18, 0.30, 0.55, 0.80]
+  separation_def: "sqrt(2)/sigma (orthonormal centers, unit chord distance sqrt(2))"
+  refinement_sigmas: [0.12, 0.14, 0.16]   # registered OPTIONAL finer sweep to
+                                          # narrow the suite bracket; requires
+                                          # explicit launch (GPU/CPU budget OK)
+  h0_sane_mode_factor: 3                  # h0 detection upper bound = 3*K

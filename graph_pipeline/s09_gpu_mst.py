@@ -63,23 +63,70 @@ def main():
     ms = min(a.min_samples, k - 1)
     print(f"[gpu-mst] tag={a.tag} k={k} min_samples={ms} n={n:,}", flush=True)
 
+    # cuGraph edge machinery is int32-bound: > ~2.1B directed edges (13.8M x
+    # k=200 = 2.76B) overflows it and the failure mode downstream is not a
+    # clean error. Refuse loudly; k=100 is the pinned maximum feasible scale
+    # (WSF_READINESS: s07i pinned --k 100 at M3).
+    if n * k > np.iinfo(np.int32).max:
+        raise SystemExit(
+            f"[gpu-mst] {n:,} x k={k} = {n*k:,} directed edges exceeds int32 — "
+            f"cuGraph cannot represent this edge list. Use the k=100 kNN graph "
+            f"(HDBSCAN_KNN_K=100 / --k 100), the pinned maximum feasible scale.")
+    # v2-scale caveat (2026-07): the guard above counts DIRECTED input edges, but an
+    # internally SYMMETRIZED undirected edgelist is worst-case 2*n*k — over int32 at
+    # 13.8M x k=100 (2.76B) and 17M x k=100 (3.39B), and both are ~2x beyond the
+    # proven envelope (0.72B directed = 7.2M x k=100, every MST meta on disk). cuGraph's
+    # int32 failure mode is silent garbage, not a clean error, so the MST result is
+    # additionally n-1 edge-count-asserted below (tripping the CPU-Kruskal fallback).
+    if 2 * n * k > np.iinfo(np.int32).max:
+        print(f"[gpu-mst] WARNING: symmetrized worst-case edge count {2*n*k:,} exceeds "
+              f"int32 (directed input {n*k:,} passes the guard) — beyond the proven "
+              f"0.72B-edge envelope; relying on the n-1 MST edge assert + CPU fallback.",
+              flush=True)
+
     core = _core_distances(sim, n, k, ms)
 
-    # mutual-reachability directed edges from the kNN (drop self + invalid).
-    rows = np.repeat(np.arange(n, dtype=np.int32), k)
-    cols = np.asarray(nbr, np.int32).ravel()
-    dist = np.sqrt(np.maximum(0.0, 2.0 - 2.0 * np.asarray(sim, np.float32).ravel()))
-    keep = (rows != cols) & (cols >= 0)
-    rows, cols, dist = rows[keep], cols[keep], dist[keep]
-    mr = np.maximum(np.maximum(core[rows], core[cols]), dist).astype(np.float32)
+    # Mutual-reachability directed edges from the kNN (drop self + invalid).
+    # Built CHUNKED into pre-counted arrays: the old whole-array path held
+    # rows+cols+dist+keep+mr concurrently (~60 GB host at 13.8M x k=100);
+    # chunking bounds the transients to one CH-row slab.
+    n_keep = 0
+    for s in range(0, n, CH):
+        e = min(s + CH, n)
+        nb = np.asarray(nbr[s:e], np.int64)
+        rid = np.arange(s, e, dtype=np.int64)[:, None]
+        n_keep += int(((nb >= 0) & (nb != rid)).sum())
+    rows = np.empty(n_keep, dtype=np.int32)
+    cols = np.empty(n_keep, dtype=np.int32)
+    mr = np.empty(n_keep, dtype=np.float32)
+    w = 0
+    for s in range(0, n, CH):
+        e = min(s + CH, n)
+        nb = np.asarray(nbr[s:e], np.int64)
+        rid = np.arange(s, e, dtype=np.int64)[:, None]
+        keep = (nb >= 0) & (nb != rid)
+        cnt = int(keep.sum())
+        if cnt == 0:
+            continue
+        r_chunk = np.broadcast_to(rid, nb.shape)[keep].astype(np.int32)
+        c_chunk = nb[keep].astype(np.int32)
+        d_chunk = np.sqrt(np.maximum(
+            0.0, 2.0 - 2.0 * np.asarray(sim[s:e], np.float32)))[keep]
+        rows[w:w + cnt] = r_chunk
+        cols[w:w + cnt] = c_chunk
+        mr[w:w + cnt] = np.maximum(
+            np.maximum(core[r_chunk], core[c_chunk]), d_chunk)
+        w += cnt
+    assert w == n_keep
     print(f"[gpu-mst] {mr.size:,} mutual-reachability edges built ({time.time()-t0:.0f}s)", flush=True)
 
+    del core
     # cuGraph MST requires int32 vertices (int64 -> UNSUPPORTED_TYPE_COMBINATION) and the
     # weight column named 'weight'. Use FLOAT64 weights: the RAFT MST solver fails
     # ("invalid number of edges ... loss in precision") on float32 because mutual-
     # reachability has many TIED weights (hub points share a core distance). A tiny
     # deterministic per-edge jitter additionally breaks exact ties.
-    rows = rows.astype(np.int32); cols = cols.astype(np.int32)
+    # (rows/cols are already int32 from the chunked build above.)
     # Distinct per-edge jitter to break the exact ties (hub points share a core
     # distance; fp16-quantized distances collide) that crash the RAFT MST solver.
     # 2026-06-07 (vjepa2 ms=99/ms=0, "Number of edges found by MST is invalid ...
@@ -95,7 +142,6 @@ def main():
     # of spanning (observed 2026-06-07, vjepa2 ms=0: 7215130 != n-1). Every weight
     # must be strictly positive.
     mr = mr.astype(np.float64) + (np.arange(mr.size, dtype=np.float64) + 1.0) * 1e-13
-    del dist
     gdf = cudf.DataFrame({"src": rows, "dst": cols, "weight": mr})
     big = float(mr.max()) * 10.0
     del rows, cols, mr
@@ -128,6 +174,15 @@ def main():
     try:
         mst = cugraph.minimum_spanning_tree(G)
         el = mst.view_edge_list().sort_values("weight")
+        # A spanning tree of the (bridged, connected) graph has EXACTLY n-1 edges.
+        # Any other count means the edge machinery corrupted (the int32 overflow
+        # symptom at v2 scale, see the 2*n*k warning above) — raise into the CPU
+        # fallback rather than hand downstream a wrong barcode/hierarchy.
+        if len(el) != n - 1:
+            raise RuntimeError(
+                f"GPU MST returned {len(el):,} edges != n-1 = {n-1:,} — suspected "
+                f"int32 edge-count overflow at {n:,} x k={k} (directed {n*k:,}, "
+                f"symmetrized worst-case {2*n*k:,})")
         arr = np.empty((len(el), 3), dtype=np.float64)
         arr[:, 0] = el["src"].to_numpy()
         arr[:, 1] = el["dst"].to_numpy()
@@ -138,19 +193,28 @@ def main():
         # CPU Kruskal on the IDENTICAL (jittered + bridged) edge list — same graph,
         # same semantics, ~10-30 min at ~7e8 edges (added 2026-06-07).
         print(f"[gpu-mst] cuGraph MST failed ({e}) — scipy CPU fallback…", flush=True)
+        mst = el = None            # drop any partial GPU MST result (n-1 assert path)
         del G
         import scipy.sparse as sp
         from scipy.sparse.csgraph import minimum_spanning_tree as cpu_mst
-        src = gdf["src"].to_numpy().astype(np.int64)
-        dst = gdf["dst"].to_numpy().astype(np.int64)
-        w = gdf["weight"].to_numpy()
+        # Peak-RAM discipline (v2 scale: 1.38B edges at 13.8M / 1.70B at 17M, k=100):
+        # u/v STAY int32 (vertex ids < ~17M) and the post-sort reindex is SEQUENTIAL
+        # with del — the old int64-everything simultaneous tuple fancy-index held
+        # ~9 full-edge 8-byte arrays at once (~99 GB at 13.8M, ~122 GB at 17M,
+        # over the 125 GB box); this path peaks ~55/68 GB instead.
+        src = gdf["src"].to_numpy()          # int32
+        dst = gdf["dst"].to_numpy()          # int32
+        w = gdf["weight"].to_numpy()         # float64
         del gdf
         u = np.minimum(src, dst); v = np.maximum(src, dst)
         del src, dst
         # canonical dedup (the kNN list carries both directions): min weight per pair
-        key = u * np.int64(n) + v
+        key = u.astype(np.int64) * np.int64(n) + v
         order = np.argsort(key, kind="stable")
-        key, u, v, w = key[order], u[order], v[order], w[order]
+        key = key[order]
+        u = u[order]
+        v = v[order]
+        w = w[order]
         del order
         first = np.ones(key.size, bool); first[1:] = key[1:] != key[:-1]
         starts = np.flatnonzero(first)

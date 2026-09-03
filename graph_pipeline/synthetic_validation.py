@@ -36,6 +36,22 @@ What each dataset certifies (and the known instrument limitations it documents):
                    of ambiguity/ARI/H0; where the verdict flips.
   - bridged3     : thin bridges chain single-linkage H0 (as documented) while
                    Leiden cuts them and HDBSCAN-leaf recovers the cores.
+  - dedupcert_*  : M10 DEDUP-CERTIFICATION family (2026-07-16; WSF_READINESS —
+                   required before ANY deduped-G6 number is quotable): burst-
+                   structured scenes (one pano_id + one 10 m cell per scene,
+                   ``burst`` near-duplicate frames each) on a known continuum /
+                   known blobs base. The full arm runs the steps as usual; a
+                   ``<name>_deduped`` arm is then DERIVED through the REAL
+                   ``v2_dedup/selector.py`` (registered D5 recipe) + the REAL
+                   ``v2_dedup/export_subsets.py`` route — exercising the exact
+                   selector semantics + injection contract the G6 populations
+                   use. Certification: the selector keeps exactly one frame per
+                   scene; the continuum/archipelago VERDICTS (s07g + H0) are
+                   dedup-INVARIANT (dedup must not induce a false archipelago on
+                   the continuum base, and must not destroy true blob structure).
+                   ON-DEMAND, not in the certified default suite:
+                     --datasets dedupcert_continuum,dedupcert_blobs \
+                     --report-suffix dedupcert
 
 Usage (CPU-only; smoke ~ minutes/dataset, full is several hours):
     conda run -n baukultur_vpr python synthetic_validation.py --scale smoke
@@ -59,7 +75,12 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE)
 import rigor  # pure-numpy primitives; safe to import under any variant
 
-SYNTH_ROOT = os.path.join(BASE, "outputs_synthetic")
+# SYNTH_ROOT is env-overridable (geometry audit A1, 2026-08-05): the operating-dimension
+# certification arm re-runs the SAME dataset names at D=512/4096, and dataset dirs contain
+# UNTAGGED files (embeddings_normed.mmap, manifest) that a re-run at a different dim silently
+# overwrites — contaminating the D=64 record (observed: blobs12 got a D=512 memmap beside
+# D=64 kNN artifacts). Each dim arm must run under its own root.
+SYNTH_ROOT = os.environ.get("SYNTH_ROOT", os.path.join(BASE, "outputs_synthetic"))
 D_DEFAULT = 64
 # NOTE: label FILES have no 'g' before the graph type (that prefix is only in
 # the consolidated COLUMN names) — see config.leiden_labels_path_tag.
@@ -178,6 +199,45 @@ def gen_overlap(n, D, sigma, K=8, seed=0):
     return _l2(np.concatenate(X)).astype(np.float32), np.concatenate(y), truth
 
 
+def gen_overlap_b6(n, D, sigma, K=8, zipf_a=0.0, aniso=1.0, seed=0):
+    """B6 detection-floor recalibration arms (GEOMETRY_TEST_PROGRAMME §3.4 /
+    open item B6): the certified overlap sweep is EQUAL-mass and ISOTROPIC,
+    so the s21 detection bracket has no stated scope for unequal-mass or
+    anisotropic archipelagos. Same orthogonal-center construction as
+    gen_overlap, with two stress axes:
+      zipf_a > 0  -> mode masses ~ 1/rank**zipf_a (a=1.6: largest/smallest
+                     ~ 28x at K=8), min 0.5% per mode;
+      aniso > 1   -> per-mode ONE stretched principal axis (random direction,
+                     sd = aniso*sigma; remaining D-1 axes at sigma) — the
+                     cheapest anisotropy that breaks the isotropic-ball
+                     assumption instruments implicitly calibrate on.
+    Truth carries the parameters so the harvest can bracket per family."""
+    rng = np.random.default_rng(seed)
+    Bq = np.linalg.qr(rng.standard_normal((D, K)))[0]
+    C = Bq.T
+    if zipf_a > 0:
+        w = 1.0 / np.arange(1, K + 1) ** zipf_a
+        w = np.maximum(w / w.sum(), 0.005)
+        w /= w.sum()
+        sizes = np.floor(w * n).astype(int)
+        sizes[0] += n - sizes.sum()
+    else:
+        sizes = _blob_sizes(n, K, rng)
+    X, y = [], []
+    for c in range(K):
+        noise = sigma * rng.standard_normal((sizes[c], D))
+        if aniso > 1.0:
+            u = rng.standard_normal(D)
+            u /= np.linalg.norm(u)
+            noise = noise + (aniso - 1.0) * sigma * \
+                rng.standard_normal((sizes[c], 1)) * u
+        X.append(C[c] + noise)
+        y.append(np.full(sizes[c], c, np.int32))
+    truth = {"kind": "overlap_b6", "K": K, "sigma": sigma,
+             "zipf_a": zipf_a, "aniso": aniso}
+    return _l2(np.concatenate(X)).astype(np.float32), np.concatenate(y), truth
+
+
 def _slerp(a, b, t):
     th = np.arccos(np.clip(a @ b, -1, 1))
     s = np.sin(th)
@@ -201,6 +261,93 @@ def gen_bridged(n, D, K=3, sigma=0.05, bridge_frac=0.015, seed=0):
         y.append(np.full(n_bridge, -1, np.int32))
     truth = {"kind": "bridged", "K": K, "sigma": sigma, "bridge_frac": bridge_frac}
     return _l2(np.concatenate(X)).astype(np.float32), np.concatenate(y), truth
+
+
+def gen_drowned(n, D, tau, d_s=16, K=8, sigma=0.05, seed=0):
+    """DROWNED ARCHIPELAGO (2026-07-08): K well-separated blobs confined to a
+    d_s-dim signal subspace + a (D-d_s)-dim nuisance tail whose eigen-spectrum
+    matches the real 7B embedding tail (sample spectrum
+    outputs/spectrum_7b_sample_eigs.npy when present; else the fitted power law
+    lambda_i ~ i^-1.016), scaled so trace(tail)/trace(signal) = tau. After L2
+    normalization the tail both shrinks the signal separation and adds distance
+    noise — the 'drowning' mechanism. The REAL 7B operating point (40k-row
+    sample, 2026-07-08): tau = 2.09 at d_s=16 (1.64 at d_s=25, 1.43 at d_s=32).
+    Tests the alternative reading of the continuum verdict: could the
+    instruments MISS a true archipelago because most variance lives off the
+    signal subspace? Detection jurisdiction per the battery's established
+    semantics: H0 components, HDBSCAN-EOM, Leiden recovery, s07g verdict —
+    the V2 mode gap is context-only on support-separated blobs (invisible to a
+    support-preserving null by design; see checks_blobs postmortem).
+    Run:  --scale full --dim 512 --datasets drowned_t025,...,drowned_t800
+          --report-suffix drowned    (not part of the certified default suite)."""
+    rng = np.random.default_rng(seed)
+    C = _centers(K, d_s, seed=seed)
+    sizes = _blob_sizes(n, K, rng)
+    Xs, y = [], []
+    for c in range(K):
+        Xs.append(C[c] + sigma * rng.standard_normal((sizes[c], d_s)))
+        y.append(np.full(sizes[c], c, np.int32))
+    S = np.concatenate(Xs)
+    m = D - d_s
+    spec_p = os.path.join(BASE, "outputs", "spectrum_7b_sample_eigs.npy")
+    if os.path.exists(spec_p):
+        lam = np.load(spec_p)[d_s:d_s + m].astype(np.float64)
+        if len(lam) < m:                     # extend by the fitted power law
+            ext = lam[-1] * (((np.arange(len(lam), m) + 1 + d_s)
+                              / (len(lam) + d_s)) ** -1.016)
+            lam = np.concatenate([lam, ext])
+    else:
+        lam = (np.arange(1, m + 1) + d_s) ** -1.016
+    sig_var = float(S.var(0).sum())
+    lam = lam * (tau * sig_var / lam.sum())
+    T = rng.standard_normal((n, m)) * np.sqrt(lam)[None, :]
+    X = _l2(np.concatenate([S, T], axis=1))
+    truth = {"kind": "drowned", "K": K, "sigma": sigma, "d_signal": d_s,
+             "tau": tau, "tau_real_ds16": 2.09}
+    return X.astype(np.float32), np.concatenate(y), truth
+
+
+def gen_dedup_burst(n, D, base="continuum", burst=6, twin_dist=5e-3, seed=0):
+    """M10 dedup-certification generator: a known-answer BASE (continuum filament
+    or 12 separated blobs) sampled at scene level, then expanded into bursts of
+    ``burst`` near-duplicate frames per scene (jitter ~ twin_dist, well inside
+    the 0.05 twin tol) — the capture-redundancy structure the D5 scene dedup
+    targets. Extra manifest columns give each scene ONE pano_id and ONE 10 m
+    LV95 cell (centers snapped to cell centers, jitter ±2 m, so the selector's
+    (scene, cell) stage keeps EXACTLY one frame per scene — the expected kept
+    count is exact, not approximate). Returns (X, labels, truth, extra_cols)."""
+    rng = np.random.default_rng(seed + 17)
+    n_scenes = int(np.ceil(n / burst))
+    if base == "continuum":
+        Xs, ys, _t0 = gen_continuum(n_scenes, D, sigma=0.05, seed=seed)
+    elif base == "blobs":
+        Xs, ys, _t0 = gen_blobs(n_scenes, D, K=12, sigma=0.05, seed=seed)
+    else:
+        raise ValueError(f"unknown dedupcert base {base!r}")
+    reps = np.repeat(np.arange(n_scenes), burst)[:n]      # scene id per frame
+    X = _l2(Xs[reps] + (twin_dist / np.sqrt(D))
+            * rng.standard_normal((n, D))).astype(np.float32)
+    labels = ys[reps].astype(np.int32)
+    n_scenes_used = int(np.unique(reps).size)
+    # one 10 m cell per scene: centers at cell centers (…+5 m), jitter ±2 m
+    ge = (reps % 1000).astype(np.float64)
+    gn = (reps // 1000).astype(np.float64)
+    east = E0 + 50_000.0 + ge * 30.0 + 5.0 + rng.uniform(-2.0, 2.0, n)
+    north = N0 + 50_000.0 + gn * 30.0 + 5.0 + rng.uniform(-2.0, 2.0, n)
+    extra_cols = {
+        "global_index": np.arange(n, dtype=np.int64),
+        "image_uid": np.array([f"synthuid_{i:08d}" for i in range(n)]),
+        "source": np.array(["mapillary_sequence"] * n),
+        "pano_id": np.array([f"scene_{r:07d}" for r in reps]),
+        "lv95_easting": east, "lv95_northing": north,
+        "spatial_split": np.array(["dev"] * n),
+    }
+    truth = {"kind": "dedupcert", "base": base, "burst": int(burst),
+             "K": (12 if base == "blobs" else None),
+             "n_scenes": n_scenes_used,
+             "expected_kept_frac": n_scenes_used / float(n),
+             "twin_dist": twin_dist}
+    return X, labels, truth, extra_cols
 
 
 # ---------------------------------------------------------------------------
@@ -249,6 +396,48 @@ for _sig in sorted(set(OVERLAP_SIGMAS_SMOKE) | set(OVERLAP_SIGMAS_FULL)):
         gen=(lambda n, D, s, _x=_sig: gen_overlap(n, D, sigma=_x, seed=s)),
         steps=["knn", "graph50", "graph100", "graph200", "leiden", "hdbscan",
                "softmix", "h0", "clusterability"])
+# drowned-archipelago sweep (on demand, --report-suffix drowned; tau grid
+# brackets the real 7B operating point tau~=2.1 at d_s=16)
+DROWNED_TAUS = (0.25, 0.5, 1.0, 2.0, 4.0, 8.0)
+for _tau in DROWNED_TAUS:
+    DATASETS[f"drowned_t{int(round(_tau*100)):03d}"] = dict(
+        gen=(lambda n, D, s, _x=_tau: gen_drowned(n, D, tau=_x, seed=s)),
+        steps=["knn", "graph50", "graph100", "graph200", "leiden", "hdbscan",
+               "h0", "clusterability", "clusterability_modes"])
+# B6 detection-floor family (on demand, --report-suffix b6; NOT in the
+# certified default suite). Three stress families x the sigma ladder around
+# the registered equal-mass floor: unequal mass (zipf a=1.6), anisotropic
+# (axis ratio 8), and the combined worst case.
+B6_SIGMAS = (0.18, 0.30, 0.55)
+for _sig in B6_SIGMAS:
+    _tag = f"s{int(round(_sig*100)):02d}"
+    B6_STEPS = ["knn", "graph50", "graph100", "graph200", "leiden", "hdbscan",
+                "h0", "clusterability", "clusterability_modes"]
+    DATASETS[f"b6um_{_tag}"] = dict(
+        gen=(lambda n, D, s, _x=_sig: gen_overlap_b6(n, D, sigma=_x,
+                                                     zipf_a=1.6, seed=s)),
+        steps=B6_STEPS)
+    DATASETS[f"b6an_{_tag}"] = dict(
+        gen=(lambda n, D, s, _x=_sig: gen_overlap_b6(n, D, sigma=_x,
+                                                     aniso=8.0, seed=s)),
+        steps=B6_STEPS)
+    DATASETS[f"b6ua_{_tag}"] = dict(
+        gen=(lambda n, D, s, _x=_sig: gen_overlap_b6(n, D, sigma=_x,
+                                                     zipf_a=1.6, aniso=8.0,
+                                                     seed=s)),
+        steps=B6_STEPS)
+# M10 dedup-certification family (on demand, --report-suffix dedupcert; NOT in
+# the certified default suite). ``dedup_derive`` makes the runner derive a
+# <name>_deduped arm through the REAL v2_dedup selector + subset exporter and
+# run the SAME steps on it; the pair is scored for dedup-invariance.
+DEDUPCERT_STEPS = ["knn", "graph100", "leiden", "hdbscan", "h0",
+                   "clusterability", "clusterability_modes"]
+DATASETS["dedupcert_continuum"] = dict(
+    gen=lambda n, D, s: gen_dedup_burst(n, D, base="continuum", seed=s),
+    steps=DEDUPCERT_STEPS, dedup_derive=True)
+DATASETS["dedupcert_blobs"] = dict(
+    gen=lambda n, D, s: gen_dedup_burst(n, D, base="blobs", seed=s),
+    steps=DEDUPCERT_STEPS, dedup_derive=True)
 
 
 def default_datasets(scale):
@@ -261,7 +450,7 @@ def default_datasets(scale):
 # ---------------------------------------------------------------------------
 # Dataset writer (the s02 data contract, no config import)
 # ---------------------------------------------------------------------------
-def write_dataset(name, X, labels, truth, seed=0):
+def write_dataset(name, X, labels, truth, seed=0, extra_cols=None):
     import pandas as pd
     import shutil
     n, D = X.shape
@@ -290,16 +479,60 @@ def write_dataset(name, X, labels, truth, seed=0):
         cn = N0 + 30_000 + (i // 8) * 55_000
         east[m] = ce + rng.normal(0, 2_000, m.sum())
         north[m] = cn + rng.normal(0, 2_000, m.sum())
-    pd.DataFrame({
+    cols = {
         "image_id": [f"synth_{name}_{i:08d}" for i in range(n)],
         "lv95_easting": east, "lv95_northing": north,
         "source": "synthetic", "source_dataset": name, "image_type": "flat",
         "is_ugc": False, "suffix": "jpg", "pano_id": "",
-    }).to_parquet(os.path.join(dset, "manifest.parquet"), index=False)
+    }
+    # generator-provided manifest columns (dedupcert: image_uid/global_index/
+    # pano_id/spatial_split/per-scene coords) override or extend the defaults
+    cols.update(extra_cols or {})
+    pd.DataFrame(cols).to_parquet(os.path.join(dset, "manifest.parquet"), index=False)
     np.save(os.path.join(dset, "true_labels.npy"), labels)
     with open(os.path.join(dset, "truth.json"), "w") as f:
         json.dump(truth | {"n": int(n), "D": int(D)}, f, indent=2)
     return dset
+
+
+def derive_deduped(name, D):
+    """M10: derive ``<name>_deduped`` from a written parent battery dataset by
+    running the REAL D5 machinery — ``v2_dedup/selector.py`` (registered dedup
+    recipe: pano-only here, no pHash sidecar) then ``v2_dedup/export_subsets.py``
+    (the certified SYNTH_OUT injection contract). Battery datasets are not
+    attested v2 manifests, so both are invoked with skip_marker_check (the
+    contract under test is the SELECTOR/EXPORTER semantics, not attestation).
+    Writes the derived arm's truth.json/true_labels.npy; returns its name."""
+    from v2_dedup import selector, export_subsets
+    dset = os.path.join(SYNTH_ROOT, name)
+    # re-deriving invalidates any prior completion sentinel on the derived arm
+    stale = os.path.join(SYNTH_ROOT, f"{name}_deduped", "steps_done.json")
+    if os.path.exists(stale):
+        os.remove(stale)
+    rep = selector.run(os.path.join(dset, "manifest.parquet"),
+                       os.path.join(dset, "dedup"), phash_path=None,
+                       populations=["within_seq"], partition="dev",
+                       skip_marker_check=True)
+    pop = rep["populations"]["within_seq"]
+    idx = np.load(pop["deduped_npy"])
+    out_name = f"{name}_deduped"
+    out_dir = os.path.join(SYNTH_ROOT, out_name)
+    export_subsets.export(dset, idx, out_dir, out_name, "synthetic",
+                          expected_dim=D, skip_marker_check=True, force=True)
+    os.makedirs(os.path.join(out_dir, "logs"), exist_ok=True)
+    parent_truth = json.load(open(os.path.join(dset, "truth.json")))
+    y = np.load(os.path.join(dset, "true_labels.npy"))
+    np.save(os.path.join(out_dir, "true_labels.npy"), y[idx])
+    truth = parent_truth | {
+        "deduped": True, "parent": name, "n": int(len(idx)),
+        "selector_kept_frac": float(pop["dedup_kept_frac"]),
+        "selector_stage_counts": pop["stage_counts"],
+    }
+    with open(os.path.join(out_dir, "truth.json"), "w") as f:
+        json.dump(truth, f, indent=2)
+    print(f"  [{name}] derived {out_name}: {len(idx):,}/{parent_truth['n']:,} rows "
+          f"kept ({pop['dedup_kept_frac']:.1%}) via the REAL selector+exporter")
+    return out_name
 
 
 # ---------------------------------------------------------------------------
@@ -331,11 +564,13 @@ STEP_CMDS = {
 }
 
 
-def run_steps(name, D, steps, timeout=7200):
+def run_steps(name, D, steps, timeout=None):
+    if timeout is None:
+        timeout = int(os.environ.get("BATTERY_STEP_TIMEOUT", 7200))
     dset = os.path.join(SYNTH_ROOT, name)
     env = dict(os.environ,
                LANDSCAPE_VARIANT="synthetic",
-               SYNTH_OUT=os.path.join("outputs_synthetic", name),
+               SYNTH_OUT=os.path.join(SYNTH_ROOT, name),
                SYNTH_DIM=str(D),
                REDUCTION_TAG=f"native{D}",
                FAISS_CPU="1", HDBSCAN_CPU="1", S07I_CPU="1", S07H_CPU="1",
@@ -356,7 +591,30 @@ def run_steps(name, D, steps, timeout=7200):
               + ("" if r.returncode == 0 else f" — see {log_path}"))
         if r.returncode != 0:
             break
+    # Crash-resume sentinel: written ONLY when every step ran and returned 0.
+    # write_dataset() rmtree's the dir on regeneration, so a sentinel can never
+    # describe a half-regenerated dataset.
+    if len(results) == len(steps) and all(v["rc"] == 0 for v in results.values()):
+        with open(os.path.join(dset, "steps_done.json"), "w") as f:
+            json.dump({"D": int(D), "steps": list(steps), "results": results}, f)
     return results
+
+
+def _resume_complete(name, n, D, steps, check_n=True):
+    """True iff the dataset dir proves a completed identical run: truth.json
+    matches (n, D) and steps_done.json covers every requested step at this D.
+    Generation is seeded, so identical (n, D, seed) => identical data; anything
+    that fails this check is regenerated clean (write_dataset rmtree contract)."""
+    dset = os.path.join(SYNTH_ROOT, name)
+    truth = _jload(os.path.join(dset, "truth.json"))
+    done = _jload(os.path.join(dset, "steps_done.json"))
+    if not truth or not done:
+        return False
+    if int(truth.get("D", -1)) != int(D) or int(done.get("D", -1)) != int(D):
+        return False
+    if check_n and int(truth.get("n", -1)) != int(n):
+        return False
+    return set(steps).issubset(set(done.get("steps") or []))
 
 
 # ---------------------------------------------------------------------------
@@ -910,17 +1168,215 @@ def checks_ramp(h):
     return rows
 
 
+def checks_drowned_level(h):
+    """Per-tau measurement rows for the drowned-archipelago sweep. Detection
+    jurisdiction: H0 components, HDBSCAN-EOM, Leiden ARI, s07g verdict. The V2
+    mode gap is context-only while blobs are support-separated (invisible to a
+    support-preserving null); as tau closes the voids it MAY start firing —
+    tracked as INFO either way."""
+    rows = []
+    t = h["truth"]
+    K, tau = t["K"], t["tau"]
+    y, lab = h["true_labels"], h["ref_leiden"]
+    meas = {"tau": tau, "K": K, "leiden_ari": None, "hdb_eom_ok": None,
+            "h0_arch": None, "s07g_arch": None, "v2_fires": None}
+    if lab is not None:
+        meas["leiden_ari"] = _ari(y, lab)
+        rows.append(_row(f"drowned_leiden_ari_tau{tau}", "INFO",
+                         f"ARI={meas['leiden_ari']:.3f}, "
+                         f"K_ref={len(np.unique(lab))}", f"truth K={K}"))
+    eom, _leaf = _eom_leaf_rows(h)
+    if eom is not None and len(eom):
+        meas["hdb_eom_ok"] = bool(((eom["n_clusters"] == K)
+                                   & (eom["pct_noise"] < 10)).any())
+        rows.append(_row(f"drowned_hdbscan_eom_tau{tau}", "INFO",
+                         f"clusters={list(eom['n_clusters'])}, "
+                         f"noise={[round(x, 1) for x in eom['pct_noise']]}",
+                         f"detects iff some EOM setting: K={K}, noise<10%"))
+    if h["h0"]:
+        meas["h0_arch"] = "archipelago" in h["h0"].get("verdict", "")
+        rows.append(_row(f"drowned_h0_tau{tau}", "INFO",
+                         f"components={h['h0']['raw_connected_components']}, "
+                         f"largest={h['h0']['largest_component_fraction']:.3f}, "
+                         f"verdict={h['h0'].get('verdict', '')[:40]}",
+                         f"detects iff verdict reads archipelago (truth K={K})"))
+    c = h.get("clusterability")
+    if c:
+        meas["s07g_arch"] = "archipelago" in c.get("verdict", "")
+        rows.append(_row(f"drowned_s07g_verdict_tau{tau}", "INFO",
+                         c.get("verdict", "")[:70], "archipelago = detected"))
+    g2 = (h.get("clusterability_modes") or {}).get("gap_statistic")
+    if g2:
+        meas["v2_fires"] = bool(g2["gap"] > g2["s_k"] and g2["gap"] > 0)
+        rows.append(_row(f"drowned_gapv2_context_tau{tau}", "INFO",
+                         f"gap={g2['gap']:.4f} (s_k={g2['s_k']:.4f}), "
+                         f"n_modes={g2.get('n_modes_above_flat_max_mean')}",
+                         "context-only: support modes invisible to the "
+                         "support-preserving null while voids persist"))
+    rows.append({"_drowned_meas": meas})
+    return rows
+
+
+def checks_drowned_sweep(meas):
+    """Sweep verdict: the detection frontier per instrument vs the REAL 7B
+    operating point (tau=2.09 at d_s=16). Certification = the instrument suite
+    still sees a true archipelago at the real tail mass."""
+    TAU_REAL = 2.09
+    meas = sorted(meas, key=lambda m: m["tau"])
+    taus = [m["tau"] for m in meas]
+    rows = []
+
+    def frontier(key, ok_fn):
+        det = [ok_fn(m) for m in meas]
+        f = None
+        for t, d in zip(taus, det):
+            if d:
+                f = t
+        return f, det
+
+    f_ari, det_ari = frontier("leiden", lambda m: (m["leiden_ari"] or 0) >= 0.9)
+    f_hdb, det_hdb = frontier("hdb", lambda m: bool(m["hdb_eom_ok"]))
+    f_h0, det_h0 = frontier("h0", lambda m: bool(m["h0_arch"]))
+    f_g, det_g = frontier("s07g", lambda m: bool(m["s07g_arch"]))
+    tbl = " | ".join(f"tau={t:g}: ari={m['leiden_ari'] if m['leiden_ari'] is None else round(m['leiden_ari'], 2)}"
+                     f" hdb={m['hdb_eom_ok']} h0={m['h0_arch']} s07g={m['s07g_arch']}"
+                     for t, m in zip(taus, meas))
+    rows.append(_row("drowned_detection_table", "INFO", tbl,
+                     "per-instrument detection vs tau"))
+    lo = meas[0]
+    sane = (lo["leiden_ari"] or 0) >= 0.95 and lo["h0_arch"]
+    rows.append(_row("drowned_family_sanity_low_tau",
+                     "PASS" if sane else "FAIL",
+                     f"tau={lo['tau']}: ARI={lo['leiden_ari']:.3f}, "
+                     f"h0_arch={lo['h0_arch']}",
+                     "at the lowest tail mass the blobs must be trivially "
+                     "detected, else the family itself is mis-generated"))
+    for nm, f in (("leiden_ari>=0.9", f_ari), ("hdbscan_eom", f_hdb),
+                  ("h0_components", f_h0), ("s07g_verdict", f_g)):
+        rows.append(_row(f"drowned_frontier_{nm}", "INFO",
+                         f"max detecting tau = {f}",
+                         f"real 7B operating point tau ~= {TAU_REAL}"))
+    detect_at_real = [ok for t, ok in zip(taus, det_h0) if t >= TAU_REAL][:1]
+    core = {"h0": det_h0, "leiden": det_ari, "s07g": det_g}
+    at_real = {k: ([ok for t, ok in zip(taus, v) if t >= TAU_REAL][:1] or [None])[0]
+               for k, v in core.items()}
+    n_det = sum(1 for v in at_real.values() if v)
+    rows.append(_row("drowned_instruments_see_archipelago_at_real_tail_mass",
+                     "PASS" if n_det >= 2 else "FAIL",
+                     f"at first tau >= {TAU_REAL}: {at_real}",
+                     ">=2 of (H0, Leiden, s07g) still detect a TRUE archipelago "
+                     "at the real data's tail/signal ratio — else the continuum "
+                     "verdict could be a drowning artifact (real caveat)"))
+    return rows
+
+
+def checks_dedupcert_level(h):
+    """Per-arm measurement rows for the M10 dedup-certification family. The
+    pass/fail certification lives in checks_dedupcert_pair (full vs deduped);
+    here each arm records its verdict-bearing readings + selector semantics."""
+    rows = []
+    t = h["truth"]
+    base, deduped = t["base"], bool(t.get("deduped"))
+    arm = "deduped" if deduped else "full"
+    meas = {"base": base, "deduped": deduped, "n": t.get("n"),
+            "s07g_verdict": None, "h0_arch": None, "h0_gap_ratio": None,
+            "leiden_ari": None, "v2_fires": None}
+    if deduped:
+        kept, exp = t.get("selector_kept_frac"), t.get("expected_kept_frac")
+        ok = kept is not None and exp is not None and abs(kept - exp) < 0.02
+        rows.append(_row(f"dedupcert_{base}_selector_semantics",
+                         "PASS" if ok else "FAIL",
+                         f"kept={kept:.4f} (stages {t.get('selector_stage_counts')})",
+                         f"~{exp:.4f} (exactly one frame per scene; D5 recipe "
+                         f"via the REAL v2_dedup selector)"))
+    c = h.get("clusterability")
+    if c:
+        meas["s07g_verdict"] = c.get("verdict", "")
+        rows.append(_row(f"dedupcert_{base}_{arm}_s07g_verdict", "INFO",
+                         c.get("verdict", "")[:70], "compared across arms"))
+    if h["h0"]:
+        meas["h0_arch"] = "archipelago" in h["h0"].get("verdict", "")
+        meas["h0_gap_ratio"] = h["h0"].get("gap_ratio_lumpiness")
+        rows.append(_row(f"dedupcert_{base}_{arm}_h0", "INFO",
+                         f"components={h['h0']['raw_connected_components']}, "
+                         f"gap_ratio={meas['h0_gap_ratio']:.3f}, "
+                         f"arch={meas['h0_arch']}", "compared across arms"))
+    if base == "blobs" and h["ref_leiden"] is not None and h["true_labels"] is not None:
+        meas["leiden_ari"] = _ari(h["true_labels"], h["ref_leiden"])
+        rows.append(_row(f"dedupcert_blobs_{arm}_leiden_ari", "INFO",
+                         f"ARI={meas['leiden_ari']:.3f}", "truth K=12 both arms"))
+    g2 = (h.get("clusterability_modes") or {}).get("gap_statistic")
+    if g2:
+        meas["v2_fires"] = bool(g2["gap"] > g2["s_k"] and g2["gap"] > 0)
+        rows.append(_row(f"dedupcert_{base}_{arm}_gapv2", "INFO",
+                         f"gap={g2['gap']:.4f} (s_k={g2['s_k']:.4f}), "
+                         f"fires={meas['v2_fires']}", "compared across arms"))
+    rows.append({"_dedupcert_meas": meas})
+    return rows
+
+
+def checks_dedupcert_pair(meas):
+    """M10 certification verdict: full-vs-deduped invariance per base. The
+    deduped-G6 route is only trustworthy if (a) dedup never manufactures an
+    archipelago out of a true continuum and (b) dedup never destroys true blob
+    structure — both scored here from the paired arms."""
+    rows = []
+    by_base = {}
+    for m in meas:
+        by_base.setdefault(m["base"], {})["deduped" if m["deduped"] else "full"] = m
+    for base, arms in sorted(by_base.items()):
+        full, ded = arms.get("full"), arms.get("deduped")
+        if not (full and ded):
+            rows.append(_row(f"dedupcert_{base}_pair_complete", "FAIL",
+                             f"arms present: {sorted(arms)}",
+                             "both full + deduped arms (run the derive step)"))
+            continue
+
+        def _kind(v):
+            v = v or ""
+            return ("archipelago" if "archipelago" in v else
+                    "continuum" if "continuum" in v else "other")
+
+        kf, kd = _kind(full["s07g_verdict"]), _kind(ded["s07g_verdict"])
+        rows.append(_row(f"dedupcert_{base}_verdict_dedup_invariant",
+                         "PASS" if (kf == kd and kf != "other") else "FAIL",
+                         f"full={kf}, deduped={kd}",
+                         "same s07g verdict direction on both arms"))
+        if base == "continuum":
+            rows.append(_row("dedupcert_continuum_no_false_archipelago",
+                             "PASS" if (kd == "continuum"
+                                        and ded["h0_arch"] is False) else "FAIL",
+                             f"deduped: s07g={kd}, h0_arch={ded['h0_arch']}",
+                             "dedup must NOT induce a false archipelago on a "
+                             "true continuum (the D5 deduped-G6 hazard)"))
+        if base == "blobs":
+            det = (kd == "archipelago") or bool(ded["h0_arch"])
+            rows.append(_row("dedupcert_blobs_structure_survives_dedup",
+                             "PASS" if det else "FAIL",
+                             f"deduped: s07g={kd}, h0_arch={ded['h0_arch']}, "
+                             f"ARI={ded['leiden_ari']}",
+                             "true separated blobs still detected after dedup"))
+        if full["h0_gap_ratio"] is not None and ded["h0_gap_ratio"] is not None:
+            rows.append(_row(f"dedupcert_{base}_h0_gap_drift", "INFO",
+                             f"full={full['h0_gap_ratio']:.3f} -> "
+                             f"deduped={ded['h0_gap_ratio']:.3f}",
+                             "characterization of the dedup effect on H0"))
+    return rows
+
+
 CHECKS = {"blobs": checks_blobs, "continuum": checks_continuum,
           "humped": checks_humped, "ramp": checks_ramp,
           "idim": checks_idim, "bridged": checks_bridged,
-          "overlap": checks_overlap_level}
+          "overlap": checks_overlap_level, "overlap_b6": checks_overlap_level,
+          "drowned": checks_drowned_level,
+          "dedupcert": checks_dedupcert_level}
 
 
 # ---------------------------------------------------------------------------
 # Battery driver + report
 # ---------------------------------------------------------------------------
 def score_all(names, D):
-    all_rows, overlap_meas = {}, []
+    all_rows, overlap_meas, drowned_meas, dedup_meas = {}, [], [], []
     for name in names:
         h = harvest(name, D)
         if h["truth"] is None:
@@ -929,16 +1385,25 @@ def score_all(names, D):
             continue
         rows = CHECKS[h["truth"]["kind"]](h)
         meas = [r.pop("_overlap_meas") for r in rows if "_overlap_meas" in r]
+        dmeas = [r.pop("_drowned_meas") for r in rows if "_drowned_meas" in r]
+        ddmeas = [r.pop("_dedupcert_meas") for r in rows if "_dedupcert_meas" in r]
         rows = [r for r in rows if "check" in r]
         overlap_meas.extend(meas)
+        drowned_meas.extend(dmeas)
+        dedup_meas.extend(ddmeas)
         all_rows[name] = rows
     if overlap_meas:
         all_rows["overlap_sweep"] = checks_overlap_sweep(overlap_meas)
+    if drowned_meas:
+        all_rows["drowned_sweep"] = checks_drowned_sweep(drowned_meas)
+    if dedup_meas:
+        all_rows["dedupcert_pair"] = checks_dedupcert_pair(dedup_meas)
     return all_rows
 
 
-def write_report(all_rows, run_log, D, scale, n):
+def write_report(all_rows, run_log, D, scale, n, suffix=""):
     os.makedirs(SYNTH_ROOT, exist_ok=True)
+    sfx = f"_{suffix}" if suffix else ""
     flat = [r | {"dataset": ds} for ds, rows in all_rows.items() for r in rows]
     n_pass = sum(r["status"] == "PASS" for r in flat)
     n_fail = sum(r["status"] == "FAIL" for r in flat)
@@ -946,7 +1411,7 @@ def write_report(all_rows, run_log, D, scale, n):
     report = {"scale": scale, "n_per_dataset": n, "D": D,
               "summary": {"PASS": n_pass, "FAIL": n_fail, "INFO": n_info},
               "run_log": run_log, "checks": flat}
-    jp = os.path.join(SYNTH_ROOT, "synthetic_validation_report.json")
+    jp = os.path.join(SYNTH_ROOT, f"synthetic_validation_report{sfx}.json")
     with open(jp, "w") as f:
         json.dump(report, f, indent=2)
 
@@ -971,7 +1436,7 @@ def write_report(all_rows, run_log, D, scale, n):
         for r in fails:
             md.append(f"- `{r['dataset']}/{r['check']}`: measured {r['measured']} "
                       f"vs expected {r['expected']}. {r.get('note','')}")
-    mp = os.path.join(SYNTH_ROOT, "synthetic_validation_report.md")
+    mp = os.path.join(SYNTH_ROOT, f"synthetic_validation_report{sfx}.md")
     with open(mp, "w") as f:
         f.write("\n".join(md) + "\n")
     print(f"\n[battery] {n_pass} PASS / {n_fail} FAIL / {n_info} INFO -> {mp}")
@@ -990,6 +1455,13 @@ def main():
     ap.add_argument("--with-s07h", action="store_true",
                     help="also run the cross-paradigm gate where applicable")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--report-suffix", default="",
+                    help="write synthetic_validation_report_<suffix>.{json,md} "
+                         "instead of clobbering the certified default report")
+    ap.add_argument("--resume", action="store_true",
+                    help="skip datasets whose dir carries a matching steps_done.json "
+                         "(all-steps-ok sentinel; crash resume only — default off "
+                         "keeps the always-regenerate contract)")
     a = ap.parse_args()
 
     n = a.n or (12_000 if a.scale == "smoke" else 150_000)
@@ -1002,15 +1474,40 @@ def main():
     if not a.score_only:
         for nm in names:
             spec = DATASETS[nm]
-            print(f"[battery] === {nm} (n={n:,}, D={a.dim}) ===")
-            X, labels, truth = spec["gen"](n, a.dim, a.seed)
-            write_dataset(nm, X, labels, truth, seed=a.seed)
             steps = list(spec["steps"])
             if a.with_s07h and "leiden" in steps:
                 steps.append("crossparadigm")
+            if a.resume and _resume_complete(nm, n, a.dim, steps) and (
+                    not spec.get("dedup_derive")
+                    or _resume_complete(f"{nm}_deduped", n, a.dim, steps,
+                                        check_n=False)):
+                print(f"[battery] === {nm} (n={n:,}, D={a.dim}) === "
+                      f"RESUME: complete on disk, skipping")
+                run_log[nm] = {"resumed": True}
+                continue
+            print(f"[battery] === {nm} (n={n:,}, D={a.dim}) ===")
+            gen_out = spec["gen"](n, a.dim, a.seed)
+            X, labels, truth = gen_out[:3]
+            extra_cols = gen_out[3] if len(gen_out) > 3 else None
+            write_dataset(nm, X, labels, truth, seed=a.seed, extra_cols=extra_cols)
             run_log[nm] = run_steps(nm, a.dim, steps)
-    all_rows = score_all(names, a.dim)
-    write_report(all_rows, run_log, a.dim, a.scale, n)
+            if spec.get("dedup_derive"):
+                # M10: derive the deduped arm through the REAL selector+exporter
+                # and run the SAME steps on it (paired dedup-invariance scoring).
+                dnm = derive_deduped(nm, a.dim)
+                run_log[dnm] = run_steps(dnm, a.dim, steps)
+    # score derived deduped arms alongside their parents (also in --score-only)
+    score_names = list(names)
+    for nm in names:
+        if DATASETS[nm].get("dedup_derive"):
+            dnm = f"{nm}_deduped"
+            if os.path.exists(os.path.join(SYNTH_ROOT, dnm, "truth.json")):
+                score_names.append(dnm)
+            else:
+                print(f"[battery] WARNING: {nm} has no derived {dnm} on disk — "
+                      f"the dedupcert pair check will FAIL as incomplete.")
+    all_rows = score_all(score_names, a.dim)
+    write_report(all_rows, run_log, a.dim, a.scale, n, suffix=a.report_suffix)
 
 
 if __name__ == "__main__":

@@ -1,20 +1,77 @@
+# Pre-registered candidate-signature criteria.
+#
+# PROVENANCE (audit 2026-05-31, item 1): this reference_configuration is asserted
+# at runtime (s14._assert_reference_consistency) to equal the pipeline's executed
+# reference in graph_pipeline/config.py (REF_PCA/REF_K/REF_GRAPH/REF_RES/REF_SEED).
+# If they diverge, s14 raises rather than silently validating a different
+# clustering than the one registered here.
+#
+# CANONICAL = THE RAW NATIVE CLUSTERING (zero DR), per the 2026-06-02 pivot. The
+# canonical representation is the raw native tag (native4096 / native1280) — NO DR is
+# ever promoted to canonical. s07f_config_benchmark ranks every (backbone x DR tag) on
+# pre-registered quality pillars (topological fidelity, per-config STL alignment,
+# reproducibility, balance, low nuisance coupling; modularity excluded as non-comparable
+# across DR) ONLY to CHARACTERIZE robustness/recoverability and what compression costs —
+# its canonical_config.json "winner" is a diagnostic SUPPORT RESULT, not a promoted DR.
+# Candidate signatures are confirmed by persistence of the RAW clustering across the
+# diagnostic baselines, both backbones, AND the co-equal clustering paradigms (Leiden,
+# HDBSCAN, k-means, soft-mixture; s09/s09c/s07e/s07h) plus the full-data topology/
+# clusterability checks (s07g/s07i). pca256 is retained ONLY as the legacy PCA-baseline
+# anchor for the diagnostic comparison (and until the model/criteria are repointed to the
+# raw tag). s14 asserts this file's reference_configuration == config.REF_*.
 reference_configuration:
-  pca_dim: 256
+  tag: native4096
   k: 100
   graph_type: snn_jaccard
   resolution: 1.0
   seed: 0
 
 candidate_signature_thresholds:
-  seed_stability_min: 0.70         # mean best-match Jaccard across seeds
-  k_stability_min: 0.60            # mean across k ∈ {50, 200}
-  graph_stability_min: 0.60        # mean across {mutual_knn, mutual_snn_jaccard}
-  resolution_stability_min: 0.50   # mean across adjacent resolutions
-  spatial_coherence_min: TBD       # set after s13 null calibration
-  geodata_purity_min: TBD          # set after s13 null calibration
+  # Per-cluster stability (mean best-match Jaccard across each perturbation axis).
+  # s07b also emits the stricter bidirectional (split+merge-penalizing) variants
+  # as *_stability_bidir; switch the gates to those for a stronger criterion.
+  seed_stability_min: 0.70
+  k_stability_min: 0.60
+  graph_stability_min: 0.60
+  resolution_stability_min: 0.50
+
+  # Negative control. With ~157 clusters tested, gate on the Benjamini-Hochberg
+  # FDR q-value (s13 emits negative_control_qvalue), not the raw p — fdr_alpha is
+  # the family-wise false-discovery rate. negative_control_p_max is kept only as a
+  # fallback for runs where s13 predates the q-value column.
+  fdr_alpha: 0.05
   negative_control_p_max: 0.01
 
+  # Spatial / geodata gates: still TBD until calibrated from the s13 null. While
+  # TBD they are reported as INACTIVE by s14 (not silently passed).
+  spatial_coherence_min: TBD
+  geodata_purity_min: TBD
+
+  # Chance-corrected STL alignment (s12b stl_enrichment). log2_enrichment > 0 means
+  # the cluster concentrates in its dominant STL type beyond the coverage marginal.
+  # TBD/absent -> gate inactive (and inactive if s12b has not been run).
+  stl_log2_enrichment_min: TBD
+
+  # Nuisance control (s11b): exclude clusters that are capture artifacts — dominated
+  # by one camera/source/UGC/season value beyond the marginal. The gate is the
+  # boolean ``nuisance_confounded`` flag (always applied when s11b has run); these
+  # thresholds define that flag inside s11b.
+  nuisance_confound_log2_enrichment_max: 1.0   # >=2x marginal AND
+  nuisance_confound_purity_max: 0.80           # >=80% one value -> confounded
+
+  # Cross-paradigm gate (s07h): a candidate must be recovered by inductive biases
+  # OTHER than graph-modularity, else it is a Leiden-only artifact. REQUIRED gate
+  # (boolean cross_paradigm_pass) when s07h has run. Thresholds define that flag:
+  cross_paradigm_hdbscan_jaccard_min: 0.50     # density recovery: best-match Jaccard
+  cross_paradigm_hdbscan_noise_max: 0.50       #   AND <=50% of members are HDBSCAN noise
+  cross_paradigm_modal_responsibility_min: 0.50  # soft modal separation (vs gradient slice)
+
+# Cross-method persistence (s07e cross_method_consensus): the headline evidence for
+# a model-invariant signature. Not a hard gate (it depends on which backbones/DR
+# tags exist yet); reported alongside the flag. >= this is "persists across methods".
+cross_method_consensus_strong: 0.50
+
 scope_caveat: |
-  These criteria establish robustness conditional on the DINOv3 embedding.
+  These criteria establish robustness conditional on the DINOv3 embedding(s).
   They do not validate the embedding itself against human perceptual structure.
-  That validation is performed in WP2 (gaze tracking).
+  That validation is performed separately (gaze tracking).

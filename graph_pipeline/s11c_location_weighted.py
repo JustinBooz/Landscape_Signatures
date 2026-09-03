@@ -45,14 +45,24 @@ COHERENCE_SAMPLE = 1000   # matches s11's O(n^2) cap
 def location_ids(pano_id, source, easting, northing, grid_m, street_sources):
     """One int64 location id per image: pano_id for pano sources, a grid_m cell for
     street sources. Pano ids map to NEGATIVE codes, grid cells to NON-NEGATIVE, so
-    the two namespaces never collide (matches bidirectional_model burst keys)."""
+    the two namespaces never collide (matches bidirectional_model burst keys).
+
+    DEFENSIVE (WSF_READINESS B14): a row with a MISSING/EMPTY pano_id falls back to
+    its grid cell REGARDLESS of source. The old behavior sent every NaN-pano row of
+    a non-street source through fillna("")+factorize, collapsing them ALL into ONE
+    "location" (at v2 scale ~6.6M expansion rows -> one id), destroying
+    location_count / redundancy / coherence."""
     src = source.astype(str).to_numpy()
     is_street = np.isin(src, np.asarray(street_sources, dtype=object))
+    pano_str = pano_id.astype("string")
+    has_pano = (pano_str.notna()
+                & (pano_str.str.strip().str.len() > 0)).to_numpy(bool)
+    use_grid = is_street | ~has_pano
     ex = np.round(easting.to_numpy() / grid_m).astype(np.int64)
     ny = np.round(northing.to_numpy() / grid_m).astype(np.int64)
     grid_id = ex * 100003 + ny                       # >= 0 (LV95 coords are positive)
-    pano_code = pd.factorize(pano_id.fillna("").astype(str))[0].astype(np.int64)
-    return np.where(is_street, grid_id, -(pano_code + 1))
+    pano_code = pd.factorize(pano_str.fillna("").astype(str))[0].astype(np.int64)
+    return np.where(use_grid, grid_id, -(pano_code + 1))
 
 
 def _median_pairwise(coords, rng):
@@ -77,24 +87,58 @@ def run(seed=None):
         print(f"[s11c] reference labels not found: {lab_path}"); return None
     labels = np.load(lab_path)
 
-    man = pd.read_parquet(config.manifest_path(),
-                          columns=["global_index", "image_id", "pano_id", "source",
-                                   "lv95_easting", "lv95_northing"])
+    is_v2 = config.VARIANT.endswith("_v2")
+    man_cols = ["global_index", "image_id", "pano_id", "source",
+                "lv95_easting", "lv95_northing"]
+    if is_v2:
+        man_cols.append("image_uid")     # missing column -> pyarrow raises (loud)
+    man = pd.read_parquet(config.manifest_path(), columns=man_cols)
+    if len(labels) != len(man):
+        raise ValueError(f"[s11c] reference labels ({len(labels):,}) != manifest "
+                         f"({len(man):,}) rows — stale labels; rebuild first.")
     loc = location_ids(man["pano_id"], man["source"],
                        man["lv95_easting"], man["lv95_northing"],
                        config.LOC_GRID_M, config.LOC_STREET_SOURCES)
     coords = man[["lv95_easting", "lv95_northing"]].to_numpy()
     n = len(man)
-    n_loc_global = int(np.unique(loc).size)
+    uniq_loc, loc_counts = np.unique(loc, return_counts=True)
+    n_loc_global = int(uniq_loc.size)
     print(f"[s11c] {n:,} frames -> {n_loc_global:,} locations "
           f"({(1 - n_loc_global / n) * 100:.1f}% are co-located redundant frames)")
+    # B14 integrity guard: no legitimate "location" (one pano / one 50 m cell)
+    # can hold a macroscopic share of the corpus — a giant location id means a
+    # degenerate collapse (e.g. a whole source funneled into one bucket), which
+    # silently destroys every location-weighted metric below.
+    max_share = float(loc_counts.max()) / max(n, 1)
+    if max_share > 0.01:
+        big = int(uniq_loc[int(np.argmax(loc_counts))])
+        msg = (f"[s11c] degenerate location unit: location id {big} holds "
+               f"{loc_counts.max():,} rows = {max_share*100:.2f}% of the corpus "
+               f"(> 1%). Check pano_id coverage / config.LOC_STREET_SOURCES "
+               f"(the v2 expansion source must be listed there).")
+        if is_v2:
+            raise ValueError(msg)
+        print("WARNING " + msg)
 
     # Optional STL point labels for frame- vs location-weighted purity.
     stl_by_gi = None
     stl_pt = os.path.join(config.OUTPUT_DIR, "stl_point_validation.parquet")
     if os.path.exists(stl_pt):
-        stl = pd.read_parquet(stl_pt, columns=["image_id", "TYP_NR"])
-        merged = man[["global_index", "image_id"]].merge(stl, on="image_id", how="left")
+        # v2: the sidecar is image_uid-keyed (image_id collides across providers
+        # — WSF_READINESS B20); v1 keeps the image_id key. validate="1:1" makes
+        # any key fan-out raise instead of silently repeating rows.
+        key = "image_uid" if is_v2 else "image_id"
+        import pyarrow.parquet as _pq
+        if key not in set(_pq.ParquetFile(stl_pt).schema.names):
+            raise ValueError(
+                f"[s11c] {stl_pt} lacks the {key!r} column required for the "
+                f"{'v2' if is_v2 else 'v1'} join — the sidecar is stale for this "
+                f"generation; delete it and re-run s12.")
+        stl = pd.read_parquet(stl_pt, columns=[key, "TYP_NR"])
+        merged = man[["global_index", key]].merge(stl, on=key, how="left",
+                                                  validate="1:1")
+        assert len(merged) == len(man), \
+            f"[s11c] STL join changed row count {len(man):,}->{len(merged):,}"
         stl_by_gi = merged.sort_values("global_index")["TYP_NR"].fillna(-1).to_numpy()
         frame_marg = rigor.marginal_distribution(stl_by_gi[stl_by_gi != -1])
         loc_reps_global = _first_per_location(loc, np.arange(n))

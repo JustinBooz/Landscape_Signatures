@@ -1,0 +1,341 @@
+# v2 CAMPAIGN — CURRENT STATE (the anti-staleness anchor)
+
+## ★ LIVE STATE — 2026-09-03 (Thu) 12:20 (read this block first; everything below is history)
+
+**Mandate (user 2026-08-23): finalize/execute/close out geometry + language + clustering.**
+**Programme frame (user 2026-09-02 13:00): the Element Atlas is the CONSUMER AT THE END — every lane below
+it (patch stream → patch SAEs, DINO.txt atom pass, the spatial leg, local axes) is finished rigorously first.**
+
+### LANE MAP (what is running, what it waits on, who owns it) — 2026-09-03 12:20
+
+| Lane | State | Unit / gate | Next → done when | Where |
+|---|---|---|---|---|
+| **Clustering confirm chain** (s07g→s07h→s07e→s14 × 3 backbones) | **COMPLETE 2026-09-03 00:32 (`REFILL ALL DONE clean`): 0 candidate signatures on every backbone — 7B 0/324 · AIM 0/422 · V-JEPA2 0/392**; every cross-paradigm-recovered community is capture-confounded (7B 240/324, AIM 422/422, V-JEPA2 380/392 confounded); the s13 spatial null is beaten broadly on V-JEPA2 (q ≤ 0.05: 242/392) and individually on AIM, floored on 7B — coherence is not what removes candidates, confounding + cross-paradigm are | `v2-confirm-refill9` ended rc=0 | fires `local-axes-waiter` once the match lane is inactive (pair 3 ≈ 02:30) | `graph_pipeline/outputs_v2_{7b,aim,vjepa2}/{clusterability_report.json,cross_paradigm_support.parquet,cross_method_consensus.parquet,cluster_signatures_summary.parquet,landscape_embedding_analysis_master.parquet}`; `RESULTS.md` §5 |
+| **Language — SAE cross-model match** (Amendment 5) | **ALL THREE PAIRS COMPLETE 2026-09-03 01:13** — partnered fractions 7B→AIM 11.3 % · 7B→V-JEPA2 23.0 % · AIM→V-JEPA2 37.6 % (reverse 55.6 / 70.2 / 34.9 %) | `sae-match-seq3` ended rc=0 | **§18 naming** from measured terms (no prompts) — not yet scheduled; `local-axes-waiter` now unblocked | `graph_pipeline/outputs_v2_{7b,aim}/interrogation/sae_crossmodel_match_*` + `sae_match_seq.log` |
+| **DINO.txt bridge** (30 axes) | **DELIVERED 00:45** (cert PASS; 30/30 axes; overlap@10 2.7/10, Spearman 0.25 = a finding) | — | atom-pass extension (prereg §4) is a later scoring step, not scheduled | `graph_pipeline/outputs_v2_7b/dinotxt_bridge/` |
+| **ViT-L patch stream** (8×8 int8, corpus-wide) | **RUNNING under TF32** — 365/2,028 shards written by 12:17 (W0 71.7 img/s on GPU 0; W2 21.8 on GPU 1; W1 alongside); shards 1–69 fp32, stamped | `vitl-patch-stream` + `vitl-patch-W2` — **patch session owns** | peer ETA ≈ 2026-09-04 midday → 7B fit-sample pass → certification arms A–F → marker → then region axes (s35), patch SAEs | `v2/patch_stream_prereg.md` (+ TF32 amendment); `/media/jubooz/DISK_1/v2_patch_vitl`; `graph_pipeline/outputs_v2_vitl/`; log `v2_data/logs/vitl_patch_stream.log` |
+| **Spatial leg — stage-0 encoder spike** (design v0.4 §2A DECIDED 2026-09-02: frozen 3-D encoders = an equal leg; best-density source register 2026-09-01) | runs 1–4 embedded (Utonia · Sonata · Concerto · Concerto-outdoor); **HELD (user 2026-09-02 ~19:30: patch stream takes both cards) — runs 1–9 complete, R=200 stopped (OOM at 0.2 m voxel: needs voxel ∝ R), bf16 test deferred**; run 5 measured: **2018↔2024 kNN@10 0.750 / CKA 0.861 (survey-invariant)**; Concerto-outdoor dropped; runs 1–3 ANALYSED — all three encoders carry real place structure (nulls ~0.00) and largely agree (kNN@10 0.70–0.72, CKA 0.76–0.82 ⇒ representation-general); **Utonia least collapsed** (PCs@90 % 18 vs Sonata 10; PC1 0.24; coherence ρ +0.465), **Concerto highest image partial ρ +0.317 vs Utonia +0.276 = first estimate of the INHERITED DINOv2 alignment**; all three beat the demoted panorama record (ρ_sep +0.34, image partial +0.15); 0.55–0.75 s/scene ⇒ 1,147–1,576 GPU-h national | no unit (HELD; GPUs released 19:20) — **user's lane** | runs 5–8 (cycle 2018 = survey stability, granularity 0.02/0.1/0.2, R 50/200) → `spike_analysis.py` → `SPIKE_NOTES.md`; then stage 1 battery / stage 2 3–4-tile pilot per design §12 (user call, §15) | `v2/spatial/{encode_scenes.py,spike_analysis.py,_run_spike.sh,embed/,sources_registry.json,POINT_CLOUD_SOURCES.md}`; env `spatial3d` |
+| **Local axes** (s34, ⊥ global-30, per joint zone) | **DONE 2026-09-03 02:41** (1.4 h): A 20 / B 130 / C 179 axes; classes {'global-missed': 320, 'shared-local': 9}; closure median 0.084; 140/281 nuisance-suspect (source η² dominates) | `local-axes` ended rc=0 | characterization only — feeds the continuum account + FUTURE_WORK (source-residualized re-derive?) | `graph_pipeline/outputs_v2_7b/local_axes/`; `RESULTS.md` §3 |
+| **Environment axes** (s38: F3 extension + DINO-pair FD; attribution · extent · names) | **BUILT + BATTERY PASS 9/9 (22 s) + QUEUED 2026-09-03 11:47** — `env-axes-f3` (gated 85 G): stage 1 provisional = attribution/extent/names on the 30 registered axes (~1 h), stage 2 = the extension (s32 unchanged, max_k 128, identity gate; ~1.3 h/component ⇒ days); `env-axes-fd-waiter` armed for FD after the ViT-L stream certifies | `env-axes-f3`, `env-axes-fd-waiter` | provisional report → user approves capture-term list + labels (prereg §9) → extension lands → FD | `O7/env_axes/{F3,FD}/`; log `v2_data/logs/env_axes.log` |
+| **Element Atlas** (capstone consumer) | code ea00–ea06 + battery **PASS** (4 arms); registration **DRAFT**; only ea00 ran on real data | `_run_element_atlas.sh` (48 G) — NOT launched | rewrite registration for the reframed scope (patch atoms, DINO.txt patch terms, spatial form channel) → REGISTER → run LAST | `v2/ELEMENT_ATLAS_WORKFLOW.md`; `config/element_atlas_registration.yaml`; `graph_pipeline/element_atlas/` |
+| **Expansion identity screener** (ops) | **PAUSED 19:45 (user: patch stream finishes ASAP → both GPUs to it)** at ~760/1,330 tars, pass@0.90 ≈ 0.99–1.00; per-tar checkpoints | `exp-screen-resume-waiter` relaunches it (gated 65 G, GPU 0) when `vitl-patch-stream` is inactive → then `exp-screen-missing-waiter` | resume after the patch sweep → ALL TARS DONE → missing pass → `expansion_screen_report.json` | `v2_data/curation/expansion_screen_parts/`; logs `v2_data/logs/exp_screen*.log` |
+
+Open for the user: **Data_2 100 % full**; Layer-B tokens 21,525/200,000 rows + projected 256-D vs the RAW spec
+(raw-streaming refit vs projected reference); patch-SAE fitting path (`sae.py` has no token path) — both are
+Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: match ~48 G + screener 24 G +
+s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
+
+Dated state, one line each:
+- **2026-09-03 02:41 LOCAL AXES DONE** (A 20 / B 130 / C 179 axes over 45 / 38 / 13 zones): almost all are **global-missed** (shared across
+  ≥80 % of zones — structure the K=30 frame did not reach), essentially none zone-specific; B14 closure median 0.084 (local axes close
+  ~8 % of the adequacy gap); **140/281 axes nuisance-suspect, capture source dominating (η²_source medians A 0.422, B 0.137, C 0.087).**
+  Characterized, not gated. `RESULTS.md` §3.
+- **2026-09-03 11:47 ENVIRONMENT AXES BUILT + QUEUED.** `graph_pipeline/s38_environment_axes.py` (battery 6 arms / 9 gates
+  PASS: count exact + curve monotone + no ceiling; identity under raised max_k (cos 1.000); attribution within-cell R²
+  env 0.00 / capture 0.90; extent f 1.00/0.50/0.15 → national/regional/place-specific; variogram range 5.0 km vs
+  planted 6 km; family tags 10 general / 3 DINO-specific exact; s34 global-missed subsumed 1.0). Driver
+  `scripts/one_off/_run_env_axes.sh` (stages f3-provisional · f3-extend · fd); `legc_axis_concepts.py` got env
+  overrides (`LEGC_AX_DIR`/`LEGC_OUT`) so the certified caption→concept chain re-runs on any frame. Queued as
+  `env-axes-f3` (85 G gate; the extension holds 3 views × 1M rows ≈ 40 G + whitening); FD waiter armed. NOTE the
+  s32 derive has no per-component checkpoint — an OOM restarts the extension from scratch; the registered run took
+  41 h for 32 components.
+- **2026-09-03 09:45 ENVIRONMENT AXES REGISTERED (user "Go" 09:20 on the design).** Object: every axis with environment
+  content, its extent (place-specific / regional / national = variance geography, matched-n per joint zone + variogram
+  range) and its verbatim-term name; two frames (F3 = registered trio extended to the floor with an identity gate on
+  axes 1–30 — this is the queued containment-curve extension; FD = 7B × ViT-L CLS, tagged family-general/DINO-specific);
+  attribution = within-100 m capture R² + environment share of the pole terms (s37 channels verbatim); s34 axes get a
+  subsumption check. Prereg `v2/environment_axes_prereg.md`; ruling in `DECISIONS.md` §5. Next: `s38_environment_axes.py`
+  + 6-arm battery, then F3 through the gated queue.
+- **2026-09-03 01:16 LOCAL AXES DERIVE STARTED** (`local-axes`, gated 16 G, avail 105 G): the waiter fired as designed once the confirm chain
+  line and the match lane's end were both in place. Rungs A/B/C, ~4 h CPU → ≈ 05:30.
+- **2026-09-03 01:13 SAE MATCH — ALL THREE PAIRS DONE (Amendment 5, 500 perms).** Pair 3 aim↔vjepa2: 37.6 % of live AIM atoms (1,947/5,181)
+  and 34.9 % of live V-JEPA2 atoms (1,527/4,375) have a significant partner; mutual-best 2,127. Language lane's measurement stage is
+  complete; §18 naming (measured terms verbatim) is the next step. The match lane being inactive unblocks `local-axes-waiter`.
+- **2026-09-03 00:32 CLUSTERING CONFIRM CHAIN COMPLETE — ALL THREE BACKBONES, 0 CANDIDATE SIGNATURES** (7B 0/324 · AIM 0/422 ·
+  V-JEPA2 0/392; vjepa2 funnel 392 → 87 stability → 0 not-confounded → 0 cross-paradigm; its one cross-paradigm passer is
+  confounded (camera_type); 380/392 confounded = 94 % of rows; vjepa2 consensus 0.303, AMI vs 7b 0.438 / aim 0.716). s13 null: V-JEPA2 q ≤ 0.05 for 242/392 (geographic coherence beyond permutation is common there), AIM floored by small size bins, 7B not beaten. The clustering
+  layer confirms the geometry: a folded, geographically coherent continuum whose only paradigm-robust modes are capture. `local-axes-waiter` fires when the match lane
+  (pair 3, ≈ 02:30) is inactive. Numbers → `RESULTS.md` §5.
+- **2026-09-02 22:15 PATCH STREAM → TF32 (user confirmed in the patch session; "Amend" for the speed floor).** Bench vs fp32: region-cos
+  min 0.99999 / median 0.9999998 (lossless relative to int8 noise; ≥ bf16 on every statistic — bf16 rejected again at min 0.970);
+  speed-up 1.37–1.40× — the registered 1.5× floor waived for lossless candidates by dated prereg amendment; decision in
+  `outputs_v2_vitl/run_manifest.json`. Workers restarted 22:15: W0 on GPU 0, W1+W2 on GPU 1 (W3 retired: dual-worker gain on GPU 0
+  was 0). Shards 1–69 stay fp32, stamped per shard. Expected ~115 img/s ⇒ ETA ~38 h (≈ 2026-09-04 12:00); measured rates to follow.
+- **2026-09-02 22:02 aim_v2 CONFIRM CHAIN COMPLETE — 0 / 422 candidate signatures** (funnel 422 → 188 stability → 0 not-confounded →
+  0 cross-paradigm; q gate admits 0; 422/422 capture-confounded = 100 % of rows). AIM↔V-JEPA2 Leiden AMI 0.717 is the
+  highest cross-backbone agreement seen (7b↔aim 0.455, 7b↔vjepa2 0.447) — consistent with the axis-discovery pair asymmetry. vjepa2
+  chain started 22:03. Numbers → `RESULTS.md` §5.
+- **2026-09-02 19:55 PATCH STREAM after the screener pause (patch session's measurement): W0 alone on GPU 0 = 50.6 img/s (was 25
+  sharing the card with the screener — it cost half the 5090), W1 on GPU 1 = 27.9 img/s ⇒ ~78 img/s combined ⇒ ~59 h ≈ 2.5 days
+  for the ~16.4 M rows left at fp32.** Dual-worker-per-card test running (W2/W3). TF32: the patch session asks the user to
+  confirm the precision change in ITS session before touching the registered instrument (it had "no need for tf32" from the user
+  directly earlier today) — pending the user's word there.
+- **2026-09-02 19:45 USER: "TF32 then if it is better than bf16."** Relayed to the patch session with the adoption condition: TF32
+  must pass the registered precision rule bf16 failed (region-cos min ≥ 0.995 vs fp32; bf16 0.970) and beat bf16 on every reported
+  statistic; dated prereg deviation; precision stamped per shard (the ~30 fp32 shards stay, recorded). Expected gain 2–4× on both cards.
+  Awaiting the bench numbers + new ETA. `DECISIONS.md` §7 + §11 updated.
+- **2026-09-02 19:35 USER: "clear the way" for the patch stream.** Everything else on the box is now subordinate: screener PAUSED,
+  spatial spike STOPPED (spatial session), my refill9 + the match lane set to CPUWeight/IOWeight 10 + nice 19 (they keep
+  running but yield every contended core/IO to the patch workers). Measured: ViT-L fp32 is GPU-compute-bound — one worker
+  saturates each card at ~25 img/s (~800 s per 20k-row shard); CPU load 7.5/24 and 57 G host free, so no other lane is
+  starving it. Patch session is testing a 2nd worker per card (W2/W3). Arithmetic: 2,028 shards × 800 s ÷ N workers ⇒ ~9.4 d
+  at N=2 if the extra workers add nothing; the only large lever left is forward precision (fp32 → TF32/bf16, ~2–4×), which
+  is a registered-rule / user decision (TF32 declined 16:52; bf16 failed the 0.995 region-cos bar).
+- **2026-09-02 19:45 USER: the patch stream finishes ASAP and may take all space on both GPUs.** Spatial spike stopped (spatial
+  session); expansion screener PAUSED by me (GPU 0 + 24 G host freed; resume waiter armed on patch-stream inactivity); patch session
+  asked to scale workers/batches to fill both cards within CPU-decode + host-RAM limits. Only my s07h steps (minutes, GPU 1, CPU
+  fallback) still touch a GPU.
+- **2026-09-02 18:44 MATCH LANE OOM-KILLED 17:42 → RE-QUEUED.** `sae-match-seq2` died (Result: oom-kill)
+  at pair 3 (aim↔vjepa2) null perm 225/500 while 7b s07e/s14 were finishing; pairs 1–2 are complete on disk
+  (json + evidence npz + atoms). Re-queued as `sae-match-seq3` through the gated queue at need 60G (the driver
+  skips done pairs; battery re-runs first). `local-axes-waiter` re-armed 18:44 to block on ANY active
+  `sae-match-seq*` / `v2-confirm-refill*` unit (names have changed four times today) + exp-screen(-rev) + the
+  refill completion line. Local-axes lane still fires last. **Cause of the OOM (pipeline session, 18:50): the 7b s14
+  final assembly was re-run DIRECTLY at 17:42, outside `_gated_run.sh` — its 16.5 M × 92 master-parquet build is not a light
+  step — while aim s07g was ramping. 2 h 35 min of pair-3 work lost; pair 3 ETA ≈ 2026-09-03 02:00. Rule re-affirmed: nothing
+  that touches the full manifest runs outside the gate.**
+- **2026-09-02 17:43 7b_v2 CONFIRM CHAIN COMPLETE — 0 / 324 candidate signatures.** Funnel: stability (seed/graph/resolution)
+  324 → 42; not capture-confounded → 2; cross-paradigm → 0; the negative-control q gate independently admits 0 (p floor 0.108 at 100
+  perms). 240/324 communities (62 % of rows) are capture-confounded (source / crop_version / camera_type); all 10 modally-separated +
+  density-recovered communities are confounded — the only "discrete" structure the paradigms agree on is capture, not landscape.
+  s14 fix: an unswept stability axis (k_stability, k=100 only in v2) is now an INACTIVE gate, not a silent all-fail (re-run 17:43,
+  outcome unchanged). Numbers → `RESULTS.md` §5. aim_v2 s07g re-run started 17:39 (~2.5 h), then vjepa2.
+- **2026-09-02 17:38 7b s07e DONE** (46 min after the F15 fix): comparable-pool consensus mean 0.257 (≥0.5: 34/324; ≥0.8: 16/324);
+  cross-backbone Leiden AMI aim 0.455 / vjepa2 0.447 — both partner Leiden runs are FINER than the anchor (1,367 / 1,026 real
+  clusters vs 324) and fall outside the comparable window, so the headline pool is the 14 soft-mixture labelings; HDBSCAN AMI 0.055.
+  s14 final assembly started. Numbers → `RESULTS.md` §5.
+- **2026-09-02 16:55 s07e was INFEASIBLE at v2 scale — fixed (F15).** The per-method AMI ran sklearn's R×C expected-MI loop
+  at R = 194,577 raw anchor labels × C ≈ 13.7 M noise singletons (≈ 6.6 days per labeling) and every per-cluster loop
+  scanned 16.5 M rows per raw label; refill8's s07e sat 2 h 10 min at 100 % CPU with no output → killed. Fix: anchor +
+  labelings restricted to the effective partition (F12-consistent; fragments were never candidates), exact fast AMI with
+  analytic singleton columns (== sklearn to 1e-9; ~25 s/labeling). Relaunched `v2-confirm-refill9` (40 G gate).
+- **2026-09-02 16:05 SAE match pair 2 (7b↔vjepa2) DONE rc=0** under Amendment 5 (500 perms): 7,523/32,755 live 7B atoms
+  (23.0 %) have a significant V-JEPA2 partner; 3,094/4,407 live V-JEPA2 atoms (70.2 %) have a 7B partner; GPD route
+  7,228/2,886 (reported); OT concentration 0.05 (reported, not gated). Pair 1 (7b↔aim) was 11.3 % / 55.6 %. Pair 3
+  (aim↔vjepa2) is the last. Outputs `outputs_v2_7b/interrogation/sae_crossmodel_match_7b_v2_vjepa2_v2.{json,_evidence.npz,_atoms_a/b.parquet}`.
+- **2026-09-02 23:10 PATCH STREAM — TF32 measured: **W0 alone on the 5090 = 71.2 img/s** (1.41× its fp32 50.6). User asked for more workers: re-tested under TF32 — 5090 dual = 37.5+33.9 = 71.4 (gain 0 → W3 retired 22:52); 4090 triple = 17.7+14.5+14.5 = 46.7 ≈ dual (gain 0, and it starved the peer's s07h of VRAM → W4 retiring at its boundary). FINAL: W0 (5090) + W1+W2 (4090) ≈ 71 + ~46 ≈ **117 img/s ⇒ ~37 h** remaining (81/2028 shards). Both cards are compute-saturated; the worker count is not a lever beyond this — only another GPU or bf16 (rejected on precision) would be.
+2026-09-02 22:20 PATCH STREAM — **TF32 ADOPTED** (user: "Yes to tf32" + "Amend"): bench min cos 0.99999 / median 0.9999998 (lossless vs int8 noise; ≥ bf16 everywhere), speed-up 1.37–1.40× (< the 1.5× floor, which is WAIVED for lossless candidates — prereg §8 amendment 22:20); bf16 re-rejected (min 0.970). Workers restarted 22:15 under tf32 (W0 GPU 0; W1+W2 GPU 1); shards 1–69 fp32, per-shard precision in rows.json + precision_history in run_manifest. Expected ≈ 70 + 45 ≈ 115 img/s ⇒ ~38 h remaining. s36/s37 dry-run 3 DONE rc=0 (link stage + s37 vocab + channel-A plumbing pass on partial data).
+2026-09-02 21:10 PATCH STREAM — dual-worker re-measured with FULL overlap: GPU 0 (5090) 24.3+24.3 = 48.6 img/s vs 50.6 single ⇒ no gain (W3 retired at its shard boundary, unit `retire-w3`); GPU 1 (4090) 16.4+~16 ≈ 33 vs 28 ⇒ +18 % (W2 KEPT). Aggregate ≈ 84 img/s ⇒ ~53 h remaining (52/2028 shards). TF32 still awaits the user's direct word in this session. s36 Amendment 2 (OT arm skipped on region links — reported-only arm, 8.6 GB temporaries killed the dry-run link stage); s36/s37 dry-run 3 running (`s36-dryrun3`: link → s37 vocab → channel-a). Registered vocabulary artifact built: `outputs_v2_vitl/region_terms/vocabulary.parquet` (11,571 terms, per-model counts, bridge-top-400 flag).
+2026-09-02 20:05 REGION TERMS — `graph_pipeline/s37_region_terms.py` battery CERTIFIED (9/9) after one battery-forced amendment (channel-A significance = maxT block-permutation FWER 0.05 per condition; BH on permutation p-values is infeasible at V=11.6k — 0/20 → 20/20 planted recovered, 0 false). Vocabulary measured: 11,571 terms ≥50 frames (7,015 multi-word) — prereg note added. Stages vocab → channel-a → channel-b → agree implemented (not yet dry-run; they need reg. 1+2 outputs). s36 dry-run chain running as unit `s36-dryrun`.
+2026-09-02 19:50 PATCH STREAM — dual workers per card KEPT: GPU 0 W0+W3 = 32.6 + 24.2 ≈ 57 img/s (+12 % vs 50.6 single), GPU 1 W1+W2 ≈ 31 (+10 %); aggregate ≈ 88 img/s ⇒ **~51 h remaining** (fp32; 33/2028 shards done). Four workers, ~5 G host each, claims-coordinated.
+2026-09-02 19:35 PATCH STREAM — user: "finish as soon as possible; take all space on both GPUs". Peer PAUSED its exp-screen screener (it was taking half of GPU 0's compute): W0 alone on the 5090 = **50.6 img/s** (was 25); W1 on the 4090 (spatial encoder stopped) = 27.9 img/s ⇒ ~78 img/s ⇒ ~59 h remaining (fp32). Both cards compute-bound at ~100 % with one worker each (VRAM is not the limiter). Testing a second worker per card (units `vitl-patch-W2` GPU 1, `vitl-patch-W3` GPU 0; `_run_vitl_extra_worker.sh`; gated 30G at the peer's request — real footprint ~5 G/worker); kept only if aggregate img/s rises. TF32 relayed by the peer as a new user ruling — awaiting the user's direct confirmation here before benching (rule unchanged: min region-cos ≥ 0.995, ≥ bf16 on every statistic, per-shard precision stamped).
+2026-09-02 19:30 REGION SAE — `graph_pipeline/s36_region_sae.py` battery CERTIFIED (6/6: nested atoms recovered median cos 0.96, layout badge fires only on the planted position atom, co-firing children 21/21 linked at T1 with 0 false links, 2×2 max-pool link 40/41 planted atoms; gate per PLANTED atom because split SAE atoms can't both be mutual-best). Amendment 1 (L2-normalized rows; certified trainer served the region memmap through `iio.load_rows`) recorded. Real stages fit/score/panel/link: next.
+2026-09-02 19:20 PATCH CHAIN REGISTRATIONS 2+3 REGISTERED (user decisions). Reg. 2 region SAEs: k same as CLS (64/32), dict matched 32768/16384, Layer-A 4×4 check SAEs FIT, FULL top-64 codes (~272 GB). Reg. 3 terms: vocabulary = full ≥50-frame inventory primary + bridge top-400 as reported subset; localization inherited AND direct; per-region top-3 bridge terms persisted; agreement badge + distributions. Next: build + certify the batteries (region-SAE, region-terms) while the stream runs.
+- **2026-09-02 19:10 **PATCH CHAIN REGISTRATIONS 2+3 DRAFTED (awaiting user decisions; nothing runs): `v2/region_sae_prereg.md` (TopK region SAEs on the fit-sample 8×8 tokens, registered CLS grid, position/nuisance badges, region↔CLS atom links by image co-firing through `sae_match`, 4×4 three-backbone check via Layer-A SAEs; 4 decisions) and `v2/region_term_scoring_prereg.md` (two language channels — Ø caption terms localized through atoms/axes with block-shuffle FDR, and DINO.txt region×term similarity corpus-wide — agreement badge, disagreement tables, Ø audit; 4 decisions).
+- **2026-09-02 18:00 **REGION AXES — s35 COMPLETE + battery-certified (19/19 incl. GPU-null identity): stages battery→gather→derive→crosscheck→score, launcher `scripts/one_off/_run_s35_region_axes.sh` (gate 60G; GPU null when ≥8 GB free). Plumbing dry-run on the 19 shards present (labelled, deleted after): 4-view λ≈3.9/4 vs null 1.35, position badge fires on raw (5) and is quiet on cell-centered (0), corpus score path reproduces the derive path at p99 rel. err 0.004 (int8 level). Caught + fixed: Layer-A rows follow their OWN backbone's shard order (aim ≠ 7B/ViT-L) — score joins by uid, never position. Waits for PATCH_STREAM_CERTIFIED + the 7B pass.
+- **2026-09-02 17:46 **REGION AXES — `graph_pipeline/s35_region_axes.py` battery CERTIFIED (22/22; marker written) after two battery-forced amendments recorded in the prereg (Amendment 1): 8×8 single-view rule uses MIN canonical cos (mean over-counted K 16 vs 12); nested-row null = block-permute frames + within-frame cell shuffle (plain block null saturated at 2.98/3 under a position factor — nothing certifiable past k=1; amended null ≈1.2, recovers 6 frame + 3 position, exactly 3 badged). 4-view / 2-view / single-view / containment / pooling arms all exact. gather/derive/score (real data) NOT yet implemented — next.
+- **2026-09-02 17:15 **REGION AXES — REGISTERED (user decisions: 5 km blocks; 8×8 frame = ViT-L only via the single-view reproducibility rule, 7B 8×8 = reported cross-check; both position variants, RAW default; 4×4 scored through all four views). `v2/region_axis_discovery_prereg.md`. Runs after PATCH_STREAM_CERTIFIED + the 7B pass; battery (`s35` battery, n_views 4/2 + single-view + nested rows + containment) BEFORE real data.
+- **2026-09-02 17:05 **REGION AXES — registration 1 of the patch downstream chain drafted: `v2/region_axis_discovery_prereg.md` (s32 MCCA + the registered dimension rule, K as a curve; 4×4 four views ViT-L + Layer-A 7B/AIM/V-JEPA2 with the 7B↔V-JEPA2 cross-family requirement; 8×8 two views ViT-L × 7B fit-sample, within-family; position R² badge + cell-centered variant; CLS-frame containment both directions; battery §7 extended to n_views∈{2,4} + nested rows + containment). Four open questions (§9) for the user; status DRAFT — nothing runs.
+- **2026-09-02 16:52 **PATCH STREAM — SPLIT ACROSS BOTH GPUs (user decision; fp32 kept, TF32 declined). Extractor now multi-worker: O_EXCL per-shard claims (stale pid → takeover), flock-merged index + run manifest, index re-read per stem, `--worker-tag`, `--yield-to-unit` (exit rc=75 between shards when a named user unit is active); selftest extended (claims exclusive / stale takeover / live-peer refusal / lossless merge) PASS. Launcher rewritten (unit stopped first; 15 finished shards kept): W0 = GPU 0 always; **W1 = GPU 1 only while the user's `spatial-leg-spike` is INACTIVE** and yields the moment it returns — the encoder peaks at 20.75 GB of 24.5, leaving 3.8 GB, so co-tenancy is not possible without risking the user's job (`ALLOW_COTENANT=1` override = batch 8 at the user's risk, not enabled); final single sweep on GPU 0 → ALL DONE. Bench skipped when a precision decision is on record. Relaunched 16:37:52 → admitted 16:39:22 (avail 25G); W0 running on GPU 0 (6.5 GB) from shard 16; W1 waiting on the spatial encoder.
+- **2026-09-02 16:25 **PATCH STREAM — 14/2028 shards (~100k rows) at a steady 24.8 img/s; 73 KB/row measured → ~1.21 TB corpus vs 1.99 TB across the three SSD roots (fits). Certification module shaken down on REAL shards (CPU arms, `--*-max-*` SUBSAMPLE mode, marker untouched): **arm F PASS** (invariance cos_min 0.9999998; fp32 decided AND running). **Arm E (head effect, 1,106 fit-sample frames, provisional):** the dino.txt head re-embeds tokens GLOBALLY (aligned-vs-raw linear CKA 0.44; cross-image kNN Jaccard@10 median 0.18) but PRESERVES within-image spatial geometry (Gram CKA median 0.87, Spearman 0.82) — patch-level element identity must be read in the aligned space; raw-vs-aligned disagreements are a channel finding, not noise. **Arm C4 (cross-model 4×4 correspondence, 12,202 google rows, provisional):** ViT-L regions identify the SAME region in the Layer-A tokens of 7B / AIM / V-JEPA2 at top-1 0.90 / 0.67 / 0.73 (null 0.03–0.04); mean rank of 16 = 1.12 / 1.57 / 1.41 vs null ≈ 8.8; Gram CKA median 0.88 / 0.79 / 0.81; AIM edge regions weaker than center (1.70 vs 1.19 — its coarser 16×16 native grid), 7B/V-JEPA2 flat. Framing identity across the backbones holds at the region level. Both arms re-run on ALL rows at stream end (registered). Two module fixes (arm F read the extractor's `bench.invariance` dict; report dir created). Arm C8 IMPLEMENTED (fit-sample 8×8, 7B vs ViT-L aligned+raw: Gram-profile rank of 64 + per-model PCA-whitening→orthogonal Procrustes fitted on the uid-parity FIT half, ranked on the HELD-OUT half, random-other-region null; synthetic known-answer in `--selftest` PASS) — PENDING until the 7B pass. Full-certification launcher `scripts/one_off/_run_certify_patch_stream.sh` written (dinotxt env, GPU picker, gate need 30G) — run after ALL DONE.
+- **2026-09-02 15:05 **PATCH STREAM — CORPUS PASS RUNNING** on GPU 0 (unit `vitl-patch-stream`, admitted 14:58:00 at avail 26G). Second bench OOM at 14:55 (GPU 1 read free between the spatial encoder's cycles, then pid 1635960 took 20.6 GB) → picker hardened (3 samples over 40 s per GPU, min, prefer the larger min; bench ≤10 / run ≤30 attempts). Extractor now captures the fit-sample rows' RAW JPEG bytes in the sample sidecar (`jpeg`; ~20–30 GB total) so the 7B 8×8 pass never re-scans the tars — done before any shard was written. Arm F: lint/selftest PASS; batch invariance cos_min 0.9999998; **registered precision rule picked fp32** (bf16 region-cos median 0.99995 but min 0.970 < 0.995; int8-vs-fp32 min 0.9991); 23.7 img/s measured while SHARING GPU 0 with the exp-screen screener at 100 % util → 194 h projected, expected to fall once the screener drains. First shard landed 15:02:07 → `/media/jubooz/DISK_1/v2_patch_vitl` (693 G free). 7B fit-sample pass script `scripts/archive_ingestion/extract_7b_patch_sample.py` (lint clean, CPU selftest PASS: 32×32→8×8 exact, 8×8→4×4 == Layer-A) + launcher `scripts/one_off/_run_7b_patch_sample.sh` (baukultur_vpr, GPU 0, waits for ≥20 GB stably free; gate need 24G) — NOT launched: runs after the ViT-L sweep finishes and GPU 0 is free. `certify_patch_stream.py` A1 now reads `patch_sample_7b_index.json` and reports the 7B cls_cos identity check.
+- **2026-09-02 14:58 PATCH STREAM — first launch OOM'd** on GPU 1 (bench, arm F) at 14:48: the user's spatial encoder (`spatial-leg-spike`, spatial3d env, ~19 GB) occupies the 4090; GPU 0 has ~12.7 GB free beside the exp-screen screener. Launcher amended (unit was stopped first): GPU picked dynamically (≥11 GB free; prefer GPU 1, else GPU 0; polls every 120 s), `expandable_segments`, and the corpus `run` loops on failure (re-pick GPU, resume by rows.json; ≤30 attempts). Relaunched 14:53:35 through the gate (need 16G). Certification module WRITTEN: `scripts/archive_ingestion/certify_patch_stream.py` (arms F, A2, B, D, E, A1, C4, C8; CPU selftest PASS — the seeded CAND reproduces the bridge's 24 terms exactly; gates A1/A2/B/D/F, characterize C/E; marker only on the COMPLETE stream; A1/C8 PENDING until the 7B fit-sample 8×8 pass). Prereg §6B wording corrected (positives = caption-content, not "geodata-grounded"). Peer session informed.
+- **2026-09-02 14:45 PATCH-LEVEL STREAM — REGISTERED + LAUNCHED.** User decisions: **int8** (per-token max-abs
+  scale + fp16 scale; cos ≈ 0.9999 vs fp16) and fit-sample rule confirmed. `v2/patch_stream_prereg.md` →
+  REGISTERED 14:30 (amendments before first use: precision by measured rule fp32-vs-bf16 on the first shard;
+  placement DISK_1 → EXTERNAL_4 → DISK_2 SSD roots, 40 GB floors, `/` unused). Fit sample REBUILT on the
+  current manifest: `training_data_v2_7b/patch_fit_sample_uids_2026-09-02.txt` (200,000; 11,410 source×5 km
+  strata; 08-02 list renamed `VOID_…`). Extractor `scripts/archive_ingestion/extract_vitl_patch_stream.py`
+  (dinotxt env; driven by the 2,028 7B CLS shards — positional identity; source tar = the CLS shard's own
+  rows.json tar_path; bridge loader imported; forward decomposition asserted against
+  `encode_image_with_patch_tokens`; 33→8 fractional-area pooling f32 on GPU; fp16 aligned+raw 8×8 captured
+  for fit-sample rows in the same sweep) — pyflakes clean, selftest PASS (1 shard of 45 rows has no tar on
+  disk: `…expansion-001330`, recorded as missing). Launcher `_run_vitl_patch_stream.sh` (lint → selftest →
+  bench arm F → run) queued 14:40 as unit `vitl-patch-stream` (need 16 G, GPU 1) — log
+  `v2_data/logs/vitl_patch_stream.log`, manifest `graph_pipeline/outputs_v2_vitl/run_manifest.json`.
+  NEXT: certification arms A–F module after the first shards land; 7B fit-sample 8×8 pass on GPU 0 after the
+  clustering chain drains.
+- **2026-09-02 14:27 refill6 OOM-killed 13:39 (7b s07e; sae-match trio ≈114 G RSS + screener 24 G).** A
+  concurrent session (`pipeline`) re-queued it as refill8 (need 40 G, started 14:37) and owns the
+  confirm-refill / local-axes / sae-match lanes; this session owns the patch stream only.
+- **2026-09-02 13:40 PATCH-LEVEL STREAM — USER DECISION + PREREG DRAFT** (superseded by 14:45). User: patch level is
+  as important as CLS for the atlas; must be corpus-complete and aligned across models; 24 TB / two-week 7B
+  re-pass excluded; **primary = dino.txt-aligned DINOv3 ViT-L/16, corpus-wide, 8×8 lattice, native 1024-D**
+  ("yes, we will do it this way"); 7B 8×8 on the matched-block fit sample only; three-backbone check at 4×4
+  via Layer A. Prereg `v2/patch_stream_prereg.md` (lattice operator, persisted products, 6 certification arms,
+  ordering). Open for the user: int8 (1.06 TB, fits) vs fp16 (2.17 TB, new SSD); fit-sample list must be REBUILT
+  (08-02 list has 0 Flickr/Commons rows). Est. ViT-L pass ~2–3 d on GPU 1.
+- **2026-09-02 13:00 ELEMENT ATLAS REFRAMED (user): the atlas is the CONSUMER AT THE END of the patch-SAE,
+  DINO.txt-atom and spatial-record lanes — "everything not done gets done rigorously and exhaustively before the
+  element atlas".** Per-element record with pluggable channels: inventory (CLS atoms + PATCH atoms) · geography
+  (every zone frame + partition; "certified" = passed its own synthetic battery, NOT user-approved — never one frame)
+  · language (caption terms + DINO.txt patch terms + patch-SAE co-localization) · form (LiDAR spatial record +
+  its language; interface only until stage-1) · cross-channel agreement. Gap inventory 13:00: Layer-B full-grid
+  tokens = **21,525 / 200,000 rows (10.8 %), fov90+fov_capped only, and PROJECTED 256-D — the SAE design §2
+  specifies RAW Layer-B tokens** (decision open: raw-streaming refit vs projected reference); Layer A complete
+  (2,028/2,028 shards × 3 backbones); patch SAEs NOT fitted (sae.py has no token data path); DINO.txt bridge
+  annotates the 30 axes only (atom pass = scoring extension of its prereg §4); spatial stage-1 not designed
+  (user-owned draft). Atlas code/battery stand; registration stays DRAFT.
+- **2026-09-02 12:30 ELEMENT ATLAS — DESIGN + CODE + BATTERY DONE (no real-data run).**
+  `graph_pipeline/element_atlas/` ea00–ea06 + `run_atlas.py` + launcher `_run_element_atlas.sh` (gated,
+  48 G); registration `config/element_atlas_registration.yaml` is `status: DRAFT` (ea04+ refuse until
+  REGISTERED); battery PASS 4/4 arms (marker sha-pinned). Null amended before any real use: per-pair
+  SELF-MASKED torus shift + GPD tail (pooled |z| null was not exchangeable — battery v1/v2). Design pass +
+  the six answers: `v2/ELEMENT_ATLAS_WORKFLOW.md`. Only ea00 (input inventory) ran on real data.
+- **★ 2026-09-02 09:35 CLOSE-OUT PLAN EXECUTING (user "Go" 09:15).** Critical path = clustering.
+  - *s07h OOM root cause FIXED* (`s07h_cross_paradigm.py`): the k-means tessellation diagnostic held
+    ~4 transient copies of the 1M×4096 float32 fit block (gather + cast + quotient + float64 null ≈ 60 GB)
+    and the HDBSCAN parquet read pulled two unused 16.5M-row string columns. Now ONE preallocated block,
+    in-place L2, chunked float32 null draws (bit-identical stream), label columns only — verified
+    byte-identical on a synthetic memmap. Peak ≈ 20–25 GB.
+  - *Refill driver checkpointed* (`_run_v2_confirm_refill.sh`): s07g/s07h/s07e have NO internal skip
+    guard (the driver's "self-skips" comment was false — a re-arm relaunched the finished 7b s07g);
+    the driver now skips a step whose output exists and voids only PRE-fix (< 09-01 23:50) s07g reports.
+    The good 02:43 7b report was restored from VOID. Running as `v2-confirm-refill5` behind a 45 GB gate:
+    7b s07h STARTED 09:31 (GPU 1) → s07e → s14, then aim (s07g re-run) → vjepa2 (s07g re-run).
+    ETA all three backbones ≈ 2026-09-03 afternoon.
+  - *Fragment-floor consumer audit*: s07b/s11/s11b/s11c/s12/s12b/s13 emit per-cluster rows for all
+    194,577 raw labels (harmless — per-cluster stats are family-independent); the only GATED family
+    statistic (s13 q) is re-run over the effective family in s14; `binom_q` in s12b/s11b is reported
+    over the raw family and NOT gated (nuisance rule = effect-size thresholds). `MEDOID_MIN_SIZE` /
+    `SOFTMIX_KREF_FLOOR` / `CLUSTER_MIN_SIZE` are all 100 in the driver env — reconciled.
+  - *FINCH* (`s09b_aux_comparators.py`): `_centroids_streamed` now returns the read-only memmap
+    (no 69 GB in-RAM copy); caller drops the scratch file via `_drop_scratch`. FINCH stays DROPPED
+    (user 2026-07-31) — code fix only, no run.
+  - *Screener*: forward walker restarted 09:19 with a per-tar on-disk recheck; a REVERSE-order
+    worker (`SCREEN_ORDER=reverse`, GPU 1, unit `exp-screen-rev`) is queued behind the 45 GB gate and
+    the two meet in the middle (≤1 duplicate tar; reverse never logs "ALL TARS DONE"). Missing-pass
+    waiter re-armed to require BOTH screener units inactive. 714/1330 tars done at restart.
+  - *Language*: `sae-match-seq2` untouched, pair 1 in progress (~7 h/pair; all 3 ≈ 2026-09-03 06:00).
+  - *dino.txt*: delivered 00:45; no action. *Open for user*: Data_2 100 % full.
+- **2026-09-02 11:30 LOCAL-AXIS LANE BUILT + QUEUED (user 10:xx: "discover the local axes not described
+  by the global axes … from the smallest or most stable discovered regions"; ruling "joint zones").**
+  Prereg `v2/local_axis_discovery_prereg.md` (registered before battery/real run; one dated amendment,
+  arm-4 closure gate → ratio-to-planted-ceiling). Regions = 7B joint zones K=48 (53 labels; ladder
+  persistence over K=20..48 ranks them, 8 badged `stable` ≥0.5 — a badge, never a filter). Frames =
+  selector-kept ∩ confident, uid-joined (9,487,962). Matched-n ladder from measured coverage:
+  rung A 40 blocks×10 / B 150×20 / C 1,000×20 (500 m equal-size blocks ⇒ complete block permutation);
+  residualize each backbone on its global-30 span, then the UNCHANGED s32 instrument. Tests: not-global
+  classification, B14 adequacy closure (rank-matched), nuisance η² badging. Script
+  `graph_pipeline/s34_local_axes.py`; battery (5 arms) **PASS** 11:2x, marker sha-pinned (derive refuses
+  without it). Smoke: the three smallest zones (5/19/40: 8/5/16 blocks available) are EXCLUDED even at
+  rung A — listed, never padded, as pre-registered. Driver `scripts/one_off/_run_local_axes.sh`
+  (lint → battery → derive A B C); waiter unit `local-axes-waiter` ARMED 11:29 (fires on refill
+  completion line + sae-match-seq2/exp-screen/exp-screen-rev/refill6 inactive → gated queue need 16G).
+  CPU-only, ~4 h; outputs `outputs_v2_7b/local_axes/`.
+- **2026-09-02 19:45 spatial leg — STAGE-0 SPIKE COMPLETE (9 runs) + GPU HOLD.** Granularity: voxels saturate at the cloud spacing (0.5/0.2/0.1/0.05 m → 260k/657k/729k/733k voxels; 0.30/0.75/1.62/3.31 s; 4.7/10.8/14.1/21.2 GB); PCs@90 % 16/18/17/13, coherence +0.459/+0.461/+0.475/+0.417, image partial +0.212/+0.275/+0.299/+0.305; CKA to 0.2 m: 0.903/—/0.947/0.824 ⇒ **operating point voxel ≈ cloud spacing (scale 0.05 for 15–40 pts/m²; 0.1 for ~100)**; 0.05 m collapses + OOMs. Radius: R=50 PCs@90 % 31 / coherence +0.346 / image partial **+0.319**; R=100 18 / +0.461 / +0.275; CKA 0.766 ⇒ both in the ladder; **R=200 @ 0.2 m OOMs (2.5–4.5 M returns) ⇒ voxel ∝ R**. 5090 path READY (`spatial3d_cu128`; cross-card cosine 0.996–0.999). User ruling ~19:30: patch stream takes BOTH cards, spatial GPU work HELD (bf16 delta + R=200 deferred). Full table `v2/spatial/SPIKE_NOTES.md`.
+- **2026-09-02 16:45 spatial leg — survey stability + outdoor variant MEASURED.** Utonia 2018-cloud vs 2024-cloud on the same 1,813 scenes (11.6 vs 18 pts/m², different class schema, 6 years apart): kNN@10 **0.750**, CKA **0.861** — the highest agreement of any run pair, above any two encoders on one survey (0.70–0.72 / 0.76–0.82) ⇒ the embedding sees the PLACE, not the survey; 2018 run: PCs@90 % 26, coherence ρ +0.476, image partial +0.247 (vs +0.274 on 2024), 435k voxels, 0.58 s. `concerto_large_outdoor` (automotive-pretrained) is worse on every measure (PC1 0.44, PCs@90 % 10, coherence +0.367, CKA 0.76 to default Concerto) ⇒ dropped. Runs 6–8 (voxel 0.5/0.1/0.05 m, R 50/200) still encoding.
+- **2026-09-02 16:20 spatial leg — three-encoder comparison MEASURED** (identical 0.2 m voxel, R = 100 m, cycle 2024, 1,814 scenes, mean-pooled upcast vector): Utonia 1224-d PC1 0.24 / PCs@90 % 18 / PR 7 / coherence ρ +0.465 / image partial ρ +0.276 / 0.75 s; Concerto 1536-d 0.33 / 12 / 6 / +0.458 / **+0.317** / 0.68 s; Sonata 1088-d 0.37 / 10 / 5 / +0.414 / +0.295 / 0.55 s; every null ~0.00. Cross-encoder kNN@10 0.702–0.723, CKA sonata~utonia 0.816 > concerto~sonata 0.795 > concerto~utonia 0.755 — the place structure is representation-general and Concerto sits nearest the image space, as its DINOv2 distillation predicts. Pooling: levels 3–4 carry the upcast vector (kNN@10 0.86–0.87), level 0 is a distinct space (0.63–0.64) ⇒ keep both. **Verdict so far: Utonia = leg of record (richest, most coherent); Concerto's excess image agreement is the measurable inherited part; the hand-built panorama record is retired.** — `v2/spatial/SPIKE_NOTES.md`.
+- **2026-09-02 15:40 spatial leg — v0.4 design DECIDED + spike running.** User ruling: the spatial leg is a FROZEN 3-D foundation encoder over the place-based point cloud → one vector per scene, an equal leg beside image and language (Utonia primary / Sonata control / Concerto image-aligned probe; rendered record demoted to an interpretation aid; stages 0–6 sequenced; six §15 decisions open) — `SPATIAL_ANALYSIS_DESIGN_DRAFT.md` §2A/§12, `DECISIONS.md` §8. Spike runs 1–3 embedded, run 4 running; run 1 measured: coherence ρ(sep) +0.460 [null −0.009], image-leg partial ρ +0.275 [null +0.003], PC1 0.24, PCs@90 % 18, PR 7, pooling kNN@10 L0 0.64 → L4 0.87, 0.75 s/scene ⇒ ~1,576 GPU-h.
+  ρ(sep) +0.460 [null −0.009], image-leg partial ρ +0.275 [null +0.003], PC1 0.24, PCs@90 % 18, PR 7, pooling
+  kNN@10 L0 0.64 → L4 0.87, 0.75 s/scene ⇒ 7.57 M scenes ≈ 1,576 GPU-h. Run 2 (Sonata control) in progress;
+  user-owned lane. The two 15:05/14:58 patch-stream lines above are the peer session's (bulleted 15:40).
+- **2026-09-02 14:37 s07e MEMORY FIXED + refill RUNNING NOW** (`v2-confirm-refill8`, 40 GB gate, admitted
+  14:37 at 45 GB avail; 7b s07e started). Root cause of the two s07e OOMs: it held all 62 aligned
+  labelings TWICE (full + `sample_idx` copy), stacked them a third time into an (R, m) int64 matrix per
+  co-association pool (8 GB each), and kept six 16.5M-row id-string arrays alive for the whole alignment
+  loop. Now: paradigm labelings stream one parquet at a time (id + label columns only, entry dropped
+  after alignment), the full-membership path indexes views (no copy), and co-association is computed
+  one labeling at a time (`_coassoc_streamed`; `rigor.py` untouched — battery-pinned — equivalence
+  asserted to 1e-12 by `scripts/one_off/test_s07e_streamed_coassoc.py`, 5/5). Same values, ~20 GB peak.
+  refill7 (70 GB gate) superseded. GPU 1 is currently held by `encode_scenes.py --encoder utonia`
+  (spatial3d env — not this lane).
+- **2026-09-02 11:06 refill5 OOM-KILLED** during 7b s07e (3 sae-match procs ~37 GB each + screener
+  ~23 GB); 7b s07h had completed OK 10:28. Re-queued as `v2-confirm-refill6` at need 55G (driver skips
+  finished 7b s07g/s07h; s07e re-runs). `exp-screen-rev` re-queued at 60G. Both behind the match lane.
+- **★ 2026-09-02 AUDIT OF THE 08-31/09-01 WORK (user request) — three lanes re-run on corrected
+  instruments; forensics F12–F14 in `results_1_audit.md`:**
+  - *Clustering* (F12): sub-floor fragment rows (label −1) wrapped onto cluster K−1 in s07g's gap
+    statistic / s07h / s14 (NumPy negative-index wrap); s07e ran without `CROSS_VARIANT_ALIGNMENT`.
+    Fixed (mask ≥0 everywhere, `fragment_floor` provenance block). 7b_v2 s07g re-run COMPLETE 02:43
+    (K=324 kept, 206,312 fragment rows excluded+reported; gap 0.443, verdict unchanged:
+    continuum-leaning); s07h then **OOM-killed 03:08** (host RAM — the screener holds 22 GB and the
+    match lane is live), so the refill is re-armed 08:40 as `v2-confirm-refill2` behind the 70 GB
+    memory gate (`_gated_run.sh`; every step self-skips, so it resumes at 7b s07h).
+    Voided: `outputs_v2_7b/VOID_fragment_fold_2026-09-01/`.
+  - *Language / SAE match* (F13, §8c Amendment 5): GPD route anti-conservative (unclamped shape ⇒ exact
+    0 p-values) + float32 OT overflow (NaN read as "1 partner / 0.0 concentration"). Pooled-standardised
+    permutation p is now PRIMARY (BH q=0.01 over live family), GPD/empirical reported, OT float64 +
+    NaN-emitting, evidence npz + per-atom parquets persisted, marker pins rigor.py; battery 12/12.
+    Pair-1 json VOID (`VOID_pre_amendment5_2026-09-02/`); all 3 pairs re-running sequentially
+    (`sae-match-seq2`, ~26 s/perm ⇒ ~7 h/pair, ETA all pairs ~2026-09-02 21:00).
+  - *dino.txt bridge* (F14): 09-01 run embedded the SAME random frames for every pole (position-vs-row
+    index bug), uncertified, raw tokens, threshold below noise floor. Module rewritten (certify→marker→
+    annotate; photograph-content AUC gate; Meta geometry 528/33×33/80 templates; head tokens;
+    contrastive stats; pilot scope = 55,971 caption frames' deciles from disk, 500/pole; rule-5
+    overlap@10 + Spearman; word→patch index). `dinotxt-bridge` unit running certify on GPU 1 (00:18);
+    **DELIVERED 00:45**: certification PASS (24 terms, median frame AUC 0.771, 75 % > 0.55, all 3
+    gates), annotate rc=0 — 30/30 axes, median embedded-pole separation 3.54 sd, 360,000 word→patch
+    rows. Cross-channel agreement is DIRECTIONAL, not term-for-term: mean overlap@10 = 2.7/10,
+    median Spearman vs caption T1 = 0.25 (axis01+ dinotxt traffic/highway/two-lane vs caption
+    car/lane/vehicle; axis01− trail/hiking/woodland vs forest/dense/path) — reported as a finding,
+    not reconciled. Prereg deviation annex appended. Voided: `dinotxt_bridge/VOID_index_bug_2026-09-02/`.
+  - *Ops*: the screener's 1.2 % `member_missing` is EXPLAINED — the re-download's tar membership drifted
+    vs the original scrape (recorded 2026-08-05: "all joins must go by sample_key"), so those frames sit in
+    a NEIGHBOURING tar; verified on tar 000131 (214/214 resolve through the re-download status ledger to
+    tars 000130/000132). Second pass written (`scripts/one_off/screen_expansion_missing_pass.py`:
+    ledger-resolved relocation + a report keeping ok / ok_relocated / confirmed-missing / no_tar as
+    SEPARATE classes) and armed behind the main screener as `exp-screen-missing-waiter`. Parts so far:
+    3,167,735 ok (pass@0.90 = 1.000, median cos 0.9985), 37,265 member_missing, 45 no_tar.
+    (FINCH copy + screener sharding closed 09:35, above; **Data_2 100 % full** open for the user;
+    `_exp_screen_waiter.sh` is no longer live — it hard-codes GPU 1, launch the screener directly.)
+- **SPATIAL (LiDAR) STAGE-0 PILOT — DELIVERED (2026-08-26 15:45, user go):** design draft → v0.3 (§2.2
+  resolution law: constant angular sampling s*(r)=β·r·tan δθ, source ladder, COPC LoD, regime = provenance);
+  one-tile real-data pilot `v2/spatial/pilot/` (Montreux 2559-1142, 1,814 scenes × 2 LiDAR cycles; points
+  <300 m + 0.5 m DSM → 2 m DTM → GLO-30 to 250 km). Deliverables: `out/STUDY_NOTES.md`,
+  `out/record_compact.npz` (157 KB/scene/cycle), `out/figures/`. Measured: 2.3 s/scene single core
+  (~4,900 core-h national, sweep = 81%); K=8 W1 0.15 unoccluded / 0.08 first-layer; β ≲ 1/8–1/16;
+  2 m DTM under-reads the mid-field skyline ~0.6–1° (⇒ DSM overviews, never DTM); 2024 class 26 = façades;
+  horizon-max is density-fragile ⇒ stage-1 needs a robust first-layer horizon statistic. Measurements only —
+  no findings; nothing beyond stage 0 authorized.
+- **★ AXES DERIVED (2026-08-24 17:58): DISCOVERED K = 30** (registered cos bar 0.8;
+  K@0.7 sensitivity = 32; ceiling NOT reached — the rule stopped itself). n=1M uid-joined
+  stratified rows × 3 backbones, rank 512 (held-out-selected; score still rising at the
+  sweep edge — recorded sensitivity item), 2,123 5-km blocks, 100 perms/component,
+  stepwise-deflated null. Binding gate = half-vs-full STABILITY (cos 0.798 at k=30),
+  never agreement (pairwise 0.84–0.93 at the stop) nor the null (2.75 vs 2.60) — more
+  shared structure exists but is not axis-identifiable at n=1M. Pair asymmetry:
+  aim~vjepa2 agreement HIGHEST throughout (0.92–0.99), 7b~aim lowest. Report + axes:
+  `outputs_v2_7b/axis_discovery/` (axes npy carry 68 cols — slice [:, :30]).
+  Prereg v0.1 + Amendments 1–4; battery PASS 12/12. v1 "32" was a convention; 30 is
+  measured. NEXT: B14 frame-adequacy (gates ALL interpretation/labels) on this frame.
+- **SAE grid**: frontier recipe certified at production fidelity; 7B block DONE (primary
+  FVU 0.180 / 7.9% dead); AIM block running on GPU 0; V-JEPA2 + 131k anchor queued.
+  Registered matcher upgrades (OT arm, subspace seed stability) land BEFORE match stage.
+- **Geometry**: Control C transduction DONE (tunnel frames express discreteness, top
+  community 43×); B6 detection floor CLOSED (scope extended: unequal-mass +
+  anisotropic arms; nothing tested reproduces the real collapse signature). Remaining:
+  M3 · per-boundary nuisance badging · subordination · corpus-wide expansion
+  screening (GPU, behind grid) · Controls A/B (GPU, behind grid) · closeout report.
+- **Language**: 26B is the weighted 4th family (criteria yaml amendment 2026-08-23;
+  re-roll closed at 0.254%, 7 cells quarantined); corpus-wide content gate REGISTERED
+  τ=0.20 (user montage ruling) and applied to the SAE diet; chain build #56 (A2
+  bake-off + A4 battery + A5 extraction + weighted-Stouffer consensus) is next CPU work
+  after the axis derive frees cores; A7 human audit sheet to prepare; axis labels come
+  from pole contrast sets over the EXISTING 223,884 captions — no new campaign.
+- **Clustering**: step-6 Leiden COMPLETE on all 3 backbones (33 runs); confirmation
+  phase (s07/s07b/s08 + rigor finish) queued after axis/SAE GPU+CPU pressure clears.
+- **★ B14 DELIVERED (2026-08-25 ~00:50)**: instrument battery-certified (5/5 after 7
+  battery-forced amendments incl. the disjoint-chart-holonomy-telescopes catch and the
+  measured descope of the holonomy fire-gate) + real run complete (402 five-km cells,
+  780,807 rows). Verdict field: 30-axis frame adequacy skill median **0.184** (100% of
+  cells < 0.7); pooled variance-optimal PCA-30 reference **0.551** — decomposition: (a)
+  ~half of local top-30 variance is place-specific (no global frame reaches it), (b) the
+  discovered axes trade ~2/3 of achievable global variance capture for cross-model
+  agreement (agreement-optimal, not variance-optimal — measured, matches construction).
+  Holonomy diagnostic WITHIN its noise floor (2.05 vs 3.42; no path-dependence claim
+  licensed). Interpretation gate SATISFIED: axis labels proceed with the adequacy map
+  published beside every axis-level claim. `outputs_v2_7b/b14/`.
+
+- **★ AXIS POLE CONCEPTS DELIVERED (2026-08-25 06:23)**: all 30 axes annotated with
+  tiered pole concept lists via the CERTIFIED caption→concept chain (battery PASS 10/10
+  twice; corpus cache 223,884 captions; top/bottom-decile contrasts n=5,597/pole;
+  T1 ≥ 3 lineages; measured weights gemma4 1.0 / 26B 1.0 / molmo2 0.875 / qwen35 0.75).
+  Axes read coherently (axis01 road-corridor vs forest; axis03 alpine-open vs built;
+  axis06 winter vs lush-road; axis07 rural vs steep-mountain; axis08 clear vs overcast).
+  `outputs_v2_7b/axis_discovery/axis_concepts/`. NAMES remain approval-gated (A1 scored
+  naming + A2 labeled set `v2/A2_LABELED_SET_DRAFT.md` AWAITING USER SIGN-OFF).
+
+- **A2 APPROVED (user, 2026-08-26, condition: generalizable beyond English — folded in
+  as binding §5)**: the collapse instrument is the v0.3 MEASURED merge structure (no
+  hand labels; interchangeability measured via cross-model swap rates + language-
+  neutral geodata grounding + within-model consistency; embedder selected by fidelity,
+  reported per language class). A1 naming is PROMPTLESS by user ruling (labels = top-k
+  measured terms verbatim; verification via A2-space distances vs shuffled-label
+  nulls; NO instrument text left needing approval). Language chain now fully
+  unblocked: merge-structure instrument build -> battery -> measurement -> embedder
+  pin -> labels -> §18.
+
+
+---
+Older dated entries (2026-07-14 → 2026-08-25): [`archive/CAMPAIGN_LOG_2026-07-14_to_2026-08-25.md`](archive/CAMPAIGN_LOG_2026-07-14_to_2026-08-25.md).

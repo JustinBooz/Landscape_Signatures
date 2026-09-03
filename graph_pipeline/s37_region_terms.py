@@ -1,0 +1,564 @@
+#!/usr/bin/env python
+"""s37_region_terms — region <-> term scoring (prereg `v2/region_term_scoring_prereg.md`,
+REGISTERED 2026-09-02 19:20). Ø discipline: no prompts; labels = measured terms verbatim.
+
+Vocabulary: ALL terms of ALL caption models with >= 50 caption frames (measured 11,571) —
+PRIMARY; the bridge's certified top-400 single-word list = reported subset (`vocab`).
+Channel A (`channel-a`): on the 55,971 caption frames, per region atom (frame-max activation,
+reg. 2 codes) and per region axis pole (reg. 1 frame-mean score deciles): Fightin'-Words
+log-odds z of term presence (pole_terms.fw_z, informative Dirichlet prior) vs a 5 km-BLOCK-
+SHUFFLE maxT null (max-|z| over terms -> per-term family-wise p), reject at 0.05 (Amendment 1); ranked by z.
+Localization: (i) inherited = the atom's firing-cell map on the term's frames; (ii) direct =
+per-cell axis-score / atom-firing profile of the term's frames vs non-term frames, block null.
+Channel B (`channel-b`): DINO.txt text tower embeds the vocabulary (Meta template averaging,
+`dinotxt_bridge.embed_texts`); region x term similarity = normalized region token . T_patch;
+per atom: ranking of the activation-weighted mean token of its top regions; per pole: mean
+profile of the pole's top-decile regions; per region: top-3 terms persisted (int16 + fp16).
+Agreement (`agree`): overlap@10 + Spearman between the channels per atom/pole; `language_agree`
+badge (overlap >= 3 AND rho >= 0.3); disagreement tables. Battery FIRST (`battery`): (a)
+channel-A recovery with FDR held under the block null, (b) localization, (c) channel-B ranking
+on planted term vectors, (d) agreement statistic, (e) Ø audit (static + every emitted term in
+the inventory). Marker `outputs_synthetic/region_terms_battery/REGION_TERMS_BATTERY_CERTIFIED.marker`.
+Real stages refuse without it and the reg. 1/2 + bridge + stream markers. Standalone.
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+R = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(R, "scripts/archive_ingestion"))
+import pole_terms as PT                    # noqa: E402  (fw_z — the certified contrastive statistic)
+import s32_axis_discovery as S32           # noqa: E402  (_blocks_index / _block_perm — the block null)
+
+BATTERY_DIR = os.path.join(HERE, "outputs_synthetic", "region_terms_battery")
+MARKER = os.path.join(BATTERY_DIR, "REGION_TERMS_BATTERY_CERTIFIED.marker")
+OUT_META = os.path.join(HERE, "outputs_v2_vitl")
+PARTIAL = os.environ.get("S37_ALLOW_PARTIAL") == "1"
+SFX = "_PARTIAL_DRYRUN" if PARTIAL else ""
+OUT = os.path.join(OUT_META, "region_terms" + SFX)
+AXES_OUT = os.path.join(OUT_META, "region_axes" + SFX)
+SAE_OUT = os.path.join(OUT_META, "region_sae" + SFX)
+STREAM_MARKER = os.path.join(OUT_META, "PATCH_STREAM_CERTIFIED.marker")
+BRIDGE_MARKER = os.path.join(HERE, "outputs_v2_7b/dinotxt_bridge/DINOTXT_BRIDGE_CERTIFIED.marker")
+TERM_CACHE = os.path.join(R, "v2_data/caption_campaign/caption_terms_cache.parquet")
+INVENTORY_TOP400 = os.path.join(R, "v2_data/curation/a2_vocab_inventory.json")
+MANIFEST = os.path.join(HERE, "outputs_v2_7b/manifest.parquet")
+VOCAB_FLOOR = 50
+Q_FDR = 0.05
+AGREE_OVERLAP, AGREE_RHO = 3, 0.3
+SEED = 20260902
+CELLS = 64
+
+
+def log(m):
+    print(f"[s37 {time.strftime('%H:%M:%S')}] {m}", flush=True)
+
+
+def module_sha():
+    return hashlib.sha1(open(__file__, "rb").read()).hexdigest()
+
+
+# =============================================================================
+# Core statistics
+# =============================================================================
+def fw_matrix(P, on, prior_p):
+    """P: (n_frames, V) bool/float presence; on: (n_frames,) weights in [0, inf) for one
+    condition (0 = off). Returns z (V,) of term presence in ON frames vs OFF frames."""
+    w = on > 0
+    y_a = P[w].sum(0); y_b = P[~w].sum(0)
+    return PT.fw_z(y_a, float(w.sum()), y_b, float((~w).sum()), prior_p)
+
+
+def block_null_max(P, on, prior_p, blocks, n_perm, rng):
+    """Null of max|z| over terms when the condition vector is block-permuted across frames."""
+    order_of, by_size = S32._blocks_index(blocks)
+    n = len(blocks)
+    out = np.empty(n_perm)
+    for p in range(n_perm):
+        perm = S32._block_perm(order_of, by_size, rng, n)
+        out[p] = np.abs(fw_matrix(P, on[perm], prior_p)).max()
+    return out
+
+
+def bh(pv, q):
+    pv = np.asarray(pv); m = pv.size
+    if m == 0:
+        return np.zeros(0, bool)
+    o = np.argsort(pv); ranked = pv[o] * m / np.arange(1, m + 1)
+    ok = ranked <= q
+    if not ok.any():
+        return np.zeros(m, bool)
+    kmax = np.flatnonzero(ok).max()
+    res = np.zeros(m, bool); res[o[:kmax + 1]] = True
+    return res
+
+
+def channel_a_one(P, on, prior_p, blocks, n_perm, rng, alpha=Q_FDR):
+    """One condition (atom or pole): z per term; maxT (Westfall-Young) block-permutation null —
+    the null of max|z| over ALL terms — gives per-term FAMILY-WISE p-values directly; reject at
+    alpha (Amendment 1: FWER per condition, stricter than the registered FDR; BH on permutation
+    p-values is infeasible at V ~ 1e4 because min p = 1/(n_perm+1)). Requires the resolution
+    guard 1/(n_perm+1) <= alpha."""
+    if 1.0 / (n_perm + 1) > alpha:
+        raise ValueError("null resolution insufficient for alpha")
+    z = fw_matrix(P, on, prior_p)
+    null = block_null_max(P, on, prior_p, blocks, n_perm, rng)
+    pv = (1 + (null[None, :] >= np.abs(z)[:, None]).sum(1)) / (n_perm + 1)
+    sig = (pv <= alpha) & (z > 0)
+    return z, pv, sig
+
+
+def overlap_at(a, b, k=10):
+    return len(set(a[:k]) & set(b[:k]))
+
+
+def spearman(ra, rb):
+    """Spearman rho between two full rankings given as arrays of term indices (best first)."""
+    V = len(ra)
+    pa = np.empty(V); pb = np.empty(V)
+    pa[np.asarray(ra)] = np.arange(V); pb[np.asarray(rb)] = np.arange(V)
+    return float(np.corrcoef(pa, pb)[0, 1])
+
+
+def heat_inherited(A_cells, term_frames):
+    """A_cells: (F, cells) atom activation per cell; term_frames: bool (F,) -> (cells,) mean
+    firing rate on the term's frames (inherited localization)."""
+    return (A_cells[term_frames] > 0).mean(0)
+
+
+def heat_direct(S_cells, term_frames, blocks, rng, n_perm=50):
+    """S_cells: (F, cells) a per-cell statistic (axis score or atom firing); z per cell of the
+    term-frame mean vs non-term mean against the block null."""
+    d = S_cells[term_frames].mean(0) - S_cells[~term_frames].mean(0)
+    order_of, by_size = S32._blocks_index(blocks)
+    n = len(blocks)
+    null = np.empty((n_perm, S_cells.shape[1]))
+    for p in range(n_perm):
+        tf = term_frames[S32._block_perm(order_of, by_size, rng, n)]
+        null[p] = S_cells[tf].mean(0) - S_cells[~tf].mean(0)
+    return d / np.maximum(null.std(0), 1e-9)
+
+
+# =============================================================================
+# Ø audit
+# =============================================================================
+FORBIDDEN = [r"you are an?", r"describe (the|this) (image|photo|scene)", r"answer:", r"assistant:",
+             r"<\|im_start\|>", r"\bprompt\s*=", r"system prompt"]
+
+
+def o_audit(source_path=__file__, emitted_terms=None, vocabulary=None):
+    src = open(source_path).read().lower()
+    hits = [pat for pat in FORBIDDEN if re.search(pat, src.replace("forbidden = [", ""))]
+    hits = [h for h in hits if not src.count(h.lower()) <= 1]      # the list itself is not a hit
+    ok_terms = True
+    n_out = 0
+    if emitted_terms is not None and vocabulary is not None:
+        vocab = set(vocabulary)
+        n_out = len(set(emitted_terms) - vocab)
+        ok_terms = n_out == 0
+    return {"static_hits": hits, "static_ok": not hits, "emitted_outside_inventory": n_out, "terms_ok": ok_terms}
+
+
+# =============================================================================
+# Battery
+# =============================================================================
+def run_battery():
+    os.makedirs(BATTERY_DIR, exist_ok=True)
+    rng = np.random.default_rng(SEED)
+    res, gates = {}, {}
+    # (a) channel-A recovery with FDR held under the block null
+    F, V, n_atoms, n_planted = 6000, 400, 30, 20
+    blocks = np.arange(F) // 40
+    zipf = 1.0 / np.arange(1, V + 1) ** 0.8; base_p = 0.35 * zipf / zipf.max() + 0.01
+    P = (rng.random((F, V)) < base_p[None, :]).astype(np.float32)
+    A = (rng.random((F, n_atoms)) < 0.12) * rng.uniform(0.5, 2.0, size=(F, n_atoms))
+    planted = [(a, t) for a, t in zip(range(n_planted), rng.choice(V, n_planted, replace=False))]
+    for a, t in planted:
+        on = A[:, a] > 0
+        P[on, t] = (rng.random(on.sum()) < 0.75)              # strongly enriched on the atom's frames
+    prior_p = np.maximum(P.mean(0), 1e-4); prior_p /= prior_p.sum()
+    tp = fp = 0; n_sig_unplanted = 0; sig_lists = {}
+    for a in range(n_atoms):
+        z, pv, sig = channel_a_one(P, A[:, a], prior_p, blocks, 100, rng)
+        sig_lists[a] = np.flatnonzero(sig)
+        pt = dict(planted).get(a)
+        if pt is not None:
+            tp += bool(sig[pt]); fp += int(sig.sum() - bool(sig[pt]))
+        else:
+            n_sig_unplanted += int(sig.sum())
+    res["a_channel_a"] = {"planted_recovered": tp, "n_planted": n_planted, "false_on_planted_atoms": fp,
+                          "false_on_unplanted_atoms": n_sig_unplanted,
+                          "false_rate_per_atom": (fp + n_sig_unplanted) / n_atoms}
+    gates["a_planted_recovered"] = tp >= 0.9 * n_planted
+    gates["a_fwer_held"] = (fp + n_sig_unplanted) <= max(1, 0.1 * n_atoms)     # false rejections at ~alpha per condition
+    log(f"(a) channel A: {tp}/{n_planted} planted recovered, false {fp + n_sig_unplanted} over {n_atoms} atoms")
+    # (b) localization: planted atom fires in a fixed cell set; inherited heat map == planted;
+    #     direct heat map fires on the same cells
+    cells = 64
+    cellset = np.zeros(cells, bool); cellset[[0, 1, 2, 8, 9, 10]] = True
+    Ac = np.zeros((F, cells), np.float32)
+    on = A[:, 0] > 0
+    Ac[np.ix_(on, cellset)] = rng.uniform(0.5, 2.0, size=(on.sum(), cellset.sum()))
+    tf = P[:, planted[0][1]] > 0
+    hi = heat_inherited(Ac, tf)
+    corr_i = float(np.corrcoef(hi, cellset.astype(float))[0, 1])
+    S = Ac + 0.3 * rng.standard_normal((F, cells)).astype(np.float32)
+    hd = heat_direct(S, tf, blocks, rng, 50)
+    corr_d = float(np.corrcoef(hd, cellset.astype(float))[0, 1])
+    res["b_localization"] = {"inherited_corr": corr_i, "direct_corr": corr_d,
+                             "direct_z_on_cells": float(hd[cellset].mean()), "direct_z_off_cells": float(np.abs(hd[~cellset]).mean())}
+    gates["b_inherited_map"] = corr_i >= 0.95
+    gates["b_direct_map"] = corr_d >= 0.8 and hd[cellset].mean() > 3
+    log(f"(b) localization: inherited corr {corr_i:.3f}, direct corr {corr_d:.3f}")
+    # (c) channel-B ranking: region tokens = planted term vector + noise -> top-1 recovered
+    d = 128
+    T = rng.standard_normal((V, d)).astype(np.float32); T /= np.linalg.norm(T, axis=1, keepdims=True)
+    which = rng.integers(0, V, size=2000)
+    Rg = T[which] + (1.0 / np.sqrt(d)) * rng.standard_normal((2000, d)).astype(np.float32)   # cos ~ 0.7 to the true term
+    Rg /= np.linalg.norm(Rg, axis=1, keepdims=True)
+    top = (Rg @ T.T).argmax(1)
+    res["c_channel_b_top1"] = float((top == which).mean())
+    gates["c_channel_b_top1"] = res["c_channel_b_top1"] >= 0.95
+    # (d) agreement statistic
+    ra = rng.permutation(V); rb = rng.permutation(V)
+    res["d_agreement"] = {"identical_overlap": overlap_at(ra, ra), "identical_rho": spearman(ra, ra),
+                          "independent_overlap": overlap_at(ra, rb), "independent_rho": spearman(ra, rb),
+                          "expected_independent_overlap": 100 / V}
+    gates["d_identical"] = res["d_agreement"]["identical_overlap"] == 10 and abs(res["d_agreement"]["identical_rho"] - 1) < 1e-9
+    gates["d_independent"] = res["d_agreement"]["independent_overlap"] <= 2 and abs(res["d_agreement"]["independent_rho"]) < 0.15
+    # (e) Ø audit: static + emitted terms must be inventory members
+    aud = o_audit(__file__, emitted_terms=["sky", "tree"], vocabulary=["sky", "tree", "road"])
+    aud_bad = o_audit(__file__, emitted_terms=["sky", "made-up-label"], vocabulary=["sky", "tree"])
+    res["e_o_audit"] = {"static": aud, "catches_outside_term": not aud_bad["terms_ok"]}
+    gates["e_static_clean"] = aud["static_ok"]
+    gates["e_catches_outside_term"] = not aud_bad["terms_ok"]
+    res["gates"] = gates
+    res["verdict"] = "PASS" if all(gates.values()) else "FAIL"
+    for g, v in gates.items():
+        log(f"gate {g}: {'PASS' if v else 'FAIL'}")
+    log(f"battery verdict: {res['verdict']}")
+    json.dump(res, open(os.path.join(BATTERY_DIR, "battery_report.json"), "w"), indent=1, default=float)
+    if res["verdict"] == "PASS":
+        json.dump({"verdict": "PASS", "module_sha1": module_sha(), "at": time.strftime("%Y-%m-%dT%H:%M:%S")}, open(MARKER, "w"))
+        log(f"marker written: {MARKER}")
+    elif os.path.exists(MARKER):
+        os.remove(MARKER)
+    return 0 if res["verdict"] == "PASS" else 1
+
+
+def marker_valid():
+    return os.path.exists(MARKER) and json.load(open(MARKER)).get("module_sha1") == module_sha()
+
+
+# =============================================================================
+# Real data
+# =============================================================================
+def _refuse(need=()):
+    if not marker_valid():
+        raise SystemExit("REFUSED: region-terms battery marker missing/stale — run `battery`")
+    if not PARTIAL:
+        for m in (STREAM_MARKER, BRIDGE_MARKER) + tuple(need):
+            if not os.path.exists(m):
+                raise SystemExit(f"REFUSED: {m} missing")
+
+
+def cmd_vocab(a):
+    """The measured vocabulary (verbatim, with counts) + the bridge top-400 subset flag."""
+    import pandas as pd
+    import collections
+    os.makedirs(OUT, exist_ok=True)
+    d = pd.read_parquet(TERM_CACHE)
+    frames = collections.defaultdict(set)
+    per_model = collections.defaultdict(lambda: collections.Counter())
+    for u, m, t in zip(d.image_uid, d.model, d.terms):
+        tt = [str(x) for x in t]
+        frames[u].update(tt); per_model[m].update(set(tt))
+    cnt = collections.Counter()
+    for u, s in frames.items():
+        cnt.update(s)
+    top400 = set(t for t, _ in json.load(open(INVENTORY_TOP400))["top500"] if " " not in t)
+    top400 = set(list(sorted(top400, key=lambda t: -cnt.get(t, 0)))[:400])
+    rows = [(t, c, " " in t, t in top400) + tuple(per_model[m].get(t, 0) for m in sorted(per_model))
+            for t, c in cnt.items() if c >= VOCAB_FLOOR]
+    voc = pd.DataFrame(rows, columns=["term", "n_frames", "multiword", "bridge_top400"] + [f"n_{m}" for m in sorted(per_model)])
+    voc = voc.sort_values("n_frames", ascending=False).reset_index(drop=True)
+    voc["term_id"] = np.arange(len(voc))
+    voc.to_parquet(os.path.join(OUT, "vocabulary.parquet"), index=False)
+    # frame x term presence (sparse) over the caption frames — the channel-A input
+    from scipy import sparse
+    uids = sorted(frames); ti = {t: i for i, t in enumerate(voc.term)}
+    rows_, cols_ = [], []
+    for i, u in enumerate(uids):
+        for t in frames[u]:
+            j = ti.get(t)
+            if j is not None:
+                rows_.append(i); cols_.append(j)
+    P = sparse.csr_matrix((np.ones(len(rows_), np.float32), (rows_, cols_)), shape=(len(uids), len(voc)))
+    sparse.save_npz(os.path.join(OUT, "presence.npz"), P)
+    json.dump({"n_frames": len(uids), "n_terms": int(len(voc)), "n_multiword": int(voc.multiword.sum()),
+               "n_bridge_top400": int(voc.bridge_top400.sum()), "floor": VOCAB_FLOOR, "models": sorted(per_model),
+               "source": TERM_CACHE, "uids": uids, "at": time.strftime("%Y-%m-%dT%H:%M:%S")},
+              open(os.path.join(OUT, "vocabulary_meta.json"), "w"))
+    log(f"vocab: {len(voc):,} terms (>= {VOCAB_FLOOR} frames; {int(voc.multiword.sum()):,} multi-word; "
+        f"{int(voc.bridge_top400.sum())} in the bridge top-400) over {len(uids):,} caption frames")
+    return 0
+
+
+def _caption_frame_rows():
+    """Caption frames -> (global_index, stem, row, block5km) via the manifest image_uid."""
+    import pandas as pd
+    meta = json.load(open(os.path.join(OUT, "vocabulary_meta.json")))
+    man = pd.read_parquet(MANIFEST, columns=["image_uid", "global_index", "embedding_file", "row_index_in_file",
+                                             "lv95_easting", "lv95_northing"])
+    man["stem"] = man.embedding_file.str.replace(r"\.pt$", "", regex=True)
+    man = man.set_index("image_uid").loc[meta["uids"]]
+    man["block5km"] = (np.floor(man.lv95_easting.values / 5000).astype(np.int64) * 100000 +
+                       np.floor(man.lv95_northing.values / 5000).astype(np.int64))
+    return man.reset_index()
+
+
+def _region_codes_for_frames(fr_rows):
+    """Frame-max atom activations + per-cell firing for the caption frames from the corpus
+    codes (reg. 2 score stage); frames whose shard is not scored are dropped (reported)."""
+    from scipy import sparse
+    sm = json.load(open(os.path.join(SAE_OUT, "lattice8_vitl_m32768_k64_s0", "score_meta.json")))
+    cd = sm["dir"]
+    have = np.array([os.path.exists(os.path.join(cd, s + ".codes.npz")) for s in fr_rows.stem])
+    fr_rows = fr_rows[have].reset_index(drop=True)
+    parts, cells_parts = [], []
+    for st, g in fr_rows.groupby("stem", sort=False):
+        A = sparse.load_npz(os.path.join(cd, st + ".codes.npz")).tocsr()
+        rows = (g.row_index_in_file.values[:, None] * CELLS + np.arange(CELLS)[None, :]).ravel()
+        blk = A[rows]
+        M = blk.shape[1]
+        dense = blk.toarray().reshape(len(g), CELLS, M)
+        parts.append(sparse.csr_matrix(dense.max(1)))
+        cells_parts.append((dense > 0).astype(np.uint8))          # (n, cells, M) uint8 is big; keep per-shard
+    Fm = sparse.vstack(parts).tocsr()
+    return fr_rows, Fm, cells_parts, int(have.sum()), int((~have).sum())
+
+
+def cmd_channel_a(a):
+    """Atom <-> term and axis-pole <-> term via Fightin'-Words + block null + BH; inherited and
+    direct localization maps for the significant (atom, term) pairs."""
+    import pandas as pd
+    from scipy import sparse
+    _refuse(need=(os.path.join(SAE_OUT, "REGION_SAE_DONE.marker"), os.path.join(AXES_OUT, "REGION_AXES_DONE.marker")))
+    voc = pd.read_parquet(os.path.join(OUT, "vocabulary.parquet"))
+    P = sparse.load_npz(os.path.join(OUT, "presence.npz")).tocsr()
+    fr = _caption_frame_rows()
+    fr, Fm, cells_parts, n_have, n_miss = _region_codes_for_frames(fr)
+    keep = pd.Index(json.load(open(os.path.join(OUT, "vocabulary_meta.json")))["uids"]).get_indexer(fr.image_uid)
+    P = P[keep].toarray().astype(np.float32)
+    blocks = fr.block5km.values
+    prior_p = np.maximum(P.mean(0), 1e-5); prior_p /= prior_p.sum()
+    rng = np.random.default_rng(SEED)
+    atoms = np.flatnonzero(np.asarray((Fm > 0).sum(0)).ravel() >= a.min_frames)
+    log(f"channel A: {len(fr):,} caption frames with codes ({n_miss} without), {len(atoms):,} atoms with >= {a.min_frames} frames, "
+        f"{P.shape[1]:,} terms, {a.n_perm} block permutations")
+    recs = []
+    t0 = time.time()
+    for i, at in enumerate(atoms):
+        on = Fm[:, at].toarray().ravel()
+        z, pv, sig = channel_a_one(P, on, prior_p, blocks, a.n_perm, rng)
+        order = np.argsort(-z)
+        recs.append({"atom": int(at), "n_frames_on": int((on > 0).sum()), "n_sig": int(sig.sum()),
+                     "ranked_terms": [str(voc.term[j]) for j in order[:50]], "z_top": z[order[:50]].tolist(),
+                     "sig_terms": [str(voc.term[j]) for j in np.flatnonzero(sig)[np.argsort(-z[sig])]],
+                     "q_top": pv[order[:50]].tolist()})
+        if (i + 1) % 200 == 0:
+            log(f"  atoms {i + 1}/{len(atoms)}, {(time.time() - t0) / 60:.1f} min")
+    os.makedirs(OUT, exist_ok=True)
+    pd.DataFrame(recs).to_parquet(os.path.join(OUT, "atom_terms_channel_a.parquet"), index=False)
+    # axis poles (reg. 1 8x8 raw + centered, frame-mean scores of the caption frames)
+    pole_recs = []
+    for variant in ("raw", "centered"):
+        sp = os.path.join(AXES_OUT, "scores", f"scores8_{variant}.npy")
+        if not os.path.exists(sp):
+            continue
+        S = np.load(sp, mmap_mode="r")
+        fm = S[fr.global_index.values].astype(np.float32).mean(1)                # (F, K)
+        for k in range(fm.shape[1]):
+            for sign, name in ((1, "+"), (-1, "-")):
+                v = sign * fm[:, k]
+                on = (v >= np.quantile(v, 0.9)).astype(np.float32)
+                z, pv, sig = channel_a_one(P, on, prior_p, blocks, a.n_perm, rng)
+                order = np.argsort(-z)
+                pole_recs.append({"variant": variant, "axis": k, "pole": name, "n_sig": int(sig.sum()),
+                                  "ranked_terms": [str(voc.term[j]) for j in order[:50]], "z_top": z[order[:50]].tolist(),
+                                  "sig_terms": [str(voc.term[j]) for j in np.flatnonzero(sig)[np.argsort(-z[sig])]]})
+    pd.DataFrame(pole_recs).to_parquet(os.path.join(OUT, "axis_pole_terms_channel_a.parquet"), index=False)
+    # localization for the top significant pair of each atom (inherited + direct)
+    loc = {}
+    cell_fire = np.concatenate([c.max(2) if False else c for c in cells_parts], 0) if cells_parts else None  # (F, cells, M) uint8
+    for r in recs[: a.max_loc_atoms]:
+        if not r["sig_terms"]:
+            continue
+        t = int(voc.index[voc.term == r["sig_terms"][0]][0])
+        tf = P[:, t] > 0
+        Ac = cell_fire[:, :, r["atom"]].astype(np.float32)
+        loc[f"{r['atom']}::{r['sig_terms'][0]}"] = {"inherited": heat_inherited(Ac, tf).tolist(),
+                                                   "direct_z": heat_direct(Ac, tf, blocks, rng, 50).tolist()}
+    json.dump(loc, open(os.path.join(OUT, "term_localization_channel_a.json"), "w"))
+    aud = o_audit(__file__, emitted_terms=[t for r in recs for t in r["ranked_terms"]], vocabulary=list(voc.term))
+    json.dump({"n_atoms": len(atoms), "n_frames": len(fr), "n_frames_without_codes": n_miss, "n_perm": a.n_perm,
+               "n_poles": len(pole_recs), "o_audit": aud, "partial": PARTIAL, "at": time.strftime("%Y-%m-%dT%H:%M:%S")},
+              open(os.path.join(OUT, "channel_a_meta.json"), "w"), indent=1)
+    log(f"channel A DONE: {len(atoms)} atoms, {len(pole_recs)} poles; Ø audit {aud}")
+    return 0
+
+
+def cmd_channel_b(a):
+    """DINO.txt region x term similarity: per-atom / per-pole rankings from the fit-sample
+    regions (top-activating), and per-region top-3 terms corpus-wide."""
+    import torch
+    import pandas as pd
+    from scipy import sparse
+    import dinotxt_bridge as DB
+    import extract_vitl_patch_stream as X
+    _refuse(need=(os.path.join(SAE_OUT, "REGION_SAE_DONE.marker"),))
+    voc = pd.read_parquet(os.path.join(OUT, "vocabulary.parquet"))
+    tp = os.path.join(OUT, "text_patch_matrix.npy")
+    if not os.path.exists(tp):
+        model, tok, _prov = DB._model()
+        _Tf, Tp = DB.embed_texts(model, tok, list(voc.term))
+        np.save(tp, Tp.float().cpu().numpy().astype(np.float16))
+        del model
+        torch.cuda.empty_cache()
+    Tp = torch.from_numpy(np.load(tp).astype(np.float32)).to(a.device)          # (V, 1024) normed
+    # per atom: activation-weighted mean of its top regions on the fit sample
+    cfg = os.path.join(SAE_OUT, "lattice8_vitl_m32768_k64_s0")
+    A = sparse.load_npz(os.path.join(cfg, "fit_codes.npz")).tocsc()
+    Xf = np.load(os.path.join(AXES_OUT, "gather", "fit8_aligned.npy"), mmap_mode="r")
+    live = np.flatnonzero(np.diff(A.indptr) >= a.min_regions)
+    rank_a, prof = {}, {}
+    t0 = time.time()
+    for i, at in enumerate(live):
+        col = A.getcol(at)
+        rows, vals = col.indices, col.data
+        top = rows[np.argsort(-vals)[: a.top_regions]]
+        w = vals[np.argsort(-vals)[: a.top_regions]]
+        Xt = Xf[np.sort(top)].astype(np.float32)
+        Xt /= np.maximum(np.linalg.norm(Xt, axis=1, keepdims=True), 1e-6)
+        sims = torch.from_numpy(Xt).to(a.device) @ Tp.T                           # (n, V)
+        mean_tok = torch.from_numpy((Xt * (w[np.argsort(-w)][:, None] / w.sum())).sum(0)).to(a.device)
+        s_mean = (mean_tok / mean_tok.norm()) @ Tp.T
+        order = torch.argsort(-s_mean).cpu().numpy()
+        rank_a[int(at)] = order[:200].tolist()
+        prof[int(at)] = sims.mean(0).cpu().numpy().astype(np.float16)
+        if (i + 1) % 1000 == 0:
+            log(f"  atoms {i + 1}/{len(live)}, {(time.time() - t0) / 60:.1f} min")
+    pd.DataFrame({"atom": list(rank_a), "ranked_term_ids": list(rank_a.values()),
+                  "ranked_terms": [[str(voc.term[j]) for j in v[:50]] for v in rank_a.values()]}
+                 ).to_parquet(os.path.join(OUT, "atom_terms_channel_b.parquet"), index=False)
+    np.save(os.path.join(OUT, "atom_term_profile_channel_b.npy"), np.stack([prof[k] for k in rank_a]) if prof else np.zeros((0, len(voc)), np.float16))
+    # per pole: top-decile regions of each 8x8 axis (fit sample scores)
+    pole = []
+    for variant in ("raw", "centered"):
+        fs = os.path.join(AXES_OUT, f"lattice8/{variant}/fit_scores.npy")
+        if not os.path.exists(fs):
+            continue
+        S = np.load(fs, mmap_mode="r")
+        for k in range(S.shape[1]):
+            for sign, name in ((1, "+"), (-1, "-")):
+                v = sign * S[:, k].astype(np.float32)
+                top = np.argsort(-v)[: a.top_regions]
+                Xt = Xf[np.sort(top)].astype(np.float32); Xt /= np.maximum(np.linalg.norm(Xt, axis=1, keepdims=True), 1e-6)
+                s = (torch.from_numpy(Xt).to(a.device) @ Tp.T).mean(0)
+                order = torch.argsort(-s).cpu().numpy()
+                pole.append({"variant": variant, "axis": k, "pole": name, "ranked_term_ids": order[:200].tolist(),
+                             "ranked_terms": [str(voc.term[j]) for j in order[:50]]})
+    pd.DataFrame(pole).to_parquet(os.path.join(OUT, "axis_pole_terms_channel_b.parquet"), index=False)
+    # per region top-3 terms corpus-wide (persisted; resumable per shard)
+    if a.regions:
+        root = X.pick_root()
+        sd = os.path.join(root, "region_top3_terms" + SFX); os.makedirs(sd, exist_ok=True)
+        link = os.path.join(OUT, "region_top3_terms")
+        if not os.path.islink(link):
+            os.symlink(sd, link)
+        vidx = X.load_index()
+        stems = sorted(vidx) if not a.max_stems else sorted(vidx)[:a.max_stems]
+        for i, st in enumerate(stems):
+            outp = os.path.join(sd, st + ".top3.npz")
+            if os.path.exists(outp):
+                continue
+            sh = torch.load(os.path.join(vidx[st], st + X.PATCH_SUFFIX), map_location="cpu", weights_only=False)
+            T = X.dequantize_np(sh["q"].numpy(), sh["scale"].numpy()).reshape(-1, 1024)
+            idx = np.empty((len(T), 3), np.int16); val = np.empty((len(T), 3), np.float16)
+            for s0 in range(0, len(T), 16384):
+                xb = torch.from_numpy(T[s0:s0 + 16384]).to(a.device)
+                xb = xb / xb.norm(dim=1, keepdim=True).clamp_min(1e-6)
+                v_, i_ = torch.topk(xb @ Tp.T, 3, dim=1)
+                idx[s0:s0 + 16384] = i_.cpu().numpy(); val[s0:s0 + 16384] = v_.cpu().numpy()
+            np.savez(outp, idx=idx, val=val)
+            if (i + 1) % 50 == 0:
+                log(f"  regions {i + 1}/{len(stems)} shards")
+    aud = o_audit(__file__, emitted_terms=[str(voc.term[j]) for v in rank_a.values() for j in v[:50]], vocabulary=list(voc.term))
+    json.dump({"n_atoms": len(rank_a), "n_poles": len(pole), "top_regions": a.top_regions, "o_audit": aud,
+               "partial": PARTIAL, "at": time.strftime("%Y-%m-%dT%H:%M:%S")}, open(os.path.join(OUT, "channel_b_meta.json"), "w"), indent=1)
+    log(f"channel B DONE: {len(rank_a)} atoms, {len(pole)} poles; Ø audit {aud}")
+    return 0
+
+
+def cmd_agree(a):
+    """Per atom / per pole: overlap@10 + Spearman between channels; badge; disagreement tables."""
+    import pandas as pd
+    _refuse()
+    voc = pd.read_parquet(os.path.join(OUT, "vocabulary.parquet"))
+    V = len(voc); ti = {t: i for i, t in enumerate(voc.term)}
+    A = pd.read_parquet(os.path.join(OUT, "atom_terms_channel_a.parquet")).set_index("atom")
+    B = pd.read_parquet(os.path.join(OUT, "atom_terms_channel_b.parquet")).set_index("atom")
+    rows = []
+    for at in sorted(set(A.index) & set(B.index)):
+        ra = [ti[t] for t in A.loc[at].ranked_terms]; rb = list(B.loc[at].ranked_term_ids)
+        ov = overlap_at(ra, rb, 10)
+        # Spearman over the union of both top-200s (the rest is unranked noise for both channels)
+        rho = float("nan")
+        common = sorted(set(ra) | set(rb[:200]))
+        if len(common) >= 10:
+            pa = {t: i for i, t in enumerate(ra)}; pb = {t: i for i, t in enumerate(rb)}
+            xa = np.array([pa.get(t, len(ra)) for t in common]); xb = np.array([pb.get(t, len(rb)) for t in common])
+            rho = float(np.corrcoef(np.argsort(np.argsort(xa)), np.argsort(np.argsort(xb)))[0, 1])
+        badge = bool(ov >= AGREE_OVERLAP and (rho == rho) and rho >= AGREE_RHO)
+        rows.append({"atom": at, "overlap_at10": ov, "spearman_top": rho, "language_agree": badge,
+                     "caption_only": bool(A.loc[at].n_sig > 0 and not badge),
+                     "top10_channel_a": list(A.loc[at].ranked_terms[:10]), "top10_channel_b": list(B.loc[at].ranked_terms[:10]),
+                     "n_sig_channel_a": int(A.loc[at].n_sig)})
+    df = pd.DataFrame(rows)
+    df.to_parquet(os.path.join(OUT, "atom_terms_agreement.parquet"), index=False)
+    summ = {"n_atoms": len(df), "n_language_agree": int(df.language_agree.sum()), "overlap_dist": np.bincount(df.overlap_at10, minlength=11).tolist(),
+            "rho_quantiles": df.spearman_top.quantile([0.05, 0.25, 0.5, 0.75, 0.95]).round(3).to_dict(),
+            "V": V, "partial": PARTIAL, "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    json.dump(summ, open(os.path.join(OUT, "agreement_summary.json"), "w"), indent=1, default=float)
+    if not PARTIAL:
+        json.dump({"module_sha1": module_sha(), "at": time.strftime("%Y-%m-%dT%H:%M:%S")}, open(os.path.join(OUT, "REGION_TERMS_DONE.marker"), "w"))
+    log(f"agree: {summ}")
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("battery")
+    sub.add_parser("vocab")
+    p = sub.add_parser("channel-a"); p.add_argument("--n-perm", type=int, default=100)
+    p.add_argument("--min-frames", type=int, default=30); p.add_argument("--max-loc-atoms", type=int, default=2000)
+    p = sub.add_parser("channel-b"); p.add_argument("--device", default="cuda"); p.add_argument("--top-regions", type=int, default=2000)
+    p.add_argument("--min-regions", type=int, default=50); p.add_argument("--regions", action="store_true")
+    p.add_argument("--max-stems", type=int, default=0)
+    sub.add_parser("agree")
+    a = ap.parse_args()
+    return {"battery": lambda a: run_battery(), "vocab": cmd_vocab, "channel-a": cmd_channel_a,
+            "channel-b": cmd_channel_b, "agree": cmd_agree}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

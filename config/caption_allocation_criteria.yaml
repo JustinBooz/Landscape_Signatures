@@ -1,0 +1,200 @@
+# Caption allocation criteria (L9) — FROZEN before any campaign caption.
+# User sign-off 2026-08-13 ("Ok, lets go") on stratification at the certified
+# fine limit of the visual space. n is fixed ONCE by this document.
+version: 1
+registered: 2026-08-13
+
+stratification:
+  frame: 7B appearance zones at K=193 (7B tree cut at the cross-backbone
+    certified minimum; 7B's own terminal is 217, so the cut is inside every
+    backbone's certified range)
+  rationale: captions aggregate up the nested tree for free but can never be
+    split finer; K=193 is the finest granularity certified against measured
+    noise on ALL three backbones (terminals 217/204/193, spread ~11% —
+    representation-general). Coarser rungs (STL-39, ~10, narrative K=4) come
+    free by aggregation.
+  cross_model: AIM and vjepa2 zone ids (own trees, all reference cuts) are
+    recorded per sampled frame for cross-model language analyses.
+
+sample:
+  unit: scene (exact-LV95 group; representative frame = lowest row index,
+    the M4 convention). Repeat capture must not vote.
+  target_per_zone: 300 scenes
+  floor_per_zone: 150 (zones that cannot reach the floor from eligible scenes
+    are reported with their achieved n, never padded or silently dropped)
+  n_total: 193 zones x 300 = 57,900 target scene-captions per model
+  within_zone_design: two-stage — equal allocation across the zone's lattice
+    sites, then seeded uniform draw of scenes within site (spatial spread by
+    construction); deterministic seed 20260813
+  eligibility:
+    - street / expansion / pano lanes: eligible by construction (vehicle and
+      pedestrian street imagery; content overwhelmingly landscape)
+    - flickr / commons rows: eligible only if passing the existing subset
+      content gate (registered instrument output on the core subset)
+    - excluded: rows flagged is_zero_vector / is_low_norm; frames outside CH
+    - CAVEAT (registered, open): the corpus-wide content gate remains unapplied;
+      it bounds corpus-wide denominators, not this stratified sample
+  oversample: 10% per zone drawn as replacement pool for unreadable/corrupt
+    images (used in draw order; usage reported)
+
+elicitation:
+  prompt: "Ø" — NO instruction (image-only), per the registered ablation
+    decision and amendment; any instructed arm must beat Ø by >=10% and none
+    did. Nothing about Switzerland, landscape, or the study is disclosed to
+    the model.
+  models: gemma4-12b + qwen35 (registry-pinned revisions, bf16); molmo2 joins
+    as the third family on its own lane (task 47) with per-model refusal
+    quarantine (bar 1% false-UNREADABLE per cell)
+  decoding: registry defaults, pinned; per-model refusal rates reported per
+    zone; a zone-model cell exceeding the quarantine bar is quarantined,
+    never silently included
+
+reporting:
+  - per-zone achieved n, lane mix, refusal rates, replacement usage
+  - all analyses at coarser K use aggregation of these captions; no caption
+    is ever reallocated below the stratification K
+
+amendment_2026_08_13_rebuild_on_discovered_dims:
+  authorized: user, 2026-08-13 evening ("stop the lanes and rebuild on
+    discovered numbers")
+  what: version-1 stratification is WITHDRAWN before use. Its zones stood on
+    a hand-picked PCA-8 appearance block; dimension discovery
+    (dimension_discovery.json) showed the site-level appearance space
+    resolves >=64 cross-model components — the chosen 8 fails the project's
+    discover-don't-choose standard. The campaign re-freezes on: appearance
+    block = each backbone's DISCOVERED site-level dimension (ceiling raised
+    until termination), zones re-run under the certified instrument,
+    stratification bound = new cross-backbone minimum terminal K*, sample
+    re-drawn under the same rules otherwise.
+  why_this_is_not_outcome_tuning: 4.3% of caption calls were spent (5,188 of
+    ~120,060); no language outcome existed or was seen; the change is
+    input-side (measured feature improvement), outcome-blind.
+  prefreeze_captions: retained at captions_prefreeze_v1/ — valid Ø point
+    measurements, reusable where frames overlap the new sample; never mixed
+    into per-zone allocation counts.
+
+refreeze_2026_08_14:
+  stratification: 7B UNTRUNCATED-appearance tree (canonical
+    build_zone_features — no reduction anywhere) cut at K=193.
+  provenance_of_193: BUDGET-BOUND, stated as such — certified terminals on
+    untruncated features are >=494 on every backbone (7B >=512 cap, AIM 494,
+    vjepa2 >=512 cap; kstar_terminal.json), far beyond what ~58k
+    scene-captions/model can cover at the 300/zone target; K = floor(budget /
+    target) = 193. The data certifies finer than the campaign can afford;
+    the constraint is money-shaped, not landscape-shaped, and is recorded so.
+  joint_terminals_recorded: 58 / 64 / 67 (7B / AIM / vjepa2).
+  everything_else: unchanged from the registered criteria (targets, floors,
+    eligibility, elicitation, quarantine, two-stage design, seed).
+  sample_v1: archived as caption_sample_prefreeze_v1.parquet; extracted
+    images retained (new extraction reuses overlapping frames).
+
+amendment_2026_08_14_engine_throughput:
+  authorized: user, 2026-08-14 ("lets increase the engine throughput").
+  what: caption lanes migrate from serial transformers generation to vLLM
+    bf16 SERVING — a TRANSPORT change only. Weights, revision pins, dtype,
+    registered decode configs, Ø elicitation, center-crop-518 preprocessing,
+    postprocess rules, and the record schema are unchanged (all schema/seed/
+    postprocess helpers imported from vlm_ablation; per-request `seed` =
+    stable_seed(arm, model, uid) preserves per-UID reproducibility semantics,
+    which in-client batching cannot for the sampled decodes).
+  gate: the registered probe-batch-per-engine-build rule (prompt_ablation
+    yaml, qwen35.known_risks) — 32 already-captioned frames regenerated on
+    the new engine; non-empty, think-free, length-distribution parity vs the
+    serial captions; generation REFUSES without a PASS artifact
+    (probes/engine_probe_<model>_<engine>.json). Lanes mark the switch point
+    with an engine_change record; every caption carries its engine string.
+  measured_serial_baselines: gemma4 3.28 s/caption (5090), qwen35 9.51
+    s/caption (4090), from the caption records themselves.
+  rollout: qwen35 first (slowest lane), gemma4 after qwen35 validates,
+    molmo2 bootstrap-then-serve (100 serial captions for the probe baseline,
+    then serve). Drivers _campaign_serve.sh / _molmo2_bootstrap.sh; client
+    s30_serve_lane.py; relay v5 (_gpu_handover5.sh).
+  outcome_2026_08_14: BOTH sampled lanes served. qwen35 probe PASS (32/32
+    clean, length ratio 0.97), effective 1.32 s/caption at K=6 vs 9.51
+    serial (7.2x). gemma4-12b probe PASS (32/32 clean, length ratio 1.11,
+    single-request 1.81 s vs 3.28 serial) AFTER pinning the serving env to
+    transformers==5.14.1 (vllm#51744): the 5.15 heterogeneity guard broke
+    vLLM's config introspection on the 12B's per-layer head dims; vLLM
+    0.27.1's own gemma4_unified path is per-layer-correct. Forensic note:
+    an intermediate hf-overrides workaround (forcing global attribute
+    access) produced a weight-shape mismatch and was WITHDRAWN — nothing
+    generated, nothing merged. The serving-env build is pinned as
+    (vllm 0.27.1, transformers 5.14.1); a qwen35 re-probe under this build
+    is due at its next server restart (current server still runs the
+    build it was probed on). 26B headline lane: vLLM serving is now viable
+    for the unified family; uneven sharding across 32+24 GB remains the
+    open question (accelerate device_map fallback stands).
+
+amendment_2026_08_14_headline_26b:
+  authorized: user, 2026-08-14 ("pool the gpus and run Gemma-4-26B-A4B as a
+    quality check and headline vlm comparable to the role of 7B in the ViT
+    lane").
+  what: google/gemma-4-26B-A4B-it (MoE, 25.2B total / 3.8B active) joins as
+    the HEADLINE caption model — the largest-model quality anchor, analogous
+    to DINOv3-7B among the embedding backbones; the three family lanes
+    (gemma4-12b / qwen35 / molmo2) remain the cross-family consensus set.
+  how: bf16 PRESERVED by pooling both GPUs (~50 GB across 5090 32 GB + 4090
+    24 GB) — no quantization. Runs AFTER the three family lanes drain (relay
+    v5 logs readiness). Sharding is asymmetric by necessity (even TP=2 would
+    need 25 GB/rank > 4090): uneven pipeline split or accelerate device_map,
+    decided by measurement at preflight.
+  pending_before_first_caption: registry entry + revision pin, preflight +
+    Ø template amendment capture (existing vlm_ablation machinery), engine
+    probe (bootstrap stint or family-reference design, decided at
+    preflight), and a same-lineage caveat recorded for any consensus use
+    (shares the Gemma family with gemma4-12b — headline/quality role, not an
+    independent consensus vote).
+  weights: /media/jubooz/DISK_2/hf_cache (ext4 NVMe — the model-weights home
+    per the 2026-08-15 storage-policy correction: SSDs for models/working
+    data, spinning USB drives are image archives only; initially misplaced
+    on Data_1 and moved).
+
+amendment_2026_08_23_26b_fourth_family:
+  authorized: user, 2026-08-23 ("Incorporate the 26B results into the language
+    work as an equal or more heavily weighted 4th model").
+  what: the 26B lane's captions ENTER the cross-model consensus as a fourth
+    family. This SUPERSEDES the headline_26b amendment's "never an independent
+    consensus vote" clause. The same-lineage fact (Gemma family shared with
+    gemma4-12b) is retained as a REPORTED caveat on any claim where the two
+    Gemma families are the deciding votes.
+  weighting: implemented per LEGC_DESIGN §A8.1 — empirically-weighted
+    Stouffer-Z, weights = per-family precision measured on the A4 planted-truth
+    battery (never an assumed capability prior; 2026 evidence shows
+    capability-upweighting concentrates correlated error), with a minimum-
+    agreement floor (>=2 of 4 families) so no family passes a concept alone.
+    Expected outcome: the 26B carries the heaviest weight IF it measures most
+    precise; a contrary measurement is surfaced to the user, not overridden.
+  refusal_gate: the 26B lane's refusal readout (2.14%, 147 zones over bar) is
+    being remedied by the registered one-re-roll pass (running 2026-08-23);
+    post-re-roll rates gate the lane like every other family.
+
+amendment_2026_08_15_refusal_reroll:
+  what: the registered refusal-gate readout (s30_refusal_readout) found 494
+    TRUE safety-refusals in the gemma4 lane (0.88%; verbatim guideline
+    boilerplate, zero scene content — sample-read before classification, and
+    the initial regex's 2,062 disclaimer-bearing FULL captions were measured
+    separately, never gated). Refusals under T=1.0 sampling are
+    decode-stochastic, so each refused frame gets ONE re-roll at
+    seed = stable_seed(arm, model, uid) + 1_000_000 (deterministic, recorded
+    per record as refusal_retry: true; appended, never overwriting — consumers
+    take the retry record when present). Frames refusing twice stand as
+    refusals in the cell accounting; the 1% zone-cell quarantine bar then
+    applies to the post-retry rates. Selection is on observable output
+    validity (refusal), never on content — a validity filter in the
+    UNREADABLE-hatch family, not outcome tuning.
+  scope: gemma4 lane 2026-08-15 (qwen35 0 refusals; molmo2 6 disclaimers, 0
+    refusals). Same policy applies to any future lane incl. the 26B.
+
+amendment_2026_08_14_identity_screening:
+  what: the identity gate failed on the redrawn sample (min cos 0.68, twice,
+    byte-identical — not an extraction bug). Stratified measurement located an
+    embeddings-vs-pixels skew CONFINED to mapillary_expansion (2.8%,
+    scattered across shards; seven other lanes fully clean). Eligibility is
+    amended — expansion frames must pass PER-FRAME identity screening
+    (re-embed >= 0.90 cos vs stored). Applied: 12,707 screened, 295 failed
+    (2.32%), 273 failing primaries dropped, 353 same-zone replacements
+    promoted; final campaign 55,971 frames, 195/198 zones >= floor. Final
+    gate on the screened set: PASS (median 0.9992, min 0.925). Corpus-wide
+    expansion screening registered as follow-up for ANY pixel-joined use.
+  geometry_scope: unaffected (embedding-space-internal analyses are
+    self-consistent).

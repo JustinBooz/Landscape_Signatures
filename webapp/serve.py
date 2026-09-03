@@ -39,7 +39,14 @@ def main():
     args = ap.parse_args()
 
     os.chdir(HERE)
-    with socketserver.TCPServer((args.bind, args.port), Handler) as httpd:
+
+    class Server(socketserver.ThreadingMixIn, socketserver.TCPServer):
+        # Browsers open several keep-alive connections; a single-threaded server
+        # serializes them and the page stalls. Thread per connection.
+        daemon_threads = True
+        allow_reuse_address = True
+
+    with Server((args.bind, args.port), Handler) as httpd:
         print(f"Serving {HERE} at http://{args.bind}:{args.port}/")
         try:
             httpd.serve_forever()

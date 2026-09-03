@@ -1,0 +1,2438 @@
+{
+  "cells": [
+    {
+      "mode": "base",
+      "noise_mult": 0.5,
+      "ari_bar": 0.5,
+      "k_rule": "largest",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 6,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.5,
+      "ari_bar": 0.5,
+      "k_rule": "largest",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 4,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.5,
+      "ari_bar": 0.5,
+      "k_rule": "knee",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.5,
+      "ari_bar": 0.5,
+      "k_rule": "knee",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 4,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.5,
+      "ari_bar": 0.6,
+      "k_rule": "largest",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 4,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.5,
+      "ari_bar": 0.6,
+      "k_rule": "largest",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 4,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.5,
+      "ari_bar": 0.6,
+      "k_rule": "knee",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.5,
+      "ari_bar": 0.6,
+      "k_rule": "knee",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 4,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.5,
+      "ari_bar": 0.7,
+      "k_rule": "largest",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 4,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.5,
+      "ari_bar": 0.7,
+      "k_rule": "largest",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 4,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.5,
+      "ari_bar": 0.7,
+      "k_rule": "knee",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.5,
+      "ari_bar": 0.7,
+      "k_rule": "knee",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 4,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.5,
+      "ari_bar": 0.8,
+      "k_rule": "largest",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.5,
+      "ari_bar": 0.8,
+      "k_rule": "largest",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 4,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.5,
+      "ari_bar": 0.8,
+      "k_rule": "knee",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.5,
+      "ari_bar": 0.8,
+      "k_rule": "knee",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 4,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.7,
+      "ari_bar": 0.5,
+      "k_rule": "largest",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.7,
+      "ari_bar": 0.5,
+      "k_rule": "largest",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 4,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.7,
+      "ari_bar": 0.5,
+      "k_rule": "knee",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.7,
+      "ari_bar": 0.5,
+      "k_rule": "knee",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 4,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.7,
+      "ari_bar": 0.6,
+      "k_rule": "largest",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.7,
+      "ari_bar": 0.6,
+      "k_rule": "largest",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.7,
+      "ari_bar": 0.6,
+      "k_rule": "knee",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.7,
+      "ari_bar": 0.6,
+      "k_rule": "knee",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.7,
+      "ari_bar": 0.7,
+      "k_rule": "largest",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.7,
+      "ari_bar": 0.7,
+      "k_rule": "largest",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.7,
+      "ari_bar": 0.7,
+      "k_rule": "knee",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.7,
+      "ari_bar": 0.7,
+      "k_rule": "knee",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.7,
+      "ari_bar": 0.8,
+      "k_rule": "largest",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.7,
+      "ari_bar": 0.8,
+      "k_rule": "largest",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.7,
+      "ari_bar": 0.8,
+      "k_rule": "knee",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 0.7,
+      "ari_bar": 0.8,
+      "k_rule": "knee",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "base",
+      "noise_mult": 1.0,
+      "ari_bar": 0.5,
+      "k_rule": "largest",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "base",
+      "noise_mult": 1.0,
+      "ari_bar": 0.5,
+      "k_rule": "largest",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "base",
+      "noise_mult": 1.0,
+      "ari_bar": 0.5,
+      "k_rule": "knee",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 1.0,
+      "ari_bar": 0.5,
+      "k_rule": "knee",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "base",
+      "noise_mult": 1.0,
+      "ari_bar": 0.6,
+      "k_rule": "largest",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 1.0,
+      "ari_bar": 0.6,
+      "k_rule": "largest",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "base",
+      "noise_mult": 1.0,
+      "ari_bar": 0.6,
+      "k_rule": "knee",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 1.0,
+      "ari_bar": 0.6,
+      "k_rule": "knee",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "base",
+      "noise_mult": 1.0,
+      "ari_bar": 0.7,
+      "k_rule": "largest",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 1.0,
+      "ari_bar": 0.7,
+      "k_rule": "largest",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "base",
+      "noise_mult": 1.0,
+      "ari_bar": 0.7,
+      "k_rule": "knee",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 1.0,
+      "ari_bar": 0.7,
+      "k_rule": "knee",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "base",
+      "noise_mult": 1.0,
+      "ari_bar": 0.8,
+      "k_rule": "largest",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 1.0,
+      "ari_bar": 0.8,
+      "k_rule": "largest",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "base",
+      "noise_mult": 1.0,
+      "ari_bar": 0.8,
+      "k_rule": "knee",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "base",
+      "noise_mult": 1.0,
+      "ari_bar": 0.8,
+      "k_rule": "knee",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.5,
+      "ari_bar": 0.5,
+      "k_rule": "largest",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 4,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.5,
+      "ari_bar": 0.5,
+      "k_rule": "largest",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 4,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.5,
+      "ari_bar": 0.5,
+      "k_rule": "knee",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.5,
+      "ari_bar": 0.5,
+      "k_rule": "knee",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 4,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.5,
+      "ari_bar": 0.6,
+      "k_rule": "largest",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.5,
+      "ari_bar": 0.6,
+      "k_rule": "largest",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 4,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.5,
+      "ari_bar": 0.6,
+      "k_rule": "knee",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.5,
+      "ari_bar": 0.6,
+      "k_rule": "knee",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 4,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.5,
+      "ari_bar": 0.7,
+      "k_rule": "largest",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.5,
+      "ari_bar": 0.7,
+      "k_rule": "largest",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 4,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.5,
+      "ari_bar": 0.7,
+      "k_rule": "knee",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.5,
+      "ari_bar": 0.7,
+      "k_rule": "knee",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 4,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.5,
+      "ari_bar": 0.8,
+      "k_rule": "largest",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.5,
+      "ari_bar": 0.8,
+      "k_rule": "largest",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 4,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.5,
+      "ari_bar": 0.8,
+      "k_rule": "knee",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.5,
+      "ari_bar": 0.8,
+      "k_rule": "knee",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 4,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.7,
+      "ari_bar": 0.5,
+      "k_rule": "largest",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 2,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.7,
+      "ari_bar": 0.5,
+      "k_rule": "largest",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 3,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.7,
+      "ari_bar": 0.5,
+      "k_rule": "knee",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.7,
+      "ari_bar": 0.5,
+      "k_rule": "knee",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 3,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.7,
+      "ari_bar": 0.6,
+      "k_rule": "largest",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.7,
+      "ari_bar": 0.6,
+      "k_rule": "largest",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.7,
+      "ari_bar": 0.6,
+      "k_rule": "knee",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.7,
+      "ari_bar": 0.6,
+      "k_rule": "knee",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.7,
+      "ari_bar": 0.7,
+      "k_rule": "largest",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.7,
+      "ari_bar": 0.7,
+      "k_rule": "largest",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.7,
+      "ari_bar": 0.7,
+      "k_rule": "knee",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.7,
+      "ari_bar": 0.7,
+      "k_rule": "knee",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.7,
+      "ari_bar": 0.8,
+      "k_rule": "largest",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.7,
+      "ari_bar": 0.8,
+      "k_rule": "largest",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 2,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.7,
+      "ari_bar": 0.8,
+      "k_rule": "knee",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 0.7,
+      "ari_bar": 0.8,
+      "k_rule": "knee",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 2,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 1.0,
+      "ari_bar": 0.5,
+      "k_rule": "largest",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 2,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 1.0,
+      "ari_bar": 0.5,
+      "k_rule": "largest",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 1.0,
+      "ari_bar": 0.5,
+      "k_rule": "knee",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 1.0,
+      "ari_bar": 0.5,
+      "k_rule": "knee",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 1.0,
+      "ari_bar": 0.6,
+      "k_rule": "largest",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 1.0,
+      "ari_bar": 0.6,
+      "k_rule": "largest",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 1.0,
+      "ari_bar": 0.6,
+      "k_rule": "knee",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 1.0,
+      "ari_bar": 0.6,
+      "k_rule": "knee",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 2,
+        "purity": 0.914,
+        "ok": true
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 1.0,
+      "ari_bar": 0.7,
+      "k_rule": "largest",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 1.0,
+      "ari_bar": 0.7,
+      "k_rule": "largest",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 1.0,
+      "ari_bar": 0.7,
+      "k_rule": "knee",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 1.0,
+      "ari_bar": 0.7,
+      "k_rule": "knee",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 3,
+        "purity": 0.988,
+        "ok": true
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 1.0,
+      "ari_bar": 0.8,
+      "k_rule": "largest",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 1.0,
+      "ari_bar": 0.8,
+      "k_rule": "largest",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 2,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 1.0,
+      "ari_bar": 0.8,
+      "k_rule": "knee",
+      "metric": "ari",
+      "levels2_3s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 1,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    },
+    {
+      "mode": "pairwise",
+      "noise_mult": 1.0,
+      "ari_bar": 0.8,
+      "k_rule": "knee",
+      "metric": "core",
+      "levels2_3s": {
+        "K": 2,
+        "purity": 0.953,
+        "ok": true
+      },
+      "levels2_2s": {
+        "K": 1,
+        "ok": false
+      },
+      "levels3": {
+        "K": 2,
+        "ok": false
+      },
+      "constant": {
+        "K": 1,
+        "ok": true
+      },
+      "pass": false
+    }
+  ],
+  "n_pass": 0,
+  "winner": null
+}

@@ -1,0 +1,68 @@
+{
+  "config": {
+    "ckpt": "bidirectional_model/checkpoints/phase1/final.pt",
+    "n_ref": 200000,
+    "n_query": 5000,
+    "n_prior": 30000,
+    "k": 50,
+    "bandwidth_m": 5000.0,
+    "knn_temperature": 0.05,
+    "space": "raw",
+    "val_fraction": 0.02,
+    "split": "spatial_block",
+    "split_block_m": 2000.0,
+    "split_buffer_m": 1000.0,
+    "exclude_radius_m": 1000.0,
+    "prior_floor_eps": 0.05,
+    "seed": 0,
+    "device": "cuda",
+    "q_chunk": 512,
+    "labes_indicators": 12,
+    "out": "bidirectional_model/eval/field_report_excl1000"
+  },
+  "n_rows": 7215142,
+  "n_ref": 200000,
+  "n_query": 5000,
+  "spaces": {
+    "raw": {
+      "headline_conditional_minus_prior": {
+        "mean_gain_nats": 1.1417626988684075,
+        "mean_gain_bits": 1.6472153835294505,
+        "median_gain_nats": 1.466867183951221,
+        "frac_queries_positive_gain": 0.735,
+        "gain_quantiles_nats": {
+          "p05": -2.9932214004105577,
+          "p25": -0.18145215681125126,
+          "p75": 2.6604801139269787,
+          "p95": 4.3078093287497365
+        },
+        "frac_top1_neighbor_beyond_20km": 0.7498,
+        "mean_cond_logp": -23.487935916777957,
+        "mean_prior_logp": -24.629697799682617,
+        "bandwidth_m": 5000.0,
+        "exclude_radius_m": 1000.0,
+        "prior_floor_eps": 0.05,
+        "n_queries_scored": 5000,
+        "n_queries_dropped_all_neighbors_excluded": 0
+      },
+      "spatial_neighbor_preservation": {
+        "median_neighbor_dist_m": 54124.08194785954,
+        "median_random_dist_m": 116379.06835935038,
+        "ratio_neighbor_over_random": 0.4650671526320994
+      },
+      "cluster_alignment": {
+        "neighbor_cluster_agreement": 0.8502,
+        "random_cluster_agreement": 0.0376,
+        "lift": 22.611702127659573
+      },
+      "labes_alignment": {
+        "available": true,
+        "n_indicators": 12,
+        "neighbor_mean_abs_delta_z": 0.35877746565555835,
+        "random_mean_abs_delta_z": 0.5564841463759305,
+        "ratio_neighbor_over_random": 0.6447218092232726
+      }
+    }
+  },
+  "elapsed_s": 8.8
+}

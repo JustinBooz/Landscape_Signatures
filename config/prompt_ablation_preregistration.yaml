@@ -1,0 +1,588 @@
+# =============================================================================
+# PRE-REGISTRATION — Stage-A prompt ablation (v2 VLM concept-derivation campaign)
+# =============================================================================
+# Registered per v2/PROMPT_DESIGN.md §3–§4, as amended by the six literature-
+# demanded changes recorded in "## LITERATURE VERIFICATION (2026-08-07)" (same file).
+# STATUS: REGISTERED, NOT RUN. This file launches nothing; execution requires
+# explicit user go-ahead (standing no-heavy-jobs rule). V-codes below (V1–V6)
+# reference the LITERATURE VERIFICATION subsections.
+
+meta:
+  version: 1
+  date_registered: "2026-08-07"
+  design_doc: v2/PROMPT_DESIGN.md
+  evidence_record: "v2/PROMPT_DESIGN.md ## LITERATURE VERIFICATION (2026-08-07)"
+  status: registered_not_run
+  amendment_policy: >
+    Any change after the first generation is produced requires a dated amendment
+    block appended to this file; registered entries are never edited post-run.
+
+methods_contribution_labels:  # novel elements, labeled as such (LITERATURE VERIFICATION, open risks)
+  - id: vlm_freelisting
+    label: "Free-listing with VLMs as informants, incl. the No-instruction (empty-prompt) arm"
+    note: >
+      No published precedent (elicit lane; V6). The statistics (Smith's S,
+      bootstrap CIs) are the tested, transferable part.
+  - id: geometric_consensus
+    label: "Geometric cross-model concept consensus: embedding-space regions + marginal-preserving permutation null"
+    note: >
+      Novel assembly of precedented parts (BERTScore/SemDeDup soft matching, V2;
+      Gotelli fixed-fixed nulls, V3).
+
+# -----------------------------------------------------------------------------
+# Models and invocation contracts (fixed for ablation AND campaign)
+# -----------------------------------------------------------------------------
+models:
+  gemma4:
+    hf_id: google/gemma-4-12B-it
+    ordering: image_before_text
+    ordering_source: >
+      HF model card (fetched 2026-08-07): "For optimal performance with
+      multimodal inputs, place: Image content before the text in your prompt."
+      The ai.google.dev prompt-formatting example ("Describe this image:
+      <|image|>") is text-first but non-normative; the card's mandate governs
+      (V6, RESOLVED).
+    system_prompt: none
+    mode: non_thinking
+    postprocess: "strip <|channel>thought…| frames, always"
+    decode: {temperature: 1.0, top_p: 0.95, top_k: 64}
+    turn_policy: single_turn_stateless
+    preflight_gates:
+      - thought-tag stripping verified on the probe batch
+      - >
+        Empty-prompt arm: literal chat-template rendering captured verbatim +
+        sha256 recorded before any generation; non-degenerate-output probe
+        (template has an empty-content crash history — HF discussion #35; V6).
+  gemma4_26b:
+    hf_id: google/gemma-4-26B-A4B-it
+    ordering: image_before_text
+    ordering_source: >
+      Gemma family card mandate (see gemma4 entry; same family, same
+      image-first contract). Entry added 2026-08-15 implementing
+      caption_allocation_criteria.yaml amendment_2026_08_14_headline_26b —
+      HEADLINE/quality role, bf16 pooled across both GPUs, same-lineage
+      caveat recorded there (never an independent consensus vote).
+    system_prompt: none
+    mode: non_thinking
+    postprocess: "strip <|channel>thought…| frames, always"  # defensive; no-op if the 26B emits none
+    decode: {temperature: 1.0, top_p: 0.95, top_k: 64}  # Gemma family registered decode
+    turn_policy: single_turn_stateless
+    preflight_gates:
+      - thought-tag stripping verified on the probe batch
+      - >
+        Empty-prompt arm: literal chat-template rendering captured verbatim +
+        sha256 recorded before any generation; non-degenerate-output probe.
+      - pooled two-GPU bf16 load verified (no quantization; ~50 GB weights)
+  qwen35:
+    hf_id: Qwen/Qwen3.5-9B
+    modality: vision
+    ordering: image_before_text  # safest constant order; card examples pair image+text
+    system_prompt: none
+    thinking: "disabled via chat_template_kwargs {enable_thinking: false}"
+    # AMENDED 2026-08-07 19:05 (forced, engine-impossibility — not a preference change):
+    # presence_penalty is a vLLM/OpenAI-API parameter from Qwen's official recommended
+    # settings; the registered HF-transformers engine has no such kwarg (generate()
+    # rejects it: "model_kwargs not used"). Removed rather than translated —
+    # repetition_penalty has DIFFERENT semantics and any value would be an unregistered
+    # invention. Repetition risk remains covered by the registered loop-rate metric
+    # (m5b), which measures the failure mode the penalty targeted.
+    decode: {temperature: 0.7, top_p: 0.8, top_k: 20}
+    turn_policy: single_turn_stateless
+    known_risks:
+      - >
+        enable_thinking:false is IGNORED on some engine builds -> reasoning eats
+        max_tokens, content returns EMPTY (vllm#35574): probe-batch validation of
+        non-empty, think-free captions is mandatory PER ENGINE BUILD.
+      - >
+        Repetition loops on detail-seeking prompts (Qwen3-VL#1611, unfixed):
+        arm B-det sits directly on this surface; loop rate is named sub-metric 5b.
+    preflight_gates:
+      - non-empty + think-free probe batch (per engine build)
+      - "Empty-prompt arm: template capture + hash + non-degenerate-output probe"
+  molmo2:
+    hf_id: allenai/Molmo2-O-7B
+    ordering: image_before_text  # tech report: image tokens inserted first, right after BOS
+    system_prompt: none
+    decode: greedy  # pinned choice; documented in AllenAI eval context only, not as user guidance (V6)
+    turn_policy: single_turn_stateless
+    notes:
+      - >
+        Output length is data-conditioned (length hints + style tags): the
+        "in detail" / "one or two sentences" knobs are expected weak on this
+        model (V6) — measured, not assumed.
+      - "Pointing: '<points …>' tags, x,y normalized 0-1000, persistent per-object IDs."
+    preflight_gates:
+      - template check
+      - "Empty-prompt arm: template capture + hash + non-degenerate-output probe"
+
+# -----------------------------------------------------------------------------
+# Arms (final slate per AMENDMENT 2; v1 prompt DELETED per AMENDMENT 1 — the
+# contamination gate uses the static wordlist below, no generation under v1 ever)
+# -----------------------------------------------------------------------------
+escape_hatch_token: "UNREADABLE"   # deliberately NOT v1's ILLEGIBLE
+sweep_none_token: "NOTHING TO ADD"
+
+arms:
+  empty:
+    id: "Ø"
+    description: >
+      Empty prompt: each model's literal chat-template rendering with the image
+      and NO user text. Undocumented behavior for all three models (V6):
+      registered as out-of-documentation, hard-gated by the per-model
+      non-degenerate-output probe batch.
+    user_text: ""
+    template_rendering: >
+      CAPTURED VERBATIM PER MODEL AT PREFLIGHT from the pinned processor/tokenizer
+      (string + sha256 appended to this file as a dated amendment BEFORE any
+      scored generation). Not fabricated here: the renderings do not exist until
+      the pinned engine builds are loaded.
+  freelist:
+    id: "A"
+    prompt_verbatim: |-
+      List the distinct things and qualities you can see in this image, one per line, in the order you notice them. If you cannot make out anything in the image, reply with only: UNREADABLE
+  open:
+    id: "B"
+    prompt_verbatim: |-
+      Describe what is visible in this image. If you cannot make out anything in the image, reply with only: UNREADABLE
+  open_detailed:
+    id: "B-det"
+    composition: "OPEN + 'in detail' length knob (§3 Design B length-knob suffix)"
+    prompt_verbatim: |-
+      Describe what is visible in this image in detail. If you cannot make out anything in the image, reply with only: UNREADABLE
+    risk_note: >
+      Sits on Qwen's documented, unfixed repetition-loop surface (Qwen3-VL#1611);
+      tracked by sub-metric 5b.
+  hybrid:
+    id: "C"
+    description: >
+      Two stateless single-turn calls per frame; outputs stored as distinct
+      labeled channels, never merged. Channel 'open' feeds concept EMERGENCE;
+      channel 'sweep' feeds COVERAGE ESTIMATION ONLY (its pass-1 prior quarantines
+      it from the emergence vocabulary by construction). Optional channel 'ground'
+      (Molmo2 only) is VERIFICATION, not emergence.
+    pass1_open_prompt_verbatim: |-
+      Describe what is visible in this image. If you cannot make out anything in the image, reply with only: UNREADABLE
+    pass2_sweep_prompt_verbatim: |-
+      Here is a description of this image:
+
+      "{PASS1_TEXT}"
+
+      List anything you can see in the image that this description does not mention, one item per line. If there is nothing to add, reply with only: NOTHING TO ADD
+    pass3_ground_prompt_verbatim: |-
+      Point to the {CONCEPT}.
+    pass3_scope: "Molmo2 only; sampled (frame, concept) claims; parsed from <points …> tags"
+
+factor_round:  # second, cheaper round on the winning arm only
+  factors:
+    - "±UNREADABLE hatch (vs pure post-hoc QC filtering — v1 QC detector precedent)"
+    - no_location_suffix_verbatim: |-
+        Do not state or guess where the image was taken.
+    - "2-3 semantically-equivalent neutral paraphrases (POSIX-style prompt-sensitivity variance — report, don't hide)"
+  optional_length_down_knob_verbatim: |-
+    Describe what is visible in this image in one or two sentences.
+  optional_length_down_knob_note: "From §3 Design B; targets Molmo2 down-regulation; factor-round only, not an arm."
+
+# -----------------------------------------------------------------------------
+# Sample
+# -----------------------------------------------------------------------------
+sample:
+  main_frames: 3000       # spatially stratified random from the campaign sample frame; all sources/lens types proportional
+  adversarial_frames: 150 # known corrupt/blank/black + off-domain (interiors, vehicle cockpits, close-ups)
+  hand_audit_frames: 200  # hand-audit subset
+  identical_frames_across: [arms, models]
+  estimated_generations: "~57k core (+ ~2.5k Molmo2 pointing calls) — pilot-sized"
+
+# -----------------------------------------------------------------------------
+# Unit extraction + consensus machinery
+# -----------------------------------------------------------------------------
+unit_extraction:
+  freelist_arm: "lines ARE candidate units; lemmatization + multiword-term handling + embedding synonym collapse"
+  prose_arms: "dependency-parse / DSG-style atomic-proposition extraction, then same collapse"
+  toponym_backstop: "post-hoc NER stripping of toponyms (invariant, all arms)"
+
+consensus:
+  embedding_space:
+    primary_embedder: sentence-transformers/all-MiniLM-L6-v2   # existing pole_terms.py machinery
+    second_embedder: sentence-transformers/gtr-t5-large        # T5-encoder architecture — distinct from MiniLM's distilled-BERT, independent of all three VLM families
+  concept_definition: >
+    A compact region in the joint text-embedding space supported by >=2 of 3
+    models above the permutation null; 3-of-3 reported as the strongest tier
+    (AMENDMENT 3). Parsimony from region granularity + the coverage-saturation
+    criterion, not post-hoc pruning.
+  support_definition: >
+    Frame-level co-mention: model m supports a region on a frame if it emits >=1
+    unit within the calibrated match radius of the region on that frame; concept
+    support statistic = number of frames with >=2-model co-mention.
+  permutation_null:  # REQUIRED CHANGE 4 (V3, Gotelli 2000 fixed-fixed analogue)
+    scheme: fixed_fixed
+    procedure: >
+      Within each model independently, permute the image labels of the
+      actually-emitted per-image unit-SETS (whole lists move together), K=1000.
+      This preserves per-model per-image unit counts AND per-model term/embedding
+      marginals EXACTLY, destroying only cross-model image alignment.
+    acceptance: "observed co-mention count > 95th percentile of the null, BH-FDR q=0.05 across candidate regions"
+    prohibited: "uniform resampling of unit identities (counts-only nulls are Type-I-unsafe — Gotelli 2000)"
+    also_calibrated_on_null:  # Senbabaoglu 2014: consensus machinery manufactures structure on null data
+      - region_granularity
+      - coverage_saturation_criterion
+      - stability_chance_term_S_chance
+  missing_data: "UNREADABLE/empty outputs enter agreement as missing data (Krippendorff-style), never as absent-evidence"
+  validation_battery:  # REQUIRED CHANGE 3 (V2); verdict-qualifying, pre-registered
+    second_embedder_check: >
+      Re-derive the full concept set under gtr-t5-large; report per-arm concept
+      survival fraction AND arm-ranking stability on the primary score
+      (Spearman rho across embedders; rho < 0.8 escalates to NLI adjudication of
+      contested regions before any verdict).
+    radius_calibration:
+      judged_pairs: "200 human-judged unit pairs from the pilot pool: 100 equivalent / 100 close-negative"
+      rule: "match radius = balanced-accuracy maximizer on the judged pairs"
+      sensitivity: "all verdicts re-computed at radius ±20%; stability reported"
+    hubness:
+      diagnostic: "skewness of k-occurrence N_10 over unit embeddings — always reported"
+      correction: "CSLS (k=10) applied before region formation when skewness > 1.0"
+      flags: "top-1% N_10 units flagged as hubs in all outputs"
+
+# -----------------------------------------------------------------------------
+# Metrics (numbering matches §4 of the design doc)
+# -----------------------------------------------------------------------------
+metrics:
+  m1_concept_coverage:
+    definition: >
+      Emerged-vocabulary size after unit extraction + synonym collapse;
+      saturation slope (new concepts per 100 frames at N=3k); WITHIN-MODEL Chao2
+      richness over frames (always quoted as a LOWER BOUND) + Chao-Jost
+      incidence-based sample coverage C-hat per arm x model; first-order
+      jackknife + ICE reported as heterogeneity sensitivity.
+    prohibited: "cross-model capture-recapture richness (V5: models are not independent informants; R=3 incidence units indefensible)"
+  m2_stability_primary:
+    definition: >
+      Chance-adjusted split-half bootstrap stability. S_raw = mean Jaccard
+      overlap of concept inventories derived from disjoint frame halves through
+      the FULL extraction+collapse pipeline at the calibrated radius (200
+      bootstrap split-halves). S_chance = expected overlap of size-matched
+      inventories drawn i.i.d. from the arm's pooled concept-frequency marginal
+      (Monte Carlo, 1000 draws). S_norm = (S_raw - S_chance) / (1 - S_chance).
+    rationale: "von-Luxburg triviality normalization (V1): a small generic vocabulary has high chance overlap and is deflated, not rewarded"
+    role: primary_score
+  m3_consensus_gate:
+    definition: >
+      consensus_rate = fraction of the arm's emerged concepts with >=2-of-3
+      model support above the fixed-fixed permutation null (see consensus block).
+      3-of-3 tier and Smith's-S cross-model rank correlation reported
+      descriptively.
+    role: hard_gate   # NOT a multiplied factor (REQUIRED CHANGE 2; V1/V4)
+  m4_prompt_echo_gate:
+    definition: >
+      Rate of v1-ontology head-terms per caption, measured against the STATIC
+      wordlist below (AMENDMENT 1 — no generation under the v1 prompt, ever);
+      plus template-order correlation (order entropy).
+    static_wordlist: ["land cover", "built form", "terrain", "relief", "infrastructure", "openness", "landscape character", "condition", "density"]
+    role: hard_gate
+  m5_boilerplate:
+    definition: "fraction of frames sharing an identical 5-gram with >1% of other same-model outputs; type-token ratio"
+    m5b_qwen_loop_rate: "per-arm fraction of Qwen outputs with any 5-gram repeated >=5x within one output (V6; B-det risk surface)"
+  m6_hallucination_proxy_gate:
+    definition: >
+      (a) Molmo2 pointing verification of ~500 sampled (frame, concept) claims
+      per arm -> grounded-presence %; (b) cross-model presence agreement per
+      claim; (c) positional grounding decay (agreement by token-position
+      tercile); (d) invented-scene rate on the off-domain adversarial frames.
+    role: hard_gate  # anchored to the empty-prompt arm, see gates
+  m7_escape_hatch_calibration:
+    definition: >
+      False-UNREADABLE rate on the verified-readable set (target <=1%); miss
+      rate on the corrupt set; compared against post-hoc QC-detector filtering
+      alone.
+  m8_expert_indicator_reachability:
+    definition: "fraction of the 31 expert landscape indicators with >=1 mapped emerged concept"
+    role: reported_not_optimized
+  m9_cost:
+    definition: "mean output tokens/frame/model; GPU-seconds per 1k frames; projected full-campaign wall-clock per arm"
+  m10_validation_battery:
+    definition: "see consensus.validation_battery"
+    role: verdict_qualifying
+
+# -----------------------------------------------------------------------------
+# Gates, margins, decision rule
+# -----------------------------------------------------------------------------
+gates:  # failing any excludes the arm regardless of score
+  consensus_floor: "consensus_rate >= 0.9 x top passing arm's consensus_rate (m3)"
+  richness_floor: "emerged-vocabulary size >= 0.5 x across-arm median (anti-degeneracy floor — REQUIRED CHANGE 1, V1)"
+  prompt_echo: "head-term rate <= 3 x the FREELIST-arm base rate (m4, static wordlist)"
+  grounded_presence: "not below the empty-prompt arm's grounded-presence rate (one-sided 95% bootstrap CI; m6)"
+  false_unreadable: "<= 1% on the verified-readable set (m7)"
+  engine_preflight: "hard precondition, not a metric (per-model preflight_gates above, incl. the empty-prompt non-degenerate probe)"
+
+margins:  # REQUIRED CHANGE 2 (V4, CONSORT-style)
+  scale: "relative, on the primary score S_norm ONLY (single component; composite margins contra-indicated — Cordoba 2010)"
+  equivalence_band: 0.05
+  superiority_burden: 0.10
+  judgment: >
+    95% stratified-bootstrap CIs over frames (B=1000) of the relative S_norm
+    difference. Equivalence: CI entirely within ±5% of the top passing arm ->
+    equivalent, cheapest wins. Burden: a longer design (B-det, C) is adopted over
+    the shortest passing arm only if the CI of its relative advantage lies
+    entirely above +10%; likewise any instruction beats the empty prompt only
+    under the same criterion, else the empty prompt wins (AMENDMENT 2). A CI
+    straddling a margin resolves to the shorter/cheaper arm (burden of proof is
+    on length and cost).
+  rationale:
+    equivalence_5pct: >
+      ~ the split-half resampling noise floor expected at n=1,500-frame halves;
+      differences inside it are not reliably estimable at pilot scale.
+    burden_10pct: >
+      The minimum stability gain judged worth doubling per-frame cost (C) or
+      output length (B-det) at the 16.6M-frame campaign scale.
+
+decision_rule_verbatim: |-
+  **Decision rule (pre-stated):** primary score = **chance-adjusted split-half stability S_norm** (metric 2) on the emergence channel only — a single component; stability and consensus are always reported separately, and their product is reported descriptively but decides nothing (margins on composites are contra-indicated — V4). **Hard gates** (failing any excludes the arm regardless of score): consensus_rate ≥ 0.9× the top arm's (metric 3); emerged-vocabulary size ≥ 0.5× the across-arm median (anti-degeneracy floor — stability alone is maximized by trivial vocabularies, V1); prompt-echo head-term rate ≤ 3× the FREELIST-arm base rate; grounded-presence not below the Ø arm's (one-sided 95% CI); false-UNREADABLE ≤ 1%. **Margins with uncertainty (CONSORT-style — V4):** all margin judgments use 95% stratified-bootstrap CIs over frames (B=1000) of the relative S_norm difference. Equivalence: arms whose CI lies entirely within ±5% of the top passing arm are equivalent — cheapest wins. Burden: a longer design (B-det, C) is adopted over the shortest passing arm only if the CI of its relative advantage lies entirely above +10%; likewise any instruction beats Ø (no instruction) only under the same criterion, else Ø wins (AMENDMENT 2). A CI straddling a margin resolves to the shorter/cheaper arm (the burden of proof is on length and cost). Margin rationale (pre-stated per CONSORT): 5% ≈ the split-half resampling noise floor at n=1,500-frame halves — differences inside it are not reliably estimable at pilot scale; 10% = the minimum stability gain judged worth doubling per-frame cost (C) or output length (B-det) at 16.6M-frame campaign scale. Engine-correctness preflight (Qwen non-empty/think-free probe batch; Gemma thought-tag stripping; Molmo template; Ø non-degenerate-output probe per model) is a hard precondition, not a metric.
+
+# -----------------------------------------------------------------------------
+# Coverage estimation + stopping (REQUIRED CHANGE 5, V5)
+# -----------------------------------------------------------------------------
+coverage:
+  sampling_unit: "frames, WITHIN model (incidence data)"
+  estimators:
+    richness: "Chao2 (incidence-based), ALWAYS quoted as a lower bound (Chao's own framing)"
+    coverage: "Chao-Jost incidence-based sample coverage C-hat"
+    sensitivity: "first-order jackknife + ICE reported alongside (heterogeneity check)"
+  ablation_report: "C-hat per arm x model at N=3000; saturation slope = new concepts per 100 frames"
+  campaign_stopping_rule: >
+    Adaptive coverage-based stopping (Chao & Jost 2012): sample until C-hat >=
+    0.98 per model OR marginal rate < 1 new concept per 1,000 frames, whichever
+    comes first — never an eyeballed saturation slope.
+  prohibited: >
+    Cross-model capture-recapture richness estimation (3 correlated informants
+    violate independence — richness biased down, completeness biased up; R=3
+    incidence units is below any defensible design). Cross-model overlap is
+    reported as descriptive consensus tiers (2-of-3, 3-of-3) only.
+
+execution:
+  launches_nothing: true
+  note: "Running any part of this ablation requires explicit user go-ahead; preflight gates precede any scored generation."
+
+# -----------------------------------------------------------------------------
+# DATED AMENDMENT (2026-08-07) — Ø template capture for 'gemma4' (appended by vlm_ablation.py preflight; see arms.empty.template_rendering)
+# -----------------------------------------------------------------------------
+amendment_empty_template_gemma4_2026_08_07:
+  note: Ø (empty-prompt) chat-template rendering captured verbatim at preflight per arms.empty.template_rendering;
+    appended by vlm_ablation.py preflight — registered entries untouched.
+  model: gemma4
+  captured_utc: '2026-08-07T16:17:00.193110+00:00'
+  transformers: 5.10.2
+  canonical_form: image_only
+  canonical_sha256: 41e2a322c1fe3c95bef68099e29ff7ab2ccbce888a6a8f6c019adbe7e886b0e0
+  renderings:
+    image_only:
+      rendering: '<bos><|turn>user
+
+        <|image|><turn|>
+
+        <|turn>model
+
+        <|channel>thought
+
+        <channel|>'
+      sha256: 41e2a322c1fe3c95bef68099e29ff7ab2ccbce888a6a8f6c019adbe7e886b0e0
+    empty_text_fallback:
+      rendering: '<bos><|turn>user
+
+        <|image|><turn|>
+
+        <|turn>model
+
+        <|channel>thought
+
+        <channel|>'
+      sha256: 41e2a322c1fe3c95bef68099e29ff7ab2ccbce888a6a8f6c019adbe7e886b0e0
+
+# -----------------------------------------------------------------------------
+# DATED AMENDMENT (2026-08-07) — Ø template capture for 'qwen35' (appended by vlm_ablation.py preflight; see arms.empty.template_rendering)
+# -----------------------------------------------------------------------------
+amendment_empty_template_qwen35_2026_08_07:
+  note: Ø (empty-prompt) chat-template rendering captured verbatim at preflight per arms.empty.template_rendering;
+    appended by vlm_ablation.py preflight — registered entries untouched.
+  model: qwen35
+  captured_utc: '2026-08-07T16:17:03.151375+00:00'
+  transformers: 5.10.2
+  canonical_form: image_only
+  canonical_sha256: 21fd8cc4612fbd94949828961222d4880685692d710fbe36d95c5a30e48467a2
+  renderings:
+    image_only:
+      rendering: '<|im_start|>user
+
+        <|vision_start|><|image_pad|><|vision_end|><|im_end|>
+
+        <|im_start|>assistant
+
+        <think>
+
+
+        </think>
+
+
+        '
+      sha256: 21fd8cc4612fbd94949828961222d4880685692d710fbe36d95c5a30e48467a2
+    empty_text_fallback:
+      rendering: '<|im_start|>user
+
+        <|vision_start|><|image_pad|><|vision_end|><|im_end|>
+
+        <|im_start|>assistant
+
+        <think>
+
+
+        </think>
+
+
+        '
+      sha256: 21fd8cc4612fbd94949828961222d4880685692d710fbe36d95c5a30e48467a2
+
+# -----------------------------------------------------------------------------
+# DATED AMENDMENT (2026-08-07) — Ø template capture for 'molmo2' (appended by vlm_ablation.py preflight; see arms.empty.template_rendering)
+# -----------------------------------------------------------------------------
+amendment_empty_template_molmo2_2026_08_07:
+  note: Ø (empty-prompt) chat-template rendering captured verbatim at preflight per arms.empty.template_rendering;
+    appended by vlm_ablation.py preflight — registered entries untouched.
+  model: molmo2
+  captured_utc: '2026-08-07T16:25:31.662073+00:00'
+  transformers: 4.57.1
+  canonical_form: image_only
+  canonical_sha256: c3a5d6cb4f141ec3ab0bfc5469468d0e8d64c30c97ca20762327a238d4942c48
+  renderings:
+    image_only:
+      rendering: '<|image|><|im_start|>user
+
+        <|im_end|>
+
+        <|im_start|>assistant
+
+        '
+      sha256: c3a5d6cb4f141ec3ab0bfc5469468d0e8d64c30c97ca20762327a238d4942c48
+    empty_text_fallback:
+      rendering: '<|image|><|im_start|>user
+
+        <|im_end|>
+
+        <|im_start|>assistant
+
+        '
+      sha256: c3a5d6cb4f141ec3ab0bfc5469468d0e8d64c30c97ca20762327a238d4942c48
+
+# -----------------------------------------------------------------------------
+# DATED AMENDMENT (2026-08-10) — false-UNREADABLE gate SCOPE + Molmo2 quarantine
+# Occasioned by ABLATION FINDING #1 (v2/PROMPT_DESIGN.md): Molmo2 falsely refuses
+# 25.7-70.4% of readable frames under every instructed arm and 0.0% under the
+# empty arm, proven by the same model captioning the same images richly in Ø
+# (803/803 and 2,202 frames). USER DECISIONS, taken before any scoring was run.
+# -----------------------------------------------------------------------------
+amendment_refusal_gate_scope_2026_08_10:
+  gate_scope: per_arm_model_cell
+  rule: >
+    The registered false-UNREADABLE <= 1% gate is evaluated per (arm, model)
+    CELL, not pooled per arm. A cell failing the gate is QUARANTINED: excluded
+    from that arm's emergence vocabulary, consensus and stability computation,
+    and recorded as a model defect rather than a property of the prompt.
+  quarantined_cells:
+    - {arm: freelist,      model: molmo2, unreadable_rate: 0.651}
+    - {arm: open,          model: molmo2, unreadable_rate: 0.257}
+    - {arm: open_detailed, model: molmo2, unreadable_rate: 0.704}
+    - {arm: hybrid,        model: molmo2, unreadable_rate: 0.257}
+  retained_cells: [{arm: empty, model: molmo2, unreadable_rate: 0.0}]
+  consequences:
+    - >-
+      Consensus per arm is computed over the models with surviving cells; the
+      reduced denominator (2 of 3 models for every instructed arm, 3 of 3 for
+      the empty arm) is REPORTED with every affected number, never silently.
+    - >-
+      The asymmetry favours the empty arm in consensus breadth. It must be
+      stated as such in the decision report — Ø is the only arm with
+      three-family support, and that is a consequence of a measured instrument
+      defect, not of Ø's intrinsic quality. Do not present it as an independent
+      argument for Ø.
+    - >-
+      The primary metric (S_norm stability) is unaffected in kind; it is computed
+      per surviving cell as registered.
+  finding_status: registered_ablation_finding
+  finding_note: >
+    Molmo2's instruction-conditional false refusal is a first-class ABLATION
+    RESULT (not merely an instrument footnote), reportable as evidence on the
+    over-prompting question, with the same-image proof attached. Full record and
+    the per-cell table: v2/PROMPT_DESIGN.md "ABLATION FINDING #1".
+
+# -----------------------------------------------------------------------------
+# DATED AMENDMENT (2026-08-11) — ARM Ø ADOPTED; INSTRUCTED ARMS RETIRED
+# User decision, taken on the evidence below. The ablation is CLOSED; no further
+# arm scoring is required for prompt selection.
+# -----------------------------------------------------------------------------
+amendment_arm_selection_2026_08_11:
+  adopted_arm: empty
+  adopted_elicitation: >
+    NO user instruction. Each model receives only its own chat-template rendering
+    wrapped around the image (per-model renderings captured verbatim + sha256 in
+    amendment_empty_template_*_2026_08_07).
+  retired: [freelist, open, open_detailed, hybrid]
+  evidence:
+    refusals: >
+      Ø is the only arm in which all three models function: 0.0% UNREADABLE for
+      gemma4, qwen35 AND molmo2. Under every instructed arm molmo2 falsely refused
+      25.7-70.4% of readable frames (proven false: 803/803 refused frames were
+      captioned at >=20 words by the same model on the same image in Ø; user hand
+      audit 196/197 frames readable). The abstention clause common to all four
+      instructed arms is the trigger.
+    cross_model_agreement_in_isolation: >
+      Ø, 3,126 frames per model, terms recurring >=5x: gemma4 1,524 / qwen35 4,229
+      / molmo2 1,683 recurring terms; 618 concepts shared by ALL THREE models,
+      1,537 by at least two; those cover 67.7% of all term occurrences.
+    slate_criticism_accepted: >
+      The four instructed arms differed only in verb and length and carried an
+      identical abstention clause, i.e. they were near-replicates rather than a
+      contrast. The only genuine contrast in the design was Ø vs instruction.
+  decision_rule_status: >
+    The registered burden clause (any instruction must beat Ø by >=10% on S_norm)
+    is MOOT — no instruction is adopted. The per-arm S_norm/consensus scoring was
+    never completed under the corrected code and is not required for this choice.
+  metric_caveat_recorded: >
+    The registered primary metric computes over UNIQUE unit strings, of which
+    58-71% occur exactly once; measured that way Ø's cross-model consensus reads
+    ~3%, versus 29% of recurring terms and 67.7% of occurrence mass when weighted
+    by use. Any future use of these metrics must state which basis it is on.
+  data_retained: >
+    All 56,283 captions retained. Instructed-arm captions remain as the evidence
+    base for the molmo2 refusal finding (v2/PROMPT_DESIGN.md ABLATION FINDING #1).
+
+# -----------------------------------------------------------------------------
+# DATED AMENDMENT (2026-08-15) — Ø template capture for 'gemma4_26b' (appended by vlm_ablation.py preflight; see arms.empty.template_rendering)
+# -----------------------------------------------------------------------------
+amendment_empty_template_gemma4_26b_2026_08_15:
+  note: Ø (empty-prompt) chat-template rendering captured verbatim at preflight per arms.empty.template_rendering;
+    appended by vlm_ablation.py preflight — registered entries untouched.
+  model: gemma4_26b
+  captured_utc: '2026-08-15T07:37:05.403773+00:00'
+  transformers: 5.10.2
+  canonical_form: image_only
+  canonical_sha256: 41e2a322c1fe3c95bef68099e29ff7ab2ccbce888a6a8f6c019adbe7e886b0e0
+  renderings:
+    image_only:
+      rendering: '<bos><|turn>user
+
+        <|image|><turn|>
+
+        <|turn>model
+
+        <|channel>thought
+
+        <channel|>'
+      sha256: 41e2a322c1fe3c95bef68099e29ff7ab2ccbce888a6a8f6c019adbe7e886b0e0
+    empty_text_fallback:
+      rendering: '<bos><|turn>user
+
+        <|image|><turn|>
+
+        <|turn>model
+
+        <|channel>thought
+
+        <channel|>'
+      sha256: 41e2a322c1fe3c95bef68099e29ff7ab2ccbce888a6a8f6c019adbe7e886b0e0

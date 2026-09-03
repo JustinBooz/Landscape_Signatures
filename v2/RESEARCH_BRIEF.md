@@ -1,0 +1,215 @@
+# Embedding interrogation + oversights — v2 research brief
+
+*Internal science/engineering brief. Synthesizes seven method-scouting passes and two adversarial audits into a decision-ready plan for the v2 rebuild. All recommendations are read-only, full-data-or-in-contract-landmark probes that condition on the raw native tag, honor `active_reduction_tag()`/per-variant dirs, translate cross-variant through `cross_variant_alignment.parquet` (confident rows), and are standalone (not in `run_pipeline.STEPS`) — per the standing engineering contract. None touch the canonical clustering.*
+
+---
+
+## 0. The one-paragraph version
+
+The interrogation layer has a **decomposition gap** (32 dense linear axes + 48 hull corners, and nothing sparse/compositional/overcomplete between them), an **identifiability gap** (FastICA is a rotation convention with zero recovery guarantee), a **geometry gap** (H0 + ID only — no edge curvature, no ridge/skeleton, no higher homology, no continuous pullback metric), a **queryability gap** (naming is fixed-exemplar + fixed-vocab, not open-vocabulary), and a **rigor gap in meaning attribution** (post-hoc Spearman, no supervised concept direction, no null, no capacity control, no erasure). The single highest-leverage additions close the first four gaps cheaply on assets already on disk. Separately, the audits surface **two launch-blocking scientific oversights** in v2 that no method can paper over: the crop "correction" is a **confounded bundle** (distortion + FOV-homogenization + re-download vintage + Bing-drop + expansion) shipped before the first clustering, and there is **no pre-registered falsifiable prediction** for how the finding should move — so v2 as specified can confirm but cannot falsify itself. Fix those first.
+
+---
+
+## 1. Top recommended new methods (ranked by value × feasibility)
+
+> **★ = genuinely transformative** (changes what the project can *say*, not just adds a diagnostic). Three are flagged.
+
+### 1. ★ Sparse concept dictionary (RA-SAE / TopK SAE) over the frozen embeddings
+**Consolidates:** the SAE proposals that appeared independently in three passes (dictionary/SAE, disentanglement, grounding). Treat as one workstream with facets: TopK/JumpReLU training core, **Archetypal RA-SAE** for seed-stability, **Matryoshka** for a coarse→fine hierarchy, **PatchSAE** for spatial localization (v2-extraction-gated), **SpLiCE** as a training-free text-dictionary variant, and the existing VLM/QC/SAM3 stack for naming.
+
+- **What it reveals:** decomposes every frame into a sparse additive bill-of-materials — `x̂ = Σ fᵢ·dᵢ + b` — over a 2k–16k-atom vocabulary of monosemantic landscape concepts ("terraced vineyard," "alpine scree," "timber-gable farmhouse," "motorway sound-barrier"). This is the missing decompositional layer and it **reframes the headline**: not "no clusters," but *a continuum built from a discrete, stable vocabulary of concepts that mix continuously* — a stronger, more legible story. RA-SAE directly generalizes the project's own Archetypal Analysis (same convex-hull lineage) to thousands of atoms **and makes it seed-stable**, resolving two documented open problems at once: the "K=48 is only a convention / no natural K" issue and the "random anchors converge to corners on a continuum" instability.
+- **Run it on v2:** train per-backbone on `embeddings_normed.mmap` (CLS-level needs **no re-extraction**, single-GPU pass). Dict 2k–16k, k≈16–64. Emit an `[N × dict]` sparse (CSR) code + `[dict × D]` decoder atoms as a reduction-tag-style artifact → per-image parquet + webapp toggleable per-atom point/field layers. Name atoms by re-pointing `caption_archetypes.py` / `pole_terms.py` / `qc_archetype_images.py` / `ws3d_causal_ablation.py` at "SAE atom" as the sampling unit. **Gate the SAE-specific failure modes** (SAEBench/SynthSAEBench 2025): dead-feature rate (<5% TopK target), feature absorption/splitting (Matryoshka/RA-SAE mitigate — *measure*, don't assume), Hungarian-matched cross-seed stability. Route atoms through the existing QC field so the v1 vortex-glitch class auto-flags (exclude at sampling only; badge never filter).
+- **Effort:** medium (CLS now; PatchSAE = high, deferred to v2 extraction).
+- **Refs:** Gao et al. *Scaling and evaluating SAEs* (OpenAI 2024); Fel/Bhalla et al. *Archetypal SAE / RA-SAE* (ICML 2025, arXiv:2502.12892, code released); Bussmann et al. *Matryoshka SAEs* (arXiv:2503.17547); Lim et al. *PatchSAE* (ICLR 2025, arXiv:2412.05276) + *SAEs for rigorous ViT interpretation* (arXiv:2502.06755); Bhalla et al. *SpLiCE* (NeurIPS 2024, arXiv:2402.10376); Rajamanoharan et al. *JumpReLU* (2407.14435). Libraries: `dictionary_learning`, SAELens, Prisma (2504.19475).
+- **Complements:** it is orthogonal to — not a replacement for — the 32 axes (dense/global/linear) and 48 archetypes (dense simplex). Decoder directions double as **steering vectors** (counterfactual landscape edits, a clean intervention handle for the field, without touching clustering).
+
+### 2. ★ Auxiliary-variable identifiable nonlinear ICA (iVAE / GCL), conditioned on geography + season
+- **What it reveals:** replaces the project's **non-identifiable FastICA centerpiece** with an estimator carrying an actual identifiability guarantee (permutation + elementwise) — and the guarantee is bought precisely with the geo/time side-information the project uniquely owns. Because identifiability comes from how each factor's distribution *changes* with `u = (LV95, month)`, it auto-sorts factors into **geographically/seasonally modulated landscape factors vs. u-invariant content vs. u-driven nuisance** — turning "what varies across Switzerland" from a rotation convention into an identifiable factorization.
+- **Run it on v2:** small MLP `g: ℝ^D → ℝ^k` (k≈32–64) on the frozen native tag per backbone; `u` = the Fourier features of LV95 already used in the bidir model + month (+ optional STL). iVAE (factorized prior `p(z|u)` with `MLP(u)` params) or GCL/TCL (logistic contrast of true vs. u-permuted pairs). CPU/1-GPU, hours. Output: a new reduction tag (e.g. `ivica32`) that flows through the existing atlas→VLM→webapp path exactly like the current axes, plus a per-factor "u-dependence" score. Back-check against `sklearn` FastICA in `s_axes_extra.py`.
+- **Effort:** medium.
+- **Refs:** Hyvärinen & Morioka TCL (NeurIPS 2016); Hyvärinen/Sasaki/Turner GCL (AISTATS 2019); Khemakhem et al. **iVAE** (AISTATS 2020).
+- **Complements:** must be **scored** to be believed — pair with a disentanglement-metric suite (DCI / MIG / InfoMEC + IMA-contrast; Eastwood-Williams ICLR 2018, Chen et al. NeurIPS 2018, Gresele et al. UAI 2021), which the project currently lacks entirely for *factorizations* (it exhaustively compares *clusterings* only). Keep supervised — do **not** feed geo/LABES back into the served image→location field (§6.4 leakage).
+
+### 3. ★ In-domain image→text bridge (Talk2DINO / dino.txt), trained on the 245k caption corpus
+- **What it reveals:** a continuous, differentiable, **open-vocabulary** text head over the whole manifold. Score any free-text query ("terraced vineyard," "post-war apartment block," "alpine pasture above treeline") as a spatial field over Switzerland; decompose *any* direction or field-gradient (not just the 32 pre-registered axes) into the natural-language sentences that span it (TextSpan/CLIP-Dissect); measure per-axis "nameability." This is the missing *ask-the-manifold-anything* capability and it **unlocks auto-naming of the SAE atoms (#1) and dense open-vocab attribution**.
+- **Run it on v2:** freeze the backbones; train a small MLP mapping the frozen embedding (+ patch tokens, already used for axis grounding) to CLIP/SigLIP-2 text space using the existing Stage-A/B captions as paired supervision. A few GPU-hours, no backbone finetune.
+- **Effort:** medium.
+- **Refs:** Barsellotti et al. **Talk2DINO** (ICCV 2025, arXiv:2411.19331); Jose et al. **dino.txt** (CVPR 2025, arXiv:2412.16334); Gandelsman et al. **TextSpan** (ICLR 2024, arXiv:2310.05916); Oikarinen & Weng **CLIP-Dissect** (2023).
+- **Caveat & complement:** DINOv3 is not language-supervised, so expect a small alignment gap — keep language as a *label over* the native measurement, never the substrate (standing WS3 principle). **Build during v2 WS-F, not on v1 embeddings** — training a bridge on crop-artifact-contaminated vectors would bake the axis-01 vortex into the vocabulary.
+
+### 4. Supervised concept-direction (CAV) probing suite + angle-to-ICA geometry
+- **What it reveals:** the *supervised, selectivity-controlled* layer the axis-atlas spec deliberately excluded — and the rigorous version of "attribute meaning to directions." For each concept (elevation, built-density, dist-to-{road,rail,water,forest}, 36 LABES, STL, canton, provider, month, dominant-archetype) it fits the direction that linearly encodes it, with **three controls WS3b never applies**: TCAV random-CAV null significance, **spatial-block generalization** (encoding vs. coverage-memorization), and **control-task/MDL selectivity** (probe-acc minus permuted-label-acc — exposes concepts a 4096-D space can shatter). Then principal-angles/cosine turns "axis-3 correlates with built density (ρ=0.x)" into "canton is a rank-4 subspace spanning ICA axes 2,7,11,19 at 25–40°," and reports which concepts are near-orthogonal to *every* named axis (structure the unsupervised basis missed). k-sparse probes report the superposition degree, tying interpretation to the ID~13–25 finding.
+- **Run it on v2:** logistic/ridge probes on the L2-normed mmaps; labels pulled positionally from manifest/geodata/LABES/STL. **Reuse the bidir model's buffered `spatial_block` split** for the generalization fold. CPU-feasible (SGD/ridge, fit on 200k–1M, score full-data). Cross-backbone via the alignment map. Output `concept_cavs.parquet` + selectivity/generalization/MDL/angle tables.
+- **Effort:** low. **This is the foundation** for #5 (erasure), steering, CAR, DAS.
+- **Refs:** Kim et al. **TCAV** (2018); Hewitt & Liang **control tasks** (2019); Voita & Titov **MDL probing** (2020); Gurnee et al. **sparse probing** (2023); Raghu et al. SVCCA/principal angles (2017).
+- **Caution:** spatial autocorrelation inflates probe significance — use a **spatial (torus-shift / region-permutation) null**, consistent with the s20 cell-mosaic ethos, not an i.i.d. shuffle.
+
+### 5. LEACE concept erasure + re-derive the axes on the nulled embedding
+- **What it reveals:** operationalizes the entire v2 crop-artifact premise **as an embedding-space measurement** rather than only a pixel fix. (a) *Amenability*: how much covariance must be removed to make a concept linearly unpredictable = how distributed vs. concentrated it is (low-rank "provider" erasure vs. high-rank "elevation" erasure is a real finding). (b) Produce a provider-/season-erased embedding and **re-run the ICA axes + clusterability on it**: does the flagged provider-vortex axis collapse after linear provider erasure? That is a direct, cheap cross-check on the pixel re-crop, and it yields a **provider-invariant reduction tag** for artifact-robust interpretation. LEACE is the principled linear baseline the phase-6 GRL adversary (which failed at linear source-nulling) should have to beat.
+- **Run it on v2:** LEACE is closed-form (whitening + rank-r projection from class means on a 1M sample; apply to all rows via the mmap). Emit `outputs/erased/native{D}_noprovider.mmap` as a new tag; re-run existing `s07g` + `make_axis_atlas` (they honor `REDUCTION_TAG`). **Run before AND after v2 re-crop** — a v1-vs-v2 before/after directly tests whether the crop fix removed the provider-artifact directions.
+- **Effort:** medium. High novelty — nothing in the repo erases a concept from the frozen embedding or re-derives axes on a nulled one.
+- **Refs:** Belrose et al. **LEACE** (2023); Ravfogel et al. INLP (2020); Elazar et al. amnesic probing (2021).
+
+### 6. Ollivier / Forman-Ricci **edge curvature** on the existing kNN / SNN-Jaccard graphs
+- **What it reveals:** on a continuum with no islands, **negative-curvature edges *are* the boundaries/necks.** ORC gives a per-edge and per-image scalar "boundary-sharpness" field: strongly-negative edges = bottlenecks/bridges between quasi-communities (the actual transition zones / steepest perceptual gradients), positive = dense cores. Mapped to LV95 it complements the s16 variogram edge field and tells you **which Leiden cuts sit on a genuine geometric neck vs. an arbitrary slice of gradient** — a question the project cannot currently answer. A few Ricci-flow steps give a geometry-native partition whose (dis)agreement with Leiden is itself a finding.
+- **Run it on v2:** runs on **artifacts already on disk** — the s04 kNN (k∈{50,100,200}) + snn_jaccard graph, all three backbones, no new embedding materialization. **Forman-Ricci is O(E) → full 7.2M/9.3M nodes, verdict-grade full-data**; Ollivier (per-edge OT) is embarrassingly parallel on k=50 or a maxmin-landmark subgraph. Output: per-edge curvature + a per-image aggregated scalar (new s14 master column) + a curvature raster (new webapp Atlas plate).
+- **Effort:** low. (Distinct from s19's per-admin-unit "curvature index," which is a dimensional gap, not graph curvature.)
+- **Refs:** Ni et al. **GraphRicciCurvature** (ORC + Ricci-flow communities, 2019+); Samal/Sreejith Forman closed form; *Graph Ricci Curvature and Community Structure* (arXiv:2407.06197); POT for the per-edge OT.
+
+### 7. Null-calibrated PRH convergence law + relative representations + spatial similarity field
+**Consolidates** three universality upgrades that share the s07l harness.
+- **What it reveals:** converts "the continuum survives 3 backbones" from qualitative replication into a **quantitative universality law** — regress cross-model alignment on encoder capability across ~8–15 off-the-shelf frozen encoders (SigLIP2/CLIP/MAE/AIM/ConvNeXt + the 3 backbones) on a fixed ~50–100k anchor subset; representation-general structure is what all capable encoders converge on. **Relative representations** (encode each image as cosine-to-anchors, anchors = the 48 corners / 116 medoids / a farthest-point sample) give a *per-image* shared coordinate system so agreement becomes mappable, and a **training-free v2↔v1 / new-encoder↔old bridge with no shared row keys**. The **spatially-resolved similarity field** (recompute debiased-CKA / mutual-kNN / local-Procrustes per H3 cell / STL type / community) shows *where* the backbones agree vs. diverge — a new "model-invariance" Atlas plate.
+- **Run it on v2:** add Huh et al.'s **mutual-kNN** metric as a first-class s07l column (distinct from the existing one-directional Jaccard); report it at multiple gallery scales (1k→1M) against a permutation null — the 2026 counter-literature shows the "convergence" is partly a scale/measurement artifact, so the scale-swept null version is itself a methodological contribution that fits the project's null-calibration DNA. Relative-reps + spatial field reuse s07l + s17/s18 primitives (cheapest — do first).
+- **Effort:** low (relative-reps, spatial field) → medium (convergence law, needs new frozen-encoder embeddings; gate behind a GPU OK).
+- **Refs:** Huh et al. **Platonic Representation Hypothesis** (ICML 2024); counter-critiques to calibrate against (arXiv:2604.18572, 2602.14486); Moschella et al. **Relative representations** (ICLR 2023, arXiv:2209.15430, code); Ding et al. *Grounding Representation Similarity* (NeurIPS 2021) for per-cell significance.
+
+### 8. Density-ridge (SCMS) skeleton of the continuum
+- **What it reveals:** after "0 modes, ID~13–25, connected gradient," the single most valuable *still-open* question is **what shape that gradient has** — a 1-D filament (one dominant spine), a branched tree, or a 2-D sheet. SCMS finds the density ridge; coloring ridge points by elevation/STL/built-density/linguistic region shows exactly what the backbone axis of Swiss visual landscape encodes and *where it branches*. Produces a compelling headline ("the backbone of Swiss visual landscape is a 1-D ridge tracking elevation+urbanization that branches at X") plus a per-image `ridge_coord` + `distance-to-ridge` (continuum tightness) field usable everywhere downstream.
+- **Run it on v2:** work in the **s18 global-frame "ruler"** (rank r~100–200 — raw 4096-D Hessian eigenvectors are unestimable; this frame is already licensed as a measurement ruler). Fit on a ~200k spatially-uniform landmark sample (reuse s18 sampling), torch KDE on the GPU; assign all rows to the nearest converged ridge; **bootstrap over landmark resamples for ridge confidence bands.** Replicate cross-backbone; validate against s16 (steep-gradient zones = fast ridge-coordinate change) and axis-1.
+- **Effort:** medium.
+- **Refs:** Ozertem & Erdoğmuş SCMS (JMLR 2011); Chen/Genovese/Wasserman ridge + filament bootstrap (2015) & Morse-Smale inference (EJS 2017); SCONCE-SCMS (2023).
+- **Companion (near-free, do alongside):** **PAGA** anchor-connectivity abstraction (reuse 116 communities + s04 kNN + permutation null → mesh vs. tree vs. islands) and **hierarchical watershed** of the s16 gradient raster (`higra` → catchment basins = regions, ridge lines = boundaries, saliency = boundary-persistence) — a data-driven, uncertainty-graded regionalization to set against STL. Both are pure reuse of existing artifacts.
+
+---
+
+### Honorable mentions (strong, deliberately below the line to keep quality high)
+- **Higher persistent homology (H1/H2)** on a spectral/diffusion distance with maxmin landmarks (NeurIPS-2024 spectral-PH makes it viable at ID~20–25): loops = cyclic gradients (aspect/season), voids = *forbidden combinations* ("dense-vineyard + high-alpine doesn't exist"). Medium; the spectral-distance construction is load-bearing. Shares infrastructure with **topological singularity/stratification detection** (von Rohrscheidt & Rieck, ICML 2023) — is the varying local ID smooth curvature or genuine gluing of strata? Build the landmark+spectral scaffold once, run both.
+- **Fiber-bundle / quotient nuisance factoring** (agent 1): use co-located frame groups to split fiber (viewing-direction/source/season) from base (landscape) tangents → a **v1-vs-v2 nuisance-shrinkage diagnostic** that directly measures whether the crop fix did what it claims. Medium; strong v2 timing.
+- **RAG exemplar-cited LLM description** + **BERTopic concept graph** over the 245k captions (agent 6): low-effort, CPU-only, publication-defensible grounded prose with provenance + a browsable concept network. Run first — read-only over captions/sidecars.
+
+---
+
+## 2. Quick wins vs. big bets
+
+**Quick wins — low effort, high signal, mostly reuse artifacts on disk:**
+- Forman/Ollivier-Ricci edge curvature (#6) — full-data on existing graphs.
+- Supervised CAV probing + angle-to-ICA (#4) — labels + splits already exist.
+- Relative representations + spatial similarity field (part of #7) — reuse s07l/s17/s18.
+- PAGA anchor connectivity + watershed regionalization (companions to #8) — reuse Leiden+kNN and the s16 raster.
+- Disentanglement metric suite (DCI/MIG/InfoMEC) — makes every factorization decidable; CPU, read-only.
+- VLM naming harness re-pointed at SAE atoms (facet of #1) — no new tooling.
+- RAG exemplar-cited descriptions + caption topic model — CPU, read-only.
+
+**Big bets — high effort / new compute, gate behind explicit GPU OK:**
+- PatchSAE + per-atom geographic prevalence fields (needs patch tokens dumped at v2 extraction — see §4).
+- **Generative counterfactual decoder (RAE)** — invert embeddings to pixels and *watch* an axis traversal / Röstigraben morph. The single most communicative artifact ("show the continuum, don't just measure it"), but higher-effort and standalone. (Zheng et al. *DiT with Representation Autoencoders* 2510.11690; REPA 2024.)
+- Optimal-transport geometry on region-clouds (LOT + Wasserstein barycenters + displacement interpolation) — a curved geometry *over place-distributions*; the natural complement to SCMS. (Moosmüller & Cloninger 2023; pyLOT 2502.03439; POT.)
+- Gromov-Wasserstein correspondence-free cross-backbone alignment — the one shared-shape test that needs no row map (strongest cross-family DINO↔JEPA claim; also a v2↔v1 aligner with no shared keys).
+- Sparse-mechanism-shift causal factorization + DAS interchange interventions — the causal escalation; do after the linear picture (#4) is established.
+- PRH convergence law (needs new frozen-encoder embeddings).
+- Pullback-metric Riemannian geometry of the trained field — **gate on the v2 bidirectional retrain** (depends on the field checkpoint).
+
+---
+
+## 3. Important oversights, ranked by severity
+
+> Merged and de-duplicated across both audits. **GATE = should block/adjust v2 launch as specified.**
+
+### CRITICAL
+
+**O1. The "correction" is a confounded bundle, not an isolated intervention — and one lever (FOV→72°) biases toward the conclusion. `[GATE]`**
+v2 simultaneously (a) removes distortion, (b) standardizes FOV → fov90 (google 90°, apple ~45° capped); the earlier ~72° uniform target was dropped (fov90 user decision) **[MEASURED 2026-07-15, amendment #8: BOTH numbers are wrong. Apple's achieved FOV is mean 45.41° / median 38.95° (n=4,249), not 58–66°, and it is capped by face coverage well below 72° — so the fix does NOT produce a uniform ~72° corpus. The residual apple-vs-google framing gap is ≈45° vs 72°. This CUTS BOTH WAYS: the "forcing a single FOV erases a real signal" concern below is weakened (FOV is not forced uniform), while the opposite risk — a LARGER-than-documented residual FOV confound between apple and google — is strengthened, and is the registered V2-11 clause.]**, (c) re-downloads Google/pano/Bing at a new vintage, (d) drops Bing, (e) folds in +2.5–5M expansion frames — all *before* the first v2 clustering. When the finding moves, attribution is impossible. Worse, **forcing a single FOV removes a genuine source-discriminating signal, which will artificially *increase* cross-source agreement and make the space look *more* continuum-like** — biasing the headline in the direction the project already believes.
+**Mitigation:** stage the pipeline. (1) Produce a **corrected-only, v1-footprint** milestone (distortion fixed, *old* FOV, no Bing-drop composition change, no expansion) and run the full continuum/axis verdict on *that* first. (2) Use **Apple in-place** (27%, same panos, no re-download) as a clean natural A/B: re-extract with only geometry corrected at old-FOV vs. 72°, vintage held fixed, to separate distortion-effect from FOV-effect. (3) Fold in FOV-standardization and expansion only after, reporting each lever's marginal effect on source-purity and the continuum statistics.
+
+**O2. No pre-registered, falsifiable prediction for how correction should change the finding — and it is unreconciled with v1's own s24 "landscape-driven" conclusion. `[GATE]`**
+The premise rests almost entirely on one anecdote (axis-01 = 398/400 Google vortex vs. 400/400 Apple faces). The plan commits only to "the vortex pole should vanish." Whatever emerges will be narratable as "the corrected finding" — a garden-of-forking-paths confirmation exercise that cannot falsify itself. Meanwhile v1's s24 concluded the finding is landscape-driven with a clean within-rendered-trio falsifier; both cannot be fully true and the plan never reconciles them.
+**Mitigation:** before any re-extraction, compute a **baseline source-purity/mixing statistic across all 32 axes, 48 archetypes, and the Leiden communities** on v1 (not just axis-01), and pre-register go/no-go gates: (i) source-purity must drop below a stated threshold *broadly*; (ii) a stated *direction* for cross-backbone AMI / gap statistics / ID; (iii) **no new source-aligned axis may emerge.** Explicitly state whether s24 measured provider-identity (not crop-geometry) and why the crop concern is separable. Extend the `check_axis_identity`-designed-to-fail discipline to the whole verdict stack; hold out a spatial block as confirmatory-only.
+
+**O3. Every v1 certification was computed on ~77% geometrically-corrupted embeddings, and the continuum is never tested within a single clean source. `[GATE — cheap]`**
+The continuum verdict is exactly what smearing four source-specific distortion manifolds together would produce (overlapping artifact clouds bridge gaps discrete types would leave). H0/dip/density-mode-gap V2, drowned-archipelago + axes32 certifications, cross-backbone AMI 0.68, WS1 ID trends — all on the corrupted mmap. s11b flags per-cluster source dominance but the **global** continuum is never source-partialled, and the clean 21% `mapillary_sequence` is never run alone through s04→s07g/s07i.
+**Mitigation (near-free, do before Phase 1):** run the rigor finish (s07g V2 gap, s07i H0, dip, HDBSCAN noise, s07l CKA, WS1 ID) **on the existing `mapillary_sequence`-only embeddings** as a pre-launch falsification probe, and separately per-source. Report whether the continuum survives *within* a source vs. only *across* the mixture. If only across, it is a capture-pipeline continuum. Treat all pre-v2 certifications as provisional; re-certify the synthetic batteries against v2 embeddings.
+
+**O4. The image-level known-answer control (Control A) is spec'd but never run — the whole battery bypasses the image→embedding transduction. `[GATE]`**
+By the project's own admission the synthetic battery "validates the instruments, not the findings" and operates on injected vectors. If frozen DINOv3 maps visually distinct landscape *types* onto an overlapping continuum, no vector-level certification detects it — the discreteness dies at the image→embedding step the battery skips. Control A (stratified Swiss base + alien image classes through the byte-identical path) is the only test covering that step.
+**Mitigation:** run Control A (+ Control C in-corpus island check) **before** publishing the continuum as a *landscape* claim. Until then, state the verdict as conditional on the embedding transduction, not as a property of the Swiss landscape.
+
+### HIGH
+
+**O5. Substrate/hubness confound — the continuum may be a generic property of frozen SSL ViTs + high-D hubness, not a Switzerland finding.**
+Published work: SSL ViT embeddings are continuous / "not inherently well-clustered" in native space (arXiv:2406.02465); DINOv2/DINOv3 are confirmed hubness-prone, and hubs *lower* between-cluster distance in kNN graphs — SNN-Jaccard over a hubness-corrupted kNN can manufacture a smooth, gap-free graph. The pipeline observes the concentration signature (vMF saturation, ~1e-5 ambiguous) but only works around it.
+**Mitigation:** add a hubness audit (in-degree skewness, N_k distribution, k-occurrence) per backbone/tag; re-run clusterability after a hubness-reduction transform (mutual proximity / local scaling) and report verdict invariance. Add a **substrate negative control** — the identical stack on a natural-image corpus with a-priori discrete classes — to confirm the instruments *can* return "archipelago" on real images in this exact regime. `[Adjust — add to v2 rigor finish.]`
+
+**O6. Capture-nuisance under-control in the *canonical* path (heading, illumination, time-of-day, fine season).**
+s11b covers source/camera-type/UGC/month but not camera heading, sun angle, or weather — first-order drivers of DINOv3 appearance similarity. The project itself found axis-01 is ~80% viewing-direction *within-place*, yet that residualization lives **only in the webapp Plate-I display**, not in the clustering, the 32 axes, or the archetypes. A skeptic reads Plate-I's own residualization as an admission that raw scores are contaminated.
+**Mitigation:** extend s11b to heading (pano orientation), capture hour, and season; re-run clusterability/axes/archetypes on capture-residualized embeddings as a comparison tag and report how much of each axis and candidate community survives — **in the canonical analysis, not just the plate.** `[Adjust.]`
+
+**O7. VLM-naming circularity — a closed loop through the same artifact-bearing model.**
+Axes are max-variance/independence directions; a VLM names the poles; Fightin'-Words distils from those captions; SAM3 ablation re-embeds through the *same* frozen model containing the artifacts (masking "sky" also removes the vortex region). The guard's own numbers undercut the confidence: only **20/32 axes saliency-confirmed, 69/296 concept tests causal (median 0.47σ)** — the majority of named concepts are *not* causally confirmed, yet all 32 are presented as interpretable.
+**Mitigation:** report the confirmation rate front-and-center; name only what survives. Re-run the ablation on v2 clean-crop embeddings and require effects to persist; add a capture-nuisance-region mask as an explicit control arm to separate landscape-semantic from artifact causation. `[Adjust.]`
+
+**O8. Re-download temporal attrition is a spatially-biased selection effect, bounded from n=6 samples.**
+Deleted 2019-era panos are dropped and treated as bookkeeping. Deletion is not missing-at-random — rural/remote/low-traffic/older locations are disproportionately dropped, shifting the corpus toward urban/well-trafficked scenes. For a *landscape* typology that deletes parts of the very distribution being characterized. A 6-sample check cannot bound a 3.6M-pano process.
+**Mitigation:** measure attrition **stratified by STL type, elevation, canton, urban-rural** on a large sample; test whether drop probability correlates with landscape variables; report the pre/post spatial-density shift and reweight/bound if landscape-correlated. `[Adjust.]`
+
+**O9. Expansion (WS-C +2.12M off-road, WS-D urban) is a composition change conflated with crop correction — and imports an unaudited Mapillary/action-cam fisheye monoculture labeled "clean."**
+"mapillary_sequence = CLEAN" was verified for *road* sequences; off-road is GoPro/helmet-cam hikers (fisheye, tilt, motion blur, summer-hiking seasonality) entering with **zero crop audit** — v2 re-committing its own cardinal sin. v1's s24 found vith/vjepa ~4× sensitive to provider statistics; concentrating new mass in one provider + one contributor demographic risks a "Mapillary-hiker signature" masquerading as natural landscape, and erodes the cross-provider agreement that was a v1 robustness pillar.
+**Mitigation:** run the panorama distortion audit on off-road/urban Mapillary samples stratified by device (GoPro/fisheye vs. phone); flag/correct/document fisheye. Add capture-device to s11b. **Stage the analysis** (corrected-only verdict → then add expansion → report the delta as a separate composition-sensitivity result — do not merge before Phase 3 as currently specced). Re-run the s24 falsifier on the v2 mix. `[GATE for the "clean native" label; Adjust for staging.]`
+
+**O10. `image_uid` is provenance-derived, not pixel-derived — blind to the exact new hazard v2 introduces.**
+`uid = sha1(provider+pano_id+face/yaw)`: two different downloads of the same pano (v1 distorted vs. v2 corrected, or a provider-reprocessed re-download) collide to the *same* uid, and Google's by-coords resolution can return a *different* pano_id, breaking the join to v1 sidecars. A metadata hash cannot catch silent pixel substitution (different vintage/season/reprocessing under an identical uid) and cannot serve as the crop_version discriminator.
+**Mitigation:** make identity two-part — the provenance uid **plus a pixel/perceptual hash** of the corrected JPEG (near-zero marginal cost; the plan already computes perceptual hashes for dedup). Fold `crop_version` into the uid. Flag any `(uid, expected-coords)` whose re-downloaded pano_id differs. Write a **self-describing `image_uid` column into the mmap/embedding sidecar** so the row-order guard is not merely a count check. `[GATE — cheap and prevents a whole error class.]`
+
+**O11. Program-level multiple comparisons / garden-of-forking-paths.**
+Sub-analyses are pre-registered, but the *meta*-decisions were made after seeing continuum-leaning results: V1 gap retired→rebuilt as V2, estimators corrected ~2×, K chosen post-hoc, backbones added, synthetic families (drowned, axes32) built reactively and tuned to the real operating point (τ≈2.1, EOM frontier *at* τ=2). FDR is within-family only; no held-out confirmatory set. "Certification calibrated to pass at your own operating point" is precisely how a skeptic reads the drowned-archipelago PASS.
+**Mitigation:** pre-register the v2 verdict rules + instrument set once, in full, before v2 embeddings exist; hold out a spatial/temporal slice as confirmatory-only, never touched during instrument development; publish a program-level accounting of every probe run and every threshold changed post-hoc. `[Adjust — ties to O2.]`
+
+### MEDIUM
+
+**O12. Duplicate/near-duplicate frame chaining specifically threatens the H0/density-mode verdicts.** ~14% co-located near-identical frames (often identical embeddings); `is_duplicate_coord` is uselessly all-True; the MST strips only cosine>2.0 bridges while near-dups at cosine~0 are exactly the single-linkage chaining fuel. Urban +50% densification manufactures more. n_eff/block-bootstrap address CI width, not the mechanistic chaining. **Mitigation:** re-run s07i H0 and s07g V2 gap on the **location-weighted / scene-level-deduped** corpus (one frame per pano / 50 m cell) — confirm "0 persistent modes" + "one component" survive strict dedup; report the density/topology verdicts **with and without** the densified frames. v2's `image_uid` + real dedup is the right fix — **gate the topological verdict on it.** `[Adjust.]`
+
+**O13. No per-crop quality gate on ~5.5M corrected outputs — provenance ≠ correctness.** A `crop_version=2` crop can still be a botched reprojection: Apple's metadata-miss panos were assumed here to fall back to a constant `fallback_fov` at **~¼ of apple** (a coherent artifact axis across the whole subset — the exact failure v2 exists to remove); Google tile fetch can silently degrade to partial/black tiles. **[MEASURED 2026-07-15 — this premise is FALSE as stated (amendment #8): census of n=4,249 live apple crops reads 85.55% `metadata` / 14.45% `metadata_nearest` (≤15 m donor pano) / `fallback_fov` **0 of 4,249 (0.00%)**. The ~25% fixed-constant subset has not been produced at all. It is therefore UNTESTED (n=0) rather than clean — it must be re-audited the moment it appears, since it retains the coherent-artifact mechanism. The rest of O13 stands: the `metadata_nearest` tier (14.45%) is still a "not this pano's own lens model" case, and its crops are systematically wider (fov 61.39° vs 42.71°), so resolve status is confounded with FOV.]** **Mitigation:** add a cheap deterministic post-crop sanity gate (reject/flag >X% black or near-uniform, wrong aspect ratio, near-zero/extreme-norm embeddings); track `fallback_fov` fraction per source and **badge** metadata-miss Apple as a distinct subset; re-audit a stratified sample post-hoc. `[Adjust.]`
+
+**O14. Apple in-place reprojection (27%) has no rectilinear ground truth — "validated" = looks better by eye.** A subtly-wrong lens model (fov not actually constant, cy off) gives 27% of the corpus a *consistent* residual distortion = a coherent "Apple-corrected" artifact axis. **Mitigation:** validate quantitatively — straight-line/vanishing-point residuals on corrected Apple crops with known-straight structures, compared to corrected Google (independent recipe) and clean mapillary_sequence; sweep fov/cy to confirm the chosen values minimize the straightness residual before trusting the 1.96M run. `[Adjust.]`
+
+**O15. Sampling-frame overclaim.** The corpus is "landscape visible from where Mapillary contributors drove/mapped" — road- and contributor-biased; alpine/forest interiors and private land under-sampled. The coverage prior ~ vehicle density that the field beats by only ~2 nats at ~20 km. "Structure of the Swiss landscape" is an external-validity overclaim. **Mitigation:** reframe as "the visual structure of Switzerland's street-level/mapped imagery"; quantify coverage bias against an independent areal frame (Arealstatistik land-cover proportions vs. corpus) and report which STL types are under-represented. `[Adjust — framing.]`
+
+**O16. The reproducible artifact ≠ the reported corpus.** The typology is computed on the full 3-provider corpus; the only externally re-runnable artifact is single-provider Mapillary CC-BY-SA — a provider-confounded, possibly-different result. No external reviewer can reproduce the headline. **Mitigation:** pre-commit to demonstrating the finding is **stable on the Mapillary-only subset** as a registered robustness result; state in the datasheet which claim it reproduces. If it does *not* hold on Mapillary-only, that is itself a critical provider-dependence result. `[Adjust.]`
+
+### LOW
+
+**O17. Partial Google re-download → undefined mixed-vintage state, single-threaded on one 5090.** A 60% block leaves a corrected+uncorrected mixture — arguably worse than uniform-v1, because the mix is a new crop-generation split that shows up as structure. **Mitigation:** define explicit partial-completion behavior (never publish a mixed-generation corpus; per-source completion threshold before a source enters clustering; flag unresolved rows `legacy` and exclude, not silently mix); add a `crop_version`-split nuisance check to s11b; checkpoint/resume with a stated minimum-viable scope.
+
+**O18. Embedding-determinism / model-weight pinning absent from the datasheet.** The finding depends on fine structure in frozen bf16-autocast embeddings (the vjepa2 float32-weights + autocast-bf16 RoPE requirement is delicate); bf16 autocast is non-deterministic across driver/kernel. **Mitigation:** pin model-weight checksums (all three backbones), per-extractor autocast/dtype policy, CUDA/driver/kernel versions, and a measured re-extraction drift bound; state whether embeddings are bit- or only statistically-reproducible. Add to v2 `processing_run` metadata.
+
+---
+
+## 4. How each recommendation wires into v2
+
+**Into WS-E / extraction (must be decided before re-extraction — cheap only if planned now):**
+- **Dump patch-token grids alongside CLS** at extraction time → unlocks **PatchSAE (#1 facet)** and per-atom geographic prevalence fields essentially free later. Skipping this defers spatial concept localization to a *third* extraction.
+- Pin **weight checksums + dtype/autocast policy + driver versions** into `processing_run` metadata (O18).
+
+**Into WS-B / manifest & identity:**
+- Add a **pixel/perceptual hash** and **`crop_version`** as first-class key components; write a **self-describing `image_uid` into the embedding sidecar** (O10).
+- Add **capture-device, heading, capture-hour, season** columns to feed the extended s11b nuisance battery (O6, O9) and the fiber-bundle diagnostic (honorable mention).
+- Emit the **license column** and pre-register the Mapillary-only reproducibility check (O16).
+
+**Into WS-F / interpretation layer (the natural home for almost all methods):**
+- **Reduction-tag-native standalone probes**, slotting into the atlas→VLM→webapp path exactly like the current axes: identifiable ICA `ivica32` (#2), LEACE `native{D}_noprovider` (#5), SAE atom codes (#1), CAV/erasure tables (#4/#5).
+- **New s14 master columns:** per-image Ricci curvature scalar (#6), `ridge_coord` + `distance-to-ridge` (#8), per-atom sparse codes (#1), fiber/base tangent split.
+- **New webapp Atlas plates:** Ricci "boundary-sharpness" (#6), watershed regionalization + PAGA/ridge skeleton (#8), model-invariance similarity field (#7), open-vocabulary query field + per-atom concept layers (#1/#3).
+- **Reuse the existing VLM/QC/SAM3/pole_terms machinery** for naming SAE atoms and for the confirmation-rate-first re-report (O7).
+- **Run every probe cross-backbone through `cross_variant_alignment.parquet`** — representation-general structure (surviving on V-JEPA2) is the headline-strength claim.
+- **Gate the pullback-metric geometry** on the v2 bidirectional retrain (depends on the field checkpoint).
+
+**Cross-cutting v1-vs-v2 diagnostics (the reason to build these *now*):** LEACE before/after (#5), fiber-bundle nuisance-shrinkage (honorable mention), and relative-representations/GW alignment (#7) all directly measure **whether the crop fix did what it claims** — turning the v2 premise from an assertion into a measurement.
+
+---
+
+## 5. Closing recommendations — add to v2 vs. defer
+
+**Block launch until done (gating oversights):**
+1. **Reconcile + pre-register (O2, O11):** baseline source-purity across *all* axes/archetypes/communities on v1; committed directional go/no-go gates; a held-out confirmatory slice; explicit reconciliation with s24.
+2. **De-confound the intervention (O1, O9):** a **corrected-only, v1-footprint milestone clustered before FOV-72 and expansion**; the Apple old-FOV-vs-72° A/B; distortion-audit the off-road fisheye before calling it "clean."
+3. **Run the two near-free falsification probes first (O3, O4):** `mapillary_sequence`-only rigor finish on existing embeddings, and image-level **Control A**. Either can re-scope the entire program.
+4. **Two-part pixel-aware identity (O10):** perceptual hash + `crop_version` in the uid, self-describing sidecar column.
+
+**Add to v2 (high value, feasible, folds into WS-F/B/E at low marginal cost):**
+- SAE dictionary (#1, CLS now; patch tokens dumped at extraction), identifiable ICA + metric suite (#2), image→text bridge (#3), CAV probing + angle-to-ICA (#4), LEACE erasure (#5), Ricci curvature (#6), relative-reps + spatial similarity field (#7), SCMS ridge + PAGA + watershed (#8).
+- The **canonical-path** nuisance fixes (heading/illumination in s11b, O6; hubness audit, O5; scene-level-dedup H0/mode re-run, O12), the **post-crop quality gate + Apple straightness validation** (O13, O14), and the **stratified attrition audit** (O8).
+- Reframe external claims to "street-level/mapped imagery," quantify coverage bias, pre-commit the Mapillary-only reproducibility result (O15, O16).
+
+**Defer (big bets — schedule behind an explicit GPU OK, after the v2 verdict stabilizes):**
+- Generative RAE decoder, PatchSAE geographic concept fields (extraction-gated), optimal-transport region-cloud geometry, Gromov-Wasserstein, PRH convergence law, sparse-mechanism-shift + DAS causal escalation, pullback-metric field geometry (retrain-gated), H1/H2 + singularity/stratification detection.
+
+**One-line synthesis:** the cheapest, most decision-relevant work is not a new method — it is the two near-free falsification probes (clean-source rigor finish + Control A) and the staged, pre-registered, de-confounded v2 rollout; on top of that, **SAE dictionary + identifiable ICA + image→text bridge** are the three additions that most change what the project can *say* about Swiss landscape structure, and all three run on assets already on disk.

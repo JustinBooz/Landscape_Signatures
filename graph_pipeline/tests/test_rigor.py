@@ -499,5 +499,132 @@ def test_gap_statistic_large_for_real_clusters_zero_for_continuum():
     assert tight["s_k"] >= 0.0 and tight["n_null"] == 50
 
 
+# ---------------------------------------------------------------------------
+# Spatial-statistics extension (2026-06-09 prereg) — known-answer tests
+# ---------------------------------------------------------------------------
+
+def _grid_field(n_side=60, length=8.0, noise=0.05, seed=0):
+    """Smooth sinusoidal field on a grid: strong positive autocorrelation."""
+    rng = np.random.default_rng(seed)
+    xs, ys = np.meshgrid(np.arange(n_side, dtype=float),
+                         np.arange(n_side, dtype=float))
+    coords = np.column_stack([xs.ravel(), ys.ravel()])
+    v = np.sin(coords[:, 0] / length) + np.cos(coords[:, 1] / length)
+    return coords, v + noise * rng.standard_normal(len(v)), rng
+
+
+def test_morans_i_smooth_vs_shuffled():
+    from scipy.spatial import cKDTree
+    coords, v, rng = _grid_field()
+    nbr = cKDTree(coords).query(coords, k=9)[1][:, 1:]
+    smooth = rigor.morans_i(v, nbr, n_perm=49, rng=0)
+    vs = v.copy(); rng.shuffle(vs)
+    shuf = rigor.morans_i(vs, nbr, n_perm=49, rng=0)
+    assert smooth["I"] > 0.6 and smooth["p"] <= 0.05
+    assert abs(shuf["I"]) < 0.1
+    assert smooth["neff_ar1"] < 0.3 * smooth["n"]   # autocorrelation shrinks n
+    assert shuf["neff_ar1"] > 0.7 * shuf["n"]       # shuffled ~ independent
+
+
+def test_variogram_range_and_neff_blocks():
+    coords, v, _ = _grid_field(n_side=80, length=6.0)
+    vg = rigor.empirical_variogram(coords, v, n_pairs=300_000, n_lags=25,
+                                   min_m=1.0, max_m=80.0, rng=0)
+    assert np.isfinite(vg["range_m"]) and 5.0 < vg["range_m"] < 60.0
+    nb = rigor.neff_blocks(coords, vg["range_m"])
+    assert 1 < nb < len(coords)
+    assert rigor.neff_blocks(coords, float("nan")) == len(coords)
+
+
+def test_block_bootstrap_cells_valid_and_variable():
+    rng = np.random.default_rng(0)
+    cells = rng.integers(0, 30, size=2000)
+    reps = list(rigor.block_bootstrap_cells(cells, n_boot=5, rng=1))
+    assert len(reps) == 5
+    for ix in reps:
+        assert ix.min() >= 0 and ix.max() < 2000
+    # cell resampling must produce distinct replicates
+    assert len({hash(ix.tobytes()) for ix in reps}) > 1
+    ci = rigor.percentile_ci([0.5, 0.6, 0.55, 0.52], alpha=0.1)
+    assert ci["lo"] <= ci["median"] <= ci["hi"]
+
+
+def _cosine_d2(X):
+    Xn = X / np.linalg.norm(X, axis=1, keepdims=True)
+    s = np.clip(Xn @ Xn.T, -1, 1)
+    d2 = (2.0 - 2.0 * s).astype(np.float32)
+    np.fill_diagonal(d2, 0.0)
+    return d2
+
+
+def test_permanova_planted_effect_and_null():
+    rng = np.random.default_rng(0)
+    n, d = 300, 16
+    geo = rng.integers(0, 3, size=n)                 # 3 regions, real shift
+    centers = rng.standard_normal((3, d)) * 2.0
+    X = centers[geo] + rng.standard_normal((n, d))
+    noisefac = rng.integers(0, 4, size=n)            # independent nuisance
+    d2 = _cosine_d2(X)
+    res_geo = rigor.permanova(d2, geo, n_perm=199, rng=0)
+    res_nui = rigor.permanova(d2, noisefac, n_perm=199, rng=0)
+    assert res_geo["p"] <= 0.01 and res_geo["R2"] > res_nui["R2"]
+    assert res_nui["p"] > 0.05
+    # restricted permutation keeps the planted effect detectable
+    res_strat = rigor.permanova(d2, geo, n_perm=199, strata=noisefac, rng=0)
+    assert res_strat["p"] <= 0.01 and res_strat["restricted"]
+
+
+def test_detection_bracket_logic():
+    # separations 1.8..14.1; detected only at the top
+    br = rigor.detection_bracket([1.8, 2.6, 4.7, 7.9, 14.1],
+                                 [False, False, False, False, True])
+    assert br["bracket"] == [7.9, 14.1] and br["monotone"]
+    br2 = rigor.detection_bracket([1, 2, 3], [True, False, True])
+    assert not br2["monotone"]
+    br3 = rigor.detection_bracket([1, 2], [True, True])
+    assert br3["missed_max_separation"] is None
+
+
+def _ball(n, d, rng):
+    g = rng.standard_normal((n, d))
+    g /= np.linalg.norm(g, axis=1, keepdims=True)
+    return g * (rng.random(n) ** (1.0 / d))[:, None]
+
+
+def test_eckmann_ruelle_ceiling_monotone():
+    assert rigor.eckmann_ruelle_ceiling(10_000) < rigor.eckmann_ruelle_ceiling(7_000_000)
+    assert abs(rigor.eckmann_ruelle_ceiling(7_215_142) - 2 * np.log10(7_215_142)) < 1e-9
+
+
+def test_fisher_separability_recovers_dimension():
+    rng = np.random.default_rng(0)
+    for d in (5, 10):
+        X = rng.standard_normal((3000, d))           # gaussian R^d -> sphere S^{d-1}
+        est = rigor.fisher_separability(X, n_sample=1500, n_repeats=3, rng=1)["d"]
+        assert est is not None and abs(est - d) / d < 0.30, (d, est)
+
+
+def test_ph_dimension_recovers_low_dimension():
+    rng = np.random.default_rng(0)
+    for d in (2, 3, 5):
+        X = rng.random((4000, d))                     # uniform cube R^d
+        est = rigor.ph_dimension(X, n_repeats=4, max_size=1600, rng=2)["d"]
+        assert est is not None and abs(est - d) / d < 0.25, (d, est)
+
+
+def test_danco_inverts_high_dim_bias_vs_levina_bickel():
+    # On a true 20-ball at n~10^4 the neighbour-MLE (LB) underestimates; DANCo's
+    # matched-n calibration must climb back toward 20 and beat LB.
+    rng = np.random.default_rng(0)
+    X = _ball(8000, 20, rng)
+    dc = rigor.danco(X, k=10, n_sample=2000, n_ref=1200, rng=3)
+    assert dc["d"] is not None
+    assert dc["d"] >= 16 and dc["d"] <= 26, dc                 # recovers ~20
+    assert dc["d"] > dc["d_norm_biased"], dc                   # corrects upward
+    # low-d sanity: recovers ~6 on a 6-ball
+    d6 = rigor.danco(_ball(6000, 6, rng), k=10, n_sample=2000, n_ref=1200, rng=4)["d"]
+    assert d6 is not None and abs(d6 - 6) <= 2, d6
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-q"]))

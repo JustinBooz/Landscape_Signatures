@@ -122,10 +122,11 @@ def grassmann_dist(Fa, Fb):
 def run(args):
     pre = load_prereg()
     tag = config.active_reduction_tag()
-    out_units = os.path.join(config.OUTPUT_DIR, "ws1_unit_geometry.parquet")
-    out_nest = os.path.join(config.OUTPUT_DIR, "ws1_nesting.parquet")
-    out_rep = os.path.join(config.OUTPUT_DIR, "ws1_report.json")
-    chains_dir = os.path.join(config.OUTPUT_DIR, f"ws1_s19_chains_{tag}")
+    sfx = getattr(args, "out_suffix", "") or ""
+    out_units = os.path.join(config.OUTPUT_DIR, f"ws1_unit_geometry{sfx}.parquet")
+    out_nest = os.path.join(config.OUTPUT_DIR, f"ws1_nesting{sfx}.parquet")
+    out_rep = os.path.join(config.OUTPUT_DIR, f"ws1_report{sfx}.json")
+    chains_dir = os.path.join(config.OUTPUT_DIR, f"ws1_s19_chains_{tag}{sfx}")
     # Skip ONLY if ALL outputs exist — out_units alone (written before the long
     # CHAINS phase) used to make a crashed-mid-CHAINS run look "done" and skip on
     # re-run, silently leaving the nesting unwritten. The CHAINS phase now
@@ -366,9 +367,21 @@ def run(args):
             pool_Z = Zs[pos.reindex(pool_rows).to_numpy()][:, R_idx[0]:]
             sizes = [min(kept[k], cap) for k in kid_keys]
             n_lead = min(m_sub, len(spec))
-            # pre-generate the B permutations in the SAME rng order as the CPU
-            # path, so draws are identical CPU vs GPU
-            perms = np.stack([rng.permutation(len(pool_Z)) for _ in range(B)])
+            # pre-generate the B null assignments in the SAME rng order as the CPU
+            # path, so draws are identical CPU vs GPU.
+            # CONTIGUOUS-ROTATION NULL (geometry audit A2, 2026-08-05; replaces the
+            # i.i.d. rng.permutation). The old draw scattered rows, destroying the
+            # within-child spatial autocorrelation that REAL children have — so real
+            # children aligned more than null children from contiguity alone, and the
+            # Horn envelope + the only BH-FDR in WS1 sat on an anti-conservative null.
+            # pool_Z is concatenated child-by-child (each child an h3 cell = spatially
+            # compact), so a random circular shift keeps every pseudo-child a
+            # contiguous run (segments of <= 2 real children): the 1-D analogue of
+            # s20's torus-shift idiom. shift=0 (the real assignment) is excluded.
+            _n_pool = len(pool_Z)
+            _base = np.arange(_n_pool)
+            _shifts = rng.integers(1, _n_pool, size=B)
+            perms = np.stack([np.roll(_base, int(s)) for s in _shifts])
             if _GPU is not None:
                 null_dimR, null_shared, null_spec = s19_gpu.chains_null_batched(
                     pool_Z, sizes, perms, m_sub, tau, n_lead, dev=_GPU)
@@ -475,4 +488,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--chunk", type=int, default=200_000)
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--out-suffix", default="",
+                    help="suffix for output artifacts (audit re-runs write beside, "
+                         "never over, the registered parquets; e.g. '_nullv2')")
     run(ap.parse_args())

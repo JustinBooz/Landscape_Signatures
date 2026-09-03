@@ -1,0 +1,205 @@
+# Content-gate pre-registration — SKELETON
+# =========================================
+# Instrument: graph_pipeline/s_content_gate.py
+# Scope: analysis-corpus membership for the Dataset-v2 corpus (~21M rows:
+#   mapillary sequence/pano + expansion + flickr + commons).
+# STATUS: DRAFT — NOT REGISTERED. Every field marked TODO(curation) can only
+# be filled AFTER the human montage curation and BEFORE calibrate/apply run
+# on the real corpus. Registering this file = pinning those values; changing
+# them afterwards requires a logged amendment (v2/PREREG_AMENDMENTS.md).
+
+version: 0.1-skeleton
+status: DRAFT
+registered_date: null            # TODO(curation): set when pinned
+amendments: []
+
+# ---------------------------------------------------------------------------
+# DECIDED policy (fixed before any data was seen; not subject to curation)
+# ---------------------------------------------------------------------------
+policy:
+  name: exclusion_burden_hybrid
+  statement: >
+    One multi-class linear classifier over the L2-normed raw embeddings
+    (the s02 memmap contract; no PCA/DR ever). A row is EXCLUDED from the
+    analysis corpus only when a NON-landscape class probability clears its
+    per-class held-out-calibrated threshold at precision >= 0.98 AND carries
+    burden_odds-to-1 posterior odds against landscape_scene (both conditions
+    are calibrated as ONE deployed rule). Everything else stays IN — the
+    burden is on exclusion, never on inclusion. Every row keeps a continuous
+    landscape_score (float32). Badge, never delete: the corpus itself is
+    untouched; membership is a sidecar parquet.
+  classes:
+    - landscape_scene            # the analysis class; never excludes
+    - portrait_group
+    - indoor
+    - document_artwork
+    - screenshot_render
+  landscape_class: landscape_scene
+  per_class_precision_bar: 0.98  # per excluding class, CERTIFIED on the
+                                 # disjoint certify half (see
+                                 # tune_certify_split below)
+  # --- 2026-07-31 calibration redesign (adversarial review, pre-registration
+  # still DRAFT so this is a design change, not an amendment): the original
+  # single-held-out calibration tuned tau AND certified precision on the SAME
+  # rows (winner's curse — at the support floor the "certified" 1.00 had a
+  # ~0.83 exact LCB). Registered semantics are now:
+  tune_certify_split:
+    kind: cell_hash              # held-out CELLS (not rows) hash-split, so
+                                 # near-duplicate frames never straddle
+                                 # tune/certify either
+    certify_frac: 0.5
+    seed: 0
+    rule: >
+      tau is chosen on the TUNE half only (lowest distinct tau >= tau_floor
+      whose tune-half precision under the deployed rule meets the bar). The
+      CERTIFIED precision/recall — the only quotable numbers, written to
+      gate_thresholds.json as `precision`/`recall` (= certify_*) — are then
+      measured at that frozen tau ONLY on the disjoint CERTIFY half. A class
+      whose tune-half tau fails the bar on the certify half (or flags zero
+      certify rows) is DISABLED. The exact one-sided Clopper-Pearson 95%
+      lower confidence bound of the certified precision is computed and
+      reported alongside (certify_precision_lcb95); enablement gates on the
+      certify-half point estimate, the LCB is the registered uncertainty
+      statement.
+  tau_floor: 0.5                 # backstop: calibration never certifies a
+                                 # tau below majority posterior (separable
+                                 # held-out data otherwise certifies tau~0.03
+                                 # — battery-caught)
+  burden_odds_vs_landscape: 4.0  # exclusion additionally requires p_class >=
+                                 # 4 * p_landscape; the RATIO form is robust
+                                 # to posterior sharpness — a landscape<->
+                                 # class coin-flip row has odds ~1 at any
+                                 # temperature, while absolute floors either
+                                 # swallow ambiguity or kill recall
+                                 # (battery-caught in both directions)
+  classifier_regularization: 0.1 # sklearn LR C; sharper fits saturate
+                                 # borderline posteriors and turn ambiguity
+                                 # into confident exclusion that even the
+                                 # odds rule cannot see (battery-caught)
+  representation: raw 7B embeddings, L2-normed (s02 contract)
+  output_columns: [row_key, landscape_score, gate_exclude, gate_reason]
+  row_key: image_uid             # THE v2 join key (build_corrected_manifest)
+  heldout_split:
+    kind: location_block         # leakage guard (AUDIT_2026-07-06 class)
+    cell_m: 1000.0               # LV95 cell edge
+    heldout_frac: 0.30
+    seed: 0
+  disabled_class_rule: >
+    An excluding class whose support is below min_heldout_support on EITHER
+    the tune or the certify half, for which no tune-half threshold reaches
+    the precision bar, or whose tune-half tau fails certification on the
+    certify half, is DISABLED (tau null): it never excludes anything.
+    Disabling is logged in gate_thresholds.json and the calibration report;
+    a disabled class is a documented coverage gap, not a silent pass.
+  min_heldout_support: 20        # PER HALF since the 2026-07-31 redesign:
+                                 # >= 20 positives on the tune half AND
+                                 # >= 20 on the certify half (>= 40 held-out
+                                 # total), plus >= 20 curated landscape rows
+                                 # on each half (the precision denominator).
+                                 # TODO(curation): confirm or raise after
+                                 # curation counts are known
+  certification: >
+    apply refuses to run until the synthetic known-answer battery (selftest)
+    has certified the exact code (sha1-pinned marker
+    content_gate/CONTENT_GATE_CERTIFIED.marker, variant-scoped). Battery
+    (extended 2026-07-31): planted classes recovered, per-class precision bar
+    met ON THE CERTIFY HALF with an exact independent recompute of the
+    certified numbers from the persisted certify mask (anti-leak proof),
+    exclusion counts exact, planted-ambiguous rows stay IN, plus negative
+    guards — row-key rebind after a manifest rebuild refused, regenerated
+    embedding input refused via content fingerprint, stale gate parquet after
+    refit/recalibration refused, null/duplicate row_key refused, patch-token
+    sidecar glob pollution filtered.
+  provenance_binding: >
+    2026-07-31: curated labels are identity-re-validated at fit (sheet
+    row_key must equal the current manifest key at the same global_index;
+    hard fail on any mismatch). The model npz records content fingerprints
+    of the embedding input and the manifest; calibrate and apply verify
+    them. The gate parquet's footer metadata pins model sha1 + thresholds
+    sha1 + embedding fingerprint; apply's resume skips ONLY on a full match
+    (row count alone never suffices), and apply refuses when row_key is
+    null or non-unique.
+
+# ---------------------------------------------------------------------------
+# Primary corpus cut
+# ---------------------------------------------------------------------------
+primary_corpus_cut:
+  name: analysis_corpus_v2
+  definition: >
+    All v2 manifest rows with gate_exclude == False in
+    content_gate/content_gate.parquet (joined by image_uid). No further
+    content filtering; nuisance handling stays with s11b (badge, never
+    delete).
+  manifest: TODO(curation)       # pin the exact manifest path + row count
+  n_total_rows: TODO(curation)
+  n_expected_excluded: TODO(curation)   # record AFTER apply, before any
+                                        # downstream result is read
+  thresholds_file_sha1: TODO(curation)  # sha1 of gate_thresholds.json at
+                                        # registration
+
+# ---------------------------------------------------------------------------
+# Sensitivity cuts (all reported alongside the primary; none replaces it)
+# ---------------------------------------------------------------------------
+sensitivity_cuts:
+  - name: no_gate
+    definition: the full corpus, gate ignored (upper bracket)
+  - name: strict_gate
+    definition: >
+      thresholds recalibrated at precision bar 0.995 (fewer, surer
+      exclusions; brackets threshold sensitivity)
+    precision_bar: 0.995
+  - name: landscape_score_q10
+    definition: >
+      additionally drop the bottom decile of landscape_score (lower
+      bracket: does any finding depend on low-scoring rows?)
+    quantile: 0.10               # TODO(curation): confirm decile choice
+  - name: street_only
+    definition: >
+      mapillary-source rows only (flickr/commons removed entirely) —
+      separates the gate question from the new-source question
+  # TODO(curation): add a per-source-recalibrated cut if per-source probe
+  # precision turns out heterogeneous (decide from the calibration report,
+  # BEFORE looking at downstream results).
+
+# ---------------------------------------------------------------------------
+# Probe-set provenance (the human-curation contract)
+# ---------------------------------------------------------------------------
+probe_set_provenance:
+  policy: >
+    Probe labels are HUMAN-verified and montage-documented. The tool only
+    assists: build-probes mines candidates (per-source stratified random
+    pool + optional cosine-prototype mining from seed_gids.json) and renders
+    montage PNGs; a human fills the label column of curation_sheet.csv from
+    the montages. No label is ever produced by the classifier being trained
+    (no self-labeling / no pseudo-labels). Montage PNGs are retained as the
+    audit record of every labeling decision.
+  curator: TODO(curation)
+  curation_dates: TODO(curation)
+  montage_files: TODO(curation)          # list the reviewed PNGs
+  curation_sheet_sha1: TODO(curation)    # sha1 of the filled sheet at fit
+  seed_gids_provenance: TODO(curation)   # where each mining seed came from
+  counts_per_class: TODO(curation)       # filled from the fit log
+  per_source_composition: TODO(curation) # curated rows by source per class
+  known_gaps: TODO(curation)             # e.g. classes thin in some source
+  guard_sets: >
+    TODO(curation): name the genuine-but-extreme landscape guard sets
+    (dark forest, whiteout, tunnel interior, night) that MUST be labeled
+    landscape_scene in the probe set so the precision bar protects them —
+    same philosophy as the QC instrument's dark-forest guard.
+
+# ---------------------------------------------------------------------------
+# Calibration caveats (stated up front)
+# ---------------------------------------------------------------------------
+caveats:
+  deployment_prior: >
+    The 0.98 precision is measured on the curated held-out mix, whose class
+    balance is NOT the deployment prior (probes over-sample non-landscape).
+    Deployment precision on the excluded set is therefore audited post-hoc:
+    TODO(curation) — pin the audit protocol (montage of N random excluded
+    rows per reason class, human-verified, precision reported per class)
+    and its sample size BEFORE apply runs.
+  posthoc_audit_n_per_class: TODO(curation)   # e.g. 200
+  source_shift: >
+    flickr/commons imagery is distributionally unlike street capture; the
+    probe set must contain curated rows from every source (the stratified
+    miner enforces candidate coverage; the curation must not skip them).

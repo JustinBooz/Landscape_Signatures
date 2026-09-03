@@ -80,6 +80,10 @@ def _dedup_keep_mask(tag, k_file, tol, chunk=500_000):
 
     nbr = np.load(config.knn_neighbors_path_tag(tag, k_file), mmap_mode="r")
     sims = np.load(config.knn_distances_path_tag(tag, k_file), mmap_mode="r")
+    if nbr.shape != sims.shape:
+        raise RuntimeError(
+            f"[s07j] neighbors {nbr.shape} != distances {sims.shape} for "
+            f"(tag={tag}, k={k_file}) — mismatched/stale s04 artifacts.")
     n, K = sims.shape
     rows_l, cols_l = [], []
     for s in range(0, n, chunk):
@@ -128,6 +132,14 @@ def _stream_neighbor_stats(tag, k_file, tols, lb_ks, chunk=500_000, keep=None):
         raise ValueError(f"max LB k={kmax} needs k_file > {kmax} (have {K})")
     nbr = (np.load(config.knn_neighbors_path_tag(tag, k_file), mmap_mode="r")
            if keep is not None else None)
+    if nbr is not None and nbr.shape != sims.shape:
+        raise RuntimeError(
+            f"[s07j] neighbors {nbr.shape} != distances {sims.shape} for "
+            f"(tag={tag}, k={k_file}) — mismatched/stale s04 artifacts.")
+    if keep is not None and keep.shape[0] != n:
+        raise RuntimeError(
+            f"[s07j] keep mask length {keep.shape[0]} != rows {n} — the dedup "
+            f"mask was built from different s04 artifacts.")
 
     r1r2 = {t: (np.full(n, np.inf, np.float32), np.full(n, np.inf, np.float32))
             for t in tols}

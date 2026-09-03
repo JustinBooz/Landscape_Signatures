@@ -1,0 +1,68 @@
+{
+  "config": {
+    "ckpt": "bidirectional_model/checkpoints/phase5_arch/best_val_nll.pt",
+    "n_ref": 200000,
+    "n_query": 5000,
+    "n_prior": 30000,
+    "k": 50,
+    "bandwidth_m": 5000.0,
+    "knn_temperature": 0.05,
+    "space": "joint",
+    "val_fraction": 0.02,
+    "split": "spatial_block",
+    "split_block_m": 2000.0,
+    "split_buffer_m": 1000.0,
+    "exclude_radius_m": 0.0,
+    "prior_floor_eps": 0.05,
+    "seed": 0,
+    "device": "cuda",
+    "q_chunk": 512,
+    "labes_indicators": 12,
+    "out": "bidirectional_model/eval/field_report_joint_phase5"
+  },
+  "n_rows": 7215142,
+  "n_ref": 200000,
+  "n_query": 5000,
+  "spaces": {
+    "joint": {
+      "headline_conditional_minus_prior": {
+        "mean_gain_nats": 1.9138409893301882,
+        "mean_gain_bits": 2.76108890435669,
+        "median_gain_nats": 2.3465743547292295,
+        "frac_queries_positive_gain": 0.8304,
+        "gain_quantiles_nats": {
+          "p05": -2.9782793265943805,
+          "p25": 0.9506396736564717,
+          "p75": 3.4200859057764434,
+          "p95": 4.700174034799617
+        },
+        "frac_top1_neighbor_beyond_20km": 0.5716,
+        "mean_cond_logp": -22.715857626316172,
+        "mean_prior_logp": -24.629697799682617,
+        "bandwidth_m": 5000.0,
+        "exclude_radius_m": 0.0,
+        "prior_floor_eps": 0.05,
+        "n_queries_scored": 5000,
+        "n_queries_dropped_all_neighbors_excluded": 0
+      },
+      "spatial_neighbor_preservation": {
+        "median_neighbor_dist_m": 26058.722300489815,
+        "median_random_dist_m": 114851.50378650478,
+        "ratio_neighbor_over_random": 0.22689056252088668
+      },
+      "cluster_alignment": {
+        "neighbor_cluster_agreement": 0.8436,
+        "random_cluster_agreement": 0.0346,
+        "lift": 24.38150289017341
+      },
+      "labes_alignment": {
+        "available": true,
+        "n_indicators": 12,
+        "neighbor_mean_abs_delta_z": 0.3442323621986681,
+        "random_mean_abs_delta_z": 0.5542050110683229,
+        "ratio_neighbor_over_random": 0.6211282022425287
+      }
+    }
+  },
+  "elapsed_s": 8.9
+}

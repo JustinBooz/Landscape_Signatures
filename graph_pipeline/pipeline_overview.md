@@ -4,9 +4,10 @@ This document defines the technical architecture and current status of the 14-st
 
 > **⚠️ Status (2026-06-04) — this is an early 7B-only architecture sketch; several flags below are
 > historical and out of date.** The **live run status** lives in `../overview.md` and
-> `../pipeline_run_summary_1.md`. As of 2026-06-04 the **canonical raw-graph clustering is COMPLETE
-> for both backbones** — `native4096` (7B, zero DR) and `native1280` (ViT-H/16+) — each yielding
-> ~100–120 seed-stable communities at the reference config (k=100, snn_jaccard, res=1.0); steps
+> `../pipeline_run_summary_1.md`. The **canonical raw-graph clustering is COMPLETE
+> for all three backbones** — `native4096` (7B, zero DR), `native1280` (ViT-H/16+) and `native1664`
+> (V-JEPA 2.1, a different model family) — each yielding ~100–120 seed-stable communities at the
+> reference config (k=100, snn_jaccard, res=1.0; **116 / 103 / 113**); steps
 > 04–14 and the LABES sidecar (now **36** indicators) have all run. The canonical pathway clusters
 > the raw space directly, bypassing the PCA tiers.
 
@@ -38,11 +39,11 @@ This document defines the technical architecture and current status of the 14-st
     *   **Status**: All $k$ values ($k=50, 100, 200$) successfully computed and saved as `.npy` files.
 *   **Step 05: Graph Construction (`s05_graph.py`)** [COMPLETE]
     *   Generates shared-nearest-neighbor (SNN) sparse adjacency matrices.
-    *   **Status**: Built for both backbones at all $k$ (the earlier SNN-assembly memory crash was resolved by chunked directed-CSR construction, the connected-components bypass, and skipping setdiag/eliminate_zeros on huge graphs). native4096 k=200 = 2.3B edges; native1280 k=200 = 2.36B edges.
+    *   **Status**: Built for all three backbones at all $k$ (the earlier SNN-assembly memory crash was resolved by chunked directed-CSR construction, the connected-components bypass, and skipping setdiag/eliminate_zeros on huge graphs). native4096 k=200 = 2.3B edges; native1280 k=200 = 2.36B edges.
 
 ### Phase 3: Community Detection & Stability
 *   **Step 06: Leiden Community Detection (`leiden_parallel.py`)** [COMPLETE]
-    *   Fractional grid of 13 Leiden runs (res 0.25 to 4.0); GPU cuGraph with a spawn-not-fork + bounded-join worker model (CPU igraph/leidenalg fallback). 13/13 runs done for both backbones.
+    *   Fractional grid of 13 Leiden runs (res 0.25 to 4.0); GPU cuGraph with a spawn-not-fork + bounded-join worker model (CPU igraph/leidenalg fallback). 13/13 runs done for all three backbones (116 / 103 / 113 communities at the reference config).
 *   **Step 07: Cluster Stability Diagnostics (`s07_stability.py`)**
 *   **Step 08: Medoid Extraction (`s08_medoids.py`)**
 
@@ -77,5 +78,5 @@ The pipeline now includes a fully spec-driven enrichment system for socio-enviro
 *(The original kNN / external-validation items here are DONE — see the status banner. Current
 priorities, per `../pipeline_run_summary_1.md`:)*
 1.  **native1280 rigor tail**: `s09 → s09c → s11b → s12b → s07i → s07g → s07h → s07e → s07f → s11c → s14`.
-2.  **Joint cross-backbone synthesis**: `s07e`/`s07f` benchmark + `s14` candidate-signature master parquets across both backbones (the headline model-invariant-signature evidence), plus spatial/geodata gate calibration from the `s13` nulls. **All cross-variant joins MUST go through `outputs/cross_variant_alignment.parquet` (`CROSS_VARIANT_ALIGNMENT` env) — positional image_id is scrambled across variants (F8, 2026-06-05; corrected cross-backbone AMI 0.68 vs the scrambled 0.05; meta/sidecars repaired by `repair_meta_alignment.py`). Geometry-level concordance: `s07l_geometry_concordance.py`.**
+2.  **Joint cross-backbone synthesis**: `s07e`/`s07f` benchmark + `s14` candidate-signature master parquets across all three backbones (the headline model-invariant-signature evidence), plus spatial/geodata gate calibration from the `s13` nulls. **All cross-variant joins MUST go through `outputs/cross_variant_alignment.parquet` (`CROSS_VARIANT_ALIGNMENT` env) — positional image_id is scrambled across variants (F8, 2026-06-05; corrected cross-backbone AMI 0.68 vs the scrambled 0.05; meta/sidecars repaired by `repair_meta_alignment.py`). Geometry-level concordance: `s07l_geometry_concordance.py`.**
 3.  **Embedding-Space Structure Experiment**: adaptive/nested intrinsic-dimensionality probe (see `../embedding_structure_experiment.md`).

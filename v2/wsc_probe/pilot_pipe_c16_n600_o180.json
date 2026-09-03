@@ -1,0 +1,61 @@
+{
+  "n_requested": 600,
+  "offset": 180,
+  "mode": "pipelined",
+  "concurrency_start": 16,
+  "concurrency_end": 16,
+  "graph_rate_cap_req_s": 2.0,
+  "wall_s_total": 19.95,
+  "wall_s_metadata": NaN,
+  "wall_s_download": NaN,
+  "progress_marks_s_at_100s": [
+    [
+      4.29,
+      100
+    ],
+    [
+      7.31,
+      200
+    ],
+    [
+      10.7,
+      300
+    ],
+    [
+      13.76,
+      400
+    ],
+    [
+      16.74,
+      500
+    ],
+    [
+      19.89,
+      600
+    ]
+  ],
+  "graph_requests": 12,
+  "graph_batch_fallbacks": 0,
+  "graph_429": 0,
+  "graph_5xx": 0,
+  "meta_ok": 600,
+  "meta_missing_url": 0,
+  "dl_ok": 600,
+  "dl_fail": 0,
+  "dl_429": 0,
+  "dl_5xx": 0,
+  "camera_type": {
+    "perspective": 545,
+    "<null>": 36,
+    "fisheye": 19
+  },
+  "aimd_decreases": 0,
+  "bytes_median": 83998,
+  "bytes_mean": 92149,
+  "bytes_p10": 52483,
+  "bytes_p90": 145049,
+  "bytes_total": 55289491,
+  "frames_per_s_download_only": null,
+  "frames_per_s_end_to_end": 30.081,
+  "MB_per_s_end_to_end": 2.77
+}

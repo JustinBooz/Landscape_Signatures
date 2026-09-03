@@ -1,0 +1,18 @@
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/field3d.html
+  Cache-Control: no-cache
+/data/remote_config.json
+  Cache-Control: no-cache
+/data/*.json
+  Cache-Control: no-cache
+/data/*.txt
+  Cache-Control: no-cache
+/data/*
+  Cache-Control: public, max-age=86400
+/*.js
+  Cache-Control: public, max-age=604800
+/*.css
+  Cache-Control: public, max-age=604800

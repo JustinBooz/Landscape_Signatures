@@ -87,7 +87,8 @@ def test_overlap_sweep_scoring_monotone_logic():
     rows = sv.checks_overlap_sweep(meas)
     by = {r["check"]: r for r in rows}
     assert by["sweep_leiden_ari_decreases_with_overlap"]["status"] == "PASS"
-    assert by["sweep_softmix_ambiguity_increases_with_overlap"]["status"] == "PASS"
+    # one-directional semantics (battery amendment): low separated baseline + material rise
+    assert by["sweep_softmix_ambiguity_rises_off_separated_baseline"]["status"] == "PASS"
     assert by["sweep_h0_separates_extremes"]["status"] == "PASS"
     assert "0.3" in by["sweep_verdict_flip_point"]["measured"]
     # a non-monotone ARI series must FAIL
@@ -97,6 +98,20 @@ def test_overlap_sweep_scoring_monotone_logic():
     rows_bad = sv.checks_overlap_sweep(bad)
     by_bad = {r["check"]: r for r in rows_bad}
     assert by_bad["sweep_leiden_ari_decreases_with_overlap"]["status"] == "FAIL"
+    # merged-end FALL must still PASS under the one-directional semantics (the exact s55->s80
+    # fall the battery amendment tolerates — distinguishes the new check from the old monotone one)
+    fall = [dict(m) for m in meas]
+    fall[1]["softmix_ambiguity"] = 0.53
+    fall[2]["softmix_ambiguity"] = 0.44
+    by_fall = {r["check"]: r for r in sv.checks_overlap_sweep(fall)}
+    assert by_fall["sweep_softmix_ambiguity_rises_off_separated_baseline"]["status"] == "PASS"
+    # a high separated baseline must FAIL (exercises the check's FAIL branch)
+    hi = [dict(m) for m in meas]
+    hi[0]["softmix_ambiguity"] = 0.40
+    hi[1]["softmix_ambiguity"] = 0.55
+    hi[2]["softmix_ambiguity"] = 0.60
+    by_hi = {r["check"]: r for r in sv.checks_overlap_sweep(hi)}
+    assert by_hi["sweep_softmix_ambiguity_rises_off_separated_baseline"]["status"] == "FAIL"
 
 
 def test_write_dataset_contract(tmp_path, monkeypatch):

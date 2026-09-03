@@ -3,6 +3,30 @@ Graph-Based Embedding Analysis Pipeline — Shared Configuration
 ===============================================================
 Central configuration for all pipeline steps. Import this module
 from any step script to get paths, parameters, and logging setup.
+
+v2 GENERATION MECHANICS (2026-07-16, WSF_READINESS WP2)
+-------------------------------------------------------
+* REDUCTION_TAG guard (B2): under a `*_v2` variant `active_reduction_tag()`
+  RAISES when env REDUCTION_TAG is unset instead of silently defaulting to the
+  demoted pca{selected} baseline. Every v2 invocation (drivers included) must
+  export REDUCTION_TAG=native{EMBEDDING_DIM} explicitly.
+* Per-MILESTONE output isolation (B3): env V2_MILESTONE=M1|M2|M3 suffixes the
+  variant OUTPUT_DIR (outputs_v2_7b -> outputs_v2_7b_M1, ...). The v2 campaign
+  runs an M1 -> M2 -> M3 ladder where M2 swaps the fov72 embeddings at the SAME
+  N, same tag, same filenames — every existence-based checkpoint in s05–s10 and
+  the rigor/WS1 families would silently reuse M1 state, and merge-by-key files
+  (graph_stats.csv, cluster_labels_leiden.parquet) would mix milestones in one
+  file. Milestone dirs make cross-milestone reuse structurally impossible.
+  Unset = the plain per-variant dir; setting it for a non-v2 variant raises.
+  all_variant_output_dirs() applies the same suffix, so cross-backbone analyses
+  under a milestone only ever see same-milestone peers.
+* v2 nuisance registration (B17): NUISANCE_FIELDS gains camera_type /
+  crop_version / license / fov_binned under `*_v2` (see the block below; the
+  fov->fov_binned recipe is pinned here via FOV_BIN_EDGES/bin_fov()).
+* LOC_STREET_SOURCES includes the v2 expansion source (B14) so s11c never
+  collapses the ~6.6M pano_id-less expansion frames into one "location".
+* PRUNE_ALWAYS is True for `*_v2` (pre-registered uniform Jaccard>=0.08 prune
+  across every k — see the graph-parameters block; v1 keeps legacy behavior).
 """
 
 import os
@@ -16,6 +40,7 @@ import logging
 # original paths/dims EXACTLY, so existing artifacts and any in-flight run are
 # untouched. "vith16plus" routes to a separate output dir and dim.
 VARIANT = os.environ.get("LANDSCAPE_VARIANT", "7b")
+
 
 _VARIANT_CONFIG = {
     "7b": {
@@ -43,6 +68,83 @@ _VARIANT_CONFIG = {
         "out_subdir": "outputs_vjepa2",
         "embedding_dim": 1664,
     },
+    # ----- Dataset-v2 rebuild variant space (see v2/PROGRAM_SPEC.md) ---------
+    # The v2 variants isolate the Dataset-v2 rebuild (corrected crops, fresh
+    # 3-backbone re-extraction) from the canonical v1 artifacts. The v2 trio is
+    # 7b_v2 | aim_v2 | vjepa2_v2 — three DIFFERENT SSL paradigms (D17). 7b_v2
+    # and vjepa2_v2 mirror their v1 base variant exactly except for the OUTPUT
+    # dir and the .pt input dir; aim_v2 is v2-only (it has no v1 counterpart,
+    # and vith16plus has no v2 counterpart — see the aim_v2 block below).
+    # The pt_dirs are the Phase-3 extractor OUTPUT dirs (fresh per-variant .pt
+    # sets over the corrected + expansion tars); they do not exist yet — Phase 3
+    # creates and pins them (v2/REVISION_PLAN.md Phase 3). NOTE: v2 manifests
+    # are built by build_corrected_manifest.py, NOT s01 (audit V2-28).
+    # Canonical variants ("7b"/"vith16plus"/"vjepa2") must NEVER be pointed at
+    # v2 data, and v2 variants must never write into the canonical output dirs.
+    # SINGLE-GENERATION (review C16): the *_v2 variants live in the v2 row space
+    # only. ALL cross-variant machinery is generation-scoped — the F8 alignment
+    # map (cross_variant_alignment.parquet, built by
+    # scripts/one_off/build_cross_variant_rowmap.py) maps between the v1 corpora
+    # ONLY and must never be applied to *_v2 rows; cross-variant analysis among
+    # the v2 backbones requires its OWN v2 rowmap built over the v2 manifests
+    # (none exists yet). all_variant_output_dirs() below enforces the same
+    # scoping (a *_v2 run sees only v2 output dirs). Never mix v1 and v2
+    # variants in one cross-backbone analysis.
+    "7b_v2": {
+        "pt_dir": "/home/jubooz/landscape_signatures/training_data_v2_7b",
+        "out_subdir": "outputs_v2_7b",
+        "embedding_dim": 4096,
+    },
+    # AIM-7B (apple/aim-7B, AIMv1) — the v2 THIRD BACKBONE, REPLACING
+    # vith16plus (user decision 2026-07-15: v2/DECISIONS_2026-07-15.md D17,
+    # which reverses D10; amendment v2/PREREG_AMENDMENTS.md #3). The v1
+    # "vith16plus" variant above is UNTOUCHED — v1 canonical artifacts keep
+    # working; there is simply no vith16plus_v2.
+    #
+    # Why: AIM is autoregressive PURE-PIXEL SSL (causal ViT predicting
+    # raster-order normalized patch pixels) — a THIRD distinct paradigm next
+    # to DINOv3 self-distillation (7b_v2) and V-JEPA2 masked-latent
+    # prediction (vjepa2_v2). Representation-generality across three SSL
+    # objectives is a far stronger claim than across two DINOv3 sizes + JEPA;
+    # vith16plus was only a within-DINOv3-family scale control.
+    #
+    # REGISTERED EXTRACTION PROTOCOL (pinned by the user; do not vary):
+    #   * Framing is IDENTICAL across backbones — the same corrected 518
+    #     crop. Only the model's input resize differs: AIM runs at its
+    #     NATIVE 224px (patch-14 -> 256 tokens), NOT the 518 crop. AIM was
+    #     trained/benchmarked at 224 (84.0% frozen attentive probe), and
+    #     interpolating positional embeddings to 518 on a CAUSAL model is
+    #     off-distribution. Precedent: vjepa2 already runs at its native
+    #     384px, not 518.
+    #   * Readout = patch-token MEAN-POOL (AIM has NO CLS token), then
+    #     L2-norm. Pooling is fixed for the whole study.
+    #   * Tag = native<width>, width read from the loaded checkpoint.
+    #
+    # embedding_dim: PINNED 2026-07-15 = 4096, READ FROM THE LOADED CHECKPOINT
+    # by the aim-setup lane (never from memory or a paper table, per
+    # v2/PEER_BACKBONE.md): the width is
+    # preprocessor.patchifier.proj.weight.shape[0] of
+    # aim_7b_5bimgs_attnprobe_backbone.pth. Forensic record:
+    # v2/aim_lane/aim_contract_report.json ("ckpt_trunk_width": 4096; patch 14,
+    # 32 blocks, 6,445,404,160 params, no CLS token, 256 tokens @224).
+    #
+    # TAG COLLISION IS NOW ACTUAL, NOT HYPOTHETICAL: 4096 == 7b's width, so
+    # AIM's registered "native<width>" tag is the SAME STRING as DINOv3-7B's
+    # ("native4096") while the SPACES are unrelated (autoregressive-pixel @224
+    # vs self-distillation @518). It never collides on disk — tags are scoped
+    # by variant OUTPUT_DIR (aim_v2 -> outputs_v2_aim) — only in cross-backbone
+    # REPORTS. Disambiguate by VARIANT, never by tag: write
+    # "aim_v2/native4096" vs "7b_v2/native4096" in any cross-backbone table.
+    "aim_v2": {
+        "pt_dir": "/home/jubooz/landscape_signatures/training_data_v2_aim",
+        "out_subdir": "outputs_v2_aim",
+        "embedding_dim": 4096,  # verified from the checkpoint 2026-07-15; NOT from a paper
+    },
+    "vjepa2_v2": {
+        "pt_dir": "/home/jubooz/landscape_signatures/training_data_v2_vjepa2",
+        "out_subdir": "outputs_v2_vjepa2",
+        "embedding_dim": 1664,
+    },
     # Synthetic known-answer validation (synthetic_validation.py): datasets with
     # known K / intrinsic dim / topology are run through the REAL steps to verify
     # the machinery. The harness writes the normed memmap + manifest directly
@@ -58,6 +160,19 @@ if VARIANT not in _VARIANT_CONFIG:
     raise ValueError(
         f"Unknown LANDSCAPE_VARIANT={VARIANT!r}; expected one of {list(_VARIANT_CONFIG)}")
 _VC = _VARIANT_CONFIG[VARIANT]
+if _VC.get("embedding_dim") is None:
+    # A variant whose trunk width is still PENDING. Refuse to run rather than
+    # guess: EMBEDDING_DIM sets the s02 memmap shape, and a wrong width there
+    # reinterprets every row without raising anything (the silent-corruption
+    # class this project has been bitten by — see results_1_audit.md F8).
+    # (No variant is pending today — aim_v2, the last one, was pinned to the
+    # checkpoint-verified 4096 on 2026-07-15. This guard stands for the next.)
+    raise ValueError(
+        f"LANDSCAPE_VARIANT={VARIANT!r} has no pinned embedding_dim (PLACEHOLDER). "
+        f"This backbone's trunk width must be READ FROM THE LOADED CHECKPOINT by its "
+        f"setup lane and then pinned as a LITERAL in graph_pipeline/config.py — never "
+        f"taken from memory, a paper table, or an env var (an env-overridable width "
+        f"reintroduces exactly the silent-corruption risk this guard exists to stop).")
 
 # ---------------------------------------------------------------------------
 # Paths
@@ -65,6 +180,38 @@ _VC = _VARIANT_CONFIG[VARIANT]
 PT_DIR = _VC["pt_dir"]
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 OUTPUT_DIR = os.path.join(BASE_DIR, _VC["out_subdir"])
+
+# --- Per-MILESTONE output isolation (v2 M-ladder; WSF_READINESS B3) ----------
+# See the module docstring. V2_MILESTONE=M1|M2|M3 suffixes OUTPUT_DIR so the
+# fov90->fov72 swap (same N, same tag, same filenames) can never silently reuse
+# a previous milestone's checkpoints or mix milestones inside merge-by-key
+# files. FAIL-LOUD contract: any misuse raises at import.
+V2_MILESTONE = os.environ.get("V2_MILESTONE", "").strip()
+if V2_MILESTONE:
+    if not VARIANT.endswith("_v2"):
+        raise ValueError(
+            f"V2_MILESTONE={V2_MILESTONE!r} is set but LANDSCAPE_VARIANT={VARIANT!r} "
+            f"is not a *_v2 variant. The milestone ladder (M1/M2/M3) exists only for "
+            f"the v2 generation — unset V2_MILESTONE or select a v2 variant. Refusing "
+            f"to suffix a canonical v1 output dir.")
+    if V2_MILESTONE not in ("M1", "M2", "M3"):
+        raise ValueError(
+            f"V2_MILESTONE={V2_MILESTONE!r} invalid; expected M1, M2 or M3 "
+            f"(the registered milestone ladder — v2/STAGING.md).")
+    # M1 is CANONICAL-UNSUFFIXED (the orchestrator's convention): V2_MILESTONE=M1
+    # normalizes to the plain outputs_v2_* dir so a manual `V2_MILESTONE=M1` export
+    # and the driver's unsuffixed M1 converge on ONE directory (VERIFY-2 (d)3
+    # footgun: two disjoint "M1" dirs). Only M2/M3 get a suffix.
+    if V2_MILESTONE != "M1":
+        OUTPUT_DIR = f"{OUTPUT_DIR}_{V2_MILESTONE}"
+
+def milestone_suffix() -> str:
+    """The OUTPUT_DIR milestone suffix in effect ('' for v1, unset, or M1;
+    '_M2'/'_M3' otherwise). Consumers that build variant dirs OUTSIDE config
+    (interp_common, the rowmap builder) MUST append this to every v2 out_subdir
+    so cross-variant reads/writes stay milestone-scoped (VERIFY-2 (d)1/(d)2)."""
+    return "" if V2_MILESTONE in ("", "M1") else f"_{V2_MILESTONE}"
+
 REPORTS_DIR = os.path.join(OUTPUT_DIR, "reports")
 
 # Ensure output dirs exist
@@ -82,6 +229,12 @@ EMBEDDING_DTYPE_COMPUTE = "float32"   # for PCA/FAISS/indexing
 # PCA parameters
 # ---------------------------------------------------------------------------
 PCA_DIMS = [128, 256, 512]
+# v2 trim (2026-07-16): the DR-baseline question ("no DR promoted; native is
+# canonical") was settled in v1 and is NOT re-litigated on v2 — only the pca256
+# anchor is needed (s07l within-model ceilings, s07f benchmark, criteria yaml).
+# Fitting 128/512 at 13.8M x 3 variants is pure cost with no consumer.
+if VARIANT.endswith("_v2"):
+    PCA_DIMS = [256]
 PCA_BATCH_SIZE = 40_000
 PCA_DEFAULT_DIM = 256                 # default unless 128 proves sufficient
 PCA_NEIGHBOR_SAMPLE_SIZE = 100_000    # number of QUERY points for preservation
@@ -111,11 +264,39 @@ GRAPH_DEFAULT_TYPE = "snn_jaccard"
 # both hardcoded 0.08 and only pruned graphs above PRUNE_EDGE_THRESHOLD, which
 # left k=50/100 unpruned while k=200 was pruned (confounding the k-stability
 # comparison). PRUNE_ALWAYS=True prunes every graph at the same threshold for a
-# methodologically consistent comparison across k; the default preserves the old
-# memory-driven behavior. Whichever is used is logged per run for provenance.
+# methodologically consistent comparison across k. v2: PRE-REGISTERED
+# PRUNE_ALWAYS=True (WSF_READINESS §2 core; amendment draft in
+# v2/PREREG_AMENDMENTS_DRAFTS.md) — at N2≈13.8M the reference k=100 graph
+# crosses PRUNE_EDGE_THRESHOLD while k=50 does not, so the legacy memory-driven
+# rule would prune the REFERENCE clustering and confound the k axis. v1
+# variants keep the legacy default (False) so existing results are unaffected.
+# Whichever is used is logged per run for provenance.
 PRUNE_JACCARD_MIN = 0.08
 PRUNE_EDGE_THRESHOLD = 800_000_000    # prune graphs above this many upper-tri edges
-PRUNE_ALWAYS = False                  # set True to prune ALL graphs consistently
+PRUNE_ALWAYS = VARIANT.endswith("_v2")  # v2: uniform prune (registered); v1: legacy
+
+# --- GPU Leiden VRAM guard (2026-07-17, ~17M-row scale audit) -------------
+# The cuGraph path's device peak is ~28-36 B per post-prune undirected edge:
+# the cuDF edge frame (src i32 + dst i32 + weight f32 = 12 B/edge) is alive
+# CONCURRENTLY with the renumbered internal graph (~16-24 B/edge working set)
+# during from_cudf_edgelist. Empirical anchor: v1 7.2M x k=100 native4096
+# (580M edges, unpruned) ran fine on the 32 GB card (peak <= ~21 GB). At
+# N~17M x k=200 the Jaccard>=0.08-pruned graph is ~1.32B edges => 37-47 GB
+# peak => guaranteed rmm managed-memory oversubscription (the documented
+# cuGraph worker-wedge mode). Guard, GPU path ONLY (CPU/igraph is host-RAM
+# bound and unaffected):
+#   1. if the post-prune upper-tri edge count exceeds GPU_LEIDEN_MAX_EDGES,
+#      raise the Jaccard floor to GPU_PRUNE_JACCARD_ESCALATED (logged loudly
+#      + recorded in the run's .meta.json as prune_jaccard_escalated);
+#   2. if STILL above budget, fall back gracefully to the CPU igraph path
+#      for that graph (standard prune rule, no escalated floor on CPU).
+# 900M edges ~= 25-32 GB peak at 28-36 B/edge — the most the 32 GB card can
+# take without UVM thrash. Both knobs are env-overridable for smaller cards.
+# Defaults are calibrated so NO v1-scale graph (max 580M post-prune edges at
+# 7.2M rows) ever triggers the guard -> v1 GPU behavior is byte-identical.
+GPU_LEIDEN_MAX_EDGES = int(os.environ.get("GPU_LEIDEN_MAX_EDGES", 900_000_000))
+GPU_PRUNE_JACCARD_ESCALATED = float(
+    os.environ.get("GPU_PRUNE_JACCARD_ESCALATED", 0.12))
 
 # ---------------------------------------------------------------------------
 # Leiden parameters
@@ -296,9 +477,26 @@ def active_reduction_tag():
     Controlled by env REDUCTION_TAG (e.g. 'umap64', 'pacmap128', 'native1280').
     When unset, defaults to f"pca{selected_pca_dim}" so legacy PCA runs behave
     EXACTLY as before.
+
+    v2 GUARD (WSF_READINESS B2): under a `*_v2` variant an unset REDUCTION_TAG
+    RAISES instead of defaulting — a driver that forgets the export would
+    otherwise run the ENTIRE canonical s04->s10 grid on the demoted pca256
+    baseline, silently. NOTE this fires at import time in modules that compute
+    the tag at module level (leiden_parallel.ACTIVE_TAG) — that early, loud
+    failure is intended.
     """
     t = os.environ.get("REDUCTION_TAG")
-    return t if t else f"pca{get_selected_pca_dim()}"
+    if t:
+        return t
+    if VARIANT.endswith("_v2"):
+        raise RuntimeError(
+            f"REDUCTION_TAG is unset under LANDSCAPE_VARIANT={VARIANT!r}. The v2 "
+            f"canonical grid clusters the RAW native tag; a silent default would "
+            f"run everything on the demoted PCA baseline (WSF_READINESS B2). "
+            f"Export REDUCTION_TAG=native{EMBEDDING_DIM} explicitly on EVERY v2 "
+            f"invocation (drivers included — the s09 GPU-MST subprocess inherits "
+            f"the environment).")
+    return f"pca{get_selected_pca_dim()}"
 
 def reference_only():
     """When env REFERENCE_ONLY is truthy, stages restrict to the single reference
@@ -493,8 +691,13 @@ def location_weighted_path():
 # "Location" unit for the frame-vs-location robustness check (s11c): collapse
 # co-located near-duplicate frames. Matches the bidirectional model's burst keys —
 # pano_id for tiled-pano sources, a LOC_GRID_M grid cell for street sequences.
+# v2 (WSF_READINESS B14): the M3 expansion rows (source="mapillary_expansion",
+# emitted by build_corrected_manifest.py) are single street-level frames with NO
+# pano_id — if they took the pano branch, fillna("")+factorize would map ~6.6M
+# rows to ONE location id, destroying location_count/redundancy/coherence. They
+# must always take the grid-cell branch.
 LOC_GRID_M = 50.0
-LOC_STREET_SOURCES = ("mapillary_sequence",)
+LOC_STREET_SOURCES = ("mapillary_sequence", "mapillary_expansion")
 
 
 def get_canonical_config():
@@ -514,6 +717,41 @@ def get_canonical_config():
 # that is really "one camera / one source / UGC" is an artifact, not a signature.
 # s11b scores per-cluster enrichment + AMI(cluster, nuisance) for these.
 NUISANCE_FIELDS = ["source", "source_dataset", "image_type", "is_ugc", "suffix"]
+# v2 registered nuisance additions (WSF_READINESS B17; draft amendment logged in
+# v2/PREREG_AMENDMENTS_DRAFTS.md — s24's factor list is registered): camera_type
+# (fisheye amendment #6), crop_version (D16 {0,2} provenance), license, and fov
+# BINNED to a categorical (`fov_binned`, recipe pinned below) before enrichment.
+# v2-conditional so v1 s11b outputs are byte-identical. Under `*_v2`, s11b must
+# HARD-FAIL on any missing registered column (WP4) — never silently skip.
+V2_EXTRA_NUISANCE_FIELDS = ["camera_type", "crop_version", "license", "fov_binned"]
+if VARIANT.endswith("_v2"):
+    NUISANCE_FIELDS = NUISANCE_FIELDS + V2_EXTRA_NUISANCE_FIELDS
+
+# fov (degrees, continuous manifest column) -> `fov_binned` categorical: the
+# SINGLE pinned recipe for every consumer (s11b nuisance battery, s24 factors,
+# seq-residual clause reporting). Edges bracket the v2 emission modes: apple
+# below-horizon-capped crops (median 38.95deg, mean 45.41, max 66.5 — measured,
+# amendment #8), the fov72 (M2) and fov90 (M1) reprojected variants, and the
+# variable native seq/expansion frames. NaN / out-of-range -> FOV_MISSING_LABEL
+# (the hard-contract "missing" bucket stays index 0 downstream via data.py).
+FOV_BIN_EDGES = (0.0, 45.0, 60.0, 80.0, 100.0, 180.0)
+FOV_BIN_LABELS = ("fov_0_45", "fov_45_60", "fov_60_80", "fov_80_100", "fov_100_180")
+FOV_MISSING_LABEL = "missing"
+
+
+def bin_fov(values):
+    """Vectorized fov(deg) -> fov_binned labels per FOV_BIN_EDGES (right-open
+    bins, last bin closed). NaN / out-of-range -> FOV_MISSING_LABEL. Returns an
+    object ndarray of strings — the pinned recipe; do not re-implement."""
+    import numpy as np
+    v = np.asarray(values, dtype=np.float64)
+    out = np.full(v.shape, FOV_MISSING_LABEL, dtype=object)
+    ok = np.isfinite(v) & (v >= FOV_BIN_EDGES[0]) & (v <= FOV_BIN_EDGES[-1])
+    if ok.any():
+        idx = np.digitize(v[ok], FOV_BIN_EDGES[1:-1], right=False)
+        idx = np.clip(idx, 0, len(FOV_BIN_LABELS) - 1)
+        out[ok] = np.asarray(FOV_BIN_LABELS, dtype=object)[idx]
+    return out
 # Coarse spatial cell (metres) for the spatially-matched null (s13): controls for
 # the spatial autocorrelation of geodata (nearby points trivially share geodata).
 SPATIAL_NULL_CELL_M = 10_000.0
@@ -524,13 +762,27 @@ def all_variant_output_dirs():
     """Return existing per-variant output dirs (7b -> outputs, vith16plus -> ...).
 
     Cross-backbone analyses align labelings by global_index across these dirs.
-    Only dirs that exist on disk are returned.
+    Only dirs that exist on disk are returned. GENERATION-SCOPED: v1 and v2
+    corpora have different row spaces, so a v1 run sees only the canonical
+    dirs and a *_v2 run sees only the v2 dirs — they must never be mixed in
+    one cross-backbone analysis (see v2/PROGRAM_SPEC.md).
     """
-    candidates = {
-        "7b": os.path.join(BASE_DIR, "outputs"),
-        "vith16plus": os.path.join(BASE_DIR, "outputs_vith16plus"),
-        "vjepa2": os.path.join(BASE_DIR, "outputs_vjepa2"),
-    }
+    if VARIANT.endswith("_v2"):
+        # MILESTONE-SCOPED (B3): under V2_MILESTONE the peer dirs carry the same
+        # suffix, so a milestone run can never cross-compare against another
+        # milestone's (same-N, same-tag) outputs.
+        _sfx = f"_{V2_MILESTONE}" if V2_MILESTONE else ""
+        candidates = {
+            "7b_v2": os.path.join(BASE_DIR, f"outputs_v2_7b{_sfx}"),
+            "aim_v2": os.path.join(BASE_DIR, f"outputs_v2_aim{_sfx}"),
+            "vjepa2_v2": os.path.join(BASE_DIR, f"outputs_v2_vjepa2{_sfx}"),
+        }
+    else:
+        candidates = {
+            "7b": os.path.join(BASE_DIR, "outputs"),
+            "vith16plus": os.path.join(BASE_DIR, "outputs_vith16plus"),
+            "vjepa2": os.path.join(BASE_DIR, "outputs_vjepa2"),
+        }
     return {v: d for v, d in candidates.items() if os.path.isdir(d)}
 
 
@@ -554,6 +806,90 @@ def get_selected_pca_dim():
         with open(path, 'r') as f:
             return int(f.read().strip())
     return PCA_DEFAULT_DIM
+
+
+# ---------------------------------------------------------------------------
+# Content fingerprints for checkpoint safety (audit V2-07, decision D16)
+# ---------------------------------------------------------------------------
+def pt_set_fingerprint(pt_input):
+    """STAT-based fingerprint of a step's INPUT file set (audit V2-07 / D16).
+
+    sha1 hex over the sorted list of (basename, size, mtime_ns) of the input
+    files. `pt_input` is either a directory (its *.pt files are globbed) or an
+    iterable of file paths (any files — s03/s04 pass the s02 mmap + its shape
+    sidecar). Fingerprint INPUTS only: merely reading a file never changes its
+    size/mtime, so a normal same-data resume can never trip a mismatch.
+
+    HONEST SEMANTICS (review C14): this is a *stat* fingerprint, NOT a content
+    hash. Relocating/re-copying byte-identical data (plain cp, rsync without
+    -a/-p, cross-volume moves) refreshes mtime and therefore CHANGES the
+    fingerprint — a false "inputs changed" that forces a deliberate rebuild.
+    That conservatism is intended (a spurious rebuild beats a silently-corrupt
+    resume); preserve mtimes (cp -p / rsync -a) when relocating inputs to keep
+    checkpoints valid. Conversely, an mtime-and-size-preserving content swap
+    is NOT detected.
+
+    An EMPTY input set (missing directory, no .pt files, empty path list) is a
+    ValueError (review C15): hashing the empty list yields a "valid"-looking
+    fingerprint, so an unmounted/renamed input volume would be misdiagnosed as
+    "the data changed" with destructive rebuild advice — refuse to compare
+    instead.
+    """
+    import glob as _glob
+    import hashlib
+    if isinstance(pt_input, (str, os.PathLike)):
+        d = str(pt_input)
+        if not os.path.isdir(d):
+            raise ValueError(
+                f"pt_set_fingerprint: {d!r} is not a directory — inputs "
+                f"missing/unmounted/renamed? Refusing to fingerprint an unavailable "
+                f"input set (pass a directory of .pt files or an iterable of paths).")
+        # exclude patch sidecars — they are not shards of the embedding set being
+        # fingerprinted (glob-pollution class, 2026-08-02)
+        paths = [p for p in _glob.glob(os.path.join(d, "*.pt"))
+                 if not p.endswith((".patch16x256.pt", ".patchfull256.pt"))]
+    else:
+        paths = [str(p) for p in pt_input]
+    if not paths:
+        raise ValueError(
+            "pt_set_fingerprint: EMPTY input set (no files resolved) — inputs "
+            "missing/unmounted? Refusing to hash an empty list: comparing it "
+            "against a recorded fingerprint would misreport 'data changed' and "
+            "advise deleting valid artifacts. Mount/restore the input data and "
+            "re-run.")
+    entries = []
+    for p in paths:
+        st = os.stat(p)
+        entries.append((os.path.basename(p), st.st_size, st.st_mtime_ns))
+    entries.sort()
+    h = hashlib.sha1()
+    for name, size, mtime_ns in entries:
+        h.update(f"{name}\t{size}\t{mtime_ns}\n".encode())
+    return h.hexdigest()
+
+
+def check_input_fingerprint(recorded, current, artifact_desc, log=None,
+                            rebuild_hint=""):
+    """Enforce the D16 checkpoint rule: LEGACY (no fingerprint recorded) =
+    warn-and-proceed (v1 artifacts keep working); RECORDED-but-MISMATCHED =
+    raise (the inputs changed under a stale checkpoint — resuming would
+    silently corrupt outputs, audit V2-07)."""
+    emit = log.warning if log is not None else print
+    if not recorded:
+        emit(f"[FINGERPRINT] {artifact_desc}: legacy checkpoint (no input "
+             f"fingerprint recorded) — proceeding; current inputs {current[:12]}")
+        return
+    if recorded != current:
+        raise RuntimeError(
+            f"[FINGERPRINT] {artifact_desc}: recorded input fingerprint "
+            f"{recorded[:12]} != current {current[:12]} — the input file set's "
+            f"stat fingerprint (name/size/mtime) changed since this checkpoint was "
+            f"written: either the data itself changed, or it was relocated/re-copied "
+            f"without preserving mtimes (cp -p / rsync -a). If the data truly changed, "
+            f"resuming would corrupt outputs: delete the stale artifact(s)"
+            f"{' (' + rebuild_hint + ')' if rebuild_hint else ''} and re-run to "
+            f"rebuild. If it was only relocated with identical content, restore the "
+            f"original mtimes (or knowingly rebuild).")
 
 
 # ---------------------------------------------------------------------------

@@ -29,9 +29,11 @@ DR ceilings via self-pairs, e.g. native4096↔pca512 of the SAME backbone):
   * FULL-DATA kNN-overlap (Jaccard@k / recall@k) between the two backbones'
     s04 neighbor lists, translated through the verified cross-variant row map —
     the most direct "same local manifold" test; per-point scores are saved so
-    agreement can be MAPPED geographically. Twin rows (exact-duplicate frames,
-    first-neighbor distance == 0 in either space) are reported separately
-    (s07j convention: twins inflate agreement).
+    agreement can be MAPPED geographically. Twin rows (near-duplicate frames:
+    first non-self neighbor at Euclidean d <= 0.05 in either space — the s07j
+    convention; FIXED 2026-07-16, the previous read treated s04's cosine inner
+    products as distances and flagged nothing) are reported separately
+    (twins inflate agreement).
   * corrected cross-backbone partition AMI/ARI (confident rows only) + the
     LEGACY (scrambled positional-image_id) AMI for the before/after delta, and
     the within-backbone seed-grid AMI as the partition ceiling.
@@ -72,6 +74,34 @@ import config  # noqa: E402
 
 DEFAULT_ALIGNMENT = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "outputs", "cross_variant_alignment.parquet")
+
+# One-directional control backbones (D17 / PREREG_AMENDMENTS #4): geometry/partition
+# agreement WITH these may falsify but may not positively confirm generality.
+ONE_DIRECTIONAL_VARIANTS = ("aim_v2",)
+
+
+def _generation_guards(args):
+    """Refuse cross-generation mistakes LOUDLY (WSF_READINESS s07l major):
+    the CLI defaults are the v1 pair, so under a *_v2 campaign a bare invocation
+    would silently score v1 artifacts; and the v1 rowmap (hub=vith16plus) is
+    FORBIDDEN on v2 rows — v2 pairs need the v2 image_uid rowmap."""
+    a, b = args.variant_a, args.variant_b
+    a_v2, b_v2 = a.endswith("_v2"), b.endswith("_v2")
+    if a_v2 != b_v2:
+        raise SystemExit(
+            f"[s07l] cross-GENERATION pair {a} vs {b} refused — v1 and v2 corpora "
+            f"have different row spaces; never mix them in one analysis.")
+    if config.VARIANT.endswith("_v2") and not (a_v2 and b_v2):
+        raise SystemExit(
+            f"[s07l] active variant {config.VARIANT} is v2 but the pair is "
+            f"{a} vs {b} (the v1 CLI defaults?) — every v2 invocation must pass "
+            f"--variant-a/--variant-b/--tag-a/--tag-b/--alignment explicitly.")
+    if a_v2 and a != b:
+        if os.path.realpath(args.alignment) == os.path.realpath(DEFAULT_ALIGNMENT):
+            raise SystemExit(
+                f"[s07l] the v1 rowmap ({DEFAULT_ALIGNMENT}) is FORBIDDEN on v2 "
+                f"rows. Pass --alignment <outputs_v2_7b/cross_variant_alignment"
+                f".parquet> (build_cross_variant_rowmap_v2.py).")
 
 
 # ---------------------------------------------------------------------------
@@ -359,20 +389,85 @@ def knn_overlap(variant_a, tag_a, variant_b, tag_b, ia, ib, t_a2b, k=100):
     return jac, rec
 
 
-def twin_mask(variant, tag, rows, k=100):
-    """True where the row has an exact-duplicate neighbor (distance 0) — the s07j
-    twin convention. Detects and skips a self column if present."""
+# Twin convention (matches s07j): a "twin" is a first non-self neighbor within
+# Euclidean distance 0.05 on the unit sphere (self + near-duplicates sit below
+# the empty (0.01, 0.5) gap in the 1st-NN distance distribution).
+TWIN_TOL = 0.05
+# Self-column detection on the SIMILARITY scale: cos >= 0.999 <=> d <= ~0.045.
+SELF_SIM_MIN = 0.999
+
+
+def twin_mask(variant, tag, rows, k=100, twin_tol=TWIN_TOL):
+    """True where the row has an exact/near-duplicate neighbor — the s07j twin
+    convention (first non-self neighbor at Euclidean d <= 0.05).
+
+    CORRECTED 2026-07-16 (WSF_READINESS rigor major — live v1 bug): the s04
+    "distances" arrays store COSINE INNER PRODUCTS (FAISS IP on L2-normed rows,
+    descending, col 0 = self at S~1.0), NOT distances. The previous code probed
+    the self column with ``S == 0`` and tested twins with ``S <= 0`` — both
+    impossible on the similarity scale — so twin_fraction read 0.0 in BOTH
+    existing v1 reports and every published "twin-free" kNN-Jaccard mean is an
+    UNMASKED raw mean. Re-run the v1 pairs before quoting twin-free numbers.
+    Now: self = S >= 0.999 (col-0 probe); twin = next column at
+    d = sqrt(max(0, 2-2S)) <= twin_tol."""
     _, pd_ = _knn_paths(variant, tag, k)
     dist = np.load(pd_, mmap_mode="r")
-    probe = np.asarray(dist[:1000, 0])
-    col0_is_self = float((probe == 0).mean()) > 0.99
+    probe = np.asarray(dist[:1000, 0], dtype=np.float64)
+    col0_is_self = float((probe >= SELF_SIM_MIN).mean()) > 0.99
+    if not col0_is_self and float((probe <= 0).mean()) > 0.99:
+        raise RuntimeError(
+            f"[s07l] twin_mask: column 0 of {pd_} reads ~0 — this file appears to "
+            f"store DISTANCES, not the s04 cosine inner products this convention "
+            f"expects. Refusing to guess the scale.")
     col = 1 if col0_is_self else 0
     out = np.empty(len(rows), dtype=bool)
     cs = 2_000_000
     for s in range(0, len(rows), cs):
         e = min(s + cs, len(rows))
-        out[s:e] = np.asarray(dist[rows[s:e], col]) <= 0.0
+        S = np.asarray(dist[rows[s:e], col], dtype=np.float64)
+        d = np.sqrt(np.maximum(0.0, 2.0 - 2.0 * S))
+        out[s:e] = d <= twin_tol
     return out
+
+
+def _twin_mask_selftest():
+    """Known-answer check of the corrected twin_mask (runnable, cheap, CPU):
+    synthetic s04-convention similarity files with planted twins; asserts the
+    planted rows (and only they) are flagged, and that the old ``<= 0`` reading
+    would have flagged nothing (the v1 bug)."""
+    import tempfile
+    rng = np.random.default_rng(0)
+    n, k = 500, 10
+    twin_rows = np.sort(rng.choice(n, 60, replace=False))
+    sims = rng.uniform(0.3, 0.85, size=(n, k)).astype(np.float32)
+    sims.sort(axis=1)
+    sims = sims[:, ::-1]                       # descending per row (s04 convention)
+    sims[:, 0] = 1.0                           # col 0 = self
+    # planted twins: first non-self neighbor at d ~ 0.02 (S ~ 0.9998)
+    sims[twin_rows, 1] = 1.0 - (0.02 ** 2) / 2.0
+    # ensure non-twin rows' first non-self neighbor is clearly beyond tol
+    non_twin = np.setdiff1d(np.arange(n), twin_rows)
+    sims[non_twin, 1] = np.minimum(sims[non_twin, 1], 0.9)
+    global _knn_paths
+    orig_knn_paths = _knn_paths
+    with tempfile.TemporaryDirectory(prefix="s07l_twin_selftest_") as td:
+        np.save(os.path.join(td, f"distances_k{k}_nativeTEST.npy"), sims)
+        np.save(os.path.join(td, f"neighbors_k{k}_nativeTEST.npy"),
+                rng.integers(0, n, size=(n, k)))
+        _knn_paths = lambda v, t, kk: (  # noqa: E731 — scoped swap, restored below
+            os.path.join(td, f"neighbors_k{k}_nativeTEST.npy"),
+            os.path.join(td, f"distances_k{k}_nativeTEST.npy"))
+        try:
+            tw = twin_mask("selftest", "nativeTEST", np.arange(n), k=k)
+        finally:
+            _knn_paths = orig_knn_paths
+        assert tw.sum() == len(twin_rows), (tw.sum(), len(twin_rows))
+        assert bool(np.all(tw[twin_rows])) and not np.any(tw[non_twin])
+        # the v1 bug: on the similarity scale nothing is <= 0
+        assert not np.any(np.asarray(sims[:, 1]) <= 0.0)
+    print(f"[s07l] twin_mask selftest PASS ({len(twin_rows)}/{n} planted twins "
+          f"recovered exactly; old <=0 reading flags 0)")
+    return 0
 
 
 # ---------------------------------------------------------------------------
@@ -421,6 +516,7 @@ def partition_agreement(variant_a, tag_a, variant_b, tag_b, ia, ib, alignment_pa
 # ---------------------------------------------------------------------------
 def run(args):
     t0 = time.time()
+    _generation_guards(args)
     name = f"{args.tag_a}_vs_{args.tag_b}" if args.variant_a == args.variant_b else \
         f"{args.variant_a}-{args.tag_a}_vs_{args.variant_b}-{args.tag_b}"
     out_dir = _variant_dir(args.variant_a)
@@ -429,6 +525,18 @@ def run(args):
            "alignment": args.alignment if args.variant_a != args.variant_b else "identity",
            "k": args.k, "sample": args.sample, "seed": args.seed,
            "started": time.strftime("%F %T")}
+    onedir = sorted({v for v in (args.variant_a, args.variant_b)
+                     if v in ONE_DIRECTIONAL_VARIANTS})
+    if onedir:
+        res["one_directional_control"] = {
+            "variants": onedir,
+            "rule": ("D17/amendment #4: this pair involves a one-directional "
+                     "control backbone — geometry/partition agreement here may "
+                     "FALSIFY (divergence is informative) but may NOT be cited "
+                     "as positive confirmation of representation-generality; the "
+                     "generality claim rests on the peer pair (7B <-> V-JEPA2)."),
+        }
+        print(f"[s07l] NOTE: {onedir} is a one-directional control (falsifier only).")
 
     ia, ib, n_a = aligned_row_indices(args.variant_a, args.variant_b, args.alignment)
     n_b = len(_manifest_iids(args.variant_b)) if args.variant_a != args.variant_b else n_a
@@ -523,7 +631,12 @@ def run(args):
 def _write_md(r, path):
     L = [f"# Geometry concordance: {r['variant_a']}:{r['tag_a']} vs "
          f"{r['variant_b']}:{r['tag_b']}", "",
-         f"Aligned rows: {r['n_aligned']:,} (alignment: {r['alignment']})", "",
+         f"Aligned rows: {r['n_aligned']:,} (alignment: {r['alignment']})", ""]
+    if "one_directional_control" in r:
+        od = r["one_directional_control"]
+        L += [f"> **ONE-DIRECTIONAL CONTROL PAIR** ({', '.join(od['variants'])}): "
+              f"{od['rule']}", ""]
+    L += [
          "| index | value | null |", "|---|---|---|",
          f"| linear CKA (debiased) | {r['cka_linear_debiased']:.4f} | "
          f"{r.get('null_cka_linear_debiased', float('nan')):.4f} |",
@@ -578,4 +691,11 @@ if __name__ == "__main__":
     ap.add_argument("--seed", type=int, default=config.RANDOM_STATE)
     ap.add_argument("--skip-knn", action="store_true")
     ap.add_argument("--skip-partition", action="store_true")
-    run(ap.parse_args())
+    ap.add_argument("--selftest-twin-mask", action="store_true",
+                    help="known-answer check of the corrected twin convention "
+                         "(2026-07-16 fix) on synthetic s04 similarity files; "
+                         "cheap, CPU-only, no pipeline artifacts touched")
+    _args = ap.parse_args()
+    if _args.selftest_twin_mask:
+        sys.exit(_twin_mask_selftest())
+    run(_args)

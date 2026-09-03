@@ -291,13 +291,28 @@ def _verdict_matrix(id_sec, h0_sec, eom, h0_largest_frac):
             "combos": combos}
 
 
+def _gap_axis_input_fp(tag, k):
+    """Stat fingerprint of the modes-readout gap inputs at density scale k
+    (B3/D16): s04 kNN pair + ref Leiden labels + the normed mmap/shape. Guards
+    the bare-existence _manifoldnull_k{k} cache against the M-ladder same-name
+    embedding swap."""
+    paths = [config.knn_neighbors_path_tag(tag, k),
+             config.knn_distances_path_tag(tag, k),
+             config.leiden_labels_path_tag(tag, config.REF_K, config.REF_GRAPH,
+                                           config.REF_RES, config.REF_SEED),
+             config.reduced_embeddings_path(tag), config.reduced_shape_path(tag)]
+    paths = [p for p in paths if os.path.exists(p)]
+    return config.pt_set_fingerprint(paths) if paths else None
+
+
 def _gap_null_axis(tag, compute_ks=()):
     """Gap-family sensitivity axis (norm of the 2026-06-07 V2 certification):
     nulls (sphere / vmf / certified mode-persistence) × density scale
     k ∈ {50, 100, 200}. sphere/vmf are permanent concentration DESCRIPTORS;
     only the modes readout is evidence. Existing reports are read; missing
     k∈compute_ks modes runs are computed via s07g's paired design (B=12) and
-    cached as clusterability_report_manifoldnull_k{k}.json."""
+    cached as clusterability_report_manifoldnull_k{k}.json (cache reuse is
+    fingerprint-verified, B3)."""
     axis = {"by_null": {}, "modes_by_k": {}}
     for nm, fn in (("sphere", "clusterability_report.json"),
                    ("vmf", "clusterability_report_vmfnull.json"),
@@ -319,9 +334,16 @@ def _gap_null_axis(tag, compute_ks=()):
         k = int(k)
         p = os.path.join(config.OUTPUT_DIR,
                          f"clusterability_report_manifoldnull_k{k}.json")
+        cur_fp = _gap_axis_input_fp(tag, k)
         g = None
         if os.path.exists(p):
-            g = (json.load(open(p)) or {}).get("gap_statistic")
+            cached = json.load(open(p)) or {}
+            if cur_fp is not None:
+                config.check_input_fingerprint(
+                    cached.get("input_fingerprint", ""), cur_fp,
+                    f"s07k gap-axis cache {os.path.basename(p)}",
+                    rebuild_hint=f"rm {p}")
+            g = cached.get("gap_statistic")
         if not g:
             print(f"[s07k] gap axis: computing modes readout at k={k} "
                   f"(B=12, full data)...", flush=True)
@@ -331,8 +353,10 @@ def _gap_null_axis(tag, compute_ks=()):
             if g:
                 with open(p, "w") as f:
                     json.dump({"tag": tag, "gap_statistic": g,
+                               "input_fingerprint": cur_fp,
                                "note": "s07k gap-axis cache (modes readout, "
-                                       f"k={k})"}, f, indent=2)
+                                       f"k={k}; input_fingerprint per B3/D16)"},
+                              f, indent=2)
         if g:
             axis["modes_by_k"][str(k)] = {
                 "gap": g["gap"], "s_k": g["s_k"],

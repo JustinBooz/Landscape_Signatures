@@ -36,6 +36,8 @@ from .model import (
     JointModel,
     MDNHead,
     MDNParams,
+    OrderedLatent,
+    RankHead,
     VMFMixtureHead,
 )
 from .train import SPEC_FACTORIES, build_model  # noqa: F401  (re-exported)
@@ -80,7 +82,32 @@ def load_model_from_checkpoint(
             in_dim=cfg.joint_dim,
             n_components=cfg_dict.get("density_components", 64),
             hidden_dim=cfg_dict.get("density_hidden", 256),
+            # missing key = pre-hedge checkpoint = no hedge component
+            hedge=cfg_dict.get("density_hedge", False),
         )
+
+    def _ws4_modules() -> tuple[OrderedLatent | None, RankHead | None]:
+        # Mirror build_model for the WS4 modules so head-swap loads don't drop a
+        # trained RankHead. Same missing-key-means-off rule as _density_head:
+        # pre-WS4 checkpoints have no keys => no modules => state_dict matches.
+        ordered = (
+            OrderedLatent(
+                dim=cfg.joint_dim,
+                min_rank=cfg_dict.get("ordered_min_rank", 16),
+                geom_p=cfg_dict.get("ordered_geom_p", 0.02),
+            )
+            if cfg_dict.get("ordered_latent", False)
+            else None
+        )
+        rank_head = (
+            RankHead(
+                in_dim=cfg.joint_dim,
+                hidden_dim=cfg_dict.get("rank_head_hidden", 64),
+            )
+            if cfg_dict.get("use_rank_head", False)
+            else None
+        )
+        return ordered, rank_head
 
     if head == "cluster_softmax":
         model = build_model(cfg, spec)
@@ -94,10 +121,20 @@ def load_model_from_checkpoint(
             spec=spec, hidden_dims=cfg.context_hidden, out_dim=cfg.joint_dim
         )
         # mu must be supplied by caller via `replace_head` after loading;
-        # we initialize random here just so state_dict shapes line up.
-        mu_init = torch.randn(cfg.n_clusters, cfg.joint_dim)
+        # we initialize random here just so state_dict shapes line up. A
+        # --no-cluster-head checkpoint stores n_clusters=None: the placeholder
+        # shape is arbitrary then (its keys aren't in the state_dict anyway).
+        mu_init = torch.randn(cfg.n_clusters or 1, cfg.joint_dim)
         head_mod = VMFMixtureHead(mu_init=mu_init, kappa_init=10.0, learn_mu=False)
-        model = JointModel(emb_tower, ctx_tower, head=head_mod, density_head=_density_head())
+        ordered, rank_head = _ws4_modules()
+        model = JointModel(
+            emb_tower,
+            ctx_tower,
+            head=head_mod,
+            density_head=_density_head(),
+            ordered_latent=ordered,
+            rank_head=rank_head,
+        )
     elif head == "none":
         emb_tower = EmbeddingTower(
             in_dim=cfg.embedding_dim,
@@ -107,7 +144,15 @@ def load_model_from_checkpoint(
         ctx_tower = ContextTower(
             spec=spec, hidden_dims=cfg.context_hidden, out_dim=cfg.joint_dim
         )
-        model = JointModel(emb_tower, ctx_tower, head=None, density_head=_density_head())
+        ordered, rank_head = _ws4_modules()
+        model = JointModel(
+            emb_tower,
+            ctx_tower,
+            head=None,
+            density_head=_density_head(),
+            ordered_latent=ordered,
+            rank_head=rank_head,
+        )
     else:
         raise ValueError(f"unknown head kind: {head}")
 
@@ -269,7 +314,8 @@ def cosine_retrieval(
     """Top-k cosine retrieval ``bank @ query.T``.
 
     Both query and bank are assumed L2-normed (the towers always normalize).
-    Chunked along the bank axis so a large CH-wide stack fits in memory.
+    The matmul is chunked along the bank axis; note the full (Nb, Q) score
+    matrix is still accumulated before top-k, so keep Q modest for huge banks.
     """
     if query.dim() != 2 or bank.dim() != 2:
         raise ValueError("query and bank must be 2-D")
@@ -278,13 +324,11 @@ def cosine_retrieval(
 
     Nb = bank.shape[0]
     all_scores = []
-    all_idx = []
     for start in range(0, Nb, chunk_size):
         end = min(start + chunk_size, Nb)
         block = bank[start:end] @ query.t()  # (chunk, Q)
         # block[i, q] = <bank[start+i], query[q]>
         all_scores.append(block)
-        all_idx.append(torch.full((end - start, query.shape[0]), start, dtype=torch.int64))
     big = torch.cat(all_scores, dim=0)  # (Nb, Q)
     scores, top_rows = big.topk(k, dim=0)
     return top_rows.t().contiguous(), scores.t().contiguous()

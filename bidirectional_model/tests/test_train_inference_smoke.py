@@ -89,7 +89,7 @@ def test_forward_loss_returns_finite_metrics_and_gradients():
     ds, spec = _tiny_dataset(n=32)
     cfg = TrainConfig(spec_name="coords_only", n_clusters=4, batch_size=8, num_steps=1, joint_dim=32, embedding_hidden=(64,), context_hidden=(64,))
     model = build_model(cfg, spec)
-    loss_fn = JointLoss(JointLossConfig(cluster_ce_weight=cfg.cluster_ce_weight, geo_sigma=cfg.geo_sigma))
+    loss_fn = JointLoss(JointLossConfig(cluster_ce_weight=cfg.cluster_ce_weight, geo_sigma_m=cfg.geo_sigma_m))
 
     batch = collate_fn([ds[i] for i in range(8)])
     loss, metrics = forward_loss(model, loss_fn, batch)
@@ -110,7 +110,7 @@ def test_two_step_loop_actually_decreases_loss_on_a_fixed_batch():
     ds, spec = _tiny_dataset(n=16)
     cfg = TrainConfig(spec_name="coords_only", n_clusters=4, batch_size=8, num_steps=20, joint_dim=32, embedding_hidden=(64,), context_hidden=(64,))
     model = build_model(cfg, spec)
-    loss_fn = JointLoss(JointLossConfig(cluster_ce_weight=cfg.cluster_ce_weight, geo_sigma=cfg.geo_sigma))
+    loss_fn = JointLoss(JointLossConfig(cluster_ce_weight=cfg.cluster_ce_weight, geo_sigma_m=cfg.geo_sigma_m))
     optim = torch.optim.AdamW(model.parameters(), lr=1e-2)
 
     batch = collate_fn([ds[i] for i in range(8)])
@@ -145,7 +145,7 @@ def trained_checkpoint(tmp_path):
         device="cpu",
     )
     model = build_model(cfg, spec)
-    loss_fn = JointLoss(JointLossConfig(cluster_ce_weight=cfg.cluster_ce_weight, geo_sigma=cfg.geo_sigma))
+    loss_fn = JointLoss(JointLossConfig(cluster_ce_weight=cfg.cluster_ce_weight, geo_sigma_m=cfg.geo_sigma_m))
     optim = torch.optim.AdamW(model.parameters(), lr=1e-3)
 
     sampler = StratifiedBurstAwareBatchSampler(ds, batch_size=8, num_batches=2, seed=0)

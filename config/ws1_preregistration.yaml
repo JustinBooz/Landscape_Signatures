@@ -1,0 +1,109 @@
+# WS1 pre-registration — geometry & nested intrinsic dimensionality
+# (embedding_structure_experiment.md §7). FIXED BEFORE THE RUN; consumed by
+# s19_unit_geometry.py (top-level keys) and s20_stl_concordance.py (the
+# s20_stl_concordance block), echoed verbatim into their reports. Amend HERE,
+# not in code; amendments after the first real run must be dated + justified.
+#
+# Registered 2026-06-05; REVISED 2026-06-06 to threshold-free formulations:
+# wherever possible the verdict is a comparison against the experiment's OWN
+# permutation null (the data sets the NULL, never the verdict); estimator-quality
+# knobs are calibrated on auxiliary statistics (calibrate_ws1_thresholds.py);
+# instrument semantics are calibrated on the synthetic known-answer battery.
+# Only conventional alpha/q and the two declared sensitivity grids remain as
+# free choices.
+
+# ---- measurement frame (s18) ------------------------------------------------
+# r: data-driven (Marchenko-Pastur noise edge, capped in s18 args).
+# c_G: irreducibly chosen -> reported at 8, conclusions REQUIRED to hold across
+# the grid; the per-component across-canton variance-share uniformity curve is
+# reported as the supporting diagnostic (a component is "common mode" insofar
+# as its share is uniform across units).
+c_G: 8
+c_G_sensitivity: [4, 8, 16]
+
+# ---- unit eligibility & levels ----------------------------------------------
+levels: [canton, municipality, h3_r4, h3_r5, h3_r6, leiden_ref]
+# n_floor: CALIBRATED, not chosen — calibrate_ws1_thresholds.py measures the
+# leading-m subspace estimation error vs n by subsampling the largest cantons
+# against their full-sample subspace (auxiliary statistic: estimator variance,
+# not the hypothesis). Registered rule: smallest n with median principal angle
+# < 10 deg at m = max(subspace_m_sensitivity). The factor/min below are the
+# PRE-CALIBRATION defaults; the calibration overwrites n_floor_min with the
+# measured value (dated provenance comment added by the calibration).
+n_floor_factor: 4
+n_floor_min: 4000  # CALIBRATED 2026-06-06 — median principal angle <10.0deg vs full-canton subspace at m=24, 4 largest cantons x 5 reps, variant=7b
+n_floor_rule: "median principal angle < 10 deg vs full-sample subspace"
+unit_sample_cap: 4000
+
+# ---- rarefaction (sample size as a measured axis, §3.3) ----------------------
+rarefaction_ladder: [250, 500, 1000, 2000, 4000]
+
+# ---- subspace nesting (§3.2/§3.4) --------------------------------------------
+# PRIMARY dim(R): Horn-style parallel analysis — rank k counts as SHARED iff the
+# observed k-th mean-projector eigenvalue exceeds the (1 - alpha_horn) quantile
+# of the null's k-th eigenvalue (rank-wise envelope from the SAME shuffle draws).
+# tau_share survives only as the descriptive dim_R_tau column.
+alpha_horn: 0.05
+subspace_dim_m: 16
+subspace_m_sensitivity: [8, 16, 24]
+tau_share: 0.7                # descriptive only (dim_R_tau)
+min_children: 4
+# B raised 100 -> 250 and p-values GPD-tail-extended (rigor.gpd_tail_pvalue):
+# BH-FDR across ~800 parents needs p-resolution below the 1/(B+1) floor.
+null_permutations: 250
+fdr_q: 0.05
+
+# ---- level-null verdict tests (replace the old fixed constants) ---------------
+# H1 adaptive-dim: between-unit IQR of TwoNN(n'=adaptive_test_nprime) vs the IQR
+#   of size-matched pseudo-units resampled from the global pool; GPD p.
+#   (supersedes adaptive_iqr_min, removed.)
+# Rarefaction shape: median per-unit slope between slope_rungs vs the same
+#   pseudo-unit null; "climbing" iff p_climbing < alpha. (supersedes
+#   saturating_slope, removed.)
+adaptive_test_nprime: 500
+slope_rungs: [500, 1000]
+level_null_draws: 100
+level_null_unit_cap: 60
+alpha_level: 0.05
+
+# ---- interpretive bins (descriptive labels, not tests) ------------------------
+# H2 nesting verdict: q_dimR < fdr_q AND dim_R_horn >= 2.
+# Regime label uses the CONTINUOUS intersection_ratio distribution; the bins
+# below only label prose and are not significance thresholds.
+intersection_ratio_hi: 0.5
+intersection_ratio_lo: 0.25
+# curvature: CALIBRATED on synthetic known-answer manifolds by
+# calibrate_ws1_thresholds.py (flat known-ID idim6/idim14 vs purpose-built
+# low-noise curved testbeds — noise must be << curvature radius or TwoNN reads
+# the noise ball; the battery's continuum1d at sigma=0.05 fails exactly so).
+curvature_gap_min: -0.4  # CALIBRATED 2026-06-06 — flat(median -2.8, p95 -1.1) vs curved 8/16-harmonics sigma=0.005 (median +8.1, p5 +0.2) midpoint; negative threshold absorbs the documented TwoNN hot-bias (~+3); margin is thin (1.3) so REPORT THE CONTINUOUS GAP alongside the binary label
+curvature_rule: "midpoint between flat-synthetic p95 gap and curved-synthetic p5 gap"
+
+seed: 42
+
+# ---- s20 STL concordance across representation scales (WS1/WS2) --------------
+# Registered 2026-06-06, BEFORE any real run. Reporting is CURVE-ONLY: the
+# deliverable is concordance as a function of DR scale / frame rank — no scale,
+# rank, or DR is ever promoted (same contract as s07f). Null = cell-mosaic
+# permutation: STL types and the embedding field are both spatially
+# autocorrelated, so i.i.d. shuffles overstate significance; instead each
+# populated cell takes the majority type of another cell under a random
+# permutation (granularity + marginal preserved, placement destroyed; the
+# embedding field is never touched). Observed statistics use EXACT point
+# labels; *_cellmode (the null's exchangeable counterpart) is reported
+# alongside. Geometry verdicts are FULL-DATA (the streaming eta^2 pass);
+# sampling appears only where registered below (AMI pairs, kNN null rows).
+s20_stl_concordance:
+  stl_granularity: TYP_NR        # the 38 published types; -1 (outside) excluded
+  null_kind: cell_mosaic_permutation
+  null_cell_m: 10000             # = config.SPATIAL_NULL_CELL_M (s13 convention)
+  n_perm_partition: 50           # AMI null draws per labeling
+  n_perm_geometry: 200           # eta^2(r) null curves (cell-level stats, cheap)
+  n_perm_knn: 50                 # kNN-purity null draws (observed = full-data)
+  knn_null_sample: 1000000
+  ami_sample: 1000000
+  rank_grid: [1, 2, 4, 8, 16, 32, 64, 128, 256, 384]  # clipped at the s18 frame r
+  edge_grid_m: 1000              # = s16 grid_m; boundary null = torus shift
+  n_shift_edges: 200
+  alpha: 0.05
+  seed: 42

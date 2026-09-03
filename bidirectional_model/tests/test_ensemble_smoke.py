@@ -89,7 +89,9 @@ def test_load_partition_ensemble_aligns_and_weights():
         np.save(b, np.array([0, 1, 1, 2], dtype=np.int32))
         ens = load_partition_ensemble(paths=[a, b])
         assert ens.labels.shape == (4, 2)
-        assert ens.labels.dtype == np.int16
+        # int32 since 2026-07-06: the native4096 mutual-graph runs have >56k
+        # communities, which overflowed the original int16.
+        assert ens.labels.dtype == np.int32
         # native run weighted 1.0, pca baseline 0.25 (default).
         w = dict(zip(ens.names, ens.weights))
         assert abs(w[os.path.basename(a)] - 1.0) < 1e-6
@@ -174,7 +176,7 @@ def test_joint_loss_adds_ensemble_terms_only_when_weighted():
     weights = torch.ones(P)
 
     # Weights 0: terms computed-but-excluded (None).
-    off = JointLoss(JointLossConfig(geo_sigma=None, density_weight=0.0))(
+    off = JointLoss(JointLossConfig(geo_sigma_m=None, density_weight=0.0))(
         out, coords=coords, cluster_labels=labels,
         partition_labels=part, partition_weights=weights,
     )
@@ -182,7 +184,7 @@ def test_joint_loss_adds_ensemble_terms_only_when_weighted():
 
     # Weights > 0: both present, finite, and lift the total.
     cfg = JointLossConfig(
-        geo_sigma=None, density_weight=0.0,
+        geo_sigma_m=None, density_weight=0.0,
         coassoc_weight=0.5, stability_weight=0.2,
     )
     on = JointLoss(cfg)(

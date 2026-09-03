@@ -1,0 +1,54 @@
+# Pre-registration — texture texture-channel (v_texture) within-band acceptance test
+# Frozen 2026-06-24, BEFORE v_texture is built, to prevent post-hoc threshold fitting.
+# Design: texture_channel_design.md · harness: bidirectional_model/eval_texture_within_band.py
+# Motivation: within_band_report.md showed whole-scene z_img has ~0 within-elevation texture signal
+# (axis_1 0.60->0, axis_2 0.23->0, ~0.05 on axis_3); v_texture must beat that to prove it reads texture.
+
+question: >
+  Does a texture-only descriptor v_texture predict the local texture composition WITHIN narrow
+  elevation bands (elevation held ~constant => cannot be the shortcut), materially better than the
+  whole-scene image baseline, while a non-texture control does not?
+
+descriptors_compared:
+  v_texture:        texture crops re-embedded with DINOv3-7B @518 (Variant S), L2-normed
+  whole_scene:    raw native4096 z_img (the baseline, already ~0 within band)
+  non_texture_control: non-texture regions (road/building/sky) embedded the same way  # must stay ~0
+  elevation_only: 1-D elevation kNN  # confirms banding controls elevation
+
+evaluation:
+  harness: bidirectional_model/eval_texture_within_band.py   # audited spatial-block CV + buffer
+  representation: native4096 (7b) primary; vith16plus as a representation-generality check
+  bands_m: [400, 600, 800, 1000, 1200, 1500]   # "clean mid-bands" (200-400 noisy; 1500-2000 not elev-controlled)
+  min_n_per_band: 8000
+  block_km: 20
+  buffer_km: 5
+  folds: 5
+  knn_k: 50
+  target: composition axes axis_1..axis_6 (outputs/floristic, Hellinger-PCA)
+  metric: out-of-block R^2 (pooled across mid-bands), per axis
+  bootstrap: spatial-block bootstrap, B>=500, for the v_texture - whole_scene gap
+
+# PASS requires ALL of the following (frozen):
+pass_criteria:
+  min_axes_above_tau: 2          # v_texture within-band R^2 >= tau on at least this many axes
+  tau_r2: 0.10
+  min_gap_vs_whole_scene: 0.07   # R2(v_texture) - R2(whole_scene) on those axes
+  gap_bootstrap_p_max: 0.05
+  non_texture_control_max_r2: 0.05   # control must be below this (signal is texture-specific)
+
+on_fail: >
+  Street-level imagery does not carry within-elevation texture signal at the composition grain.
+  STOP: do not train TextureGroundingHead. Report the negative result honestly (it is a valid
+  scientific outcome). Re-examine grain (coarser texture-type vs pattern), resolution, or whether
+  texture belongs only as the geography-correlated decomposition target (TextureHead), not a visible
+  channel.
+
+on_pass: >
+  Build v_texture for all 7.2M frames + TextureGroundingHead; ONE retrain together with TextureHead;
+  then re-run the within-band probe on the trained joint sphere as the final confirmation.
+
+notes: >
+  tau=0.10 is deliberately modest: the within-band texture target is low-SNR (the field is ~6% total
+  EVR) so even a real texture signal will be small; 0.10 is "meaningfully above the ~0 whole-scene
+  baseline and the ~0.05 axis_3 sliver" without demanding more than the target can carry. The non-texture
+  control is the decisive guard against re-introducing a scene/elevation shortcut.

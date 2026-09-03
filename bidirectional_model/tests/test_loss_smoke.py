@@ -150,8 +150,13 @@ def test_joint_loss_runs_under_both_heads():
         out = model(emb, coords, nums, masks, cats, hash_cats, nuisances)
         cluster_labels = torch.randint(0, n_clusters, (B,))
 
-        loss_fn = JointLoss(JointLossConfig(geo_sigma=0.05))
-        result = loss_fn(out, coords=coords, cluster_labels=cluster_labels)
+        # The geo kernel is metric now (metres from coords_lv95, audit #2);
+        # scale the synthetic normed coords to LV95-like metres for the kernel.
+        loss_fn = JointLoss(JointLossConfig(geo_sigma_m=12_500.0))
+        result = loss_fn(
+            out, coords=coords, cluster_labels=cluster_labels,
+            coords_lv95=coords * 50_000.0,
+        )
 
         assert torch.isfinite(result.total)
         assert torch.isfinite(result.info_nce)
@@ -177,7 +182,7 @@ def test_cluster_ce_ignores_masked_labels():
 
     # Mix of valid and ignored labels.
     labels = torch.tensor([0, 1, -100, 2, -100, -100, 3, -100])
-    loss_fn = JointLoss(JointLossConfig(geo_sigma=None))
+    loss_fn = JointLoss(JointLossConfig(geo_sigma_m=None))
     result = loss_fn(out, coords=coords, cluster_labels=labels)
     assert result.cluster_ce is not None and torch.isfinite(result.cluster_ce)
 
@@ -281,13 +286,13 @@ def test_joint_loss_adds_density_term_only_when_weighted():
     labels = torch.randint(0, K, (B,))
 
     # density_weight=0: density term is computed-but-excluded (None reported).
-    off = JointLoss(JointLossConfig(geo_sigma=None, density_weight=0.0))(
+    off = JointLoss(JointLossConfig(geo_sigma_m=None, density_weight=0.0))(
         out, coords=coords, cluster_labels=labels
     )
     assert off.density_nll is None
 
     # density_weight>0: term is present, finite, and lifts the total.
-    on = JointLoss(JointLossConfig(geo_sigma=None, density_weight=1.0))(
+    on = JointLoss(JointLossConfig(geo_sigma_m=None, density_weight=1.0))(
         out, coords=coords, cluster_labels=labels
     )
     assert on.density_nll is not None and torch.isfinite(on.density_nll)

@@ -1,17 +1,17 @@
 # Audit of `pipeline_run_summary_1.md` — Scientific-Validity Review
 
-> ⚠️ **MAJOR REVISION (2026-06-05 — see F8 at the end).** This audit verified that cross-backbone
-> comparisons join *by image_id* and endorsed them — but `image_id` itself was not a stable key:
+> ⚠️ **MAJOR REVISION (2026-06-05, see F8 below; later entries F9–F11 follow it).** This audit verified that cross-backbone
+> comparisons join *by image_id* and endorsed them, but `image_id` itself was not a stable key:
 > the extractors wrote different within-shard row orders, so the same image_id names DIFFERENT
 > physical images across backbones (and 7B's own meta columns were misaligned with its own rows by
-> a third, independent layout bug). **The cross-backbone findings endorsed below — "NOT
-> model-invariant", "candidates are backbone-specific", cross-backbone AMI 0.05, Jaccard 0.000 —
+> a third, independent layout bug). **The cross-backbone findings endorsed below ("NOT
+> model-invariant", "candidates are backbone-specific", cross-backbone AMI 0.05, Jaccard 0.000)
 > are WITHDRAWN**: after the verified row-map fix, cross-backbone Leiden AMI = **0.6838** (~76% of
 > the seed ceiling) and the backbones share manifold geometry (CKA 0.90, pair-Spearman 0.91).
 > Within-backbone findings (F1–F7 fixes, continuum verdict, ID, seed stability) are unaffected.
 > Details, evidence, and the repair: **F8**; corrected numbers: `pipeline_run_summary_1.md` §5/§5b.
 
-**Date:** 2026-06-04 (F1–F7) · **revised 2026-06-05 (F8)**
+**Date:** 2026-06-04 (F1–F7) · revised 2026-06-05 (F8) · 2026-06-08 (F9) · 2026-07-02 (F10) · 2026-07-06 (F11)
 **Auditor:** Claude (code + output audit)
 **Role of this document:** the project's **designated forensic archive**. Per policy
 (2026-06-05), superseded/invalid numbers are purged from all living docs
@@ -33,7 +33,7 @@ reproduction commands are listed at the end.
 
 ## 1. Executive verdict
 
-**The core engineering is sound, and the *qualitative* headline conclusion is well-supported —
+**The core engineering is sound, and the *qualitative* headline conclusion is well-supported,
 but three of the summary's *quantitative* headline results are partly or wholly artifacts, one of
 which is a clear bug.** In order of consequence:
 
@@ -47,11 +47,11 @@ which is a clear bug.** In order of consequence:
 | F6 | **Dip test mis-read at n=7.2M** (p≈0 with dip≈0.004 = essentially unimodal) and only run for one backbone | Bad stats | Medium | §3 "dip rejects unimodality" is backwards as evidence |
 | F7 | Negative-control framing; s14 score uses raw p; minor hygiene | Minor | Low | clarify wording |
 
-**What this means:** the dissertation-level story the summary tells — *"DINOv3 landscape structure
+**What this means:** the dissertation-level story the summary tells (*"DINOv3 landscape structure
 is a low-dimensional continuum; Leiden communities are gradient slices, weakly stable across k/graph,
-~~and NOT model-invariant across backbones~~"* — is **correct and supported by multiple independent,
+~~and NOT model-invariant across backbones~~"*) is **correct and supported by multiple independent,
 soundly-computed signals** *for its within-backbone parts*. **[F8, 2026-06-05: the "NOT
-model-invariant" clause is WITHDRAWN — it rested on the scrambled cross-variant join; corrected,
+model-invariant" clause is WITHDRAWN. It rested on the scrambled cross-variant join; corrected,
 the backbones agree at AMI 0.68 (~76% of seed ceiling) and share geometry at CKA 0.90.]** The problems are concentrated in (a) one genuine bug in the topology step
 that happens to point the *wrong way* (it claims archipelago when the data say continuum), (b) over-
 precise reporting of threshold-driven counts as if they were findings, and (c) a known stale-file bug
@@ -67,22 +67,25 @@ These are the load-bearing results, and they hold up:
 
 - **Foundational graph + clustering.** `s05_graph.py` SNN-Jaccard is a correct two-pointer Jaccard
   over the symmetric adjacency, with the `sort_indices()` contract made explicit (a genuinely good
-  defensive choice — an unsorted row would silently undercount). Leiden (s06) and the resolution
+  defensive choice: an unsorted row would silently undercount). Leiden (s06) and the resolution
   sweep are standard. Verified: native1280 res 0.25→4.0 = 33→65→103→182→314 communities, 0 singletons;
   `mutual`/`mutual_snn` fragment to ~61–63k communities (`s06_leiden.log`). The "snn_jaccard@k=100 is
   the defensible reference graph" conclusion is well-earned.
-- **Intrinsic dimension ≈ 12–14.** `clusterability_report.json`: 12.39 (native4096), 13.85
-  (native1280), full-data TwoNN on all 7.2M points. The near-duplicate masking (`tol=0.05`, sitting in
+- **Intrinsic dimension: TwoNN ≈ 12–14, bias-robustly corrected to ~13–25 (`s07m`).**
+  `clusterability_report.json`: 12.39 (native4096), 13.85 (native1280), full-data TwoNN on all 7.2M
+  points — later shown (`s07m`, 2026-06-10; DANCo + persistent-homology dimension) to be a
+  neighbour-MLE under-read at high true-ID; the bias-robust anchor is **7B ~25 / ViT-H ~20 /
+  V-JEPA2 ~13**. The near-duplicate masking (`tol=0.05`, sitting in
   the empty bimodal gap between the ~0.01 duplicate spike and the ~0.5 manifold scale,
   `s07g_clusterability.py:49`) is well-reasoned and only drops ~0.01% of points. **Strong, valid
-  evidence of a low-dimensional manifold** — the single most important clusterability fact, and it is sound.
+  evidence of a low-dimensional manifold**: the single most important clusterability fact, and it is sound.
 - **Seed stability.** Recomputed seed-vs-seed0 ARI from the label files: 7B = [0.78, 0.75, 0.82, 0.84]
   (mean 0.80); native1280 = [0.88, 0.75, 0.81, 0.85] (mean 0.82, matches §2).
 - ~~**Cross-backbone non-correspondence.** §5's "7B-c110 vs ViT-H-c97 Jaccard = 0.000" comes from a
   correctly image_id-aligned comparison (`s07e` `_align_to`, `s07e_cross_method_consensus.py:108`). The
   *direction* of the conclusion (candidates are backbone-specific) is sound; only the pooled consensus
   scalar (F5) is questionable.~~ **[OVERTURNED 2026-06-05 — F8.]** The audit verified the join *used*
-  image_id but not that image_id *names the same image* in both manifests — it does not (zero shards
+  image_id but not that image_id *names the same image* in both manifests. It does not (zero shards
   share row order). Corrected cross-backbone Leiden AMI = 0.6838 (was 0.0507); the "backbone-specific"
   direction was the artifact.
 - ~~**Nuisance control.** AMI(cluster, nuisance) ≈ 0.006 max across source/UGC/image_type/suffix/month
@@ -90,8 +93,9 @@ These are the load-bearing results, and they hold up:
   are genuinely not capture-driven**, not because the test is broken. Sound.~~ **[INVALIDATED
   2026-06-05 — F8 Layer 3.]** The nuisance labels themselves (source/UGC/type/suffix; pano_id) were
   misaligned with the rows they describe on BOTH backbones (7B by the enrichment-layout bug; vith
-  doubly, via the scrambled copy) — misalignment *deflates* AMI, so "not capture-driven" was not
-  established. `s11b`/`s11c` re-run on the repaired manifests; verdict pending.
+  doubly, via the scrambled copy). Misalignment *deflates* AMI, so "not capture-driven" was not
+  established. `s11b`/`s11c` were re-run on the repaired manifests (post-alignment refresh,
+  complete 2026-06-07) and the nuisance verdicts stand on the repaired inputs.
 - **Negative controls (s13).** Size-stratified label-permutation null + a spatially-matched purity null
   + GPD tail + BH-FDR (`rigor.py`) is careful, well-above-typical rigor. The primitives in `rigor.py`
   (BH, empirical p with (N+1) flooring, categorical enrichment, vMF normalizer via scaled `ive`) are
@@ -122,7 +126,7 @@ native1280: identical pattern, real gap_ratio = 0.043
 **Diagnosis.** `s09_gpu_mst.py:88` bridges the kNN graph's disconnected components with edges of weight
 `10 × max_real_distance` (≈13.7). On L2-normed vectors the maximum possible cosine/Euclidean distance is
 **2.0**, so the 4 edges > 2.0 are *exactly* the artificial bridges connecting 5 raw components. `h0_verdict`
-(`rigor.py:415`) finds the largest gap in the full sorted death array — which is unavoidably the jump from
+(`rigor.py:415`) finds the largest gap in the full sorted death array, which is unavoidably the jump from
 the largest real death (1.31) to the first bridge (13.7). So:
 - `gap_ratio_lumpiness = 21.76` **is the bridge weight**, not data structure;
 - `n_persistent = 5` **is just the raw kNN component count** (`4 bridges + 1`), almost certainly 1 giant
@@ -136,7 +140,7 @@ reports the **opposite** of what the data show.
 
 **Fix.**
 - In `s07i_persistent_homology.py`, before calling `rigor.h0_verdict`, drop the
-  `n_components_raw − 1` bridge edges (or all `mst_weights > 2.0` for a cosine graph — they cannot be real).
+  `n_components_raw − 1` bridge edges (or all `mst_weights > 2.0` for a cosine graph: they cannot be real).
   Compute `gap_ratio`/`merge_scale`/verdict on the **real** barcode.
 - Report the raw component count **with component sizes** (1 giant + k specks) so "5 components" is not
   mistaken for "5 clusters." A handful of disconnected specks in a 7.2M kNN graph is expected and is not
@@ -161,15 +165,15 @@ nc_qvalue<=0.05: 40/116 (7B), 23/103 (ViT-H)  ->  intersection with the 3/5 = 1 
 ```
 The `modally_separated` gate (`s07h_cross_paradigm.py:240`) is `mean_top_responsibility ≥ 0.5` where
 responsibility = `softmax(cos(z, centroid)/temperature)` with **`temperature = 0.1`** over the K Leiden
-cluster-mean centroids. Measured `mean_top_responsibility` median is **0.188** (7B) / 0.212 (ViT-H) — i.e.
+cluster-mean centroids. Measured `mean_top_responsibility` median is **0.188** (7B) / 0.212 (ViT-H); i.e.
 the gate is *far* from trivially satisfied and is set right in the steep part of the temperature response.
 The `density_recovered` gate needs a **single** HDBSCAN setting with best-Jaccard ≥ 0.5 **and** member-noise
 ≤ 0.5; but HDBSCAN on this continuum is bimodal (EOM → 2–5 mega-clusters with low noise but ~0 Jaccard;
 leaf → 94–98% global noise; see `hdbscan_noise_summary.csv`), so the joint condition is structurally hard
 and only the few Leiden clusters that coincide with a dense leaf mode pass.
 
-**Diagnosis.** The candidate **count** is the product of three arbitrary, **uncalibrated** thresholds —
-`temperature=0.1`, `tau=nu=rho=0.5` (all round numbers, `config/candidate_signature_criteria.yaml:65`) —
+**Diagnosis.** The candidate **count** is the product of three arbitrary, **uncalibrated** thresholds:
+`temperature=0.1`, `tau=nu=rho=0.5` (all round numbers, `config/candidate_signature_criteria.yaml:65`),
 interacting with HDBSCAN's EOM-vs-leaf behavior. Unlike s13 (which calibrates against a null), none of
 these are calibrated, and the modal gate in particular is a smooth function of `temperature`: a smaller
 temperature would pass more clusters, a larger one fewer. So **"1" is not a measurement; it is where these
@@ -184,7 +188,7 @@ should not be a headline.
   s07g/s07h already know how to generate).
 - State the result as *"0–N candidates depending on the modal/density thresholds; even the most generous
   setting yields only a handful, consistent with a continuum"* and stop reporting "1" as the finding.
-- Separately: the `modally_separated` metric is mis-named — it checks that a point's **max** responsibility
+- Separately: the `modally_separated` metric is mis-named: it checks that a point's **max** responsibility
   over all K centroids exceeds 0.5, not that the point is assigned to **its own** cluster. Consider using
   the self-cluster responsibility instead.
 
@@ -202,11 +206,11 @@ as was the point-level `stl_point_validation.parquet`.
 
 **Diagnosis.** `s12_external.py:132` short-circuits on a **filename-based, tag-agnostic checkpoint**
 (`if os.path.exists(external_validation_summary.csv): return`). When the native4096 run reached s12, the
-old PCA-256 file (157 clusters, from the superseded "157 communities" run) already existed, so s12 skipped —
+old PCA-256 file (157 clusters, from the superseded "157 communities" run) already existed, so s12 skipped,
 and the tag-aware reference-column fix below it (`s12_external.py:151`) never executed. The ViT-H run
 produced the correct file only because its output dir was fresh. Then `s14_final_assembly.py:177` merges
 the 157-row table onto the 116 native clusters **by `cluster_id`**, so native cluster *i* silently inherits
-PCA-256 cluster *i*'s STL profile — a **different physical cluster**. Every cluster-level STL descriptor in
+PCA-256 cluster *i*'s STL profile: a **different physical cluster**. Every cluster-level STL descriptor in
 the 7B master is therefore mismatched-cluster data. (The candidate flag is unaffected because the STL gate
 is inactive; the corruption is in the *descriptive/interpretive* STL columns.) The summary already lists
 this under "remaining work," but the artifacts on disk are wrong **now** and should not be reported.
@@ -214,7 +218,7 @@ this under "remaining work," but the artifacts on disk are wrong **now** and sho
 **Fix.**
 - Make the s12 checkpoint **tag-aware**: write `external_validation_summary_{tag}.csv` (or stamp the active
   tag/cluster-count in the file and re-run if it doesn't match). This is the same class of bug the memory
-  note "Audit ALL steps for REF_PCA" warns about — s12's *column* read was fixed but its *checkpoint* was not.
+  note "Audit ALL steps for REF_PCA" warns about: s12's *column* read was fixed but its *checkpoint* was not.
 - Delete `outputs/external_validation_summary.csv` and re-run s12 for native4096; re-run s14.
 - Add a guard in `s14._build_master_parquet`: assert `ext_df['cluster_id'].max() == primary clusters − 1`
   (or merge with `validate='m:1'` and check coverage) so a row-count mismatch raises instead of silently
@@ -263,7 +267,7 @@ model-invariant."
 **Evidence.** The consensus pools **45 labelings**: composition = **5 Leiden** (4 PCA tags of 7B + only
 **1** from the other backbone) + **28 HDBSCAN** + **12 soft-mixture**. Co-association
 (`rigor.co_association_stability`) is the raw fraction of methods in which a cluster's member-pairs share a
-label — **not chance-corrected**.
+label: **not chance-corrected**.
 
 **Diagnosis.** 62% of the pool (28/45) is HDBSCAN labelings of pathological, non-comparable granularity:
 EOM settings are 2–5 mega-clusters (member-pairs trivially co-cluster → co-association ≈ 1) while leaf
@@ -291,7 +295,7 @@ unreachable** the moment the 94–98%-noise leaf labelings are in the pool (they
 **archipelago** signal.
 
 **Evidence.** `clusterability_report.json` (native1280): `dip = 0.00389, pvalue = 0.0`. For native4096,
-`dip_nn_distance = null` — the dip was **never recomputed** after `diptest` was installed (§6 says it's
+`dip_nn_distance = null`. The dip was **never recomputed** after `diptest` was installed (§6 says it's
 "now active," but only ViT-H has it).
 
 **Diagnosis.** At n = 7.2M the dip test is absurdly over-powered: it returns p ≈ 0 for *any* infinitesimal
@@ -313,7 +317,7 @@ archipelago. This is the classic "significance ≠ effect size at huge n" error,
 - **Negative-control framing.** `negative_control_pvalue = max(p_coh, p_pur, p_pur_spatial)`
   (`s13_negative_controls.py:249`), so the BH q-value gate **is** a spatial-coherence + geodata-purity test.
   The summary's framing that the `spatial_coherence`/`geodata_purity` gates are "inactive" is technically
-  true (those *named* gates are TBD) but misleading — the same signals enter through `negative_control_qvalue`.
+  true (those *named* gates are TBD) but misleading: the same signals enter through `negative_control_qvalue`.
   Worth one clarifying sentence.
 - **s14 `overall_candidate_signature_score`** uses the **raw p** (`s14:348`) and `geodata_purity_score`
   (uncalibrated) in a hand-weighted product; it's a soft ranking only, but should use the BH **q** for
@@ -331,9 +335,10 @@ archipelago. This is the classic "significance ≠ effect size at huge n" error,
 
 ## 4. Net effect on the summary's conclusions
 
-- **Continuum verdict (§3): CONFIRMED and *strengthened* after fixes.** ID≈12–14, seed-stable but
+- **Continuum verdict (§3): CONFIRMED and *strengthened* after fixes.** ID ~13–25 (bias-robust
+  `s07m`; the F1-era TwoNN read ≈12–14), seed-stable but
   k-/graph-unstable (median k-stability 0.59, graph 0.45), 95% soft-ambiguous (s07h), HDBSCAN 63% noise,
-  and — once F1 is fixed — H0 gap_ratio ≈ 0.03. Every *soundly-computed* signal says continuum. The only
+  and (once F1 is fixed) H0 gap_ratio ≈ 0.03. Every *soundly-computed* signal says continuum. The only
   signals that said "archipelago" (H0 gap, dip-rejects-unimodality) are the two artifacts F1 and F6.
 - **"1 candidate signature" (§4): NOT defensible as a number.** It is a threshold artifact (F2). The honest
   version is "essentially no Leiden community is robustly recovered as a discrete density+modal peak; the
@@ -343,13 +348,13 @@ archipelago. This is the classic "significance ≠ effect size at huge n" error,
   per-axis numbers (F5).~~ **[OVERTURNED 2026-06-05 — F8: direction NOT confirmed either.** The Jaccard
   0.000 was computed over scrambled image pairs; corrected cross-backbone Leiden AMI = 0.6838.
   Candidate correspondence recomputed 2026-06-06 (corrected alignment, 7.12M confident rows): 7B
-  candidate c110 ↔ vith c93 **Jaccard 0.958** (scrambled best-match 0.124) — the candidate has a
+  candidate c110 ↔ vith c93 **Jaccard 0.958** (scrambled best-match 0.124). The candidate has a
   near-twin in the other backbone; the "backbone-specific" direction is overturned.]
-- **7B STL profiles (§4/Output): currently INVALID** (F3) — do not report 7B `dominant_typology_*` until
+- **7B STL profiles (§4/Output): currently INVALID** (F3): do not report 7B `dominant_typology_*` until
   s12 is re-run.
 
 In short: ~~**no result needs to be retracted as a wrong scientific conclusion; the *thesis* survives.**~~
-**[Revised by F8: ONE scientific conclusion WAS retracted — "candidates are backbone-specific / not
+**[Revised by F8: ONE scientific conclusion WAS retracted: "candidates are backbone-specific / not
 model-invariant" (corrected cross-backbone AMI 0.68 vs scrambled 0.05). The continuum thesis itself
 survives and is now *stronger*: the two backbones share both geometry and, corrected, their cuts.]**
 But three headline *artifacts* (F1 archipelago, F2 "1 signature," F3 7B STL) must be corrected before this is
@@ -403,7 +408,7 @@ check showed the per-variant extractors wrote each shard's rows in DIFFERENT ord
 was verified on the artifacts (commands analogous to the F1–F7 reproductions; full quantification in
 `pipeline_run_summary_1.md` §5/§5b).
 
-**Layer 1 — positional `image_id` is not a cross-variant key.** `extract_7b_embeddings.py` appends
+**Layer 1: positional `image_id` is not a cross-variant key.** `extract_7b_embeddings.py` appends
 whole batches (48 img1s then the same pairs' 48 img2s → blocked-48; 366 shards blocked-32), while
 `extract_vith16plus_embeddings.py` appends pair-interleaved. Same per-shard coordinate multisets,
 `rowwise_equal=False`; the blocked-48 permutation matches `dataset-unified` shards at exactly 1.0000;
@@ -415,16 +420,16 @@ hub = vith16plus). Consumers: `s07e` via env `CROSS_VARIANT_ALIGNMENT` (unset = 
 *Corrected result:* cross-backbone Leiden **AMI 0.0507 → 0.6838** (ARI 0.512; seed ceilings
 0.889/0.903); geometry CKA-debiased 0.899, SVCCA top-32 0.968, Procrustes m² 0.257 (null 0.999),
 pair-distance Spearman 0.910. **The audited "NOT model-invariant / backbone-specific" conclusion is
-withdrawn** — geometry AND (corrected) partitions are shared; the residual gap is real but modest.
+withdrawn**: geometry AND (corrected) partitions are shared; the residual gap is real but modest.
 
-**Layer 2 — vith16plus sidecars were copied through the Layer-1 join.** The vith
+**Layer 2: vith16plus sidecars were copied through the Layer-1 join.** The vith
 geodata/LABES/nuisance columns were "remapped from 7B by image_id": 300/300 sampled vith geodata
 values equal the 7B value at the *scrambled* partner; within-same-coord-group consistency ≈ 20/236
 (chance) for road-distance, elevation, slope. ⇒ every vith row carried another image's location
 metadata.
 
-**Layer 3 — 7B's own meta was misaligned with its own embeddings.** `scripts/legacy/enrich_manifest.py`
-assumed `.pt` rows were ordered `[all img1s | all img2s]` per shard (its own comment) — the real 7B
+**Layer 3: 7B's own meta was misaligned with its own embeddings.** `scripts/legacy/enrich_manifest.py`
+assumed `.pt` rows were ordered `[all img1s | all img2s]` per shard (its own comment). The real 7B
 layout is blocked-per-batch. Verified: 7B `image_type` is a perfect shard-half split (1.000/1.000 vs
 0.538 under the true layout); **0/238** 7B pano quads share coordinates. ⇒ `sample_key, image_type,
 lat, lon, capture_date, source, is_ugc, pano_id, suffix` did not describe their own rows on any
@@ -439,13 +444,14 @@ derived truth source, itself unaffected) via the corrected map. Hard gates: rebu
 keys on sampled shards; pano-quad coord-consistency ≈ 1.0; vith geodata ≡ 7B@corrected-partner.
 
 **Blast radius.**
-- *Invalid & re-run queued:* `s11b` nuisance control (both backbones — including this audit's §2
+- *Invalid & re-run (all reruns since completed: `POST_ALIGNMENT_REFRESH_DONE` 2026-06-07 +
+  the finish-all driver 2026-06-10):* `s11b` nuisance control (both backbones, including this audit's §2
   "nuisance AMI ≤ 0.006 / 0 confounded" endorsement), `s11c` location-weighted (pano_id burst keys
   were broken), vith `s11` (geodata-fed dominant-category/purity/canton enrichment), vith `s13`,
   the `s07f` nuisance-coupling pillar (composite input; its cross-variant centrality was merely
   ABSENT — a length guard skipped cross-variant configs — never wrong), both `s14` masters' merged
   nuisance/geodata/LABES/consensus columns, and all cross-backbone consensus numbers (corrected
-  `s07e` re-runs in flight). The bidirectional phase-1 checkpoint's retrieval@1 ≈ 0.50 used a
+  `s07e` re-runs landed with the finish-all driver). The bidirectional phase-1 checkpoint's retrieval@1 ≈ 0.50 used a
   pano_id-keyed train/val split → near-duplicate leakage; unreliable until re-split post-repair.
 - *Unaffected:* embeddings, s01-native coords/`source_dataset`, ALL within-backbone
   clustering/stability/topology/ID results (F1–F7 fixes included), 7B geodata + LABES, 7B `s11`,
@@ -456,3 +462,248 @@ keys on sampled shards; pano-quad coord-consistency ≈ 1.0; vith geodata ≡ 7B
 and stopped there; a 30-second coords-equality probe across variants would have caught all three
 layers. That probe is now institutionalized (the rowmap's exact-coords criterion and the repair's
 V1–V3 gates).
+
+---
+
+## F9 (2026-06-08) — Overnight parallel orchestration mis-sequenced + crashed; replaced by one sequential driver  *(bad run-management — operational, not a science finding)*
+
+Recorded so the 2026-06-08 "finish" chaos (and its recovery) is not relitigated. **No
+within-backbone science result is affected**: every failure below is GPU-contention,
+CPU-oversubscription, or step-ordering, on diagnostic/assembly steps.
+
+**What broke:**
+1. **Parity "FINISHED WITH FAILURES".** `_run_backbone_parity.sh` touched `BACKBONE_PARITY_DONE.marker`
+   and exited 0 (systemd `Result=success`) *despite* a failed step: `backbone_parity.log` ends
+   `=== PARITY LANE FINISHED WITH FAILURES: A_s04_pca1024 rc=134`. The failed step was vjepa2
+   `pca1024` s04 (faiss kNN): **CUDA error 702 (launch-timeout watchdog)** while sharing the GPU with
+   ws12's `s19`. Trusting `Result=success`/the marker over the step log briefly produced a false
+   "everything completed" report: the same marker-≠-validated-completion trap as F1/F8.
+2. **Salvage raced its consumer.** `_rebuild_vjepa2_pca1024.sh` DID recompute the tier cleanly
+   (s04/s05/s06 rc=0, leiden seed0 @ 20:38), but parity's phase-C `s07e` for **7b (19:53) and vith
+   (20:24) ran BEFORE 20:38**, so both built cross-method consensus over **14 labelings, silently
+   dropping `vjepa2:pca1024`** (vjepa2's own s07e @ 20:52 had all 15). Verified:
+   `grep -c vjepa2:pca1024 parity_s07e_{7b,vith16plus}.log` = 0.
+3. **`s19_7b` OOM.** `ws12_s19_7b.log` = `torch.OutOfMemoryError` at `s19_gpu.chains_null_batched`
+   (tried 2.8 GiB, 2.53 free) because **parity's faiss held 25.57 GiB concurrently**. s19 *was* on
+   GPU (`device=GPU(cuda)`): its covariance-streaming phase is CPU-bound by design; the GPU
+   null-loops come after. Fix is non-overlap, not code (s19_gpu already sets `expandable_segments` +
+   shrink-on-OOM).
+4. **`s07k_7b` segfault (rc=139)**: BLAS-thread oversubscription from too many concurrent niced CPU
+   lanes. And **`s14` was stale on all three** (7b/vith 06-05, vjepa2 06-07), predating every refresh.
+
+**Verification before recompute.** The salvaged vjepa2 `pca1024` files were checked and found
+*valid* (full 7,215,132 rows; graph nnz 1.09 B, symmetric; 5 seeds @ 104–113 clusters). They were
+regenerated from scratch anyway (user decision) for clean, in-sequence provenance; the valid files
+were backed up first so a recompute crash could not lose them.
+
+**Resolution.** All parallel lanes (`_overnight_supervisor.sh`, `_deferred_cpu_reruns.sh`,
+`_rebuild_vjepa2_pca1024.sh`, `_run_s20_redo.sh`, `_run_vlm_caption.sh`, `_rerun_stale_s07e.sh`,
+`_gpu_run.sh`) were stopped and **superseded by one strict-sequential driver**,
+`graph_pipeline/_finish_all_sequential.sh` (unit `finish-all`): PARITY (regen vjepa2 pca1024 →
+s07e ×3 → s20 ×2) → WS1/WS2 (s19 7B GPU → s07k ×3 → s14 ×3) → VLM, **one GPU job at a time** (each
+step its own subprocess, so VRAM is released between), artifact-verified per step, `.fa_*.done`
+idempotent + `Restart=on-failure`. Monitor/resume: `pipeline_run_summary_1.md` STATUS.
+
+**Lesson.** Concurrent GPU jobs on one card cause watchdog-timeout (702) and OOM crashes, and
+marker-gated parallel lanes race their own consumers; a single sequential driver with
+artifact-verified gates is the right shape for a multi-step finish on one GPU. And again: judge
+completion from the *step log + the output artifact*, never the done-marker or systemd `Result`.
+
+## F10 (2026-07-02) — v1 VLM axis/community names contaminated by capture artifacts  *(bad input data reached the naming layer; names superseded)*
+
+**Finding (user-reported, montage-verified).** Three of the 16 v1 axis-pole name sets were driven
+by capture artifacts, not landscape content:
+
+1. **axis08 "Abstraction vs. Realism"**. The + pole's dominance-isolated extreme band is
+   **corrupted Google Street-View tunnel frames**: full-frame magenta color cast, vertical
+   banding, kaleidoscopic mirroring, rainbow pixel noise. Bright and sharp — invisible to
+   naive dark/blur heuristics. 94% of the sampled pole members carry the glitch signature
+   (magenta-band hue share 0.46–0.69 vs ≤0.063 p90 on every genuine set).
+2. **axis15 "Natural Openness vs. Human Infrastructure"**. The + pole is **mis-projected Bing
+   Streetside composites** (NOT Apple, as first guessed): a large skewed sky polygon pasted over
+   scene strips with flat dark padding wedges. qwen read them as open nature, gemma as
+   "stylized/composite". The cross-model disagreement was the tell. 82–88% of pole members flag.
+3. **axis16 "… vs. Abstract/Fragmented Urbanism"**. The − pole is the **same Bing composite
+   family** (72% flag rate); found by the detector, not the user.
+
+Additionally ~4% of the axis10+ snow pole are **helmet-cam equipment-blob selfies** (large flat
+black occluder), and community_qc confirms ≥1 pure tunnel-interior community (honest capture
+content, flagged, never filtered).
+
+**Root cause.** The extreme-band + dominance-isolation sampler had no image-quality layer, and
+glitch/composite frames form their own tight embedding regions, exactly what extreme-band
+sampling amplifies. The v1 names were then synthesized from junk-dominated pole caption sets.
+
+**Fix (2026-07-02, `qc_archetype_images.py`).** Probe-calibrated visual detectors on the 518
+model-input crop: `glitch` = unnatural magenta-band hue share > 0.30; `composite` = sky share
+> 0.12 ∧ sky reaching the bottom third > 0.08 ∧ one flat-dark connected component > 0.035;
+`black` = unrecoverable darkness. Selftest-gated (synthetic glitch/composite/black must flag;
+whiteout, dark forest, green scenes must pass). On top: a logistic artifact classifier on the
+raw 4096-D embeddings (seeds = the three bad poles + rule flags; negatives include dark-forest
+axis02+ and snow axis10+ guards), held-out **precision 0.983 / recall 0.717 / guard FP 0.000,
+AUC 0.971**, τ = 0.81, streamed over all 7.2M (global artifact rate 0.42%). Exclusion applies
+ONLY at sampling and only to constructed-extreme kinds (MCCA/ICA poles, AA archetypes);
+communities/modes are badged, never filtered. Whiteouts and genuine dark scenes pass by design.
+
+**Supersession.** The v1 `characterization.json` axis names (incl. the three contaminated ones),
+the 16-axis pole sample sets, and the 16-axis Stage-B region tags are superseded by the 2026-07
+VLM refresh (32-axis atlas: axes 1-16 reproduce identically, identity-gated; QC-prefiltered
+bigger pole samples; full re-naming; Stage B re-grounded on 32 axes). Per the no-stale-results
+policy the v1 artifacts are deleted after the replacement validates; this entry is the forensic
+record. Magnitudes above are the citable numbers.
+
+**Lesson.** Constructed-extreme sample sets (pole bands, hull corners) MUST pass an image-QC
+layer before any naming/captioning: extreme-band selection actively concentrates capture
+artifacts. Design detectors from the actual failure images (montage first), not assumed failure
+modes: the real glitches were bright/sharp/magenta, the opposite of the assumed dark/blurry; and
+generic "low-quality" heuristics over-fire on genuine whiteouts and dark forests, which must be
+protected as guard sets. Cross-model naming disagreement (qwen "openness" vs gemma "composite")
+is itself an artifact signal worth monitoring.
+
+## F11 (2026-07-06) — bidirectional-model train/val split not spatially independent  *(retrieval + §6.3 metrics were place-recognition leakage; corrected on a spatial-block split)*
+
+**Finding (2026-07-06 audit, `bidirectional_model/AUDIT_2026-07-06.md`).** The dual encoder's held-out
+metrics were inflated by a train/val split that grouped by *burst* (`pano_id`, or a 50 m grid cell for
+street/missing panos) but was **not spatially independent**. Measured: **61.0% of rows share their
+50 m cell with ≥1 other burst** (pano 65.2%, street 46.8%; 39.7% of the 1.04 M occupied cells are
+multi-burst), so co-located Google+Apple captures of the *same spot* landed on both sides of the split;
+i.e. ~6 in 10 held-out images had a training image within ≤50 m. This is what produced phase-2's
+within-batch image→coord **retrieval@1 0.339** (and phase-1's earlier ≈0.50): near-duplicate **place
+recognition**, not landscape→location generalization. The §6.3 landscape-vs-coverage gain was inflated
+at both ends too: the on-disk phase-2 probe read **+1.678 nats** (the widely-quoted "1.741" was a
+*crashed pre-training* probe value), leak-inflated because co-located twins rescued the hardest queries.
+
+**Root cause.** `burst_aware_split` stops a single pano straddling train/val but does nothing about
+*different* bursts photographing the same location; on a corpus with dense multi-provider coverage
+that leaves a large near-duplicate bridge across the split. High capacity then memorizes it (phase-3
+train i2c@1 0.79 vs val ≈0.03).
+
+**Fix (default from 2026-07-06).** A **buffered spatial-block split** (`train.spatial_block_split`):
+partition LV95 into 2 km blocks assigned whole to train or val, and drop a 1 km buffer ring from train
+so no training point sits within 1 km of a val block. On this leak-free split the honest numbers are:
+val image→coord retrieval@1 **≈0.026–0.031 (~70× chance)**, cluster-from-coords acc 0.83, and (after an
+ε-prior floor bounds the kNN-KDE's unbounded log-loss: the probe first read a spurious NO-GO of
+−0.762) the §6.3 test is **GO at +1.14 nats raw / +2.08 nats trained** (phase-3 joint; the phase-4
+joint probe reads +2.00 — saturated). The model of record is the leak-free
+`bidirectional_model/checkpoints/phase4_field/best_val_nll.pt`; phase-1 / phase-2 are forensic only. The same
+audit also fixed an anisotropic geo kernel (normed `geo_sigma` → metric `geo_sigma_m`), bf16-quantized
+"fp32" heads, `--resume` batch-stream replay, and aux-target order guards; test suite 91→118 green
+over the same day (audit fixes + the arch-channel/phase-4/texture-resume regression tests).
+
+**Corrected citations.** Any §6.3 figure = **+1.14 nats raw / +2.08 trained (phase-3) / +2.00
+(phase-4, saturated)**, spatial split, floored, NOT +1.68 / +1.74; image→location is genuinely
+coarse (median modal error ~20 km), consistent with a
+continuous field rather than a geolocator. The 0.339 / 0.50 retrieval numbers are leakage artifacts.
+
+**Lesson.** For a geo-referenced corpus, "no shared pano across the split" is not "no shared *place*
+across the split": dense multi-provider coverage leaks location through near-duplicates unless the
+split is spatially blocked with a buffer. A retrieval@1 that looks like real localization on such a
+split is itself the tell; validate the split geometry before trusting any held-out geo metric.
+
+## F12 (2026-09-01/02) — v2 confirm chain: sub-floor fragment rows wrapped onto the last cluster  *(s07g gap statistic / s07h / s14 consumed `-1` labels as cluster K−1; s07g 7b_v2 report voided and re-run)*
+
+**Finding (2026-09-01 audit of the v2 confirm chain).** `rigor.effective_partition(labels, min_size)`
+returns a COMPACT inverse over the kept rows; callers scatter it into a full-length array with `-1`
+for rows in sub-floor fragments (`CLUSTER_MIN_SIZE=100`). Three consumers then indexed with that
+array unmasked: s07g's gap statistic (`np.add.at` silently wraps `-1` onto cluster K−1, so the
+206,312 fragment rows of 7b_v2 native4096 were folded into one arbitrary community's within-cluster
+dispersion; the voided report carries `k=324, gap=0.430` from that fold), s07h's density-recovery
+bincount (a negative bincount → crash, so it never produced a wrong number, only no number) and
+s14's BH family. s07e additionally ran with `CROSS_VARIANT_ALIGNMENT` unset (pre-F8 join path).
+
+**Fix.** Every consumer masks `>= 0` before bincount/`np.add.at`; s07g reports a `fragment_floor`
+block (`k_effective`, `k_raw`, `n_rows_sub_floor`, frac); the refill driver
+(`scripts/archive_ingestion/_run_v2_confirm_refill.sh`, unit `v2-confirm-refill`, GPU 1,
+`CLUSTER_MIN_SIZE=100`, `CROSS_VARIANT_ALIGNMENT` exported) forces s07g → s07h → s07e → s14 for all
+three backbones. Voided artifact: `outputs_v2_7b/VOID_fragment_fold_2026-09-01/clusterability_report.json`.
+`_gated_run.sh` was also fixed to start the job while HOLDING the flock and settle before release
+(previously released first — two heavy jobs could start together).
+
+**Lesson.** A compact inverse plus a `-1` sentinel is a contract that every downstream indexer
+has to honour; NumPy's negative-index wrap turns a dropped row into a wrongly-attributed row with
+no error. Grep the WHOLE consumer set when a partition convention changes (cf. the REF_PCA lesson).
+
+## F13 (2026-09-02) — SAE cross-model match: anti-conservative GPD tail + float32 OT overflow  *(pair-1 7b×aim json voided; instrument Amendment 5; battery re-certified; all pairs re-run)*
+
+**Finding (adversarial re-audit of the match instrument, 2026-09-02).** The 2026-09-01 pair-1 json
+(`n_significant_a 3466 / 32,755 live`, `n_significant_b 2584 / 5,287`) was produced by (i) a GPD
+tail fit on `n_exceed=250` of 500 permutation maxima with an UNCLAMPED shape — negative fitted shapes
+gave a finite upper endpoint and hence EXACT-ZERO p-values for any observation beyond it, i.e. the
+"GPD-primary" route was anti-conservative by construction; and (ii) a float32 Sinkhorn kernel
+`exp(-C/reg)` that overflowed at the registered `reg` → NaN coupling → the artifacts
+`ot_distinct_partners_for_live_a = 1`, `ot_concentration_vs_shuffled = 0.0`. An earlier 09-01 pair of
+jsons (`VOID_broken_null_2026-09-01/`, both anchors) had a degenerate block-shuffle null and were
+already voided.
+
+**Fix (Amendment 5, `graph_pipeline/interrogation/sae_match.py`; text in
+`v2/design_sae_crossmodel.md` §8c).** PRIMARY significance = pooled-standardised permutation p: each
+live atom's observed max |corr| is standardised by its own 500-draw null (μ_i, sd_i), the reference
+pool is ALL live atoms' standardised draws (floor 1/(n_perm·n_live+1)), BH over the live family at
+q=0.01. GPD stays as a REPORTED route with a 15 % tail (75/500), shape clamped ≥ 0 (exponential MLE
+fallback), p clamped to floor/10; the plain empirical route is reported too; a homogeneity diagnostic
+(spread of per-atom standardised 95th percentiles) states whether pooling is admissible. OT kernel is
+float64, row-max-stabilised, and a non-finite coupling is EMITTED (partner −1, NaN ratio) rather
+than silently read as concentration 0. `rigor.gpd_tail_pvalue` gained an opt-in `shape_floor`
+(default None keeps s19/s20 byte-identical). Evidence is now persisted per pair (`*_evidence.npz`,
+`*_atoms_{a,b}.parquet`) so any route can be recomputed. The SAE known-answer battery
+(`outputs_synthetic/sae_battery/`, sha-pinned marker) re-certified 12/12 after the amendment
+(`outputs_synthetic/sae_match_battery_amend5.log`). Voided artifact:
+`outputs_v2_7b/interrogation/VOID_pre_amendment5_2026-09-02/`. All three pairs re-run sequentially by
+`scripts/one_off/_match_sequential_v2.sh` (unit `sae-match-seq2`, ~7 h/pair; the old driver's
+skip-path wrote pair 3 under the wrong anchor dir — renamed `_VOID_match_sequential_v1.sh`).
+
+**Lesson.** A tail model that can return exactly 0 is not a p-value; clamp the shape, keep the
+permutation floor, and never let the extrapolating route be the primary one when a pooled exact
+route exists. Overflow in a matching kernel produces *plausible-looking* degenerate summaries
+(one partner, zero concentration) — emit NaN, never a number.
+
+## F14 (2026-09-02) — dino.txt bridge run of 2026-09-01: wrong frames for every pole  *(index bug + uncertified + raw tokens + sub-noise threshold; outputs voided; module rewritten)*
+
+**Finding.** `annotate` selected pole frames as `uid_of[pos]` where `pos` is a POSITION in the 1 M
+anchor sample, not the manifest row (`rows[pos]`); every axis pole therefore embedded the same
+random low-row (corrected-google) frames, so all reported term "hits" were noise. Compounding: no
+certification marker existed and the run did not refuse; patch features were the RAW backbone tokens
+(3rd return of `encode_image_with_patch_tokens`, not the text-aligned head tokens); hits were counted
+against a fixed 0.15 cosine below the instrument's measured noise floor (0.17–0.20, so nearly every
+patch "hit" nearly every term); and the script exited 0 on an empty result.
+
+**Fix.** Module rewritten (`graph_pipeline/dinotxt_bridge.py`; dated deviation annex in
+`v2/dinotxt_bridge_prereg.md`): certify → sha-pinned marker → annotate (refuses without it, rc 2);
+photograph-content ground truth (ANY-model caption terms) with a frame-AUC gate; Meta-notebook image
+geometry (518→528, 33×33, 80 templates); head patch tokens; contrastive statistics (frame: pole-minus-
+opposite-pole cosine; patch: Welch z of max-patch cosine) instead of a threshold; pole frames = the
+55,971 caption frames' top/bottom decile (prereg rule 3 pilot scope, frame-identical with the caption
+channel) read from the s30 disk extraction (the tar path cost ~6 s per tar and was the reason the old
+run took 150 frames/pole); a ≥1 sd embedded-pole separation self-check; overlap@10 + Spearman vs the
+caption T1 ranking (rule 5); per-term score table + word→patch index with 518-frame pixel centres.
+Voided artifacts + the old log: `outputs_v2_7b/dinotxt_bridge/VOID_index_bug_2026-09-02/`.
+
+**Lesson.** A pole-selection step must carry a self-check that the selected frames actually sit on
+the pole in the scoring units; an index that is "a position into a sample" and an index that is "a
+row in the manifest" must never share a variable name. Certification gates exist to be enforced by
+the code, not by the runbook.
+
+## F15 — s07e was computationally infeasible at v2 scale (found 2026-09-02 16:50, fixed same day)
+
+**Symptom.** `s07e_cross_method_consensus` ran 2 h 10 min at 100 % CPU with no output after "62 methods aligned"
+(unit `v2-confirm-refill8`); the two earlier v2 attempts had died before reaching this point (rowmap env 09-01;
+OOM 13:39 09-02), so the step had never completed on v2 data.
+
+**Cause (two loops, both O(raw K) on the UNMASKED anchor).** (1) The chance-corrected AMI per method (F5) called
+sklearn `adjusted_mutual_info_score(anchor_s, lab_s)` on the raw anchor (194,577 Leiden labels incl. 194,253
+sub-floor fragments) against labelings whose HDBSCAN noise is mapped to distinct singletons (C ≈ 13.7 M for the
+leaf settings). sklearn's expected-MI is a Cython loop over every R × C contingency cell: measured ≈ 220 ns/cell
+⇒ ≈ 6.6 days PER labeling at R = 194,577, ≈ 1,000 s at R = 324. (2) Every per-cluster loop
+(`for cid in np.unique(anchor): anchor == cid`) scanned all 16.5 M rows per cluster ⇒ 3.2 × 10¹² comparisons.
+
+**Fix (arithmetic unchanged, scope made F12-consistent).** (a) After alignment the anchor and every aligned
+labeling are restricted to the rows of effective communities (`rigor.effective_partition`, `CLUSTER_MIN_SIZE=100`);
+sub-floor fragments were never candidates (s14 leaves them NaN) and are now excluded here exactly as in s07g/s07h
+(F12); `fragment_floor_min_size` / `fragment_rows_excluded` are written on every output row. (b) `_ami_fast`
+computes sklearn's AMI exactly but handles singleton columns analytically (for b_j = 1 the EMI contribution is
+Σ_i (a_i/N)(1/N) log(N/a_i), identical for every singleton column), running sklearn's EMI only on the
+non-singleton columns; equality with sklearn asserted to 1e-9 on singleton-heavy, all-singleton and identity
+cases (`scripts/one_off/test_s07e_ami_fast.py`); 4.0 s at n = 3 M / 2.55 M singletons ⇒ ~25 s per labeling
+at v2 scale. (c) Earlier the same day: co-association streamed per labeling (`_coassoc_streamed`, equality with
+`rigor.co_association_stability` to 1e-12), paradigm parquets read one at a time, no duplicate full copies
+(the 13:39 OOM). No s07e output existed before the fix, so nothing is voided. Relaunched as `v2-confirm-refill9`.

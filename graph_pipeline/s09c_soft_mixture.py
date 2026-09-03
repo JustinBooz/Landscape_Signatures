@@ -79,12 +79,36 @@ def _l2_chunk(red, s, e):
 
 
 def _kref_for_tag(tag):
-    """K_ref = #clusters in the reference-config Leiden run for this tag."""
+    """K_ref = #clusters in the reference-config Leiden run for this tag.
+    SOFTMIX_KREF_FLOOR=<n> counts only communities with >= n members: v2's
+    fragment-heavy partition (194,577 raw labels; 324 communities >= 100 rows
+    cover 98.8%) otherwise sets an unfittable mixture K. Default 0 keeps the
+    v1 behavior byte-identical."""
     lp = config.leiden_labels_path_tag(tag, config.REF_K, config.REF_GRAPH,
                                        config.REF_RES, config.REF_SEED)
     if not os.path.exists(lp):
         return None
-    return int(np.unique(np.load(lp)).size)
+    lab = np.load(lp)
+    floor = int(os.environ.get("SOFTMIX_KREF_FLOOR", "0"))
+    if floor <= 1:
+        return int(np.unique(lab).size)
+    _, counts = np.unique(lab, return_counts=True)
+    return int((counts >= floor).sum())
+
+
+def _input_fingerprint(tag):
+    """Stat fingerprint of this step's INPUTS (B3 / D16 checkpoint rule): the
+    normed memmap + shape sidecar + the reference Leiden labels. The M-ladder
+    swaps embeddings at the SAME N/tag/filenames (M1→M2 fov swap), so a bare
+    existence checkpoint would silently resume stale mixtures — every cache
+    below records this fingerprint and raises on mismatch
+    (config.check_input_fingerprint). Returns None only if no input exists yet
+    (the step then aborts on its own missing-input checks)."""
+    paths = [config.reduced_embeddings_path(tag), config.reduced_shape_path(tag),
+             config.leiden_labels_path_tag(tag, config.REF_K, config.REF_GRAPH,
+                                           config.REF_RES, config.REF_SEED)]
+    paths = [p for p in paths if os.path.exists(p)]
+    return config.pt_set_fingerprint(paths) if paths else None
 
 
 def _model_ks(k_ref):
@@ -238,11 +262,19 @@ def _epoch(red, gpu_X, family, mus, kappas, var, log_w, record=False):
     return out + (label, top, second, ent) if record else out
 
 
-def _em_fit(red, gpu_X, family, K, ckpt_path, seed, max_iter=25, tol=1e-4):
-    """Full-data EM for one (family, K), GPU-accelerated. Resumes from ckpt (npz)."""
+def _em_fit(red, gpu_X, family, K, ckpt_path, seed, max_iter=25, tol=1e-4,
+            input_fp=None):
+    """Full-data EM for one (family, K), GPU-accelerated. Resumes from ckpt (npz).
+    ``input_fp`` (B3): the inputs' stat fingerprint — recorded into the ckpt and
+    verified on resume (legacy ckpts without one warn-and-proceed)."""
     n, d = red.shape
     if os.path.exists(ckpt_path):
         st = np.load(ckpt_path, allow_pickle=False)
+        if input_fp is not None:
+            recorded = str(st["input_fp"]) if "input_fp" in st.files else ""
+            config.check_input_fingerprint(
+                recorded, input_fp, f"s09c {family}K{K} EM checkpoint", log=logger,
+                rebuild_hint=f"rm {ckpt_path}")
         if bool(st["converged"]):
             logger.info(f"  [{family}K{K}] CHECKPOINT converged params exist")
             return {k: st[k] for k in st.files}
@@ -274,6 +306,8 @@ def _em_fit(red, gpu_X, family, K, ckpt_path, seed, max_iter=25, tol=1e-4):
         prev_ll = mean_ll
         save = {"mus": mus, "weights": weights, "iter": np.int64(it),
                 "loglik": np.float64(mean_ll), "converged": bool(converged)}
+        if input_fp is not None:
+            save["input_fp"] = np.str_(input_fp)
         save["kappas" if family == "vmf" else "var"] = kappas if family == "vmf" else var
         np.savez(ckpt_path + ".tmp.npz", **save)
         os.replace(ckpt_path + ".tmp.npz", ckpt_path)
@@ -284,18 +318,27 @@ def _em_fit(red, gpu_X, family, K, ckpt_path, seed, max_iter=25, tol=1e-4):
     return np.load(ckpt_path, allow_pickle=False)
 
 
-def _assign(red, gpu_X, family, params, assign_path):
+def _assign(red, gpu_X, family, params, assign_path, input_fp=None):
     """One E-step pass over ALL points -> argmax label, top & 2nd responsibility,
-    entropy (GPU-accelerated). Cached at ``assign_path`` (npz)."""
+    entropy (GPU-accelerated). Cached at ``assign_path`` (npz); ``input_fp`` (B3)
+    is recorded + verified like the EM checkpoint."""
     if os.path.exists(assign_path):
         st = np.load(assign_path)
+        if input_fp is not None:
+            recorded = str(st["input_fp"]) if "input_fp" in st.files else ""
+            config.check_input_fingerprint(
+                recorded, input_fp, f"s09c assignment cache {os.path.basename(assign_path)}",
+                log=logger, rebuild_hint=f"rm {assign_path}")
         return st["label"], st["top"], st["second"], st["entropy"]
     mus = params["mus"]; log_w = np.log(np.maximum(params["weights"], 1e-12))
     kappas = params["kappas"] if family == "vmf" else None
     var = params["var"] if family == "gmm" else None
     _, _, _, _, label, top, second, entropy = _epoch(
         red, gpu_X, family, mus, kappas, var, log_w, record=True)
-    np.savez(assign_path + ".tmp.npz", label=label, top=top, second=second, entropy=entropy)
+    save = dict(label=label, top=top, second=second, entropy=entropy)
+    if input_fp is not None:
+        save["input_fp"] = np.str_(input_fp)
+    np.savez(assign_path + ".tmp.npz", **save)
     os.replace(assign_path + ".tmp.npz", assign_path)
     return label, top, second, entropy
 
@@ -333,8 +376,22 @@ def _calibrated_ambiguity(red, gpu_X, mus, temperature=CALIBRATION_TEMPERATURE):
 def run(tag=None, seed=None, max_iter=25, calibrate_ambiguity=True):
     seed = config.RANDOM_STATE if seed is None else seed
     tag = tag or config.active_reduction_tag()
+    input_fp = _input_fingerprint(tag)
     out_parquet = config.softmix_pointwise_path(tag)
     if os.path.exists(out_parquet):
+        # B3: the parquet short-circuit verifies the inputs' fingerprint via its
+        # sidecar (legacy = no sidecar -> warn-and-proceed; mismatch = raise).
+        side = out_parquet + ".inputs.json"
+        recorded = ""
+        if os.path.exists(side):
+            import json as _json
+            with open(side) as f:
+                recorded = (_json.load(f) or {}).get("input_fingerprint", "")
+        if input_fp is not None:
+            config.check_input_fingerprint(
+                recorded, input_fp, f"s09c pointwise parquet {out_parquet}",
+                log=logger, rebuild_hint=f"rm {out_parquet} {side} + the "
+                f"softmix_*_{tag}_params/assign npz caches")
         logger.info(f"[CHECKPOINT] soft-mixture labels already exist: {out_parquet}")
         return
 
@@ -383,8 +440,10 @@ def run(tag=None, seed=None, max_iter=25, calibrate_ambiguity=True):
             assign = os.path.join(config.OUTPUT_DIR, f"softmix_{base}_{tag}_assign.npz")
             logger.info(f"\n--- fitting {base} ---")
             try:
-                params = _em_fit(red, gpu_X, family, K, ckpt, seed, max_iter=max_iter)
-                label, top, second, entropy = _assign(red, gpu_X, family, params, assign)
+                params = _em_fit(red, gpu_X, family, K, ckpt, seed, max_iter=max_iter,
+                                 input_fp=input_fp)
+                label, top, second, entropy = _assign(red, gpu_X, family, params, assign,
+                                                      input_fp=input_fp)
             except (torch.cuda.OutOfMemoryError if torch is not None else RuntimeError) as ex:
                 # GPU contention mid-run: drop to CPU for the rest and retry this model.
                 logger.warning(f"  [{base}] CUDA OOM ({ex}) — falling back to CPU.")
@@ -395,8 +454,10 @@ def run(tag=None, seed=None, max_iter=25, calibrate_ambiguity=True):
                 for p in (ckpt, assign):
                     if os.path.exists(p):
                         os.remove(p)
-                params = _em_fit(red, None, family, K, ckpt, seed, max_iter=max_iter)
-                label, top, second, entropy = _assign(red, None, family, params, assign)
+                params = _em_fit(red, None, family, K, ckpt, seed, max_iter=max_iter,
+                                 input_fp=input_fp)
+                label, top, second, entropy = _assign(red, None, family, params, assign,
+                                                      input_fp=input_fp)
 
             columns[f"{base}_label"] = label
             columns[f"{base}_top"] = top
@@ -440,6 +501,13 @@ def run(tag=None, seed=None, max_iter=25, calibrate_ambiguity=True):
         df[c] = v
     df.to_parquet(out_parquet + ".tmp", index=False)
     os.replace(out_parquet + ".tmp", out_parquet)
+    if input_fp is not None:
+        import json as _json
+        with open(out_parquet + ".inputs.json", "w") as f:
+            _json.dump({"input_fingerprint": input_fp,
+                        "inputs": "normed mmap + shape sidecar + ref Leiden labels",
+                        "rule": "B3/D16: stat fingerprint verified on resume"}, f,
+                       indent=2)
     logger.info(f"\nSoft-mixture pointwise labels saved: {out_parquet}")
 
     pd.DataFrame(summary).to_csv(config.softmix_summary_path(tag), index=False)

@@ -1,0 +1,69 @@
+# Metadata content pre-filter for the Flickr/Commons CORE subsets (registered 2026-08-03).
+#
+# WHY: the structural gate (size/aspect/geo/date) cannot see SUBJECT, and a visual audit of a
+# random 48-image sample per lane showed ~35-40% non-landscape content. Two systematic classes
+# dominate and are trivially identifiable from metadata:
+#   * ORBITAL/AERIAL imagery — NASA/ISS Earth photographs are geotagged at their NADIR point, so
+#     they land in cells with no street coverage and the coverage-fill rule ACTIVELY PREFERS
+#     them (same pathology as the cross-border cells, 2026-08-02).
+#   * DOCUMENTATION PROJECTS — one photographer contributed 10,000 boundary-stone/milestone
+#     photos (hit the per-owner cap). Systematic, close-range, non-landscape.
+# This filter is a CHEAP PRE-PASS, not the authority: the embedding-space semantic gate remains
+# the deciding instrument. Excluding here only saves download+GPU on the obvious cases.
+#
+# Matching: case-insensitive substring against the joined metadata text
+# (Commons: categories + title + artist; Flickr: tags + title). Deliberately conservative —
+# terms that would catch legitimate landscape context ("mountain", "lake", "forest") are NEVER
+# listed. Every drop is counted per-term in the sampler report so over-matching is visible.
+
+exclude_terms:
+  # --- orbital / aerial / remote sensing (not ground-level landscape) ---
+  - "from space"
+  - "iss "
+  - "international space station"
+  - "nasa"
+  - "astronaut"
+  - "satellite image"
+  - "aerial photograph"
+  - "aerial view"
+  - "aerial photos"
+  - "orthophoto"
+  # --- survey / documentation objects (close-range, systematic) ---
+  - "boundary stone"
+  - "milestone"
+  - "grenzstein"
+  - "trigonometric"
+  - "commemorative plaque"
+  - "memorial plaque"
+  # --- indoor / institutional / objects ---
+  - "museum"
+  - "interior of"
+  - "indoor"
+  # --- graphics, not photographs ---
+  - "map of"
+  - "diagram"
+  - "coat of arms"
+  - "logo"
+  - "screenshot"
+  - "drawing"
+  - "engraving"
+  - "painting"
+  # --- events / people-centric ---
+  - "ice hockey"
+  - "speed skating"
+  - "football match"
+  - "volleyball"
+  - "concert"
+  - "wedding"
+  - "portrait of"
+  - "selfie"
+  # --- vehicles as subject (transport documentation) ---
+  - "locomotive"
+  - "rolling stock"
+  - "aircraft"
+  - "airshow"
+
+# Per-owner cap for the core subsets. 10,000 let a single documentation project supply 13% of
+# the Commons selection; 2,000 keeps any one contributor's style/subject bias bounded while
+# still allowing prolific legitimate landscape photographers to contribute meaningfully.
+max_per_owner: 2000

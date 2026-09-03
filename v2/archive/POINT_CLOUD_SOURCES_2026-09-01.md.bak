@@ -1,0 +1,102 @@
+# Point-cloud sources finer than swissSURFACE3D — inventory (verified 2026-08-27)
+
+Purpose: the spatial record's ladder (`SPATIAL_ANALYSIS_DESIGN_DRAFT.md` §2.2) takes the **densest source
+available at each place**; this is the register of what exists. Every row was read on the cited official page
+(portal, geocat, STAC) on 2026-08-27 by a research pass; "not stated" means the page gives no figure. Nothing here
+is from memory unless marked. Cantons not listed under a product have **no cantonal point cloud beyond
+swissSURFACE3D** as far as their portals/geocat show.
+
+## 0. Baseline: swissSURFACE3D (swisstopo)
+
+| generation | flights | density (verbatim) | format | notes |
+|---|---|---|---|---|
+| gen-1 | 2017–2023/24 | «Mind. 5 Pkt/m², im Durchschnitt ca. 15–20 Pkt/m²» | LAS 1.2 zipped, 1 km² tiles | classes 1,2,3,6,9,17; façades merged into 6 |
+| gen-2 | **2024–2029/30, six yearly stages** (spec «mind. 10 Pulse/m²»; product page «Mind. 15 Pkt/m², im Durchschnitt ca. 25–40 Pkt/m²») | COPC LAZ 1.4 | already flown (publishing ~12 months after flight): AI, AR, GL, SH, SZ, SG, TG, ZG, ZH; SZ point cloud published 2026-01-22. Adds classes 14/15 (wire/tower), **26 = façades** (pilot-measured), 27; synthetic water flagged |
+
+Sources: swisstopo product page (de/en), "Beschaffung von LiDAR-Daten", news 2025-03-20 / 2026-01. Correction to the
+draft's earlier wording: the new generation started **2024**, not 2026; per-canton status is the
+`ch.swisstopo.swisssurface3d.metadata` layer on map.geo.admin.ch.
+
+## 1. Cantonal / municipal airborne point clouds — ranked by density
+
+| rank | canton / city | product | year | density (verbatim) | classes | format | access | route | coverage |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **NE** (SITN) | neLidar2022 – Points bruts classifiés | 2022 | «~100 pts/m²» (brochure); geoshop «environ 120 pts/m²»; STAC sample `pc:density` 134.7 | ~15 incl. sol, toits, **façades**, végétation, lignes | LAS/LAZ 1.4 + **COPC**, 3,221 tiles | **free** (SITN conditions) | **STAC direct download** `sitn.ne.ch/services/stac/ne/lidar2022/pointcloud/collection.json` | canton; MNT 2022 at 10 cm |
+| 1b | NE | neLidar2025 | 2025 | not stated yet | — | tiles + 10 cm MNS COG | SITN conditions | STAC `…/ne/lidar2025/collection.json` | canton |
+| 2 | **GE** (SITG) | Nuages de points LiDAR 2025 (annual 2025–28) | Mar–Apr 2025 | «Densité minimum de 100 points au mètre carré» | 16 (TerraScan) | LAS 1.4 PDRF 1, 250 m tiles | «Accès libre» | SITG extractor; Potree viewer; bulk on request | canton |
+| 2b | GE | LiDAR 2023 | Mar 2023 | «densité minimum de 100 points au mètre carré» | 21 | LAS 1.4, 250 m | open | SITG | canton; MNT/MNS **0.2 m** |
+| 2c | GE | LiDAR 2021 (Thônex/Chêne-Bourg) | 2021 | «175–220 points au mètre carré», ±4 cm | 15 | — | — | SITG (page currently 404; geocat record) | 2 communes |
+| 2d | GE | LiDAR 2019 / 2017 / 2013 | | «25 pts/m²» (2019, 2017); «15» (2013) | 11 | — | open | SITG | canton |
+| 3 | **AG** (AGIS) | LiDAR-Punktdaten 2024 (`AGIS.kai_lidarpoint24`) | Mar–Apr 2024 | «durchschnittliche Punktdichte (exkl. Gewässerfläche) beträgt **85 Punkte/m²** (Standardabweichung 65)» | 1,2,3,6,7,9,17,64 (lines/masts) | LAS per municipality | **free**, attribution "Daten des Kantons Aargau" | `api.geo.ag.ch/v1/data/downloads/AGIS.kai_lidarpoint24/download/LAS/gemeinde_<name>` | canton + 300 m buffer |
+| 3b | AG | LiDAR-Punktdaten 2019 | 2019 | «30.8 Punkte/m² (Standardabweichung 17.2)» | 1,2,64 | LAZ | free | Geodatenliste `AGIS.kai_lidarpoint19` | canton |
+| 4 | **VD Riviera** (Cartoriviera: Vevey → Villeneuve, **incl. Montreux = the pilot tile**) | LiDAR-Riviera 2024 – Points bruts (+ MNS **0.1 m**, MNT 0.2 m) | Jun 2024 | «50 à 150 pts/m² selon les catégories» | ~15 incl. walls, fences, vehicles, roof objects | LAS, xyz | **paid; no retransmission / web publication** | viageo.ch (300468); viewer cartoriviera.ch/3d/lidar.html | 11 communes |
+| 5 | **Lausanne** | LiDAR 2024 – Nuage de points | 2024 | «Densité moyenne de points = 23.96 points/m²» | 8 (1,2,3,4,6,9,17,20) | LAS | chargeable; no republication | viageo | city; MNT 2025 0.25 m is open |
+| 6 | **ZH** canton (+ Stadt Zürich, Winterthur) | LIDAR Laserscanning-Punktwolke 2021–2022 (Geolion 4289) | 2021–22 | «Mittlere Punktedichte von 16 Pkt/m²» | 1,2,3,4,5,6,7,10,12,15 (no façade class) | LAZ | **OGD – freie Nutzung und Weitergabe** | GIS-Browser `maps.zh.ch/?ogddownload`; `maps.zh.ch/download/hoehen/2022`; Stadt Zürich OGD mirror (download/557) | canton |
+| 6 | **LU** | DOM 2024, Punktwolke (`DOM24WLK_DS_V1`) + DTM 2024 Punktwolke | 2024 | «Die minimale Punktdichte beträgt 16 pro m²» | ~13 (ASPRS 1.4) incl. **façades**, HV lines/masts, bridges, water | LAS 1.4 | **Open-By**, free | `daten.geo.lu.ch/produkt/dom24wlk_ds_v1` (+ STAC API) | canton; DTM/DOM 0.25 m |
+| 6 | LU | Bathymetrie Punktwolke (`BATHYWLK_DS`) | 2022 | not stated | lake bed (MBES + LiDAR) | zLAS/XYZ | Open-By | daten.geo.lu.ch | all LU lakes (+NW/OW/SZ/UR partners) |
+| 6 | **BL** | LiDAR Laserscanning 2024 | Feb–Mar 2024 | «mittleren Punktdichte von 16 Pkt/m²» | 12 incl. **façades**, cranes, HV lines, bridges | LAS | public, free GeoShop | geo.bl.ch GeoShop `3D_LiDAR_Punktwolke`; LidarView BL | canton; DTM 0.25 m |
+| 6 | BL | LiDAR 2021 | 2021 | 16 Pkt/m² | 11 | LAZ | free | GeoShop | canton |
+| 6 | **SO** | Punktwolke (LiDAR 2019 / 2018) | 2018–19 | «mittleren Punktdichte von 16 Punkten pro m²», 10 cm (1σ) | not listed | LAZ | OPEN | `data.geo.so.ch?filter=ch.so.agi.lidar_2019.pointcloud` | canton |
+| 7 | **Stadt Bern** | LIDAR-Punktwolke («Klassierte RGB-Punktwolke») | Jun 2023 (also May 2020) | not stated | classified (list not published) | LAS, XYZ | free, cite "Geodaten Stadt Bern" | map.bern.ch/geoportal `LIDAR_Punktwolke` | city |
+| 8 | **JU** | swisstopo 2022 cloud re-classified by the canton | 2022 | «plus de 12 points» / m² | sol, bâtiments, végétation, ponts | CSV/DXF/LAS export | free (level A) | geo.jura.ch/geo3d | canton (= swissSURFACE3D density) |
+| — | **BE** canton | LBROHPW (2011–14) | 2011–14 | «4 Punkte pro m²» — **coarser** than swissSURFACE3D | classified | LAS | free | geofiles.be.ch STAC | canton (historic only) |
+| — | **BS** | no point-cloud product published; DOM/DTM grids 0.25 m from ALS May 2021 (flights 2012/2021/2024, 3-year cycle) | 2021/2024 | not stated | grids only | GeoTIFF/XYZ | free | shop.geo.bs.ch; PlexMap Points viewer | canton |
+| — | **FR** | LiDAR Fribourg 2016 (points bruts classifiés) | 2016 | conflicting: geocat «0.5 point/m²» (sic) vs SGéo «minimale 5, le plus souvent > 10» | 10 | LAS 1.4 | state property; no public download found → order SGéo | maps.fr.ch | canton |
+| — | **VS** | none canton-wide; Val d'Hérens helicopter LiDAR 2011–12 | | 8 pts/m² | — | LAS | public (order) | geo.vs.ch | ~450 km² |
+| — | **VD** canton | none beyond swissSURFACE3D (2018–19 flights); MNT/MNS 0.5 m | | — | — | xyz | CHF 10/km² (free research) | viageo | canton |
+| — | **AR + AI** | Höhenmodell 2019 (joint airborne laser scanning with Orthofoto 2019) | 2019 | «durchschnittlich 10 Messpunkten pro Quadratmeter» — coarser than swissSURFACE3D | not stated | shop offers grids/contours only, **no point-cloud product listed** | AR free with registration | geodatenshop.geoportal.ch | both cantons |
+| — | **TG** | Klassifizierte Punktwolke BTS-OLS (2013, road corridors), Punktwolke Bodensee (2014, LUBW), Kantonsstrassen 3D Roadmapping (infra3D mobile mapping 2015–25); 2014 helicopter LiDAR («achtmal vom Laserstrahl gemessen» per m²) press-only | 2013–25 | not stated / ~8 pts/m² | ground, low/high veg, buildings, bridges, roads | LAS | **all «nur für interne Verwendung Kanton Thurgau»** — nothing downloadable | none | corridors / lake |
+| — | **SH** | DTM/DOM 2013 rasters 0.5 m (OGD, `data.geo.sh.ch/ogd/dtm_asc.zip`) | 2013 | not stated; 0.15 m height accuracy | raster only | ASCII/XYZ | free | OGD | canton |
+| — | **SG / Stadt St. Gallen** | DTM-AV Rohdaten 2002 (ASCII xyz, on order); flood-model DTM (thinned points); city DGM explicitly = swissSURFACE3D 2017/18 | 2002 | not stated | — | ASCII | order via AREG | — | canton |
+| — | **FL** | DTM/DOM 2015 (TopScan; «Punktdichte 4 Punkte pro Quadratmeter»), DTM 2001 (~0.5 pts/m²); the "Liechtenstein LiDAR 2018/2024" potree viewers are the swisstopo flights (5.7–6.0 × 10⁹ pts) | 2015 | 4 pts/m² — coarser | not stated | LAS/ASC/GeoTIFF 0.5 m | free on registration (ATG geoshop) | ATG | whole FL |
+| — | **Winterthur** | 3D-Stadtmodell LoD1/LoD2 from cantonal 2015 imagery; no own LiDAR | 2015 | n/a | — | CityGML | CC0 | on request | city |
+| — | **ZG, SZ, UR, OW, NW, GL, GR, TI/Lugano** | none beyond swissSURFACE3D (ZG: ALS-derived rasters + a 2026 viewer cloud; GR: geo.gr.ch/GeoGR resell swisstopo-based DTM/DOM only; TI: «LIDAR di nuova generazione 2019–2020» = swissSURFACE3D, data.geo.ti.ch mirrors the swisstopo COGs; GL: only swissALTI3D contours) | | | | | | | gen-2 swissSURFACE3D published 2026-02-17 for SG/AR/AI/GL/FL and 2026-04-14 for SH/SZ/TG/ZG/ZH |
+
+## 2. Mobile-mapping / terrestrial (open)
+
+| owner | product | year | density | access |
+|---|---|---|---|---|
+| NE | neStreetLidar2020 (mobile mapping + 360° imagery) | Apr 2020 | «~1,200 à 5,000 pts/m²» | on request (not in geoshop); ~640 km cantonal roads, ~100 m swath |
+| GE | Nuages de points LiDAR corps de rue 2012 | 2012 | «très haute densité» (no figure) | open, SITG; 70 km TPG tram/trolleybus lines |
+
+No other canton/city publishes open terrestrial or mobile scans (geocat "Mobile Mapping": only Bern-internal and two Romandie street scans; Thurgau's infra3D road mapping is internal-only).
+
+## 3. What this changes for the record
+
+- **Angular adequacy scales with √density.** r_adeq = s / tan δθ with s = 1/√density:
+  16 pts/m² (s = 0.25 m) → 0.1° adequate beyond ~143 m, 0.5° beyond ~29 m; **100 pts/m² (s = 0.10 m) → 57 m / 11 m**;
+  gen-2 swissSURFACE3D at 30 pts/m² (s = 0.18 m) → 105 m / 21 m. Dense cantonal clouds shrink the near-field zone
+  where only the continuous surface can serve the fine channels by 2–3×, and they sample façades and street
+  furniture that 16 pts/m² airborne data barely touch (Cartoriviera lists walls, fences, vehicles as classes).
+- **A mixed-source national record is the design.** Every scene carries `source`, `density`, `year`, `class
+  schema` as provenance (draft §2.2 "regime = provenance"); the ladder takes the densest source covering the
+  place. Class schemas differ by provider — the record keeps the provider's raw classes plus a harmonised
+  group map (ground / vegetation / building-roof / façade / water / bridge / wire / other), as the pilot already
+  does for the 2018/2024 schema split.
+- **Open + dense + machine-fetchable today:** NE 2022 (COPC via STAC — the ideal container), GE 2023/2025 (LAS
+  tiles via SITG), AG 2024 (LAS per municipality via API), ZH 2021/22 (LAZ OGD), LU 2024 (LAS via STAC), BL 2024
+  (GeoShop), SO 2018/19 (CKAN). Together these cover the densest-populated third of the corpus footprint.
+- **The pilot tile (Montreux) has a 50–150 pts/m² June-2024 cloud (Cartoriviera) — but paid and not
+  republishable.** Whether to license it for the pilot (it would give the direct 16 → ~100 pts/m² comparison on
+  the very scenes already rendered) is the user's call; the free alternative for the same comparison is any NE or
+  GE tile, where the gen-1 swissSURFACE3D cloud also exists.
+
+## 4. Not verified / gaps
+
+SITG 2009/2005 densities; FR 2016 raster resolution and the 0.5-vs-5 pts/m² contradiction; Stadt Bern 2023 and
+NE 2025 densities; ZH tile size; BS 2021/2024 raw density (no page states it; the "high-density" reputation is
+unverified). The east-CH sweep is now complete (geocat `_search` per organisation + every cantonal portal +
+opendata.swiss CKAN, 2026-08-27): **no eastern or southern canton, and no city there, has an airborne point cloud
+finer than swissSURFACE3D** — the finer sources are all in the west and north-west (NE, GE, AG, VD-Riviera,
+Lausanne) plus the 16 pts/m² tier (ZH, LU, BL, SO). For the east, the gen-2 swissSURFACE3D (25–40 pts/m², COPC,
+published Feb/Apr 2026 for SG/AR/AI/GL/FL/SH/SZ/TG/ZG/ZH) IS the densest source.
+
+## 5. Coverage summary (what the ladder will actually use)
+
+| tier | density | where | share of the corpus footprint (approx., by canton) |
+|---|---|---|---|
+| dense cantonal, open | 85–135 pts/m² | NE, GE, AG | ~10 % |
+| dense, paid | 24–150 pts/m² | Lausanne, Riviera (Montreux) | <1 % |
+| gen-2 swissSURFACE3D | 25–40 pts/m² | published: SG, AR, AI, GL, FL, SH, SZ, TG, ZG, ZH; rest by 2030 | ~30 % today → 100 % |
+| 16 pts/m² cantonal, open | 16 | ZH (2021/22), LU, BL, SO | superseded by gen-2 where published |
+| gen-1 swissSURFACE3D | 15–20 | everywhere else (BE, VD, VS, FR, JU, TI, GR, UR, OW, NW, BS…) | remainder |

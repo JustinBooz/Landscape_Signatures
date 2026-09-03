@@ -31,6 +31,26 @@ density view, not a replacement.)
 NOT in run_pipeline.STEPS; run explicitly:
     conda run -n baukultur_vpr python -m s07g_clusterability
 Output: clusterability_report.json (+ .md).
+
+G6 subset-population protocol (D5; WSF_READINESS B8) — s07g runs UNCHANGED on an
+exported G6 population subset via config's env routing. The subset dir is an
+isolated s02-contract dataset built by `v2_dedup/export_subsets.py` (memmap +
+manifest + subset_meta.json); the invocation is:
+
+    export LANDSCAPE_VARIANT=synthetic SYNTH_OUT=outputs_synthetic/<name> \
+           SYNTH_DIM=<D> REDUCTION_TAG=native<D>
+    python s04_faiss_knn.py                                  # kNN on the subset
+    REFERENCE_ONLY=1 python s05_graph.py && REFERENCE_ONLY=1 python s06_leiden.py
+    python s07i_persistent_homology.py
+    python s07g_clusterability.py --g6 --subset-dir outputs_synthetic/<name>
+
+`--g6` PINS the certified V2 instrument flags (--gap-nulls 12 --gap-null manifold
+--gap-readout modes --gap-ensemble-verdict) — the argparse DEFAULTS are the
+retired sphere/dispersion descriptors and must never carry a G6 verdict; a G6-mode
+run with any conflicting flag RAISES. `--subset-dir` verifies the process is
+actually routed at that dataset (config.OUTPUT_DIR == subset dir) and folds the
+subset provenance (parent variant, population, dedup kind) into the report; an
+aim_v2 parent marks the report ONE-DIRECTIONAL (falsifier only, D17/amendment #4).
 """
 
 from __future__ import annotations
@@ -165,6 +185,11 @@ def _within_dispersion_streamed(get_chunk, labels_of_chunk, n, d, K, CH=200_000)
     for s in range(0, n, CH):
         e = min(s + CH, n)
         X = get_chunk(s, e); lab = labels_of_chunk(s, e)
+        # rows below the fragment floor carry label -1: EXCLUDE them (np.add.at
+        # would silently wrap -1 onto cluster K-1 — audit 2026-09-01).
+        m = lab >= 0
+        if not m.all():
+            X, lab = X[m], lab[m]
         # accumulate per-cluster vector sums and counts
         np.add.at(S, lab, X)
         np.add.at(nr, lab, 1.0)
@@ -194,8 +219,14 @@ def _gap_statistic_full(tag, n_null, seed, null_model="sphere"):
     if not os.path.exists(lp):
         return None
     labels = np.load(lp)
-    ids, inv = np.unique(labels, return_inverse=True)
+    keep, ids, inv_keep, n_drop = rigor.effective_partition(labels)
     K = ids.size
+    if n_drop:
+        print(f"[s07g] fragment floor CLUSTER_MIN_SIZE: K={K:,} "
+              f"communities kept, {n_drop:,} rows in sub-floor fragments "
+              f"EXCLUDED from the gap statistic (reported)", flush=True)
+    inv = np.full(len(labels), -1, dtype=np.int64)
+    inv[keep] = inv_keep
     red = config.load_reduced(tag, mode="r")
     n, d = red.shape
     CH = 200_000
@@ -241,6 +272,12 @@ def _gap_statistic_full(tag, n_null, seed, null_model="sphere"):
     out = rigor.gap_statistic(w_obs, np.array(w_null)) | {"k": int(K),
                                                           "w_obs": w_obs,
                                                           "null_model": null_model}
+    # fragment-floor provenance (characterize, never silently drop)
+    out["fragment_floor"] = {"min_size": rigor.cluster_min_size(),
+                             "k_effective": int(K),
+                             "k_raw": int(np.unique(labels).size),
+                             "n_rows_sub_floor": int(n_drop),
+                             "frac_rows_sub_floor": float(n_drop / max(len(labels), 1))}
     if kappa_fit is not None:
         out["vmf_kappa_fit"] = kappa_fit
     return out
@@ -271,7 +308,7 @@ def _gap_statistic_manifold(tag, n_pairs, seed, n_bins=20, n_draw_cap=2_000_000,
     dpath = config.knn_distances_path_tag(tag, k)
     if not (os.path.exists(lp) and os.path.exists(dpath)):
         return None
-    K = int(np.unique(np.load(lp)).size)
+    K = int(rigor.effective_partition(np.load(lp))[1].size)   # fragment floor
     red = config.load_reduced(tag, mode="r")
     n, d = red.shape
     sims = np.load(dpath, mmap_mode="r")             # (N, K) cosine IPs, descending
@@ -465,15 +502,92 @@ def _gap_statistic_manifold(tag, n_pairs, seed, n_bins=20, n_draw_cap=2_000_000,
     return out
 
 
+# The battery-certified V2 verdict instrument (GAP_BATTERY_CERTIFIED.marker,
+# 2026-06-07). The argparse DEFAULTS are the retired descriptors; only this
+# combination may carry a G6 verdict (PREREGISTRATION §2 G6; amendment #2f).
+G6_CERTIFIED_FLAGS = {"gap_nulls": 12, "gap_null": "manifold",
+                      "gap_readout": "modes", "ensemble_verdict": True}
+# One-directional control backbones (D17 / amendment #4): continuum on these may
+# never be cited as positive confirmation; modes on them falsify.
+ONE_DIRECTIONAL_VARIANTS = ("aim_v2",)
+
+
+def _validate_subset_dir(subset_dir, tag):
+    """G6 subset-dir contract check (D5): the process must actually be ROUTED at
+    the exported subset (LANDSCAPE_VARIANT=synthetic SYNTH_OUT=<dir> ...), and the
+    dir must carry the exporter's subset_meta.json. Returns the subset meta dict.
+    Raises with the exact injection env line on any mismatch — never proceeds on
+    the wrong dataset."""
+    sd = os.path.realpath(subset_dir)
+    out = os.path.realpath(config.OUTPUT_DIR)
+    meta_p = os.path.join(sd, "subset_meta.json")
+    meta = None
+    if os.path.exists(meta_p):
+        with open(meta_p) as f:
+            meta = json.load(f)
+    if sd != out:
+        hint = (meta or {}).get("injection_env") or (
+            f"LANDSCAPE_VARIANT=synthetic SYNTH_OUT=<repo-rel {subset_dir}> "
+            f"SYNTH_DIM=<D> REDUCTION_TAG=native<D>")
+        raise RuntimeError(
+            f"[s07g] --subset-dir {subset_dir} != active OUTPUT_DIR {config.OUTPUT_DIR} "
+            f"— this process is NOT routed at the subset. Launch with:\n  export {hint}")
+    if meta is None:
+        raise RuntimeError(
+            f"[s07g] {meta_p} missing — --subset-dir must point at a dataset built "
+            f"by v2_dedup/export_subsets.py (the G6 population contract).")
+    if meta.get("tag") and meta["tag"] != tag:
+        raise RuntimeError(
+            f"[s07g] subset tag {meta['tag']!r} != active reduction tag {tag!r} "
+            f"— export REDUCTION_TAG={meta['tag']} for this subset.")
+    return meta
+
+
 def run(tag=None, dip_sample=None, gap_nulls=3, seed=None, gap_null="sphere",
-        ensemble_verdict=False, gap_readout="dispersion", gap_k=None):
+        ensemble_verdict=False, gap_readout="dispersion", gap_k=None,
+        g6_mode=False, subset_dir=None):
     seed = config.RANDOM_STATE if seed is None else seed
     tag = tag or config.active_reduction_tag()
+    if g6_mode:
+        got = {"gap_nulls": gap_nulls, "gap_null": gap_null,
+               "gap_readout": gap_readout, "ensemble_verdict": ensemble_verdict}
+        if got != G6_CERTIFIED_FLAGS or (gap_k is not None
+                                         and int(gap_k) != config.REF_K):
+            raise RuntimeError(
+                f"[s07g] G6 mode requires the CERTIFIED instrument flags "
+                f"{G6_CERTIFIED_FLAGS} at the reference density scale "
+                f"(k={config.REF_K}); got {got} gap_k={gap_k}. The argparse "
+                f"defaults are the retired descriptors and must never carry the "
+                f"G6 verdict (amendment #2f) — use --g6 to pin them.")
+    subset_meta = _validate_subset_dir(subset_dir, tag) if subset_dir else None
     target_dim = config.dim_from_tag(tag) or config.EMBEDDING_DIM
     report = {"reference_tag": tag, "variant": config.VARIANT, "target_dim": target_dim,
               "gap_null_model": gap_null}
+    if g6_mode:
+        report["g6_mode"] = True
+        report["g6_certified_flags"] = dict(G6_CERTIFIED_FLAGS)
+    parent_variant = (subset_meta or {}).get("variant") or config.VARIANT
+    if subset_meta is not None:
+        report["subset"] = {
+            "name": subset_meta.get("name"),
+            "parent_variant": subset_meta.get("variant"),
+            "n_rows": subset_meta.get("n_rows"),
+            "population": subset_meta.get("population"),
+        }
+    if parent_variant in ONE_DIRECTIONAL_VARIANTS:
+        report["one_directional_control"] = {
+            "variant": parent_variant,
+            "rule": ("D17/amendment #4: this backbone did not clear the peer probe "
+                     "bar — a continuum verdict here is WEAK evidence and may NOT "
+                     "be cited as positive confirmation of generality; persistent "
+                     "modes here would be STRONG evidence against the continuum."),
+        }
     print(f"[s07g] clusterability of reference space '{tag}' (variant={config.VARIANT}, "
-          f"gap null={gap_null})")
+          f"gap null={gap_null}"
+          + (", G6-certified mode" if g6_mode else "")
+          + (f", subset={subset_meta.get('name')}" if subset_meta else "")
+          + (", ONE-DIRECTIONAL control" if parent_variant in
+             ONE_DIRECTIONAL_VARIANTS else "") + ")")
 
     # --- intrinsic dimension — FULL dataset via s04 kNN ----------------------
     idim, r1_all, dropped = _full_twonn_and_nn_distances(tag)
@@ -804,9 +918,37 @@ if __name__ == "__main__":
                     help="density/graph scale for the manifold null (default "
                          "REF_K=100; s07k varies 50/200 — non-default k writes "
                          "a _k<k>-suffixed report)")
+    ap.add_argument("--g6", action="store_true",
+                    help="G6 preset (D5): PIN the certified verdict instrument "
+                         "(--gap-nulls 12 --gap-null manifold --gap-readout modes "
+                         "--gap-ensemble-verdict). Raises if a conflicting gap "
+                         "flag is also passed — the argparse defaults are the "
+                         "retired descriptors and must never carry a G6 verdict.")
+    ap.add_argument("--subset-dir", default=os.environ.get("S07G_SUBSET_DIR"),
+                    help="exported G6 population dataset dir (v2_dedup/"
+                         "export_subsets.py output; env S07G_SUBSET_DIR). "
+                         "Verifies the process is routed at that dataset and "
+                         "records the subset provenance in the report.")
     ap.add_argument("--seed", type=int, default=None)
     args = ap.parse_args()
+    if args.g6:
+        _defaults = {"gap_nulls": 3, "gap_null": "sphere",
+                     "gap_readout": "dispersion", "gap_k": None}
+        _certified = {"gap_nulls": 12, "gap_null": "manifold",
+                      "gap_readout": "modes", "gap_k": None}
+        _conflicts = {k: getattr(args, k) for k in _certified
+                      if getattr(args, k) not in (_defaults[k], _certified[k])}
+        if _conflicts:
+            raise SystemExit(
+                f"[s07g] --g6 pins the certified flags {_certified} + "
+                f"--gap-ensemble-verdict; conflicting explicit flag(s): "
+                f"{_conflicts}. Drop them (or drop --g6 for a non-verdict run).")
+        args.gap_nulls = _certified["gap_nulls"]
+        args.gap_null = _certified["gap_null"]
+        args.gap_readout = _certified["gap_readout"]
+        args.gap_ensemble_verdict = True
     run(tag=args.tag, dip_sample=args.dip_sample, gap_nulls=args.gap_nulls,
         seed=args.seed, gap_null=args.gap_null,
         ensemble_verdict=args.gap_ensemble_verdict,
-        gap_readout=args.gap_readout, gap_k=args.gap_k)
+        gap_readout=args.gap_readout, gap_k=args.gap_k,
+        g6_mode=args.g6, subset_dir=args.subset_dir)

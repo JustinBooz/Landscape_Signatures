@@ -1,0 +1,67 @@
+{
+  "config": {
+    "ckpt": "bidirectional_model/checkpoints/phase4_field/best_val_nll.pt",
+    "n_query": 5000,
+    "n_prior": 30000,
+    "bandwidth_m": 5000.0,
+    "grid_m": 2000.0,
+    "grid_chunk": 8,
+    "val_fraction": 0.02,
+    "split_block_m": 2000.0,
+    "split_buffer_m": 1000.0,
+    "n_heatmaps": 6,
+    "min_cell_images": 20,
+    "seed": 0,
+    "device": "cuda",
+    "out": "bidirectional_model/eval/deliverables/field_deliverables"
+  },
+  "checkpoint_step": 3000,
+  "mdn_conditional_minus_prior": {
+    "mean_gain_nats": 1.7332626581192017,
+    "median_gain_nats": 1.8663434982299805,
+    "frac_queries_positive_gain": 0.7736,
+    "gain_quantiles_nats": {
+      "p05": -2.4350664138793943,
+      "p25": 0.1849675178527832,
+      "p75": 3.442805767059326,
+      "p95": 5.5729463577270515
+    },
+    "hedged_density": true,
+    "note": "exact MDN density vs coverage-prior KDE, both per-m\u00b2; no kNN proxy, no floor"
+  },
+  "mode_localization": {
+    "median_mode_error_km": 20.231004903472105,
+    "mean_mode_error_km": 41.9797087327331,
+    "frac_err_below_5km": 0.0938,
+    "frac_err_below_10km": 0.2736,
+    "frac_err_below_25km": 0.5568,
+    "frac_err_below_50km": 0.7318
+  },
+  "hpd_calibration": {
+    "coverage_at_nominal_50": 0.2686,
+    "coverage_at_nominal_90": 0.6996,
+    "mean_abs_ecdf_deviation": 0.17538949835964576,
+    "note": "u = HPD mass needed to cover truth; calibrated => u~Uniform, coverage@x = x"
+  },
+  "spread_vs_localizability": {
+    "spearman_rho": -0.43184756644248407,
+    "p_value": 2.5739042277044523e-226,
+    "n": 5000,
+    "note": "expected NEGATIVE: highly localizable images -> tighter densities"
+  },
+  "edge_survival": {
+    "spearman_rho": 0.14598010883932058,
+    "p_value": 4.126193997733753e-43,
+    "n_cells": 8799,
+    "note": "||\u0394z_ctx|| per cell vs cell-mean measured perceptual gradient (s16)"
+  },
+  "heatmaps": {
+    "best": "bidirectional_model/eval/deliverables/heatmap_best.png",
+    "median": "bidirectional_model/eval/deliverables/heatmap_median.png",
+    "worst": "bidirectional_model/eval/deliverables/heatmap_worst.png",
+    "random0": "bidirectional_model/eval/deliverables/heatmap_random0.png",
+    "random1": "bidirectional_model/eval/deliverables/heatmap_random1.png",
+    "random2": "bidirectional_model/eval/deliverables/heatmap_random2.png"
+  },
+  "elapsed_s": 20.7
+}

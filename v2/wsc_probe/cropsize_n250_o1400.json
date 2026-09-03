@@ -1,0 +1,21 @@
+{
+  "n_frames": 250,
+  "raw_download": {
+    "n": 250,
+    "median": 83403,
+    "mean": 92102
+  },
+  "native_reencode_q90": {
+    "n": 250,
+    "median": 119667,
+    "mean": 132929
+  },
+  "crop518_q90": {
+    "n": 250,
+    "median": 52725,
+    "mean": 57605
+  },
+  "modal_dims": "[((1024, 576), 146), ((1024, 768), 87), ((1024, 771), 6), ((1024, 766), 4)]",
+  "reencode_inflation_x": 1.443,
+  "crop518_vs_raw_x": 0.625
+}

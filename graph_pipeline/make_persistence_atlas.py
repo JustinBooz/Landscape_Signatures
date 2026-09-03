@@ -37,13 +37,27 @@ import pandas as pd
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE)
+import config          # noqa: E402
+import interp_common   # noqa: E402
 
-OUT7 = os.path.join(BASE, "outputs")
-OUTV = os.path.join(BASE, "outputs_vith16plus")
-OUTJ = os.path.join(BASE, "outputs_vjepa2")
+# Generation-scoped routing (WSF B21): anchor + peers from interp_common.
+# TIER SEMANTICS RESTATED FOR v2 (WSF B21 / D17, prereg amendment drafted in
+# v2/PREREG_AMENDMENTS_DRAFTS.md): tiers are computed over the BIDIRECTIONAL
+# peers only. AIM (aim_v2) is the one-directional control — a LOW best-match J
+# against AIM must NEVER demote a community; its J is reported alongside as
+# falsifier-only context (a HIGH J on AIM is corroborating, a low one is
+# uninformative about the community). v1 semantics (vith16plus + vjepa2, both
+# bidirectional) are byte-identical to the registered behavior.
+interp_common.require_anchor_variant("make_persistence_atlas")
+_TRIO = interp_common.variant_trio()
+ANCHOR_V, OUT7, ANCHOR_TAG, _AD, _ = _TRIO[0]
+PEERS = [(v, d, tag) for v, d, tag, _dim, _one in _TRIO[1:]]
+TIER_PEERS = [v for v, d, tag, _dim, one in _TRIO[1:] if not one]
+INFO_PEERS = [v for v, d, tag, _dim, one in _TRIO[1:] if one]
 ATLAS = os.path.join(OUT7, "persistence_atlas")
+if interp_common.is_v2():
+    interp_common.assert_v2_write_dir(ATLAS, "persistence_atlas")
 MAPS = os.path.join(ATLAS, "maps")
-REF = "leiden_{tag}_k100_snn_jaccard_res100_seed0.npy"
 J_STRONG, J_MOD = 0.5, 0.3
 SAMPLE_PER_CLUSTER = 50_000
 
@@ -55,29 +69,18 @@ def log(msg):
 
 
 def aligned_labels():
-    """Confident 3-way aligned rows -> (rows_7b, lab7, labv, labj)."""
-    al = pd.read_parquet(os.path.join(OUT7, "cross_variant_alignment.parquet"))
-    al = al[al.confident & al.image_id_7b.notna() & al.image_id_vjepa2.notna()]
-
-    def rows_for(col, mdir):
-        m = pd.read_parquet(os.path.join(mdir, "manifest.parquet"),
-                            columns=["image_id"])
-        m["row"] = np.arange(len(m), dtype=np.int64)
-        j = al[[col]].merge(m, left_on=col, right_on="image_id", how="left")
-        return j["row"].to_numpy()
-
-    r7 = rows_for("image_id_7b", OUT7)
-    rv = rows_for("image_id_vith16plus", OUTV)
-    rj = rows_for("image_id_vjepa2", OUTJ)
-    ok = ~(np.isnan(r7.astype(float)) | np.isnan(rv.astype(float))
-           | np.isnan(rj.astype(float)))
-    r7, rv, rj = (r7[ok].astype(np.int64), rv[ok].astype(np.int64),
-                  rj[ok].astype(np.int64))
-    l7 = np.load(os.path.join(OUT7, REF.format(tag="native4096")))[r7]
-    lv = np.load(os.path.join(OUTV, REF.format(tag="native1280")))[rv]
-    lj = np.load(os.path.join(OUTJ, REF.format(tag="native1664")))[rj]
-    log(f"aligned confident rows: {len(l7):,}")
-    return r7, l7, lv, lj
+    """Confident aligned rows (generation rowmap) -> (rows_anchor, lab_anchor,
+    {peer_variant: peer_labels})."""
+    rows = interp_common.aligned_rows()
+    r7 = rows[ANCHOR_V]
+    l7 = np.load(interp_common.leiden_ref_path(OUT7, ANCHOR_TAG))[r7]
+    peer_labs = {}
+    for v, d, tag in PEERS:
+        peer_labs[v] = np.load(interp_common.leiden_ref_path(d, tag))[rows[v]]
+    log(f"aligned confident rows: {len(l7):,} "
+        f"(anchor {ANCHOR_V}; tier peers {TIER_PEERS}; "
+        f"one-directional info-only {INFO_PEERS or 'none'})")
+    return r7, l7, peer_labs
 
 
 def best_match(a, b):
@@ -89,15 +92,21 @@ def best_match(a, b):
     return keep[["b", "J"]]
 
 
-def build_table(l7, lv, lj):
-    mv, mj = best_match(l7, lv), best_match(l7, lj)
-    t = pd.DataFrame({"size_7b_aligned": pd.Series(l7).value_counts().sort_index()})
-    t["vith_partner"], t["J_vith"] = mv.b, mv.J
-    t["vjepa2_partner"], t["J_vjepa2"] = mj.b, mj.J
-    t["J_min"] = t[["J_vith", "J_vjepa2"]].min(axis=1)
-    t["tier"] = np.where(
-        (t.J_vith >= J_STRONG) & (t.J_vjepa2 >= J_STRONG), "STRONG",
-        np.where((t.J_vith >= J_MOD) & (t.J_vjepa2 >= J_MOD), "MODERATE", "-"))
+def build_table(l7, peer_labs):
+    """Best-match partners per peer; TIER over the bidirectional peers only
+    (AIM one-directional: reported J, never a demotion input — see header)."""
+    t = pd.DataFrame({"size_anchor_aligned":
+                      pd.Series(l7).value_counts().sort_index()})
+    for v, lab in peer_labs.items():
+        m = best_match(l7, lab)
+        t[f"{v}_partner"], t[f"J_{v}"] = m.b, m.J
+    tier_cols = [f"J_{v}" for v in TIER_PEERS]
+    if not tier_cols:
+        raise RuntimeError("no bidirectional tier peers in this generation — "
+                           "tiering is undefined")
+    t["J_min"] = t[tier_cols].min(axis=1)
+    t["tier"] = np.where(t["J_min"] >= J_STRONG, "STRONG",
+                         np.where(t["J_min"] >= J_MOD, "MODERATE", "-"))
     t.index.name = "cluster_id"
     return t
 
@@ -144,7 +153,7 @@ def spatial_and_profiles(t, rows7, l7):
                           columns=["lv95_easting", "lv95_northing", "image_id"])
     E = man.lv95_easting.to_numpy(np.float64)
     N = man.lv95_northing.to_numpy(np.float64)
-    lab_full = np.load(os.path.join(OUT7, REF.format(tag="native4096")))
+    lab_full = np.load(interp_common.leiden_ref_path(OUT7, ANCHOR_TAG))
     lpath = os.path.join(OUT7, "labes", "labes_enriched.parquet")
     lab_cols, lab_df = [], None
     if os.path.exists(lpath):
@@ -207,8 +216,9 @@ def draw_maps(t, coords):
             continue
         fig, ax = plt.subplots(figsize=(6, 4))
         ax.scatter(c[0], c[1], s=0.5, alpha=0.5)
+        jtxt = "/".join(f"{t.loc[cid, f'J_{v}']:.2f}" for v, _d, _tg in PEERS)
         ax.set_title(f"c{cid} — {str(t.loc[cid, 'dominant_typology_name'])[:48]} "
-                     f"(J {t.loc[cid, 'J_vith']:.2f}/{t.loc[cid, 'J_vjepa2']:.2f})")
+                     f"(J {jtxt})")
         ax.set_aspect("equal")
         fig.savefig(os.path.join(MAPS, f"cluster_{cid}.png"), dpi=140,
                     bbox_inches="tight")
@@ -218,9 +228,7 @@ def draw_maps(t, coords):
 
 def gap_mode_context():
     out = []
-    for var, od, tag in (("7b", OUT7, "native4096"),
-                         ("vith16plus", OUTV, "native1280"),
-                         ("vjepa2", OUTJ, "native1664")):
+    for var, od, tag, _dim, _one in _TRIO:
         p = os.path.join(od, "clusterability_report_manifoldnull.json")
         if os.path.exists(p):
             g = (json.load(open(p)) or {}).get("gap_statistic") or {}
@@ -233,27 +241,35 @@ def gap_mode_context():
 def write_atlas(t):
     os.makedirs(ATLAS, exist_ok=True)
     t.to_parquet(os.path.join(ATLAS, "atlas.parquet"))
-    sel = t[t.tier != "-"].sort_values(["tier", "size_7b_aligned"],
+    sel = t[t.tier != "-"].sort_values(["tier", "size_anchor_aligned"],
                                        ascending=[True, False])
+    tier_txt = (" and ".join(TIER_PEERS)
+                if len(TIER_PEERS) > 1 else TIER_PEERS[0])
+    info_txt = ("" if not INFO_PEERS else
+                f" {', '.join(INFO_PEERS)} is the ONE-DIRECTIONAL control "
+                f"(D17): its J is reported for context and a HIGH J "
+                f"corroborates, but a low J never demotes a community.")
     md = ["# Cross-backbone persistence atlas",
           "",
-          f"Anchor: 7b reference Leiden (k=100, snn_jaccard, res 1.0, seed 0); "
-          f"partners via exact-coords alignment (confident rows). Tiers: STRONG "
-          f"= best-match J>={J_STRONG} in BOTH vith16plus and vjepa2; MODERATE "
-          f">= {J_MOD}. Same-backbone DR survival = s07e co-association across "
-          f"the backbone's own DR baselines. Regenerated per run "
-          f"(current-state); maps in maps/.", ""]
+          f"Anchor: {ANCHOR_V} reference Leiden (k={config.REF_K}, "
+          f"{config.REF_GRAPH}, res {config.REF_RES}, seed {config.REF_SEED}); "
+          f"partners via the generation rowmap (confident rows). Tiers: STRONG "
+          f"= best-match J>={J_STRONG} in {tier_txt}; MODERATE "
+          f">= {J_MOD}.{info_txt} Same-backbone DR survival = s07e "
+          f"co-association across the backbone's own DR baselines. Regenerated "
+          f"per run (current-state); maps in maps/.", ""]
     modes = gap_mode_context()
     if modes:
         md += ["**Certified mode-persistence gap (V2) per backbone:** "
                + " | ".join(modes), ""]
     md += [f"**{(t.tier == 'STRONG').sum()} STRONG / "
            f"{(t.tier == 'MODERATE').sum()} MODERATE of {len(t)} communities**", ""]
-    cols = ["tier", "size_7b_aligned", "vith_partner", "J_vith",
-            "vjepa2_partner", "J_vjepa2", "consensus_leiden_same_backbone",
-            "consensus_density", "dominant_typology_name", "typology_purity",
-            "enrichment", "cross_paradigm_pass", "modally_separated",
-            "nuisance_flag", "centroid_E", "centroid_N", "radius_p90_km"]
+    cols = (["tier", "size_anchor_aligned"]
+            + [c for v, _d, _tg in PEERS for c in (f"{v}_partner", f"J_{v}")]
+            + ["consensus_leiden_same_backbone",
+               "consensus_density", "dominant_typology_name", "typology_purity",
+               "enrichment", "cross_paradigm_pass", "modally_separated",
+               "nuisance_flag", "centroid_E", "centroid_N", "radius_p90_km"])
     cols = [c for c in cols if c in sel.columns]
     md += ["| " + " | ".join(["cluster"] + cols) + " |",
            "|" + "---|" * (len(cols) + 1)]
@@ -266,10 +282,13 @@ def write_atlas(t):
         md.append("| " + " | ".join(cells) + " |")
     md += ["", "## Dossiers", ""]
     for cid, r in sel.iterrows():
+        ptxt = ", ".join(
+            f"{v} c{int(r[f'{v}_partner'])} (J={r[f'J_{v}']:.3f}"
+            + (", one-directional" if v in INFO_PEERS else "") + ")"
+            for v, _d, _tg in PEERS if pd.notna(r.get(f"{v}_partner")))
         md += [f"### c{cid} — {r.get('dominant_typology_name')} ({r.tier})",
-               f"- members (aligned): {int(r.size_7b_aligned):,}; partners: "
-               f"vith c{int(r.vith_partner)} (J={r.J_vith:.3f}), vjepa2 "
-               f"c{int(r.vjepa2_partner)} (J={r.J_vjepa2:.3f})",
+               f"- members (aligned): {int(r.size_anchor_aligned):,}; "
+               f"partners: {ptxt}",
                f"- DR survival (same-backbone co-assoc): "
                f"{r.get('consensus_leiden_same_backbone', float('nan')):.3f}; "
                f"density paradigm: {r.get('consensus_density', float('nan')):.3f}; "
@@ -290,8 +309,8 @@ def write_atlas(t):
 
 
 def main():
-    rows7, l7, lv, lj = aligned_labels()
-    t = build_table(l7, lv, lj)
+    rows7, l7, peer_labs = aligned_labels()
+    t = build_table(l7, peer_labs)
     t = join_identity(t)
     t, coords = spatial_and_profiles(t, rows7, l7)
     draw_maps(t, coords)

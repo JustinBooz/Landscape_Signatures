@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050608">
+<title>The Swiss Manifold</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; background: #050608; color: #fff;
+    font-family: Helvetica, "Helvetica Neue", Arial, sans-serif; overflow: hidden; }
+  #deck { position: absolute; inset: 0; }
+  a, a:visited { color: #fff; }
+  .panel { position: absolute; z-index: 10; }
+  #head { top: 22px; left: 26px; max-width: 430px; }
+  #head .kicker { font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
+    font-weight: 700; }
+  #head h1 { font-size: 24px; font-weight: 700; letter-spacing: -.01em; margin: 6px 0 8px; }
+  #head p { font-size: 13px; line-height: 1.5; }
+  #ctl { top: 22px; right: 26px; text-align: right; }
+  #ctl label { display: block; font-size: 11px; letter-spacing: .18em;
+    text-transform: uppercase; font-weight: 700; margin: 14px 0 6px; }
+  #ctl label:first-child { margin-top: 0; }
+  #ctl input[type=range] { width: 180px; accent-color: #fff; }
+  #ctl .val { font-size: 12px; margin-top: 2px; }
+  #ctl button { margin-top: 16px; background: none; border: 1px solid #fff; color: #fff;
+    font: 700 11px Helvetica, Arial, sans-serif; letter-spacing: .14em;
+    text-transform: uppercase; padding: 6px 12px; cursor: pointer; }
+  #ctl button:hover { background: #fff; color: #000; }
+  #legend { bottom: 24px; left: 26px; font-size: 12px; line-height: 1.55; max-width: 480px; }
+  #legend .strong { font-weight: 700; }
+  #hint { bottom: 24px; right: 26px; font-size: 11px; letter-spacing: .06em; text-align: right; }
+  #loading { position: absolute; inset: 0; display: flex; align-items: center;
+    justify-content: center; font-size: 13px; letter-spacing: .2em;
+    text-transform: uppercase; font-weight: 700; z-index: 20; }
+  #profile { top: 50%; right: 26px; transform: translateY(-50%);
+    background: rgba(5,6,8,0.94); border: 1px solid #2a2d33; border-radius: 4px;
+    padding: 12px 14px; width: 300px; max-height: 82vh; overflow-y: auto; display: none; }
+  #profile h2 { font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+    margin-bottom: 2px; }
+  #profile .sub { font-size: 11px; margin-bottom: 8px; }
+  #profile .row { display: flex; align-items: center; gap: 7px; font-size: 11px;
+    margin-top: 3px; }
+  #profile .row img { width: 34px; height: 22px; object-fit: cover; border-radius: 2px; }
+  #profile .num { width: 20px; text-align: right; font-weight: 700; }
+  #profile .bar { flex: 1; height: 8px; position: relative; }
+  #profile .bar::before { content: ""; position: absolute; left: 50%; top: -2px;
+    bottom: -2px; width: 1px; background: rgba(255,255,255,0.35); }
+  #profile .bar i { position: absolute; top: 0; bottom: 0; background: #fff; }
+  #profile .sig { width: 42px; font-weight: 700; text-align: right; }
+  #profile .close { position: absolute; top: 8px; right: 10px; cursor: pointer;
+    font-size: 14px; font-weight: 700; background: none; border: none; color: #fff; }
+</style>
+<script src="https://unpkg.com/deck.gl@9.0.34/dist.min.js"></script>
+</head>
+<body>
+<div id="deck"></div>
+<div id="loading">loading field…</div>
+
+<div id="head" class="panel">
+  <div class="kicker">Swiss Landscape Signatures</div>
+  <h1>The Swiss Manifold</h1>
+  <p>Switzerland represented as an n-dimensional visual embedding space. Every column is
+     a datum: one ~300 m block of observed street-level imagery. <b>Color</b> is a
+     3-component PaCMAP embedding of the block's 32-axis visual signature — similar
+     color means similar-looking landscape. <b>Column height</b> is the local intrinsic
+     dimension of the embedding: tall columns stand in visually complex terrain, short
+     ones in simple, repetitive terrain. Hover for the strongest axes; click for the
+     full profile.</p>
+</div>
+
+<div id="ctl" class="panel">
+  <button id="reset">Reset view</button>
+</div>
+
+<div id="legend" class="panel"></div>
+<div id="hint" class="panel">drag — orbit · right-drag — pan · scroll — zoom<br>
+  orthographic (axonometric) projection — parallel lines stay parallel</div>
+
+<div id="profile" class="panel">
+  <button class="close" id="pclose">×</button>
+  <h2>Full signature profile</h2>
+  <div class="sub" id="psub"></div>
+  <div id="prows"></div>
+</div>
+
+<script>
+(async function () {
+  const VER = "3d3";
+  if (new URLSearchParams(location.search).get("embed"))
+    document.querySelector("#head .kicker").style.display = "none";
+  const [meta, axesExtra] = await Promise.all([
+    fetch("data/field3d_meta.json").then((r) => r.json()),
+    fetch("data/axes_extra.json").then((r) => r.json()),
+  ]);
+  const buf = await (await fetch("data/field3d_points.bin?v=" + VER)).arrayBuffer();
+  const dv = new DataView(buf);
+  if (String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3)) !== "F3P1")
+    throw new Error("bad points payload");
+  const n = dv.getUint32(4, true);
+  let o = 8;
+  const xs = new Float32Array(buf, o, n); o += 4 * n;
+  const ys = new Float32Array(buf, o, n); o += 4 * n;
+  const dim = new Float32Array(buf, o, n); o += 4 * n;
+  const rgb = new Uint8Array(buf, o, 3 * n); o += 3 * n;
+  const prof = new Int8Array(buf, o, 32 * n);
+  const { x_km, y_km, vmin, vmax, vmed } = meta;
+  const ZQ = meta.points.zq;
+  const POINT_PX = 0.5, OPACITY = 1.0, DZ = 0.25;
+  const T_MIN = 10, T_MAX = 200;                 // normalized column thickness range
+  const KM_PER_T = 22 * 0.65 / T_MAX;            // tallest column keeps the 0.65x height
+
+  // ---- point VOLUME: each block = a column from the ground plane to its height --- //
+  // thickness normalized: thinnest observed block -> T_MIN, thickest -> T_MAX; z
+  // jittered deterministically so the fill reads as cloud, not lattice. Top point
+  // sits exactly at the datum height.
+  let dmin = Infinity, dmax = -Infinity;
+  for (let i = 0; i < n; i++) { if (dim[i] < dmin) dmin = dim[i]; if (dim[i] > dmax) dmax = dim[i]; }
+  const thick = (i) => T_MIN + (T_MAX - T_MIN) * (dim[i] - dmin) / (dmax - dmin);
+  const zTop = (i) => thick(i) * KM_PER_T;
+  const hash01 = (i, k) => {
+    let h = (Math.imul(i + 1, 2654435761) ^ Math.imul(k + 1, 1597334677)) >>> 0;
+    h = Math.imul(h ^ (h >>> 16), 2246822519) >>> 0;
+    return (h >>> 8) / 16777216;
+  };
+  let total = 0;
+  for (let i = 0; i < n; i++) total += Math.floor(zTop(i) / DZ) + 1;
+  const positions = new Float32Array(3 * total);
+  const colors = new Uint8Array(4 * total);
+  const blockOf = new Uint32Array(total);
+  let p = 0;
+  for (let i = 0; i < n; i++) {
+    const zt = zTop(i), fills = Math.floor(zt / DZ);
+    const r = rgb[3 * i], g = rgb[3 * i + 1], b = rgb[3 * i + 2];
+    for (let k = 0; k <= fills; k++) {
+      positions[3 * p] = xs[i];
+      positions[3 * p + 1] = ys[i];
+      positions[3 * p + 2] = k === fills ? zt : (k + hash01(i, k)) * DZ;
+      colors[4 * p] = r; colors[4 * p + 1] = g; colors[4 * p + 2] = b;
+      colors[4 * p + 3] = 255;
+      blockOf[p] = i;
+      p += 1;
+    }
+  }
+
+  const thumb = (axis, sign) => {
+    const g = (axesExtra[String(axis)]?.[sign >= 0 ? "+" : "-"] || [])[0];
+    return g ? `<img src="data/axis_thumbs/${g}.jpg" style="width:36px;height:24px;` +
+      `object-fit:cover;border-radius:2px" alt=""/>` : "";
+  };
+  const topAxes = (i, k) => {
+    const zz = [];
+    for (let j = 0; j < 32; j++) zz.push({ axis: j + 1, z: prof[32 * i + j] / ZQ });
+    zz.sort((p, q) => Math.abs(q.z) - Math.abs(p.z));
+    return zz.slice(0, k);
+  };
+
+  function hoverCard(i) {
+    const rows = topAxes(i, 3).map((o) =>
+      `<div style="display:flex;align-items:center;gap:7px;margin-top:3px">${thumb(o.axis, o.z)}` +
+      `<span>axis ${o.axis} <b style="color:#fff">${o.z >= 0 ? "+" : "−"}${Math.abs(o.z).toFixed(1)}σ</b></span></div>`).join("");
+    return {
+      html: `<b style="color:#fff">strongest axes here — pole examples</b>${rows}` +
+        `<div style="color:#fff;font-size:10px;margin-top:4px">local dimension ≈ ` +
+        `${Math.round(dim[i])} · of all 32 · click for the full profile</div>`,
+      style: { background: "rgba(5,6,8,0.94)", border: "1px solid #2a2d33",
+        borderRadius: "4px", padding: "7px 10px", fontSize: "12px",
+        fontFamily: "Helvetica Neue, Helvetica, Arial, sans-serif", color: "#fff" },
+    };
+  }
+
+  const prow = (o, withThumb) => {
+    const w = Math.min(Math.abs(o.z) / 3.5, 1) * 50;
+    const bar = o.z >= 0
+      ? `<i style="left:50%;width:${w}%"></i>` : `<i style="right:50%;width:${w}%"></i>`;
+    return `<div class="row">${withThumb ? thumb(o.axis, o.z) : ""}` +
+      `<span class="num">${o.axis}</span><span class="bar">${bar}</span>` +
+      `<span class="sig">${o.z >= 0 ? "+" : "−"}${Math.abs(o.z).toFixed(1)}σ</span></div>`;
+  };
+  function showProfile(i) {
+    const all = [];
+    for (let j = 0; j < 32; j++) all.push({ axis: j + 1, z: prof[32 * i + j] / ZQ });
+    const strongest = new Set(topAxes(i, 3).map((o) => o.axis));
+    all.sort((p, q) => Math.abs(q.z) - Math.abs(p.z));
+    document.getElementById("psub").textContent =
+      `~300 m block · local dimension ≈ ${Math.round(dim[i])} · axes ranked by strength`;
+    document.getElementById("prows").innerHTML =
+      all.map((o) => prow(o, strongest.has(o.axis))).join("");
+    document.getElementById("profile").style.display = "block";
+  }
+  document.getElementById("pclose").addEventListener("click", () =>
+    document.getElementById("profile").style.display = "none");
+
+  // Gaussian splats in TWO depth-aware passes. A single no-depth-write pass blends
+  // in buffer order (south->north here), so from southern viewpoints far points
+  // painted over near ones. Pass 1 (core): the bright center of each Gaussian,
+  // alpha-tested and DEPTH-WRITING -> true near/far occlusion. Pass 2 (halo): the
+  // soft skirt, depth-TESTED against the cores (no writes) -> glow that cannot
+  // bleed through geometry in front. Both guards skip the picking pass.
+  class GaussianCoreLayer extends deck.PointCloudLayer {
+    getShaders() {
+      const shaders = super.getShaders();
+      shaders.inject = { ...(shaders.inject || {}),
+        "fs:DECKGL_FILTER_COLOR": `
+          if (picking.isActive < 0.5) {
+            float ga = exp(-7.0 * dot(geometry.uv, geometry.uv));
+            if (ga < 0.55) discard;
+            color.a *= ga;
+          }` };
+      return shaders;
+    }
+  }
+  GaussianCoreLayer.layerName = "GaussianCoreLayer";
+  class GaussianHaloLayer extends deck.PointCloudLayer {
+    getShaders() {
+      const shaders = super.getShaders();
+      shaders.inject = { ...(shaders.inject || {}),
+        "fs:DECKGL_FILTER_COLOR": `
+          if (picking.isActive < 0.5) {
+            color.a *= exp(-7.0 * dot(geometry.uv, geometry.uv));
+          }` };
+      return shaders;
+    }
+  }
+  GaussianHaloLayer.layerName = "GaussianHaloLayer";
+
+  const SPRITE_PX = POINT_PX * 2;   // sprite width carrying core + Gaussian skirt
+                                    // (quartered from x8 per user: fine grain)
+
+  // ---- view-dependent depth sort ---------------------------------------------- //
+  // Translucent halos blend in DRAW order; the payload is written south->north, so
+  // without sorting, far points paint over near ones from southern viewpoints.
+  // Counting sort back-to-front along the camera axis, re-run when the view settles.
+  const basePos = positions, baseCol = colors, baseBlk = blockOf;
+  const sortPos = new Float32Array(basePos.length);
+  const sortCol = new Uint8Array(baseCol.length);
+  const sortBlk = new Uint32Array(baseBlk.length);
+  const view = { pos: basePos, col: baseCol, blk: baseBlk };
+  const skeys = new Float32Array(total);
+  const NB = 2048, buckets = new Uint32Array(NB + 1);
+  function depthSort(vm) {
+    const ax = vm[2], ay = vm[6], az = vm[10];      // eye-space z axis (column-major)
+    let mn = Infinity, mx = -Infinity;
+    for (let i = 0; i < total; i++) {
+      const k = ax * basePos[3 * i] + ay * basePos[3 * i + 1] + az * basePos[3 * i + 2];
+      skeys[i] = k;
+      if (k < mn) mn = k; if (k > mx) mx = k;
+    }
+    const s = NB / (mx - mn + 1e-6);
+    buckets.fill(0);
+    for (let i = 0; i < total; i++) buckets[1 + Math.min(NB - 1, ((skeys[i] - mn) * s) | 0)]++;
+    for (let b = 1; b <= NB; b++) buckets[b] += buckets[b - 1];
+    for (let i = 0; i < total; i++) {
+      const o = buckets[Math.min(NB - 1, ((skeys[i] - mn) * s) | 0)]++;
+      sortPos[3 * o] = basePos[3 * i]; sortPos[3 * o + 1] = basePos[3 * i + 1];
+      sortPos[3 * o + 2] = basePos[3 * i + 2];
+      sortCol[4 * o] = baseCol[4 * i]; sortCol[4 * o + 1] = baseCol[4 * i + 1];
+      sortCol[4 * o + 2] = baseCol[4 * i + 2]; sortCol[4 * o + 3] = baseCol[4 * i + 3];
+      sortBlk[o] = baseBlk[i];
+    }
+    view.pos = sortPos; view.col = sortCol; view.blk = sortBlk;
+  }
+
+  const meshData = () => ({ length: total, attributes: {
+    getPosition: { value: view.pos, size: 3 },
+    getColor: { value: view.col, size: 4 },
+  } });
+  function cloudLayers() {
+    return [
+      new GaussianCoreLayer({
+        id: "cloud",
+        data: meshData(),
+        pointSize: SPRITE_PX,
+        material: false,
+        opacity: OPACITY,
+        coordinateSystem: deck.COORDINATE_SYSTEM.CARTESIAN,
+        pickable: true,
+        autoHighlight: true,
+        highlightColor: [255, 255, 255, 220],
+      }),
+      new GaussianHaloLayer({
+        id: "cloud-halo",
+        data: meshData(),
+        pointSize: SPRITE_PX,
+        material: false,
+        opacity: OPACITY,
+        coordinateSystem: deck.COORDINATE_SYSTEM.CARTESIAN,
+        parameters: { depthWriteEnabled: false, depthCompare: "less-equal" },
+        pickable: false,
+      }),
+    ];
+  }
+
+  // ---- z-axis ruler (intrinsic dimension) + major-city popouts ---------------- //
+  const zOf = (d) => (T_MIN + (T_MAX - T_MIN) * (d - dmin) / (dmax - dmin)) * KM_PER_T;
+  const CITIES = [
+    ["Zürich", 8.5417, 47.3769], ["Genève", 6.1432, 46.2044], ["Basel", 7.5886, 47.5596],
+    ["Lausanne", 6.6323, 46.5197], ["Bern", 7.4474, 46.9480], ["Winterthur", 8.7241, 47.4997],
+    ["Luzern", 8.3093, 47.0505], ["St. Gallen", 9.3767, 47.4245], ["Lugano", 8.9511, 46.0037],
+    ["Biel/Bienne", 7.2440, 47.1368], ["Thun", 7.6280, 46.7580], ["Chur", 9.5326, 46.8499],
+    ["Sion", 7.3590, 46.2330], ["Fribourg", 7.1618, 46.8065], ["Neuchâtel", 6.9310, 46.9900],
+    ["Schaffhausen", 8.6340, 47.6970],
+  ];
+  const [W0, S0] = [meta.bounds[0], meta.bounds[1]];
+  const kx = 111.320 * Math.cos(46.8 * Math.PI / 180), ky = 110.540;
+  const surfZ = (cx, cy) => {           // column-top height near a city (min 3 km search)
+    let best = 9, z = 0;
+    for (let i = 0; i < n; i++) {
+      const dx = xs[i] - cx, dy = ys[i] - cy, d2 = dx * dx + dy * dy;
+      if (d2 < best) { best = d2; z = zTop(i); }
+    }
+    return z;
+  };
+  const LBL_H = 17.5;
+  const cities = CITIES.map(([name, lon, lat], i) => {
+    const cx = (lon - W0) * kx, cy = (lat - S0) * ky;
+    const top = LBL_H + (i % 4) * 2.2;
+    return { name, from: [cx, cy, surfZ(cx, cy) + 0.25], to: [cx, cy, top] };
+  });
+  const chars = Array.from(new Set(CITIES.map((c) => c[0]).join("") +
+    "0123456789LOCALINTRSCDMEN. "));
+
+  const RX = -16, RY = y_km * 0.30;     // ruler position, west of the field
+  const ticks = [Math.ceil(dmin), Math.round(vmed), Math.floor(dmax)];
+  function decoLayers() {
+    return [
+      new deck.LineLayer({
+        id: "ruler-lines",
+        data: [
+          { s: [RX, RY, zOf(dmin)], t: [RX, RY, zOf(dmax)] },
+          ...ticks.map((d) => ({ s: [RX - 1.6, RY, zOf(d)], t: [RX, RY, zOf(d)] })),
+        ],
+        getSourcePosition: (d) => d.s, getTargetPosition: (d) => d.t,
+        getColor: [255, 255, 255, 200], getWidth: 1.4, widthUnits: "pixels",
+        coordinateSystem: deck.COORDINATE_SYSTEM.CARTESIAN, pickable: false,
+      }),
+      new deck.TextLayer({
+        id: "ruler-text",
+        data: [
+          ...ticks.map((d) => ({ p: [RX - 2.6, RY, zOf(d)], t: String(d), size: 10,
+            anchor: "end", base: "center" })),
+          { p: [RX, RY, zOf(dmax) + 4.2], t: "INTRINSIC DIMENSION", size: 10,
+            anchor: "middle", base: "bottom" },
+        ],
+        getPosition: (d) => d.p, getText: (d) => d.t, getSize: (d) => d.size,
+        getTextAnchor: (d) => d.anchor, getAlignmentBaseline: (d) => d.base,
+        getColor: [255, 255, 255, 235],
+        fontFamily: "Helvetica, Arial, sans-serif", fontWeight: 700,
+        fontSettings: { sdf: true }, outlineColor: [5, 6, 8, 220], outlineWidth: 2,
+        characterSet: chars,
+        coordinateSystem: deck.COORDINATE_SYSTEM.CARTESIAN, pickable: false,
+      }),
+      new deck.LineLayer({
+        id: "city-leaders",
+        data: cities,
+        getSourcePosition: (d) => d.from, getTargetPosition: (d) => d.to,
+        getColor: [255, 255, 255, 130], getWidth: 1, widthUnits: "pixels",
+        coordinateSystem: deck.COORDINATE_SYSTEM.CARTESIAN, pickable: false,
+      }),
+      new deck.ScatterplotLayer({
+        id: "city-anchors",
+        data: cities,
+        getPosition: (d) => d.from, getFillColor: [255, 255, 255, 200],
+        radiusMinPixels: 1.6, radiusMaxPixels: 1.6,
+        coordinateSystem: deck.COORDINATE_SYSTEM.CARTESIAN, pickable: false,
+      }),
+      new deck.TextLayer({
+        id: "city-labels",
+        data: cities,
+        getPosition: (d) => [d.to[0], d.to[1], d.to[2] + 0.5],
+        getText: (d) => d.name, getSize: 13,
+        getTextAnchor: "middle", getAlignmentBaseline: "bottom",
+        getColor: [255, 255, 255, 245],
+        fontFamily: "Helvetica, Arial, sans-serif", fontWeight: 700,
+        fontSettings: { sdf: true }, outlineColor: [5, 6, 8, 235], outlineWidth: 3,
+        characterSet: chars,
+        coordinateSystem: deck.COORDINATE_SYSTEM.CARTESIAN, pickable: false,
+      }),
+    ];
+  }
+
+  const initialView = () => ({
+    target: [x_km / 2, y_km / 2, 4],
+    rotationX: 52, rotationOrbit: -26,
+    zoom: Math.log2(Math.min(innerWidth / x_km, innerHeight / y_km)) - 0.45,
+    minZoom: -2, maxZoom: 7,
+  });
+
+  let vsTimer = null, lastAxis = null;
+  function scheduleSort(delay = 200) {
+    clearTimeout(vsTimer);
+    vsTimer = setTimeout(() => {
+      const vm = dk.getViewports()[0]?.viewMatrix;
+      if (!vm) return;
+      if (lastAxis && Math.abs(vm[2] - lastAxis[0]) + Math.abs(vm[6] - lastAxis[1]) +
+          Math.abs(vm[10] - lastAxis[2]) < 0.01) return;
+      lastAxis = [vm[2], vm[6], vm[10]];
+      depthSort(vm);
+      dk.setProps({ layers: [...cloudLayers(), ...decoLayers()] });
+    }, delay);
+  }
+
+  const dk = new deck.Deck({
+    parent: document.getElementById("deck"),
+    views: new deck.OrbitView({ orthographic: true, near: -4000, far: 4000 }),
+    controller: { inertia: 260 },
+    initialViewState: initialView(),
+    layers: [...cloudLayers(), ...decoLayers()],
+    onViewStateChange: () => scheduleSort(),
+    getTooltip: (info) =>
+      info.layer && info.layer.id === "cloud" && info.index >= 0
+        ? hoverCard(view.blk[info.index]) : null,
+    pickingRadius: 4,
+    style: { background: "#050608" },
+  });
+  window.__dk = dk;
+  requestAnimationFrame(() => scheduleSort(60));   // sort for the initial view too
+
+  // ---- scripted-capture hooks (animation drivers; inert for interactive use) ----
+  const leaderSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  leaderSvg.setAttribute("style", "position:absolute;inset:0;width:100%;height:100%;" +
+    "pointer-events:none;z-index:9;opacity:0");
+  leaderSvg.innerHTML =
+    '<line x1="0" y1="0" x2="0" y2="0" stroke="#fff" stroke-width="1.5" stroke-opacity="0.85"/>' +
+    '<circle r="3.5" fill="#fff"/>' +
+    '<circle r="9" fill="none" stroke="#fff" stroke-width="1.5" stroke-opacity="0.8"/>';
+  document.body.appendChild(leaderSvg);
+  let leadI = null;
+  window.__anim = {
+    n,
+    blockPos: (i) => [xs[i], ys[i], zTop(i)],
+    show: (i) => { leadI = i; showProfile(i); },
+    hide: () => { leadI = null; document.getElementById("profile").style.display = "none"; },
+    fade: (o) => {
+      document.getElementById("profile").style.opacity = o;
+      leaderSvg.style.opacity = o;
+    },
+    update: () => {
+      if (leadI == null) return;
+      const vp = dk.getViewports()[0]; if (!vp) return;
+      const [px, py] = vp.project([xs[leadI], ys[leadI], zTop(leadI)]);
+      const r = document.getElementById("profile").getBoundingClientRect();
+      const ln = leaderSvg.children[0];
+      ln.setAttribute("x1", px); ln.setAttribute("y1", py);
+      ln.setAttribute("x2", r.left - 6); ln.setAttribute("y2", r.top + r.height / 2);
+      leaderSvg.children[1].setAttribute("cx", px); leaderSvg.children[1].setAttribute("cy", py);
+      leaderSvg.children[2].setAttribute("cx", px); leaderSvg.children[2].setAttribute("cy", py);
+    },
+  };
+  document.getElementById("loading").remove();
+
+  // click -> full profile (own picking: layer onClick is unreliable here)
+  const deckEl = document.getElementById("deck");
+  let downXY = null;
+  deckEl.addEventListener("pointerdown", (e) => { downXY = [e.clientX, e.clientY]; });
+  deckEl.addEventListener("click", (e) => {
+    if (downXY && Math.hypot(e.clientX - downXY[0], e.clientY - downXY[1]) > 5) return;
+    const r = deckEl.getBoundingClientRect();
+    const info = dk.pickObject({ x: e.clientX - r.left, y: e.clientY - r.top,
+      radius: 6, layerIds: ["cloud"] });
+    if (info && info.index >= 0) showProfile(view.blk[info.index]);
+    else document.getElementById("profile").style.display = "none";
+  });
+
+  const tmed = Math.round(T_MIN + (T_MAX - T_MIN) * (vmed - dmin) / (dmax - dmin));
+  document.getElementById("legend").innerHTML =
+    `<span class="strong">${n.toLocaleString()} columns · ${total.toLocaleString()} points</span> ` +
+    `— one column per observed ~300 m block, filled to the ground plane. ` +
+    `<span class="strong">Color</span>: 3-component PaCMAP of the block's 32-axis ` +
+    `signature in perceptual color (computed from the data — similar color = similar ` +
+    `visual signature). <span class="strong">Column thickness</span>: local intrinsic ` +
+    `dimension, normalized ${T_MIN}–${T_MAX} (thinnest → ${T_MIN}, median ≈ ${tmed}, ` +
+    `tallest → ${T_MAX}; underlying dimension ≈ ${Math.round(dmin)}–${Math.round(dmax)}). ` +
+    `Related: the flat <a href="index.html#atlas">atlas</a>.`;
+
+  document.getElementById("reset").addEventListener("click", () =>
+    dk.setProps({ initialViewState: { ...initialView(), transitionDuration: 500 } }));
+})();
+</script>
+</body>
+</html>

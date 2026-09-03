@@ -1,0 +1,45 @@
+# Interim architectural-style vocabulary for the VISUAL architecture target.
+# Used until the Raimund Rodewald landscape-term list arrives (then swap/extend).
+# An on-disk generative VLM (Gemma-4-E4B) rates each item 0.0–1.0 per street frame →
+# a per-frame architectural-STYLE vector = the v_arch channel AND the re-gate target.
+# Every item must be VISUALLY assessable from a single ground-level frame.
+# Spec: texture_architecture_signatures_spec.md §3.1.  Drafted 2026-06-19.
+
+era:
+  - historic_pre1920          # visibly old/heritage fabric
+  - midcentury_1920_1980
+  - contemporary_post1980
+
+form_type:
+  - alpine_chalet_timber
+  - rural_stone_farmhouse
+  - village_masonry_townhouse
+  - urban_apartment_block
+  - commercial_or_industrial
+  - church_or_civic_monument
+  - agricultural_barn_outbuilding
+
+material:
+  - timber_wood_facade
+  - stone_or_brick_masonry
+  - stucco_plaster_render
+  - concrete_glass_steel
+
+roof:
+  - pitched_gabled_roof
+  - broad_eaved_alpine_roof
+  - flat_roof
+
+settlement_context:
+  - dense_urban_streetwall
+  - compact_village_core
+  - dispersed_rural_isolated
+
+character:
+  - ornate_historic_detailing
+  - plain_functional_modern
+
+# Notes:
+# - rare items (e.g. church_or_civic) will be sparse — fine for a multi-output R² target.
+# - the gate tests whether z_img predicts THIS vector beyond geography (the correct test
+#   that GWR registry metadata failed); the same vector becomes v_arch for the deliberate typology.

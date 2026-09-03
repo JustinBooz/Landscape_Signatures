@@ -1,0 +1,17 @@
+{
+  "B8": {
+    "img_per_s": 11.7,
+    "gpu_days_13.8M": 13.65,
+    "peak_vram_GB": 14.69
+  },
+  "B16": {
+    "img_per_s": 12.0,
+    "gpu_days_13.8M": 13.32,
+    "peak_vram_GB": 15.92
+  },
+  "B32": {
+    "img_per_s": 12.1,
+    "gpu_days_13.8M": 13.17,
+    "peak_vram_GB": 18.37
+  }
+}

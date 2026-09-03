@@ -36,17 +36,35 @@ def _load_normed_embeddings():
     )
 
 
+def _input_fp():
+    """Fingerprint of s03's INPUT: the s02 mmap + its shape sidecar
+    (size/mtime_ns — reading them never changes either, so a same-data resume
+    can never trip the check). Audit V2-07 / D16."""
+    return config.pt_set_fingerprint([
+        config.normed_embeddings_path(),
+        config.normed_embeddings_shape_path(),
+    ])
+
+
 def _run_pca_for_dim(dim, emb_mmap):
     """Fit IncrementalPCA and transform all data for a given dimension."""
     pca_mmap_path = config.pca_path(dim)
     pca_shape_path = config.pca_shape_path(dim)
     pca_model_file = config.pca_model_path(dim)
+    input_fp = _input_fp()
 
     # Check if already done
     if os.path.exists(pca_mmap_path) and os.path.exists(pca_shape_path):
         with open(pca_shape_path, 'r') as f:
             meta = json.load(f)
         if meta.get('complete', False):
+            # Fingerprint guard on the skip path (V2-07): legacy (absent) =
+            # warn-and-proceed; recorded-but-mismatched = raise.
+            config.check_input_fingerprint(
+                meta.get('input_fingerprint'), input_fp,
+                f"PCA-{dim} output ({os.path.basename(pca_shape_path)})",
+                log=logger,
+                rebuild_hint=f"pca_{dim}.mmap + shape json + model pkl")
             logger.info(f"  [CHECKPOINT] PCA-{dim} already complete")
             return meta.get('explained_variance_ratio_sum', None)
 
@@ -60,14 +78,26 @@ def _run_pca_for_dim(dim, emb_mmap):
     if os.path.exists(pca_model_file):
         with open(pca_model_file, 'rb') as f:
             ipca = pickle.load(f)
+        # Fingerprint guard on BOTH resume paths (fit-complete skip and partial
+        # resume): a partially-fit model resumed over a changed s02 mmap would
+        # silently mix input generations (V2-07). Legacy pickles (no attribute
+        # recorded) warn and proceed; mismatches raise.
+        config.check_input_fingerprint(
+            getattr(ipca, '_input_fingerprint', None), input_fp,
+            f"PCA-{dim} model checkpoint ({os.path.basename(pca_model_file)})",
+            log=logger,
+            rebuild_hint=f"pca_{dim}_model.pkl (+ pca_{dim}.mmap if present)")
         n_seen = getattr(ipca, 'n_samples_seen_', 0)
-        
+
         if n_seen >= n:
             logger.info(f"    PCA-{dim} fit already complete ({n_seen:,} samples)")
         else:
             logger.info(f"    Resuming PCA-{dim} fit from {n_seen:,}/{n:,} samples")
     else:
         ipca = IncrementalPCA(n_components=dim)
+    # Record the input fingerprint on the model so every checkpoint save
+    # (intermediate + final) carries it.
+    ipca._input_fingerprint = input_fp
 
     if n_seen < n:
         for start in range(0, n, batch_size):
@@ -115,13 +145,14 @@ def _run_pca_for_dim(dim, emb_mmap):
     pca_mmap.flush()
     del pca_mmap
 
-    # Save shape metadata
+    # Save shape metadata (input_fingerprint: V2-07 checkpoint safety)
     with open(pca_shape_path, 'w') as f:
         json.dump({
             'shape': list(shape_out),
             'dtype': 'float32',
             'complete': True,
             'explained_variance_ratio_sum': float(explained),
+            'input_fingerprint': input_fp,
         }, f)
 
     elapsed = time.time() - t0

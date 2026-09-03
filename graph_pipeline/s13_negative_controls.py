@@ -1,12 +1,24 @@
 """
 Step 13: Calibrated Negative Controls
 =====================================
-Computes empirical p-values for spatial coherence and geodata purity 
-by comparing true cluster scores against a null distribution generated 
+Computes empirical p-values for spatial coherence and geodata purity
+by comparing true cluster scores against a null distribution generated
 by randomly permuting cluster labels (preserving size distribution).
+
+Checkpoint is VALIDATING (WSF_READINESS "stale tag-agnostic checkpoints"): an
+existing p-value parquet is reused only if its cluster_id set matches the
+active reference labels — a stale wrong-tag file would otherwise feed WRONG
+p-values into s14's REQUIRED FDR gate. Same caveat as s11: a same-N same-tag
+milestone swap that reproduces an identical cluster-id set is only caught by
+milestone isolation (orchestrator).
 
 Outputs:
   - negative_control_pvalues.parquet
+  - negative_control_null_distributions.parquet — the size-binned permutation-null
+    score distributions themselves (B3 calibration hook: calibrate_criteria_v2.py
+    derives the pre-registered spatial_coherence_min / geodata_purity_min
+    thresholds from these percentiles; without this artifact those two s14
+    gates stay TBD/inactive forever).
 """
 
 import os
@@ -31,6 +43,15 @@ def get_labels(pca_dim, k, graph_type, res, seed):
 
 SIZE_BINS = np.array([0, 10, 30, 100, 300, 1_000, 3_000, 10_000,
                       30_000, 100_000, 300_000, np.inf])
+
+
+def negative_control_null_dists_path():
+    """Size-binned s13 permutation-null score distributions (long format:
+    metric / size_bin / bin_lo / bin_hi / value, plus variant / reduction_tag /
+    n_clusters provenance columns). Calibration input for
+    calibrate_criteria_v2.py (B3: activate the two TBD s14 gates)."""
+    return os.path.join(config.OUTPUT_DIR,
+                        "negative_control_null_distributions.parquet")
 
 
 def _size_bin(n):
@@ -148,23 +169,72 @@ def run():
     logger.info("=" * 60)
 
     t0 = time.time()
-    
-    out_path = config.negative_control_pvalues_path()
-    if os.path.exists(out_path):
-        logger.info(f"[CHECKPOINT] Negative controls already computed: {out_path}")
-        return
 
     ref_labels = get_labels(REF_PCA, REF_K, REF_GRAPH, REF_RES, REF_SEED)
     if ref_labels is None:
         logger.error("Reference clustering not found.")
         return
+    ref_ids = set(int(x) for x in np.unique(ref_labels))
+
+    out_path = config.negative_control_pvalues_path()
+    if os.path.exists(out_path):
+        # Validating checkpoint: reuse only if the file describes THIS clustering.
+        try:
+            old_ids = set(int(x) for x in
+                          pd.read_parquet(out_path, columns=['cluster_id'])['cluster_id'])
+        except Exception:
+            old_ids = None
+        if old_ids == ref_ids:
+            logger.info(f"[CHECKPOINT] Negative controls match the reference "
+                        f"clustering ({len(ref_ids)} clusters): {out_path}")
+            if not os.path.exists(negative_control_null_dists_path()):
+                # Pre-patch output: p-values exist but the null distributions
+                # were never persisted, so the B3 gate calibration
+                # (calibrate_criteria_v2.py) has no input. Warn, don't recompute
+                # (the p-values themselves are valid).
+                logger.warning(
+                    f"[CHECKPOINT] {negative_control_null_dists_path()} is "
+                    f"missing (output predates the null-persistence patch) — "
+                    f"calibrate_criteria_v2.py cannot run against this output; "
+                    f"delete {out_path} and re-run s13 if gate calibration is "
+                    f"needed.")
+            return
+        logger.warning(f"[CHECKPOINT] {out_path} exists but does NOT match the "
+                       f"active reference labels — recomputing (stale p-values "
+                       f"would poison the s14 FDR gate).")
+
+    is_v2 = config.VARIANT.endswith("_v2")
 
     logger.info("Loading data for null modeling...")
-    manifest = pd.read_parquet(config.manifest_path(), columns=['lv95_easting', 'lv95_northing', 'global_index'])
-    geodata = pd.read_parquet(os.path.join(config.OUTPUT_DIR, "geodata_enriched.parquet"), 
-                              columns=['global_index', 'landcover_class', 'nearest_building_category'])
-    
-    df = pd.merge(manifest, geodata, on='global_index', how='inner')
+    man_cols = ['lv95_easting', 'lv95_northing', 'global_index']
+    if is_v2:
+        man_cols.append('image_uid')
+    manifest = pd.read_parquet(config.manifest_path(), columns=man_cols)
+    # Positional-join contract (WSF_READINESS): labels index by global_index.
+    if len(ref_labels) != len(manifest):
+        raise ValueError(f"[s13] reference labels ({len(ref_labels):,}) != manifest "
+                         f"({len(manifest):,}) rows — stale labels; rebuild first.")
+    gi = manifest['global_index'].to_numpy()
+    if not np.array_equal(gi, np.arange(len(manifest), dtype=gi.dtype)):
+        raise ValueError("[s13] manifest global_index != arange(N) — row order corrupted.")
+
+    if is_v2:
+        geodata = pd.read_parquet(
+            os.path.join(config.OUTPUT_DIR, "geodata_enriched.parquet"),
+            columns=['image_uid', 'landcover_class', 'nearest_building_category'])
+        df = pd.merge(manifest, geodata, on='image_uid', how='inner', validate='1:1')
+    else:
+        geodata = pd.read_parquet(
+            os.path.join(config.OUTPUT_DIR, "geodata_enriched.parquet"),
+            columns=['global_index', 'landcover_class', 'nearest_building_category'])
+        df = pd.merge(manifest, geodata, on='global_index', how='inner')
+    cover = len(df) / max(len(manifest), 1)
+    if cover < 0.99:
+        msg = (f"[s13] manifest x geodata join covers only {cover*100:.2f}% of rows "
+               f"(< 99%) — sidecar stale or truncated.")
+        if is_v2:
+            raise ValueError(msg)
+        logger.warning(msg)
     df['cluster_id'] = ref_labels[df['global_index'].values]
 
     all_clusters = df['cluster_id'].unique()
@@ -203,6 +273,31 @@ def run():
     null_coh_by_bin = {b: np.asarray(v) for b, v in null_coh_by_bin.items()}
     null_pur_by_bin = {b: np.asarray(v) for b, v in null_pur_by_bin.items()}
 
+    # Persist the null distributions themselves (B3 calibration hook). Written
+    # BEFORE the p-value parquet so a present checkpoint implies this file is
+    # present too. calibrate_criteria_v2.py reads it to derive the
+    # spatial_coherence_min / geodata_purity_min gate thresholds from the
+    # pre-registered percentiles of these distributions.
+    null_rows = []
+    for metric, by_bin in (("spatial_coherence", null_coh_by_bin),
+                           ("geodata_purity", null_pur_by_bin)):
+        for b, vals in sorted(by_bin.items()):
+            null_rows.append(pd.DataFrame({
+                'metric': metric,
+                'size_bin': int(b),
+                'bin_lo': float(SIZE_BINS[b]),
+                'bin_hi': float(SIZE_BINS[b + 1]),
+                'value': np.asarray(vals, dtype=np.float64),
+            }))
+    null_df = pd.concat(null_rows, ignore_index=True)
+    null_df['variant'] = config.VARIANT
+    null_df['reduction_tag'] = config.active_reduction_tag()
+    null_df['n_clusters'] = len(ref_ids)
+    null_df['n_permutations'] = n_iterations
+    null_out = negative_control_null_dists_path()
+    null_df.to_parquet(null_out, index=False)
+    logger.info(f"Saved null score distributions ({len(null_df):,} draws) to {null_out}")
+
     # Load true cluster scores (need cluster sizes too)
     val_path = config.cluster_spatial_validation_path()
     if not os.path.exists(val_path):
@@ -210,6 +305,14 @@ def run():
         return
 
     true_df = pd.read_parquet(val_path)
+    # The s11 file must describe THIS clustering (stale wrong-tag file -> the
+    # p-values below would be computed for the WRONG clusters, silently).
+    true_ids = set(int(x) for x in true_df['cluster_id'])
+    if true_ids != ref_ids:
+        raise ValueError(
+            f"[s13] {val_path} covers {len(true_ids)} clusters but the reference "
+            f"clustering has {len(ref_ids)} — stale s11 output for the active tag "
+            f"({config.active_reduction_tag()}); delete it and re-run s11.")
 
     pvalues = []
     for _, row in true_df.iterrows():

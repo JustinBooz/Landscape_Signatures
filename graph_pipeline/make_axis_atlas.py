@@ -24,17 +24,32 @@ import pandas as pd
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE)
+import config          # noqa: E402
+import interp_common   # noqa: E402
 
-OUT7 = os.path.join(BASE, "outputs")
-OUTV = os.path.join(BASE, "outputs_vith16plus")
-OUTJ = os.path.join(BASE, "outputs_vjepa2")
-ATLAS = os.path.join(OUT7, "axis_atlas")
+# Generation-scoped routing (WSF B21): anchor dir + trio from interp_common —
+# NEVER the hardcoded v1 dirs (a v2 run would otherwise silently reuse v1 rows
+# AND destructively overwrite the registered outputs/axis_atlas). NB the v2
+# trio includes aim_v2, the one-directional control (D17): its presence in the
+# MCCA basis is fine (basis, not verdict), but per-axis agreement vs AIM must
+# be read as falsifier-only in any report. v2 axes are NEW axes — never run
+# check_axis_identity / port v1 names onto them (WSF B25).
+interp_common.require_anchor_variant("make_axis_atlas")
+OUT7 = interp_common.anchor_dir()            # anchor backbone dir (7b / 7b_v2)
+ATLAS = interp_common.assert_v2_write_dir(
+    os.path.join(OUT7, "axis_atlas"), "axis_atlas") \
+    if interp_common.is_v2() else os.path.join(OUT7, "axis_atlas")
 MAPS = os.path.join(ATLAS, "maps")
-BACKBONES = (("7b", OUT7, "native4096", 4096),
-             ("vith16plus", OUTV, "native1280", 1280),
-             ("vjepa2", OUTJ, "native1664", 1664))
+# (name, out_dir, tag, dim) — v1: 7b/vith16plus/vjepa2; v2: 7b_v2/aim_v2/vjepa2_v2.
+# v2 tag collision (7b_v2 and aim_v2 are both native4096) is disambiguated by
+# the variant NAME everywhere below, never by tag.
+BACKBONES = tuple((v, d, tag, dim)
+                  for v, d, tag, dim, _one in interp_common.variant_trio())
+ANCHOR = BACKBONES[0][0]
 DPRIME = 128          # per-backbone whitened rank (registered)
-N_AXES = 16           # retained shared axes (registered)
+N_AXES = 32           # retained shared axes (expanded 16->32, 2026-07-02; axes 1-16
+                      # reproduce the registered v1 axes exactly — gated by
+                      # check_axis_identity.py before anything consumes the new atlas)
 COV_SAMPLE = 2_000_000
 CORR_SAMPLE = 1_000_000
 N_EXTREME = 24
@@ -47,36 +62,21 @@ def log(m):
 
 
 def mmap_of(odir, tag, d):
-    # s02 contract: embeddings_normed.mmap float16 (N, d)
-    p = os.path.join(odir, "embeddings_normed.mmap")
-    shape_p = os.path.join(odir, "embeddings_normed_shape.json")
-    if os.path.exists(shape_p):
-        n = json.load(open(shape_p))["shape"][0]
-    else:
-        n = os.path.getsize(p) // (2 * d)
-    return np.memmap(p, dtype=np.float16, mode="r", shape=(n, d))
+    # s02 contract: embeddings_normed.mmap float16 (N, d); N/dim/dtype from the
+    # shape sidecar (a hardcoded N would prefix-read a bigger mmap SILENTLY)
+    n, d_side, dt = interp_common.n_rows_dim(odir)
+    assert d_side == d, f"{odir}: sidecar dim {d_side} != trio dim {d}"
+    return np.memmap(os.path.join(odir, "embeddings_normed.mmap"),
+                     dtype=dt, mode="r", shape=(n, d))
 
 
 def aligned_rows():
-    al = pd.read_parquet(os.path.join(OUT7, "cross_variant_alignment.parquet"))
-    al = al[al.confident & al.image_id_7b.notna() & al.image_id_vjepa2.notna()]
-
-    def rows_for(col, mdir):
-        m = pd.read_parquet(os.path.join(mdir, "manifest.parquet"),
-                            columns=["image_id"])
-        m["row"] = np.arange(len(m), dtype=np.int64)
-        return al[[col]].merge(m, left_on=col, right_on="image_id",
-                               how="left")["row"].to_numpy()
-
-    r7 = rows_for("image_id_7b", OUT7)
-    rv = rows_for("image_id_vith16plus", OUTV)
-    rj = rows_for("image_id_vjepa2", OUTJ)
-    ok = ~(np.isnan(r7.astype(float)) | np.isnan(rv.astype(float))
-           | np.isnan(rj.astype(float)))
-    rows = {"7b": r7[ok].astype(np.int64),
-            "vith16plus": rv[ok].astype(np.int64),
-            "vjepa2": rj[ok].astype(np.int64)}
-    log(f"aligned confident rows: {len(rows['7b']):,}")
+    """{variant: row-index array} via the GENERATION rowmap (interp_common:
+    v2 = exact image_uid join through CROSS_VARIANT_ALIGNMENT, v1 = the
+    registered image_id-merge behavior, byte-identical)."""
+    rows = interp_common.aligned_rows()
+    log(f"aligned confident rows: {len(rows[ANCHOR]):,} "
+        f"(rowmap {interp_common.alignment_path()})")
     return rows
 
 
@@ -142,7 +142,7 @@ def mcca(mms, rows, rows_sub_ix, bases):
 
 def consensus_scores(mms, rows, bases, Vs):
     """Full-row per-backbone scores -> z-scored mean (consensus)."""
-    n = len(rows["7b"])
+    n = len(rows[ANCHOR])
     cons = np.zeros((n, N_AXES), np.float32)
     for (name, odir, tag, d), (W, mu, _), V in zip(BACKBONES, bases, Vs):
         U = (W @ V).astype(np.float32)            # (d, N_AXES)
@@ -157,7 +157,7 @@ def consensus_scores(mms, rows, bases, Vs):
         s_all /= np.maximum(s_all.std(0), 1e-12)
         cons += s_all
         log(f"scores done: {name}")
-    cons /= 3.0
+    cons /= float(len(BACKBONES))
     cons -= cons.mean(0)
     cons /= np.maximum(cons.std(0), 1e-12)
     return cons
@@ -168,7 +168,7 @@ def interpret(cons, rows, rng):
     from scipy.stats import spearmanr
     n = cons.shape[0]
     samp = np.sort(rng.choice(n, min(CORR_SAMPLE, n), replace=False))
-    r7 = rows["7b"]
+    r7 = rows[ANCHOR]      # anchor-frame row indices
     man = pd.read_parquet(os.path.join(OUT7, "manifest.parquet"),
                           columns=["lv95_easting", "lv95_northing",
                                    "embedding_norm", "source_dataset",
@@ -242,7 +242,7 @@ def interpret(cons, rows, rng):
                     ai["stl_high"] = [(k, round(float(v), 2))
                                       for k, v in mt.tail(3).items()]
     # reference-Leiden community means (links to the persistence atlas)
-    labp = os.path.join(OUT7, "leiden_native4096_k100_snn_jaccard_res100_seed0.npy")
+    labp = interp_common.leiden_ref_path(OUT7, BACKBONES[0][2])
     if os.path.exists(labp):
         cl = np.load(labp)[r7][samp]
         for a, ai in enumerate(axes_interp):
@@ -298,7 +298,10 @@ def write_outputs(cons, rows, agree, lam, pair_corr, block_norms,
     os.makedirs(ATLAS, exist_ok=True)
     df = pd.DataFrame(cons, columns=[f"axis_{a + 1:02d}"
                                      for a in range(N_AXES)])
-    df.insert(0, "global_index_7b", rows["7b"])
+    # column name stays "global_index_7b" in BOTH generations (= the anchor
+    # gid frame; every downstream consumer keys on it) — generation is
+    # disambiguated by the OUTPUT dir, never by the column name.
+    df.insert(0, "global_index_7b", rows[ANCHOR])
     df.to_parquet(os.path.join(ATLAS, "axis_scores.parquet"), index=False)
     rec = {"spec": "axis_naming_spec.md", "d_prime": DPRIME,
            "n_axes": N_AXES, "cov_sample": COV_SAMPLE,
@@ -339,7 +342,7 @@ def write_outputs(cons, rows, agree, lam, pair_corr, block_norms,
 def main():
     rng = np.random.default_rng(SEED)
     rows = aligned_rows()
-    n = len(rows["7b"])
+    n = len(rows[ANCHOR])
     sub_ix = np.sort(rng.choice(n, min(COV_SAMPLE, n), replace=False))
     mms, bases, var_fracs = {}, [], {}
     for name, odir, tag, d in BACKBONES:
@@ -356,10 +359,14 @@ def main():
     os.makedirs(ATLAS, exist_ok=True)
     proj = {}
     for (name, odir, tag, d), (W, mu, vf), V in zip(BACKBONES, bases, Vs):
-        proj[f"{name}_projector"] = (W @ V).astype(np.float32)   # (d, N_AXES)
+        proj[f"{name}_projector"] = (W @ V).astype(np.float32)   # (d, N_AXES) named axes
+        proj[f"{name}_W"] = W.astype(np.float32)                 # (d, DPRIME) full whitened
+        # cross-model subspace — Stage-B signal B (per-patch shared-structure energy)
         proj[f"{name}_mu"] = mu.astype(np.float32)
+    proj["DPRIME"] = np.int32(DPRIME)
+    proj["N_AXES"] = np.int32(N_AXES)
     np.savez(os.path.join(ATLAS, "axis_projectors.npz"), **proj)
-    log("saved axis_projectors.npz (per-backbone W@V + mu for patch grounding)")
+    log(f"saved axis_projectors.npz (per-backbone W@V[d,{N_AXES}] + W[d,{DPRIME}] + mu)")
     if "--projectors-only" in sys.argv:
         # Fast path: the 16 axes + axis_scores.parquet are already delivered and
         # depend only on the (unchanged) native subspaces — re-running them is

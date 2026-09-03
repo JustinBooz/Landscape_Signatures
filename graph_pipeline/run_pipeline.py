@@ -22,6 +22,12 @@ logger = config.setup_logging("run_pipeline",
     log_file=os.path.join(config.BASE_DIR, "pipeline.log"))
 
 
+# Steps whose failure is tolerated (logged loudly, pipeline continues):
+# s09b FINCH is a SECONDARY comparator — at v2 scale its level-2 merge can
+# legitimately exceed the GPU/RAM budget (WSF_READINESS §2 core); it must not
+# halt the canonical chain. Every other step still stops the run.
+TOLERATED_FAILURE_STEPS = {9.5}
+
 STEPS = [
     (1,  "s01_manifest",          "Manifest Construction"),
     (2,  "s02_normalize",         "Embedding Normalization"),
@@ -57,9 +63,24 @@ def main():
         args.start = args.only
         args.end = args.only
 
+    # v2 GUARD (WSF_READINESS §2 core): a *_v2 run must NEVER include step 1 —
+    # v2 manifests are built by scripts/archive_ingestion/build_corrected_manifest.py
+    # (image_uid/crop_version provenance, {0,2} audit, attestation marker), which
+    # s01 would drop. Fail loudly instead of letting s01's own v2-stem check
+    # fire mid-run.
+    if config.VARIANT.endswith("_v2") and args.start <= 1 <= args.end:
+        logger.error(
+            f"Refusing to run step 1 (s01_manifest) under LANDSCAPE_VARIANT="
+            f"{config.VARIANT!r}. Build the v2 manifest with "
+            f"scripts/archive_ingestion/build_corrected_manifest.py, then run "
+            f"`run_pipeline.py --start 2`.")
+        sys.exit(1)
+
     logger.info("=" * 70)
     logger.info("  GRAPH-BASED EMBEDDING ANALYSIS PIPELINE")
     logger.info("=" * 70)
+    logger.info(f"  Variant: {config.VARIANT}"
+                + (f"  (milestone {config.V2_MILESTONE})" if config.V2_MILESTONE else ""))
     logger.info(f"  Output directory: {config.OUTPUT_DIR}")
     logger.info(f"  Embedding source: {config.PT_DIR}")
     logger.info(f"  Steps: {args.start} → {args.end}")
@@ -82,6 +103,14 @@ def main():
             module = __import__(module_name)
             module.run()
         except Exception as e:
+            if step_num in TOLERATED_FAILURE_STEPS:
+                logger.error(f"STEP {step_num} FAILED (TOLERATED LANE): {e}",
+                             exc_info=True)
+                logger.error(f"Step {step_num} ({description}) is a secondary "
+                             f"comparator — continuing the pipeline WITHOUT its "
+                             f"outputs. Re-run it standalone if needed.")
+                step_times[step_num] = time.time() - t_step
+                continue
             logger.error(f"STEP {step_num} FAILED: {e}", exc_info=True)
             logger.error(f"Pipeline stopped at step {step_num}. "
                           f"Fix the issue and restart with --start {step_num}")

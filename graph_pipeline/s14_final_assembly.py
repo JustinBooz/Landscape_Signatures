@@ -4,6 +4,18 @@ Step 14: Final Assembly & Report
 Merges all outputs into a master parquet and creates the method summary.
 Generates cluster_signatures_summary.parquet and Candidate Signature flags.
 
+v2 contract (*_v2 variants — WSF_READINESS B13 + majors):
+  * point-level joins are keyed on image_uid with validate='1:1' + a
+    row-count assert (image_id collides across providers; a fan-out here is
+    the F8 class at the TERMINAL step, poisoning every downstream consumer);
+  * the criteria file is the v2 edition (candidate_signature_criteria_v2.yaml)
+    and the reference-tag check is EXACT (no native-wildcard);
+  * ``--require-gates`` (DEFAULT under *_v2; --no-require-gates to opt out)
+    hard-fails when any input of the required gate set (s07b confidence, s11
+    spatial, s13 q-values, s11b nuisance, s07h cross-paradigm, s09c softmix,
+    s12 STL) is missing — instead of silently emitting "0 candidates" with
+    every gate inactive.
+
 Outputs:
   - landscape_embedding_analysis_master.parquet
   - cluster_signatures_summary.parquet
@@ -14,12 +26,14 @@ import os
 import sys
 import shutil
 import time
+import argparse
 import yaml
 import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config
+import rigor
 from leiden_parallel import REF_PCA, REF_K, REF_GRAPH, REF_RES, REF_SEED
 
 logger = config.setup_logging("s14_final_assembly")
@@ -35,11 +49,29 @@ def _require_columns(df, required, source_name):
                        f"Have: {list(df.columns)}")
 
 
+def _criteria_yaml_path():
+    """Generation-aware criteria file selection (WSF_READINESS B13/WP4): *_v2
+    variants use the v2 edition (recalibrated against the v2 M1 s13 null before
+    scoring — see the yaml's own calibration_status); canonical variants keep the
+    registered v1 file byte-identical."""
+    name = ("candidate_signature_criteria_v2.yaml"
+            if config.VARIANT.endswith("_v2") else "candidate_signature_criteria.yaml")
+    return os.path.join(config.BASE_DIR, "..", "config", name)
+
+
 def _load_yaml_config():
-    path = os.path.join(config.BASE_DIR, "..", "config", "candidate_signature_criteria.yaml")
+    path = _criteria_yaml_path()
     if os.path.exists(path):
+        logger.info(f"  criteria file: {os.path.normpath(path)}")
         with open(path, 'r') as f:
             return yaml.safe_load(f)
+    if config.VARIANT.endswith("_v2"):
+        # A v2 run silently falling back to "no criteria" would emit a master
+        # parquet with every candidate flag False and no summary — fail loudly.
+        raise FileNotFoundError(
+            f"v2 criteria file missing: {os.path.normpath(path)} — the *_v2 "
+            f"variants must be gated by the v2 criteria edition, never by the "
+            f"v1 file and never by nothing.")
     return None
 
 
@@ -51,15 +83,37 @@ def _assert_reference_consistency(yaml_config):
         return
     ref = yaml_config['reference_configuration']
     active_tag = config.active_reduction_tag()
-    
+    is_v2 = config.VARIANT.endswith("_v2")
+
+    # Generation pin: a v2 run must consume a generation:v2 criteria file and a
+    # v1 run must not (the thresholds are calibrated per generation).
+    yaml_gen = str(yaml_config.get('generation', 'v1'))
+    if is_v2 and yaml_gen != 'v2':
+        raise ValueError(f"criteria file generation={yaml_gen!r} but variant "
+                         f"{config.VARIANT} is v2 — wrong criteria edition.")
+    if (not is_v2) and yaml_gen == 'v2':
+        raise ValueError(f"criteria file is the v2 edition but variant "
+                         f"{config.VARIANT} is canonical/v1 — wrong criteria edition.")
+
     ok = (int(ref.get('k', 0)) == int(REF_K)
           and str(ref.get('graph_type', '')) == str(REF_GRAPH)
           and float(ref.get('resolution', 0.0)) == float(REF_RES)
           and int(ref.get('seed', 0)) == int(REF_SEED))
-          
-    yaml_tag = ref.get('tag')
+
+    # Tag check. Per-variant map (tag_by_variant) wins; under *_v2 the match is
+    # EXACT — the old native-wildcard let a native4096 criteria file license a
+    # native1664 run (WSF_READINESS "native-wildcard provenance hole"). The
+    # wildcard is retained ONLY for the legacy v1 variants so registered v1
+    # behavior is unchanged.
+    tbv = ref.get('tag_by_variant') or {}
+    yaml_tag = tbv.get(config.VARIANT, ref.get('tag'))
+    if is_v2 and config.VARIANT not in tbv and 'tag_by_variant' in ref:
+        raise ValueError(f"criteria reference_configuration.tag_by_variant lacks "
+                         f"an entry for variant {config.VARIANT!r}: {tbv}")
     if yaml_tag:
-        if str(yaml_tag).startswith("native") and str(active_tag).startswith("native"):
+        if is_v2:
+            tag_ok = (str(yaml_tag) == str(active_tag))     # exact, no wildcard
+        elif str(yaml_tag).startswith("native") and str(active_tag).startswith("native"):
             tag_ok = True
         else:
             tag_ok = (str(yaml_tag) == str(active_tag))
@@ -95,22 +149,62 @@ def _assert_reference_consistency(yaml_config):
             logger.info(f"  Canonical OK: this run's reference ({config.VARIANT}/{active_tag}) "
                         f"matches the s07f benchmark support result.")
 
-def _build_master_parquet():
+def _require_gate_inputs(active_tag):
+    """--require-gates precheck (WSF_READINESS majors, s14:229): with any of
+    these inputs missing the old code silently produced "0 candidates" (no
+    summary parquet, every flag False). Raise instead, listing what is absent."""
+    required = {
+        "s07b cluster confidence": config.cluster_confidence_path(),
+        "s11 spatial validation": config.cluster_spatial_validation_path(),
+        "s13 negative-control p/q values": config.negative_control_pvalues_path(),
+        "s11b nuisance control": config.nuisance_control_path(),
+        "s07h cross-paradigm gate": config.cross_paradigm_path(),
+        "s09c soft-mixture pointwise": config.softmix_pointwise_path(active_tag),
+        "s12 STL external validation": config.external_validation_path(),
+    }
+    missing = {k: p for k, p in required.items() if not os.path.exists(p)}
+    if missing:
+        listing = "\n".join(f"    {k}: {p}" for k, p in missing.items())
+        raise RuntimeError(
+            f"[s14 --require-gates] required gate inputs missing:\n{listing}\n"
+            f"Run the producing steps (Phase 2 rigor finish) before the terminal "
+            f"s14 — a run without them silently reports 0 candidates.")
+    import pyarrow.parquet as _pq
+    nc_names = set(_pq.ParquetFile(required["s13 negative-control p/q values"]).schema.names)
+    if 'negative_control_qvalue' not in nc_names:
+        raise RuntimeError(
+            "[s14 --require-gates] s13 output lacks negative_control_qvalue — the "
+            "BH-FDR gate is REQUIRED; re-run s13 (a raw-p fallback is not accepted "
+            "under --require-gates).")
+
+
+def _build_master_parquet(require_gates=False):
     """Merge manifest + Leiden + HDBSCAN/FINCH + metrics."""
     output_path = config.master_parquet_path()
-    
+    is_v2 = config.VARIANT.endswith("_v2")
+
     logger.info("Building master parquet...")
     df = pd.read_parquet(config.manifest_path())
     logger.info(f"  Manifest: {len(df):,} rows")
 
     # Primary clustering config
     active_tag = config.active_reduction_tag()
+    if require_gates:
+        _require_gate_inputs(active_tag)
     ref_label_path = config.leiden_labels_path_tag(active_tag, REF_K, REF_GRAPH, REF_RES, REF_SEED)
     if os.path.exists(ref_label_path):
-        df['primary_leiden_cluster_id'] = np.load(ref_label_path)
+        _labels = np.load(ref_label_path)
+        if len(_labels) != len(df):
+            raise ValueError(
+                f"[s14] reference labels ({len(_labels):,} rows) != manifest "
+                f"({len(df):,} rows) — stale labels for this manifest; rebuild "
+                f"the Leiden reference before assembling.")
+        df['primary_leiden_cluster_id'] = _labels
         df['primary_clustering_config'] = f"{active_tag}_k{REF_K}_{REF_GRAPH}_res{REF_RES}_seed{REF_SEED}"
     else:
         logger.error(f"Primary clustering labels not found at: {ref_label_path}!")
+        if require_gates:
+            raise RuntimeError(f"[s14 --require-gates] no reference labels: {ref_label_path}")
         return None, None
 
     # (Microclustering was dropped 2026-06-03 — the FINCH comparator below runs
@@ -165,9 +259,31 @@ def _build_master_parquet():
     nc_path = config.negative_control_pvalues_path()
     if os.path.exists(nc_path):
         _nc_all = pd.read_parquet(nc_path)
+        # FRAGMENT FLOOR (audit 2026-09-01): s13 ran BH over ALL raw labels
+        # (194,577 at v2, of which ~324 carry real mass), so q-values for the
+        # real communities were diluted to 1.0 by 194k fragments that are not
+        # candidates by definition (size < CLUSTER_MIN_SIZE). Per-cluster
+        # p-values are unaffected by the family; re-run BH over the effective
+        # family and leave sub-floor clusters NaN (never candidates).
+        _floor = rigor.cluster_min_size()
+        if _floor > 1 and 'cluster_size' in _nc_all.columns and \
+           'negative_control_pvalue' in _nc_all.columns:
+            _fam = (_nc_all['cluster_size'] >= _floor).to_numpy()
+            _q = np.full(len(_nc_all), np.nan)
+            if _fam.any():
+                _q[_fam] = rigor.benjamini_hochberg(
+                    _nc_all.loc[_fam, 'negative_control_pvalue'].to_numpy())
+            _nc_all['negative_control_qvalue_rawfamily'] = _nc_all.get(
+                'negative_control_qvalue', np.nan)
+            _nc_all['negative_control_qvalue'] = _q
+            print(f"[s14] fragment floor {_floor}: BH family = {int(_fam.sum()):,} "
+                  f"of {len(_nc_all):,} clusters (sub-floor q = NaN; raw-family q "
+                  f"kept as negative_control_qvalue_rawfamily)", flush=True)
         _nc_cols = ['cluster_id', 'negative_control_pvalue']
         if 'negative_control_qvalue' in _nc_all.columns:
             _nc_cols.append('negative_control_qvalue')
+        if 'negative_control_qvalue_rawfamily' in _nc_all.columns:
+            _nc_cols.append('negative_control_qvalue_rawfamily')
         nc_df = _nc_all[_nc_cols]
         df = df.merge(nc_df, left_on='primary_leiden_cluster_id', right_on='cluster_id', how='left')
         df.drop(columns=['cluster_id'], inplace=True)
@@ -194,7 +310,11 @@ def _build_master_parquet():
                       right_on='cluster_id', how='left', validate='m:1')
         df.drop(columns=['cluster_id'], inplace=True)
 
-    # Point-level STL data
+    # Point-level STL data. JOIN KEY (WSF_READINESS B13): image_uid under *_v2 —
+    # image_id is non-unique across providers, so an unvalidated image_id merge
+    # here silently fans out / mis-assigns point rows at the TERMINAL step (the
+    # F8 class), poisoning every downstream consumer. validate='1:1' + a hard
+    # row-count assert make any violation raise instead.
     stl_point_path = os.path.join(config.OUTPUT_DIR, "stl_point_validation.parquet")
     if os.path.exists(stl_point_path):
         logger.info("Merging point-level STL validation data...")
@@ -206,7 +326,25 @@ def _build_master_parquet():
             'is_naturnahe': 'point_is_naturnahe',
             'is_seelandschaften': 'point_is_seelandschaften'
         }, inplace=True)
-        df = df.merge(stl_point_df, on='image_id', how='left')
+        if is_v2:
+            if 'image_uid' not in stl_point_df.columns:
+                raise ValueError(
+                    f"[s14] {stl_point_path} lacks image_uid — stale (v1-keyed) "
+                    f"sidecar in a v2 output dir; delete it and re-run s12.")
+            merge_key = 'image_uid'
+        else:
+            merge_key = 'image_uid' if ('image_uid' in df.columns
+                                        and 'image_uid' in stl_point_df.columns) else 'image_id'
+        drop_dup = [c for c in stl_point_df.columns
+                    if c != merge_key and c in df.columns]
+        n_before = len(df)
+        df = df.merge(stl_point_df.drop(columns=drop_dup), on=merge_key,
+                      how='left', validate='1:1')
+        if len(df) != n_before:
+            raise ValueError(
+                f"[s14] point-level STL merge changed the row count "
+                f"{n_before:,} -> {len(df):,} — key {merge_key!r} fanned out; "
+                f"the master parquet would be positionally corrupt (B13).")
 
     # Medoids
     med_path = config.medoids_path(REF_RES)
@@ -293,10 +431,19 @@ def _build_master_parquet():
                 mask = mask & active_cond
                 active.append(name)
 
-            _gate(summary_df['seed_stability'] >= thresh.get('seed_stability_min', 0), 'seed_stability')
-            _gate(summary_df['k_stability'] >= thresh.get('k_stability_min', 0), 'k_stability')
-            _gate(summary_df['graph_stability'] >= thresh.get('graph_stability_min', 0), 'graph_stability')
-            _gate(summary_df['resolution_stability'] >= thresh.get('resolution_stability_min', 0), 'resolution_stability')
+            # A stability axis that was NOT swept (v2 runs Leiden at k=100 only, so
+            # `k_stability` is all-NaN) must be INACTIVE, not a silent all-fail:
+            # NaN >= thr is False for every row (2026-09-02, 7b_v2 s14 audit).
+            for _col, _key in (('seed_stability', 'seed_stability_min'),
+                               ('k_stability', 'k_stability_min'),
+                               ('graph_stability', 'graph_stability_min'),
+                               ('resolution_stability', 'resolution_stability_min')):
+                if _col not in summary_df.columns or summary_df[_col].isna().all():
+                    inactive.append(f'{_col} (axis not swept in this run — all NaN)')
+                    logger.warning(f"  stability gate '{_col}' INACTIVE: column absent or all-NaN "
+                                   f"(sweep not run); it does not count against any cluster.")
+                    continue
+                _gate(summary_df[_col] >= thresh.get(_key, 0), _col)
 
             # Negative control: prefer the BH FDR q-value (family-wise control)
             # over the raw p (audit item 4). Fall back to raw p only if q absent.
@@ -350,6 +497,22 @@ def _build_master_parquet():
 
             logger.info(f"  Candidate gates ACTIVE: {active}")
             logger.info(f"  Candidate gates INACTIVE (not applied): {inactive or 'none'}")
+            if require_gates:
+                # The orchestrator's terminal contract (WSF_READINESS Phase 2):
+                # the ACTIVE gate list must contain the nuisance gate, the
+                # cross-paradigm gate, and the BH-FDR negative control.
+                missing_gates = [g for g in
+                                 ('not_nuisance_confounded',
+                                  'cross_paradigm_pass (HDBSCAN density + soft modal)')
+                                 if g not in active]
+                if not any(str(g).startswith('negative_control_qvalue') for g in active):
+                    missing_gates.append('negative_control_qvalue (BH-FDR)')
+                if missing_gates:
+                    raise RuntimeError(
+                        f"[s14 --require-gates] required gates NOT active: "
+                        f"{missing_gates} (active={active}) — the producing "
+                        f"steps ran but their columns did not survive the "
+                        f"merge; investigate before trusting any flag.")
             # F7 clarification: the named spatial_coherence / geodata_purity gates being
             # 'inactive' (TBD thresholds) does NOT mean those signals are untested — they
             # enter the ACTIVE negative_control_qvalue gate, whose p =
@@ -398,6 +561,22 @@ def _build_master_parquet():
             summary_df.to_parquet(summ_out, index=False)
             logger.info(f"Saved cluster signatures summary: {summ_out}")
             logger.info(f"  Found {len(candidate_cluster_ids)} Candidate Signatures.")
+        else:
+            # The old code fell through here SILENTLY: no summary parquet, every
+            # candidate flag False — indistinguishable from a real "0 candidates"
+            # result (WSF_READINESS s14:229).
+            _missing = [p for p in (conf_path, spatial_path, nc_path)
+                        if not os.path.exists(p)]
+            msg = (f"[s14] cluster-level gate inputs missing ({_missing}) — NO "
+                   f"summary parquet will be written and every "
+                   f"candidate_signature_flag will be False. This is a missing-"
+                   f"input condition, NOT a '0 candidates' finding.")
+            if require_gates:
+                raise RuntimeError(msg)
+            logger.error(msg)
+    elif require_gates:
+        raise RuntimeError("[s14 --require-gates] criteria yaml has no "
+                           "candidate_signature_thresholds — nothing to gate on.")
 
     df['candidate_signature_flag'] = df['primary_leiden_cluster_id'].isin(candidate_cluster_ids)
 
@@ -414,14 +593,15 @@ def _write_method_summary(yaml_config):
     """Write the method summary README according to requested reporting language."""
     output_path = config.method_summary_path()
 
-    content = """# Method Summary: Graph-Based Visual Landscape Embedding Analysis
+    content = f"""# Method Summary: Graph-Based Visual Landscape Embedding Analysis
 
 ## Overview
 
-DINOv3 ViT-7B16 embeddings were treated as a high-dimensional visual similarity
-space for street-level landscape images. After L2 normalization and compression
-diagnostics, we constructed approximate nearest-neighbor graphs using cosine
-similarity.
+Frozen self-supervised image embeddings (variant: {config.VARIANT},
+{config.EMBEDDING_DIM}-D, reference tag {config.active_reduction_tag()}) were
+treated as a high-dimensional visual similarity space for street-level
+landscape images. After L2 normalization and compression diagnostics, we
+constructed approximate nearest-neighbor graphs using cosine similarity.
 
 Leiden identifies visual-embedding communities. Communities that remain stable 
 across graph construction choices, clustering parameters, auxiliary methods, 
@@ -459,16 +639,28 @@ The pipeline automatically applied the following robustness thresholds:
     logger.info(f"Method summary written: {output_path}")
 
 
-def run():
+def run(require_gates=None):
     logger.info("=" * 60)
     logger.info("STEP 14: Final Assembly & Report")
     logger.info("=" * 60)
 
+    # Under *_v2 the gate set is REQUIRED by default (fail-loud discipline);
+    # pass require_gates=False (--no-require-gates) only for explicit dev runs.
+    if require_gates is None:
+        require_gates = config.VARIANT.endswith("_v2")
+    logger.info(f"  require_gates={require_gates} (variant={config.VARIANT})")
+
     t0 = time.time()
 
-    df, yaml_config = _build_master_parquet()
+    df, yaml_config = _build_master_parquet(require_gates=require_gates)
     if df is not None:
         _write_method_summary(yaml_config)
+
+    if require_gates:
+        summ_out = config.cluster_signatures_summary_path()
+        if not os.path.exists(summ_out):
+            raise RuntimeError(f"[s14 --require-gates] terminal contract violated: "
+                               f"{summ_out} was not written.")
 
     elapsed = time.time() - t0
     logger.info(f"\nFinal assembly complete in {elapsed / 60:.1f} min")
@@ -478,4 +670,14 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    ap = argparse.ArgumentParser()
+    g = ap.add_mutually_exclusive_group()
+    g.add_argument("--require-gates", dest="require_gates", action="store_true",
+                   default=None,
+                   help="hard-fail if any required gate input (s07b/s11/s13/"
+                        "s11b/s07h/s09c/s12) is missing (DEFAULT under *_v2)")
+    g.add_argument("--no-require-gates", dest="require_gates", action="store_false",
+                   default=None,
+                   help="explicit dev opt-out under *_v2")
+    args = ap.parse_args()
+    run(require_gates=args.require_gates)

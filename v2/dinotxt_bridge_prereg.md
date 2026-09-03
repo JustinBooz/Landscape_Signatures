@@ -1,0 +1,112 @@
+# CLIP-bridge comparator (dino.txt) — pre-registration (v0.1, 2026-08-27)
+
+**Registered BEFORE any bridge computation. User-approved design 2026-08-27 ("Let's go")
+following the discussion of DINO.txt/Talk2DINO options.**
+
+## Object and role
+A patch-level text-alignment comparator for the element (SAE-atom) language bindings.
+**Comparator, never source of truth**: the bridge carries CLIP-style web-alt-text priors
+(touristic vocabulary, aesthetic framing, English dominance) — the exact prior family
+the Ø discipline excludes. Its role mirrors AIM/V-JEPA2 for geometry: independent,
+differently-biased corroboration. The certified Ø-caption chain REMAINS the primary
+naming channel; cross-channel agreement is a per-element BADGE (never filter).
+
+## Instrument
+`dinov3_vitl16` + its released dino.txt text tower, used AS RELEASED (no fine-tuning,
+no re-alignment — an off-the-shelf second instrument). Scale note, registered: our
+atoms live in 7B space; ViT-L↔7B correspondence runs through FRAMES AND PATCHES
+(same pixels, both models' patch maps), never through embedding-space identity. The
+transfer is characterized, not assumed.
+
+## Design rules (the load-bearing ones)
+1. **Fixed dictionary.** The existing certified SAE dictionaries are never refit or
+   modified; the bridge ANNOTATES atoms. (Varying only the language channel makes
+   disagreement attributable.)
+2. **Measured vocabulary only.** Bridge queries = the measured corpus term inventory
+   (caption term cache + per-atom/axis T1/T2 concepts), embedded by the dino.txt text
+   tower. No open-web vocabulary in the primary. (A query list of measured terms is
+   not elicitation instruction; recorded verbatim regardless.)
+3. **Pilot scope** = the 55,971 caption frames (both language channels exist there);
+   full-corpus patch work waits on the patch-sidecar backfill and is out of scope.
+4. Per atom: bridge concept ranking = similarity of the text-tower term embeddings to
+   the atom's top-activating patch/frame features (ViT-L features of the same pixels,
+   localized where the atom's 7B patch support localizes; frame-level fallback where
+   patch support is unavailable).
+5. **Agreement statistic**: overlap@10 and rank correlation between the bridge ranking
+   and the certified caption-channel ranking, per element; distribution published;
+   disagreements listed as findings, never reconciled silently.
+
+## Certification (before real annotation)
+Ground-truth-anchored battery, no synthetic needed:
+- **Geodata-grounded positives**: on frames with external ground truth the bridge must
+  rank the grounded term highly — tunnel frames (Control-C TLM ground truth) → "tunnel";
+  in_forest frames (geodata) → "forest"; lake-adjacent → "lake". Gate: median rank of
+  the grounded term within top-5 of the measured vocabulary on its ground-truth frames.
+- **Decoy-vocabulary null**: term↔atom assignments shuffled within frequency deciles;
+  real assignments must beat the 95th null quantile (house pattern).
+- Marker-gated (`DINOTXT_BRIDGE_CERTIFIED.marker`, sha-pinned); annotation refuses
+  without it.
+
+## Annex arms (reported, non-gating)
+(a) open-vocabulary exploration (what does the web prior call our elements — a
+characterization of the PRIOR as much as of the elements); (b) an independent
+CLIP-space dictionary fit at matched budget (tests representation-boundness of the
+element inventory). Both clearly annexed.
+
+## Relation to SLFM
+The SLFM language tower is the in-house successor: the same alignment trained on OUR
+Ø corpus, inheriting the no-prompt discipline. This pilot is its registered baseline.
+
+## Sequencing
+GPU work slots AFTER the match stage + confirm-chain GPU steps drain (no new
+contention); ViT-L inference is light (fits either GPU beside nothing).
+
+## Deviation annex (dated; appended, never edited above)
+
+**2026-09-02 — post-audit rewrite of `graph_pipeline/dinotxt_bridge.py`.** The
+2026-09-01 run is VOID (`outputs_v2_7b/dinotxt_bridge/VOID_index_bug_2026-09-02/`):
+it indexed the manifest by *position in the anchor sample* instead of by manifest row,
+so every pole embedded the same random frames; it ran uncertified (no marker); it read
+the RAW backbone patch tokens (not the text-aligned head tokens); and it counted "hits"
+against a fixed 0.15 cosine that sits below the instrument's noise floor (0.17–0.20).
+Recorded deviations of the rewrite, each stated against the registered text:
+
+1. **Certification ground truth (replaces the "geodata-grounded positives" gate).**
+   User directive 2026-09-01: validate ONLY through the content of photographs; no
+   geodata/location proxies. Ground truth = the caption channel: a frame is positive for
+   a term if ANY caption model named it (no lineage-unanimity filter — user directive
+   "use all terms from all models"). 24 test terms drawn frequency-spread from terms with
+   ≥120 positive frames; 240 positives + 240 negatives per term. Statistic = frame-level
+   AUC of cos(term, frame) (2048-d global). Gates: median AUC > 0.65; ≥75 % of terms
+   with AUC > 0.55; ≥12 terms tested. Patch-max AUC is reported alongside, non-gating.
+   The decoy-vocabulary null is not run at certification (the contrastive statistic in
+   §3 below carries its own null).
+2. **Image path aligned to Meta's reference notebook (user: "align to their choice").**
+   ImageNet normalisation; the canonical 518 crop is bicubic-stretched to the next
+   multiple of 16 (528 → 33×33 = 1,089 patches); 80 CLIP templates averaged (encode →
+   normalise → mean → normalise). ONE stated deviation from the notebook: patch features
+   are the **2nd** return of `encode_image_with_patch_tokens` (head patch tokens, 1024-d,
+   the text-aligned space; verified `global[1024:] == mean(2nd return)`), where the
+   notebook's cell 4 unpacks the 3rd (raw backbone tokens). Chosen TOWARD the model's own
+   training geometry; the text side uses the matching second half of the 2048-d text
+   embedding.
+3. **Statistic.** Frame level: contrastive score = cos(term, mean pole frame) − the
+   same for the opposite pole. Patch level: Welch z of the per-frame max-patch cosine,
+   pole vs opposite pole. No fixed cosine threshold anywhere.
+4. **Scope.** Poles = top/bottom decile of the **55,971 caption frames** (rule 3 pilot
+   scope) scored on the K=30 registered 7B axes — the SAME frames and decile the caption
+   channel's concepts use (`legc_axis_concepts.py`), so the comparison is frame-identical.
+   500 frames embedded per pole, read from the s30 strict extraction on disk (tar fallback
+   only for absent files, counted). Objects annotated = the **axes** (the caption channel's
+   certified rankings exist per axis); per-ATOM annotation (rule 4) waits on the patch
+   sidecar backfill and is out of scope for this run.
+5. **Rule 5 statistics** emitted per axis-pole: overlap@10 (and @15), Spearman ρ between
+   the caption channel's T1 Z and the bridge contrastive score over the T1 terms in the
+   bridge vocabulary, plus the full per-term score table (`axis_term_scores.parquet`).
+6. **Self-checks.** Annotation refuses without a valid sha-pinned marker (rc 2); each axis
+   refuses if the embedded pole frames do not separate by ≥1 sd in axis-score units (the
+   09-01 failure mode); rc 3 if any axis is skipped. Word→patch index
+   (`axis_patch_index.parquet`) gives pixel centres in the 518 frame for the top
+   contrastive terms — linkage to 7B SAE atoms runs through image coordinates only.
+7. **Vocabulary groundedness** (non-visual measured terms such as *grandeur, europe,
+   watermark, json*) is CHARACTERIZED in the outputs, never filtered.

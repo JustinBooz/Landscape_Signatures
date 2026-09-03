@@ -1,0 +1,31 @@
+{
+  "certified": true,
+  "code_sha1": "075dbbcb35f34c17d566bca98603ab85d3dd5f18",
+  "date": "2026-08-12",
+  "battery": {
+    "step": {
+      "boundary_fire_rate": 1.0,
+      "halo_fire_rate": 0.00625,
+      "interior_fire_rate": 0.0022058823529411764,
+      "pass": true
+    },
+    "constant": {
+      "fire_rate": 0.0,
+      "pass": true
+    },
+    "ramp": {
+      "fire_rate": 0.0,
+      "note": "reported; ramp-vs-break verdict is the segmentation morphology null's job"
+    }
+  },
+  "params": {
+    "orientations": 4,
+    "null_tiers": [
+      32,
+      512,
+      4096
+    ],
+    "floor_logpr": 0.0953,
+    "floor_char": 1.5
+  }
+}

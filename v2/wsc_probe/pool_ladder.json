@@ -1,0 +1,31 @@
+{
+  "thinned_motorway0_new": 7177901,
+  "is_pano_in_thinned": 345356,
+  "flat_pool_thin_first": 6832545,
+  "flat_pool_panos_dropped_first": 6832548,
+  "n_sequences_flat_pool": 58879,
+  "spec_agreement": {
+    "thinned_motorway0_new": {
+      "got": 7177901,
+      "spec": 7177901,
+      "match": true
+    },
+    "is_pano": {
+      "got": 345356,
+      "spec": 345356,
+      "match": true
+    },
+    "flat_pool_thin_first": {
+      "got": 6832545,
+      "spec": 6832545,
+      "match": true
+    },
+    "flat_pool_panos_first": {
+      "got": 6832548,
+      "spec": 6832548,
+      "match": true
+    }
+  },
+  "probe_n": 2000,
+  "seed": 0
+}

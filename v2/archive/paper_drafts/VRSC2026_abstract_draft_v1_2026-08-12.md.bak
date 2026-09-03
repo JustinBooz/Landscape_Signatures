@@ -1,0 +1,76 @@
+# The Landscape Between Types: A Defensible, Cross-Model Measurement of Visual Landscape Character from 16.6 Million Street-Level Images of Switzerland
+
+**Author:** Justin Booz *(affiliation line to confirm — the call was addressed to your ETH Zürich address)*
+**Proposed theme:** 4 — VIA Technology Advances and Visual Mitigation (with direct bearing on Theme 1, regulatory defensibility)
+**Category:** Empirical / Experimental Study · **Format:** Oral presentation
+**Submission deadline:** August 30, 2026 → Jsecter@anl.gov
+
+*Draft for author review — not for submission until wording is approved.*
+
+---
+
+## Overview and professional-practice context
+
+Landscape typologies sit underneath much of visual resource practice. Inventories, visual impact baselines, siting studies, and scenic-quality classifications all inherit a common assumption: that a territory's visible landscape organizes into discrete, nameable types with boundaries between them. These typologies are expert conventions of long standing and real utility, but they have rarely been tested against the visible landscape itself, because until recently there was no way to measure "what a place looks like" comprehensively, repeatably, and at national scale.
+
+Vision foundation models have changed that. A neural network trained on billions of photographs can convert any image into a numerical description of its visual content, and the collection of those descriptions can be analyzed the way any large measurement set is analyzed — for structure, for gradients, for boundaries. This creates an opportunity for visual resource stewardship and an equally large risk. The opportunity is an empirical foundation under work that has always rested on expert judgment. The risk is that these pipelines manufacture convincing artifacts: findings that reflect the camera, the platform, or where vehicles happened to drive rather than the landscape. If AI-derived visual evidence is to inform practice — and eventually to survive the scrutiny of a regulatory hearing — it must be built defensibly from the start.
+
+This project set out to do both things at once: to measure the visual structure of an entire country's landscape, and to build the measurement so that every load-bearing claim is pre-registered, instrument-certified, bias-controlled, and independently replicated. The subject is Switzerland — a compact country with extreme landscape diversity, a federal landscape typology, and a national landscape-monitoring program to compare against. The material is the country's complete street-level visual record: 16.6 million images covering the road network and beyond, drawn from vehicle-mounted, pedestrian, and photographer-contributed sources, each located to the meter.
+
+## The questions
+
+Four questions organized the work.
+
+**First, the structural question:** does a nation's visible landscape organize into discrete visual types, as typologies assume, or into a continuum in which types are conventions imposed on gradual change? This is not an aesthetic question but a measurable one: discrete types imply that images cluster into separated groups, with genuine gaps between them.
+
+**Second, the defensibility question:** can visual-character measurements derived from crowd-sourced and vehicle-mounted imagery be made trustworthy — can the landscape signal be separated, quantitatively, from the signatures of cameras, platforms, seasons, and uneven coverage?
+
+**Third, the cartographic question:** where does visual character change fastest, how many independent dimensions of visual variation does each place exhibit, and can regions be discovered from those measurements rather than imposed on them?
+
+**Fourth, the language question:** can vision-language models supply the human-language layer — descriptions of what the measured structure actually looks like — without the prompt itself biasing what gets said?
+
+## Approach
+
+The corpus is the full street-level record of Switzerland: 16.6 million images resolved to roughly 7.6 million distinct places. Analysis is deliberately conducted at the level of places, not photographs, so that a spot photographed five hundred times counts once — repeat capture must not vote.
+
+Every structural claim is measured through **three independent vision models from three different training families** (self-distillation, autoregressive prediction, and latent prediction). No single model's opinion is trusted; a finding counts only where the families agree. This is instrument triangulation, borrowed from measurement science.
+
+Three disciplines give the work its defensibility:
+
+*Instruments are certified before they touch real data.* Every analysis step that renders a verdict is first run against synthetic data with planted, known answers — planted clusters must be found, planted gradients must not be mistaken for boundaries, silent data must stay silent. A step refuses to execute on real data until its battery passes for the exact code version in use. This discipline has already paid for itself repeatedly: it caught detector defects that would have produced confident false findings, including one statistical test whose design made it mathematically incapable of firing at all.
+
+*Capture bias is measured and controlled, not assumed away.* The density of photography varies enormously across a country, and coverage density can masquerade as landscape structure. All place-level quantities are computed at matched sample sizes, and each derived map carries its own published diagnostic: the residual association between the measurement and local capture density, after controlling for genuine urban complexity. The current maps pass a pre-registered bar.
+
+*Analyses are pre-registered.* Thresholds, decision rules, and effect floors are written down before the analyses run, and amendments are recorded with their reasons.
+
+The language layer receives the same treatment. Before committing to a captioning campaign across multiple vision-language models, we ran a controlled ablation of prompt designs — and found that the instruction is itself a distorting instrument. Under detailed instructions, one state-of-the-art model refused to describe 65–70% of ordinary street scenes; shown the same images with no prompt at all, it described every one of them fluently. The campaign therefore uses uninstructed elicitation, with refusal behavior quarantined per model and reported as a finding in its own right.
+
+## Results and anticipated results
+
+**The headline structural result is a continuum.** Across all three model families, on both certified structural signals (connectivity of the visual similarity graph and density-based clustering behavior), the Swiss visual landscape reads as one connected mass with gradual internal variation — not an archipelago of separated visual types. The result replicates at the place level, and — critically — across independent capture processes: deliberately composed photographs and vehicle-mounted street imagery, analyzed separately, agree. One model family initially dissented; its dissent traced to a small set of corrupted frames from one capture pipeline, and closed when they were controlled — an instructive case of an artifact posing as a finding.
+
+**The continuum is not featureless.** A national "visual variety" field — how many independent dimensions of visual variation each place exhibits, measured at matched sample size at roughly ten thousand sites — reproduces the expected urban–rural structure, reproduces from disjoint halves of the data (split-half reliability 0.93–0.97), and agrees across the three model families. Places differ sharply in how *many kinds of different* they contain, and that difference is spatially organized. A companion measurement of transition intensity — how fast visual character turns over between neighboring places, scored against a per-site statistical null rather than an arbitrary percentile — is in progress, along with region discovery from these fields: regions found in the measurements, not drawn from administrative units.
+
+Graph-based clustering of the imagery does produce communities, and we report them — but under a strict language rule: clustering identifies visual-embedding communities; only communities that survive the full robustness battery, across paradigms and model families, are advanced as *candidate* landscape signatures. On a continuum, most partitions are conventions, and we say so.
+
+**Anticipated by conference time:** the completed region atlas (regions of visual complexity and of visual change, compared and cross-validated); the national caption corpus with its derived concept geography — which visual concepts concentrate where, including whether Switzerland's famous cultural-linguistic boundaries are visible in the landscape itself; named, cross-model-validated axes of visual variation; and the full sensitivity analyses now running (including how the structural verdicts respond to the connectivity scale of the analysis graph).
+
+## Significance and anticipated application
+
+The intended audience is threefold. **For VIA practitioners**, the project delivers an empirical baseline layer of a kind that has not existed: continuous national maps of visual character, visual distinctiveness, visual variety, and rate-of-visual-change at kilometer resolution — with uncertainty and bias diagnostics attached. Transition zones are, in effect, measured visual-sensitivity maps, directly relevant to siting and mitigation analysis for energy development. **For agencies stewarding landscape typologies and inventories**, the work offers a measured account of the relationship between official landscape types and the visible record — where typology boundaries coincide with measured visual transitions, and where they do not. The Swiss federal landscape-monitoring indicators are joined to every image in the corpus, making that comparison systematic. **For researchers and practitioners adopting AI methods**, the project functions as a defensibility template: pre-registration, known-answer certification, capture-bias diagnostics, refusal-artifact gating, and cross-model replication are transferable disciplines, and they speak directly to this conference's concern with preparing visual professionals to defend their methods under examination.
+
+## Conclusions and lessons learned
+
+**The landscape between types is real and measurable.** At national scale, the visible landscape is a continuum. Discrete types remain useful — but they should be carried as what the measurement shows them to be: conventions on a continuum, with boundaries that have measurable contrast and measurable uncertainty, rather than natural kinds. We propose reporting language for exactly this.
+
+**The biggest threats to AI-era visual analysis are not the models — they are the archives.** Our most alarming early findings dissolved under provenance control. Discovering that a large fraction of an earlier image corpus had been geometrically distorted by scrape-time processing forced a complete rebuild, and taught the central stewardship lesson: derived visual resources — image collections, and the numerical embeddings computed from them — are collections in their own right, requiring versioning, provenance, and the willingness to re-derive everything when a defect surfaces.
+
+**Certification beats confidence.** Analysis steps that render verdicts should be required to prove themselves on planted, known answers first — and should refuse to run when uncertified. Every one of the several defects this discipline caught in our own instruments would otherwise have shipped as a finding.
+
+**The prompt is part of the instrument.** Vision-language descriptions of landscape are shaped — and can be silently censored — by the instructions given to the model. Measuring elicitation itself, and preferring the most neutral one, belongs in any workflow that will cite AI-generated description as evidence.
+
+What we most want to share with this community is the combination: a substantive empirical claim about how a nation's visible landscape is actually structured, and a demonstration that the AI methods now entering visual resource practice can be held to the evidentiary standards the field's regulatory future will demand.
+
+---
+
+*Word count: ~1,880 (body, excluding metadata block). Call requirements covered: conceptual approach and practice context; questions; results and anticipated results; significance and intended audience; conclusions and lessons learned.*

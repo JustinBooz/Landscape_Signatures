@@ -1,0 +1,261 @@
+{
+ "_doc": "Machine-readable source registry for the spatial record's resolution ladder (SPATIAL_ANALYSIS_DESIGN_DRAFT.md §2.2). RULE (user 2026-09-01): the near field always takes the BEST AVAILABLE DENSITY at each place; no density-comparison experiment is required. Resolution: for a scene, pick the highest-density entry whose `cantons` contains the scene's canton and whose `access` is usable; fall back down the list. Densities are pts/m2 as stated by the provider (see POINT_CLOUD_SOURCES.md for verbatim quotes and URLs).",
+ "updated": "2026-09-01",
+ "sources": [
+  {
+   "id": "ne_street2020",
+   "provider": "SITN Neuchâtel",
+   "year": 2020,
+   "density": 2000,
+   "cantons": [],
+   "communes": [],
+   "classes": "optional (sol, tunnels, cables, signalisation)",
+   "format": "LAS/LAZ 1.2/1.4",
+   "access": "on request (not in geoshop)",
+   "route": "https://sitn.ne.ch/web/plaquettes/lidarmobile2020.pdf",
+   "fetch": "request",
+   "note": "MOBILE MAPPING «~1'200 a 5'000 pts/m2», ~640 km of cantonal roads, ~100 m swath — corridor only, not areal"
+  },
+  {
+   "id": "ne_lidar2022",
+   "provider": "SITN Neuchâtel",
+   "year": 2022,
+   "density": 120,
+   "cantons": [
+    "NE"
+   ],
+   "classes": "~15 incl. facades",
+   "format": "COPC LAZ 1.4",
+   "access": "open",
+   "route": "https://sitn.ne.ch/services/stac/ne/lidar2022/pointcloud/collection.json",
+   "fetch": "stac"
+  },
+  {
+   "id": "ge_lidar2025",
+   "provider": "SITG Genève",
+   "year": 2025,
+   "density": 100,
+   "cantons": [
+    "GE"
+   ],
+   "classes": "16 (TerraScan)",
+   "format": "LAS 1.4 PDRF1, 250 m tiles",
+   "access": "open",
+   "route": "https://sitg.ge.ch/donnees/lidar-aerien-2025-03",
+   "fetch": "sitg_extractor",
+   "note": "annual series 2025-2028; 2023 edition equally >=100 pts/m2 with 21 classes"
+  },
+  {
+   "id": "riviera_2024",
+   "provider": "Cartoriviera (Vevey-Villeneuve, VD)",
+   "year": 2024,
+   "density": 100,
+   "cantons": [],
+   "communes": [
+    "Montreux",
+    "Vevey",
+    "La Tour-de-Peilz",
+    "Villeneuve",
+    "Blonay - Saint-Legier",
+    "Corseaux",
+    "Chardonne",
+    "Jongny",
+    "Corsier-sur-Vevey",
+    "Veytaux",
+    "Saint-Saphorin"
+   ],
+   "classes": "~15 incl. walls, fences, vehicles",
+   "format": "LAS",
+   "access": "paid, no republication",
+   "route": "https://viageo.ch (300468)",
+   "fetch": "manual_order",
+   "note": "50-150 pts/m2. Covers the Montreux pilot tile. NOT usable until licensed - user decision."
+  },
+  {
+   "id": "ag_lidar2024",
+   "provider": "AGIS Aargau",
+   "year": 2024,
+   "density": 85,
+   "cantons": [
+    "AG"
+   ],
+   "classes": "1,2,3,6,7,9,17,64",
+   "format": "LAS",
+   "access": "open",
+   "route": "https://api.geo.ag.ch/v1/data/downloads/AGIS.kai_lidarpoint24/download/LAS/gemeinde_{name}",
+   "fetch": "api_per_municipality"
+  },
+  {
+   "id": "swisssurface3d_gen2",
+   "provider": "swisstopo",
+   "year": 2024,
+   "density": 32,
+   "cantons": [
+    "SG",
+    "AR",
+    "AI",
+    "GL",
+    "FL",
+    "SH",
+    "SZ",
+    "TG",
+    "ZG",
+    "ZH"
+   ],
+   "classes": "gen-2 incl. 26=facades, 14/15 wire/tower, synthetic water flagged",
+   "format": "COPC LAZ 1.4, 1 km2",
+   "access": "open",
+   "route": "https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swisssurface3d/items",
+   "fetch": "stac",
+   "note": "min 15 / mean 25-40 pts/m2; rollout 2024-2029, published Feb+Apr 2026 for the listed cantons; ADD CANTONS AS THEY PUBLISH (check the swisssurface3d.metadata layer)"
+  },
+  {
+   "id": "bern_stadt_2023",
+   "provider": "Stadt Bern Geoinformation",
+   "year": 2023,
+   "density": 30,
+   "cantons": [],
+   "communes": [
+    "Bern"
+   ],
+   "classes": "1,2,5,6,8,9,17 (98% correct)",
+   "format": "LAS, XYZ",
+   "access": "open, attribution, max 50 ha per order",
+   "route": "https://map.bern.ch/geoportal/#/produkt/LIDAR_Punktwolke",
+   "fetch": "geoportal_order",
+   "note": "«mittlere Punktdichte 30 Punkte pro Quadratmeter», 5 cm height / 10 cm planimetric; density published only in the portal product API"
+  },
+  {
+   "id": "lausanne_2024",
+   "provider": "Ville de Lausanne",
+   "year": 2024,
+   "density": 24,
+   "cantons": [],
+   "communes": [
+    "Lausanne"
+   ],
+   "classes": "8",
+   "format": "LAS",
+   "access": "paid, no republication",
+   "route": "https://viageo.ch",
+   "fetch": "manual_order"
+  },
+  {
+   "id": "swisssurface3d_gen1",
+   "provider": "swisstopo",
+   "year": 2019,
+   "density": 17,
+   "cantons": [
+    "*"
+   ],
+   "classes": "1,2,3,6,9,17 (facades merged into roofs)",
+   "format": "LAS 1.2 zipped, 1 km2",
+   "access": "open",
+   "route": "https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swisssurface3d/items",
+   "fetch": "stac",
+   "note": "the floor: min 5 / mean 15-20 pts/m2, everywhere not covered above"
+  },
+  {
+   "id": "zh_lidar2021",
+   "provider": "Kanton Zürich",
+   "year": 2021,
+   "density": 16,
+   "cantons": [
+    "ZH"
+   ],
+   "classes": "1,2,3,4,5,6,7,10,12,15 (no facade class)",
+   "format": "LAZ",
+   "access": "open",
+   "route": "https://maps.zh.ch/download/hoehen/2022",
+   "fetch": "http_index",
+   "note": "superseded by swisssurface3d_gen2 for ZH"
+  },
+  {
+   "id": "lu_dom2024",
+   "provider": "Kanton Luzern",
+   "year": 2024,
+   "density": 16,
+   "cantons": [
+    "LU"
+   ],
+   "classes": "~13 incl. facades",
+   "format": "LAS 1.4",
+   "access": "open (Open-By)",
+   "route": "https://daten.geo.lu.ch/produkt/dom24wlk_ds_v1",
+   "fetch": "stac"
+  },
+  {
+   "id": "bl_lidar2024",
+   "provider": "Kanton Basel-Landschaft",
+   "year": 2024,
+   "density": 16,
+   "cantons": [
+    "BL"
+   ],
+   "classes": "12 incl. facades, cranes",
+   "format": "LAS",
+   "access": "open",
+   "route": "https://geo.bl.ch/geoshop",
+   "fetch": "geoshop"
+  },
+  {
+   "id": "so_lidar2019",
+   "provider": "Kanton Solothurn",
+   "year": 2019,
+   "density": 16,
+   "cantons": [
+    "SO"
+   ],
+   "classes": "not listed",
+   "format": "LAZ",
+   "access": "open",
+   "route": "https://data.geo.so.ch?filter=ch.so.agi.lidar_2019.pointcloud",
+   "fetch": "ckan"
+  },
+  {
+   "id": "ju_lidar2022",
+   "provider": "SIT-Jura",
+   "year": 2022,
+   "density": 12,
+   "cantons": [
+    "JU"
+   ],
+   "classes": "classified + flags, RGB",
+   "format": "LAS/CSV/DXF export",
+   "access": "open (cat. A)",
+   "route": "https://geo.jura.ch/geo3d",
+   "fetch": "geo3d_export",
+   "note": "«plus de 12 points» per m2; Haute-Sorne re-flown 2025; a 2020 PHOTOGRAMMETRIC dense-matching cloud is also offered"
+  },
+  {
+   "id": "ne_lidar2025",
+   "provider": "SITN Neuchâtel",
+   "year": 2025,
+   "density": null,
+   "cantons": [
+    "NE"
+   ],
+   "classes": "not stated",
+   "format": "tiles + 10cm MNS COG",
+   "access": "open",
+   "route": "https://sitn.ne.ch/services/stac/ne/lidar2025/collection.json",
+   "fetch": "stac",
+   "note": "density unpublished; check before preferring over 2022"
+  },
+  {
+   "id": "lu_bathy2022",
+   "provider": "Kanton Luzern",
+   "year": 2022,
+   "density": null,
+   "cantons": [],
+   "communes": [],
+   "classes": "1, 30 lakebed multibeam, 31 lakebed LiDAR",
+   "format": "zLAS 1.4 / xyz",
+   "access": "open (Open-By)",
+   "route": "https://daten.geo.lu.ch/produkt/bathywlk_ds_v1",
+   "fetch": "stac",
+   "note": "BATHYMETRIC, all LU lakes; partners NW/OW/SZ/UR + swisstopo"
+  }
+ ],
+ "_restricted_note": "The densest near-field geometry in CH is mobile-mapping street survey (100s-1000s pts/m2, captured ~2 m above the kerb). It exists in Stadt Zurich, NE, GE, Stadt Bern, TG, AR, AI, OW, SO-municipalities and Stadt Luzern; only GE 2012 is open. ASTRA/SBB/Swissgrid corridors not yet investigated. See POINT_CLOUD_SOURCES.md section 3."
+}

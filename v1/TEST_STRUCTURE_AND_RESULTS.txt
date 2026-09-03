@@ -1,0 +1,394 @@
+SWISS LANDSCAPE SIGNATURES — TEST / PROBE ARCHITECTURE + RESULTS
+================================================================
+
+A structured index of every test the project runs, in two passes over the SAME hierarchy:
+  PART 1 = the structure only (what tests exist, how they nest).
+  PART 2 = the identical outline, each leaf annotated with
+           Domain:  (what it measures)   Result:  (the number)   Meaning:  (what it implies).
+
+Backbones referenced throughout: 7B = DINOv3 ViT-7B/16 (native4096); ViT-H = DINOv3 ViT-H/16+
+(native1280); V-JEPA2 = V-JEPA 2.1 ViT-G/16 (native1664, a different model FAMILY).
+Full detail lives in: pipeline_run_summary_1.md, methods_summary.md, results_1_audit.md,
+embedding_structure_experiment.md, future_work.md. Generated 2026-06-09; results refreshed
+2026-07-06 (§8.1 32-axis atlas, §8.3 VLM refresh, §9.3 vjepa2 s24 resolution). The PART 1
+test/probe taxonomy is the living index; PART 2 results defer to the docs above where they differ.
+
+
+################################################################
+PART 1 — TEST / PROBE STRUCTURE (outline only)
+################################################################
+
+1. CLUSTERABILITY BATTERY  —  "discrete archipelago vs. continuous gradient?"
+   1.1 Intrinsic dimension
+       1.1.1 Levina–Bickel MLE (legacy gated estimator — superseded, see 1.1.3)
+       1.1.2 TwoNN (reported as upper indication only)
+       1.1.3 Bias-robust cross-check (s07m: DANCo + FisherS + PH-dim) — the defensible estimate
+   1.2 Dip test of unimodality (judged by effect size)
+   1.3 Persistent homology H0 (connected pieces / persistence gap)
+   1.4 HDBSCAN global noise (do density valleys exist?)
+   1.5 Density-mode persistence gap — V2 (count of persistent density modes)
+   1.6 Parameter / scale sensitivity (s07k): verdict stability across k, mcs, ms, dip-tol
+
+2. CLUSTERING PARADIGMS  (co-equal; their disagreements are findings)
+   2.1 Leiden — graph modularity (the reported anchor partition)
+   2.2 HDBSCAN — density (EOM vs leaf extraction)
+   2.3 Soft mixture — vMF + diagonal Gaussian (probabilistic)
+   2.4 FINCH — parameter-free first-neighbour hierarchy
+   2.5 k-means — centroid (null-tessellation diagnostic)
+
+3. CANDIDATE-SIGNATURE GATES (s14)  —  is a community a robust, discrete signature?
+   3.1 Stability (seed / k / graph / resolution)
+   3.2 Negative-control BH-FDR q-value (s13)
+   3.3 Nuisance / acquisition-artifact control (s11b)
+   3.4 Cross-paradigm gate  [REQUIRED]  (s07h)
+       3.4.1 Density recovery (HDBSCAN best-match Jaccard + low noise)
+       3.4.2 Modal separation (soft-vMF responsibility)
+       3.4.3 Threshold-sensitivity curve (report the curve, not one integer)
+   3.5 Inactive (uncalibrated) gates: spatial_coherence, geodata_purity
+
+4. CROSS-MODEL ROBUSTNESS  —  is the structure a property of the landscape, not one model?
+   4.1 Cross-backbone partition agreement (Leiden AMI / ARI vs. seed ceiling)
+   4.2 Manifold geometry concordance (s07l)
+       4.2.1 Linear CKA (debiased) / RBF CKA
+       4.2.2 SVCCA over rank prefixes
+       4.2.3 Orthogonal Procrustes
+       4.2.4 Pairwise-distance Spearman
+       4.2.5 Full-data kNN-overlap Jaccard@k / recall@k
+   4.3 Cross-FAMILY generality (DINOv3 ↔ V-JEPA2)
+   4.4 Cross-method consensus (s07e: backbones × DR tags × paradigms)
+   4.5 Config scoreboard (s07f)
+   4.6 Candidate correspondence across backbones
+
+5. EXTERNAL / SPATIAL VALIDATION
+   5.1 STL typology external validation (s12) + chance-aware enrichment (s12b)
+   5.2 Spatial coherence (s11)
+   5.3 Location-weighted (frame- vs location-weighted) robustness (s11c)
+   5.4 Production FAISS recall vs. exact kNN (s04_production_recall)
+
+6. KNOWN-ANSWER INSTRUMENT VALIDATION  (synthetic battery; validates the TOOLS, not the findings)
+   6.1 Continuum/archipelago verdict stack on known data
+   6.2 Intrinsic-dimension recovery on known ID
+   6.3 Gap-V2 certification (humps vs. continuum/ramp)
+   6.4 Characterized instrument limits
+
+7. STRUCTURE PROBES — WS1 / WS2  (how the manifold is organized by scale and space)
+   7.1 Localizability field (s15) — per-image geographic distinctiveness
+   7.2 Gradient / perceptual-edge field (s16) — nugget-corrected variogram
+   7.3 Global measurement frame (s18) — rank-r "ruler" + common mode
+   7.4 Per-unit geometry & nesting (s19)
+       7.4.1 Adaptive intrinsic dimension (H1)
+       7.4.2 Global / Regional / Local variance decomposition
+       7.4.3 Cross-scale subspace nesting (H2)
+   7.5 STL × representation-scale concordance (s20)
+
+8. INTERPRETATION LAYER — WS3
+   8.1 Axis atlas (32 cross-model shared axes)
+   8.2 Persistence atlas (communities surviving across backbones)
+   8.3 Generative-VLM characterization (DONE; refreshed 2026-07-04 from QC-cleaned samples)
+
+9. STATISTICAL BOUNDS & INFERENCE HONESTY  (stats-ext s21–s24, pre-registered)
+   9.1 Effective-sample-size audit (s23) — Moran's I / variogram / n_eff
+   9.2 Spatial block-bootstrap CIs (s22) — within-backbone + all cross-backbone pairs
+   9.3 PERMANOVA landscape-vs-nuisance variance decomposition (s24)
+   9.4 Equivalence / minimum-detectable-effect statement (s21)
+   9.5 Bias-robust intrinsic-dimension correction (s07m — feeds 1.1.3)
+
+
+################################################################
+PART 2 — SAME OUTLINE, WITH RESULTS + DOMAINS + MEANING
+################################################################
+
+1. CLUSTERABILITY BATTERY  —  "discrete archipelago vs. continuous gradient?"
+   Domain: four+ mathematically-independent tests of whether the 7.2M-point cloud breaks into
+   separated islands (discrete types) or is one connected gradient. VERDICT: CONTINUUM, on all
+   three backbones, none reading archipelago.
+   1.1 Intrinsic dimension
+       1.1.1 Levina–Bickel MLE (legacy gated; superseded by 1.1.3)
+             Domain: true degrees of freedom the data varies along (local, nonlinear).
+             Result: ~7–13 across all backbones — but later shown to be PINNED at the
+                     Eckmann–Ruelle resolution ceiling (~13.7) for the DINOv3 backbones
+                     (saturation artifact, not a measurement; see 1.1.3 / 9.5).
+             Meaning: the "low-D curved surface" conclusion stands; the specific number was biased low.
+       1.1.2 TwoNN (upper indication only)
+             Domain: same quantity, a different estimator; runs hot on curved supports.
+             Result: dedup-collapsed ≈ 12.4 (7B) / 13.9 (ViT-H) / 15.3 (V-JEPA2).
+             Meaning: corroborates "low-D" but neighbour-MLE family — same saturation caveat.
+       1.1.3 Bias-robust cross-check (s07m: DANCo + FisherS + PH-dim) — THE defensible estimate
+             Domain: three estimator families built to resist the high-d neighbour-MLE downward bias;
+                     certified on a matched-n known-answer battery (DANCo resolves true d up to 40
+                     at n=2000) + an estimate-vs-n sweep (2k→20k, converged).
+             Result: DANCo+PH consensus 24.6 (7B) / 20.1 (ViT-H) / 12.3 (V-JEPA2); defensible
+                     ~25 (24–27) / ~20 (20–24) / ~12–13 (12–16); FisherS loose upper 26/37/23.
+             Meaning: a ~2× upward correction for the DINOv3 backbones (V-JEPA2's neighbour-MLE was
+                     not saturated — its low ID is real). MORE continuous degrees of freedom =
+                     STRONGER continuum reading, not weaker.
+   1.2 Dip test
+       Domain: is the neighbour-distance distribution single- or multi-peaked? (effect size, not p).
+       Result: dip statistic 0.0053 (7B) / 0.0039 (ViT-H) / 0.0017 (V-JEPA2), all ≪ 0.01.
+       Meaning: essentially unimodal → no multiple peaks → continuum-leaning.
+   1.3 Persistent homology H0
+       Domain: how many genuinely separate connected pieces the data has (topology).
+       Result: one giant piece = 99.993% of points; real-barcode gap-ratio 0.032 (7B) / 0.043 (ViT-H) / 0.182 (V-JEPA2)
+               ≪ 1 (after stripping artificial bridge edges — audit F1).
+       Meaning: one connected continuum, not 5 islands; the 4 specks are tiny near-duplicate groups.
+   1.4 HDBSCAN global noise
+       Domain: fraction of space density methods refuse to partition (are there density valleys?).
+       Result: ≈ 63% global; under leaf extraction ≈ 94–98%.
+       Meaning: no clean density valleys → continuum (high noise is the honest continuum signature).
+   1.5 Density-mode persistence gap — V2
+       Domain: count of persistent density MODES on the kNN graph vs. an inverse-density flattening
+               null (the certified replacement for the retired V1 "concentration" gap).
+       Result: 0 persistent modes on every backbone; gap −12.49 (7B) / −14.31 (ViT-H) / −15.61 (V-JEPA2).
+       Meaning: no discrete density peaks at all — representation-general (incl. the cross-family model).
+   1.6 Parameter / scale sensitivity (s07k)
+       Domain: does the continuum verdict survive every reasonable parameter choice (k, mcs, ms, dip-tol)?
+       Result: 0 "archipelago" across 168–210 setting combinations per backbone; dominant continuum
+               (DINOv3 175/210, the rest "indeterminate" only at the most aggressive small-k; V-JEPA2
+               unanimous 168/168). H0 reads continuum across all single-linkage min_samples.
+       Meaning: the verdict is not an artifact of one knob — it is robust to scale and parameters.
+
+2. CLUSTERING PARADIGMS  (co-equal; disagreements are findings)
+   Domain: structure must be recoverable by genuinely different inductive biases, not just Leiden.
+   2.1 Leiden (graph)
+       Domain: modularity community detection on the SNN-Jaccard graph (the reported anchor).
+       Result: ~116 (7B) / 103 (ViT-H) / 113 (V-JEPA2) communities at the reference config; modularity ≈ 0.937 / 0.929 / 0.952;
+               0 singletons; seed-ARI ≈ 0.80 / 0.82 / 0.87; clean monotone resolution sweep.
+       Meaning: stable, well-formed partition — but a partition OF a continuum (anchors, not kinds).
+   2.2 HDBSCAN (density)
+       Domain: density-based clustering; EOM (global) vs leaf (fine) extraction.
+       Result: EOM collapses to ~2 mega-clusters at every mcs; leaf recovers fine modes that agree
+               with fine Leiden (7B mcs1000_ms50_leaf vs leiden_res4.0: ARI 0.85, NMI 0.95).
+       Meaning: the EOM collapse is the continuum chaining into one blob; leaf agreement shows the
+               fine structure is real but graded.
+   2.3 Soft mixture (vMF + Gaussian)
+       Domain: probabilistic assignment; the only paradigm that represents transitions directly.
+       Result: ARI vs Leiden 0.12–0.25, NMI 0.49–0.55. RAW ambiguity ≈ 0% is a HIGH-D ARTIFACT
+               (Banerjee vMF κ ≈ 18k–31k (7B) / 4k–6k (ViT-H) saturates responsibilities);
+               TEMPERATURE-CALIBRATED ambiguity ≈ 89–98%.
+       Meaning: almost every point sits in a transition zone — consistent with the continuum
+               (the "0%" was an estimator artifact, corrected in audit F4).
+   2.4 FINCH (parameter-free)
+       Domain: first-neighbour hierarchy with no tuning.
+       Result: moderate agreement with Leiden at its mid levels.
+       Meaning: independent corroboration that the mid-scale grouping is real.
+   2.5 k-means (null tessellation diagnostic)
+       Domain: distinguishes real lumps from arbitrary Voronoi tessellation of a continuum.
+       Result: used inside the s07h gate as a tessellation control.
+       Meaning: guards against mistaking arbitrary cuts for density structure.
+
+3. CANDIDATE-SIGNATURE GATES (s14)
+   Domain: an AND of gates a Leiden community must pass to count as a robust, discrete signature.
+   3.1 Stability (seed/k/graph/resolution)
+       Domain: does the community persist across the robustness grid?  Result/Meaning: seed-stable
+       (ARI ~0.8) but k-/graph-sensitive (median k-stability ~0.59, graph ~0.45) — gradient-slice-like.
+   3.2 Negative-control BH-FDR q (s13)
+       Domain: spatial non-randomness vs. a label-permutation + spatially-matched null, FDR-controlled.
+       Result: nc_qvalue ≤ 0.05 for 40/116 (7B) / 23/103 (ViT-H) / 36/113 (V-JEPA2).
+       Meaning: many communities are spatially non-random, but that alone is not "discrete".
+   3.3 Nuisance / acquisition-artifact control (s11b)
+       Domain: is a community explained by camera / source / UGC / season rather than landscape?
+       Result: AMI(cluster, nuisance) ≈ 0.001 (clusters do not track capture nuisance); 0 flagged.
+       Meaning: signatures are not capture artifacts. (Re-established post the F8 alignment repair.)
+   3.4 Cross-paradigm gate [REQUIRED] (s07h)
+       3.4.1 Density recovery — HDBSCAN best-Jaccard ≥ 0.5 + member-noise ≤ 0.5.
+             Result: 12/116 (7B) / 15/103 (ViT-H) / 40/113 (V-JEPA2).
+       3.4.2 Modal separation — soft-vMF responsibility ≥ 0.5 (T = 0.1).
+             Result: 6/116 (7B) / 10/103 (ViT-H) / 1/113 (V-JEPA2); median top-responsibility 0.188 / 0.212 / 0.040.
+       3.4.3 Joint cross_paradigm_pass: 3/116 (7B) / 5/103 (ViT-H) / 1/113 (V-JEPA2); intersected with FDR → ≈ 1 candidate each.
+       Meaning: almost no community is recovered as a discrete density+modal peak → continuum.
+   3.5 Inactive gates: spatial_coherence, geodata_purity — uncalibrated, not binding (their signal
+       enters via the s13 q-value instead).
+   --> HEADLINE: the candidate count (≈1) is THRESHOLD-DEPENDENT, not a measurement. Passers vs the
+       modal threshold ρ: 54→24→15→6→3→3 (7B) / 58→25→16→10→3→2 (ViT-H) / flat at 1 (V-JEPA2); vs temperature 8(T.03)→3(T.1)→0(T.2).
+       Honest statement: "≈ 0 robustly-discrete signatures; report the curve, not the integer."
+
+4. CROSS-MODEL ROBUSTNESS
+   Domain: is the structure a property of the landscape (model-robust) or one model's quirk?
+   4.1 Cross-backbone partition agreement (Leiden)
+       Result: AMI 0.6838, ARI 0.5121 (7B↔ViT-H, 7.12M aligned rows); within-backbone seed ceiling 0.889/0.903.
+       Meaning: ~76% of the seed ceiling — the two DINOv3 backbones largely agree on the cuts.
+   4.2 Manifold geometry concordance (s07l)
+       4.2.1 Linear CKA (debiased) 0.899 (null −0.0004); RBF CKA 0.903.
+       4.2.2 SVCCA: top-32 0.968, top-128 0.889, top-256 0.695.
+       4.2.3 Procrustes m² 0.258 (null 0.999).
+       4.2.4 Pair-distance Spearman 0.909 (null ≈ 0).
+       4.2.5 kNN-overlap Jaccard@100 0.309 (recall@100 0.454; chance 1.4e-5); within-model DR
+             ceilings J 0.657 (7B) / 0.699 (ViT-H).
+       Meaning: the two DINOv3 backbones see the SAME manifold globally (CKA/SVCCA/Spearman high); agreement
+             lives in the dominant subspace (SVCCA decays 0.97→0.70 rank 32→256); fine local
+             neighbourhoods are partly model-specific.
+   4.3 Cross-FAMILY generality (DINOv3 ↔ V-JEPA2)
+       Result: CKA ≈ 0.47, kNN-J@100 ≈ 0.09, partition AMI ≈ 0.53 — BUT SVCCA on the leading ~32-D
+               subspace stays ≈ 0.90 even cross-family.
+       Meaning: the leading low-D continuum is REPRESENTATION-GENERAL (not a DINOv3 artifact); fine
+               cuts grow model-specific the further apart the representations are.
+   4.4 Cross-method consensus (s07e)
+       Domain: chance-corrected (AMI) co-association across backbones × DR tags × paradigms.
+       Result: per-axis AMI, now rebuilt over 15 labelings incl. the restored vjepa2:pca1024 tier.
+       Meaning: structure persists across methods; degenerate HDBSCAN labelings excluded from the headline.
+   4.5 Config scoreboard (s07f)
+       Domain: ranks (backbone × DR) on topological recall, STL-AMI, seed reproducibility, balance,
+               low nuisance — modularity excluded. Result: non-linear (UMAP/PaCMAP) gain was NEGATIVE.
+       Meaning: a SUPPORT result; no DR is ever promoted (the raw native clustering is canonical).
+   4.6 Candidate correspondence
+       Result: 7B candidate community 110 ↔ ViT-H community 93 at Jaccard 0.958 (scrambled-join 0.124);
+               mean best-match Jaccard 0.47 (7B→ViT-H) / 0.50 (ViT-H→7B).
+       Meaning: the candidate region has a near-identical twin in the other backbone — the "backbone-
+               specific" reading is overturned (the count differs only by the threshold-dependent flag).
+
+5. EXTERNAL / SPATIAL VALIDATION
+   5.1 STL external validation (s12) + chance-aware enrichment (s12b)
+       Domain: do visual communities align with the official Swiss Landschaftstypologie (39 types)?
+       Result: cluster↔STL AMI (native tag) 0.148 (7B) / 0.150 (ViT-H) / 0.082 (V-JEPA2) vs null ~0.04;
+               kNN STL-purity 0.42/0.40/0.34 obs vs null ~0.26 vs i.i.d. chance 0.073.
+       Meaning: the visual structure tracks the expert typology far above chance; DINOv3 strongest,
+               V-JEPA2 weaker but still significant.
+   5.2 Spatial coherence (s11)
+       Domain: are a community's images geographically coherent (sampled, no all-pairs)?
+       Result/Meaning: coherent above the spatial null — communities are not geographically random.
+   5.3 Location-weighted robustness (s11c)
+       Domain: do size/coherence/purity survive collapsing ~14% co-located near-duplicate frames?
+       Result: location/frame coherence ratio ≈ 1.02; STL purity unchanged.
+       Meaning: results are not capture-density artifacts.
+   5.4 Production FAISS recall (s04_production_recall)
+       Domain: true recall of the production IVFFlat index vs. exact kNN (the P0 recall gate).
+       Result: target ≈ 0.99 recall@100; per-variant CSV on disk (faiss_production_recall.csv).
+       Meaning: the approximate kNN underpinning the whole graph is faithful to exact neighbours.
+
+6. KNOWN-ANSWER INSTRUMENT VALIDATION (synthetic battery)
+   Domain: every verdict tool is first run on synthetic data with a KNOWN answer; a tool that mis-reads
+           a known answer is disqualified. Full-scale n = 150k; suite 21/0 (+ 28/0 tooling battery).
+   6.1 Continuum/archipelago stack: true blobs → archipelago; true continuum → continuum (same EOM
+       collapse seen on real data). Meaning: the real-data continuum verdict is a true reading, not a tool artifact.
+   6.2 Intrinsic dimension: Levina–Bickel recovers 4.99 vs 5, 12.04 vs 13; TwoNN ~1.5× high → upper bound only.
+   6.3 Gap-V2 certified: fires on genuine humps (n_modes ≈ 2 exact, z ≈ 3.8–4.6), quiet on a true
+       continuum and a monotone ramp. Meaning: the mode count is admissible multimodality evidence.
+   6.4 Characterized limits: V1 gap measured concentration not multimodality (retired); soft-mix
+       calibrated ambiguity is one-directional; H0 single-linkage chains thin bridges (read with HDBSCAN).
+
+7. STRUCTURE PROBES — WS1 / WS2
+   Domain: not "which clusters", but HOW the manifold is organized by geographic scale and space.
+   7.1 Localizability field (s15)
+       Domain: per-image inverse geographic dispersion of appearance-neighbours = distinctiveness, density-corrected.
+       Result: real vs coverage null (median p ≈ 0.0005; fraction significant 0.88/0.87/0.79);
+               cross-backbone grid Spearman 0.973 (ViT-H↔7B), 0.78/0.77 cross-family;
+               permuted-field dispersion ≈ 0.021 vs real ≈ 0.48–0.56.
+       Meaning: visual distinctiveness is geographically real (not "where cars drove") and reproducible across models.
+   7.2 Gradient / perceptual-edge field (s16)
+       Domain: local rate of manifold change per geographic distance (nugget-corrected variogram) = perceptual edges.
+       Result: global nugget 0.81 (7B) / 0.80 (ViT-H) / 0.57 (V-JEPA2); ~2,930–2,971 edge cells;
+               cross-backbone edge-grid Spearman 0.914 (DINOv3), ~0.50 cross-family.
+       Meaning: where the landscape "changes fastest" is a real, model-agreed field; V-JEPA2 smoother (lower nugget).
+   7.3 Global measurement frame (s18)
+       Domain: a rank-r common "ruler" + common-mode subspace, per backbone.
+       Result: var captured at r=384 = 0.75/0.88/0.99; common-mode (c_G=8) variance fraction 0.25/0.32/0.53.
+       Meaning: a low-rank shared "ruler" carries a sizeable fraction of variance; V-JEPA2 the most low-dimensional.
+   7.4 Per-unit geometry & nesting (s19)
+       7.4.1 Adaptive intrinsic dimension (H1)
+             Result: per-unit local-ID is genuinely dispersed (IQR 3.2 canton → 4.6 municipality → 18.3
+                     across reference Leiden communities) vs a shuffle null ≈ 1.9 (p ≈ 0.01); 90%-variance
+                     rank GROWS with sample (~78→132 on 7B); per-unit participation-ratio ID 28.6/24.3/10.8.
+             Meaning: places occupy clouds of different effective rank — landscape complexity is SCALE-ADAPTIVE.
+       7.4.2 Global/Regional/Local variance decomposition
+             Result: the global common mode ("ruler") is low-rank; removing it RAISES residual ID (resid PR-ID
+                     55.9/54.4/29.2 > full 28.6/24.3/10.8).
+             Meaning: a low-rank shared core + higher-dimensional location-specific residual.
+       7.4.3 Cross-scale subspace nesting (H2)
+             Result: parent→child relationship-dim small (dim_R ≈ 8/9/11) and NOT above its null
+                     (z_shared_var strongly negative −50/−55/−78; p ≈ 1); consistent on all three backbones.
+             Meaning: units are adaptive but NOT cleanly hierarchically nested — the manifold reorients
+                     smoothly across space rather than stacking into a taxonomy (the geometric basis of "continuum").
+   7.5 STL × representation-scale concordance (s20)
+       Domain: at WHICH representation scale does the expert typology live — coarse ruler, mid subspace, or fine tail?
+       Result: STL separability η²(r) peaks at low rank (r2–r4 ≈ 0.21 for DINOv3); perceptual edges vs STL
+               boundaries lift 2.44 (7B) / 2.38 (ViT-H) / 2.66 (V-JEPA2) × chance; cell-mosaic spatial null.
+       Meaning: the typology aligns with the DOMINANT low-rank gradient — same low-D continuum as in §1.
+
+8. INTERPRETATION LAYER — WS3
+   8.1 Axis atlas
+       Domain: shared interpretable directions across the three models (MAXVAR multi-set CCA, whitened top-128).
+       Result: 32 axes (expanded 16→32 on 2026-07-02; axes 1–16 reproduce the registered v1 exactly),
+               per-axis cross-model agreement 0.98 → 0.76; named + externally grounded
+               (naturalness↔urbanization, forest enclosure, the LABES perception axis, …); the v1 axes 11–16
+               correlated ρ ≤ 0.13 with every covariate (evidence against leakage — axes are embedding-intrinsic).
+       Meaning: the continuum's few meaningful "dials", agreed across models and interpretable.
+   8.2 Persistence atlas
+       Domain: which communities survive across all three backbones (best-match Jaccard).
+       Result: 13 STRONG (J ≥ 0.5 both ways) / 23 MODERATE (J ≥ 0.3) of the 116 reference communities.
+       Meaning: a minority of communities are robustly reproducible regions of the continuum across models.
+   8.3 Generative-VLM characterization (DONE; refreshed 2026-07-04 from QC-cleaned samples)
+       Domain: open-vocabulary captioning of axis poles + ICA poles + AA archetypes + communities (+ any
+               modes) by two independent-lab VLMs (Qwen3.5 + Gemma-4-E4B), image + patch level — a third,
+               language modality.
+       Result: REFRESHED 2026-07-04 after the v1 names proved capture-artifact-contaminated
+               (results_1_audit.md F10; v1 image-level 18,061-caption / 76-archetype pass + v1 Stage B
+               deleted). Now 300 parts (32 axis poles + 32 ICA poles + 48 AA archetypes + 116 communities
+               + 8 mode candidates); Stage A 109,441 good captions; Stage B re-grounded on the 32-axis
+               projectors -> 136,215 region captions, cross-backbone agreement 0.430; consensus concepts
+               pole_terms.json (287 parts); lens/distortion audit finds no radial signature in any provider.
+               The certified gap found 0 density modes (7B), so there is no separate "modes" set to caption.
+       Meaning: turns the geometry into human-readable named structure (the last interpretive layer),
+               by two independent VLMs to guard against one model's captioning bias.
+
+9. STATISTICAL BOUNDS & INFERENCE HONESTY  (stats-ext s21–s24; pre-registered in
+   config/stats_extension_preregistration.yaml; landed 2026-06-10, health-gated on artifacts)
+   Domain: with 7.2M spatially-clustered images, naive p-values overstate certainty; this branch
+           quantifies how much independent information exists, puts spatially-honest CIs on every
+           headline, decomposes landscape-vs-nuisance variance, and bounds what could still be hidden.
+   9.1 Effective-sample-size audit (s23)
+       Domain: spatial autocorrelation (Moran's I, perms=99) + variogram ranges + n_eff under AR(1)
+               and block-counting views, per global-frame component, per backbone.
+       Result: Moran's I 0.22–0.72 (all p=0.01); AR(1) n_eff ~1.2–4.6M; long-range components
+               (ranges 62–119 km) collapse to ~16–23 effective blocks (shrink to 2e-6).
+       Meaning: the corpus is worth thousands-to-millions of independent points for local structure
+               but only DOZENS of regions for long-range claims — hence block-aware inference everywhere.
+   9.2 Spatial block-bootstrap CIs (s22; 50-km cells, 200 label / 60 geometry boots)
+       Domain: 95% CIs for the headline agreement numbers, resampling whole spatial cells.
+       Result: within-backbone STL-AMI 0.148 [0.145,0.166] (7B) / 0.151 [0.147,0.167] (ViT-H) /
+               0.082 [0.083,0.095] (V-JEPA2; point-below-CI = benign block-resample shift);
+               seed ceilings 0.889/0.903/0.915 (all +-0.003). Cross-backbone AMI 0.684 [0.681,0.692]
+               (7BxViT-H) / 0.529 [0.525,0.541] (7BxV-JEPA2) / 0.477 [0.474,0.489] (ViT-HxV-JEPA2);
+               ceiling-minus-cross gaps [0.213,0.222] / [0.377,0.390] / [0.427,0.441] — ALL exclude 0.
+               Geometry: CKA [0.896,0.902] / [0.489,0.503] / [0.439,0.454]; SVCCA [0.971,0.972] /
+               [0.911,0.915] / [0.899,0.904]; distance-Spearman [0.905,0.912] / [0.487,0.507] / [0.451,0.474].
+       Meaning: every cross-model conclusion is stable under spatial resampling, AND the partition
+               disagreement between models is statistically solid (not seed noise) — models cut the
+               shared continuum in genuinely different places (the "arbitrary cuts" reading).
+   9.3 PERMANOVA landscape-vs-nuisance (s24; 5 stratified replicates x 999 permutations,
+       restricted within-source permutations for geography)
+       Domain: does geography or capture nuisance (source, season, UGC, image type) explain
+               embedding-distance structure?
+       Result: 7B geo R2=0.068 > source 0.049 > season 0.019 — verdict LANDSCAPE-DRIVEN (5/5).
+               ViT-H geo 0.082 > source 0.055 — LANDSCAPE-DRIVEN (5/5). V-JEPA2 INVERTED:
+               source 0.231 (~5x geo 0.043), season 0.098 (real projected capture dates),
+               UGC 0.073 — verdict NOT CONFIRMED landscape-driven (0/5), though geography stays
+               significant (p=0.001) and survives the within-source restriction.
+       Meaning: the DINOv3 visual fields are landscape-driven, not acquisition artifacts; V-JEPA2
+               contains the landscape field but is DOMINATED by capture/source/temporal appearance —
+               quantifying the cross-family caveat (weaker STL, smoother field). The continuum
+               verdict (branch 1) is about manifold SHAPE and is unaffected.
+               RESOLUTION (s24 source-effect follow-up, 2026-06-10): the V-JEPA2 inversion is
+               MODEL-INTRINSIC provider-statistics sensitivity, not an extractor bug — the extractor
+               is clean (within-rendered-trio falsifier), sensitivity to provider statistics is a
+               uniform ~4x vjepa/vith property, and geo-within-google alone ≈ DINO pooled geo.
+   9.4 Equivalence / minimum-detectable-effect (s21)
+       Domain: how separated would discrete structure need to be for the verdict suite to detect it?
+               (registered synthetic battery, K=8 equal-mass orthogonal modes, n=150k <= real 7.2M).
+       Result: full-suite detection bracket [7.9, 14.1] noise-sd (monotone); H0 alone [4.7, 7.9].
+       Meaning: pre-registered equivalence statement — any comparable discrete structure in the real
+               corpus, if present, is >=~14x less separated than the demonstrably-detectable regime.
+               (Scope: equal-mass isotropic; unequal-mass/anisotropic not covered.)
+   9.5 Bias-robust intrinsic-dimension correction (s07m) — see 1.1.3 for the full panel.
+       Result: defensible ID ~25 / ~20 / ~12-13 (7B / ViT-H / V-JEPA2), battery-certified,
+               n-sweep-converged; the old ~7-13 was neighbour-MLE saturation at the ER ceiling.
+       Meaning: ~2x more continuous degrees of freedom on DINOv3 — strengthens the continuum.
+
+----------------------------------------------------------------
+NOTE: "settled" numbers above are health-verified, not marker-trusted. The WS3 VLM characterization
+(8.3, refreshed 2026-07-04), Stage B patch-grounding, and the statistical-bounds branch (9) are all
+COMPLETE. The bidirectional field (not indexed here — it postdates this doc) is trained through
+phase-4 (2026-07-06); the texture/architecture channels are the open build (v_texture extraction
+checkpointed, v_arch built-untrained, chain units inactive).
+Forensic record of corrections (F1–F9, incl. the cross-variant alignment repair that moved
+cross-backbone AMI 0.05 → 0.68): results_1_audit.md. Statistical-bounds narrative: §3.5 of
+LANDSCAPE_SIGNATURES_RESULTS.md; scale-vs-dimensionality companion: WS1_SCALE_DIMENSIONALITY_RESULTS.md.

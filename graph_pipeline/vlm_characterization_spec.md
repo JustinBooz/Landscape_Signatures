@@ -1,16 +1,26 @@
 # Spec: Generative-VLM characterization of the shared landscape structure
 
-**Status: PARTIALLY BUILT + CPU-tested 2026-06-08.** Done & tested:
+**Status: BUILT + CPU-tested 2026-06-09 (Mechanism A running live; Mechanism B armed).** Done & tested:
 `build_archetype_samples.py` (principled N=100/cap-150, location-dedup,
 dominance-isolation — isolation median 1.00), `extract_archetype_images.py`
 (tar-sourced, wired to the samples, coverage report), `caption_archetypes.py`
 (fixed-protocol 518 crop verified identical across resolutions; stage A
-image-caption + stage Σ synthesis/contrastive complete; stage B patch grounding
-SCAFFOLDED — needs the saved `axis_projectors.npz` + a DINOv3 patch-token
-extractor), `make_axis_atlas.py` now saves `axis_projectors.npz`. GATED to run:
-image extraction = one pass after the cascade emits mode roots + the drives are
-mounted; captioning needs a `vlm_caption` env (Qwen2.5-VL-7B) + a GPU window —
-do not launch without an OK (user runs concurrent GPU work). Implements the
+image-caption + stage Σ synthesis/contrastive complete; **stage B patch grounding
+IMPLEMENTED** — `stage_b_patch.py`: cross-backbone patch tokens + last-block attention via the
+SDPA/xformers→eager SURGERY ×3, 4-signal saliency (axis / A=attention consensus / B=full-subspace
+energy / C=blend) + set-algebra, tagged regions; CPU core self-tested, GPU extraction written and
+armed as the `stage-b` unit (`_run_stage_b.sh`, gated after the image-level VLM);
+`caption_archetypes.stage_b` captions the regions), `make_axis_atlas.py` saves `axis_projectors.npz`
+(per-backbone `W@V` + the full whitened `W[d,128]` for signal B). RUN STATE (2026-06-09):
+archetype image extraction is DONE (10,039 jpgs cached, 99.3%); captioning is the FINAL
+phase of the strict-sequential `finish-all` driver (`graph_pipeline/_finish_all_sequential.sh`),
+in env **`vlm_gemma4`** — a clone of `baukultur_vpr` with `transformers` upgraded to **5.10.2**
+(Gemma-4-E4B's `model_type: gemma4` needs transformers ≥5.5; baukultur_vpr's 5.3.0 cannot load
+it → the 2026-06-09 crash-loop; the clone keeps the cu128 nightly torch untouched). Two
+independent-lab VLMs — Qwen3.5-9B + Gemma-4-E4B (weights cached), **one model resident at a
+time** (the `_free` fix drops `vlm.model` directly, not just a local ref → never 34 GB), behind
+a GPU smoke gate that tests BOTH models.
+Implements the
 *generative-first* phase of future_work.md WS3c. The contrastive concept-scoring
 phase (SigLIP-2 + a Raimund-Rodewald-defined term list) is a SEPARATE, deferred
 spec — high-priority external dependency, see future_work WS3c.
@@ -69,8 +79,8 @@ those members (+ pair-mate + meta.json) → cache `outputs/archetype_images/
 
 **Logistics (the real dependency — needs the user):** the shards are spread
 across ~5 external drives (seen in the extractors):
-`/media/jubooz/External_2/finished_shards`, `/media/jubooz/New Volume/shards`,
-`/media/jubooz/New Volume/landscape_signatures/baukultur_vpr/data/finished_shards`,
+`/media/jubooz/External_2/finished_shards`, `/media/jubooz/DISK_1/shards`,
+`/media/jubooz/DISK_1/landscape_signatures/baukultur_vpr/data/finished_shards`,
 `/media/jubooz/External_1/Shards`, `/media/jubooz/EXTERNAL_3`. The resolver lists
 exactly which shard numbers are needed; the user mounts the drive(s) holding
 them. A shard→drive index (one-time `find … -name 'dataset-unified-*.tar'`
@@ -120,16 +130,17 @@ checkpoints, my training-cutoff picks were 1-2 generations stale**):
   purpose-built grounding may beat the natively-mm models for the patch work;
   validate at run time), **InternVL3.5-8B-HF** (Shanghai AI Lab, tiebreaker).
 All expose the HF-standard `AutoModelForImageTextToText` → one version-robust
-adapter; verify vs installed transformers (>=4.52.1) at setup. **Final model
+adapter; verify vs installed transformers (gemma4 needs ≥5.5; `vlm_gemma4` ships 5.10.2). **Final model
 choice is a RUN-TIME decision** (validate 2-3 candidates on a handful of
 archetype crops first — the run is gated on extraction + GPU anyway).
 Each is held fixed across all axes/modes/communities (the WS3c "one instrument"
 rule, now applied per model). Weights are **openly licensed and auto-fetched**
-by `from_pretrained` (no HF token) — pre-fetched at env setup
-(`_setup_vlm_env.sh`) so the GPU window is spent captioning, not downloading.
-New env `vlm_caption` (recent transformers + qwen-vl-utils + the weights);
-per-family adapters in `caption_archetypes.py` (verify call signatures against
-the installed transformers version at setup — remote-code APIs drift).
+by `from_pretrained` (no HF token) — Qwen3.5-9B + Gemma-4-E4B already cached, so the GPU
+window is spent captioning, not downloading. **Env = `vlm_gemma4`** (clone of `baukultur_vpr`
+with `transformers` 5.10.2 — gemma4 needs ≥5.5 — the cu128 nightly torch untouched; kept out
+of baukultur_vpr so the pipeline's 5.3.0 pin is undisturbed); per-family adapters in
+`caption_archetypes.py` (verify call signatures against the installed transformers version —
+remote-code APIs drift).
 
 ## Mechanism A — image-level captioning (per exemplar)
 The VLM over each exemplar's **518² center-crop (the model's actual input** — for
@@ -139,19 +150,53 @@ cover, built form, terrain, vegetation, water, infrastructure, openness,
 condition). Store raw caption per `global_index`; also caption the pair-mate
 face. Open vocabulary — no candidate list.
 
-## Mechanism B — patch-level grounding (which regions drive it, at real res)
-Tied to OUR representation: an axis is a direction in pooled-DINOv3 space and the
-pooled embedding ≈ mean of patch tokens, so the axis vector applies per patch.
-1. Re-extract DINOv3 patch tokens for each exemplar (extractor + weights exist;
-   native path, the 518 center-crop).
-2. Project each patch token onto the axis direction (from `axis_atlas` — needs
-   the per-backbone `W@V` projector saved alongside `axis_scores`, a small
-   addendum to `make_axis_atlas.py`) → a 32×32 per-patch axis-score heatmap.
-   Modes/communities (no single direction): score patches by alignment to the
-   mode/cluster centroid instead.
-3. Threshold → connected-component **salient regions** (never isolated patches).
-4. **FIX THE PROTOCOL, NOT THE PIXELS — consistency across resolutions is the
-   primary constraint, above per-image fidelity.** The method is aggregate +
+## Mechanism B — patch-level grounding (which regions drive it), CROSS-BACKBONE
+**Design constraint (2026-06-09, user): patch saliency MUST be representation-general,
+not DINOv3-specific.** The whole result is that the structure survives DINOv3 → V-JEPA2;
+picking patches from raw DINOv3 attention would ground the patch story in exactly what we
+spent the project ruling out (what DINO *looks at*) instead of what the *landscape* shares.
+So every selector is cross-backbone by construction, and we **measure** attention's
+backbone-specificity rather than assume it away. Requires patch tokens — and, for the
+attention signals, attention maps — from ALL THREE backbones (7B, ViT-H, V-JEPA2) over the
+~10k archetypes (bounded; archetypes only, not 7.2M), each resampled to a common patch grid
+first (DINOv3 /16@518 ≈ 32×32 vs V-JEPA2 /16@384 ≈ 24×24). An axis is a direction in the
+shared pooled space and the pooled embedding ≈ mean of patch tokens, so the axis vector
+applies per patch.
+
+**Four cross-backbone patch-saliency signals, per exemplar:**
+- **Axis-driven** — project each backbone's patch tokens through `axis_projectors.npz`
+  (saved by `make_axis_atlas.py`) → per-patch scores on the 16 **named, cross-model** axes
+  (shared by construction; interpretable: "this region drives *openness*"). Modes/communities
+  (no single direction) → score patches by alignment to the mode/cluster centroid.
+- **A — literal attention rollout**, per backbone, **consensus'd across all three** (kept
+  where all three agree) — the naïve-saliency arm.
+- **B — shared-subspace energy** — per-patch magnitude along the cross-backbone-aligned
+  directions (the `s07l` shared geometry) — the purely representation-general arm.
+- **C — blend** — attention **gated by** shared energy (A masked/scaled by B): attention-
+  shaped, but only where the shared structure agrees. **C is the signal trusted for selection.**
+
+**The comparison is itself a finding (set algebra, per axis + per group):** A∩B = robustly
+salient (highest confidence); **A∖B = the candidate DINO-specific artifacts**, now a
+quantified set — report `|A∖B|/|A|` as the *measured* backbone-specificity of attention (the
+very risk the constraint guards against); B∖A = shared structure attention misses
+(diffuse/textural regions DINO's `[CLS]` ignores). **Honest caveat:** A is the weakest arm
+across the family gap — V-JEPA2 (JEPA, latent-prediction) does not concentrate attention
+semantically like DINO's `[CLS]`, so consensus-A is noisier — so A's role is the contrast that
+*exposes* B, not to drive selection alone. This is the `s07e` co-association logic, one level
+down at the patch.
+
+**Salient regions, tagged (never an isolated 16 px tile — semantically empty for a VLM):**
+threshold each signal → connected-component **salient regions**; take the **union** of
+{axis, A, B, C}, and **tag** every region with which selectors fired + its cross-backbone
+agreement. Label regions with BOTH independent-lab VLMs (`REGION_PROMPT`, the directed
+red-box crop), **one model resident at a time** (19 GB Qwen + 15 GB Gemma > 32 GB ⇒ never
+both; `_free` must drop `vlm.model`, not merely a local ref). Aggregate region labels across
+the SET → the shared *parts/elements* that define the group ("vineyard terraces", "chalet
+roofs", "lakeshore edge"), **weighted by per-region agreement**, cross-validated across the
+two labs — the patch-level analogue of the Mechanism-A group synthesis. **Build AFTER the
+image-level pilot** (captions + group synthesis + agreement) confirms the loop end-to-end.
+**FIX THE PROTOCOL, NOT THE PIXELS — consistency across resolutions is the
+primary constraint, above per-image fidelity.** The method is aggregate +
    contrastive (+pole vs −pole over sets); if handling varied with
    source/resolution and the poles differ in source mix (they do — imaging
    modality correlates with geography), the contrast would partly measure the
@@ -201,9 +246,9 @@ correlate tables — captions and LABES correlates read together, neither alone.
 
 ## Engineering contract
 CPU/network for the fetch; GPU only for A+B (bounded exemplar set — minutes-to-
-an-hour on one card, NOT extraction-scale). New env likely (`vlm_caption`:
-recent transformers + the model; keep out of baukultur_vpr to avoid dep
-conflict). Checkpointed (cached captions/crops skip). MUST schedule around the
+an-hour on one card, NOT extraction-scale). Runs in `vlm_gemma4` (clone of baukultur_vpr +
+transformers 5.10.2, kept out of baukultur_vpr to avoid the dep conflict). Checkpointed
+(cached captions/crops skip). MUST schedule around the
 user's concurrent GPU work — confirm a window before launching. No re-clustering,
 no change to any verdict, no fixed vocabulary (that's the deferred Rodewald
 phase).

@@ -49,10 +49,26 @@ def run(ami_sample=1_000_000, seed=None):
         print(f"[s12b] reference labels {lab_path} not found."); return None
 
     labels = np.load(lab_path)
-    manifest = pd.read_parquet(config.manifest_path(), columns=["global_index", "image_id"])
-    manifest["cluster_id"] = labels[manifest["global_index"].values]
-    stl = pd.read_parquet(stl_pt, columns=["image_id", "TYP_NR"])
-    df = manifest.merge(stl, on="image_id", how="inner")
+    is_v2 = config.VARIANT.endswith("_v2")
+    key = "image_uid" if is_v2 else "image_id"
+    manifest = pd.read_parquet(config.manifest_path(), columns=["global_index", key])
+    # Positional-join contract (WSF_READINESS): labels index by global_index.
+    if len(labels) != len(manifest):
+        raise ValueError(f"[s12b] reference labels ({len(labels):,}) != manifest "
+                         f"({len(manifest):,}) rows — stale labels; rebuild first.")
+    gi = manifest["global_index"].to_numpy()
+    if not np.array_equal(gi, np.arange(len(manifest), dtype=gi.dtype)):
+        raise ValueError("[s12b] manifest global_index != arange(N) — row order corrupted.")
+    manifest["cluster_id"] = labels[gi]
+    # Join key: image_uid under *_v2 (image_id collides across providers — B20);
+    # validate='1:1' turns any key fan-out into a raise instead of silently
+    # inflating coverage/purity with repeated rows.
+    import pyarrow.parquet as _pq
+    if key not in set(_pq.ParquetFile(stl_pt).schema.names):
+        raise ValueError(f"[s12b] {stl_pt} lacks the {key!r} join key for this "
+                         f"generation — stale sidecar; delete it and re-run s12.")
+    stl = pd.read_parquet(stl_pt, columns=[key, "TYP_NR"])
+    df = manifest.merge(stl, on=key, how="inner", validate="1:1")
     df = df[df["TYP_NR"] != -1]  # drop points outside any STL polygon
     print(f"[s12b] {len(df):,} points with an STL type across "
           f"{df['cluster_id'].nunique()} clusters")
@@ -60,8 +76,13 @@ def run(ami_sample=1_000_000, seed=None):
     marginal = rigor.marginal_distribution(df["TYP_NR"].values)
     global_typ = df["TYP_NR"].values
 
+    # Global entropy is CONSTANT across clusters — hoist it (same defect
+    # class fixed in s11b: recomputing a full-corpus entropy inside a
+    # per-cluster loop is ~175k redundant passes over 15M rows here).
+    global_entropy = rigor.shannon_entropy_bits(global_typ)
+
     rows = []
-    for cid, g in df.groupby("cluster_id"):
+    for cid, g in df.groupby("cluster_id", sort=False):
         e = rigor.categorical_enrichment(g["TYP_NR"].values, marginal)
         rows.append({
             "cluster_id": int(cid), "cluster_size": int(len(g)),
@@ -71,7 +92,9 @@ def run(ami_sample=1_000_000, seed=None):
             "enrichment": e["enrichment"],
             "log2_enrichment": e["log2_enrichment"],
             "binom_p": e["binom_p"],
-            "entropy_gap_bits": rigor.normalized_entropy_gap(g["TYP_NR"].values, global_typ),
+            "entropy_gap_bits": (
+                global_entropy
+                - rigor.shannon_entropy_bits(g["TYP_NR"].values)),
         })
     res = pd.DataFrame(rows)
     res["binom_q"] = rigor.benjamini_hochberg(res["binom_p"].values)

@@ -1,0 +1,106 @@
+# Leg C vocabulary — probe terms for the patch-embedding language channel (SKELETON).
+# Consumed by graph_pipeline/legc_vocab_probes.py (Leg C stage 1): one linear probe
+# per term, trained on HUMAN-CURATED positive/negative patch sets in the Layer-A
+# patch space (16 region tokens x 256-D per image; scripts/archive_ingestion/
+# patch_token_layers.py). Independent of generative VLMs and CLIP by construction —
+# the only language input is this term list plus the human curation behind each probe.
+#
+# STATUS: SKELETON (2026-07-31). Every probe_dir is TODO — no term is curated yet.
+# The terms below are EXAMPLE candidates spanning the category structure (drawn from
+# config/architecture_interim_vocabulary.yaml and the flora/architecture signature
+# framing); expect the list to change during curation. A term enters service only
+# after its probe_dir is filled and the term clears the evaluate precision floor.
+#
+# Curation contract (per term, inside probe_dir):
+#   seeds.txt       optional; hand-picked seed patches for `mine-candidates`
+#   positives.txt   required for `fit`; curated positive patches
+#   negatives.txt   required for `fit`; curated negative patches
+# Line format: "<global_index>" (all 16 regions of that image) or
+# "<global_index>:<region 0-15>" (one region; row-major 4x4 over the 518 crop).
+# '#' comments and blank lines ignored. probe_dir paths are repo-relative or absolute.
+#
+# Hard rules enforced by `fit`:
+#   * A physical patch may be listed at most once per file — a bare "<gid>" line
+#     expands to all 16 regions, so "<gid>" plus "<gid>:<r>" (or any repeat) is
+#     a duplicate and fit dies.
+#   * The held-out split is grouped by IMAGE (global_index): regions of one
+#     image never straddle train/heldout (adjacent regions are near-duplicates),
+#     so each side of a probe's curation must span >= 2 distinct images.
+# `evaluate` additionally scores a uniform random-image corpus sample
+# (activation rates at the 0.5 threshold, incl. the per-image 16-region MAX
+# that `apply` publishes): heldout P/R are measured inside the similarity-mined
+# curation band and do NOT estimate corpus-wide precision on their own.
+
+meta:
+  version: 0.1-skeleton
+  space: patch16x256            # Layer-A region tokens (4x4 pool, 256-D projection)
+  probe_kind: linear_logistic   # per-term probe on L2-normalized 256-D patch vectors
+  precision_floor: 0.80         # evaluate: held-out precision below this => unusable
+  categories:
+    - architecture
+    - vegetation
+    - material
+    - landform
+    - water
+    - infrastructure
+    - weather_light
+
+terms:
+  # --- architecture (built form; from the interim architecture vocabulary) -----
+  - {term: alpine_chalet_timber,        category: architecture,   probe_policy: human_curated, probe_dir: TODO}
+  - {term: rural_stone_farmhouse,       category: architecture,   probe_policy: human_curated, probe_dir: TODO}
+  - {term: village_masonry_townhouse,   category: architecture,   probe_policy: human_curated, probe_dir: TODO}
+  - {term: urban_apartment_block,       category: architecture,   probe_policy: human_curated, probe_dir: TODO}
+  - {term: commercial_industrial_shed,  category: architecture,   probe_policy: human_curated, probe_dir: TODO}
+  - {term: church_or_civic_monument,    category: architecture,   probe_policy: human_curated, probe_dir: TODO}
+  - {term: agricultural_barn,           category: architecture,   probe_policy: human_curated, probe_dir: TODO}
+
+  # --- vegetation (assemblages are core signature content, not residual) -------
+  - {term: conifer_forest,              category: vegetation,     probe_policy: human_curated, probe_dir: TODO}
+  - {term: deciduous_broadleaf_forest,  category: vegetation,     probe_policy: human_curated, probe_dir: TODO}
+  - {term: larch_stand,                 category: vegetation,     probe_policy: human_curated, probe_dir: TODO}
+  - {term: vineyard_rows,               category: vegetation,     probe_policy: human_curated, probe_dir: TODO}
+  - {term: orchard_fruit_trees,         category: vegetation,     probe_policy: human_curated, probe_dir: TODO}
+  - {term: alpine_meadow,               category: vegetation,     probe_policy: human_curated, probe_dir: TODO}
+  - {term: hedgerow_field_margin,       category: vegetation,     probe_policy: human_curated, probe_dir: TODO}
+  - {term: mown_pasture,                category: vegetation,     probe_policy: human_curated, probe_dir: TODO}
+
+  # --- material (facade/surface; from the interim material axis) ---------------
+  - {term: timber_wood_facade,          category: material,       probe_policy: human_curated, probe_dir: TODO}
+  - {term: stone_or_brick_masonry,      category: material,       probe_policy: human_curated, probe_dir: TODO}
+  - {term: stucco_plaster_render,       category: material,       probe_policy: human_curated, probe_dir: TODO}
+  - {term: exposed_concrete,            category: material,       probe_policy: human_curated, probe_dir: TODO}
+  - {term: corrugated_metal_cladding,   category: material,       probe_policy: human_curated, probe_dir: TODO}
+  - {term: glass_curtain_wall,          category: material,       probe_policy: human_curated, probe_dir: TODO}
+
+  # --- landform ----------------------------------------------------------------
+  - {term: steep_rock_face,             category: landform,       probe_policy: human_curated, probe_dir: TODO}
+  - {term: scree_slope,                 category: landform,       probe_policy: human_curated, probe_dir: TODO}
+  - {term: glacier_or_permanent_snow,   category: landform,       probe_policy: human_curated, probe_dir: TODO}
+  - {term: rolling_hill_farmland,       category: landform,       probe_policy: human_curated, probe_dir: TODO}
+  - {term: river_gorge,                 category: landform,       probe_policy: human_curated, probe_dir: TODO}
+  - {term: terraced_slope,              category: landform,       probe_policy: human_curated, probe_dir: TODO}
+  - {term: flat_valley_floor,           category: landform,       probe_policy: human_curated, probe_dir: TODO}
+
+  # --- water -------------------------------------------------------------------
+  - {term: lake_surface,                category: water,          probe_policy: human_curated, probe_dir: TODO}
+  - {term: river_channel,               category: water,          probe_policy: human_curated, probe_dir: TODO}
+  - {term: mountain_stream,             category: water,          probe_policy: human_curated, probe_dir: TODO}
+  - {term: waterfall,                   category: water,          probe_policy: human_curated, probe_dir: TODO}
+  - {term: wetland_reeds,               category: water,          probe_policy: human_curated, probe_dir: TODO}
+
+  # --- infrastructure ------------------------------------------------------------
+  - {term: paved_road_markings,         category: infrastructure, probe_policy: human_curated, probe_dir: TODO}
+  - {term: rail_tracks,                 category: infrastructure, probe_policy: human_curated, probe_dir: TODO}
+  - {term: overhead_power_lines,        category: infrastructure, probe_policy: human_curated, probe_dir: TODO}
+  - {term: retaining_wall,              category: infrastructure, probe_policy: human_curated, probe_dir: TODO}
+  - {term: tunnel_portal,               category: infrastructure, probe_policy: human_curated, probe_dir: TODO}
+  - {term: avalanche_or_rockfall_barrier, category: infrastructure, probe_policy: human_curated, probe_dir: TODO}
+
+  # --- weather_light (capture-time state; nuisance-adjacent, kept explicit so the
+  # --- probes can CONTROL for it rather than absorb it into content terms) ------
+  - {term: snow_cover,                  category: weather_light,  probe_policy: human_curated, probe_dir: TODO}
+  - {term: fog_or_haze,                 category: weather_light,  probe_policy: human_curated, probe_dir: TODO}
+  - {term: overcast_flat_light,         category: weather_light,  probe_policy: human_curated, probe_dir: TODO}
+  - {term: low_sun_backlight,           category: weather_light,  probe_policy: human_curated, probe_dir: TODO}
+  - {term: wet_road_reflection,         category: weather_light,  probe_policy: human_curated, probe_dir: TODO}

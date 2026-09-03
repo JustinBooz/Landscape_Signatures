@@ -35,6 +35,7 @@ Output: persistent_homology_{tag}.json (+ .md).
 from __future__ import annotations
 
 import os
+import shutil
 import sys
 import json
 import time
@@ -46,6 +47,31 @@ import config
 import rigor
 # Reuse the exact full-data kNN-graph construction + component bridging from s09.
 from s09_hdbscan_aux import _knn_distance_graph, _bridge_components, _best_available_k
+
+
+def _knn_input_fingerprint(tag, k):
+    """Stat fingerprint of the s04 kNN inputs (B3/D16 checkpoint rule) — the
+    neighbors + distances arrays this step's MST/verdict derives from."""
+    paths = [config.knn_neighbors_path_tag(tag, k),
+             config.knn_distances_path_tag(tag, k)]
+    paths = [p for p in paths if os.path.exists(p)]
+    return config.pt_set_fingerprint(paths) if paths else None
+
+
+def _read_inputs_sidecar(artifact_path):
+    p = artifact_path + ".inputs.json"
+    if not os.path.exists(p):
+        return ""
+    with open(p) as f:
+        return (json.load(f) or {}).get("input_fingerprint", "")
+
+
+def _write_inputs_sidecar(artifact_path, input_fp):
+    with open(artifact_path + ".inputs.json", "w") as f:
+        json.dump({"input_fingerprint": input_fp,
+                   "inputs": "s04 kNN neighbors + distances",
+                   "rule": "B3/D16: stat fingerprint verified on cache reuse"},
+                  f, indent=2)
 
 
 def _gpu_single_linkage_mst(tag, k, retries=1):
@@ -68,20 +94,37 @@ def _gpu_single_linkage_mst(tag, k, retries=1):
     import subprocess
     mst_path = os.path.join(config.OUTPUT_DIR, f"hdbscan_mst_{tag}_k{k}_ms0.npy")
     meta_path = mst_path + ".meta.json"
+    input_fp = _knn_input_fingerprint(tag, k)
+    fresh_build = False
     for attempt in range(retries + 1):
         if os.path.exists(mst_path) and os.path.exists(meta_path):
+            if not fresh_build and input_fp is not None:
+                # B3: the cached MST is bare-existence keyed by (tag, k) — the
+                # M-ladder swaps embeddings at the SAME filenames, so verify the
+                # s04 inputs' stat fingerprint before reusing (legacy caches
+                # without a sidecar warn-and-proceed; mismatch raises).
+                config.check_input_fingerprint(
+                    _read_inputs_sidecar(mst_path), input_fp,
+                    f"s07i cached GPU MST {os.path.basename(mst_path)}",
+                    rebuild_hint=f"rm {mst_path} {meta_path}")
             break
-        cmd = ["conda", "run", "--no-capture-output", "-n", "rapids_umap", "python",
+        # absolute conda path: systemd units don't carry the interactive PATH
+        conda_bin = os.environ.get("CONDA_EXE") or shutil.which("conda") \
+            or "/home/jubooz/anaconda3/bin/conda"
+        cmd = [conda_bin, "run", "--no-capture-output", "-n", "rapids_umap", "python",
                os.path.join(config.BASE_DIR, "s09_gpu_mst.py"),
                "--tag", tag, "--k", str(k), "--min-samples", "0", "--out", mst_path]
         print(f"[s07i] GPU single-linkage MST attempt {attempt + 1}/{retries + 1} "
               f"(cuGraph, rapids_umap)...", flush=True)
         r = subprocess.run(cmd)
         if r.returncode == 0 and os.path.exists(mst_path):
+            fresh_build = True
             break
         print(f"[s07i] GPU MST attempt {attempt + 1} failed (rc={r.returncode}).", flush=True)
     if not (os.path.exists(mst_path) and os.path.exists(meta_path)):
         return None
+    if fresh_build and input_fp is not None:
+        _write_inputs_sidecar(mst_path, input_fp)
     arr = np.load(mst_path)
     with open(meta_path) as f:
         meta = json.load(f)
@@ -140,7 +183,7 @@ def _component_sizes(src, dst, n):
     return int(ncc), np.sort(sizes)[::-1]
 
 
-def run(tag=None, k=None):
+def run(tag=None, k=None, out_suffix=""):
     tag = tag or config.active_reduction_tag()
     print(f"[s07i] full-data H0 persistence for '{tag}' (variant={config.VARIANT})")
 
@@ -175,26 +218,58 @@ def run(tag=None, k=None):
         import scipy.sparse as sp
         from scipy.sparse.csgraph import minimum_spanning_tree, connected_components
 
-        M, n = _knn_distance_graph(tag, k)
-        Mu = sp.triu(M, k=1, format="csr")
-        if Mu.nnz >= 2**31:
-            raise RuntimeError(
-                f"[s07i] upper-triangle graph still has {Mu.nnz:,} edges (>= 2^31): "
-                f"scipy csgraph would overflow int32. Use the GPU path or a smaller k.")
-        n_components_raw, _ = connected_components(Mu, directed=False)
-        print(f"[s07i] graph: {n:,} nodes, k={k}, raw connected components="
-              f"{n_components_raw:,} (CPU upper-triangle)")
-        del Mu
+        # PERSISTENCE (added 2026-08-10 after a 13 h CPU MST was lost to an OOM
+        # kill and had to start from zero): the GPU path has always cached its MST
+        # to disk; the CPU path computed and discarded it. It now writes the SAME
+        # cache (identical filename + fingerprint sidecar), so a completed CPU MST
+        # is computed at most once, ever. scipy's minimum_spanning_tree is a single
+        # atomic C call and cannot be checkpointed INTERNALLY — an interruption
+        # mid-MST is still lost — but it is never recomputed once it has finished.
+        cpu_mst_path = os.path.join(config.OUTPUT_DIR,
+                                    f"hdbscan_mst_{tag}_k{k}_ms0.npy")
+        cpu_meta_path = cpu_mst_path + ".meta.json"
+        cpu_fp = _knn_input_fingerprint(tag, k)
+        if os.path.exists(cpu_mst_path) and os.path.exists(cpu_meta_path):
+            if cpu_fp is not None:
+                config.check_input_fingerprint(
+                    _read_inputs_sidecar(cpu_mst_path), cpu_fp,
+                    f"s07i cached CPU MST {os.path.basename(cpu_mst_path)}",
+                    rebuild_hint=f"rm {cpu_mst_path} {cpu_meta_path}")
+            with open(cpu_meta_path) as f:
+                _m = json.load(f)
+            print(f"[s07i] [CHECKPOINT] reusing cached CPU MST {cpu_mst_path}")
+            mst_arr = np.asarray(np.load(cpu_mst_path), dtype=np.float64)
+            n_components_raw, n = int(_m["n_components_raw"]), int(_m["n"])
+        else:
+            M, n = _knn_distance_graph(tag, k)
+            Mu = sp.triu(M, k=1, format="csr")
+            if Mu.nnz >= 2**31:
+                raise RuntimeError(
+                    f"[s07i] upper-triangle graph still has {Mu.nnz:,} edges (>= 2^31): "
+                    f"scipy csgraph would overflow int32. Use the GPU path or a smaller k.")
+            n_components_raw, _ = connected_components(Mu, directed=False)
+            print(f"[s07i] graph: {n:,} nodes, k={k}, raw connected components="
+                  f"{n_components_raw:,} (CPU upper-triangle)")
+            del Mu
 
-        # Bridge disconnected pieces so their inter-component merges are the longest
-        # finite bars (otherwise they are infinite-persistence features absent from
-        # the MST forest). Identical convention to s09's HDBSCAN graph.
-        M = _bridge_components(M)
-        M = sp.triu(M, k=1, format="csr")     # int32-safe for the MST as well
-        print("[s07i] computing minimum spanning tree (single-linkage death times)...")
-        mst = minimum_spanning_tree(M).tocoo()
-        mst_arr = np.column_stack([mst.row, mst.col, mst.data]).astype(np.float64)
-        del M, mst
+            # Bridge disconnected pieces so their inter-component merges are the longest
+            # finite bars (otherwise they are infinite-persistence features absent from
+            # the MST forest). Identical convention to s09's HDBSCAN graph.
+            M = _bridge_components(M)
+            M = sp.triu(M, k=1, format="csr")     # int32-safe for the MST as well
+            print("[s07i] computing minimum spanning tree (single-linkage death times)...")
+            mst = minimum_spanning_tree(M).tocoo()
+            mst_arr = np.column_stack([mst.row, mst.col, mst.data]).astype(np.float64)
+            del M, mst
+            # persist immediately — this is the expensive artifact (13 h at k=100)
+            np.save(cpu_mst_path, mst_arr)
+            with open(cpu_meta_path, "w") as f:
+                json.dump({"n_components_raw": int(n_components_raw), "n": int(n),
+                           "source": "cpu_scipy_upper_triangle", "k": int(k),
+                           "tag": tag}, f)
+            if cpu_fp is not None:
+                _write_inputs_sidecar(cpu_mst_path, cpu_fp)
+            print(f"[s07i] [CHECKPOINT] saved CPU MST -> {cpu_mst_path}")
 
     # ---- strip the artificial bridge edges (audit F1) -----------------------
     # The largest n_components_raw-1 weights are s09's inter-component bridges (~10x
@@ -229,6 +304,24 @@ def run(tag=None, k=None):
     verdict = rigor.h0_verdict(deaths)
     raw_verdict = rigor.h0_verdict(rigor.h0_barcode_from_mst(
         np.concatenate([deaths, bridge_weights])))
+    # Twin-stripped convention (geometry audit A3, 2026-08-05). Zero-weight deaths are
+    # exact-duplicate merges; they depress median(deaths) and hence inflate
+    # gap_ratio = max_gap/median. s07k_sensitivity:194 already filters w > 0 before
+    # calling the SAME rigor.h0_verdict — so the primary instrument and its own
+    # robustness check computed different statistics, and, because v2 changes the
+    # corpus's duplicate composition BY CONSTRUCTION, v1<->v2 gap_ratio under the
+    # unfiltered convention are not comparable. The two conventions are two different
+    # POPULATION claims, not a bias pair: unfiltered = image-level barcode,
+    # twin-stripped = scene-level barcode (mirrors s07j's prefix-masked vs
+    # dedup-collapsed duality). Both are computed and reported; which one is THE
+    # v2 estimand is registered by the M4 estimand decision, not silently here.
+    deaths_ts = deaths[deaths > 0]
+    n_twin_edges = int(deaths.size - deaths_ts.size)
+    verdict_ts = rigor.h0_verdict(deaths_ts) if deaths_ts.size else {
+        "gap_ratio": float("nan"), "n_persistent": 0}
+    print(f"[s07i] twin-stripped barcode: {n_twin_edges:,} zero-weight (exact-twin) "
+          f"deaths removed; gap_ratio image-level={verdict['gap_ratio']:.3f} vs "
+          f"scene-level={verdict_ts['gap_ratio']:.3f}")
 
     # Rule v2 (2026-06-05, battery-validated): a graph that SEPARATES into multiple
     # substantial raw components IS the archipelago case — true blobs disconnect the
@@ -266,6 +359,11 @@ def run(tag=None, k=None):
         # all H0 metrics below are on the REAL barcode (bridges removed):
         "n_persistent_topological_clusters": int(verdict["n_persistent"]),
         "gap_ratio_lumpiness": float(verdict["gap_ratio"]),
+        "gap_ratio_lumpiness_twin_stripped": float(verdict_ts["gap_ratio"]),
+        "n_zero_weight_twin_deaths": n_twin_edges,
+        "convention_note": ("unfiltered = image-level barcode; twin_stripped = scene-level "
+                            "(matches s07k w>0). v1<->v2 comparisons MUST use twin_stripped "
+                            "(duplicate composition differs by construction). Audit A3 2026-08-05."),
         "merge_scale_at_gap": float(verdict["merge_scale"]),
         "max_persistence_gap": float(verdict.get("max_gap", float("nan"))),
         "median_death": float(np.median(deaths)) if deaths.size else float("nan"),
@@ -283,6 +381,10 @@ def run(tag=None, k=None):
     }
 
     out = config.persistent_homology_path(tag)
+    if out_suffix:
+        # k-profile / audit arms write BESIDE the canonical artifact, never over it
+        base, ext = os.path.splitext(out)
+        out = f"{base}{out_suffix}{ext}"
     with open(out, "w") as f:
         json.dump(report, f, indent=2)
     md = [
@@ -318,5 +420,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", default=None, help="reduction tag (default: active, e.g. native4096)")
     ap.add_argument("--k", type=int, default=None, help="kNN graph k (default: densest available, e.g. 200)")
+    ap.add_argument("--out-suffix", default="",
+                    help="suffix for the report artifacts (e.g. '_k25'); empty = canonical name")
     args = ap.parse_args()
-    run(tag=args.tag, k=args.k)
+    run(tag=args.tag, k=args.k, out_suffix=args.out_suffix)

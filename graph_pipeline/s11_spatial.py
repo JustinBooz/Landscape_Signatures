@@ -1,9 +1,19 @@
 """
 Step 11: Per-Cluster Spatial & Geodata Validation
 =================================================
-For each cluster in the reference clustering, computes spatial coherence 
-(geographic dispersion), spatial extent, and geodata distributions 
+For each cluster in the reference clustering, computes spatial coherence
+(geographic dispersion), spatial extent, and geodata distributions
 (elevation, distance to roads/water/buildings, category purity).
+
+Checkpoint is VALIDATING (WSF_READINESS "stale tag-agnostic checkpoints", s12
+pattern): an existing parquet is reused only if its cluster_id set matches the
+active reference labels; otherwise it is recomputed. NOTE this cannot detect an
+M1->M2 same-N same-tag swap that happens to reproduce the identical cluster-id
+set — milestone isolation (per-milestone OUTPUT_DIR / orchestrator deletion) is
+the defense there.
+
+v2 contract (*_v2 variants): manifest/geodata are joined on image_uid (never
+image_id, which collides across providers), with hard asserts that FAIL LOUDLY.
 
 Outputs:
   - cluster_spatial_validation.parquet
@@ -32,6 +42,19 @@ def compute_entropy(series):
     counts = series.value_counts(normalize=True)
     return -np.sum(counts * np.log2(counts + 1e-12))
 
+
+def _checkpoint_matches(path, labels):
+    """True iff an existing per-cluster parquet covers exactly the reference
+    clustering's cluster-id set (validating checkpoint; guards against a stale
+    wrong-tag/wrong-run file being silently reused — audit F3 class)."""
+    if not os.path.exists(path):
+        return False
+    try:
+        ids = set(int(x) for x in pd.read_parquet(path, columns=['cluster_id'])['cluster_id'])
+    except Exception:
+        return False
+    return ids == set(int(x) for x in np.unique(labels))
+
 def run():
     logger.info("=" * 60)
     logger.info("STEP 11: Spatial & Geodata Validation")
@@ -45,17 +68,55 @@ def run():
         return
 
     out_path = config.cluster_spatial_validation_path()
-    if os.path.exists(out_path):
-        logger.info(f"[CHECKPOINT] Spatial validation already exists: {out_path}")
+    if _checkpoint_matches(out_path, ref_labels):
+        logger.info(f"[CHECKPOINT] Spatial validation matches the reference "
+                    f"clustering ({len(np.unique(ref_labels))} clusters): {out_path}")
         return
+    if os.path.exists(out_path):
+        logger.warning(f"[CHECKPOINT] {out_path} exists but its cluster_id set does "
+                       f"NOT match the active reference labels — recomputing (stale "
+                       f"wrong-tag/wrong-run file).")
+
+    is_v2 = config.VARIANT.endswith("_v2")
 
     # Load data
     logger.info("Loading manifest and geodata...")
-    manifest = pd.read_parquet(config.manifest_path(), columns=['lv95_easting', 'lv95_northing', 'global_index'])
+    man_cols = ['lv95_easting', 'lv95_northing', 'global_index']
+    if is_v2:
+        man_cols.append('image_uid')      # missing column -> pyarrow raises (loud)
+    manifest = pd.read_parquet(config.manifest_path(), columns=man_cols)
     geodata = pd.read_parquet(os.path.join(config.OUTPUT_DIR, "geodata_enriched.parquet"))
-    
-    # Merge
-    df = pd.merge(manifest, geodata, on='global_index', how='inner')
+
+    # Positional-alignment contract (WSF_READINESS "positional joins without
+    # asserts"): labels are indexed by global_index, so both must describe the
+    # SAME row space or every cluster_id below is silently garbage.
+    if len(ref_labels) != len(manifest):
+        raise ValueError(
+            f"[s11] reference labels ({len(ref_labels):,} rows) != manifest "
+            f"({len(manifest):,} rows) — stale labels for this manifest; rebuild "
+            f"the Leiden reference before validating.")
+    gi = manifest['global_index'].to_numpy()
+    if not np.array_equal(gi, np.arange(len(manifest), dtype=gi.dtype)):
+        raise ValueError("[s11] manifest global_index != arange(N) — manifest row "
+                         "order corrupted; refusing to proceed.")
+
+    # Merge (v2: image_uid — the only v2 join key; v1: positional global_index).
+    if is_v2:
+        if 'image_uid' not in geodata.columns:
+            raise ValueError(
+                "[s11] v2 geodata_enriched.parquet lacks image_uid — v2 sidecars "
+                "must be image_uid-keyed (F8 contract); rebuild the sidecar.")
+        df = pd.merge(manifest, geodata.drop(columns=['global_index'], errors='ignore'),
+                      on='image_uid', how='inner', validate='1:1')
+    else:
+        df = pd.merge(manifest, geodata, on='global_index', how='inner')
+    cover = len(df) / max(len(manifest), 1)
+    if cover < 0.99:
+        msg = (f"[s11] manifest x geodata join covers only {cover*100:.2f}% of rows "
+               f"(< 99%) — sidecar stale or truncated.")
+        if is_v2:
+            raise ValueError(msg)
+        logger.warning(msg)
     df['cluster_id'] = ref_labels[df['global_index'].values]
 
     # Pre-select columns for fast operations

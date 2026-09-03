@@ -28,10 +28,18 @@ def get_labels(pca_dim, k, graph_type, res, seed):
         return None
     return np.load(path)
 
+EXPECTED_AXES = ("seed", "k_value", "graph", "resolution")
+
+
 def generate_markdown_report(df, ref_meta, ref_n, out_path):
+    # The reference clustering lives on the ACTIVE reduction tag (the canonical
+    # raw native tag) — REF_PCA is only the legacy PCA-baseline anchor and must
+    # not be reported as the reference representation.
     md = [
         "# Stability Diagnostics Summary",
-        f"**Reference Configuration:** PCA={REF_PCA}, k={REF_K}, graph={REF_GRAPH}, res={REF_RES}",
+        f"**Reference Configuration:** reduction={config.active_reduction_tag()}, "
+        f"k={REF_K}, graph={REF_GRAPH}, res={REF_RES}, seed={REF_SEED} "
+        f"(variant={config.VARIANT})",
         f"**Reference Clusters:** {ref_meta.get('num_clusters', 'N/A')}",
         f"**Reference Singletons:** {ref_meta.get('singleton_count', 'N/A')}",
         ""
@@ -45,6 +53,15 @@ def generate_markdown_report(df, ref_meta, ref_n, out_path):
         md.append(f"- **Mean NMI**: {sub['nmi'].mean():.4f}")
         for _, row in sub.iterrows():
             md.append(f"  - vs {row['param_val']}: ARI={row['ari']: .4f}, NMI={row['nmi']: .4f}")
+        md.append("")
+
+    missing_axes = [a for a in EXPECTED_AXES if a not in set(df['axis'])]
+    if missing_axes:
+        md.append("## MISSING PERTURBATION AXES")
+        for a in missing_axes:
+            md.append(f"- **{a}: ZERO runs found — stability on this axis is "
+                      f"UNMEASURED, not perfect.** (k axis: run s05 --k 50/200 "
+                      f"+ step 6 for the missing graphs.)")
         md.append("")
 
     md.append("## Structural Flags")
@@ -127,6 +144,16 @@ def run():
 
     if records:
         df = pd.DataFrame(records)
+        # LOUD zero-run-axis warning (WSF_READINESS §2 core): a missing k=50/200
+        # graph silently drops the whole k axis — that must never read as "stable".
+        for axis in EXPECTED_AXES:
+            if axis not in set(df['axis']):
+                logger.warning(
+                    f"AXIS '{axis}' HAS ZERO PERTURBATION RUNS — its stability is "
+                    f"UNMEASURED (missing label files for the perturbed configs). "
+                    f"s07b will report NaN for this axis; do NOT interpret it as "
+                    f"stable. (k axis: run s05 --k 50 / --k 200 "
+                    f"--graph-types snn_jaccard, then step 6.)")
         df.to_parquet(os.path.join(config.OUTPUT_DIR, "stability_summary.parquet"), index=False)
         generate_markdown_report(df, ref_meta, len(ref_labels),
                                   os.path.join(config.OUTPUT_DIR, "stability_summary.md"))

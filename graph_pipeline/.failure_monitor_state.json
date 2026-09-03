@@ -1,0 +1,11 @@
+{
+  "reported_failures": [
+    "log:ws12_tier1.log:71:[2026-06-08 15:13:43] END s19_7b rc=1",
+    "parity_file:A_s04_pca1024 rc=134 (parity_vjepa2_s04_pca1024.log)",
+    "log:parity_vjepa2_s04_pca1024.log:92:ERROR conda.cli.main_run:execute(127): `conda run ",
+    "log:ws12_s19_7b.log:67:ERROR conda.cli.main_run:execute(127): `conda run ",
+    "log:parity_vjepa2_s04_pca1024.log:91:/tmp/tmp6kce1mab: line 3: 2040980 Aborted         ",
+    "log:ws12_s19_7b.log:57:Traceback (most recent call last):",
+    "log:parity_vjepa2_s04_pca1024.log:90:Faiss assertion 'err == cudaSuccess' failed in vir"
+  ]
+}

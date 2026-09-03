@@ -52,17 +52,38 @@ def run(ami_sample=1_000_000, seed=None):
     labels = np.load(lab_path)
 
     fields = [f for f in config.NUISANCE_FIELDS]
+    # `fov_binned` is a DERIVED registered nuisance (config.bin_fov over the
+    # continuous manifest `fov` column — the pinned recipe, B17); its manifest
+    # prerequisite is `fov`.
+    def _man_col(f):
+        return "fov" if f == "fov_binned" else f
     # Read ONLY the nuisance columns we use (+ capture_date for the season nuisance),
-    # not the whole 7.2M-row manifest (F7 tidy: drop the unused `cols` / dead branch).
+    # not the whole manifest (F7 tidy: drop the unused `cols` / dead branch).
     import pyarrow.parquet as _pq
     _avail = set(_pq.ParquetFile(config.manifest_path()).schema.names)
-    want = [c for c in fields + ["capture_date", "embedding_norm",
-                                 "is_zero_vector"] if c in _avail]
-    man = pd.read_parquet(config.manifest_path(), columns=want)
-    have = [c for c in fields if c in man.columns]
-    missing = [c for c in fields if c not in man.columns]
+    want = [c for c in [_man_col(f) for f in fields]
+            + ["capture_date", "embedding_norm", "is_zero_vector"] if c in _avail]
+    man = pd.read_parquet(config.manifest_path(), columns=sorted(set(want)))
+    have = [c for c in fields if _man_col(c) in man.columns]
+    missing = [c for c in fields if _man_col(c) not in man.columns]
     if missing:
+        if config.VARIANT.endswith("_v2"):
+            # WSF_READINESS B17: under *_v2 every column in config.NUISANCE_FIELDS
+            # is a REGISTERED nuisance (source/source_dataset/image_type/is_ugc/
+            # suffix + the v2 additions: camera_type, crop_version, license, fov).
+            # Silently skipping one means the registered battery silently doesn't
+            # run — refuse instead.
+            raise ValueError(
+                f"[s11b] v2 manifest {config.manifest_path()} is missing REGISTERED "
+                f"nuisance columns {missing} (config.NUISANCE_FIELDS={fields}; "
+                f"'fov_binned' requires the continuous manifest column 'fov'). The "
+                f"registered nuisance battery cannot be silently narrowed under *_v2 "
+                f"— rebuild the manifest (build_corrected_manifest.py) with the full "
+                f"schema, or fix config.NUISANCE_FIELDS.")
         print(f"[s11b] nuisance fields not in manifest (skipped): {missing}")
+    if len(labels) != len(man):
+        raise ValueError(f"[s11b] reference labels ({len(labels):,}) != manifest "
+                         f"({len(man):,}) rows — stale labels; rebuild before scoring.")
     df = pd.DataFrame({"cluster_id": labels})
 
     def _clean_str(series):
@@ -73,13 +94,29 @@ def run(ami_sample=1_000_000, seed=None):
         return series.astype("string").fillna("NA").astype(str).to_numpy()
 
     for c in have:
-        df[c] = _clean_str(man[c])
+        if c == "fov_binned":
+            # fov is CONTINUOUS (degrees) — bin BEFORE categorical enrichment via
+            # the SINGLE pinned recipe (config.bin_fov / FOV_BIN_EDGES, B17).
+            df[c] = config.bin_fov(pd.to_numeric(man["fov"], errors="coerce")
+                                   .to_numpy(np.float64))
+            print(f"[s11b] fov binned via config.bin_fov (edges "
+                  f"{config.FOV_BIN_EDGES})")
+        else:
+            df[c] = _clean_str(man[c])
     # Optional capture-month nuisance (season) if a parseable date exists.
     if "capture_date" in man.columns:
         try:
-            mon = pd.to_datetime(man["capture_date"], errors="coerce").dt.month
-            df["capture_month"] = _clean_str(mon)
+            dt = pd.to_datetime(man["capture_date"], errors="coerce")
+            df["capture_month"] = _clean_str(dt.dt.month)
             have = have + ["capture_month"]
+            # capture YEAR (vintage) nuisance — gap found 2026-07-16: the corpus
+            # spans 2013–2026 and provider vintages are geographically correlated
+            # (e.g. rural Google 2014 vs urban 2024), so a year-locked structure
+            # could masquerade as landscape. Same derived-column pattern as month;
+            # v1 outputs unchanged only in that v1 runs never emitted the column
+            # before this date (drafted in v2/PREREG_AMENDMENTS_DRAFTS.md).
+            df["capture_year"] = _clean_str(dt.dt.year)
+            have = have + ["capture_year"]
         except Exception:
             pass
     # norm_decile derived nuisance field (norm_audit_spec.md Component B,
@@ -124,8 +161,16 @@ def run(ami_sample=1_000_000, seed=None):
     for f, a in amis.items():
         print(f"    {f:16s} AMI={a:.4f}")
 
+    # Global per-field entropy is CONSTANT across clusters — hoist it out of
+    # the loop. It was being recomputed inside the per-(cluster, field) body:
+    # at v2 scale that is 194,577 x 12 = 2.3M full-corpus (16.6M-row) entropy
+    # computations, i.e. weeks of CPU for a constant. Identical results.
+    glob_entropy = {f: rigor.shannon_entropy_bits(glob[f]) for f in have}
+    print(f"[s11b] global entropy precomputed for {len(have)} fields",
+          flush=True)
+
     rows = []
-    for cid, g in df.groupby("cluster_id"):
+    for cid, g in df.groupby("cluster_id", sort=False):
         rec = {"cluster_id": int(cid), "cluster_size": int(len(g))}
         worst_log2 = -np.inf
         worst_field = None
@@ -136,7 +181,8 @@ def run(ami_sample=1_000_000, seed=None):
             rec[f"{f}_purity"] = e["purity"]
             rec[f"{f}_log2_enrichment"] = e["log2_enrichment"]
             rec[f"{f}_binom_p"] = e["binom_p"]
-            rec[f"{f}_entropy_gap"] = rigor.normalized_entropy_gap(g[f].values, glob[f])
+            rec[f"{f}_entropy_gap"] = (
+                glob_entropy[f] - rigor.shannon_entropy_bits(g[f].values))
             rule_fires = (e["log2_enrichment"] >= CONFOUND_LOG2_ENRICH_MIN
                           and e["purity"] >= CONFOUND_PURITY_MIN)
             if f == "norm_decile":

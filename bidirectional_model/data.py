@@ -5,8 +5,9 @@ Reads the four canonical on-disk sources (verified by the 2026-05-26 audit):
 - ``graph_pipeline/outputs/manifest.parquet``       — coords, pano_id, nuisances
 - ``graph_pipeline/outputs/geodata_enriched.parquet`` — geographic features
 - ``graph_pipeline/outputs/labes/labes_enriched.parquet`` — LABES indicators
-- ``graph_pipeline/outputs/leiden_pca256_k100_snn_jaccard_res100_seed0.npy``
-                                                     — 157-cluster Leiden labels
+- the reference Leiden labels for the ACTIVE reduction tag (``REDUCTION_TAG``,
+  e.g. ``leiden_native4096_k100_snn_jaccard_res100_seed0.npy`` = the canonical
+  raw clustering, K=116; unset falls back to the legacy pca256 baseline)
 
 All four are positionally aligned by ``global_index``. The image embedding
 memmap (``embeddings_normed.mmap``, shape (N, 4096) float16, L2-normed
@@ -58,12 +59,87 @@ from .feature_spec import (
 # ---------------------------------------------------------------------------
 # Constants / paths
 # ---------------------------------------------------------------------------
+# Encoder caches are keyed by LANDSCAPE_VARIANT so a 7b fit can never be
+# silently consumed by a vith16plus/vjepa2 run (the sidecars differ per variant).
 ARTIFACT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data_artifacts")
-STANDARDIZER_PATH = os.path.join(ARTIFACT_DIR, "standardizer.json")
-CATEGORICAL_PATH = os.path.join(ARTIFACT_DIR, "categoricals.json")
+STANDARDIZER_PATH = os.path.join(ARTIFACT_DIR, f"standardizer_{gp_config.VARIANT}.json")
+CATEGORICAL_PATH = os.path.join(ARTIFACT_DIR, f"categoricals_{gp_config.VARIANT}.json")
+PROVENANCE_PATH = os.path.join(ARTIFACT_DIR, f"provenance_{gp_config.VARIANT}.json")
 
 GEODATA_PATH = os.path.join(gp_config.OUTPUT_DIR, "geodata_enriched.parquet")
 LABES_PATH = os.path.join(gp_config.OUTPUT_DIR, "labes", "labes_enriched.parquet")
+
+# F8 (2026-06-05): manifest meta + geodata/LABES sidecars are valid ONLY when the
+# alignment certificate is present in the variant's output dir (CLAUDE.md
+# cross-variant alignment rules). v1 variants carry the F8 repair marker;
+# `*_v2` variants carry its generation-scoped replacement,
+# V2_ALIGNMENT_ATTESTED.marker (written by the corrected-manifest build only
+# after the D16 crop audits + image_uid-keyed sidecar re-join validation pass —
+# v2/PREREG_AMENDMENTS; the v1 repair marker never certifies a v2 row space).
+ALIGNMENT_MARKER_NAME = (
+    "V2_ALIGNMENT_ATTESTED.marker"
+    if gp_config.VARIANT.endswith("_v2")
+    else "META_ALIGNMENT_REPAIRED.marker"
+)
+ALIGNMENT_MARKER_PATH = os.path.join(gp_config.OUTPUT_DIR, ALIGNMENT_MARKER_NAME)
+
+# WS2a/WS2b/WS1 per-image supervision artifacts (global_index-aligned, full N).
+LOCALIZABILITY_PATH = os.path.join(gp_config.OUTPUT_DIR, "localizability_per_image.parquet")
+GRADIENT_PATH = os.path.join(gp_config.OUTPUT_DIR, "gradient_per_image.parquet")
+WS1_UNITS_PATH = os.path.join(gp_config.OUTPUT_DIR, "ws1_units.parquet")
+WS1_UNIT_GEOMETRY_PATH = os.path.join(gp_config.OUTPUT_DIR, "ws1_unit_geometry.parquet")
+# on-disk artifact keeps its legacy directory/file name (data path, not renamed)
+TEXTURE_PATH = os.path.join(gp_config.OUTPUT_DIR, "floristic", "floristic_enriched.parquet")
+TEXTURE_AXES = ("axis_1", "axis_2", "axis_3", "axis_4", "axis_5", "axis_6")
+
+# Structured-sphere block targets (phase-6), dense global_index-aligned npy from
+# bidirectional_model.precompute_block_targets (positional by construction).
+SUBSPACE_DIR = os.path.join(gp_config.OUTPUT_DIR, "subspaces")
+# v2 patch-pooled veg/arch CHARACTER targets (Stage 2/3 of v2/BIDIR_MODEL_SPEC.md);
+# dense global_index-aligned npy, same row space as SUBSPACE_DIR. Overridable so the
+# targets can live outside the variant output dir while they are being built.
+SUBSPACE_V2_DIR = os.environ.get(
+    "SUBSPACE_V2_DIR", os.path.join(gp_config.OUTPUT_DIR, "subspaces_v2")
+)
+
+# Aux supervision targets the dataset can attach to batches (WS4 plumbing):
+#   localizability — WS2a density-corrected geographic distinctiveness (k=100);
+#                    supervises the MDN density spread (tight where high).
+#   gradient      — WS2b nugget-corrected perceptual-edge magnitude; supervises
+#                    edge preservation of the location->signature map.
+#   local_id      — WS1 per-unit intrinsic dimension (TwoNN, matched n=2000)
+#                    joined per image (municipality, h3_r6 fallback); supervises
+#                    the location-conditioned active rank.
+#   texture     — full effort-corrected pattern-composition ordination axes
+#                    (TEXTURE_AXES, a VECTOR target, one row-mask); supervises the
+#                    TextureHead so pattern composition (co-varying with culture +
+#                    geography) is a load-bearing dimension of the signature.
+#   arch        — per-image BUILDING attributes from geodata (ARCH_AXES: year,
+#                    log densities, log footprint area; z-scored; row-masked to
+#                    frames actually near a building). The architecture twin of
+#                    "texture": location-derived, hence TARGET-ONLY (sec.6.4).
+#                    The recoverability gate showed building YEAR is the
+#                    strongest beyond-geography signal measured (skill 0.24-0.33,
+#                    p~0), so unlike texture this head has measured headroom.
+#   veg_coords / arch_coords — vegetation / architecture SUBSPACE coordinates of the
+#                    raw embedding (structured-sphere block targets); arch_coords is
+#                    NaN off building-present frames so its row-mask = building-present.
+#   source_id      — capture-source class (for the GRL source adversary on the arch block).
+#   veg_char / arch_char — v2 patch-pooled vegetation / architecture CHARACTER targets
+#                    (SUBSPACE_V2_DIR/{veg,arch}_char.npy). NEW targets for the SAME veg/arch
+#                    block slices (multi-task the blocks); vector, NaN rows masked automatically.
+AUX_TARGET_NAMES = ("localizability", "gradient", "local_id", "texture", "arch",
+                    "veg_coords", "arch_coords", "source_id", "veg_char", "arch_char")
+
+# Architecture aux target definition (see load_aux_targets):
+ARCH_AXES = (
+    "nearest_building_year",        # raw years -> z-scored
+    "building_density_100m",        # log1p -> z-scored
+    "building_density_250m",        # log1p -> z-scored
+    "nearest_building_area_m2",     # log1p -> z-scored
+)
+ARCH_MAX_GWR_M = 50.0               # a frame "has" a building if one is <= 50 m away
+ARCH_YEAR_RANGE = (1850.0, 2025.0)  # mirrors the recoverability gate's support
 
 # Default burst-dedup grid for street-level (Mapillary sequences); 50 m LV95 cells
 # collapse adjacent frames of the same trip into one burst.
@@ -82,6 +158,103 @@ def _norm_coords(easting: np.ndarray, northing: np.ndarray) -> tuple[np.ndarray,
     return ((easting - _E_MID) / _E_HALF).astype(np.float32), (
         (northing - _N_MID) / _N_HALF
     ).astype(np.float32)
+
+
+# ---------------------------------------------------------------------------
+# F8 alignment gate + encoder-cache provenance
+# ---------------------------------------------------------------------------
+def require_alignment_repair() -> None:
+    """Hard F8 gate: refuse to touch manifest/sidecars without the repair marker.
+
+    Pre-repair manifests carried scrambled meta (broken pano_id => leaky burst
+    split, F8 2026-06-05). Any dataset built from an unrepaired variant is
+    invalid, so this raises rather than warns. The synthetic battery variant has
+    no marker by construction and is exempt. ``BIDIR_SKIP_ALIGNMENT_GATE=1`` is
+    an explicit escape hatch for forensics only — never for training.
+    """
+    if gp_config.VARIANT == "synthetic":
+        return
+    if os.environ.get("BIDIR_SKIP_ALIGNMENT_GATE", "") == "1":
+        return
+    if not os.path.exists(ALIGNMENT_MARKER_PATH):
+        if gp_config.VARIANT.endswith("_v2"):
+            hint = (
+                "The v2 manifest-build lane (build_corrected_manifest.py + the "
+                "image_uid sidecar re-join validation) must attest alignment first "
+                "(see v2/PREREG_AMENDMENTS)."
+            )
+        else:
+            hint = (
+                "Run scripts/one_off/repair_meta_alignment.py first "
+                "(see CLAUDE.md, cross-variant alignment rules)."
+            )
+        raise RuntimeError(
+            f"{ALIGNMENT_MARKER_NAME} missing for variant "
+            f"'{gp_config.VARIANT}' ({ALIGNMENT_MARKER_PATH}). The manifest meta/"
+            "sidecars are not certified aligned; refusing to build a "
+            f"dataset from them. {hint}"
+        )
+
+
+def _mtime_or_none(path: str) -> float | None:
+    return os.path.getmtime(path) if os.path.exists(path) else None
+
+
+def current_provenance(spec: FeatureSpec) -> dict:
+    """The provenance stamp describing what the encoder caches were fit against."""
+    import time
+
+    return {
+        "variant": gp_config.VARIANT,
+        "manifest_path": gp_config.manifest_path(),
+        "manifest_mtime": _mtime_or_none(gp_config.manifest_path()),
+        "alignment_marker_mtime": _mtime_or_none(ALIGNMENT_MARKER_PATH),
+        "spec_numerics": sorted(nf.name for nf in spec.numerics),
+        "spec_categoricals": sorted(cf.name for cf in spec.categoricals),
+        "spec_nuisances": sorted(cf.name for cf in spec.nuisance_categoricals),
+        "created_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+    }
+
+
+def write_artifact_provenance(spec: FeatureSpec, path: str = PROVENANCE_PATH) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        json.dump(current_provenance(spec), f, indent=2, sort_keys=True)
+
+
+def check_artifact_provenance(spec: FeatureSpec, path: str = PROVENANCE_PATH) -> None:
+    """Refuse cached encoders that predate the F8 repair or the current manifest.
+
+    A cache without a stamp is pre-F8 by definition (the stamp was introduced
+    with the gate) and is refused. A stamp whose recorded marker/manifest mtimes
+    differ from the on-disk ones means the inputs changed after the fit.
+    """
+    rebuild_hint = (
+        "rebuild via `python -m bidirectional_model.rebuild_artifacts` "
+        "(or fit_and_save_encoders(overwrite=True))"
+    )
+    if not os.path.exists(path):
+        raise RuntimeError(
+            f"encoder caches exist but {os.path.basename(path)} is missing — "
+            f"they predate the F8 provenance stamp and may have been fit on a "
+            f"pre-repair manifest; {rebuild_hint}."
+        )
+    with open(path) as f:
+        stamp = json.load(f)
+    cur = current_provenance(spec)
+    for key in ("variant", "manifest_mtime", "alignment_marker_mtime"):
+        if stamp.get(key) != cur[key]:
+            raise RuntimeError(
+                f"encoder-cache provenance mismatch on '{key}' "
+                f"(cached {stamp.get(key)!r} vs current {cur[key]!r}); the caches "
+                f"were fit against different inputs — {rebuild_hint}."
+            )
+    for key in ("spec_numerics", "spec_categoricals", "spec_nuisances"):
+        if stamp.get(key) != cur[key]:
+            raise RuntimeError(
+                f"encoder-cache provenance mismatch on '{key}': the cached fit "
+                f"used a different FeatureSpec — {rebuild_hint}."
+            )
 
 
 # ---------------------------------------------------------------------------
@@ -229,13 +402,18 @@ def build_burst_keys(
     hashed string.
     """
     out = np.zeros(len(pano_id), dtype=np.int64)
-    src = source.astype(str).to_numpy()
+    # fillna BEFORE astype(str): pandas astype(str) PRESERVES NaN — it does not
+    # stringify it. ~1.5% of rows have NaN source/pano_id since the F8 meta
+    # repair left unmatched rows blank; without the fill they all share one
+    # "pano:" burst (max 1 of them per batch). Rows without a pano_id fall
+    # through to the grid branch — co-located frames still burst together.
+    src = source.fillna("missing").astype(str).to_numpy()
     pid = pano_id.fillna("").astype(str).to_numpy()
     ex = (lv95_easting.to_numpy() / grid_m).round().astype(np.int64)
     ny = (lv95_northing.to_numpy() / grid_m).round().astype(np.int64)
     is_street = np.isin(src, np.asarray(street_sources, dtype=object))
     for i in range(len(out)):
-        if is_street[i]:
+        if is_street[i] or not pid[i]:
             key = f"grid:{ex[i]}:{ny[i]}"
         else:
             key = f"pano:{pid[i]}"
@@ -268,6 +446,7 @@ class LandscapeDataset(Dataset):
         standardizer: Standardizer,
         keep_indices: np.ndarray | None = None,
         partition_ensemble=None,
+        aux_targets: Mapping[str, np.ndarray] | None = None,
     ):
         self.spec = spec
         n = len(manifest)
@@ -296,6 +475,29 @@ class LandscapeDataset(Dataset):
         )
         self.cluster_labels = cluster_labels.astype(np.int64)
         self.embeddings_memmap = embeddings_memmap
+
+        # Optional per-image aux supervision targets (WS2a localizability,
+        # WS2b gradient, WS1 local_id — see AUX_TARGET_NAMES). Stored as
+        # float32 value + mask pairs (NaN -> 0 + mask 0); None keeps the
+        # batch dict unchanged so the default path is byte-identical.
+        self._aux_values: dict[str, np.ndarray] = {}
+        self._aux_masks: dict[str, np.ndarray] = {}
+        if aux_targets:
+            for name, arr in aux_targets.items():
+                arr = np.asarray(arr, dtype=np.float32)
+                assert arr.shape[0] == n and arr.ndim in (1, 2), (
+                    f"aux target '{name}' has shape {arr.shape}, expected ({n},) or "
+                    f"({n}, k) (global_index alignment is a hard contract)"
+                )
+                if arr.ndim == 1:
+                    mask = np.isfinite(arr)
+                    self._aux_values[name] = np.where(mask, arr, 0.0).astype(np.float32)
+                else:
+                    # vector aux (e.g. texture axes): a row is valid iff ALL axes are
+                    # present (a cell either has an composition or it doesn't).
+                    mask = np.isfinite(arr).all(axis=1)
+                    self._aux_values[name] = np.where(mask[:, None], arr, 0.0).astype(np.float32)
+                self._aux_masks[name] = mask.astype(np.float32)  # always (n,) row-level
 
         # Optional partition ensemble for co-association / stability training
         # (overview.md sec.6.7). Stored as the aligned (N, P) int16 label matrix
@@ -350,8 +552,12 @@ class LandscapeDataset(Dataset):
             manifest["lv95_easting"],
             manifest["lv95_northing"],
         )
-        self.source = manifest["source"].astype(str).to_numpy()
-        self.canton = geo["canton"].astype(str).to_numpy()
+        # fillna BEFORE astype(str): pandas astype(str) preserves NaN, and NaN
+        # bucket keys are dropped by groupby -> NaN sampler weights (crashed
+        # the 2026-06-12 phase-2 launch; ~1.5% of rows have NaN source meta
+        # since the F8 repair left unmatched rows blank).
+        self.source = manifest["source"].fillna("missing").astype(str).to_numpy()
+        self.canton = geo["canton"].fillna("missing").astype(str).to_numpy()
 
         self._active = (
             np.asarray(keep_indices, dtype=np.int64)
@@ -381,6 +587,12 @@ class LandscapeDataset(Dataset):
         item["cats"] = {n: int(self._cat_values[n][idx]) for n in self._cat_values}
         item["nuisances"] = {n: int(self._nuisance_values[n][idx]) for n in self._nuisance_values}
         item["hash_cats"] = {n: int(self._hash_values[n][idx]) for n in self._hash_values}
+        if self._aux_values:
+            item["aux"] = {
+                n: (float(v[idx]) if v.ndim == 1 else torch.from_numpy(v[idx].astype(np.float32)))
+                for n, v in self._aux_values.items()
+            }
+            item["aux_masks"] = {n: float(self._aux_masks[n][idx]) for n in self._aux_masks}
         if self._partition_labels is not None:
             item["partition_labels"] = torch.from_numpy(
                 self._partition_labels[idx].astype(np.int32, copy=False)
@@ -429,8 +641,11 @@ class LandscapeDataset(Dataset):
             "nuisances": {k: torch.from_numpy(v[idx]) for k, v in self._nuisance_values.items()},
             "hash_cats": {k: torch.from_numpy(v[idx]) for k, v in self._hash_values.items()},
         }
+        if self._aux_values:
+            out["aux"] = {k: torch.from_numpy(v[idx]) for k, v in self._aux_values.items()}
+            out["aux_masks"] = {k: torch.from_numpy(v[idx]) for k, v in self._aux_masks.items()}
         if self._partition_labels is not None:
-            # (B, P) int16 -> int32 for torch equality ops; weights once per batch.
+            # (B, P) labels as int32 for torch equality ops; weights once per batch.
             out["partition_labels"] = torch.from_numpy(
                 np.ascontiguousarray(self._partition_labels[idx]).astype(np.int32, copy=False)
             )
@@ -475,6 +690,17 @@ def collate_fn(batch: list[dict]) -> dict:
         "nuisances": _stack_scalar_dict("nuisances", torch.int64),
         "hash_cats": _stack_scalar_dict("hash_cats", torch.int64),
     }
+    if "aux" in batch[0]:
+        # aux values may be scalar (per-image float) or vector (e.g. texture axes);
+        # stack tensors, tensor-ize scalars. aux_masks are always per-row scalars.
+        out["aux"] = {}
+        for nm in batch[0]["aux"]:
+            vals = [item["aux"][nm] for item in batch]
+            out["aux"][nm] = (
+                torch.stack(vals, dim=0) if torch.is_tensor(vals[0])
+                else torch.tensor(vals, dtype=torch.float32)
+            )
+        out["aux_masks"] = _stack_scalar_dict("aux_masks", torch.float32)
     if "partition_labels" in batch[0]:
         out["partition_labels"] = torch.stack(
             [item["partition_labels"] for item in batch], dim=0
@@ -505,16 +731,25 @@ class StratifiedBurstAwareBatchSampler(Sampler[list[int]]):
         seed: int = 0,
         oversample: float = 1.5,
         weight_cap: float = 50.0,
+        skip_batches: int = 0,
     ):
         if batch_size <= 0:
             raise ValueError("batch_size must be positive")
         if num_batches <= 0:
             raise ValueError("num_batches must be positive")
+        if not (0 <= skip_batches <= num_batches):
+            raise ValueError(
+                f"skip_batches must be in [0, num_batches], got {skip_batches}"
+            )
         self.dataset = dataset
         self.batch_size = batch_size
         self.num_batches = num_batches
         self.seed = seed
         self.oversample = oversample
+        # Resume support: walk (but do not yield) the first `skip_batches`
+        # batches so a resumed run CONTINUES the seed-deterministic stream
+        # instead of replaying it from batch 0 (2026-07-06 audit finding 4).
+        self.skip_batches = skip_batches
 
         # Stratification weights = inverse bucket size, normalized.
         bucket = (
@@ -530,6 +765,13 @@ class StratifiedBurstAwareBatchSampler(Sampler[list[int]]):
         counts = bucket.groupby(["cluster", "canton", "source"]).size()
         bucket_size = bucket.set_index(["cluster", "canton", "source"]).index.map(counts)
         raw = 1.0 / np.asarray(bucket_size, dtype=np.float64)
+        if not np.isfinite(raw).all():
+            # groupby drops NaN keys, so a NaN bucket key maps to NaN size and
+            # would silently poison the whole probability vector.
+            raise ValueError(
+                "non-finite stratification weights — NaN bucket keys? "
+                "(cluster/canton/source must be NaN-free; see LandscapeDataset fillna)"
+            )
         # Cap the relative weight so a single 1-row bucket can't dominate.
         cap = weight_cap * raw.mean()
         np.clip(raw, None, cap, out=raw)
@@ -544,26 +786,52 @@ class StratifiedBurstAwareBatchSampler(Sampler[list[int]]):
         # is fine because the bucket-weighted distribution is far from uniform.
         stream = rng.choice(n, size=budget, replace=True, p=self._weights)
 
+        # Vectorized acceptance walk (2026-07-06 phase-4). Semantics are
+        # IDENTICAL to the original per-item Python loop — walk the stream in
+        # order, accept the first occurrence of each burst key, stop exactly at
+        # the item that fills the batch — but chunked through numpy/pandas, so
+        # the old B=4096 sampler cliff (19 step/s) is gone and B=8192 is cheap.
         cursor = 0
-        for _ in range(self.num_batches):
-            batch: list[int] = []
-            used_bursts: set[int] = set()
-            while len(batch) < self.batch_size:
+        for batch_no in range(self.num_batches):
+            parts: list[np.ndarray] = []
+            used = np.empty(0, dtype=burst_keys.dtype)  # bursts already in batch
+            need = self.batch_size
+            while need > 0:
                 if cursor >= len(stream):
                     # Top up if we underestimated. Unlikely with oversample=1.5.
                     extra = rng.choice(n, size=self.batch_size * 4, replace=True, p=self._weights)
                     stream = np.concatenate([stream, extra])
-                idx = int(stream[cursor])
-                cursor += 1
-                b = int(burst_keys[idx])
-                if b in used_bursts:
-                    continue
-                used_bursts.add(b)
-                batch.append(idx)
-            yield batch
+                take = min(len(stream) - cursor, max(need + 16, int(need * 1.25)))
+                chunk = stream[cursor : cursor + take]
+                keys = burst_keys[chunk]
+                # order-preserving first occurrence within the chunk ...
+                ok = ~pd.Series(keys).duplicated().to_numpy()
+                # ... and not already used earlier in this batch
+                if used.size:
+                    ok &= ~np.isin(keys, used)
+                sel = np.nonzero(ok)[0]
+                if len(sel) >= need:
+                    accepted = chunk[sel[:need]]
+                    # consume the stream up to AND INCLUDING the filling item,
+                    # exactly like the sequential walk did
+                    cursor += int(sel[need - 1]) + 1
+                    need = 0
+                else:
+                    accepted = chunk[sel]
+                    cursor += take
+                    need -= len(sel)
+                if accepted.size:
+                    parts.append(accepted)
+                    used = np.concatenate([used, burst_keys[accepted]])
+            batch = np.concatenate(parts).tolist()
+            # Skipped batches are still BUILT (the acceptance walk advances the
+            # stream identically), just not yielded — so batch `skip_batches + i`
+            # here is bit-identical to batch `skip_batches + i` of a fresh run.
+            if batch_no >= self.skip_batches:
+                yield batch
 
     def __len__(self) -> int:
-        return self.num_batches
+        return self.num_batches - self.skip_batches
 
 
 # ---------------------------------------------------------------------------
@@ -684,6 +952,10 @@ def fit_and_save_encoders(
     """One-shot: fit standardizer + categorical encoders + nuisance encoders and persist.
 
     Reads manifest + geo + labes once; this can take several minutes.
+
+    Note the fit is over ALL rows (train + val): mildly transductive
+    preprocessing. Irrelevant for the coords-only spec (nothing to fit); if the
+    rich ``default`` spec is ever trained for real, refit on the train split.
     """
     spec = spec or default_feature_spec()
     if (
@@ -691,6 +963,9 @@ def fit_and_save_encoders(
         and os.path.exists(standardizer_path)
         and os.path.exists(categorical_path)
     ):
+        # F8: refuse caches without a provenance stamp matching the current
+        # repaired manifest (pre-repair fits poisoned downstream eval).
+        check_artifact_provenance(spec)
         std = Standardizer.load(standardizer_path)
         enc = CategoricalEncoders.load(categorical_path)
         # The combined categorical file holds both data and nuisance tables.
@@ -713,12 +988,14 @@ def fit_and_save_encoders(
     nui_enc = CategoricalEncoders.fit(combined, spec.nuisance_categoricals)
     merged = CategoricalEncoders(tables={**cat_enc.tables, **nui_enc.tables})
     merged.save(categorical_path)
+    write_artifact_provenance(spec)
     return std, cat_enc, nui_enc
 
 
 def _load_frames() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     import pyarrow.parquet as pq
 
+    require_alignment_repair()
     manifest = pq.read_table(gp_config.manifest_path()).to_pandas()
     geo = pq.read_table(GEODATA_PATH).to_pandas()
     labes = pq.read_table(LABES_PATH).to_pandas()
@@ -747,14 +1024,196 @@ def _assemble_for_fit(
 
 
 def load_canonical_cluster_labels() -> np.ndarray:
-    path = gp_config.leiden_labels_path(
-        gp_config.REF_PCA,
+    """Reference Leiden labels for the ACTIVE reduction tag.
+
+    Honors ``REDUCTION_TAG`` (e.g. ``native4096`` for the canonical raw-graph
+    clustering, per the 2026-06-02 decision); unset falls back to the legacy
+    ``pca{selected}`` baseline so existing runs are byte-identical.
+    """
+    tag = gp_config.active_reduction_tag()
+    path = gp_config.leiden_labels_path_tag(
+        tag,
         gp_config.REF_K,
         gp_config.REF_GRAPH,
         gp_config.REF_RES,
         gp_config.REF_SEED,
     )
+    if not os.path.exists(path):
+        raise FileNotFoundError(
+            f"reference Leiden labels for tag '{tag}' not found at {path}; "
+            "set REDUCTION_TAG to a tag whose reference run exists "
+            "(e.g. native4096) or run the pipeline for it first"
+        )
     return np.load(path, mmap_mode="r")
+
+
+def _require_global_index_ordered(gi: np.ndarray, path: str) -> None:
+    """Hard guard for positional loads: the file must be in 0..N-1 row order.
+
+    Every aux load below is POSITIONAL (row i -> embedding/manifest row i). A
+    re-sorted rebuild would silently misalign every label to the wrong image —
+    a length check alone cannot catch it, so verify instead of trusting.
+    """
+    if not np.array_equal(gi, np.arange(len(gi))):
+        raise ValueError(
+            f"{path} is not global_index-ordered (rows must be 0..N-1); the "
+            "aux-target load is positional and would misalign labels to images "
+            "— re-sort the parquet by global_index"
+        )
+
+
+def _load_gi_ordered_column(path: str, column: str) -> np.ndarray:
+    """Read one full-N float column, verifying global_index order first."""
+    import pyarrow.parquet as pq
+
+    tbl = pq.read_table(path, columns=["global_index", column])
+    _require_global_index_ordered(
+        tbl.column("global_index").to_numpy(zero_copy_only=False), path
+    )
+    return tbl.column(column).to_numpy(zero_copy_only=False).astype(np.float32)
+
+
+def load_aux_targets(
+    names: Sequence[str],
+    n_expected: int | None = None,
+    residualize_source: bool = False,
+) -> dict[str, np.ndarray]:
+    """Load per-image aux supervision columns (see ``AUX_TARGET_NAMES``).
+
+    Returns ``{name: (N,) float32}`` with NaN marking rows without a defined
+    target (the dataset converts NaN to value-0 + mask-0). All sources are
+    global_index-aligned full-N artifacts from the WS1/WS2 steps; a requested
+    name whose artifact is missing raises — these are measured supervision
+    fields, silently training without them would be a different experiment.
+    Every parquet with a ``global_index`` column is order-VERIFIED before the
+    positional load (``ws1_units`` has no such column; it is covered by the
+    caller's ``n_expected`` length check only).
+    """
+    import pyarrow.parquet as pq
+
+    out: dict[str, np.ndarray] = {}
+    for name in names:
+        if name == "localizability":
+            arr = _load_gi_ordered_column(
+                LOCALIZABILITY_PATH, "localizability_corrected_k100"
+            )
+        elif name == "gradient":
+            arr = _load_gi_ordered_column(GRADIENT_PATH, "gradient_corrected")
+        elif name == "local_id":
+            arr = _per_image_local_id()
+        elif name == "arch":
+            cols = ["global_index", "nearest_gwr_distance_m", *ARCH_AXES]
+            tbl = pq.read_table(GEODATA_PATH, columns=cols)
+            _require_global_index_ordered(
+                tbl.column("global_index").to_numpy(zero_copy_only=False), GEODATA_PATH
+            )
+            g = {c: tbl.column(c).to_numpy(zero_copy_only=False).astype(np.float64)
+                 for c in cols[1:]}
+            year = g["nearest_building_year"]
+            raw = np.stack(
+                [
+                    year,
+                    np.log1p(g["building_density_100m"]),
+                    np.log1p(g["building_density_250m"]),
+                    np.log1p(g["nearest_building_area_m2"]),
+                ],
+                axis=1,
+            )
+            with np.errstate(invalid="ignore"):
+                ok = (
+                    (g["nearest_gwr_distance_m"] <= ARCH_MAX_GWR_M)
+                    & (g["building_density_100m"] >= 1)
+                    & (year >= ARCH_YEAR_RANGE[0])
+                    & (year <= ARCH_YEAR_RANGE[1])
+                    & np.isfinite(raw).all(axis=1)
+                )
+            arr = np.where(ok[:, None], raw, np.nan)
+            # z-score per axis over the DEFINED rows so the masked Huber
+            # (delta=1) is scale-sane; deterministic given the geodata.
+            mu = arr[ok].mean(axis=0)
+            sd = arr[ok].std(axis=0)
+            sd[~np.isfinite(sd) | (sd < 1e-8)] = 1.0
+            arr = ((arr - mu) / sd).astype(np.float32)
+        elif name == "texture":
+            tbl = pq.read_table(TEXTURE_PATH, columns=["global_index", *TEXTURE_AXES])
+            _require_global_index_ordered(
+                tbl.column("global_index").to_numpy(zero_copy_only=False), TEXTURE_PATH
+            )
+            arr = np.stack(
+                [tbl.column(c).to_numpy(zero_copy_only=False).astype(np.float32)
+                 for c in TEXTURE_AXES],
+                axis=1,
+            )  # (N, k) vector target; rows in low-data cells are NaN -> masked
+        elif name == "veg_coords":
+            # phase-6c: source-residualized targets (predicting them faithfully is
+            # source-invariant by construction; residualize_block_targets.py).
+            fn = "veg_coords_resid.npy" if residualize_source else "veg_coords.npy"
+            arr = np.load(os.path.join(SUBSPACE_DIR, fn)).astype(np.float32)
+        elif name == "arch_coords":
+            fn = "arch_coords_resid.npy" if residualize_source else "arch_coords.npy"
+            arr = np.load(os.path.join(SUBSPACE_DIR, fn)).astype(np.float32)
+            present = np.load(os.path.join(SUBSPACE_DIR, "arch_present.npy"))
+            # NaN off building-present frames -> the dataset's all-axes-finite row
+            # mask becomes exactly the building-present mask (arch supervised there).
+            arr = np.where(present[:, None], arr, np.nan).astype(np.float32)
+        elif name == "source_id":
+            arr = np.load(os.path.join(SUBSPACE_DIR, "source_id.npy")).astype(np.float32)
+        elif name in ("veg_char", "arch_char"):
+            # v2 patch-pooled character targets: (N, k) float32, NaN rows masked by
+            # the dataset's all-axes-finite vector rule. Built later (Stage 2/3 of
+            # v2/BIDIR_MODEL_SPEC.md) — a clear error until then is intentional.
+            path = os.path.join(SUBSPACE_V2_DIR, f"{name}.npy")
+            if not os.path.exists(path):
+                raise FileNotFoundError(
+                    f"aux target '{name}' expects {path} (override the directory with "
+                    "$SUBSPACE_V2_DIR); it is produced by Stage 2/3 of "
+                    "v2/BIDIR_MODEL_SPEC.md and is not on disk yet"
+                )
+            arr = np.load(path).astype(np.float32)
+        else:
+            raise KeyError(f"unknown aux target '{name}'; known: {AUX_TARGET_NAMES}")
+        if n_expected is not None and arr.shape[0] != n_expected:
+            raise ValueError(
+                f"aux target '{name}' has {arr.shape[0]} rows, expected {n_expected}"
+            )
+        out[name] = arr
+    return out
+
+
+def _per_image_local_id() -> np.ndarray:
+    """WS1 local intrinsic dimension per image: municipality unit, h3_r6 fallback.
+
+    Maps each image's spatial-unit membership (``ws1_units.parquet``) to the
+    unit's matched-n TwoNN estimate (``ws1_unit_geometry.parquet``,
+    ``twonn_n2000``). Units below the WS1 pre-registered n-floor are absent
+    from the geometry table and yield NaN (masked downstream).
+
+    ``ws1_units.parquet`` carries NO global_index column, so its positional
+    contract cannot be verified here — only the caller's ``n_expected`` length
+    check covers it. If s17 is ever re-run with a different row order, add the
+    column there and verify like the other aux sources.
+    """
+    import pyarrow.parquet as pq
+
+    units = pq.read_table(
+        WS1_UNITS_PATH, columns=["municipality", "h3_r6"]
+    ).to_pandas()
+    geom = pd.read_parquet(
+        WS1_UNIT_GEOMETRY_PATH, columns=["level", "unit", "twonn_n2000"]
+    )
+    out = np.full(len(units), np.nan, dtype=np.float32)
+    for level, col in (("municipality", "municipality"), ("h3_r6", "h3_r6")):
+        lut = (
+            geom.loc[geom["level"] == level]
+            .set_index("unit")["twonn_n2000"]
+            .to_dict()
+        )
+        if not lut:
+            continue
+        vals = units[col].map(lut).to_numpy(dtype=np.float32, na_value=np.nan)
+        fill = np.isnan(out) & ~np.isnan(vals)
+        out[fill] = vals[fill]
+    return out
 
 
 def open_embedding_memmap(mode: str = "r") -> np.memmap:
@@ -772,17 +1231,27 @@ def build_dataset(
     *,
     refit: bool = False,
     partition_ensemble=None,
+    aux_target_names: Sequence[str] = (),
+    residualize_source: bool = False,
 ) -> LandscapeDataset:
     """End-to-end: load everything, fit/load encoders, return a Dataset.
 
     ``partition_ensemble`` (an ``ensemble.PartitionEnsemble``) is optional; pass it
     to enable the co-association / stability training terms (overview.md sec.6.7).
+    ``aux_target_names`` (subset of ``AUX_TARGET_NAMES``) attaches the WS1/WS2
+    per-image supervision columns; empty keeps batches byte-identical.
     """
     spec = spec or default_feature_spec()
     manifest, geo, labes = _load_frames()
     standardizer, cat_enc, nui_enc = fit_and_save_encoders(spec, overwrite=refit)
     embeddings = open_embedding_memmap()
     cluster_labels = load_canonical_cluster_labels()
+    aux = (
+        load_aux_targets(aux_target_names, n_expected=len(manifest),
+                         residualize_source=residualize_source)
+        if aux_target_names
+        else None
+    )
     return LandscapeDataset(
         spec=spec,
         manifest=manifest,
@@ -795,4 +1264,5 @@ def build_dataset(
         standardizer=standardizer,
         keep_indices=keep_indices,
         partition_ensemble=partition_ensemble,
+        aux_targets=aux,
     )

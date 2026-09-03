@@ -47,10 +47,15 @@ def _sparse_to_igraph(graph_sparse):
     mask = coo.row < coo.col
     n_edges = int(mask.sum())
 
-    # Prune weak edges (similarity < 0.08) for extremely large graphs to ensure memory stability
-    if n_edges > 800_000_000:
-        logger.info(f"  Large graph detected. Pruning weak edges with weight < 0.08...")
-        mask = mask & (coo.data >= 0.08)
+    # Prune weak edges — SAME rule/threshold as leiden_parallel (this phase-2
+    # fallback previously hardcoded 800M/0.08, so a run recovered here could be
+    # pruned differently from its worker siblings).
+    from leiden_parallel import _should_prune
+    if _should_prune(n_edges):
+        thr = config.PRUNE_JACCARD_MIN
+        logger.info(f"  Pruning weak edges with weight < {thr} "
+                    f"(PRUNE_ALWAYS={config.PRUNE_ALWAYS})...")
+        mask = mask & (coo.data >= thr)
         n_edges = int(mask.sum())
         logger.info(f"  New pruned edge count: {n_edges:,}")
 
@@ -78,11 +83,31 @@ def _sparse_to_igraph(graph_sparse):
 
 
 def _run_leiden_single(g, weight_array, resolution, seed, tag, k, graph_type):
-    """Run a single Leiden partition and return labels."""
+    """Run a single Leiden partition and return labels. Writes the same
+    .meta.json sidecar as the leiden_parallel workers (variant + input
+    fingerprint included), so phase-2-recovered runs are no longer
+    metadata-less (2026-06-05 battery finding) and resume-verifiable (B3)."""
+    import json
     import leidenalg
     label_path = config.leiden_labels_path_tag(tag, k, graph_type,
                                             resolution, seed)
+    graph_file = config.graph_path_tag(graph_type, k, tag)
+    meta_path = label_path.replace(".npy", ".meta.json")
     if os.path.exists(label_path):
+        if os.path.exists(graph_file):
+            recorded = None
+            if os.path.exists(meta_path):
+                try:
+                    with open(meta_path) as f:
+                        recorded = json.load(f).get("input_fingerprint")
+                except Exception:
+                    recorded = None
+            config.check_input_fingerprint(
+                recorded, config.pt_set_fingerprint([graph_file]),
+                f"leiden labels k={k} g={graph_type} res={resolution} seed={seed}",
+                log=logger,
+                rebuild_hint=f"delete {os.path.basename(label_path)} "
+                             f"(+ .meta.json) and re-run step 6")
         logger.info(f"    [CHECKPOINT] res={resolution}, seed={seed} exists")
         return np.load(label_path)
 
@@ -111,7 +136,30 @@ def _run_leiden_single(g, weight_array, resolution, seed, tag, k, graph_type):
     logger.info(f"      sizes: min={sizes.min()}, median={np.median(sizes):.0f}, "
                 f"max={sizes.max()}, mean={sizes.mean():.0f}")
 
-    np.save(label_path, labels)
+    tmp_path = label_path + ".tmp.npy"
+    np.save(tmp_path, labels)
+    os.rename(tmp_path, label_path)
+
+    singleton_count = int(np.sum(sizes == 1))
+    sorted_sizes = np.sort(sizes)[::-1]
+    top10_percent = (float(sorted_sizes[:10].sum() / len(labels) * 100)
+                     if len(sizes) >= 10 else 100.0)
+    meta = {
+        "reduction": tag, "pca_dim": config.dim_from_tag(tag),
+        "k": k, "graph_type": graph_type,
+        "resolution": resolution, "seed": seed,
+        "variant": config.VARIANT,
+        "num_clusters": n_clusters, "singleton_count": singleton_count,
+        "largest_cluster_size": int(sizes.max()),
+        "percent_in_top10_clusters": top10_percent,
+        "modularity": float(modularity), "runtime_seconds": float(elapsed),
+        "graph_used": graph_file,
+        "input_fingerprint": (config.pt_set_fingerprint([graph_file])
+                              if os.path.exists(graph_file) else None),
+    }
+    with open(meta_path + ".tmp", "w") as f:
+        json.dump(meta, f, indent=2)
+    os.rename(meta_path + ".tmp", meta_path)
     return labels
 
 
@@ -135,9 +183,19 @@ def run():
     # Import fractional grid
     from leiden_parallel import JOBS
 
-    # Load manifest for image_ids
-    manifest = pd.read_parquet(config.manifest_path(),
-                                columns=['image_id'])
+    # Load manifest for image ids. image_uid (the v2 join key) is carried
+    # through when the manifest has it — image_id alone is NOT a safe join key
+    # (non-unique across providers; F8/B13 class). v2 manifests MUST have it.
+    import pyarrow.parquet as pq
+    schema_names = set(pq.read_schema(config.manifest_path()).names)
+    id_cols = ['image_id'] + (['image_uid'] if 'image_uid' in schema_names else [])
+    if config.VARIANT.endswith("_v2") and 'image_uid' not in schema_names:
+        raise RuntimeError(
+            f"s06: manifest {config.manifest_path()} has no image_uid column "
+            f"under v2 variant {config.VARIANT!r} — the v2 manifest contract "
+            f"(build_corrected_manifest.py) requires it; refusing to emit a "
+            f"consolidated parquet keyed on the colliding image_id alone.")
+    manifest = pd.read_parquet(config.manifest_path(), columns=id_cols)
 
     # Group jobs by (tag, k, graph_type) so we load each graph at most once.
     from collections import defaultdict
@@ -212,6 +270,11 @@ def run():
         logger.info(f"Consolidated parquet exists. Merging new columns...")
         df = pd.read_parquet(consolidated_path)
         modified = False
+        if 'image_uid' in manifest.columns and 'image_uid' not in df.columns:
+            # positional passthrough (row order == manifest order by contract)
+            df.insert(min(1, len(df.columns)), 'image_uid',
+                      manifest['image_uid'].values)
+            modified = True
         for col_name, labels in all_labels.items():
             if col_name not in df.columns or not np.array_equal(df[col_name].values, labels):
                 df[col_name] = labels

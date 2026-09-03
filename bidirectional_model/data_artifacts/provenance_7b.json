@@ -1,0 +1,10 @@
+{
+  "alignment_marker_mtime": 1780673974.9431963,
+  "created_at": "2026-07-09T10:55:25",
+  "manifest_mtime": 1780673971.450766,
+  "manifest_path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs/manifest.parquet",
+  "spec_categoricals": [],
+  "spec_nuisances": [],
+  "spec_numerics": [],
+  "variant": "7b"
+}

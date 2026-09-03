@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Swiss Landscape Signatures — A Computational Atlas</title>
+<meta name="description" content="7,215,142 street-level images, three vision models, one finding: the Swiss visual landscape is a continuum." />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#050608" />
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="%23c8332b"/><path d="M4 22 C9 14, 13 26, 18 16 S27 8, 29 12" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>' />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="masthead" id="masthead">
+  <a class="brand" href="#/finding">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" fill="#c8332b"/><path d="M4 22 C9 14, 13 26, 18 16 S27 8, 29 12" stroke="#f2efe7" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></span>
+    <span class="brand-word">
+      <span class="brand-title">Swiss Landscape Signatures</span>
+      <span class="brand-sub">A computational atlas · 7,215,142 images</span>
+    </span>
+  </a>
+  <nav class="nav" id="nav">
+    <a href="#/finding" data-view="finding">The Finding</a>
+    <a href="#/manifold" data-view="manifold">The Manifold</a>
+    <a href="#/atlas" data-view="atlas">Atlas</a>
+    <a href="#/communities" data-view="communities">Communities</a>
+    <a href="#/evidence" data-view="evidence">Evidence</a>
+    <a href="#/predict" data-view="predict">Predict</a>
+    <a href="#/docs" data-view="docs">Documents</a>
+  </nav>
+  <div class="mast-status mono" id="mast-status">Three vision models · one continuum</div>
+</header>
+
+<main id="main">
+
+<!-- ============================== FINDING ============================== -->
+<section id="view-finding" class="view">
+
+  <div class="hero">
+    <div class="hero-plate"><img src="data/hero_manifold2d.jpg" alt="" /></div>
+    <div class="hero-scrim"></div>
+    <div class="hero-inner">
+      <div class="kicker reveal">Swiss Landscape Signatures · a computational atlas</div>
+      <h1 class="hero-title">
+        <span class="reveal d1">Landscape Signatures</span>
+        <span class="reveal d2">in Switzerland</span>
+      </h1>
+      <p class="hero-dek reveal d3">
+        Landscape Signatures are the patterned subset of landscape structure that is selected
+        through attention, stabilized through repeated experience, and made socially meaningful
+        through memory, use, and practice.
+      </p>
+      <div class="hero-actions reveal d4">
+        <a class="btn btn-red" href="#/atlas">Explore Switzerland's perceptual structure</a>
+        <a class="btn btn-ghost" href="#/evidence">Explore the Research</a>
+      </div>
+    </div>
+    <div class="hero-statbar mono" id="hero-statbar">
+      <div class="hs"><b data-count="7215142">0</b><span>images</span></div>
+      <div class="hs"><b data-count="3">0</b><span>model backbones</span></div>
+      <div class="hs"><b data-count="546">0</b><span>parameter settings</span></div>
+      <div class="hs"><b data-count="0">0</b><span>archipelago readings</span></div>
+      <div class="hs"><b data-count="0" class="red">0</b><span>persistent density modes</span></div>
+      <div class="hs"><b data-count="116">0</b><span>communities — cuts, not types</span></div>
+    </div>
+  </div>
+
+  <div class="section" id="sec-question">
+    <div class="sec-head reveal">
+      <span class="sec-no mono">01</span>
+      <h2>What is the territorial structure of Switzerland's visual landscape?</h2>
+    </div>
+    <div class="split">
+      <div class="split-text reveal">
+        <p class="answer"><strong>The answer.</strong> It is a continuous, variable-dimensional
+        manifold — one connected fabric of visual character, with no gaps between types and a
+        local dimensionality that varies from place to place.</p>
+      </div>
+      <div class="split-viz reveal">
+        <div class="morph-wrap">
+          <div class="orbit-box" id="orbit-box"></div>
+          <div class="morph-caption mono"><span id="morph-label">the swiss manifold — one continuous fabric</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip-band">
+    <div class="strip-caption mono reveal">The raw material — 7,215,142 Mapillary frames · DINOv3 ViT-7B/16 · ViT-H/16+ · V-JEPA 2.1</div>
+    <div class="strip" id="film-strip"><div class="strip-track" id="strip-track"></div></div>
+  </div>
+
+  <div class="section" id="sec-pyramid">
+    <div class="sec-head reveal">
+      <span class="sec-no mono">02</span>
+      <h2>Five independent layers of evidence</h2>
+      <p class="sec-dek">Each layer is methodologically independent of the ones below it; the verdict survives all five.</p>
+    </div>
+    <div class="pyramid" id="pyramid"></div>
+  </div>
+
+  <div class="section wide" id="sec-axes">
+    <div class="sec-head reveal">
+      <span class="sec-no mono">03</span>
+      <h2>What varies along the continuum</h2>
+      <p class="sec-dek">Thirty-two shared axes, extracted from the three backbones’ common geometry and named by two
+      independent vision-language models from the pole photographs themselves. Per-axis cross-model agreement 0.76–0.98,
+      always reported.</p>
+    </div>
+    <div class="axis-rail-wrap reveal">
+      <div class="axis-rail" id="axis-rail"></div>
+    </div>
+  </div>
+
+  <div class="section" id="sec-maps">
+    <div class="sec-head reveal">
+      <span class="sec-no mono">04</span>
+      <h2>The continuum, mapped</h2>
+      <p class="sec-dek">A continuum still supports operational cartography — gradients, distinctiveness and
+      thresholds instead of hard type boundaries.</p>
+    </div>
+    <div class="plate-teasers">
+      <a class="teaser reveal" href="#/atlas?layer=manifold2d">
+        <div class="teaser-img"><img src="data/hero_manifold2d.jpg" alt="The Swiss Manifold, flat — every observed block in signature color" /></div>
+        <div class="teaser-cap"><span class="mono">Plate 0</span><b>The Swiss Manifold (2D)</b>
+        <span>Every observed block colored by its full 32-axis signature — similar color, similar overall visual character. Nothing interpolated.</span></div>
+      </a>
+      <a class="teaser reveal d1" href="#/atlas?layer=localizability">
+        <div class="teaser-img"><img src="data/hero_loc.jpg" alt="Localizability field" /></div>
+        <div class="teaser-cap"><span class="mono">Plate II</span><b>Localizability</b>
+        <span>How geographically identifiable each place looks. Beats a coverage-matched null on 88% of the grid.</span></div>
+      </a>
+      <a class="teaser reveal d2" href="#/atlas?layer=edges">
+        <div class="teaser-img"><img src="data/hero_edges.jpg" alt="Perceptual edge field" /></div>
+        <div class="teaser-cap"><span class="mono">Plate III</span><b>Where character changes fastest</b>
+        <span>Nugget-corrected perceptual edges. Align with official typology boundaries at 2.4× chance.</span></div>
+      </a>
+    </div>
+  </div>
+
+  <div class="section" id="sec-regions">
+    <div class="sec-head reveal">
+      <span class="sec-no mono">05</span>
+      <h2>Regions of the gradient, not types</h2>
+    </div>
+    <div class="split rev">
+      <div class="split-text reveal">
+        <p>Community detection on the 7.2&nbsp;M-node similarity graph partitions the continuum into
+        <b>116 visual communities</b>. They are real, stable <em>regions</em> — 13 reproduce strongly
+        and 23 moderately across all three backbones — but they are <b>not density modes</b>: move a
+        single detection threshold and the count of “discrete signatures” slides from 54 to 3.</p>
+        <p>Each community is characterized by two independent vision-language models, profiled along
+        the shared axes, and grounded against the official Swiss landscape typology.</p>
+        <p><a class="btn btn-ink" href="#/communities">Browse the 116 communities</a></p>
+      </div>
+      <div class="split-viz reveal"><div class="photo-mosaic" id="region-mosaic"></div></div>
+    </div>
+  </div>
+
+  <div class="section" id="sec-models">
+    <div class="sec-head reveal">
+      <span class="sec-no mono">06</span>
+      <h2>Three models, one geometry</h2>
+      <p class="sec-dek">The gradient is a property of the landscape, not of a network: two DINOv3 scales and a
+      different model family agree on the low-dimensional geometry while drawing different fine cut lines.</p>
+    </div>
+    <div class="tri-wrap reveal"><div id="tri-diagram"></div></div>
+  </div>
+
+  <div class="section" id="sec-cta">
+    <div class="cta-cards">
+      <a class="cta-card reveal" href="#/predict">
+        <span class="mono cta-k">Live model</span>
+        <b>Predict from a photograph</b>
+        <span>Upload any image — the trained dual-encoder returns its position on the continuum and
+        the implied geography.</span>
+      </a>
+      <a class="cta-card reveal d1" href="#/evidence">
+        <span class="mono cta-k">Rigor</span>
+        <b>Why the result can be trusted</b>
+        <span>Known-answer certification, retired instruments, pre-registration, and a complete
+        forensic audit trail.</span>
+      </a>
+      <a class="cta-card reveal d2" href="#/docs">
+        <span class="mono cta-k">Papers</span>
+        <b>Read the full analysis</b>
+        <span>The capstone synthesis, consolidated results, and methods — rendered from the living
+        project documents.</span>
+      </a>
+    </div>
+    <div class="colophon mono">
+      Leiden identifies visual-embedding communities; communities stable across the robustness checks are
+      treated as candidate landscape signatures — and after the full battery, almost none qualify as discrete,
+      because the landscape itself is a continuum.
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================== MANIFOLD ============================== -->
+<section id="view-manifold" class="view">
+  <iframe id="manifold-frame" class="manifold-frame" title="The Swiss Manifold"></iframe>
+</section>
+
+<!-- ============================== ATLAS ============================== -->
+<section id="view-atlas" class="view">
+  <div class="workbench">
+    <aside class="rail" id="atlas-rail">
+      <div class="rail-block">
+        <div class="rail-title mono">Fields — combine freely</div>
+        <div class="rail-items" id="rail-fields"></div>
+      </div>
+      <div class="rail-block">
+        <div class="rail-title mono">Mosaics</div>
+        <div class="rail-items" id="rail-structure"></div>
+      </div>
+      <div class="rail-block">
+        <div class="rail-title mono">Components — isolate any subset</div>
+        <div id="comp-groups"></div>
+        <div class="rail-sub" id="points-controls" hidden>
+          <label class="mono">point size <input type="range" id="pt-size" min="0.5" max="4" step="0.5" value="1.2" /></label>
+        </div>
+      </div>
+      <div class="rail-block">
+        <div class="rail-title mono">The 32 shared axes</div>
+        <div class="rail-axes" id="rail-axes"></div>
+      </div>
+      <div class="rail-block">
+        <div class="rail-title mono">The 32 ICA components — 7B lens</div>
+        <div class="rail-axes" id="rail-ica"></div>
+      </div>
+      <div class="rail-block">
+        <div class="rail-title mono">Options</div>
+        <label class="rail-check mono"><input type="checkbox" id="atlas-bounds" /> community boundaries</label>
+      </div>
+    </aside>
+
+    <div class="stage">
+      <div class="plate" id="atlas-plate">
+        <canvas id="atlas-canvas"></canvas>
+        <div class="plate-corner tl"></div><div class="plate-corner tr"></div>
+        <div class="plate-corner bl"></div><div class="plate-corner br"></div>
+        <div class="plate-tag mono" id="atlas-plate-tag">Plate — </div>
+        <div class="plate-coords mono" id="atlas-coords"></div>
+        <aside class="trace-card" id="trace-card" hidden></aside>
+      </div>
+      <div class="legend-bar" id="atlas-legend"></div>
+      <div class="stage-detail" id="axis-detail"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== COMMUNITIES ============================== -->
+<section id="view-communities" class="view">
+  <div class="page-head">
+    <h2>The 116 communities</h2>
+    <p class="page-dek">Regions of the gradient found by Leiden on the raw-embedding similarity graph —
+    named by their dominant axes, characterized by two vision-language models, grounded against the official
+    typology. None survives the discreteness gate robustly: they are <em>cuts through the continuum</em>.</p>
+  </div>
+  <div class="controls-row">
+    <input type="search" id="comm-search" class="search" placeholder="Search name, id, typology…" />
+    <label class="sel mono">sort
+      <select id="comm-sort">
+        <option value="cluster_size">size</option>
+        <option value="overall_cluster_confidence">stability</option>
+        <option value="typology_purity">STL purity</option>
+        <option value="overall_candidate_signature_score">signature score</option>
+        <option value="cluster_id">id</option>
+      </select>
+    </label>
+    <label class="chk mono"><input type="checkbox" id="comm-photos" /> with photographs</label>
+    <span class="mono muted" id="comm-count"></span>
+  </div>
+  <div class="comm-layout">
+    <div class="comm-list" id="comm-list"></div>
+    <div class="comm-detail" id="comm-detail"></div>
+  </div>
+</section>
+
+<!-- ============================== EVIDENCE ============================== -->
+<section id="view-evidence" class="view">
+  <div class="page-head">
+    <h2>The evidence</h2>
+    <p class="page-dek">Every instrument was validated on known answers before being believed on real data;
+    every major correction is on the record.</p>
+  </div>
+  <div class="verdict-band" id="verdict-band"></div>
+  <div class="ev-grid">
+    <div class="panel span2">
+      <div class="panel-head"><h3>Direct instruments — full 7.2 M, three neighborhood scales</h3>
+      <span class="mono muted">clusterability battery · manifold null</span></div>
+      <div id="ev-instruments"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>The count of discrete signatures is a threshold artifact</h3>
+      <span class="mono muted">modal-separation gate sweep · native4096</span></div>
+      <div id="ev-sensitivity"></div>
+      <p class="fine">Communities passing the modal-separation gate as the responsibility threshold ρ sweeps.
+      There is no plateau — no natural count of discrete types. At the pre-registered operating point the
+      full gate passes 3 of 116.</p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Partition stability under perturbation</h3>
+      <span class="mono muted">size-weighted mean · reference config</span></div>
+      <div id="ev-stability"></div>
+      <p class="fine">Fraction of images keeping their community when the pipeline is re-run with a different
+      seed, neighborhood size, graph type, or resolution. Seed-stable, parameter-sensitive — the signature of
+      cuts through a gradient.</p>
+    </div>
+    <div class="panel span2">
+      <div class="panel-head"><h3>Across three backbones</h3>
+      <span class="mono muted">transcribed from FINAL_ANALYSIS.md §3</span></div>
+      <div id="ev-headline"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Against the official typology</h3>
+      <span class="mono muted">Swiss Landschaftstypologie · chance-aware</span></div>
+      <div id="ev-stl"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Provenance</h3><span class="mono muted">how the result earned trust</span></div>
+      <div id="ev-provenance"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PREDICT ============================== -->
+<section id="view-predict" class="view">
+  <div class="page-head">
+    <h2>Where does this look belong?</h2>
+    <p class="page-dek">The trained continuous field regresses any photograph to its most likely locations — the
+    mixture modes of p(location&nbsp;|&nbsp;image). Several modes are the honest answer on a continuum: a look that
+    exists in three valleys yields three candidates. Median modal error ~20&nbsp;km on the leak-free spatial split —
+    a coarse landscape field, not a geolocator.</p>
+  </div>
+  <div class="predict-grid">
+    <aside class="predict-side">
+      <div class="panel">
+        <div id="pred-status" class="status-chip mono">checking server…</div>
+        <label class="dropzone" id="pred-drop">
+          <input type="file" id="pred-file" accept="image/*" />
+          <div class="dz-inner">
+            <div class="dz-glyph" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 32 L18 22 L27 30 L34 24 L42 31" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="33" cy="17" r="3" fill="currentColor"/></svg></div>
+            <b>Drop a photograph</b><span class="mono">or click to choose · JPEG / PNG</span>
+          </div>
+        </label>
+        <div id="pred-preview" class="pred-preview" hidden><img id="pred-img" alt="uploaded preview" /><div class="mono muted" id="pred-meta"></div></div>
+        <div class="mono muted" id="pred-note"></div>
+      </div>
+      <div class="panel" id="pred-modes-panel" hidden>
+        <div class="panel-head"><h3>Most likely locations</h3><span class="mono muted" id="pred-modes-sub"></span></div>
+        <div id="pred-modes"></div>
+        <p class="fine">Marker size = mode weight; the shaded ring is that mode’s own ±1σ spread. The full density
+        surface returns once its rendering is properly tooled.</p>
+      </div>
+    </aside>
+    <div class="predict-main">
+      <div class="plate tall2" id="pred-plate">
+        <canvas id="pred-canvas"></canvas>
+        <div class="plate-tag mono">predicted location — mixture modes</div>
+        <div class="plate-corner tl"></div><div class="plate-corner tr"></div>
+        <div class="plate-corner bl"></div><div class="plate-corner br"></div>
+      </div>
+      <div class="legend-bar" id="pred-legend">
+        <span class="mono muted" id="pred-map-info">upload an image to predict its location</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== DOCS ============================== -->
+<section id="view-docs" class="view">
+  <div class="page-head">
+    <h2>What is the territorial structure of Switzerland's visual landscape?</h2>
+    <p class="page-dek">The question these documents answer, each at a different depth. Seven million street-level
+    views, three independent vision models, one finding: a single connected visual continuum. Written for the
+    general reader — start with the Summary, or read the full account.</p>
+  </div>
+  <div class="docs-layout">
+    <aside class="docs-rail">
+      <div class="rail-title mono">Documents</div>
+    <div class="doc-pick" id="doc-pick"></div>
+      <div class="rail-title mono" style="margin-top:18px">Contents</div>
+      <nav class="doc-toc mono" id="doc-toc"></nav>
+    </aside>
+    <article class="doc-body serif" id="doc-body"></article>
+  </div>
+</section>
+
+</main>
+
+<div class="foot mono" id="foot">
+  <span>DINOv3 ViT-7B/16 · raw native4096, zero DR · kNN 100 · SNN-Jaccard · Leiden res 1.0</span>
+  <span>EPSG:2056 → WGS84 · basemap © CARTO · imagery © Mapillary contributors</span>
+</div>
+
+<script src="https://unpkg.com/deck.gl@9.0.34/dist.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

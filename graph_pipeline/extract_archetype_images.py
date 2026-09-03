@@ -35,20 +35,39 @@ import pandas as pd
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE)
+import interp_common  # noqa: E402
 
-OUT7 = os.path.join(BASE, "outputs")
+# Generation-scoped cache (WSF B22): v1 and v2 gids collide NUMERICALLY with
+# DIFFERENT images (the 2026-06-08 wrong-images bug class, cross-generation) —
+# the jpg cache is keyed by bare gid + skip-existing, so the v2 cache MUST be a
+# fresh dir (outputs_v2_7b/archetype_images), never the v1 one.
+interp_common.require_anchor_variant("extract_archetype_images")
+OUT7 = interp_common.anchor_dir()
 CACHE = os.path.join(OUT7, "archetype_images")
+if interp_common.is_v2():
+    interp_common.assert_v2_write_dir(CACHE, "archetype_images cache")
 DRIVES = [
     "/media/jubooz/External_2/finished_shards",
-    "/media/jubooz/New Volume/shards",
-    "/media/jubooz/New Volume/landscape_signatures/baukultur_vpr/data/finished_shards",
+    "/media/jubooz/DISK_1/shards",
+    "/media/jubooz/DISK_1/landscape_signatures/baukultur_vpr/data/finished_shards",
     "/media/jubooz/External_1/Shards",
     "/media/jubooz/EXTERNAL_3",
+    "/media/jubooz/Data_1",
+    "/media/jubooz/Data_2/Shards",
 ]
-FRAMES = {"7b": os.path.join(OUT7, "manifest.parquet"),
-          "vith16plus": os.path.join(BASE, "outputs_vith16plus", "manifest.parquet"),
-          "vjepa2": os.path.join(BASE, "outputs_vjepa2", "manifest.parquet")}
+# v2 corrected/reshard/expansion tars live under the D12 crop root (never under
+# graph_pipeline/outputs/); probed IN ADDITION to the mounted drives.
+V2_TAR_ROOTS = [
+    "/home/jubooz/landscape_signatures/v2_data/corrected_crops",
+    "/home/jubooz/landscape_signatures/v2_data",
+]
+# frame -> manifest of that backbone, for THIS generation ("7b" = the anchor
+# frame label in archetype_samples.parquet across both generations)
+FRAMES = {("7b" if v == interp_common.anchor_variant() else v):
+          os.path.join(d, "manifest.parquet")
+          for v, d, _tag, _dim, _one in interp_common.variant_trio()}
 COORD_TOL_DEG = 1e-4   # ~11 m; lat/lon meta vs manifest
+ALLOWED_CROP_VERSIONS = {0, 2}   # D16: seq -> 0, reprojected -> 2; NEVER 1
 
 
 def log(m):
@@ -75,39 +94,82 @@ def gather_archetypes():
 def resolve(want):
     """{frame:set(gid)} -> DataFrame[gid, frame, tar, sample_key, image_type,
     lat, lon, image_id] using the AUTHORITATIVE manifest fields."""
+    import pyarrow.parquet as pq
     rows = []
-    cols = ["image_id", "embedding_file", "sample_key", "image_type", "lat", "lon"]
+    base_cols = ["image_id", "embedding_file", "sample_key", "image_type",
+                 "lat", "lon"]
     for fr, gids in want.items():
         if not gids:
             continue
         mp = FRAMES[fr]
         if not os.path.exists(mp):
             log(f"frame {fr}: manifest absent, skipped"); continue
+        names = set(pq.ParquetFile(mp).schema_arrow.names)
+        cols = list(base_cols)
+        has_uid = "image_uid" in names
+        if interp_common.is_v2() and not has_uid:
+            raise SystemExit(f"frame {fr}: v2 manifest {mp} lacks image_uid — "
+                             f"identity verification impossible; wrong/stale "
+                             f"manifest")
+        if has_uid:
+            cols.append("image_uid")
+        has_cv = "crop_version" in names
+        if has_cv:
+            cols.append("crop_version")
         man = pd.read_parquet(mp, columns=cols)
+        if has_cv:
+            bad = set(int(x) for x in
+                      man.crop_version.dropna().unique()) - ALLOWED_CROP_VERSIONS
+            if bad:
+                raise SystemExit(f"frame {fr}: crop_version values {sorted(bad)} "
+                                 f"outside the D16 contract {{0,2}} — a v1 "
+                                 f"(distorted) crop must never enter this cache")
         g = sorted(gids)
         sub = man.iloc[g]
-        for gid, iid, ef, sk, it, la, lo in zip(
-                g, sub.image_id, sub.embedding_file, sub.sample_key,
-                sub.image_type, sub.lat, sub.lon):
+        for i, gid in enumerate(g):
+            r = sub.iloc[i]
+            ef, sk, it = r.embedding_file, r.sample_key, r.image_type
             tar = (ef[:-3] + ".tar") if isinstance(ef, str) and ef.endswith(".pt") else None
-            rows.append({"gid": int(gid), "frame": fr, "image_id": iid,
+            rows.append({"gid": int(gid), "frame": fr, "image_id": r.image_id,
                          "tar": tar,
                          "sample_key": sk if isinstance(sk, str) else None,
                          "image_type": it if isinstance(it, str) else "img1",
-                         "lat": float(la) if pd.notna(la) else np.nan,
-                         "lon": float(lo) if pd.notna(lo) else np.nan})
+                         "image_uid": (str(r.image_uid) if has_uid
+                                       and pd.notna(r.image_uid) else None),
+                         "lat": float(r.lat) if pd.notna(r.lat) else np.nan,
+                         "lon": float(r.lon) if pd.notna(r.lon) else np.nan})
     return pd.DataFrame(rows)
 
 
 def index_drives():
     """{tar_basename: path} over all mounted drives (FULL name — no number-only
-    collisions across sources)."""
-    idx = {}
-    for d in DRIVES:
-        if not os.path.isdir(d):
+    collisions across sources). Beyond the known DRIVES list, every mount
+    under /media/jubooz is probed (drives get relabeled across swaps — the
+    2026-07 set is Data_1/Data_2, unknown to the original list), including
+    the usual Shards/shards/finished_shards subdirs."""
+    roots = list(DRIVES)
+    for base in sorted(glob.glob("/media/jubooz/*")):
+        if not os.path.isdir(base):
             continue
+        roots.append(base)
+        for sub in ("Shards", "shards", "finished_shards"):
+            roots.append(os.path.join(base, sub))
+    # v2 tar roots (D12 crop root) — one level of subdirs probed too
+    for vr in V2_TAR_ROOTS:
+        if os.path.isdir(vr):
+            roots.append(vr)
+            roots.extend(sorted(p for p in glob.glob(os.path.join(vr, "*"))
+                                if os.path.isdir(p)))
+    idx = {}
+    seen_roots = set()
+    for d in roots:
+        rd = os.path.realpath(d)
+        if rd in seen_roots or not os.path.isdir(d):
+            continue
+        seen_roots.add(rd)
         tars = glob.glob(os.path.join(d, "*.tar"))
-        log(f"mounted: {d} ({len(tars)} tars)")
+        if tars:
+            log(f"mounted: {d} ({len(tars)} tars)")
         for t in tars:
             idx[os.path.basename(t)] = t       # last wins (identical names dup across drives)
     return idx
@@ -141,7 +203,7 @@ def coverage(df, drive_idx):
 def extract(df, drive_idx):
     import tarfile
     os.makedirs(CACHE, exist_ok=True)
-    n_ok = n_skip = n_miss = n_nokey = n_badcoord = 0
+    n_ok = n_skip = n_miss = n_nokey = n_badcoord = n_uid_mismatch = 0
     for tar, grp in df.groupby("tar", dropna=False):
         rows = list(grp.itertuples())
         if not isinstance(tar, str):
@@ -168,15 +230,39 @@ def extract(df, drive_idx):
                     if not mem:
                         n_miss += 1; continue          # sample_key not in its tar
                     mj = mem.get("meta.json")
-                    if mj is not None and pd.notna(r.lat):
+                    want_uid = getattr(r, "image_uid", None)
+                    if mj is not None:
                         try:
                             meta = json.loads(tf.extractfile(mj).read())
-                            mla, mlo = meta.get("lat"), meta.get("lon")
-                            if mla is not None and (abs(mla - r.lat) > COORD_TOL_DEG
-                                                    or abs(mlo - r.lon) > COORD_TOL_DEG):
-                                n_badcoord += 1
+                            # B22 identity contract: under v2, the tar member's
+                            # image_uid MUST equal the manifest's — a mismatch
+                            # is the wrong image; never cache it. Coord tol is
+                            # the fallback when meta carries no uid.
+                            m_uid = meta.get("image_uid")
+                            if isinstance(want_uid, str) and m_uid is not None:
+                                if str(m_uid) != want_uid:
+                                    n_uid_mismatch += 1
+                                    continue
+                            elif interp_common.is_v2() and isinstance(want_uid, str):
+                                # v2 member lacks image_uid in meta -> coord check
+                                mla, mlo = meta.get("lat"), meta.get("lon")
+                                if (mla is None or pd.isna(r.lat)
+                                        or abs(mla - r.lat) > COORD_TOL_DEG
+                                        or abs(mlo - r.lon) > COORD_TOL_DEG):
+                                    n_uid_mismatch += 1
+                                    continue
+                            if pd.notna(r.lat):
+                                mla, mlo = meta.get("lat"), meta.get("lon")
+                                if mla is not None and (abs(mla - r.lat) > COORD_TOL_DEG
+                                                        or abs(mlo - r.lon) > COORD_TOL_DEG):
+                                    n_badcoord += 1
                         except Exception:
-                            pass
+                            if interp_common.is_v2():
+                                n_uid_mismatch += 1    # unverifiable under v2 = skip
+                                continue
+                    elif interp_common.is_v2():
+                        n_uid_mismatch += 1            # no meta.json = unverifiable
+                        continue
                     own = f"{r.image_type}.jpg"
                     other = f"{'img2' if r.image_type == 'img1' else 'img1'}.jpg"
                     wrote = False
@@ -196,11 +282,14 @@ def extract(df, drive_idx):
         except Exception as e:
             log(f"tar {tar} read error: {e}"); n_miss += len(pend)
         log(f"  {tar}: running ok={n_ok} skip={n_skip} miss={n_miss} "
-            f"nokey={n_nokey} coord_mismatch={n_badcoord}")
+            f"nokey={n_nokey} coord_mismatch={n_badcoord} "
+            f"uid_mismatch={n_uid_mismatch}")
     log(f"DONE: cached={n_ok}, skipped={n_skip}, unreachable/missing={n_miss}, "
-        f"null_key={n_nokey}, coord_mismatch={n_badcoord}")
+        f"null_key={n_nokey}, coord_mismatch={n_badcoord}, "
+        f"uid_mismatch/unverifiable={n_uid_mismatch}")
     return {"cached": n_ok, "skipped": n_skip, "miss": n_miss,
-            "nokey": n_nokey, "coord_mismatch": n_badcoord}
+            "nokey": n_nokey, "coord_mismatch": n_badcoord,
+            "uid_mismatch": n_uid_mismatch}
 
 
 def main():

@@ -78,14 +78,15 @@ def _stratified_sample(labels, coords, n_sample, min_per_cluster=50):
     return sampled_arr
 
 
-def _run_umap_for_sample(pca_data, sample_idx, umap_params, pca_dim):
-    """Run UMAP on a sample of PCA embeddings."""
+def _run_umap_for_sample(emb_data, sample_idx, umap_params, input_desc):
+    """Run UMAP on a sample of the active-tag embeddings (per-sample fp32 cast,
+    so the fp16 native memmap works without materializing the full matrix)."""
     import umap
 
-    data = pca_data[sample_idx].astype(np.float32).copy()
+    data = emb_data[sample_idx].astype(np.float32).copy()
     n = len(data)
 
-    logger.info(f"  UMAP: {n:,} points, {pca_dim}D → 2D")
+    logger.info(f"  UMAP: {n:,} points, {input_desc} → 2D")
     logger.info(f"    n_neighbors={umap_params['n_neighbors']}, "
                 f"min_dist={umap_params['min_dist']}")
     t0 = time.time()
@@ -118,15 +119,16 @@ def run():
 
     t0 = time.time()
 
-    pca_dim = config.get_selected_pca_dim()
-
-    # Load PCA data
-    logger.info(f"Loading PCA-{pca_dim} embeddings...")
-    pca_data = config.load_memmap(
-        config.pca_path(pca_dim),
-        config.pca_shape_path(pca_dim),
-        dtype='float32', mode='r'
-    )
+    # Embed the ACTIVE reduction tag (the same space the labels were computed
+    # on). The old hardcoded PCA input crashed on raw-only runs (no pca mmap
+    # exists) or — worse — silently embedded a DIFFERENT space than the Leiden
+    # labels coloring it (WSF_READINESS §2 core). load_reduced reads the dtype
+    # from the shape sidecar; _run_umap_for_sample casts per-sample to fp32
+    # (s08 pattern), so the fp16 native memmap is fine.
+    tag = config.active_reduction_tag()
+    logger.info(f"Loading {tag} embeddings...")
+    emb_data = config.load_reduced(tag, mode='r')
+    input_desc = f"{tag} ({emb_data.shape[1]}D)"
 
     # Load manifest
     manifest_df = pd.read_parquet(config.manifest_path())
@@ -160,8 +162,8 @@ def run():
         logger.info(f"  Sampled {len(sample_idx):,} indices")
 
         # Run UMAP
-        umap_2d = _run_umap_for_sample(pca_data, sample_idx, umap_params,
-                                         pca_dim)
+        umap_2d = _run_umap_for_sample(emb_data, sample_idx, umap_params,
+                                         input_desc)
 
         # Build output dataframe
         df = manifest_df.iloc[sample_idx][['image_id', 'norm_easting',

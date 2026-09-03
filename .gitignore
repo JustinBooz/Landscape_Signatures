@@ -1,10 +1,15 @@
 # Data & Large Files
 data/
+v2_data/
 geodata/
 training_data_7b/
+training_data_vith16plus/
+training_data_vjepa2/
 graph_pipeline/outputs/
+graph_pipeline/outputs_*/
 models/weights/
 samples/
+tools/vjepa2_repo/
 
 # Binaries & Memmaps
 *.mmap
@@ -23,3 +28,39 @@ __pycache__/
 # Virtual Environments
 venv/
 .env/
+
+# Secrets: .env holds API tokens (MAPILLARY_TOKEN etc). NEVER commit.
+# 2026-07-16: found untracked-but-unignored — the WS-C scraper tells operators to write the
+# Mapillary token here, which would have staged it for the next `git add .`.
+.env
+.env.*
+!.env.example
+# Flickr API key/secret (added 2026-07-19).
+Flickr_secret.md
+*_secret.md
+
+# stage-0 spatial pilot raw downloads (swissSURFACE3D / swissALTI3D / GLO-30)
+v2/spatial/pilot/data/
+v2/spatial/pilot/out/*.npy
+v2/spatial/pilot/out/*.mmap
+
+# 2026-09-03 consolidation: never stage data, checkpoints, embeddings, scratch
+training_data_*/
+bidirectional_model/checkpoints/
+v2/body.bin
+v2/spatial/embed/
+v2/spatial/pilot/out/*.npz
+scratch_verify/
+*.npz
+*.pt
+*.safetensors
+*.bin
+!tools/cloudflared-linux-amd64
+
+# vendored third-party model repos (each is its own git checkout)
+tools/ml_aim/
+tools/sonata/
+tools/Utonia/
+tools/Concerto/
+tools/vjepa2_repo/
+scripts/scratch/

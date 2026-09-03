@@ -35,18 +35,81 @@ Contents
 
 from __future__ import annotations
 
+import os
 import numpy as np
 
 
 def _as_categorical(labels):
-    """Return an array safe for np.unique/sorting. Object/mixed arrays (e.g. a
-    nuisance column with strings + float NaN) are coerced to unicode strings so
-    sorting never hits 'str < float'. Numeric/typed arrays pass through unchanged
-    (so integer STL labels stay integers and downstream int() casts still work)."""
+    """Return (codes, values) for a categorical array: integer codes ordered
+    exactly as ``np.unique`` would order them, plus the corresponding values.
+
+    Object/mixed arrays (e.g. a nuisance column with strings + float NaN) are
+    keyed by their string form so ordering never hits 'str < float' — the
+    original semantics. Numeric/typed arrays keep their own values (so integer
+    STL labels stay integers and downstream int() casts still work).
+
+    MEMORY (2026-08-25, v2-forced): the previous implementation returned
+    ``a.astype(str)``, which materializes a fixed-width unicode array —
+    n x maxlen x 4 bytes. At the v2 global scale (16,576,564 rows) that
+    overflows ("string too large to store inside array") and killed s11b's
+    global-entropy call. Factorizing to codes is O(n) in int64 and gives the
+    identical partition, so every statistic below is unchanged."""
+    import pandas as pd
     a = np.asarray(labels)
-    if a.dtype.kind == "O":
-        return a.astype(str)
-    return a
+    if a.dtype.kind != "O":
+        vals, codes = np.unique(a, return_inverse=True)
+        return codes, vals
+    codes, uniques = pd.factorize(a, use_na_sentinel=False)
+    key = np.asarray([str(u) for u in uniques])
+    order = np.argsort(key, kind="stable")
+    remap = np.empty(len(uniques), dtype=np.int64)
+    remap[order] = np.arange(len(uniques))
+    codes = remap[np.asarray(codes)]
+    return codes, key[order]
+
+
+# ---------------------------------------------------------------------------
+# Fragment floor — ONE definition for every step that derives K from labels
+# ---------------------------------------------------------------------------
+def cluster_min_size() -> int:
+    """The ONE fragment-floor setting: env CLUSTER_MIN_SIZE (0 = no floor)."""
+    return int(os.environ.get("CLUSTER_MIN_SIZE", "0"))
+
+
+def effective_partition(labels, min_size=None):
+    """Return (keep_mask, ids, inv, n_dropped) for the partition restricted to
+    communities with >= ``min_size`` members.
+
+    WHY THIS EXISTS (2026-08-29): v2's raw Leiden output has 194,577 labels of
+    which only ~324 carry real mass (>=100 rows, 98.8% of data); the rest is
+    fragmentation dust. Steps that take K = len(unique(labels)) then fit
+    194,577-centroid models — s09c and s08 each hit this and were patched
+    INDIVIDUALLY, and s07g then burned 68 h on a 194,577-cluster k-means
+    because the audit was never generalized. This is the single definition;
+    every K-deriving step calls it.
+
+    min_size defaults to env CLUSTER_MIN_SIZE (default 0 = legacy behavior,
+    so v1 runs stay byte-identical). Callers MUST report n_dropped.
+
+    CONTRACT (audit 2026-09-01): ``inv`` is COMPACT — it has ``keep.sum()``
+    entries, indexes ``ids`` for the KEPT rows only (``ids[inv] == labels[keep]``)
+    and is NOT full-length. Callers needing a full-length vector scatter it:
+    ``full = np.full(len(labels), -1); full[keep] = inv`` — and must then MASK
+    ``full >= 0`` before any bincount / np.add.at / fancy index (-1 silently
+    wraps to the last community). With min_size <= 1 it IS full-length.
+    """
+    labels = np.asarray(labels)
+    if min_size is None:
+        min_size = cluster_min_size()
+    ids, inv, counts = np.unique(labels, return_inverse=True,
+                                 return_counts=True)
+    if min_size <= 1:
+        return np.ones(len(labels), bool), ids, inv, 0
+    big = counts >= min_size
+    keep_ids = ids[big]
+    keep = np.isin(labels, keep_ids)
+    ids2, inv2 = np.unique(labels[keep], return_inverse=True)
+    return keep, ids2, inv2, int((~keep).sum())
 
 
 # ---------------------------------------------------------------------------
@@ -114,14 +177,20 @@ def pvalue_floor(n_null: int) -> float:
 
 
 def gpd_tail_pvalue(null: np.ndarray, observed: float, tail: str = "right",
-                    n_exceed: int = 250) -> float:
+                    n_exceed: int = 250, shape_floor: float | None = None) -> float:
     """Peaks-over-threshold (Generalized Pareto) tail p for extreme observations.
 
     When the empirical p hits its 1/(N+1) floor (the observed value beats every
     null draw), fitting a GPD to the null tail gives a smooth, sub-floor estimate
     instead of reporting the floor. Falls back to the empirical p if the tail fit
     is degenerate. ``n_exceed`` controls how many of the most-extreme null draws
-    define the tail.
+    define the tail. ``shape_floor`` (opt-in, default None = legacy behaviour)
+    clamps the fitted GPD shape from below: a negative shape declares a FINITE
+    tail endpoint and extrapolates to exactly 0 beyond it, which on a 500-draw
+    max-statistic null is anti-conservative (sae_match review 2026-09-01:
+    median 175x low at true p=1e-4, exact 0 in 28% of draws). With
+    ``shape_floor=0.0`` a negative fit is replaced by the exponential (shape 0)
+    MLE, ``scale = mean(exceedance)``.
     """
     from scipy import stats
 
@@ -140,6 +209,8 @@ def gpd_tail_pvalue(null: np.ndarray, observed: float, tail: str = "right",
         return emp
     try:
         shape, _loc, scale = stats.genpareto.fit(exceed, floc=0.0)
+        if shape_floor is not None and shape < shape_floor:
+            shape, scale = float(shape_floor), float(exceed.mean())
         tail_frac = exceed.size / n
         p = tail_frac * stats.genpareto.sf(obs - thresh, shape, loc=0.0, scale=scale)
         return float(min(max(p, 0.0), emp))
@@ -171,12 +242,13 @@ def categorical_enrichment(member_labels: np.ndarray,
     """
     from scipy import stats
 
-    labels = _as_categorical(member_labels)
-    n = labels.size
+    codes, values = _as_categorical(member_labels)
+    n = codes.size
     if n == 0:
         return {"dominant": None, "purity": 0.0, "expected_purity": 0.0,
                 "enrichment": 0.0, "log2_enrichment": float("-inf"), "binom_p": 1.0}
-    vals, counts = np.unique(labels, return_counts=True)
+    ucodes, counts = np.unique(codes, return_counts=True)
+    vals = values[ucodes]
     top = int(np.argmax(counts))
     dominant = vals[top]
     obs_count = int(counts[top])
@@ -210,18 +282,18 @@ def _maybe_int(x):
 
 def marginal_distribution(labels: np.ndarray) -> dict:
     """Global class -> probability map (the coverage marginal)."""
-    labels = _as_categorical(labels)
-    vals, counts = np.unique(labels, return_counts=True)
+    codes, values = _as_categorical(labels)
+    ucodes, counts = np.unique(codes, return_counts=True)
     total = counts.sum()
-    return {v: c / total for v, c in zip(vals, counts)}
+    return {v: c / total for v, c in zip(values[ucodes], counts)}
 
 
 def shannon_entropy_bits(labels: np.ndarray) -> float:
     """Shannon entropy (bits) of a categorical array."""
-    labels = _as_categorical(labels)
-    if labels.size == 0:
+    codes, _values = _as_categorical(labels)
+    if codes.size == 0:
         return 0.0
-    _, counts = np.unique(labels, return_counts=True)
+    _, counts = np.unique(codes, return_counts=True)
     p = counts / counts.sum()
     return float(-np.sum(p * np.log2(p)))
 
@@ -237,23 +309,57 @@ def normalized_entropy_gap(member_labels: np.ndarray,
 # ---------------------------------------------------------------------------
 # Per-cluster stability that penalizes splits AND merges (audit item 10)
 # ---------------------------------------------------------------------------
+# Above this many contingency CELLS (n_ref_clusters x n_other_clusters) the dense
+# bincount table is replaced by a sparse COO/CSR contingency. Singleton-heavy
+# labelings (HDBSCAN leaf noise->singletons, s07e missing-frame placeholders) can
+# carry MILLIONS of ids each — the dense table then costs ~8 bytes x ref x oth
+# (~37 GB per labeling at full v2 N, WSF_READINESS rigor major) while its nnz is
+# bounded by n points. 5e7 cells = ~400 MB dense, a safe crossover.
+SPARSE_CONTINGENCY_CELLS = 50_000_000
+
+
+def _pair_contingency(ref_inv, oth_inv, n_ref, n_oth):
+    """(rows, cols, counts) of the NONZERO contingency cells between two label
+    encodings — sparse-safe (never materializes n_ref x n_oth). Exact: identical
+    counts to the dense bincount table restricted to its nonzero cells."""
+    pair = ref_inv.astype(np.int64) * np.int64(n_oth) + oth_inv.astype(np.int64)
+    uniq, cnt = np.unique(pair, return_counts=True)
+    return (uniq // n_oth).astype(np.int64), (uniq % n_oth).astype(np.int64), \
+        cnt.astype(np.int64)
+
+
 def best_match_jaccard(ref_labels: np.ndarray, other_labels: np.ndarray) -> dict:
     """For each ref cluster, the best Jaccard against any cluster in ``other``.
 
     Jaccard is symmetric per pair, so this already penalizes merges (the union
     grows when the matched partner is much bigger) and splits (the intersection
     shrinks). Returned as {ref_cluster_id: best_jaccard}.
+
+    Sparse-safe: when the contingency exceeds ``SPARSE_CONTINGENCY_CELLS`` cells
+    (singleton-heavy labelings at full N), only the nonzero cells are visited —
+    a zero-intersection pair has Jaccard 0 and can never be the best match, so
+    the result is numerically identical to the dense path.
     """
     ref = np.asarray(ref_labels)
     oth = np.asarray(other_labels)
     ref_ids, ref_inv = np.unique(ref, return_inverse=True)
     oth_ids, oth_inv = np.unique(oth, return_inverse=True)
-    # contingency via bincount on a flattened pair index
-    n_oth = oth_ids.size
+    n_ref, n_oth = ref_ids.size, oth_ids.size
+    ref_sizes = np.bincount(ref_inv, minlength=n_ref).astype(np.int64)
+    oth_sizes = np.bincount(oth_inv, minlength=n_oth).astype(np.int64)
+
+    if n_ref * n_oth > SPARSE_CONTINGENCY_CELLS:
+        rows, cols, cnt = _pair_contingency(ref_inv, oth_inv, n_ref, n_oth)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            union = ref_sizes[rows] + oth_sizes[cols] - cnt
+            jac = np.where(union > 0, cnt / union, 0.0)
+        best = np.zeros(n_ref, dtype=np.float64)
+        np.maximum.at(best, rows, jac)
+        return {rid: float(best[i]) for i, rid in enumerate(ref_ids)}
+
+    # dense path (byte-identical to the pre-sparse implementation)
     pair = ref_inv.astype(np.int64) * n_oth + oth_inv
-    counts = np.bincount(pair, minlength=ref_ids.size * n_oth).reshape(ref_ids.size, n_oth)
-    ref_sizes = counts.sum(axis=1)
-    oth_sizes = counts.sum(axis=0)
+    counts = np.bincount(pair, minlength=n_ref * n_oth).reshape(n_ref, n_oth)
     out = {}
     for i, rid in enumerate(ref_ids):
         inter = counts[i]
@@ -274,16 +380,49 @@ def bidirectional_stability(ref_labels: np.ndarray, other_labels: np.ndarray) ->
     ``stability`` = forward_jaccard * (reverse maps back ? 1 : reverse_jaccard),
     so both fragmentation (low forward) and merging (reverse mismatch) reduce it.
     Returns {ref_id: {"forward": .., "reverse_consistent": bool, "stability": ..}}.
+
+    Sparse-safe like ``best_match_jaccard``: the forward/reverse argmaxes live on
+    the nonzero contingency cells (every ref cluster and every other cluster has
+    at least one member, hence at least one nonzero cell), so restricting to nnz
+    is exact.
     """
     ref = np.asarray(ref_labels)
     oth = np.asarray(other_labels)
     ref_ids, ref_inv = np.unique(ref, return_inverse=True)
     oth_ids, oth_inv = np.unique(oth, return_inverse=True)
-    n_oth = oth_ids.size
+    n_ref, n_oth = ref_ids.size, oth_ids.size
+    ref_sizes = np.bincount(ref_inv, minlength=n_ref).astype(np.int64)
+    oth_sizes = np.bincount(oth_inv, minlength=n_oth).astype(np.int64)
+
+    if n_ref * n_oth > SPARSE_CONTINGENCY_CELLS:
+        rows, cols, cnt = _pair_contingency(ref_inv, oth_inv, n_ref, n_oth)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            union = ref_sizes[rows] + oth_sizes[cols] - cnt
+            jvals = np.where(union > 0, cnt / union, 0.0)
+        # per-row / per-column argmax over the nnz cells: process ascending by
+        # jaccard so the LAST write per row/col is its maximum. Tie-breaking
+        # matches the dense np.argmax (LOWEST index wins): within equal jaccard
+        # the higher col/row is written first, so the lowest lands last.
+        order_f = np.lexsort((-cols, jvals))       # jvals asc, ties: cols desc
+        order_r = np.lexsort((-rows, jvals))       # jvals asc, ties: rows desc
+        fwd_best = np.zeros(n_ref); fwd_partner = np.zeros(n_ref, dtype=np.int64)
+        rev_best = np.zeros(n_oth); rev_partner = np.zeros(n_oth, dtype=np.int64)
+        fwd_best[rows[order_f]] = jvals[order_f]
+        fwd_partner[rows[order_f]] = cols[order_f]
+        rev_best[cols[order_r]] = jvals[order_r]
+        rev_partner[cols[order_r]] = rows[order_r]
+        out = {}
+        for i, rid in enumerate(ref_ids):
+            p = fwd_partner[i]
+            forward = float(fwd_best[i])
+            maps_back = bool(rev_partner[p] == i)
+            stability = forward if maps_back else forward * forward
+            out[rid] = {"forward": forward, "reverse_consistent": maps_back,
+                        "stability": stability}
+        return out
+
     counts = np.bincount(ref_inv.astype(np.int64) * n_oth + oth_inv,
-                         minlength=ref_ids.size * n_oth).reshape(ref_ids.size, n_oth)
-    ref_sizes = counts.sum(axis=1)
-    oth_sizes = counts.sum(axis=0)
+                         minlength=n_ref * n_oth).reshape(n_ref, n_oth)
     union = ref_sizes[:, None] + oth_sizes[None, :] - counts
     with np.errstate(divide="ignore", invalid="ignore"):
         jac = np.where(union > 0, counts / union, 0.0)
@@ -962,6 +1101,525 @@ def superlevel_mode_persistence(values: np.ndarray, indptr: np.ndarray,
     return pers
 
 
+# ---------------------------------------------------------------------------
+# Spatial-statistics extension (2026-06-09 pre-registration:
+# config/stats_extension_preregistration.yaml). Pure primitives consumed by
+# s21_equivalence_mde / s22_bootstrap_ci / s23_neff_audit / s24_permanova.
+# ---------------------------------------------------------------------------
+
+def morans_i(values: np.ndarray, nbr_idx: np.ndarray,
+             n_perm: int = 0, rng=None) -> dict:
+    """Moran's I under a row-standardised kNN spatial weight matrix.
+
+    values  : (n,) numeric field.
+    nbr_idx : (n, k) int — spatial neighbor row indices (self-matches are
+              harmless: they bias I toward +1 only if k is tiny; callers query
+              k+1 and drop column 0).
+    n_perm  : optional label permutations for an empirical one-sided p
+              (tests I > expected; E[I] = -1/(n-1) under exchangeability).
+
+    Returns dict(I, expected, p, n, k, neff_ar1) where
+    neff_ar1 = n*(1-I)/(1+I), the AR(1)/Cressie first-order effective sample
+    size (clipped to [1, n]). With W row-standardised (w_ij = 1/k), S0 = n and
+    I = (z^T Wz) / (z^T z) with z mean-centred.
+    """
+    v = np.asarray(values, dtype=np.float64)
+    n, k = nbr_idx.shape
+    z = v - v.mean()
+    denom = float((z * z).sum())
+    if denom <= 0:
+        return {"I": 0.0, "expected": -1.0 / (n - 1), "p": 1.0,
+                "n": int(n), "k": int(k), "neff_ar1": float(n)}
+
+    def _I(zv):
+        wz = zv[nbr_idx].mean(axis=1)          # row-standardised W @ z
+        return float((zv * wz).sum() / (zv * zv).sum())
+
+    obs = _I(z)
+    p = float("nan")
+    if n_perm > 0:
+        rng = np.random.default_rng(rng)
+        null = np.empty(n_perm)
+        zp = z.copy()
+        for it in range(n_perm):
+            rng.shuffle(zp)
+            null[it] = _I(zp)
+        p = empirical_pvalue(null, obs, tail="right")
+    I_cl = min(max(obs, -0.999999), 0.999999)
+    neff = float(np.clip(n * (1.0 - I_cl) / (1.0 + I_cl), 1.0, n))
+    return {"I": float(obs), "expected": -1.0 / (n - 1), "p": p,
+            "n": int(n), "k": int(k), "neff_ar1": neff}
+
+
+def empirical_variogram(coords: np.ndarray, values: np.ndarray,
+                        n_pairs: int = 2_000_000, n_lags: int = 40,
+                        min_m: float = 50.0, max_m: float = 100_000.0,
+                        sill_fraction: float = 0.95, rng=None) -> dict:
+    """Subsampled-pair empirical semivariogram + range estimate. No N x N.
+
+    gamma(h) = 0.5 * mean (z_i - z_j)^2 over pairs binned by distance.
+    sill = Var(z); range = first lag center whose MONOTONE-smoothed gamma
+    (np.maximum.accumulate) reaches sill_fraction * sill. Returns dict with
+    lags (centers), gamma, counts, sill, range_m (NaN if never reached).
+    """
+    rng = np.random.default_rng(rng)
+    c = np.asarray(coords, dtype=np.float64)
+    v = np.asarray(values, dtype=np.float64)
+    n = len(v)
+    i = rng.integers(0, n, size=n_pairs)
+    j = rng.integers(0, n, size=n_pairs)
+    keep = i != j
+    i, j = i[keep], j[keep]
+    d = np.hypot(c[i, 0] - c[j, 0], c[i, 1] - c[j, 1])
+    sq = 0.5 * (v[i] - v[j]) ** 2
+    edges = np.geomspace(min_m, max_m, n_lags + 1)
+    which = np.digitize(d, edges) - 1
+    ok = (which >= 0) & (which < n_lags)
+    which, sq = which[ok], sq[ok]
+    counts = np.bincount(which, minlength=n_lags)
+    sums = np.bincount(which, weights=sq, minlength=n_lags)
+    with np.errstate(invalid="ignore"):
+        gamma = np.where(counts > 0, sums / np.maximum(counts, 1), np.nan)
+    centers = np.sqrt(edges[:-1] * edges[1:])
+    sill = float(v.var())
+    valid = ~np.isnan(gamma)
+    rng_m = float("nan")
+    if valid.any() and sill > 0:
+        g = gamma.copy()
+        g[~valid] = -np.inf
+        g_mono = np.maximum.accumulate(g)
+        hit = np.where(g_mono >= sill_fraction * sill)[0]
+        if hit.size:
+            rng_m = float(centers[hit[0]])
+    return {"lags_m": centers.tolist(), "gamma": [None if np.isnan(x) else float(x) for x in gamma],
+            "counts": counts.tolist(), "sill": sill, "range_m": rng_m,
+            "sill_fraction": sill_fraction}
+
+
+def neff_blocks(coords: np.ndarray, block_m: float) -> int:
+    """Effective n as the number of OCCUPIED block_m-sized LV95 grid cells.
+
+    The block-counting complement to the AR(1) definition: if observations
+    inside one variogram range are ~one observation, n_eff is the number of
+    range-sized cells that contain data.
+    """
+    if not np.isfinite(block_m) or block_m <= 0:
+        return int(len(coords))
+    cx = np.floor(coords[:, 0] / block_m).astype(np.int64)
+    cy = np.floor(coords[:, 1] / block_m).astype(np.int64)
+    return int(np.unique(cx * 1_000_003 + cy).size)
+
+
+def block_bootstrap_cells(cell_ids: np.ndarray, n_boot: int, rng=None):
+    """Yield n_boot row-index arrays from a CELL-level bootstrap.
+
+    cell_ids : (n,) int — the spatial block of each row (e.g. 10 km LV95 cell).
+    Each replicate draws the m unique cells with replacement and concatenates
+    their member-row indices. This respects within-cell spatial autocorrelation
+    (rows of one cell move together); image-level bootstrap is registered as
+    invalid for this corpus (street-sequence autocorrelation).
+    """
+    rng = np.random.default_rng(rng)
+    cells = np.asarray(cell_ids)
+    order = np.argsort(cells, kind="stable")
+    sorted_cells = cells[order]
+    uniq, starts = np.unique(sorted_cells, return_index=True)
+    bounds = np.append(starts, len(sorted_cells))
+    members = [order[bounds[i]:bounds[i + 1]] for i in range(len(uniq))]
+    m = len(uniq)
+    for _ in range(n_boot):
+        draw = rng.integers(0, m, size=m)
+        yield np.concatenate([members[d] for d in draw])
+
+
+def percentile_ci(samples, alpha: float = 0.05) -> dict:
+    """Percentile bootstrap CI dict(lo, hi, median, n) at level 1-alpha."""
+    s = np.asarray([x for x in samples if np.isfinite(x)], dtype=np.float64)
+    if s.size == 0:
+        return {"lo": None, "hi": None, "median": None, "n": 0}
+    return {"lo": float(np.percentile(s, 100 * alpha / 2)),
+            "hi": float(np.percentile(s, 100 * (1 - alpha / 2))),
+            "median": float(np.median(s)), "n": int(s.size)}
+
+
+def permanova(d2: np.ndarray, labels: np.ndarray, n_perm: int = 999,
+              strata: np.ndarray = None, rng=None) -> dict:
+    """One-way PERMANOVA (Anderson 2001) on a PRE-COMPUTED squared-distance
+    matrix. Caller is responsible for the no-N x N rule (build d2 only on a
+    registered sample; n ~ 8000 -> 256 MB float32).
+
+    d2     : (n, n) squared distances (float32 ok), zero diagonal.
+    labels : (n,) categorical factor.
+    strata : optional (n,) categorical — permutations happen WITHIN strata
+             (restricted permutation, the confound control).
+
+    SS_total = sum_{i<j} d2 / n ;  SS_within = sum_g (sum_{i<j in g} d2) / n_g.
+    pseudo-F = (SS_b/(a-1)) / (SS_w/(n-a)); R2 = SS_b / SS_total; p empirical
+    (+1 flooring via empirical_pvalue). Group sums use the cheaper of two exact
+    paths: per-group block gathers (many small groups) or a one-hot matmul
+    (few large groups).
+    """
+    rng = np.random.default_rng(rng)
+    n = d2.shape[0]
+    uniq, codes = np.unique(np.asarray(labels), return_inverse=True)
+    a = len(uniq)
+    if a < 2 or a >= n:
+        return {"F": None, "R2": None, "p": None, "a": int(a), "n": int(n),
+                "note": "degenerate factor"}
+    ss_total = float(d2.sum()) / (2.0 * n)
+    d2f = np.ascontiguousarray(d2, dtype=np.float32)
+
+    use_matmul = a <= max(8, int(np.sqrt(n) / 8))
+
+    def _ss_within(cd):
+        if use_matmul:
+            M = np.zeros((n, a), dtype=np.float32)
+            M[np.arange(n), cd] = 1.0
+            t = d2f @ M                                   # (n, a)
+            s_g = np.einsum("na,na->a", M, t)             # 1_g^T d2 1_g
+            n_g = M.sum(axis=0)
+            return float((s_g / (2.0 * np.maximum(n_g, 1))).sum())
+        tot = 0.0
+        for g in range(a):
+            ix = np.where(cd == g)[0]
+            if ix.size < 2:
+                continue
+            tot += float(d2f[np.ix_(ix, ix)].sum()) / (2.0 * ix.size)
+        return tot
+
+    def _F(cd):
+        ssw = _ss_within(cd)
+        ssb = ss_total - ssw
+        return (ssb / (a - 1)) / max(ssw / (n - a), 1e-30), ssb / max(ss_total, 1e-30)
+
+    F_obs, r2 = _F(codes)
+
+    # restricted permutation machinery
+    if strata is not None:
+        s_codes = np.unique(np.asarray(strata), return_inverse=True)[1]
+        groups = [np.where(s_codes == s)[0] for s in np.unique(s_codes)]
+
+    null = np.empty(n_perm)
+    perm = codes.copy()
+    for it in range(n_perm):
+        if strata is None:
+            rng.shuffle(perm)
+        else:
+            perm = codes.copy()
+            for ix in groups:
+                perm[ix] = codes[ix][rng.permutation(ix.size)]
+        null[it], _ = _F(perm)
+    p = empirical_pvalue(null, F_obs, tail="right")
+    return {"F": float(F_obs), "R2": float(r2), "p": float(p),
+            "a": int(a), "n": int(n), "n_perm": int(n_perm),
+            "restricted": strata is not None,
+            "method": "matmul" if use_matmul else "block_sums"}
+
+
+def detection_bracket(separations, detected) -> dict:
+    """MDE bracket from a registered sweep: [largest separation MISSED,
+    smallest separation DETECTED]. Monotonicity violations (a miss above a
+    detection) are flagged, never hidden.
+
+    separations : increasing-difficulty axis is NOT assumed — pass the raw
+                  separation values; bracket logic sorts ascending.
+    detected    : parallel bools.
+    """
+    s = np.asarray(separations, dtype=np.float64)
+    det = np.asarray(detected, dtype=bool)
+    order = np.argsort(s)
+    s, det = s[order], det[order]
+    det_s = s[det]
+    miss_s = s[~det]
+    lo = float(miss_s.max()) if miss_s.size else None     # hardest miss
+    hi = float(det_s.min()) if det_s.size else None       # easiest detection
+    monotone = True
+    if det_s.size and miss_s.size:
+        monotone = bool(det_s.min() >= miss_s.max())      # all misses below all hits
+    return {"missed_max_separation": lo, "detected_min_separation": hi,
+            "bracket": [lo, hi], "monotone": monotone,
+            "n_detected": int(det.sum()), "n_missed": int((~det).sum())}
+
+
+# ---------------------------------------------------------------------------
+# Extra intrinsic-dimension estimators (s07m cross-check) — bias-robust panel
+# ---------------------------------------------------------------------------
+# Levina-Bickel and TwoNN (above) are neighbor-MLE estimators with a documented
+# DOWNWARD bias at high true-ID (TwoNN additionally runs HOT on curved supports)
+# — both regime-dependent, both ultimately bounded by the Eckmann-Ruelle
+# sample-size ceiling ~2*log10(n). The three estimators below are from DIFFERENT
+# families, so their agreement (or the shape of their disagreement) is the
+# signal: fisher_separability (linear separability / concentration of measure),
+# ph_dimension (topological MST-persistence scaling), danco (norm + ANGLE
+# concentration calibrated against matched-n synthetic references — the
+# calibration is what inverts the high-ID MLE bias).
+
+def eckmann_ruelle_ceiling(n: int) -> float:
+    """Heuristic ceiling on the ID reliably resolvable from n points,
+    ~2*log10(n) (Eckmann-Ruelle). Estimates at/above this are sample-limited,
+    not geometry — report 'unresolved', never quote a point value there."""
+    return float(2.0 * np.log10(max(int(n), 2)))
+
+
+def _conditioned_sphere(X, rel_sv=1e-2):
+    """Center, SVD-whiten onto non-degenerate directions, L2-normalize rows.
+    Returns (Y, r): unit-norm rows in r whitened coords; r = #singular values
+    above rel_sv*smax (numerical conditioning only, NOT a variance cut)."""
+    Xc = np.asarray(X, np.float64)
+    Xc = Xc - Xc.mean(0)
+    m = Xc.shape[0]
+    U, S, _ = np.linalg.svd(Xc, full_matrices=False)
+    if S.size == 0 or S[0] <= 0:
+        return np.zeros((m, 1)), 0
+    r = int((S > rel_sv * S[0]).sum())
+    if r < 1:
+        return np.zeros((m, 1)), 0
+    Y = U[:, :r] * np.sqrt(m)
+    nrm = np.linalg.norm(Y, axis=1, keepdims=True)
+    nrm[nrm == 0] = 1.0
+    return Y / nrm, r
+
+
+def _invert_separability(frac, alpha, betainc, d_hi=2000.0):
+    """Solve 0.5*I_{1-alpha^2}((d-1)/2, 1/2) = frac for d (P decreasing in d)."""
+    if frac <= 0:
+        return None                          # fully separable -> ID above ceiling
+    x = 1.0 - alpha * alpha
+    P = lambda d: 0.5 * betainc((d - 1.0) / 2.0, 0.5, x)
+    if P(1.0) <= frac:
+        return 1.0
+    if P(d_hi) >= frac:
+        return None
+    lo, hi = 1.0, d_hi
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if P(mid) > frac:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
+def fisher_separability(X, alphas=None, n_sample=2000, n_repeats=5,
+                        rel_sv=1e-2, rng=None) -> dict:
+    """Fisher-separability intrinsic dimension (Albergante/Gorban 2019).
+
+    After whitening to a conditioned unit sphere, the probability a random pair
+    has inner product >= alpha is, for uniform S^{d-1},
+        P(alpha,d) = 0.5 * I_{1-alpha^2}((d-1)/2, 1/2)  (regularized inc. beta).
+    Invert the EMPIRICAL mean inseparability fraction per alpha -> d(alpha),
+    report the median over the alpha grid. Exploits concentration of measure,
+    not local neighbour counts, so it does NOT share the Levina-Bickel downward
+    bias at high d. No N x N: Gram on <= n_sample points.
+    """
+    from scipy.special import betainc
+    rng = np.random.default_rng(rng)
+    X = np.asarray(X, np.float64)
+    n = len(X)
+    if alphas is None:
+        alphas = [0.7, 0.75, 0.8, 0.85, 0.9]
+    reps, last_pa, last_r = [], {}, 0
+    for _ in range(n_repeats):
+        idx = rng.choice(n, min(n_sample, n), replace=False)
+        Y, r = _conditioned_sphere(X[idx], rel_sv)
+        if r < 1:
+            continue
+        G = Y @ Y.T
+        np.fill_diagonal(G, -np.inf)
+        m = G.shape[0]
+        pa = {}
+        for a in alphas:
+            frac = float((G >= a).sum()) / (m * (m - 1))
+            pa[float(a)] = _invert_separability(frac, a, betainc)
+        vals = [v for v in pa.values() if v is not None and np.isfinite(v)]
+        if vals:
+            reps.append(float(np.median(vals)))
+            last_pa, last_r = pa, r
+    if not reps:
+        return {"d": None, "n_sample": int(min(n_sample, n)), "note": "degenerate"}
+    return {"d": float(np.median(reps)), "d_reps": reps, "per_alpha": last_pa,
+            "whitened_dim_r": int(last_r), "n_sample": int(min(n_sample, n)),
+            "n_repeats": len(reps), "alphas": [float(a) for a in alphas]}
+
+
+def ph_dimension(X, sizes=None, alpha=1.0, n_repeats=5, max_size=2000,
+                 rng=None) -> dict:
+    """Persistent-homology (PH0 / magnitude) dimension (Birdal et al. 2021).
+
+    The total weight E = sum(edge^alpha) of the euclidean MST of m sampled points
+    scales as E ~ m^((d-alpha)/d). Fit slope s of log E vs log m -> d =
+    alpha/(1-s). Topological-scaling family; does not share the neighbour-MLE
+    bias. No N x N: MST on <= max_size points per draw.
+    """
+    from scipy.spatial.distance import pdist, squareform
+    from scipy.sparse.csgraph import minimum_spanning_tree
+    rng = np.random.default_rng(rng)
+    X = np.asarray(X, np.float64)
+    n = len(X)
+    hi = min(max_size, n)
+    if sizes is None:
+        sizes = [s for s in [50, 100, 200, 400, 800, 1600] if s <= hi]
+        if hi >= 50 and hi not in sizes:
+            sizes.append(hi)
+        sizes = sorted(set(sizes))
+    logm, logE, per_size = [], [], {}
+    for m in sizes:
+        Es = []
+        for _ in range(n_repeats):
+            idx = rng.choice(n, m, replace=False)
+            D = squareform(pdist(X[idx]))
+            e = minimum_spanning_tree(D).toarray()
+            e = e[e > 0]
+            if e.size:
+                Es.append(float(np.sum(e ** alpha)))
+        if Es:
+            per_size[int(m)] = float(np.mean(Es))
+            logm.append(np.log(m)); logE.append(np.log(per_size[int(m)]))
+    if len(logm) < 3:
+        return {"d": None, "note": "too few sizes", "per_size": per_size}
+    A = np.vstack([np.asarray(logm), np.ones(len(logm))]).T
+    slope, intercept = np.linalg.lstsq(A, np.asarray(logE), rcond=None)[0]
+    pred = A @ np.array([slope, intercept])
+    ss_res = float(np.sum((np.asarray(logE) - pred) ** 2))
+    ss_tot = float(np.sum((np.asarray(logE) - np.mean(logE)) ** 2))
+    d = alpha / (1.0 - slope) if slope < 1.0 else None
+    return {"d": (float(d) if d and d > 0 else None), "slope": float(slope),
+            "alpha": float(alpha), "fit_r2": float(1.0 - ss_res / max(ss_tot, 1e-12)),
+            "per_size": per_size, "sizes": list(per_size.keys()),
+            "n_repeats": int(n_repeats)}
+
+
+def _norm_mle_id(ratios, d_max=200.0):
+    """MLE of d from r=(1st NN dist)/(k-th NN dist), pdf
+    g(r;d,k) = (k-1) d r^{d-1} (1-r^d)^{k-2}; the d-MLE is k-free in the leading
+    constant, so only the r^{d-1}(1-r^d) terms enter."""
+    from scipy.optimize import minimize_scalar
+    r = np.clip(np.asarray(ratios, np.float64), 1e-9, 1 - 1e-9)
+    lr = np.log(r)
+
+    def nll(d):
+        return -float(np.sum(np.log(d) + (d - 1.0) * lr
+                             + np.log1p(-r ** d)))     # (k-2) folds into scale; shape only
+    res = minimize_scalar(nll, bounds=(0.5, d_max), method="bounded")
+    return float(res.x)
+
+
+def _kl_vonmises(mu1, k1, mu2, k2):
+    from scipy.special import i0e, i1e
+    A1 = float(i1e(k1) / i0e(k1)) if k1 > 0 else 0.0
+    log_i0 = lambda k: float(np.log(i0e(k)) + k)
+    return A1 * (k1 - k2 * np.cos(mu1 - mu2)) + (log_i0(k2) - log_i0(k1))
+
+
+def _vonmises_fit(theta):
+    c, s = float(np.mean(np.cos(theta))), float(np.mean(np.sin(theta)))
+    R = min(np.hypot(c, s), 1 - 1e-9)
+    mu = np.arctan2(s, c)
+    kappa = R * (2.0 - R * R) / (1.0 - R * R)         # Banerjee approx
+    return float(mu), float(max(kappa, 1e-6))
+
+
+def _knn_bruteforce(P, k, chunk=4096):
+    """Exact euclidean k-NN (self excluded) via chunked BLAS Gram. Used instead
+    of cKDTree because kd-trees degenerate to brute force AND lose accuracy in
+    high ambient D (4096) — the matmul path is faster there and lets DANCo scale
+    to larger n. Returns (dist (m,k), idx (m,k))."""
+    P = np.ascontiguousarray(P, np.float64)
+    m = len(P)
+    sq = np.einsum("ij,ij->i", P, P)
+    dist = np.empty((m, k)); idx = np.empty((m, k), np.int64)
+    for s in range(0, m, chunk):
+        e = min(s + chunk, m)
+        d2 = sq[s:e, None] - 2.0 * (P[s:e] @ P.T) + sq[None, :]
+        d2[np.arange(e - s), np.arange(s, e)] = np.inf        # exclude self
+        part = np.argpartition(d2, k, axis=1)[:, :k]
+        rows = np.arange(e - s)[:, None]
+        pd = d2[rows, part]
+        order = np.argsort(pd, axis=1)
+        idx[s:e] = part[rows, order]
+        dist[s:e] = np.sqrt(np.maximum(pd[rows, order], 0.0))
+    return dist, idx
+
+
+def _danco_stats(P, k, n_pairs, rng):
+    """(d_norm_mle, mu, kappa) for a point cloud P via k-NN norm ratios + angles
+    between neighbour-direction vectors."""
+    P = np.asarray(P, np.float64)
+    m = len(P)
+    dist, nbr = _knn_bruteforce(P, k)                 # exact, high-D-correct
+    ratios = dist[:, 0] / np.maximum(dist[:, -1], 1e-12)
+    d_norm = _norm_mle_id(ratios)
+    # angles between neighbour directions (cap total pairs)
+    pairs = min(n_pairs, m * (k * (k - 1) // 2))
+    per_pt = max(1, pairs // m)
+    thetas = []
+    for i in range(m):
+        V = P[nbr[i]] - P[i]
+        V /= np.maximum(np.linalg.norm(V, axis=1, keepdims=True), 1e-12)
+        a = rng.integers(0, k, size=per_pt)
+        b = rng.integers(0, k, size=per_pt)
+        ok = a != b
+        if not np.any(ok):
+            continue
+        cos = np.clip(np.sum(V[a[ok]] * V[b[ok]], axis=1), -1, 1)
+        thetas.append(np.arccos(cos))
+    theta = np.concatenate(thetas) if thetas else np.array([np.pi / 2])
+    mu, kappa = _vonmises_fit(theta)
+    return d_norm, mu, kappa
+
+
+def _danco_reference(d, k, n_ref, n_pairs, rng):
+    """Stats for n_ref points uniform in the d-ball (matched n,k -> same finite-n
+    bias as the data, which is what calibrates the estimate)."""
+    g = rng.standard_normal((n_ref, d))
+    g /= np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-12)
+    radius = rng.random(n_ref) ** (1.0 / d)
+    return _danco_stats(g * radius[:, None], k, n_pairs, rng)
+
+
+def danco(X, k=10, d_max=None, n_sample=2000, n_ref=1500, n_pairs=40000,
+          w_angle=1.0, return_curve=False, rng=None) -> dict:
+    """DANCo intrinsic dimension (Ceruti et al. 2014): combine nearest-neighbour
+    NORM concentration and pairwise ANGLE concentration, then calibrate against
+    matched-n synthetic d-ball references. Because the references carry the SAME
+    finite-n bias as the data, matching the real (d_norm, kappa) to the reference
+    curves INVERTS the high-d underestimation that LB/TwoNN suffer. d_norm_biased
+    is reported alongside so the correction is auditable. No N x N.
+    """
+    rng = np.random.default_rng(rng)
+    X = np.asarray(X, np.float64)
+    n = len(X)
+    idx = rng.choice(n, min(n_sample, n), replace=False)
+    d_norm, mu_r, kap_r = _danco_stats(X[idx], k, n_pairs, rng)
+    if d_max is None:
+        d_max = int(min(X.shape[1], max(8, 4 * d_norm), 100))
+    grid = list(range(1, d_max + 1))
+    refs, best, best_obj = {}, None, np.inf
+    for d in grid:
+        dn, mu, kap = _danco_reference(d, k, n_ref, n_pairs, rng)
+        kl = _kl_vonmises(mu_r, kap_r, mu, kap)
+        obj = ((d_norm - dn) / max(1.0, dn)) ** 2 + w_angle * max(kl, 0.0)
+        refs[d] = {"d_norm_ref": dn, "kappa_ref": kap, "kl_angle": float(kl),
+                   "obj": float(obj)}
+        if obj < best_obj:
+            best_obj, best = obj, d
+    # identifiability: range of d whose objective is within 10% of the curve's
+    # span above the minimum — narrow = d sharply pinned, wide = unresolved
+    gobj = np.array([refs[d]["obj"] for d in grid], float)
+    margin = best_obj + 0.10 * (float(gobj.max()) - best_obj)
+    within = [grid[i] for i in range(len(grid)) if gobj[i] <= margin]
+    out = {"d": (float(best) if best else None),
+           "d_norm_biased": float(d_norm), "kappa_real": float(kap_r),
+           "d_identifiable_range": ([int(min(within)), int(max(within))]
+                                    if within else None),
+           "k": int(k), "d_max": int(d_max), "n_sample": int(len(idx)),
+           "objective_at_best": float(best_obj)}
+    if return_curve:
+        out["obj_curve"] = {int(d): float(refs[d]["obj"]) for d in grid}
+        out["d_norm_ref_curve"] = {int(d): float(refs[d]["d_norm_ref"]) for d in grid}
+    return out
+
+
 __all__ = [
     "benjamini_hochberg", "bh_reject",
     "empirical_pvalue", "pvalue_floor", "gpd_tail_pvalue",
@@ -979,4 +1637,8 @@ __all__ = [
     "h0_barcode_from_mst", "gap_statistic",
     "density_rank_thinning", "paired_gap_statistic",
     "induced_knn_subgraph", "superlevel_mode_persistence",
+    "morans_i", "empirical_variogram", "neff_blocks",
+    "block_bootstrap_cells", "percentile_ci", "permanova",
+    "detection_bracket",
+    "eckmann_ruelle_ceiling", "fisher_separability", "ph_dimension", "danco",
 ]

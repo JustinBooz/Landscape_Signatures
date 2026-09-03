@@ -1,0 +1,56 @@
+{
+ "alti05": {
+  "x0": 2558000,
+  "y_top": 1144000,
+  "res": 0.5,
+  "n": 6000,
+  "tiles_used": 9,
+  "tiles_found": 9,
+  "nan_frac": 0.0
+ },
+ "dsm05": {
+  "x0": 2556000,
+  "y_top": 1146000,
+  "res": 0.5,
+  "n": 14000,
+  "tiles_used": 49,
+  "tiles_found": 49,
+  "nan_frac": 0.0
+ },
+ "alti2": {
+  "x0": 2542000,
+  "y_top": 1160000,
+  "res": 2.0,
+  "n": 17500,
+  "tiles_used": 1110,
+  "tiles_found": 1110,
+  "nan_frac": 0.09911516734693877
+ },
+ "glo30": {
+  "x0": 2309500,
+  "y_top": 1392500,
+  "res": 30,
+  "n": 16666,
+  "tiles_found": 40,
+  "nan_frac": 0.0,
+  "vertical_datum": "EGM2008 (as delivered; no shift applied \u2014 offset measured below)"
+ },
+ "datum_offset_glo30_minus_alti2_m": {
+  "n": 180189,
+  "mean": 4.889967918395996,
+  "median": 1.295562744140625,
+  "std": 10.81657886505127,
+  "p05": -4.2956787109375005,
+  "p95": 26.072479248046875
+ },
+ "dsm05_minus_alti2_m": {
+  "n": 200000,
+  "mean": 6.788084983825684,
+  "median": 0.025421142578125,
+  "p90": 26.448150634765632,
+  "p99": 36.28326660156256,
+  "frac_gt_2m": 0.35734
+ },
+ "built": "2026-08-26 11:15:54",
+ "seconds": 67.7
+}

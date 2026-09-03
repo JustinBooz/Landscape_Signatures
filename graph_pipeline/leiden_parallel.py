@@ -106,27 +106,32 @@ except ImportError:  # pragma: no cover - numba is present in the pipeline env
 
 
 if numba is not None:
+    # thr semantics (identical to the COO-path pruning): thr <= 0 -> keep every
+    # stored nonzero; thr > 0 -> keep only weights >= thr (mirrors
+    # `coo.data >= config.PRUNE_JACCARD_MIN`).
     @numba.njit
-    def _count_upper_nonzero(indptr, indices, data, counts):
+    def _count_upper_nonzero(indptr, indices, data, counts, thr):
         n = len(indptr) - 1
         for i in range(n):
             c = 0
             for p in range(indptr[i], indptr[i + 1]):
-                if indices[p] > i and data[p] != 0:
+                v = data[p]
+                if indices[p] > i and v != 0 and (thr <= 0.0 or v >= thr):
                     c += 1
             counts[i] = c
 
     @numba.njit(parallel=True)
-    def _fill_upper_edges(indptr, indices, data, offsets, edges, weights):
+    def _fill_upper_edges(indptr, indices, data, offsets, edges, weights, thr):
         n = len(indptr) - 1
         for i in numba.prange(n):
             out = offsets[i]
             for p in range(indptr[i], indptr[i + 1]):
                 j = indices[p]
-                if j > i and data[p] != 0:
+                v = data[p]
+                if j > i and v != 0 and (thr <= 0.0 or v >= thr):
                     edges[out, 0] = i
                     edges[out, 1] = j
-                    weights[out] = data[p]
+                    weights[out] = v
                     out += 1
 
 
@@ -139,9 +144,14 @@ def _run_one_leiden(res, seed, graph_path, tag, k, graph_type, n_iterations=-1):
 def _large_csr_to_igraph_upper(mat):
     """Build an igraph graph from only the nonzero upper triangle of a huge CSR.
 
-    This avoids scipy COO conversion on the full symmetric matrix. For the
-    k=200 SNN graph, the full CSR has >2.2B stored entries, but the undirected
-    graph needs only the upper-triangle half.
+    This avoids scipy COO conversion on the full symmetric matrix (the COO path
+    duplicates row+col+data — for the k=200 SNN graph with >2.2B stored entries
+    that is the CPU-path peak; the upper-triangle fill halves it). Applies the
+    SAME pruning rule as the COO path via _should_prune/PRUNE_JACCARD_MIN.
+
+    Returns (g, weight_array): an UNWEIGHTED igraph Graph plus a separate
+    float64 weight array aligned with g.es — the memory-lean convention the
+    COO path uses (no g.es['weight'] attribute; pass weights= to leidenalg).
     """
     if numba is None:
         raise RuntimeError("numba is required for large CSR conversion")
@@ -152,26 +162,37 @@ def _large_csr_to_igraph_upper(mat):
     n = mat.shape[0]
     counts = np.empty(n, dtype=np.int64)
     print("  [worker] Counting upper-triangle nonzero edges...", flush=True)
-    _count_upper_nonzero(mat.indptr, mat.indices, mat.data, counts)
+    _count_upper_nonzero(mat.indptr, mat.indices, mat.data, counts, -1.0)
+    m = int(counts.sum())
+    print(f"  [worker] Upper-triangle edge count: {m:,}", flush=True)
+
+    thr = -1.0
+    if _should_prune(m):
+        thr = float(config.PRUNE_JACCARD_MIN)
+        print(f"  [worker] Pruning weak edges with weight < {thr} "
+              f"(PRUNE_ALWAYS={config.PRUNE_ALWAYS})...", flush=True)
+        _count_upper_nonzero(mat.indptr, mat.indices, mat.data, counts, thr)
+        m = int(counts.sum())
+        print(f"  [worker] New pruned edge count: {m:,}", flush=True)
+
     offsets = np.empty(n + 1, dtype=np.int64)
     offsets[0] = 0
     np.cumsum(counts, out=offsets[1:])
-    m = int(offsets[-1])
-    print(f"  [worker] Upper-triangle edge count: {m:,}", flush=True)
 
     edges = np.empty((m, 2), dtype=np.int32)
     weights = np.empty(m, dtype=np.float32)
     print("  [worker] Materializing upper-triangle edges...", flush=True)
-    _fill_upper_edges(mat.indptr, mat.indices, mat.data, offsets, edges, weights)
+    _fill_upper_edges(mat.indptr, mat.indices, mat.data, offsets, edges,
+                      weights, thr)
     del counts, offsets, mat
     gc.collect()
 
     print("  [worker] Constructing igraph from upper-triangle edges...", flush=True)
     g = ig.Graph(n=n, edges=edges, directed=False)
-    g.es["weight"] = weights
+    weight_array = weights.astype(np.float64)
     del edges, weights
     gc.collect()
-    return g
+    return g, weight_array
 
 
 def _run_multi_leiden(runs, graph_path, tag, k, graph_type, n_iterations=-1):
@@ -201,6 +222,10 @@ def _run_multi_leiden(runs, graph_path, tag, k, graph_type, n_iterations=-1):
 
     if not actual_runs:
         return
+
+    # Stat fingerprint of the input graph, recorded in every run's meta.json so
+    # a resume can detect a swapped-at-same-N graph (B3 M-ladder staleness).
+    graph_fp = config.pt_set_fingerprint([graph_path])
 
     if HAS_GPU:
         print(f"  [worker] Loading graph for {len(actual_runs)} runs on GPU... (cuGraph)", flush=True)
@@ -237,6 +262,44 @@ def _run_multi_leiden(runs, graph_path, tag, k, graph_type, n_iterations=-1):
             n_edges = int(mask.sum())
             print(f"  [worker] New pruned edge count: {n_edges:,}", flush=True)
 
+        # --- VRAM guard (config.GPU_LEIDEN_MAX_EDGES; see config.py) ---
+        # Device peak is ~28-36 B/edge (cuDF edge frame + renumbered internal
+        # graph coexist during from_cudf_edgelist); above the budget the rmm
+        # managed pool oversubscribes into host RAM and the worker wedges.
+        # Escalate the Jaccard floor (config-pinned, logged, recorded in
+        # meta.json); if still over budget, fall back to the CPU igraph path.
+        prune_escalated = False
+        if n_edges > int(config.GPU_LEIDEN_MAX_EDGES):
+            esc_thr = float(config.GPU_PRUNE_JACCARD_ESCALATED)
+            print(f"  [worker] VRAM GUARD: {n_edges:,} post-prune edges exceed "
+                  f"GPU_LEIDEN_MAX_EDGES={int(config.GPU_LEIDEN_MAX_EDGES):,} "
+                  f"(est. device peak > VRAM). Escalating Jaccard floor to "
+                  f"{esc_thr} (config.GPU_PRUNE_JACCARD_ESCALATED, GPU path "
+                  f"only)...", flush=True)
+            mask = mask & (coo.data >= esc_thr)
+            n_edges = int(mask.sum())
+            prune_escalated = True
+            print(f"  [worker] Escalated pruned edge count: {n_edges:,}",
+                  flush=True)
+            if n_edges > int(config.GPU_LEIDEN_MAX_EDGES):
+                print(f"  [worker] VRAM GUARD: still {n_edges:,} edges after "
+                      f"escalation — GPU load would oversubscribe. Falling "
+                      f"back to the CPU igraph path for this graph (standard "
+                      f"prune rule; escalated floor NOT applied on CPU).",
+                      flush=True)
+                del coo, mask
+                gc.collect()
+                try:
+                    import igraph  # noqa: F401
+                    import leidenalg  # noqa: F401
+                except ImportError as e:
+                    print(f"  [worker] CPU fallback unavailable in this env "
+                          f"({e}). Run this k via the CPU route (env with "
+                          f"igraph+leidenalg, e.g. baukultur_vpr).", flush=True)
+                    sys.exit(1)
+                return _run_multi_leiden_cpu(actual_runs, graph_path, tag, k,
+                                             graph_type, graph_fp, n_iterations)
+
         # Create cuDF DataFrame directly on GPU!
         df = cudf.DataFrame({
             'src': coo.row[mask].astype(np.int32),
@@ -264,14 +327,15 @@ def _run_multi_leiden(runs, graph_path, tag, k, graph_type, n_iterations=-1):
         print(f"  [worker] GPU Graph loaded ({t_load:.0f}s). Starting {len(actual_runs)} Leiden runs on GPU...", flush=True)
         
         failed = False
+        parts = None  # keep the post-loop cleanup safe if no run assigns it
         for res, seed in actual_runs:
             out_path = config.leiden_labels_path_tag(tag, k, graph_type, res, seed)
             label = f"res={res}, seed={seed}"
-            
+
             if os.path.exists(out_path):
                 print(f"  [{label}] CHECKPOINT exists, skipping", flush=True)
                 continue
-                
+
             print(f"  [{label}] Running cuGraph Leiden...", flush=True)
             t1 = time.time()
             
@@ -309,12 +373,20 @@ def _run_multi_leiden(runs, graph_path, tag, k, graph_type, n_iterations=-1):
                     "reduction": tag, "pca_dim": config.dim_from_tag(tag),
                     "k": k, "graph_type": graph_type,
                     "resolution": res, "seed": seed,
+                    "variant": config.VARIANT,
                     "num_clusters": n_comm, "singleton_count": singleton_count,
                     "largest_cluster_size": largest_cluster_size,
                     "percent_in_top10_clusters": top10_percent,
                     "modularity": float(modularity_score), "runtime_seconds": float(elapsed),
-                    "graph_used": graph_path
+                    "graph_used": graph_path,
+                    "input_fingerprint": graph_fp,
                 }
+                if prune_escalated:
+                    # VRAM-guard provenance — present ONLY when the escalated
+                    # floor was applied (v1-scale meta stays byte-identical).
+                    meta["prune_jaccard_escalated"] = float(
+                        config.GPU_PRUNE_JACCARD_ESCALATED)
+                    meta["vram_guard"] = "escalated"
                 meta_path = out_path.replace(".npy", ".meta.json")
                 with open(meta_path + ".tmp", "w") as f:
                     json.dump(meta, f, indent=2)
@@ -338,6 +410,20 @@ def _run_multi_leiden(runs, graph_path, tag, k, graph_type, n_iterations=-1):
             sys.exit(1)
         return
 
+    return _run_multi_leiden_cpu(actual_runs, graph_path, tag, k, graph_type,
+                                 graph_fp, n_iterations)
+
+
+def _run_multi_leiden_cpu(actual_runs, graph_path, tag, k, graph_type,
+                          graph_fp, n_iterations=-1):
+    """CPU (igraph + leidenalg) load-and-run path. Factored out of
+    _run_multi_leiden verbatim (2026-07-17) so the GPU VRAM guard can fall
+    back to it when a graph exceeds config.GPU_LEIDEN_MAX_EDGES even after
+    the escalated prune. Behavior is byte-identical to the pre-refactor
+    inline tail (standard _should_prune rule; NO escalated floor on CPU —
+    host RAM, not VRAM, is the constraint here)."""
+    import gc
+
     # Load and convert graph (the expensive part — done ONCE per worker)
     import igraph as ig
     import leidenalg
@@ -346,10 +432,28 @@ def _run_multi_leiden(runs, graph_path, tag, k, graph_type, n_iterations=-1):
     print(f"  [worker] Loading graph for {len(actual_runs)} runs... ({iter_str})", flush=True)
 
     # --- Lean CSR → igraph conversion ---
-    # 1. Load CSR, convert to COO (scipy does this in C)
+    # 1. Load CSR
     mat = sp.load_npz(graph_path)
     n = mat.shape[0]
     print(f"  [worker] CSR loaded: shape={mat.shape}, nnz={mat.nnz:,}", flush=True)
+
+    if mat.nnz > SPARSE_ADJACENCY_CONVERSION_NNZ and numba is not None:
+        # Huge graph: skip the COO conversion entirely — the numba upper-tri
+        # converter reads the CSR in place (same pruning rule inside) and
+        # halves the CPU-path peak vs duplicating row+col+data through COO.
+        print(f"  [worker] nnz > {SPARSE_ADJACENCY_CONVERSION_NNZ:,} — using "
+              f"numba upper-triangle converter (halves the conversion peak)",
+              flush=True)
+        g, weight_array = _large_csr_to_igraph_upper(mat)
+        del mat
+        gc.collect()
+
+        t_load = time.time() - t0
+        print(f"  [worker] Graph loaded ({t_load:.0f}s): {g.vcount():,} vertices, "
+              f"{g.ecount():,} edges. Starting {len(actual_runs)} Leiden runs...",
+              flush=True)
+        return _run_leiden_loop(g, weight_array, actual_runs, graph_path, tag,
+                                k, graph_type, graph_fp, n_iterations)
 
     coo = mat.tocoo()
     del mat
@@ -390,6 +494,19 @@ def _run_multi_leiden(runs, graph_path, tag, k, graph_type, n_iterations=-1):
     print(f"  [worker] Graph loaded ({t_load:.0f}s): {g.vcount():,} vertices, "
           f"{g.ecount():,} edges. Starting {len(actual_runs)} Leiden runs...",
           flush=True)
+
+    return _run_leiden_loop(g, weight_array, actual_runs, graph_path, tag, k,
+                            graph_type, graph_fp, n_iterations)
+
+
+def _run_leiden_loop(g, weight_array, actual_runs, graph_path, tag, k,
+                     graph_type, graph_fp, n_iterations=-1):
+    """CPU leidenalg run loop over (res, seed) pairs on an already-converted
+    igraph Graph + separate weight array (shared by the COO and upper-tri
+    conversion paths)."""
+    import json
+    import signal
+    import leidenalg
 
     # Run each (res, seed) pair on the same graph
     failed = False
@@ -444,11 +561,13 @@ def _run_multi_leiden(runs, graph_path, tag, k, graph_type, n_iterations=-1):
                 "reduction": tag, "pca_dim": config.dim_from_tag(tag),
                 "k": k, "graph_type": graph_type,
                 "resolution": res, "seed": seed,
+                "variant": config.VARIANT,
                 "num_clusters": n_comm, "singleton_count": singleton_count,
                 "largest_cluster_size": largest_cluster_size,
                 "percent_in_top10_clusters": top10_percent,
                 "modularity": float(mod), "runtime_seconds": float(elapsed),
-                "graph_used": graph_path
+                "graph_used": graph_path,
+                "input_fingerprint": graph_fp,
             }
             meta_path = out_path.replace(".npy", ".meta.json")
             with open(meta_path + ".tmp", "w") as f:
@@ -535,11 +654,34 @@ def main():
     # its own clean CUDA context. The CPU path keeps 'fork' (tuned, fork-safe).
     mp_ctx = mp.get_context('spawn' if HAS_GPU else 'fork')
 
-    # Filter to pending jobs
+    # Filter to pending jobs. Existing checkpoints are VERIFIED against the
+    # current graph file's stat fingerprint (B3): the v2 M-ladder swaps
+    # embeddings at the same N / same filenames, so an existence check alone
+    # would silently reuse a previous milestone's labels. Legacy label files
+    # (no fingerprint in meta) warn-and-proceed; a mismatch RAISES.
     pending = []
     for tag, k, graph_type, res, seed in JOBS:
         out_path = config.leiden_labels_path_tag(tag, k, graph_type, res, seed)
         if os.path.exists(out_path):
+            graph_path = config.graph_path_tag(graph_type, k, tag)
+            if os.path.exists(graph_path):
+                recorded = None
+                meta_path = out_path.replace(".npy", ".meta.json")
+                if os.path.exists(meta_path):
+                    try:
+                        import json as _json
+                        with open(meta_path) as f:
+                            recorded = _json.load(f).get("input_fingerprint")
+                    except Exception:
+                        recorded = None
+                config.check_input_fingerprint(
+                    recorded, config.pt_set_fingerprint([graph_path]),
+                    f"leiden labels k={k} g={graph_type} res={res} seed={seed}",
+                    log=logger,
+                    rebuild_hint=f"delete {os.path.basename(out_path)} "
+                                 f"(+ .meta.json) and re-run step 6")
+            # graph already consumed+deleted (orchestrator disk hygiene):
+            # nothing to compare against — the checkpoint stands.
             logger.info(f"  [CHECKPOINT] k={k}, g={graph_type}, res={res}, seed={seed} exists")
         else:
             pending.append((tag, k, graph_type, res, seed))

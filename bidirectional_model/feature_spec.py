@@ -106,6 +106,22 @@ def coords_only_feature_spec() -> FeatureSpec:
     )
 
 
+def coords_hires_feature_spec() -> FeatureSpec:
+    """Retrieval-push variant of the coords-only spec (2026-07-06 phase-4).
+
+    Same leakage-safety (pure function of LV95 position), more positional
+    resolution: 16 bands down to wavelength 0.002 normed = 500 m E / 350 m N
+    (coords_only stops at 1.25 km E). Gives the context tower the frequency
+    capacity to represent sub-km field structure; whether the IMAGE side can
+    exploit it is exactly the time-boxed retrieval question.
+    """
+    return FeatureSpec(
+        coord_fourier_bands=16,
+        coord_fourier_wavelength_min=0.002,
+        coord_fourier_wavelength_max=1.0,
+    )
+
+
 def default_feature_spec() -> FeatureSpec:
     """Rich context spec (manifest + geodata + LABES + nuisances).
 

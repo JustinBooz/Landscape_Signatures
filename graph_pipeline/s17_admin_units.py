@@ -29,6 +29,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config  # noqa: E402
+import interp_common  # noqa: E402
 
 logger = config.setup_logging("s17_admin_units")
 
@@ -41,9 +42,8 @@ def run(args):
     if os.path.exists(out) and not args.force:
         logger.info(f"[CHECKPOINT] {out} exists — skip (--force to rebuild)")
         return
-    marker = os.path.join(config.OUTPUT_DIR, "META_ALIGNMENT_REPAIRED.marker")
-    if config.VARIANT != "synthetic" and not os.path.exists(marker):
-        raise SystemExit(f"{marker} missing — run repair_meta_alignment.py first")
+    # generation-scoped data-integrity gate (B19)
+    interp_common.alignment_marker_gate()
 
     t0 = time.time()
     man = pd.read_parquet(config.manifest_path(),
@@ -64,6 +64,13 @@ def run(args):
         logger.info(f"admin levels from geodata: {df.canton.nunique()} cantons, "
                     f"{df.municipality.nunique()} municipalities")
     else:
+        if interp_common.is_v2():
+            # under v2 a silent skip would drop two PRE-REGISTERED WS1 levels
+            # (canton + municipality) — that is a hard error (WSF §2 WS1 major)
+            raise SystemExit(
+                f"{gp} missing — geodata enrichment must run BEFORE s17 under "
+                f"*_v2 (canton/municipality are pre-registered WS1 levels; "
+                f"silently dropping them is not permitted)")
         logger.warning("geodata_enriched.parquet absent — admin levels skipped "
                        "(H3 ladder only)")
 

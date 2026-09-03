@@ -1,0 +1,110 @@
+# Element Atlas — machine registration (v0.1-DRAFT, 2026-09-02).
+# STATUS: DRAFT — awaits user approval (v2/ELEMENT_ATLAS_WORKFLOW.md §R1/§R2). No real-data
+# verdict table may be produced while `status: DRAFT`.
+# Amendments land as dated edits BEFORE first real-data use, never after.
+status: DRAFT   # 2026-09-02 13:00 user reframe: atlas = consumer at the END of patch-SAE / DINO.txt-atom / spatial lanes; scope to be rewritten (patch atoms, 3 language channels, form channel) before REGISTERED`; the battery and dry runs may.
+version: 0.1
+registered_utc: null          # set when approved
+
+anchor_variant: 7b_v2          # elements are 7B atoms; partners badge, never define
+partner_variants: [vjepa2_v2, aim_v2]
+dictionary: {tag: native4096, dict_size: 32768, k: 64}   # the production dictionary
+corpus_selector: sae_train_selector.npy                   # dedup + content gate (9,525,693 rows)
+
+lattice:
+  cell_m: 1000                 # field + test lattice (EPSG:2056)
+  block_m: 5000                # n_eff blocks (s23 rule)
+  fe_unit: cell                # capture FE identified within the 1-km cell
+  min_frames_per_cell: 4       # observed-support floor (Plate-I rule); below = kriged/faded only
+
+capture_factors:               # Plate-I SIG_RESID_FACTORS ported; within-1-km-cell fixed effects, closed-form OLS
+  factors: [source, image_type, is_ugc, suffix, capture_month]
+  max_levels: 12               # rarer levels pooled into <other>; reference level dropped
+  ridge: 1.0e-3
+
+element_power:                 # what enters the geographic family (element side)
+  min_firing_frames: 1000      # ~freq 1e-4 on the selector corpus (~14.1k of 32,768 atoms at 7B)
+  # atoms below are DESCRIBED (fields, terms, composition) with badge `sparse`, never tested
+
+class_power:                   # what enters the geographic family (unit side)
+  min_cells: 30
+  min_blocks_5km: 15
+
+torus_null:                   # ("null" is a YAML literal — hence the key name)
+  kind: torus_shift            # cyclic shift of the class map on the cell lattice
+  n_perm: 500
+  min_shift_m: 10000
+  seed: 20260902
+  statistic: mean_in_class_minus_mean_overlap   # standardised per pair; two-sided
+  self_masked: true            # each draw removes the class's OWN cells from both the shifted class and its baseline (a draw never samples the alternative)
+  min_kept_frac: 0.5           # a draw is admissible for a class only if >= 50% of the shifted class survives the self-mask
+  min_draws: 100               # a pair needs >= this many admissible draws to enter the family (battery n_perm 200 -> real 500)
+  significance: per_pair_empirical_with_gpd_tail  # two-sided |z| per pair; floor 1/(n_draws+1) resolved by a POT-GPD tail (shape clamped >= 0) fitted on the pair's n_draws//4 largest draws; p = min(gpd, floor); p_emp reported alongside
+  # amendment 2026-09-02 (before first real-data use): the draft's pooled standardised
+  # permutation p was retired — battery v1/v2 showed the pooled |z| null (global or per
+  # element) is not exchangeable: a real hotspot yields class-size-dependent heavy tails
+  # for every class landing on it, and self-overlapping draws sample the alternative.
+
+families:                      # ONE BH family per verdict table
+  geographic: {q: 0.01, effect_floor_log2_lift: 0.5}   # elements x (layers + zone rungs)
+  language:   {q: 0.01, n_perm: 200, min_positives: 30, top_positives: 300, neg_per_pos: 3,
+               match_strata: [zone_k39, source]}      # elements x "has an associated term"
+
+layers:                        # R1 — the cultural-geography layer set (absent = reported absent)
+  stl_typology:      {source: outputs/stl_point_validation.parquet, field: TYP_NR, vintage: 2011, status: on_disk}
+  stl_touristic:     {source: outputs/stl_point_validation.parquet, field: is_touristic, vintage: 2011, status: on_disk}
+  stl_naturnahe:     {source: outputs/stl_point_validation.parquet, field: is_naturnahe, vintage: 2011, status: on_disk}
+  stl_seelandschaft: {source: outputs/stl_point_validation.parquet, field: is_seelandschaften, vintage: 2011, status: on_disk}
+  biogeoregion:      {source: outputs/labes/muni_key.parquet, field: biogreg_c6, vintage: 2018, status: on_disk}
+  canton:            {source: outputs/geodata_enriched.parquet, field: canton, vintage: 2026, status: on_disk}
+  language_region:   {source: geodata/external/language_regions_bfs.gpkg, field: lang_main, vintage: null,
+                      status: NOT_ACQUIRED, note: "BFS ThemaKart commune language shares (inventory ID_18); Röstigraben test case"}
+  urban_portrait:    {source: outputs/urban_portrait_point_validation.parquet, field: up_class, vintage: 2005,
+                      status: NOT_BUILT, note: "v2/urban_portrait_layer_memo.md; ND clause on publication"}
+  bln:               {source: outputs/grounding/inventory_bln_concordance.parquet, field: in_bln, vintage: 2017,
+                      status: NOT_FETCHED, note: "fetch_grounding_data.py --only bln; grounding/inventories.py"}
+  isos:              {source: outputs/grounding/inventory_isos_concordance.parquet, field: in_isos, vintage: 2017,
+                      status: NOT_FETCHED}
+  rodewald_survey:   {source: geodata/LABES/.../LABES_Rep_2020.csv, field: bfs_nummer, vintage: 2020, status: on_disk,
+                      role: "continuous municipality targets (27 route-A columns) — element x indicator correlation panel, NOT a class layer"}
+
+signature_frame:               # R2 — what "signature" means for element -> signature
+  # The CERTIFIED joint-scheme zones of the 7B variety field (s27 amendment 3; K* = 48 is the
+  # instrument's certified ceiling — a K=193 cut exists only for the caption sample and is NOT
+  # certified, so it is not a rung). Contiguity-Ward on a disconnected lattice yields more labels
+  # than K (k4 -> 9, k10 -> 15, k39 -> 44, k48 -> 53); all labels are zones, none merged/dropped.
+  zone_source: variety_field/native4096/dimzones_assignment.parquet
+  zone_col: "zone_z_joint_k{K}"
+  zone_rungs: [4, 10, 39, 48]
+  lattice_m: 2000              # frames -> nearest lattice node, round((e - e0)/2000); non-site nodes = unassigned
+  final_partition:
+    source: cluster_labels_leiden.parquet
+    column: leiden_native4096_k100_gsnn_jaccard_res100_seed0
+    min_size: 100              # rigor.effective_partition floor -> K = 324 effective; sub-floor rows = -1
+  cluster_composition: descriptive_only   # visual partition and atoms share the embedding — no test, shares only
+
+sheets:
+  n_sheets: 300                # rendered per-element sheets; the parquet carries ALL atoms
+  order: [tier_rank, powered, n_firing_frames]   # ranking orders reporting — never a filter
+  exemplars_per_element: 12    # from the identity-screened caption frames only (QC'd sample)
+  raster: {smooth_sigma_cells: 2, fade_km: 6}   # NW smoothing on observed cells; alpha fades by distance-to-data
+
+language:
+  caption_models: [gemma4, gemma4_26b, molmo2, qwen35]
+  consensus: min_z_over_models_present
+  fw_a0: 1000.0                # Dirichlet prior mass — identical to the certified pole_terms instrument
+  report_z_min: 2.0
+  no_prompts: true             # terms are measured caption terms verbatim; elements are never named here
+
+deliverable:                   # R2 — the artifact set (outputs_v2_7b/element_atlas/)
+  - registration.json
+  - elements.parquet
+  - fields/{cells.parquet, field_mean_raw.npy, field_mean_resid.npy, field_incidence.npy, fields_meta.json}
+  - units/{frame_units.parquet, cell_units.parquet, units_meta.json}
+  - membership.parquet          # element x class, one geographic family
+  - composition.parquet         # element x cluster shares (descriptive)
+  - terms.parquet + language.parquet
+  - element_atlas.parquet       # one row per element, all badges/tiers/top facts
+  - sheets/<element>.md + rasters/<element>.png
+  - plates/{composition_k*.parquet, layer_contrast.parquet, unnamed_structure.parquet}
+  - atlas_report.{json,md}

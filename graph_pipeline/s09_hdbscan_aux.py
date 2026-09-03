@@ -3,7 +3,8 @@ Step 09: Auxiliary HDBSCAN
 ==========================
 FULL-DATA ONLY (no subsample, no PCA fallback):
 
-FULL-DATA (default) — cluster ALL 7.2M points by running HDBSCAN on the FAISS kNN
+FULL-DATA (default) — cluster ALL corpus points (7.2M at v1, ~13.8M at v2 M3) by
+running HDBSCAN on the FAISS kNN
 graph already produced by s04 for the active tag (`neighbors/distances_k{k}_{tag}.npy`,
 the same artifact the canonical run computes). The kNN similarities are converted to a
 sparse mutual-reachability distance graph. The MST of that graph (the HDBSCAN bottleneck) is computed ON THE GPU
@@ -19,7 +20,9 @@ Outputs (same filenames in both modes, so s07h is unaffected):
 """
 
 import os
+import shutil
 import sys
+import json
 import time
 import gc
 import numpy as np
@@ -114,7 +117,9 @@ def _bridge_components(M):
 
 def _contingency_vs_leiden(all_full_labels, tag, leiden_k):
     """ARI/NMI of each HDBSCAN labelling vs the tag's reference Leiden runs (non-noise
-    HDBSCAN points only)."""
+    HDBSCAN points only). `leiden_k` must be the REFERENCE Leiden k (config.REF_K) —
+    the HDBSCAN kNN k is an unrelated graph parameter (a former conflation compared
+    against whatever Leiden run happened to share HDBSCAN's k)."""
     from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score
     gt = config.GRAPH_DEFAULT_TYPE
     records = []
@@ -144,7 +149,10 @@ def _gpu_mst(tag, k, ms):
     import subprocess
     mst_path = os.path.join(config.OUTPUT_DIR, f"hdbscan_mst_{tag}_k{k}_ms{ms}.npy")
     if not os.path.exists(mst_path):
-        cmd = ["conda", "run", "--no-capture-output", "-n", "rapids_umap", "python",
+        # absolute conda path: systemd units don't carry the interactive PATH
+        _conda = os.environ.get("CONDA_EXE") or shutil.which("conda") \
+            or "/home/jubooz/anaconda3/bin/conda"
+        cmd = [_conda, "run", "--no-capture-output", "-n", "rapids_umap", "python",
                os.path.join(config.BASE_DIR, "s09_gpu_mst.py"),
                "--tag", tag, "--k", str(k), "--min-samples", str(ms), "--out", mst_path]
         logger.info(f"  [GPU MST] ms={ms}: launching cuGraph MST stage (rapids_umap)...")
@@ -189,7 +197,45 @@ def _run_full_data(tag):
     logger.info(f"FULL-DATA HDBSCAN (tag={tag}, k={k}, "
                 f"{'GPU-MST (cuGraph) + CPU extract' if use_gpu else 'CPU precomputed'})")
 
-    manifest_df = pd.read_parquet(config.manifest_path(), columns=['image_id'])
+    # Input-fingerprint guard (B3): ONE guard file per (tag, k) covers every
+    # per-setting cache below it (MST, single-linkage, full/leaf label npys) —
+    # the v2 M-ladder swaps embeddings at the same N and same kNN filenames, so
+    # existence-based checkpoints alone would silently reuse stale state.
+    fp_inputs = [config.knn_neighbors_path_tag(tag, k),
+                 config.knn_distances_path_tag(tag, k)]
+    current_fp = config.pt_set_fingerprint(fp_inputs)
+    fp_path = os.path.join(config.OUTPUT_DIR,
+                           f"hdbscan_input_fingerprint_{tag}_k{k}.json")
+    if os.path.exists(fp_path):
+        try:
+            with open(fp_path) as f:
+                recorded_fp = json.load(f).get("input_fingerprint")
+        except Exception:
+            recorded_fp = None
+        config.check_input_fingerprint(
+            recorded_fp, current_fp, f"s09 HDBSCAN caches tag={tag} k={k}",
+            log=logger,
+            rebuild_hint=f"delete hdbscan_mst_{tag}_k{k}_*, hdbscan_sl_{tag}_k{k}_*, "
+                         f"hdbscan_full_{tag}_* and this guard file")
+    else:
+        with open(fp_path + ".tmp", "w") as f:
+            json.dump({"input_fingerprint": current_fp,
+                       "inputs": [os.path.basename(p) for p in fp_inputs],
+                       "variant": config.VARIANT, "tag": tag, "k": int(k)}, f,
+                      indent=2)
+        os.replace(fp_path + ".tmp", fp_path)
+
+    # image_uid (the v2 join key) is carried through when the manifest has it;
+    # under *_v2 its absence is a contract violation (B1 schema).
+    import pyarrow.parquet as pq
+    schema_names = set(pq.read_schema(config.manifest_path()).names)
+    id_cols = ['image_id'] + (['image_uid'] if 'image_uid' in schema_names else [])
+    if config.VARIANT.endswith("_v2") and 'image_uid' not in schema_names:
+        raise RuntimeError(
+            f"s09: manifest {config.manifest_path()} has no image_uid column "
+            f"under v2 variant {config.VARIANT!r} — rebuild it with "
+            f"build_corrected_manifest.py (image_id alone is not a safe key).")
+    manifest_df = pd.read_parquet(config.manifest_path(), columns=id_cols)
     all_full_labels = {}
     noise_records = []
 
@@ -329,7 +375,8 @@ def _run_full_data(tag):
     logger.info(f"Noise summary saved: {config.hdbscan_noise_summary_path()}")
 
     logger.info("\n--- HDBSCAN vs Leiden Contingency ---")
-    _contingency_vs_leiden(all_full_labels, tag, k)
+    # Compare against the REFERENCE Leiden k, not HDBSCAN's own kNN k.
+    _contingency_vs_leiden(all_full_labels, tag, config.REF_K)
 
 
 # (The legacy sample + 1-NN-lift path was removed 2026-06-03: s09 is FULL-DATA
@@ -342,7 +389,13 @@ def run():
     logger.info("=" * 60)
     t0 = time.time()
 
-    if os.path.exists(config.hdbscan_pointwise_labels_path()):
+    # Whole-step skip is v1-only (keeps registered v1 artifacts byte-untouched).
+    # Under *_v2 the step ALWAYS runs _run_full_data: the per-setting label
+    # caches make a resume cheap, the (tag,k) input-fingerprint guard inside
+    # catches M-ladder staleness, and the pointwise parquet is re-consolidated
+    # so newly added settings/columns are never silently missing (WSF minors).
+    if (os.path.exists(config.hdbscan_pointwise_labels_path())
+            and not config.VARIANT.endswith("_v2")):
         logger.info(f"[CHECKPOINT] HDBSCAN labels already exist: "
                     f"{config.hdbscan_pointwise_labels_path()}")
         return

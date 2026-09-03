@@ -1,0 +1,82 @@
+# s27 region discovery — pre-registration (2026-08-12)
+# Registered BEFORE the first run on real data. Design: GEOMETRY_COMPLETION_PLAN §4.1;
+# estimator basis: ANALYSIS_SEQUENCE_2026-08-11 §2 (matched-n, urbanity-partial gate).
+version: 1
+registered: 2026-08-12
+
+field_inputs:
+  sites: variety_field_sites.parquet          # matched-n per-place variety (G1), gate PASSED
+  gate: partial(variety, available captures | road density, land-cover entropy) <= 0.10
+  reliability_precondition: split-half Pearson >= 0.85 on the segmentation input
+  segmentation_scalar: log participation ratio  # continuous; integer rank90 NEVER differentiated
+
+transitions:                                   # stage `transitions`
+  method: oriented half-disc contrast
+  orientations_deg: [0, 45, 90, 135]
+  disc_radius_m: 3500
+  n_half: 200                                  # matched per half; thin halves -> NaN, counted
+  channels:
+    complexity: abs(log PR_a - log PR_b)       # complexity-transition field
+    character: L2(mean_a - mean_b)             # appearance-transition field (same instrument, other input)
+  null:
+    kind: per-site balanced bipartition of the SAME pooled scenes
+    draws: adaptive tiers [32, 512, 4096] — escalate only sites whose observed
+      max beats the entire tier (exceedances <= 1 on either channel)
+    selection_payment: each null draw takes max over 4 random splits,
+      matching the observed max over 4 orientations
+    p_value: (1 + exceedances) / (draws_done + 1)
+  amendment_2026_08_12_adaptive_null:
+    what: the initially registered fixed draws=32 was replaced by the adaptive
+      tiers BEFORE any run on real data.
+    why: the battery caught it — with 32 draws the minimum p is 1/33 = 0.030,
+      and BH-FDR across ~10^4 sites requires p far below that unless most sites
+      fire; the planted step fired at 0.0% (dimregion_battery_report.json,
+      first run). A fixed low-resolution permutation null makes the test
+      vacuous by construction.
+  multiplicity: BH-FDR across sites, q < 0.05, per channel
+  effect_floors:                               # BOTH must hold in addition to q
+    complexity: abs(delta log PR) >= 0.0953    # ln(1.10) — 10% change in effective rank
+    character: observed >= 1.5 * site null median
+  pre_accepted: zero surviving transition sites is a legitimate result
+
+certification:                                 # stage `certify` — must PASS before any
+  battery:                                     # verdict on real data (house pattern)
+    step: planted two-regime plane -> boundary sites fire (>=80% of boundary band),
+      interior quiet (<5%)
+    constant: single regime -> <2% fire (FDR calibration check)
+    ramp: equal total amplitude, no break -> exceedance reported with morphology;
+      the ramp-vs-break VERDICT rule lands at segmentation (morphology null),
+      registered there, not here
+  marker: DIMREGION_TRANSITIONS_CERTIFIED.marker (code sha1-pinned)
+
+segmentation:                                  # stage `segment` (built after transitions)
+  primary: marker-controlled watershed on the transition raster
+  comparator: contiguity-constrained agglomeration; agreement is the evidence
+  hierarchy: full merge tree reported; primary level = coarsest level at which every
+    boundary survives cross-validated contrast (segment on half A, contrast on half B)
+  variants: [R_dim, R_grad, R_joint]           # user decision D2; dissociation = finding
+  budget_rule: caption allocation sized against the finest common refinement
+  nuisance_attribution: coverage density, capture composition, season, heading —
+    every boundary carries an attribution row; nuisance-dominated boundaries badged,
+    never deleted
+  object_statement: boundaries in the TERRITORY, not seams in the manifold
+    (a continuous manifold can support a territory with measured boundaries)
+  amendment_2026_08_13_content_rewiring:
+    what: |
+      (1) boundary certification tests CONTENT contrast, never edge strength:
+          R_dim = log PR field; R_grad = per-site mean-embedding distance
+          (new `appearance` stage: site means + per-site half-mean noise
+          floors scaled to full n); R_joint = mean of floor-normalized ratios.
+      (2) noise floors from matched split-half repeatability scaled to full
+          sample size (the first cut certified against inflated half-sample
+          statistics and over-merged the whole country into one region).
+      (3) boundary contrast measured between 1-deep same-label BANDS on each
+          side (single site pairs dilute along meandering boundaries).
+      (4) watershed basins form on a SMOOTHED edge field (battery showed raw
+          pair-max edges cannot see a 3x step).
+      (5) new certification arm `step_moderate` (3x noise): an over-strict
+          floor now FAILS certification instead of shipping a degenerate map.
+    why: first certified cut produced one region covering ~99% of sites with
+      satellite specks; the map made the degeneracy obvious. All five battery
+      arms pass under the rewiring (step 98.7% purity, moderate step 98.7%,
+      ramp 1 region, constant 1 region, step+ramp localized).

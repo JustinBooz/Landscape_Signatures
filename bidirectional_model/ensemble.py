@@ -119,7 +119,7 @@ class PartitionEnsemble:
 
     Attributes
     ----------
-    labels : (N, P) int16 — per-partition cluster id; negative = "no assignment"
+    labels : (N, P) int32 — per-partition cluster id; negative = "no assignment"
         (HDBSCAN noise / ignore), excluded from co-association.
     weights : (P,) float32 — per-partition contribution to the co-association.
     names : list[str] — basenames of the source files, P long, for provenance.
@@ -145,12 +145,13 @@ def load_partition_ensemble(
     weight_fn: Callable[[str], float] | None = None,
     expected_n: int | None = None,
 ) -> PartitionEnsemble:
-    """Load + align partition label files into one ``(N, P)`` int16 matrix.
+    """Load + align partition label files into one ``(N, P)`` int32 matrix.
 
     All files are length-N npy arrays positionally aligned by ``global_index``
-    (the same contract every pipeline artifact obeys). Stored as int16 to keep
-    the matrix lean (~0.5 GB at N=7.2M, P~40); raises if any cluster id exceeds
-    int16 range so a future high-resolution run can't silently wrap.
+    (the same contract every pipeline artifact obeys). int32 (~1 GB at N=7.2M,
+    P~40): int16 overflowed in practice — the native4096 *mutual*-graph Leiden
+    runs fragment into >56k communities (2026-07-06 phase-4 launch). The range
+    guard stays so a pathological file still can't silently wrap.
     """
     if paths is None:
         paths = discover_partition_files(
@@ -171,10 +172,10 @@ def load_partition_ensemble(
     if expected_n is not None and n != expected_n:
         raise ValueError(f"partition {paths[0]} has {n} rows, expected {expected_n}")
 
-    labels = np.empty((n, len(paths)), dtype=np.int16)
+    labels = np.empty((n, len(paths)), dtype=np.int32)
     weights = np.empty(len(paths), dtype=np.float32)
     names: list[str] = []
-    int16_lo, int16_hi = np.iinfo(np.int16).min, np.iinfo(np.int16).max
+    lo, hi = np.iinfo(np.int32).min, np.iinfo(np.int32).max
     for j, p in enumerate(paths):
         arr = np.asarray(np.load(p, mmap_mode="r"))
         if arr.shape[0] != n:
@@ -183,12 +184,12 @@ def load_partition_ensemble(
                 f"(global_index alignment is a hard contract)"
             )
         amax, amin = int(arr.max()), int(arr.min())
-        if amax > int16_hi or amin < int16_lo:
+        if amax > hi or amin < lo:
             raise ValueError(
-                f"partition {p} has ids outside int16 range [{amin}, {amax}]; "
+                f"partition {p} has ids outside int32 range [{amin}, {amax}]; "
                 "bump the dtype in load_partition_ensemble"
             )
-        labels[:, j] = arr.astype(np.int16, copy=False)
+        labels[:, j] = arr.astype(np.int32, copy=False)
         weights[j] = weight_fn(p)
         names.append(os.path.basename(p))
 

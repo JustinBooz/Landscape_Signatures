@@ -1,0 +1,11 @@
+HTTP/1.1 200 OK
+Api-Supported-Versions: 1.0
+Content-Disposition: attachment; filename=AGIS.KAI_PhotoDOM22__gemeinde_aarau__Tiff.zip; filename*=UTF-8''AGIS.KAI_PhotoDOM22__gemeinde_aarau__Tiff.zip
+Content-Length: 3201600981
+Content-Type: application/x-zip-compressed
+Date: Tue, 01 Sep 2026 10:02:42 GMT
+Last-Modified: Mon, 31 Aug 2026 15:58:22 GMT
+Set-Cookie: XWAF=229508874.47873.0000; path=/; Httponly; Secure
+Strict-Transport-Security: max-age=16070400; includeSubDomains
+Set-Cookie: TS019f5e26=0100bce5105f6bfcfc0f9b07a155b8e2bcb224b5ccc3c5716aad574b58e59191461555b98c61b7d7a605d82343920823bac8302219c0a6515035c675faf528dcae427a9ef6; Path=/
+

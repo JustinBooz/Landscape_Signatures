@@ -60,6 +60,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config  # noqa: E402
+import interp_common  # noqa: E402
 import rigor   # noqa: E402
 
 logger = config.setup_logging("s20_stl_concordance")
@@ -184,15 +185,51 @@ def torus_shift_null(edge_keys, boundary_keys, pop_keys, span, n_shift, rng):
 # data loading
 # ---------------------------------------------------------------------------
 def load_stl_rows(n):
-    """Per-row TYP_NR aligned to global_index (-1 = missing/outside)."""
+    """Per-row TYP_NR aligned to global_index (-1 = missing/outside).
+
+    JOIN KEY (B20): `image_uid` when the manifest AND the s12 sidecar both
+    carry it (the v2 contract — image_id is a known-colliding key across
+    providers, and a colliding left-merge silently mis-assigns TYP_NR).
+    Under *_v2 an image_uid-less sidecar is a hard error, never a fallback.
+    v1 keeps the legacy image_id join (its collisions are handled by
+    drop_duplicates, preserving registered behavior) with a uniqueness check
+    logged rather than assumed."""
+    import pyarrow.parquet as pq
     p = os.path.join(config.OUTPUT_DIR, "stl_point_validation.parquet")
     if not os.path.exists(p):
         return None
+    man_names = set(pq.ParquetFile(config.manifest_path()).schema_arrow.names)
+    stl_names = set(pq.ParquetFile(p).schema_arrow.names)
+    use_uid = "image_uid" in man_names and "image_uid" in stl_names
+    if interp_common.is_v2() and not use_uid:
+        raise SystemExit(
+            f"s20: image_uid missing from "
+            f"{'manifest' if 'image_uid' not in man_names else 'stl sidecar'} "
+            f"under {config.VARIANT} — the v2 STL join MUST key on image_uid "
+            f"(image_id collides across providers; a positional/id join would "
+            f"silently mis-assign TYP_NR). Re-run s12 on the v2 manifest.")
+    key = "image_uid" if use_uid else "image_id"
     man = pd.read_parquet(config.manifest_path(),
-                          columns=["global_index", "image_id"])
-    stl = pd.read_parquet(p, columns=["image_id", "TYP_NR"]) \
-            .drop_duplicates("image_id")
-    df = man.merge(stl, on="image_id", how="left")
+                          columns=["global_index", key])
+    stl = pd.read_parquet(p, columns=[key, "TYP_NR"])
+    n_dup = int(stl[key].duplicated().sum())
+    if use_uid:
+        if n_dup:
+            raise SystemExit(f"s20: {n_dup:,} duplicate image_uid rows in the "
+                             f"STL sidecar — sidecar key must be unique")
+        if man[key].duplicated().any():
+            raise SystemExit("s20: manifest image_uid not unique — corrupt "
+                             "manifest, refusing the join")
+        df = man.merge(stl, on=key, how="left", validate="1:1")
+    else:
+        if n_dup:
+            logger.warning(f"s20: {n_dup:,} duplicate {key} rows in the STL "
+                           f"sidecar (known v1 provider collisions) — "
+                           f"drop_duplicates keeps the first")
+            stl = stl.drop_duplicates(key)
+        df = man.merge(stl, on=key, how="left")
+    assert len(df) == len(man), \
+        f"s20: STL merge fanned out ({len(df):,} rows from {len(man):,})"
     out = np.full(n, -1, np.int16)
     out[df["global_index"].to_numpy(np.int64)] = \
         df["TYP_NR"].fillna(-1).to_numpy(np.int16)
@@ -404,6 +441,9 @@ def c3_knn_purity(stl, cellidx, majo, pre, rng, force, chunk):
         return None
     nbrs = np.load(np_path, mmap_mode="r")
     n = len(stl)
+    if nbrs.shape[0] != n:                       # stale s04 vs this manifest
+        raise SystemExit(f"C3: kNN rows {nbrs.shape[0]:,} != manifest rows "
+                         f"{n:,} — stale s04 artifacts; rebuild s04 first")
     lab = stl.astype(np.int16)
     tot, cnt = 0.0, 0
     per_class_sum = {}
@@ -425,7 +465,8 @@ def c3_knn_purity(stl, cellidx, majo, pre, rng, force, chunk):
     labeled = np.nonzero(stl >= 0)[0]
     sub = np.sort(rng.choice(labeled, min(pre["knn_null_sample"], len(labeled)),
                              replace=False))
-    NB = np.asarray(nbrs[sub], np.int32)   # indices < 7.3M fit int32; halves RAM
+    NB = np.asarray(nbrs[sub], np.int32)   # row indices fit int32 up to 2.1B
+                                           # rows (>> any corpus here); halves RAM
     pop = np.nonzero(majo >= 0)[0]
     nulls = np.empty(pre["n_perm_knn"])
     for i in range(pre["n_perm_knn"]):
@@ -495,7 +536,18 @@ def c4_edges_vs_boundaries(stl, ex, ey, pre, rng, force):
     gy = grid["cell_y"].to_numpy(np.int64) - y0
     ok = (gx >= 0) & (gx < sx) & (gy >= 0) & (gy < sy)
     gkey = gx[ok] * sy + gy[ok]
-    edge = gkey[grid["is_edge"].to_numpy()[ok]]
+    # s16 renamed `is_edge` -> `gradient_quantile_flag` (2026-08-10, A5/L6): same
+    # numbers, honest name (a top-X% RANKING, not a test). v1 grids still carry
+    # the old name; refuse rather than silently score an all-False flag.
+    flag_col = next((c for c in ("gradient_quantile_flag", "is_edge")
+                     if c in grid.columns), None)
+    if flag_col is None:
+        raise SystemExit(f"C4: {gp} has neither 'gradient_quantile_flag' nor "
+                         f"'is_edge' — rebuild s16 before s20")
+    logger.info(f"C4: edge flag column = {flag_col} (top-percentile RANKING, "
+                f"not a significance test; s16 also writes "
+                f"'gradient_excess_significant' when available)")
+    edge = gkey[grid[flag_col].to_numpy()[ok]]
     pop = np.intersect1d(cidx, gkey)            # populated in BOTH layers
     eset, bset_, pset = set(edge.tolist()), set(boundary.tolist()), set(pop.tolist())
     e_in = eset & pset
@@ -505,7 +557,7 @@ def c4_edges_vs_boundaries(stl, ex, ey, pre, rng, force):
     nulls = nulls[np.isfinite(nulls)]
     base = len(bset_ & pset) / max(len(pset), 1)
     df = pd.DataFrame([{
-        "variant": config.VARIANT, "grid_m": g,
+        "variant": config.VARIANT, "grid_m": g, "edge_flag_column": flag_col,
         "n_cells_universe": len(pset), "n_edge_cells": len(e_in),
         "n_boundary_cells": len(bset_ & pset),
         "precision_obs": obs, "boundary_base_rate": base,
@@ -567,9 +619,8 @@ def run(args):
     pre = load_prereg()
     tag = config.active_reduction_tag()
     rep_path = os.path.join(config.OUTPUT_DIR, "stl_concordance_report.json")
-    marker = os.path.join(config.OUTPUT_DIR, "META_ALIGNMENT_REPAIRED.marker")
-    if config.VARIANT != "synthetic" and not os.path.exists(marker):
-        raise SystemExit(f"{marker} missing — run repair_meta_alignment.py first")
+    # generation-scoped data-integrity gate (B19)
+    interp_common.alignment_marker_gate()
     t0 = time.time()
     ex, ey = load_coords()
     n = len(ex)

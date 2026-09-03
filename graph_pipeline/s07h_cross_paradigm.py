@@ -58,25 +58,46 @@ def _l2(a):
     return a / np.maximum(np.linalg.norm(a, axis=1, keepdims=True), 1e-12)
 
 
+def _l2_inplace(a):
+    """Row-normalize a float32 array in place (no quotient copy)."""
+    a /= np.maximum(np.linalg.norm(a, axis=1, keepdims=True), 1e-12)
+    return a
+
+
 def _centroids_full(red, labels, all_ids, d):
     """L2-normed mean per cluster over ALL members (one chunked pass, GPU when available)."""
     n = red.shape[0]
-    inv = np.searchsorted(all_ids, labels).astype(np.int64)   # row index per point
+    # Under the fragment floor, all_ids holds ONLY communities >= CLUSTER_MIN_SIZE,
+    # so searchsorted returns len(all_ids) for sub-floor labels -> IndexError
+    # (this cascaded into s07e and s14 failing on all three backbones,
+    # 2026-08-30). Sub-floor rows are marked -1 and SKIPPED, never folded
+    # into a real cluster's centroid.
+    inv = np.searchsorted(all_ids, labels).astype(np.int64)
+    inv[inv >= len(all_ids)] = -1
+    ok = inv >= 0
+    inv[ok & (all_ids[np.clip(inv, 0, len(all_ids) - 1)] != labels)] = -1
     K = len(all_ids)
     if _CUDA:
         acc = torch.zeros((K, d), dtype=torch.float32, device="cuda")
         for s in range(0, n, CHUNK):
             e = min(s + CHUNK, n)
-            X = torch.as_tensor(np.asarray(red[s:e], dtype=np.float32), device="cuda")
+            m = inv[s:e] >= 0
+            if not m.any():
+                continue
+            X = torch.as_tensor(np.asarray(red[s:e], dtype=np.float32)[m],
+                                device="cuda")
             X /= X.norm(dim=1, keepdim=True).clamp_min(1e-12)
-            acc.index_add_(0, torch.as_tensor(inv[s:e], device="cuda"), X)
+            acc.index_add_(0, torch.as_tensor(inv[s:e][m], device="cuda"), X)
         acc = acc.cpu().numpy()
     else:
         acc = np.zeros((K, d), dtype=np.float64)
         for s in range(0, n, CHUNK):
             e = min(s + CHUNK, n)
-            X = _l2(np.asarray(red[s:e], dtype=np.float32))
-            np.add.at(acc, inv[s:e], X)
+            m = inv[s:e] >= 0
+            if not m.any():
+                continue
+            X = _l2(np.asarray(red[s:e], dtype=np.float32)[m])
+            np.add.at(acc, inv[s:e][m], X)
     return _l2(acc).astype(np.float32)
 
 
@@ -92,35 +113,48 @@ def _modal_full(red, labels, all_ids, C, temperature):
         measure and is reported alongside so the gate's naming is transparent.)
     """
     n = red.shape[0]
-    inv = np.searchsorted(all_ids, labels)
+    # same fragment-floor guard as _centroids_full: sub-floor labels are not in
+    # all_ids and would index out of bounds; mark -1 and skip them.
+    inv = np.searchsorted(all_ids, labels).astype(np.int64)
+    inv[inv >= len(all_ids)] = -1
+    _v = inv >= 0
+    inv[_v & (all_ids[np.clip(inv, 0, len(all_ids) - 1)] != labels)] = -1
     K = len(all_ids)
     sum_top = np.zeros(K); cnt = np.zeros(K); sum_ent = np.zeros(K)
     sum_self = np.zeros(K); n_ambig = 0
     Ct = torch.as_tensor(C, dtype=torch.float32, device="cuda") if _CUDA else None
+    n_used = 0
     for s in range(0, n, CHUNK):
         e = min(s + CHUNK, n)
-        ri = inv[s:e]
+        keep = inv[s:e] >= 0                 # drop sub-floor rows (floor guard)
+        if not keep.any():
+            continue
+        ri = inv[s:e][keep]
+        raw = np.asarray(red[s:e], dtype=np.float32)[keep]
+        n_used += len(ri)
         if _CUDA:
-            X = torch.as_tensor(np.asarray(red[s:e], dtype=np.float32), device="cuda")
+            X = torch.as_tensor(raw, device="cuda")
             X /= X.norm(dim=1, keepdim=True).clamp_min(1e-12)
             sim = (X @ Ct.T) / max(temperature, 1e-6)
             sim = sim - sim.max(1, keepdim=True).values
             ex = torch.exp(sim); resp = ex / ex.sum(1, keepdim=True)
             top = resp.max(1).values
             rc = resp.clamp_min(1e-12); ent = -(rc * torch.log2(rc)).sum(1)
-            self_r = resp[torch.arange(e - s, device="cuda"),
+            self_r = resp[torch.arange(len(ri), device="cuda"),
                           torch.as_tensor(ri, device="cuda")]
             top = top.cpu().numpy(); ent = ent.cpu().numpy(); self_r = self_r.cpu().numpy()
         else:
-            X = _l2(np.asarray(red[s:e], dtype=np.float32))
+            X = _l2(raw)
             resp = rigor.soft_responsibilities(X, C, temperature=temperature)
             top = resp.max(1); ent = rigor.assignment_entropy(resp)
-            self_r = resp[np.arange(e - s), ri]
+            self_r = resp[np.arange(len(ri)), ri]
         n_ambig += int((top < 0.5).sum())
         np.add.at(sum_top, ri, top); np.add.at(sum_ent, ri, ent)
         np.add.at(sum_self, ri, self_r); np.add.at(cnt, ri, 1.0)
     cnt = np.maximum(cnt, 1)
-    return sum_top / cnt, sum_ent / cnt, n_ambig / n, sum_self / cnt
+    # ambiguity fraction is over the rows actually scored (floored partition),
+    # not the raw corpus — reported as such
+    return sum_top / cnt, sum_ent / cnt, n_ambig / max(n_used, 1), sum_self / cnt
 
 
 def _best_jaccard_excluding_noise(ref, ref_inv, ref_ids, ref_sizes, h):
@@ -133,7 +167,10 @@ def _best_jaccard_excluding_noise(ref, ref_inv, ref_ids, ref_sizes, h):
     157 x (#noise points), which would be billions of cells. Jaccard is symmetric,
     so this is the standard best-match metric restricted to real clusters.
     """
-    real = h >= 0
+    # BOTH masks: real HDBSCAN cluster AND a ref row above the fragment floor
+    # (ref_inv == -1 for sub-floor rows; bincount rejects negatives, and a
+    # fancy index would silently wrap -1 to the LAST community — 2026-09-01).
+    real = (h >= 0) & (ref_inv >= 0)
     if not real.any():
         return np.zeros(len(ref_ids))
     h_ids, h_inv = np.unique(h[real], return_inverse=True)
@@ -154,18 +191,27 @@ def _density_full(labels, all_ids, tau, nu):
     pw = config.hdbscan_pointwise_labels_path()
     if not os.path.exists(pw):
         return None
-    hdb = pd.read_parquet(pw)
-    cols = [c for c in hdb.columns if c.startswith("hdbscan_")]
+    # read ONLY the label columns: the two 16.5M-row string id columns
+    # (image_id/image_uid) cost ~5 GB of Python objects and are never used
+    # (2026-09-02 OOM refill).
+    import pyarrow.parquet as pq
+    cols = [c for c in pq.ParquetFile(pw).schema_arrow.names if c.startswith("hdbscan_")]
     if not cols:
         return None
-    ref_ids, ref_inv = np.unique(labels, return_inverse=True)
-    ref_sizes = np.bincount(ref_inv)
+    hdb = pd.read_parquet(pw, columns=cols)
+    _keep_h, ref_ids, _inv_h, _nd_h = rigor.effective_partition(labels)
+    ref_inv = np.full(len(labels), -1, dtype=np.int64)
+    ref_inv[_keep_h] = _inv_h
+    if _nd_h:
+        print(f"[s07h] fragment floor: {len(ref_ids):,} communities, "
+              f"{_nd_h:,} sub-floor rows excluded", flush=True)
+    ref_sizes = np.bincount(ref_inv[ref_inv >= 0], minlength=len(ref_ids))
     row_of = {c: i for i, c in enumerate(ref_ids)}
     best = {c: {"jaccard": 0.0, "noise_frac": 1.0, "setting": None} for c in all_ids}
     for col in cols:
         h = hdb[col].to_numpy()
         jvec = _best_jaccard_excluding_noise(labels, ref_inv, ref_ids, ref_sizes, h)
-        noise_mask = h == -1
+        noise_mask = (h == -1) & (ref_inv >= 0)
         noise_per = np.bincount(ref_inv[noise_mask], minlength=len(ref_ids)) / np.maximum(ref_sizes, 1)
         for c in all_ids:
             i = row_of[c]
@@ -182,19 +228,41 @@ def _kmeans_vs_null(red, labels, fit_sample, seed):
     """Global real-lumps-vs-tessellation diagnostic via MiniBatchKMeans (scales)."""
     from sklearn.cluster import MiniBatchKMeans
     from sklearn.metrics import adjusted_rand_score
-    K = len(np.unique(labels))
+    _keep_k, _ids_k, _inv_k, _nd_k = rigor.effective_partition(labels)
+    K = len(_ids_k)
     N = red.shape[0]
     rng = np.random.default_rng(seed)
     fit_idx = np.sort(rng.choice(N, min(fit_sample, N), replace=False))
-    Xfit = _l2(np.asarray(red[fit_idx], dtype=np.float32))
+    # Gather + normalize IN PLACE into ONE preallocated float32 block. The
+    # previous `_l2(np.asarray(red[fit_idx], dtype=np.float32))` held the fp16
+    # gather, its fp32 cast and the normalized quotient at once (~40 GB at
+    # 1M x 4096) and OOM-killed the v2 refill (2026-09-02). Same values.
+    d = red.shape[1]
+    Xfit = np.empty((len(fit_idx), d), dtype=np.float32)
+    for s in range(0, len(fit_idx), CHUNK):
+        e = min(s + CHUNK, len(fit_idx))
+        Xfit[s:e] = red[fit_idx[s:e]]
+    _l2_inplace(Xfit)
     km = MiniBatchKMeans(n_clusters=K, random_state=seed, n_init=3, batch_size=10000).fit(Xfit)
+    del Xfit
     pred = np.empty(N, dtype=np.int32)
     for s in range(0, N, CHUNK):
         e = min(s + CHUNK, N)
-        pred[s:e] = km.predict(_l2(np.asarray(red[s:e], dtype=np.float32)))
-    ari_real = float(adjusted_rand_score(labels, pred))
+        blk = np.asarray(red[s:e], dtype=np.float32)
+        _l2_inplace(blk)
+        pred[s:e] = km.predict(blk)
+    # ARI on the EFFECTIVE partition rows only — comparing the raw 194k-label
+    # vector against a K=324 k-means would mix conventions (audit 2026-09-01).
+    ari_real = float(adjusted_rand_score(labels[_keep_k], pred[_keep_k]))
     # structureless null: a matched Gaussian (fit_sample rows), kmeans twice.
-    G = _l2(rng.normal(size=(min(fit_sample, N), red.shape[1])).astype(np.float32))
+    # structureless null generated chunk-wise straight into float32 (the
+    # float64 draw + cast + quotient was another ~3x transient).
+    nG = min(fit_sample, N)
+    G = np.empty((nG, d), dtype=np.float32)
+    for s in range(0, nG, CHUNK):
+        e = min(s + CHUNK, nG)
+        G[s:e] = rng.normal(size=(e - s, d))
+    _l2_inplace(G)
     k1 = MiniBatchKMeans(n_clusters=K, random_state=seed, n_init=2, batch_size=10000).fit_predict(G)
     k2 = MiniBatchKMeans(n_clusters=K, random_state=seed + 1, n_init=2, batch_size=10000).fit_predict(G)
     ari_null = float(adjusted_rand_score(k1, k2))
@@ -248,7 +316,7 @@ def run(tau=0.5, nu=0.5, rho=0.5, temperature=0.1, kmeans_fit_sample=1_000_000,
     if not os.path.exists(lab_path):
         print(f"[s07h] reference labels not found: {lab_path}"); return None
     labels = np.load(lab_path)
-    all_ids = np.unique(labels)
+    all_ids = rigor.effective_partition(labels)[1]
     red = config.load_reduced(tag, mode="r")
     d = red.shape[1]
     print(f"[s07h] FULL dataset: {red.shape[0]:,} points, {len(all_ids)} clusters, tag={tag}")
@@ -313,6 +381,11 @@ def run(tau=0.5, nu=0.5, rho=0.5, temperature=0.1, kmeans_fit_sample=1_000_000,
         "operating_point": {"rho": rho, "tau": tau, "nu": nu, "temperature": temperature,
                             "n_pass_at_operating_point": n_pass},
         "density_gate_active": dens is not None,
+        "fragment_floor": {"min_size": rigor.cluster_min_size(),
+                           "k_effective": int(len(all_ids)),
+                           "k_raw": int(np.unique(labels).size),
+                           "n_rows_sub_floor": int(len(labels) - rigor.effective_partition(labels)[0].sum()),
+                           "frac_rows_sub_floor": float(1 - rigor.effective_partition(labels)[0].mean())},
         "free_threshold_sweep": _free_threshold_sensitivity(
             mean_top, mean_self, jac_vec, noise_vec, rho_grid, tau_grid, nu_grid),
     }

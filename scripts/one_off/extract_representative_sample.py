@@ -42,7 +42,7 @@ RANDOM_STATE = 42
 # All known shard roots; only those that currently exist are used per run.
 SHARD_ROOTS = [
     "/media/jubooz/External_2/finished_shards",
-    "/media/jubooz/New Volume/shards",
+    "/media/jubooz/DISK_1/shards",
     "/media/jubooz/External_1/Shards",
     "/media/jubooz/EXTERNAL_3",
 ]
