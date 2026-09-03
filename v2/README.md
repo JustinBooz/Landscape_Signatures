@@ -1,6 +1,6 @@
 # Swiss Landscape Signatures — what we are doing, and what we are working towards
 
-*One page. Plain language. Current as of 2026-09-03 12:20. Detail lives in the five documents linked at the end.*
+*One page. Plain language. Current as of 2026-09-03 17:20. Detail lives in the five documents linked at the end.*
 
 ## The question
 
@@ -17,7 +17,9 @@ to language, to place, and to terrain.
    (only what the photographs themselves contain — caption terms, DINO.txt, sparse-autoencoder atoms; no
    prompts, no invented names), **patch elements** (an 8×8 lattice of region embeddings over the whole corpus,
    so structure can be located inside the frame), and **spatial form** (a frozen 3-D encoder over the LiDAR
-   point cloud around each place — an equal leg, decided 2026-09-02).
+   point cloud around each place — an equal leg, decided 2026-09-02). Two reference frames for the axes, neither
+   promoted (your ruling 2026-09-03): the **family-general** frame (what all three backbones share) and a
+   **DINO-specific** frame (7B × ViT-L), read against the same 7B zones.
 3. **The Element Atlas** — the consumer at the end: a per-element record binding image elements to geography,
    to measured language, and to terrain, with graded (never categorical) membership in cultural geographies.
 4. **Toward an own Swiss Landscape Foundation Model (SLFM)** — the terminal goal, held for its own design
@@ -33,7 +35,7 @@ to language, to place, and to terrain.
 - **No prompts anywhere in the language stack.** Labels are measured terms, verbatim.
 - Heavy work enters through one memory-gated queue; the public website does not change until v2 concludes.
 
-## Where we are (2026-09-02)
+## Where we are (2026-09-03)
 
 **Established.**
 - **The corpus is rebuilt and correct.** 16,576,564 frames, crops fixed (the v1 corpus was ~77 % geometrically
@@ -67,13 +69,13 @@ to language, to place, and to terrain.
   spatially coherent (ρ +0.46 vs 0 under shuffle) and partially predict the image leg (ρ +0.28); a national
   pass would cost ~1,600 GPU-hours. A national best-density source register is built.
 
-**Running now.** The corpus-wide patch stream (both GPUs, TF32 since 22:15, ≈117 img/s, done ≈ 2026-09-04
-midday). Everything else yields to it by your ruling: the expansion identity screen is paused (resumes automatically
-after), the spatial stage-0 spike is stopped with runs 1–9 complete and analysed. Also running on CPU: **environment
-axes** (registered this morning on your go): for every axis with environment content, its *extent* (place-specific,
-regional or national) and its attribution (how much is capture vs environment), on two frames — the registered
-three-backbone frame extended to the instrument's floor, and a DINO-family frame (7B × ViT-L) — with names as
-measured terms only. Battery passed 9/9; the extension run is long (the registered 32-component run took 41 h).
+**Running now.** The corpus-wide patch stream (both GPUs, TF32; 527 of 2,028 shards at 17:14 after a reboot-restart;
+sweep ends ≈ 2026-09-04 evening). Everything else yields to it by your ruling: the expansion identity screen is paused
+(resumes automatically after), the spatial stage-0 spike is complete (runs 1–9 analysed) and its max-extent GPU test is
+held. On CPU/GPU 1 with a low duty cycle: **environment axes** — the family-general frame counted to the instrument's
+floor (the stable shared spectrum ends at **K = 35**; the 30 at the 0.8 bar are unchanged; the 329 within-zone axes lie
+outside that span), now attribution (capture vs environment), extent and verbatim names; the DINO-specific frame
+waits for the certified ViT-L stream.
 
 **Built, waiting to run.** Element Atlas code (battery-certified; its registration is being rewritten for the
 four-leg scope); patch-stream certification and the 7B patch sample (after the sweep).
@@ -82,14 +84,50 @@ four-leg scope); patch-stream certification and the 7B patch sample (after the s
 suite → concordance → interpretation); the bidirectional field model's v2 retrain; language naming after the
 match pairs; SLFM.
 
-## What happens next, in order
+## Roadmap to the Element Atlas and the distilled model (2026-09-03 17:20)
 
-1. Clustering confirmation (00:32) and local axes (02:41) are complete → environment axes (running) close the continuum account.
-2. Atom-match pairs are complete (2026-09-03 01:13) → language naming from measured terms.
-3. Patch stream completes and is certified → patch-level sparse autoencoders → elements can be located in frames.
-4. Spatial spike verdict → stage-1 battery → multi-tile pilot (user decides sequencing and storage, §15 of the draft).
-5. Element Atlas registration rewritten for all four legs → runs last.
-6. SLFM design session.
+Dates are plain estimates from measured rates on this machine; "gate" means a battery or user ruling that
+must pass first. Nothing below is a finding until it lands.
+
+**Phase 0 — finish what is running (now → 2026-09-05)**
+| Lane | Left to do | Owner | Estimate |
+|---|---|---|---|
+| ViT-L patch stream | 1,500 of 2,028 shards (527 done; TF32, both GPUs, ~117 img/s); then the 7B fit-sample 8×8 pass (~4 h, GPU 0) and certification arms A–F → `PATCH_STREAM_CERTIFIED` | patch session | sweep ≈ 09-04 evening; certified ≈ 09-05 |
+| Environment axes (F3 / FD) | F3 count-to-the-floor DONE (stable spectrum ends at K = 35); running: post-processing, attribution (capture vs environment), extent (place / regional / national), verbatim names; FD frame waits for the certified ViT-L CLS sidecars | local-axes session | F3 report ≈ 09-04; FD ≈ 09-05 |
+| Spatial leg — max-extent test | 7 sites prepared, CPU dry runs clean; the ~1.5 h GPU run is **HELD on your ruling** (GPUs belong to the patch stream until it ends) | spatial session | run 09-04 evening after the sweep |
+| Expansion screener + missing pass | paused; resumes automatically after the sweep (~1.5 days), then the relocation pass and report | pipeline session | ≈ 09-06 |
+| Language naming (§18) | all three atom-match pairs done; naming from measured terms not yet scheduled | pipeline session | 09-05 (CPU, alongside) |
+
+**Phase 1 — locate structure inside frames (2026-09-05 → 09-10)** · gate: patch stream certified
+1. Region axes (s35, registered) on the 8×8 stream; expect the same stability-bound stop as F3 — the DINO
+   frame is where the tail is looked for.
+2. Patch-level sparse autoencoders (needs the token path in `sae.py`; open Layer-B decision: raw-streaming
+   refit vs projected reference) → region atoms with certified region↔term scoring (DINO.txt, 64 regions).
+3. FD environment axes + ViT-L patch-term naming for every axis pole.
+
+**Phase 2 — spatial leg to a national record (2026-09-04 → ~09-25)** · your rulings at each step
+1. Max-extent GPU test → stage-1 encoder-level battery → 3–4-tile pilot across the acquisition strata.
+2. National build at the adopted speed levers (grid-shared levels, 300k-voxel budget, bf16 with one fp32
+   reference): ~6,900 4090-hours as first built ⇒ the levers must bring it under ~2 weeks on both cards;
+   this is the long pole and competes with SLFM for the GPUs.
+
+**Phase 3 — Element Atlas (2026-09-10 → ~09-20, CPU; runs LAST by your ruling)** · gate: registration
+1. Rewrite `config/element_atlas_registration.yaml` for four legs (CLS + patch atoms, DINO.txt patch terms,
+   spatial form channel as interface until stage 1 lands) → REGISTERED.
+2. Run ea00–ea06 (48 GB gate): elements × geography × language × cultural layers, graded membership,
+   uncertainty rendering; internal deliverable first, public rendering only when v2 concludes.
+
+**Phase 4 — distilled landscape model, SLFM (design session ~09-08; training ~09-15 → ~10-10)**
+1. Design session first (2–3 days, no training before it): the six open questions (scratch vs teacher-init,
+   patch-distillation source, ViT-B→L gate, caption tower, geometry targets, eval protocol).
+2. Student ViT-B/16 at 256 px, bf16, distilled from the three frozen teachers (student forwards only), staged
+   losses gated one by one; the certified apparatus is the evaluation — the continuum must reproduce.
+3. ~6 h/epoch at 800 img/s ⇒ 4–6 days per stage on both free GPUs; a certified checkpoint with its
+   evaluation report ≈ 4 weeks after the design session **if** the GPUs are free — the spatial national
+   build is the conflict to schedule around.
+
+**Critical path:** patch stream (09-05) → patch SAEs + region axes (09-10) → Atlas registration and run
+(09-20); SLFM design can start 09-08 in parallel; GPU time is the binding constraint from 09-05 on.
 
 ## Where the detail lives (five documents; nothing else is live)
 
