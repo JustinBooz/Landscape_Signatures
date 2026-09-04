@@ -26,6 +26,11 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-04 17:05 EULER (Euler-for-Spatial session owns execution from 16:25):** round 1 (sidecars 12847278, identity 12847281) had
+  started — every task failed its STAC calls with `Cannot assign requested address`: **Euler compute nodes have no direct internet**;
+  login nodes reach data.geo.admin.ch (HTTP 200). Both jobs cancelled; all five sbatch scripts now `module load eth_proxy` (fallback:
+  explicit proxy.ethz.ch:3128 exports) before any network call; a compute-node proxy test job (12848857) is queued on priority.
+  Resubmission of round 1 waits for that test to show the STAC endpoint reachable from a compute node.
 - **2026-09-04 16:25 EULER ROUND 1 HANDED TO THE "Euler for Spatial" SESSION (user).** State at handoff: jobs 12847278 (`sp_sidecars`,
   200-task array) + 12847281 (`sp_identity`) PENDING on priority; env `$HOME/envs/spatial_cpu` built (Miniforge under `$HOME/miniforge3`,
   symlinked `miniconda3`); package at `$HOME/landscape_signatures`; sbatch activation fix committed 3c352f2. Owed by that session:

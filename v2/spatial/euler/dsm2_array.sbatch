@@ -6,6 +6,11 @@
 #SBATCH --time=02:00:00
 #SBATCH --output=/cluster/scratch/%u/spatial/logs/dsm2_%A_%a.out
 set -euo pipefail
+# Euler compute nodes have no direct internet: route HTTP(S) through the ETH proxy (module eth_proxy sets
+# http_proxy/https_proxy; urllib + requests honour them). Verified 2026-09-04 after every task of round 1 failed
+# with 'Cannot assign requested address'.
+module load eth_proxy 2>/dev/null || export http_proxy=http://proxy.ethz.ch:3128 https_proxy=http://proxy.ethz.ch:3128
+export HTTP_PROXY="$http_proxy" HTTPS_PROXY="$https_proxy"
 ROOT=/cluster/scratch/$USER/spatial; mkdir -p "$ROOT/logs"
 source "$HOME/miniconda3/etc/profile.d/conda.sh" 2>/dev/null || true; conda activate "$HOME/envs/spatial_cpu"
 cd "$HOME/landscape_signatures/v2/spatial/euler"
