@@ -63,6 +63,28 @@ is ~3 TB (≈ 41k 1-km tiles, mean 116 MB measured on the pilot sites; gen-2 til
 | `/cluster/scratch/jubooz` | **2.50 TB soft / 2.70 TB hard; 1 M files soft** | The whole ~1 TB asset fits on scratch at once, with ≥ 1 TB headroom for rolling raw staging (peak ~50 GB per task) — no need to ship batch-by-batch. File count ~41k COPC + ~41k provenance + transient raw ≪ 1 M. Purge policy: check the scratch retention window; rsync the asset home as soon as it is complete. |
 | `/cluster/home/jubooz` | 45 GB soft / 50 GB hard | Holds the CPU conda env (~3–5 GB) and the code checkout; nothing else. |
 
+## 5b. Measured footprint (2026-09-04 12:55, frozen manifest) — the storage decision it forces
+
+| quantity | value |
+|---|---|
+| 1-km tiles holding frames | **38,683** (frames sit in nearly every tile of the country; median 139 frames/tile, 7,274 tiles with < 10) |
+| tiles incl. the 3 × 3 neighbourhood every window needs | **50,722** |
+| lossless COPC asset at 100 / 116 (measured mean) / 150 MB per tile | **5.1 / 5.9 / 7.6 TB** |
+| what we own | 2 TB drive (empty) · Euler scratch 2.7 TB hard · local free: `/` 1.1 TB, DISK_2 0.44 TB |
+
+The spatial session's asset contract (lossless preferred; 0.16 m keep-nearest-centre thinning only where the source
+is denser than that) saves almost nothing nationally, because gen-1/gen-2 spacing (0.22–0.32 m) is already coarser
+than 0.16 m. So a **persisted lossless national asset does not fit on anything we own.** Options for the user:
+
+1. **Transient waves (no new hardware).** Euler builds the asset in ~3 waves of ≤ 2.3 TB (scratch-bounded); each
+   wave is rsynced to the 2 TB drive + `/`, the local GPUs encode its windows (~8 h per wave), the wave is deleted.
+   Persisted record = embeddings + per-tile provenance + the Euler build recipe (re-buildable, not re-readable).
+   Cost: the design's "anything re-renders from the scene asset" promise (§2.5) becomes "anything re-builds it".
+2. **Buy ~8 TB** (one HDD; the asset is a cold archive read once per encode pass — the "spinning = image archives
+   only" placement rule would need an explicit exception for it). Lossless, persisted, simplest for rigor.
+3. **A coarser thinning as a registered deviation** (e.g. 0.3 m keep-nearest-centre ≈ half the W1 voxel): ~2× smaller
+   ⇒ ~3 TB — still above the 2 TB drive, and it changes the record. Not recommended.
+
 ## 6. Rulings (user, 2026-09-04)
 
 1. **Asset home = the user's empty 2 TB drive** (ext4, mounted by LABEL, connected when the asset is ready; ~1 TB
