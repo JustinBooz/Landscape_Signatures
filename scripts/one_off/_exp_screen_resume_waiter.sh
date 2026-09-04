@@ -22,7 +22,7 @@ done
 # screener (19 GB) — the two cannot share the 5090. Wait until no patch unit
 # (vitl-patch*, certify-1, 7b-sample, certify-2 — the patch session's exact names) is active;
 # its later stages (post-sweep s35-s37) share the cards and do not block the screener.
-MARKER=$R/graph_pipeline/outputs_v2_vitl/certification/PATCH_STREAM_CERTIFIED.marker
+MARKER=$R/graph_pipeline/outputs_v2_vitl/PATCH_STREAM_CERTIFIED.marker   # written at the outputs root (19:54 2026-09-04), not under certification/
 # Busy while the patch chain has not yet certified (marker absent AND its post-sweep
 # driver is alive) or any of its GPU-0 units is active — closes the gap between the
 # sweep ending and certify-1 being admitted (2026-09-04 14:25).
