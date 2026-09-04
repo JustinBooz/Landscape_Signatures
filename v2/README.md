@@ -58,9 +58,9 @@ to language, to place, and to terrain.
   fine-grained scene content the frame-level axes cannot carry — which is what the patch stream is for.
 - **Language is grounded in the photographs** — with one open audit item (F16, 2026-09-04): for ~40 % of the 56k
   caption frames (Mapillary) the captioned image was a sibling processing version of the corpus member, not the member
-  itself. Your ruling: measure first — the caption images are being replaced by the exact corpus pixels tonight (route (a)),
-  the bridge is re-certified on them and compared with its 09-02 certification; re-captioning (route (b)) only if the gates
-  fail. The cause can no longer recur: every corpus read now goes through one resolver that verifies the tar's identity
+  itself. Resolved 09-04 21:48: the images were replaced by the corpus pixels and the bridge re-certified on them with the
+  same result (median AUC 0.771 → 0.775, all gates pass), so the captions stand and no re-captioning is needed. The cause can
+  no longer recur: every corpus read now goes through one resolver that verifies the tar's identity
   against the extraction record, and a commit hook rejects any new tar glob. 168k prompt-free captions; sparse autoencoders on all three
   backbones; all three cross-model atom matches done — 11 % of live 7B atoms have a significant AIM partner, 23 % a V-JEPA2 partner, and 38 % of AIM atoms a V-JEPA2 partner (the smaller vocabularies map back at 56 / 70 / 35 %);
   a DINO.txt bridge certified on photograph content annotates all 30 axes and agrees with the caption channel in

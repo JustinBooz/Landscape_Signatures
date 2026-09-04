@@ -768,3 +768,8 @@ under-read the fraction (68 % / 28 %). All expansion frames resolved to the scre
 (`equivalent_not_identical`, 11,777) or an identical copy (35); every sequence frame to an identical copy. 0 unresolved, 0 tar
 errors. Old files kept in `caption_campaign/images_VOID_F16/`; audit tables `outputs_v2_7b/f16_caption_image_audit.{parquet,json}`.
 Next: bridge `certify` on the repaired images vs the 2026-09-02 certification (`f16_certification_comparison.json`).
+
+**F16 closed (2026-09-04 21:48).** Re-certification of the DINO.txt bridge on the repaired images (module unchanged):
+median frame AUC 0.7706 → 0.7753, 75 % > 0.55 in both, all gates PASS; per-term ΔAUC median −0.0004 (min −0.006, max +0.109).
+Accepted with deviation annex 2 in `v2/dinotxt_bridge_prereg.md`; captions stand; annotate re-run for consistency. The
+non-canonical expansion copies (577 GB, quarantined 15:51) deleted 21:50 on that acceptance (user: "reclaim as soon as safe").

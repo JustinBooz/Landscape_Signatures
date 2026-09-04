@@ -110,3 +110,15 @@ Recorded deviations of the rewrite, each stated against the registered text:
    contrastive terms — linkage to 7B SAE atoms runs through image coordinates only.
 7. **Vocabulary groundedness** (non-visual measured terms such as *grandeur, europe,
    watermark, json*) is CHARACTERIZED in the outputs, never filtered.
+
+### Deviation annex 2 — F16 caption-image repair and re-certification (2026-09-04)
+Audit F16 found that the caption-campaign JPEGs for 88.0 % of mapillary_expansion and 38.3 % of mapillary_sequence caption
+frames were sibling processing versions of the corpus member (first-wins tar glob in the 08-13 extraction; grey-level |diff|
+median ≈ 5, p90 ≈ 19). Route (a) per the user: the 12,543 affected JPEGs were replaced by the exact canonical member bytes
+(`scripts/one_off/f16_repair_caption_images.py`, resolver `graph_pipeline/corpus_tars.py`; old files in `images_VOID_F16/`),
+and `certify` was re-run UNCHANGED on the repaired images (module sha unchanged, 5d6f068d…). Result vs the 2026-09-02
+certification: **median frame AUC 0.7706 → 0.7753, 75 % of terms > 0.55 in both, same 24 terms, all three gates PASS**;
+per-term ΔAUC median −0.0004 (min −0.0062 `yellow dashed line`, max +0.1089 `mini`). Accepted: the photograph-content
+certification is insensitive to the sibling-pixel defect; the existing captions stand (route (b) not warranted).
+`annotate` re-run on the repaired images for pixel consistency of the delivered axis annotations. Outputs of the 09-02 run
+kept under `dinotxt_bridge/PRE_F16_2026-09-02/`; comparison `f16_certification_comparison.json`.
