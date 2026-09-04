@@ -60,6 +60,10 @@ def build(spot_check=8):
     cands = {}
     for root in ROOTS:
         for p in glob.glob(os.path.join(root, "**", "*.tar"), recursive=True):
+            # quarantined non-canonical copies and the never-audited _hold_native folders are
+            # not candidates at all — they must not even appear as an option (F16, 2026-09-04)
+            if "QUARANTINE" in p or "/_hold_native/" in p:
+                continue
             cands.setdefault(os.path.basename(p), []).append(p)
     rows = []
     for rj in sorted(glob.glob(f"{CLS_DIR}/*.rows.json")):
