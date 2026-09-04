@@ -105,3 +105,18 @@ Sequencing if approved: max-extent test (local, 1.5 h) → two-tile identity bui
 on Euler (~1 day) → rsync (~hours) → local `encode_windows.py` national pass (~1 GPU-day) → stage-1 battery on the
 frozen format. The spatial national record then lands about a week after the patch sweep instead of competing
 with it.
+
+## 7. Data-quality jobs on Euler (user ruling 2026-09-04 15:55: "if our spatial data can be higher quality by using Euler then we need to do that")
+
+| source (best-density rule) | route | status 2026-09-04 | facts measured |
+|---|---|---|---|
+| **Neuchâtel SITN LiDAR 2022** (registry 120 pts/m²) | static STAC, 3,218 COPC tiles of 500 m, open | **fetcher built + tested** (`euler/fetch_ne.py`, `ne_array.sbatch`, 17 regions): 1 corpus tile = 4 COPC parts in 25 s | covers **815 scene tiles / 143,993 frames** (859 tiles with neighbourhoods); parts 106–539 MB, header density **135–217 pts/m²**, point format 7, classes 2 / 3 / 4 / 5 / 7 / 18 / **31** (custom — mapping needed); raw ≈ 1 TB ⇒ waves on scratch |
+| **Aargau AGIS LiDAR 2024** (85 pts/m²) | per-municipality LAS download API (GET only; response slow — probe running) | route being probed; fetcher not written | covers the AG scene tiles (13.2 % of frames per the register) |
+| **Geneva SITG LiDAR 2025** (≥100 pts/m²) | only the interactive "extracteur de données" (map.sitg.ge.ch showextractpanel) — no scriptable endpoint found | **manual order by the user** (one extraction for the GE bbox), then the file is treated like a cantonal tile set | 1.3 % of frames |
+| swissSURFACE3D gen-2 refresh | STAC (already wired) | covered by `sidecars.py` (latest survey per tile); a recurring 24 h job re-queries and re-fetches changed tiles when the streaming pass is repeated | — |
+| Bern city 2023 (30 pts/m²) | geoportal order, max 50 ha per order | not pursued unless the order can be scripted | — |
+
+Thinning (spatial contract): none in the raw fetch; 0.16 m keep-nearest-centre only where the source is denser than that
+(all NE parts are), applied in the pre-cut step or at read time, recorded per tile. Class schemas are mapped to the
+encoder's class groups by the spatial session (NE code 31 open).
+
