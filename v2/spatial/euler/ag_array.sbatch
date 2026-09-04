@@ -1,0 +1,12 @@
+#!/usr/bin/bash
+#SBATCH --job-name=sp_ag
+#SBATCH --array=0-195%3          # 196 municipalities with corpus frames; on-demand zips up to ~25 GB, one stream each
+#SBATCH --cpus-per-task=4
+#SBATCH --mem-per-cpu=4G         # laspy full read of one LAS at a time
+#SBATCH --time=24:00:00
+#SBATCH --output=/cluster/scratch/%u/spatial/logs/ag_%A_%a.out
+set -euo pipefail
+ROOT=/cluster/scratch/$USER/spatial; mkdir -p "$ROOT/logs"
+source "$HOME/miniconda3/etc/profile.d/conda.sh" 2>/dev/null || true; conda activate "$HOME/envs/spatial_cpu"
+cd "$HOME/landscape_signatures/v2/spatial/euler"
+python fetch_ag.py --index "$SLURM_ARRAY_TASK_ID" --nindex 196 --root "$ROOT"

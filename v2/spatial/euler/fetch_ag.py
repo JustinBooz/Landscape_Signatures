@@ -1,0 +1,128 @@
+"""Aargau AGIS LiDAR 2024 (best-density source, 85 pts/m²) — Euler CPU job (user ruling 2026-09-04).
+
+Route: `https://api.geo.ag.ch/v1/data/downloads/AGIS.kai_lidarpoint24/download/LAS/gemeinde_<Name>`
+— one on-demand zip per municipality (GET only; the server builds the archive first, minutes; no
+HTTP Range: a download must complete in one stream; Aarau = 24.6 GB). Municipalities = the 196 with
+corpus frames (`out/ag_municipalities_frames.csv`, names from the geodata sidecar). Per municipality:
+download → unzip → every LAS converted to LAZ (lazrs) under
+<root>/cantonal/ag_lidar2024/<Name>/, per-file provenance (header bounds, point count / format,
+class histogram from a 1 M-point sample, sha1), a tile index (1-km LV95 tiles → files) so the
+loader can gather a 3×3 neighbourhood, the class legend, and the zip deleted. Idempotent per
+municipality. Licence: AGIS open data (registry: open) — attribution to confirm.
+
+Usage: python fetch_ag.py --municipality Wiliberg [--root out] | --index i --nindex n
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import time
+import urllib.parse
+import zipfile
+
+import numpy as np
+import pandas as pd
+import requests
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC_ID = "ag_lidar2024"
+URL = "https://api.geo.ag.ch/v1/data/downloads/AGIS.kai_lidarpoint24/download/LAS/gemeinde_{name}"
+# Registry: classes 1,2,3,6,7,9,17,64. 1–18 verbatim ASPRS LAS 1.4; 64 = AGIS-specific (unpublished).
+CLASS_LEGEND = {1: "Unclassified", 2: "Ground", 3: "Low Vegetation", 6: "Building", 7: "Low Point (noise)",
+                9: "Water", 17: "Bridge Deck", 64: "AGIS-specific class — legend not published; requested"}
+LEGEND_SOURCE = "ASPRS LAS 1.4 R15 standard table for 0–18; AGIS product metadata lists codes only (2026-09-04)"
+
+
+def sha1(p):
+    h = hashlib.sha1()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 24), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def download(name, dest, tries=3):
+    url = URL.format(name=urllib.parse.quote(name))
+    for t in range(tries):
+        try:
+            with requests.get(url, stream=True, timeout=(60, 600)) as r:
+                if r.status_code != 200:
+                    return dict(status=f"http_{r.status_code}", url=url)
+                total = int(r.headers.get("Content-Length", 0)); got = 0
+                with open(dest + ".part", "wb") as f:
+                    for chunk in r.iter_content(1 << 22):
+                        f.write(chunk); got += len(chunk)
+                if total and got != total:
+                    raise IOError(f"short read {got}/{total}")
+                os.replace(dest + ".part", dest)
+                return dict(status="downloaded", url=url, bytes=got)
+        except Exception as e:
+            err = str(e)[:120]; time.sleep(30 * (t + 1))
+    return dict(status="failed", url=url, error=err)
+
+
+def convert(las_path, out_dir):
+    import laspy
+    with laspy.open(las_path) as f:
+        h = f.header
+        pts = next(f.chunk_iterator(1_000_000))
+        cls = np.asarray(pts.classification)
+    las = laspy.read(las_path)
+    out = os.path.join(out_dir, os.path.splitext(os.path.basename(las_path))[0] + ".laz")
+    las.write(out)
+    hist = np.bincount(cls.astype(np.int64), minlength=128)[:128]
+    return dict(file=os.path.basename(out), n_points=int(h.point_count), point_format=int(h.point_format.id),
+                version=f"{h.version.major}.{h.version.minor}", mins=[float(v) for v in h.mins], maxs=[float(v) for v in h.maxs],
+                class_hist_sample={int(i): int(c) for i, c in enumerate(hist) if c}, sha1=sha1(out), bytes=os.path.getsize(out))
+
+
+def fetch_municipality(name, root):
+    out = os.path.join(root, "cantonal", SRC_ID, re.sub(r"[^A-Za-z0-9_.-]", "_", name))
+    prov = os.path.join(out, "provenance.json")
+    if os.path.exists(prov):
+        return "skip"
+    os.makedirs(out, exist_ok=True)
+    zpath = os.path.join(out, "_download.zip"); t0 = time.time()
+    r = download(name, zpath)
+    if r["status"] != "downloaded":
+        json.dump(dict(source_id=SRC_ID, municipality=name, download=r, built=time.strftime("%FT%T")), open(prov + ".failed", "w"), indent=1)
+        return r["status"]
+    files = []
+    with zipfile.ZipFile(zpath) as z:
+        members = [m for m in z.namelist() if m.lower().endswith(".las")]
+        for m in members:
+            lp = z.extract(m, os.path.join(out, "_las"))
+            files.append(convert(lp, out)); os.unlink(lp)
+    shutil.rmtree(os.path.join(out, "_las"), ignore_errors=True); os.unlink(zpath)
+    tiles = {}
+    for f in files:
+        for tx in range(int(f["mins"][0] // 1000), int(f["maxs"][0] // 1000) + 1):
+            for ty in range(int(f["mins"][1] // 1000), int(f["maxs"][1] // 1000) + 1):
+                tiles.setdefault(f"{tx}-{ty}", []).append(f["file"])
+    json.dump(dict(source_id=SRC_ID, provider="AGIS Aargau", year=2024, municipality=name, crs="EPSG:2056",
+                   licence="AGIS open data (registry: open; attribution to confirm)", download=r, n_files=len(files),
+                   n_points=int(sum(f["n_points"] for f in files)), class_legend={str(k): v for k, v in CLASS_LEGEND.items()},
+                   legend_source=LEGEND_SOURCE, thinning="none", noise_classes_removed=False, files=files, tiles=tiles,
+                   seconds=round(time.time() - t0), built=time.strftime("%FT%T")), open(prov, "w"), indent=1)
+    return "ok"
+
+
+def main(a):
+    if a.municipality:
+        names = [a.municipality]
+    else:
+        df = pd.read_csv(os.path.join(HERE, "out", "ag_municipalities_frames.csv"))
+        names = list(df.iloc[:, 0].astype(str))[a.index::a.nindex]
+    os.makedirs(os.path.join(a.root, "cantonal"), exist_ok=True)
+    for n in names:
+        t0 = time.time(); st = fetch_municipality(n, a.root)
+        print(f"[ag] {n}: {st} ({round(time.time() - t0)} s)", flush=True)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--municipality", default=None); ap.add_argument("--index", type=int, default=0); ap.add_argument("--nindex", type=int, default=1)
+    ap.add_argument("--root", default=os.path.join(HERE, "out"))
+    main(ap.parse_args())
