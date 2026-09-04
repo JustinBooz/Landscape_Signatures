@@ -54,7 +54,9 @@ to language, to place, and to terrain.
   *shared* across zones rather than place-specific, they close only ~8 % of the adequacy gap, and half are
   dominated by capture source. The unexplained local variance is not hidden landscape axes; it is capture and
   fine-grained scene content the frame-level axes cannot carry — which is what the patch stream is for.
-- **Language is grounded in the photographs.** 168k prompt-free captions; sparse autoencoders on all three
+- **Language is grounded in the photographs** — with one open audit item (F16, 2026-09-04): for ~40 % of the 56k
+  caption frames (Mapillary) the captioned image was a sibling processing version of the corpus member, not the member
+  itself; effect unmeasured, decision pending. 168k prompt-free captions; sparse autoencoders on all three
   backbones; all three cross-model atom matches done — 11 % of live 7B atoms have a significant AIM partner, 23 % a V-JEPA2 partner, and 38 % of AIM atoms a V-JEPA2 partner (the smaller vocabularies map back at 56 / 70 / 35 %);
   a DINO.txt bridge certified on photograph content annotates all 30 axes and agrees with the caption channel in
   direction (median rank correlation 0.25), not term-for-term.

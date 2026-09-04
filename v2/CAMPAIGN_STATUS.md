@@ -26,6 +26,13 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-04 15:20 F16 — caption images ≠ corpus pixels for ~40 % of caption frames (Mapillary).** Found by the patch session's
+  certification arm A2; verified + root-caused here: the 08-13/14 caption extraction read the SECONDARY tar roots (pre-fix first-wins glob,
+  same defect class as the screener's voided 9 %); captions for 68 % of mapillary_expansion / 28 % of mapillary_sequence frames describe a
+  sibling image version (mean |diff| 2–18 grey levels on my sample). Inherits: caption corpus, axis pole concepts, DINO.txt bridge ground
+  truth, §18 naming. **User decision:** (a) measure first — re-embed the affected frames from canonical tars, re-run the bridge frame-AUC
+  against the existing captions (~30 min GPU), accept with a deviation if the gates hold; or (b) re-extract + re-caption ~22k frames × 4
+  models (GPU-days). `results_1_audit.md` F16.
 - **2026-09-04 14:22 PATCH STREAM SWEEP COMPLETE: 16,576,564 / 16,576,564 rows over 2,028 shards** (patch session; started 15:02
   09-02, TF32 from 22:15, one reboot). Post-sweep chain running: certification arms → 7B fit-sample 8×8 pass (GPU 0) → marker → region
   axes / SAEs / terms. Screener resume-waiter re-armed 14:25 to block until the certification marker exists (closes the gap before

@@ -707,3 +707,32 @@ cases (`scripts/one_off/test_s07e_ami_fast.py`); 4.0 s at n = 3 M / 2.55 M singl
 at v2 scale. (c) Earlier the same day: co-association streamed per labeling (`_coassoc_streamed`, equality with
 `rigor.co_association_stability` to 1e-12), paradigm parquets read one at a time, no duplicate full copies
 (the 13:39 OOM). No s07e output existed before the fix, so nothing is voided. Relaunched as `v2-confirm-refill9`.
+
+## F16 — caption-campaign images for Mapillary frames are NOT the corpus pixels (found 2026-09-04 by the patch session's arm A2; verified + root-caused here)
+
+**Symptom.** Arm A2 of the patch-stream certification (bridge-forward reproduction on the 55,971 caption frames) found
+that `v2_data/caption_campaign/images/<uid>.jpg` differs from the corrected tar member for **68 % of mapillary_expansion
+and 28 % of mapillary_sequence** caption frames (same size; mean |pixel diff| 12–39 of 255 on its sample); apple, google,
+flickr, commons and pano frames are pixel-identical (`scripts/one_off/_diag_a2.py`, 1,600 frames, 200 per source).
+
+**Verification here (10 frames, `s30`'s own tar resolver over its roots).** Every mapillary_expansion caption image is
+pixel-identical (mean |diff| 0.0) to the member in the SECONDARY root `v2_data/corrected_crops` and differs from the
+CANONICAL member in `/media/jubooz/Data_1/v2_expansion_corrected/native_corrected` by 2.1–17.7; mapillary_sequence
+frames likewise match one of two `v2_data` copies and differ (0.8–11.0) from the other; google frames match (0.0).
+
+**Cause.** The caption images were extracted on 2026-08-13/14 by `s30_extract_images.py` BEFORE its canonical-first
+root order (2026-09-01): a first-wins glob over roots holding duplicate tar basenames with DIFFERENT pixels — the same
+defect class as the corpus-wide screener's voided 9 % "failures" (2026-08-29). The corpus embeddings are of the canonical
+pixels (screener pass@0.90 = 1.000 against the canonical root). So for roughly 40 % of the caption frames the VLM captions
+describe a sibling image version (different crop/processing pass of the same scene), not the corpus member.
+
+**What inherits it.** The 167,913-caption corpus and every consumer of its Mapillary rows: axis pole concepts (caption T1
+channel), the DINO.txt bridge's certification ground truth and its embedded frames (it read the same disk images; its
+pole SELECTION used corpus 7B scores — a mixed reference), SAE-match naming (§18, pending), local/environment-axis names
+via the caption→concept chain. Not affected: anything computed from the tars directly (embeddings, patch stream, screener).
+
+**Status.** Recorded; nothing voided yet. Expected effect on caption CONTENT is small (same scene, mean |diff| single- to
+low-double-digit grey levels) but unmeasured. Two routes for the user (`CAMPAIGN_STATUS` 2026-09-04): (a) MEASURE first —
+re-embed the affected frames from the canonical tars and re-run the bridge frame-AUC certification against the existing
+captions (GPU ~30 min); accept with a dated deviation if the gates hold; (b) re-extract from the canonical tars and
+re-caption the affected ~22k frames × 4 models (GPU-days). `s30` is already canonical-first for any new extraction.
