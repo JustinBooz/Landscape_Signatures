@@ -26,6 +26,11 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-04 16:20 USER: "delegate work to Euler asap" → deployment prepared, blocked only on Euler access.** `v2/spatial/euler/deploy_to_euler.sh`
+  (one shot: rsync the built package — code, region/tile tables, registry; no rasters/LiDAR — build the CPU env, submit `sp_sidecars`,
+  `sp_rasters` (582 regions), `sp_identity`; idempotent) + `pull_from_euler.sh`. None of these jobs depends on the max-extent verdict
+  (that gates only the encoder pass, which is local). **Blocker: `ssh euler` → "Permission denied (publickey,keyboard-interactive)"** —
+  this box has no key on Euler; the user must complete the ETH login once (`ssh-copy-id jubooz@euler`), then the deploy runs.
 - **2026-09-04 15:55 USER: use Euler wherever it raises spatial data quality.** Next build: cantonal dense-cloud fetchers (NE STAC COPC,
   AG per-municipality API, GE SITG extractor) → per-tile LAZ in a documented class schema + provenance, thinned only where denser than
   0.16 m spacing (spatial contract); routes being probed now. Recorded in DECISIONS §8.
