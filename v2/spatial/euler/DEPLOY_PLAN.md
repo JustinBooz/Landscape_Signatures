@@ -34,7 +34,10 @@ with room; nothing else of ours runs there.
   heavily overlapping arrays (4.1 + 1.9 GB per region) — more than the 2.5 TB scratch quota and more than the 2 TB home
   drive; the local test ran with zero buffers (20k × 20k) and never exercised the defaults. The non-overlapping products
   are ≈ 77 GB (national 2 m DTM mosaic) + ≈ 0.8 TB (0.5 m surface over the 50,722 scene/neighbour tiles, no per-region
-  duplication). That redesign belongs to the spatial lane; the array is submitted only after it (`SUBMIT_RASTERS=1`).
+  duplication). **Redesigned by the spatial lane (16:55): the only Euler raster product is ONE national 2 m DSM** (0.5 m tiles
+  streamed transiently over the 50,722 tiles, 4×4 mean + max band, int16 cm, ~39 GB, LV95 km-aligned, coverage mask; windows
+  ≤ 400 m are cut from LiDAR returns, L9+ read the local GLO-30; no DTM) — its job script is the spatial lane's to write and
+  test locally; it becomes **round 2** of this plan after §5 verifies, submitted with `SUBMIT_RASTERS=1`.
 - **National LiDAR / scene asset** (`asset_array.sbatch`): withdrawn design; never submitted.
 - **Cantonal dense clouds (NE/GE/AG fetchers)**: after the identity check passes and the user picks the storage route.
 
