@@ -30,7 +30,7 @@ Dated state, one line each:
   regional 0.5 m DSM / 2 m DTM mosaic builder — **byte-identical to the pilot rasters** over the Montreux overlap (5,000 samples, max
   diff 0.0 m); per-tile sidecar builder (surveys, latest year, generation, COPC header density via HTTP range — 27.2 pts/m² measured
   on a gen-2 tile; nominal for gen-1 zips); identity-check script (129 Montreux windows: point count, class histogram, voxel count,
-  raster samples) with its A-vs-A self-test running; SLURM arrays for all three + the CPU env. Nothing submitted to Euler yet: waits for
+  raster samples) — A-vs-A self-test PASS 129/129 in 25 s; SLURM arrays for all three + the CPU env. Nothing submitted to Euler yet: waits for
   the max-extent GPU test (user ruling) and Euler access.
 - **2026-09-04 15:30 USER: the pipeline session keeps the pipeline and tasks in order; it does not write the Euler-for-spatial
   scaffolding** (`build_scene_asset.py`, `identity_check.py`, CPU env) — that stays with the Euler/spatial lane sessions; the
