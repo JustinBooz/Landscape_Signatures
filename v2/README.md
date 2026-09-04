@@ -1,6 +1,6 @@
 # Swiss Landscape Signatures — what we are doing, and what we are working towards
 
-*One page. Plain language. Current as of 2026-09-04 14:30. Detail lives in the five documents linked at the end.*
+*One page. Plain language. Current as of 2026-09-04 18:00. Detail lives in the five documents linked at the end.*
 
 ## The question
 
@@ -97,7 +97,8 @@ must pass first. Nothing below is a finding until it lands.
 |---|---|---|---|
 | ViT-L patch stream | **sweep DONE 09-04 14:22** (2,028 shards, all rows); left: certification arms, the 7B fit-sample 8×8 pass (~3–4 h, GPU 0), arms A1/C8 → `PATCH_STREAM_CERTIFIED` | patch session | certified ≈ 09-04 night |
 | Environment axes (F3 / FD) | F3 count-to-the-floor DONE (stable spectrum ends at K = 35); running: post-processing, attribution (capture vs environment), extent (place / regional / national), verbatim names; FD frame waits for the certified ViT-L CLS sidecars | local-axes session | F3 report ≈ 09-04; FD ≈ 09-05 |
-| Spatial leg — max-extent test | 7 sites prepared, CPU dry runs clean; the ~1.5 h GPU run is **HELD on your ruling** until the patch certification frees a card; then the two-tile identity check (Euler plan) | spatial session | 09-04 night / 09-05 |
+| Spatial leg — max-extent test | 7 sites prepared, CPU dry runs clean; the ~1.5 h GPU run waits for the GPUs to free after the 7B fit-sample passes | spatial session | ≈ 02:00 on 09-05 |
+| Euler (CPU, no GPUs) | **Round 1 VERIFIED 17:50** — identity check Montreux 129/129 + Rorschach 109/109 windows, zero difference (compute nodes need the ETH proxy; fixed); per-tile sidecar array running; **round 2 submitted**: national 2 m surface blocks (597 regions) + Neuchâtel dense cloud (17 regions) | Euler-for-Spatial session | round-2 products ≈ 09-05 |
 | Expansion screener + missing pass | paused; resumes automatically after the certification marker (~1 day of GPU 0), then the relocation pass and report | pipeline session | ≈ 09-06 |
 | Language naming (§18) | all three atom-match pairs done; naming from measured terms not yet scheduled | pipeline session | 09-05 (CPU, alongside) |
 
