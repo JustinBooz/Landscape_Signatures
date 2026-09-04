@@ -3,11 +3,11 @@
 # Euler asap"). Needs working `ssh euler` (publickey). Idempotent: re-running re-syncs and re-submits only
 # what is not already queued/running. Jobs submitted (none depends on the max-extent verdict):
 #   sidecars_array.sbatch  (per-tile provenance/density, network-bound, ~2 h)
-#   rasters_array.sbatch   (582 regional DSM/DTM mosaics, ~4 h wall-clock at 6 concurrent)
+#   rasters_array.sbatch   WITHHELD (3.5 TB as built; see DEPLOY_PLAN.md) — SUBMIT_RASTERS=1 after redesign
 #   identity_fetch.sbatch  (two-tile identity inputs: Montreux + Rorschach)
 # Products land under /cluster/scratch/$USER/spatial and out/ on Euler; rsync back with pull_from_euler.sh.
 set -euo pipefail
-HOST=${EULER_HOST:-euler}
+HOST=${EULER_HOST:-euler.ethz.ch}
 R=/home/jubooz/landscape_signatures
 REMOTE=landscape_signatures                      # under $HOME on Euler (45 GB quota; code + small parquet only)
 say() { echo "[deploy $(date '+%m-%d %H:%M:%S')] $*"; }
@@ -49,8 +49,11 @@ set -e
 cd "$HOME/landscape_signatures/v2/spatial/euler"
 submit() { local name=$1 file=$2; if squeue -u "$USER" -h -n "$name" | grep -q .; then echo "$name already in queue — skipped"; else sbatch "$file"; fi; }
 submit sp_sidecars sidecars_array.sbatch
-submit sp_rasters  rasters_array.sbatch
 submit sp_identity identity_fetch.sbatch
+# sp_rasters is NOT submitted by default: as built (3 km / 17 km buffers, float32) it writes ~3.5 TB of
+# overlapping mosaics (> 2.5 TB scratch, > the 2 TB drive) — redesign to non-overlapping products first
+# (DEPLOY_PLAN.md §4). Set SUBMIT_RASTERS=1 only after that.
+if [ "${SUBMIT_RASTERS:-0}" = "1" ]; then submit sp_rasters rasters_array.sbatch; else echo "sp_rasters withheld (see DEPLOY_PLAN.md §4)"; fi
 squeue -u "$USER" -o "%.10i %.12j %.8T %.10M %.6D %R" | head -20
 REMOTE_SUBMIT
 
