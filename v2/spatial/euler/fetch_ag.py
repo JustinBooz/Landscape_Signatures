@@ -68,8 +68,9 @@ def convert(las_path, out_dir):
     import laspy
     with laspy.open(las_path) as f:
         h = f.header
-        pts = next(f.chunk_iterator(1_000_000))
-        cls = np.asarray(pts.classification)
+        cls = np.zeros(0, dtype=np.uint8)
+        for pts in f.chunk_iterator(1_000_000):  # zero-point file guard (see fetch_ne.class_hist)
+            cls = np.asarray(pts.classification); break
     las = None if las_path.lower().endswith(".laz") else laspy.read(las_path)
     out = os.path.join(out_dir, os.path.splitext(os.path.basename(las_path))[0] + ".laz")
     if las_path.lower().endswith(".laz"):

@@ -78,8 +78,9 @@ def catalog(cache):
 def class_hist(path, n=1_000_000):
     import laspy
     with laspy.open(path) as f:
-        pts = next(f.chunk_iterator(n))
-        cls = np.asarray(pts.classification)
+        cls = np.zeros(0, dtype=np.uint8)
+        for pts in f.chunk_iterator(n):          # a zero-point file yields nothing: next() would raise
+            cls = np.asarray(pts.classification); break   # StopIteration -> RuntimeError inside the pool (NE tasks 4/10/13)
         h = np.bincount(cls.astype(np.int64), minlength=64)[:64]
         return dict(point_format=int(f.header.point_format.id), n_points=int(f.header.point_count),
                     sample=int(cls.size), class_hist={int(i): int(c) for i, c in enumerate(h) if c})

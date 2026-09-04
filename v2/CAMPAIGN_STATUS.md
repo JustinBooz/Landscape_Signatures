@@ -26,6 +26,11 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-04 22:15 EULER ROUND 2 STATE:** sidecars **200/200 chunks DONE** (pulling home); DSM2 blocks 397/597 (all 6 chunks submitted,
+  ~8 s per region); Neuchâtel 770/859 tiles — 14/17 regions complete, 3 regions failed on a zero-point COPC (`StopIteration` inside the
+  pool → guarded in both fetchers, tasks 4/10/13 resubmitted); **Aargau array submitted** (196 municipalities, ≤3 concurrent). Scratch
+  891 GB / 2.5 TB. **Pull of the ~1 TB Neuchâtel raw needs the user's 2 TB drive connected** (root has 1.1 TB free but DSM2 + AG + local
+  products also need room).
 - **2026-09-04 21:48 F16 CLOSED — bridge re-certification on the corpus pixels PASSES, unchanged:** median frame AUC 0.7706 → 0.7753,
   75 % of terms > 0.55 (both), same 24 terms, all three gates; per-term ΔAUC median −0.0004 (min −0.006, max +0.109). Accepted with
   deviation annex 2 (`dinotxt_bridge_prereg.md`); captions stand (route (b) not needed); annotate re-running on GPU 1 (~25 min) for
