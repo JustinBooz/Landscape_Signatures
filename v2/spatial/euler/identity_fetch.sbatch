@@ -12,7 +12,7 @@ set -euo pipefail
 # http_proxy/https_proxy; urllib + requests honour them). Verified 2026-09-04 after every task of round 1 failed
 # with 'Cannot assign requested address'.
 { source /etc/profile.d/lmod.sh 2>/dev/null || source /cluster/apps/local/env2lmod.sh 2>/dev/null || true; } ; module load eth_proxy 2>/dev/null || true
-export http_proxy=${http_proxy:-http://proxy.ethz.ch:3128} https_proxy=${https_proxy:-http://proxy.ethz.ch:3128}
+export http_proxy=${http_proxy:-http://proxy.service.consul:3128} https_proxy=${https_proxy:-http://proxy.service.consul:3128}
 export HTTP_PROXY="$http_proxy" HTTPS_PROXY="$https_proxy"
 ROOT=/cluster/scratch/$USER/spatial/identity; mkdir -p "$ROOT" "$(dirname "$ROOT")/logs"
 export PDAL_DRIVER_PATH="${PDAL_DRIVER_PATH:-}"; set +u; source "$HOME/miniconda3/etc/profile.d/conda.sh" 2>/dev/null || true; conda activate "$HOME/envs/spatial_cpu"; set -u   # conda activate.d scripts reference unset vars (PDAL) — never run them under set -u (Euler failure 2026-09-04)

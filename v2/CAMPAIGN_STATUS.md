@@ -26,6 +26,9 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-04 17:30 EULER PROXY VERIFIED FROM A COMPUTE NODE** (job 12849385: `module load eth_proxy` → proxy.service.consul:3128; swisstopo
+  STAC 200, SITN STAC 200). Round 1 resubmitted with the proxy preamble: `sp_identity` (Montreux + Rorschach inputs) and the 200-task
+  `sp_sidecars` array. Next: pull, run identity_check.py locally on the Euler tiles vs the pilot → PASS releases round 2 (DSM2 blocks, NE, AG).
 - **2026-09-04 17:05 EULER (Euler-for-Spatial session owns execution from 16:25):** round 1 (sidecars 12847278, identity 12847281) had
   started — every task failed its STAC calls with `Cannot assign requested address`: **Euler compute nodes have no direct internet**;
   login nodes reach data.geo.admin.ch (HTTP 200). Both jobs cancelled; all five sbatch scripts now `module load eth_proxy` (fallback:
