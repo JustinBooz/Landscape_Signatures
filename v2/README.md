@@ -48,7 +48,9 @@ to language, to place, and to terrain.
   rule; K is published as a curve — 30 is a convention). Counted to the instrument's floor the stably *orderable*
   spectrum ends at 35, but the *shared* subspace is far larger: held-out cross-backbone agreement stays ≥ 0.3 on
   ~190 directions (≥ 0.5 on 120, ≥ 0.8 on 36) and decays smoothly — the count rule measures orderable axes, not
-  shared dimension, so both are reported as curves. They explain about a fifth of local variance: **roughly
+  shared dimension, so both are reported as curves. (Caveat recorded 09-04: the instrument's block-permutation null
+  can move only ~25 % of rows at corpus scale, so it is near-vacuous; stability, not the null, was the binding rule — no
+  count changes.) They explain about a fifth of local variance: **roughly
   half of what varies inside a 5-km cell is place-specific**. **Local axes (done 03:00):** searching inside each of
   53 zones for directions the 30 miss finds many (20 / 130 / 179 at the three sample rungs), but almost all are
   *shared* across zones rather than place-specific, they close only ~8 % of the adequacy gap, and half are
