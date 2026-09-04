@@ -26,6 +26,12 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-04 18:00 EULER ROUND 2 — two more cluster facts, both handled.** (1) My three round-2 sbatch files lacked the PDAL/`set -u`
+  activation fix → every dsm2/ne task died in 7 s; fixed (commit 16c3197), stale arrays cancelled, resubmitted. (2) The public share
+  enforces a per-user SUBMITTED-jobs limit (array tasks count): the 597-task DSM2 array was rejected (`QOSMaxSubmitJobPerUserLimit`)
+  while ~217 tasks were queued; a 100-task chunk was accepted at 257 queued. DSM2 now goes in 100-region chunks, the next one submitted
+  automatically when the queue drops below 160 (local submitter loop). Live: sidecars 60+/200 chunks done, sp_ne 17 regions pending,
+  sp_dsm2 chunk 0–99 pending. Aargau (196 tasks) waits for NE to be pulled.
 - **2026-09-04 17:50 EULER ROUND 1 VERIFIED — IDENTITY CHECK PASS on both tiles.** The Euler fetch/prep path (fetch_pilot_data.py +
   prep_rasters.py on a compute node through the proxy, 4 min for both tiles) reproduces the local pilot inputs exactly: Montreux
   2559-1142 **129/129 windows**, Rorschach 2757-1260 **109/109 windows** — point counts, class histograms, voxel counts and raster
