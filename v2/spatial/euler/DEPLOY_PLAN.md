@@ -37,7 +37,10 @@ with room; nothing else of ours runs there.
   duplication). **Redesigned by the spatial lane (16:55): the only Euler raster product is ONE national 2 m DSM** (0.5 m tiles
   streamed transiently over the 50,722 tiles, 4×4 mean + max band, int16 cm, ~39 GB, LV95 km-aligned, coverage mask; windows
   ≤ 400 m are cut from LiDAR returns, L9+ read the local GLO-30; no DTM) — its job script is the spatial lane's to write and
-  test locally; it becomes **round 2** of this plan after §5 verifies, submitted with `SUBMIT_RASTERS=1`.
+  test locally — **DONE 17:10: `v2/spatial/pilot/fetch_dsm2_national.py`, Montreux test PASS** (49 tiles, 4×4 mean + max bands,
+  uint16 dm offset −500 m, 174,500 × 110,500 grid = 38.6 GB per band, |diff| ≤ 0.05 m vs the pilot mosaic, coverage 1.0; idempotent
+  per tile; SLURM-array mode = per-region blocks assembled by `--from-blocks`). It is **round 2** of this plan after §5 verifies,
+  submitted with `SUBMIT_RASTERS=1` once the Euler session's block-emitting sbatch exists.
 - **National LiDAR / scene asset** (`asset_array.sbatch`): withdrawn design; never submitted.
 - **Cantonal dense clouds (NE/GE/AG fetchers)**: after the identity check passes and the user picks the storage route.
 
