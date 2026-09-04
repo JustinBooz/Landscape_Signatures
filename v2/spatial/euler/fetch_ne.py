@@ -36,6 +36,17 @@ sys.argv = _argv
 
 COLL = "https://sitn.ne.ch/services/stac/ne/lidar2022/pointcloud/collection.json"
 SRC_ID = "ne_lidar2022"
+# Class legend, verbatim where published. SITN publishes NO per-code legend for LiDAR 2022 (the
+# leaflet lidaraerien2022.pdf only says "une quinzaine de catégories"; the STAC items carry no
+# classification statistics — checked 2026-09-04). Codes 1–18 follow the ASPRS LAS 1.4 standard
+# table (labels verbatim from the specification); code 31 is a SITN-specific class whose meaning is
+# unpublished — it stays in class group 'other' until SITN answers (spatial session rule).
+CLASS_LEGEND = {1: "Unclassified", 2: "Ground", 3: "Low Vegetation", 4: "Medium Vegetation",
+                5: "High Vegetation", 6: "Building", 7: "Low Point (noise)", 9: "Water",
+                17: "Bridge Deck", 18: "High Noise",
+                31: "SITN-specific class — legend not published (leaflet: ~15 categories); requested"}
+LEGEND_SOURCE = ("ASPRS LAS 1.4 R15 standard classification table for 0–18; "
+                 "sitn.ne.ch/web/plaquettes/lidaraerien2022.pdf has no per-code table (2026-09-04)")
 
 
 def sha1(p):
@@ -92,12 +103,16 @@ def fetch_tile(tx, ty, cat, root):
             r = download(a["href"], dest)
             rec = dict(e=e, n=n, item=it["id"], href=a["href"], file=dest.name, status=r["status"],
                        bytes=a.get("file:size"), pc_count=it["properties"].get("pc:count"),
-                       pc_density=it["properties"].get("pc:density"), datetime=it["properties"].get("datetime"))
+                       pc_density=it["properties"].get("pc:density"), area_m2=it["properties"].get("area"),
+                       datetime=it["properties"].get("datetime"))
             if r["status"] in ("have", "downloaded"):
                 rec["sha1"] = sha1(dest); rec.update(class_hist(str(dest)))
             recs.append(rec)
     json.dump(dict(source_id=SRC_ID, provider="SITN Neuchâtel", year=2022, tile=f"{tx}-{ty}", crs="EPSG:2056",
                    licence="SITN conditions d'utilisation (open per registry; attribution to confirm)",
+                   class_legend={str(k): v for k, v in CLASS_LEGEND.items()}, legend_source=LEGEND_SOURCE,
+                   density_measured_pts_m2={r["file"]: (r["n_points"] / float(r["area_m2"])) for r in recs if r.get("n_points") and r.get("area_m2")},
+                   density_source="LAS header point count / STAC item 'area' (m2, covered footprint — partial tiles are smaller than 250,000 m2)",
                    thinning="none", noise_classes_removed=False, parts=recs, built=time.strftime("%FT%T")),
               open(prov, "w"), indent=1)
     return "ok" if all(r["status"] in ("have", "downloaded", "absent") for r in recs) else "partial"
