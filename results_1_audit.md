@@ -760,3 +760,11 @@ Three layers, all in place today:
 Data repair (route (a)): `scripts/one_off/f16_repair_caption_images.py` replaces the caption JPEGs of the two Mapillary
 sources with the exact canonical member bytes (old files → `caption_campaign/images_VOID_F16/`; per-uid audit parquet/json),
 after which the DINO.txt bridge is re-certified on the corpus pixels and compared with the 2026-09-02 certification.
+
+**F16 repair outcome (2026-09-04 21:07).** 17,409 caption frames of the two Mapillary sources checked byte-for-byte against the
+member of the tar their embeddings came from (`corpus_tars.resolve`): **12,543 replaced** — expansion 10,399 / 11,812 (88.0 %;
+grey-level |diff| median 5.1, p90 18.8) and sequence 2,144 / 5,597 (38.3 %; median 5.6, p90 19.2); the diagnostic sample had
+under-read the fraction (68 % / 28 %). All expansion frames resolved to the screener-certified canonical root
+(`equivalent_not_identical`, 11,777) or an identical copy (35); every sequence frame to an identical copy. 0 unresolved, 0 tar
+errors. Old files kept in `caption_campaign/images_VOID_F16/`; audit tables `outputs_v2_7b/f16_caption_image_audit.{parquet,json}`.
+Next: bridge `certify` on the repaired images vs the 2026-09-02 certification (`f16_certification_comparison.json`).
