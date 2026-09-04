@@ -35,7 +35,7 @@ to language, to place, and to terrain.
 - **No prompts anywhere in the language stack.** Labels are measured terms, verbatim.
 - Heavy work enters through one memory-gated queue; the public website does not change until v2 concludes.
 
-## Where we are (2026-09-03)
+## Where we are (2026-09-04)
 
 **Established.**
 - **The corpus is rebuilt and correct.** 16,576,564 frames, crops fixed (the v1 corpus was ~77 % geometrically
@@ -85,7 +85,7 @@ four-leg scope); patch-stream certification and the 7B patch sample (after the s
 suite → concordance → interpretation); the bidirectional field model's v2 retrain; language naming after the
 match pairs; SLFM.
 
-## Roadmap to the Element Atlas and the distilled model (2026-09-03 17:20)
+## Roadmap to the Element Atlas and the distilled model (updated 2026-09-04 14:35)
 
 Dates are plain estimates from measured rates on this machine; "gate" means a battery or user ruling that
 must pass first. Nothing below is a finding until it lands.
@@ -93,10 +93,10 @@ must pass first. Nothing below is a finding until it lands.
 **Phase 0 — finish what is running (now → 2026-09-05)**
 | Lane | Left to do | Owner | Estimate |
 |---|---|---|---|
-| ViT-L patch stream | 1,500 of 2,028 shards (527 done; TF32, both GPUs, ~117 img/s); then the 7B fit-sample 8×8 pass (~4 h, GPU 0) and certification arms A–F → `PATCH_STREAM_CERTIFIED` | patch session | sweep ≈ 09-04 evening; certified ≈ 09-05 |
+| ViT-L patch stream | **sweep DONE 09-04 14:22** (2,028 shards, all rows); left: certification arms, the 7B fit-sample 8×8 pass (~3–4 h, GPU 0), arms A1/C8 → `PATCH_STREAM_CERTIFIED` | patch session | certified ≈ 09-04 night |
 | Environment axes (F3 / FD) | F3 count-to-the-floor DONE (stable spectrum ends at K = 35); running: post-processing, attribution (capture vs environment), extent (place / regional / national), verbatim names; FD frame waits for the certified ViT-L CLS sidecars | local-axes session | F3 report ≈ 09-04; FD ≈ 09-05 |
-| Spatial leg — max-extent test | 7 sites prepared, CPU dry runs clean; the ~1.5 h GPU run is **HELD on your ruling** (GPUs belong to the patch stream until it ends) | spatial session | run 09-04 evening after the sweep |
-| Expansion screener + missing pass | paused; resumes automatically after the sweep (~1.5 days), then the relocation pass and report | pipeline session | ≈ 09-06 |
+| Spatial leg — max-extent test | 7 sites prepared, CPU dry runs clean; the ~1.5 h GPU run is **HELD on your ruling** until the patch certification frees a card; then the two-tile identity check (Euler plan) | spatial session | 09-04 night / 09-05 |
+| Expansion screener + missing pass | paused; resumes automatically after the certification marker (~1 day of GPU 0), then the relocation pass and report | pipeline session | ≈ 09-06 |
 | Language naming (§18) | all three atom-match pairs done; naming from measured terms not yet scheduled | pipeline session | 09-05 (CPU, alongside) |
 
 **Phase 1 — locate structure inside frames (2026-09-05 → 09-10)** · gate: patch stream certified
