@@ -1,0 +1,17 @@
+# CPU-only env for the Euler scene-asset build (no CUDA, no model weights). Build on Euler:
+#   module load stack/2024-06 gcc/12.2.0 python/3.11   (or use miniconda in $HOME)
+#   conda env create -f tools/spatial_cpu.yml -p $HOME/envs/spatial_cpu
+name: spatial_cpu
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - numpy<2.1
+  - pyarrow
+  - pandas
+  - requests
+  - pdal            # writers.copc for the COPC octree
+  - python-pdal
+  - pip
+  - pip:
+      - laspy[lazrs]
+      - copclib

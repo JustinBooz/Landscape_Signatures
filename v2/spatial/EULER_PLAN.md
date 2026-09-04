@@ -63,13 +63,14 @@ is ~3 TB (≈ 41k 1-km tiles, mean 116 MB measured on the pilot sites; gen-2 til
 | `/cluster/scratch/jubooz` | **2.50 TB soft / 2.70 TB hard; 1 M files soft** | The whole ~1 TB asset fits on scratch at once, with ≥ 1 TB headroom for rolling raw staging (peak ~50 GB per task) — no need to ship batch-by-batch. File count ~41k COPC + ~41k provenance + transient raw ≪ 1 M. Purge policy: check the scratch retention window; rsync the asset home as soon as it is complete. |
 | `/cluster/home/jubooz` | 45 GB soft / 50 GB hard | Holds the CPU conda env (~3–5 GB) and the code checkout; nothing else. |
 
-## 6. Open before launch (user)
+## 6. Rulings (user, 2026-09-04)
 
-1. Where the asset lives locally (DISK_2 has 441 G free today; the patch stream may grow into EXTERNAL_4) — this is
-   the storage decision already open in the design draft §15 (1).
-2. Whether the asset build waits for the max-extent GPU test verdict (which fixes the ladder parameters the
-   thinning bakes in) — recommended: yes; the test is 1.5 h once the patch sweep ends.
-3. Go on the identity check (two tiles) before any national batch.
+1. **Asset home = the user's empty 2 TB drive** (ext4, mounted by LABEL, connected when the asset is ready; ~1 TB
+   asset + headroom). Until then the identity-check tiles live under `v2/spatial/euler/out/` (a few GB).
+2. **Wait for the max-extent GPU test** (1.5 h after the patch sweep) — its verdict fixes the ladder parameters the
+   thinning bakes in.
+3. **GO on the two-tile identity check** (Montreux 2559-1142 gen-1 + one gen-2 site): Euler build vs local build,
+   window clouds identical within the registered thinning tolerance, before any national batch.
 
 Sequencing if approved: max-extent test (local, 1.5 h) → two-tile identity build on Euler + local → national array
 on Euler (~1 day) → rsync (~hours) → local `encode_windows.py` national pass (~1 GPU-day) → stage-1 battery on the
