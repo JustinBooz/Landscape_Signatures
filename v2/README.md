@@ -1,6 +1,6 @@
 # Swiss Landscape Signatures — what we are doing, and what we are working towards
 
-*One page. Plain language. Current as of 2026-09-04 18:00. Detail lives in the five documents linked at the end.*
+*One page. Plain language. Current as of 2026-09-04 20:00. Detail lives in the five documents linked at the end.*
 
 ## The question
 
@@ -77,8 +77,8 @@ to language, to place, and to terrain.
   spatially coherent (ρ +0.46 vs 0 under shuffle) and partially predict the image leg (ρ +0.28); a national
   pass would cost ~1,600 GPU-hours. A national best-density source register is built.
 
-**Running now.** The corpus-wide patch stream **finished its sweep at 14:22 on 2026-09-04** (all 16,576,564 frames, 2,028
-shards); its certification and the 7B fit-sample pass run tonight, then region axes and patch sparse autoencoders can start.
+**Running now.** The corpus-wide patch stream is **complete and certified (19:54 on 2026-09-04**: all 16,576,564 frames, every
+gate passed); region axes, then patch sparse autoencoders and region terms, run automatically from here.
 The expansion identity screen resumes after the certification marker; the spatial max-extent GPU test runs once the cards
 free. Environment axes: family-general frame counted to the floor (stable spectrum ends at **K = 35**; shared subspace ~190 at
 the 0.3 agreement floor), attribution / extent / names running; the DINO-specific frame waits for the certified ViT-L stream.
