@@ -9,7 +9,7 @@
 # identity_check.py locally against the pilot data (side A). Tiles: pass as $TILES (default both).
 set -euo pipefail
 ROOT=/cluster/scratch/$USER/spatial/identity; mkdir -p "$ROOT" "$(dirname "$ROOT")/logs"
-source "$HOME/miniconda3/etc/profile.d/conda.sh" 2>/dev/null || true; conda activate "$HOME/envs/spatial_cpu"
+export PDAL_DRIVER_PATH="${PDAL_DRIVER_PATH:-}"; set +u; source "$HOME/miniconda3/etc/profile.d/conda.sh" 2>/dev/null || true; conda activate "$HOME/envs/spatial_cpu"; set -u   # conda activate.d scripts reference unset vars (PDAL) — never run them under set -u (Euler failure 2026-09-04)
 cd "$HOME/landscape_signatures/v2/spatial/pilot"
 # The pilot scripts write relative to the checkout (pilot/data[/<tile>], pilot/out/rasters[_<tile>]);
 # on Euler the checkout lives in $HOME (quota 45 GB; the two tiles need ~10 GB). Afterwards:
