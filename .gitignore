@@ -71,3 +71,5 @@ v2/spatial/euler/out/raw_rasters/
 v2/spatial/euler/out/sidecars/
 v2/spatial/euler/out/identity/
 v2/spatial/euler/out/_*.log
+v2/spatial/euler/out/dsm2_blocks/
+v2/spatial/euler/out/cantonal/
