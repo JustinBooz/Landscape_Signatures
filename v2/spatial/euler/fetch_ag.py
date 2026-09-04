@@ -5,7 +5,8 @@ Route: `https://api.geo.ag.ch/v1/data/downloads/AGIS.kai_lidarpoint24/download/L
 HTTP Range: a download must complete in one stream; Aarau = 24.6 GB). Municipalities = the 196 with
 corpus frames (`out/ag_municipalities_frames.csv`, names from the geodata sidecar). Per municipality:
 download → unzip → every LAS converted to LAZ (lazrs) under
-<root>/cantonal/ag_lidar2024/<Name>/, per-file provenance (header bounds, point count / format,
+<root>/cantonal/ag_lidar2024/<tx>-<ty>/ (per-tile dirs with provenance.json = source_id + year, the
+loader's authority; the municipality record lives under _municipalities/<Name>/), per-file provenance (header bounds, point count / format,
 class histogram from a 1 M-point sample, sha1), a tile index (1-km LV95 tiles → files) so the
 loader can gather a 3×3 neighbourhood, the class legend, and the zip deleted. Idempotent per
 municipality. Licence: AGIS open data (registry: open) — attribution to confirm.
@@ -84,7 +85,7 @@ def convert(las_path, out_dir):
 
 
 def fetch_municipality(name, root):
-    out = os.path.join(root, "cantonal", SRC_ID, re.sub(r"[^A-Za-z0-9_.-]", "_", name))
+    out = os.path.join(root, "cantonal", SRC_ID, "_municipalities", re.sub(r"[^A-Za-z0-9_.-]", "_", name))
     prov = os.path.join(out, "provenance.json")
     if os.path.exists(prov):
         return "skip"
@@ -120,11 +121,23 @@ def fetch_municipality(name, root):
                        error="no .las/.laz members found", built=time.strftime("%FT%T")), open(prov + ".failed", "w"), indent=1)
         return "no_members"
     os.unlink(zpath)
-    tiles = {}
+    # Per-tile layout (loader contract, spatial session 2026-09-04): AGIS files are km tiles named <E>_<N>.laz;
+    # each goes to <root>/cantonal/ag_lidar2024/<tx>-<ty>/ with its own provenance.json carrying source_id + year
+    # (the authority for non-swisstopo files). A file whose bounds straddle tiles is placed by its NAME tile.
+    tiles = {}; tile_root = os.path.join(root, "cantonal", SRC_ID)
     for f in files:
-        for tx in range(int(f["mins"][0] // 1000), int(f["maxs"][0] // 1000) + 1):
-            for ty in range(int(f["mins"][1] // 1000), int(f["maxs"][1] // 1000) + 1):
-                tiles.setdefault(f"{tx}-{ty}", []).append(f["file"])
+        m = re.match(r"(\d{7})_(\d{7})\.laz$", f["file"])
+        tx, ty = (int(m.group(1)) // 1000, int(m.group(2)) // 1000) if m else (int(f["mins"][0] // 1000), int(f["mins"][1] // 1000))
+        key = f"{tx}-{ty}"; tdir = os.path.join(tile_root, key); os.makedirs(tdir, exist_ok=True)
+        shutil.move(os.path.join(out, f["file"]), os.path.join(tdir, f["file"]))
+        tprov = os.path.join(tdir, "provenance.json")
+        tp = json.load(open(tprov)) if os.path.exists(tprov) else dict(source_id=SRC_ID, provider="AGIS Aargau", year=2024, tile=key, crs="EPSG:2056",
+                                                                       class_legend={str(k): v for k, v in CLASS_LEGEND.items()}, legend_source=LEGEND_SOURCE,
+                                                                       thinning="none", noise_classes_removed=False, files=[])
+        tp["files"] = [x for x in tp["files"] if x["file"] != f["file"]] + [dict(f, municipality=name)]
+        tp["years"] = {x["file"]: 2024 for x in tp["files"]}; tp["built"] = time.strftime("%FT%T")
+        json.dump(tp, open(tprov, "w"), indent=1)
+        tiles.setdefault(key, []).append(f["file"])
     json.dump(dict(source_id=SRC_ID, provider="AGIS Aargau", year=2024, municipality=name, crs="EPSG:2056",
                    licence="AGIS open data (registry: open; attribution to confirm)", download=r, n_files=len(files),
                    n_points=int(sum(f["n_points"] for f in files)),
