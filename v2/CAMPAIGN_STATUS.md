@@ -26,6 +26,13 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-04 17:50 EULER ROUND 1 VERIFIED — IDENTITY CHECK PASS on both tiles.** The Euler fetch/prep path (fetch_pilot_data.py +
+  prep_rasters.py on a compute node through the proxy, 4 min for both tiles) reproduces the local pilot inputs exactly: Montreux
+  2559-1142 **129/129 windows**, Rorschach 2757-1260 **109/109 windows** — point counts, class histograms, voxel counts and raster
+  samples all with zero difference (`euler/out/identity/identity_*.json`). Sidecar array running (chunks landing on scratch).
+  **Round 2 submitted:** `sp_dsm2` (597 regions → national 2 m DSM blocks) and `sp_ne` (17 Neuchâtel regions, ~1 TB raw, lossless);
+  Aargau (`sp_ag`) follows once NE is pulled, to stay inside the 2.5 TB scratch. None of round 2 depends on the max-extent GPU test
+  (no thinning is applied on Euler; the encoders stay local).
 - **2026-09-04 17:30 EULER PROXY VERIFIED FROM A COMPUTE NODE** (job 12849385: `module load eth_proxy` → proxy.service.consul:3128; swisstopo
   STAC 200, SITN STAC 200). Round 1 resubmitted with the proxy preamble: `sp_identity` (Montreux + Rorschach inputs) and the 200-task
   `sp_sidecars` array. Next: pull, run identity_check.py locally on the Euler tiles vs the pilot → PASS releases round 2 (DSM2 blocks, NE, AG).
