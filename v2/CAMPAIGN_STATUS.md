@@ -26,6 +26,8 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-04 21:45 OWNERSHIP: the screener units (`exp-screen-resume-waiter`, `exp-screen-missing-waiter`) pass to the pipeline session**
+  (it sequences the GPUs around the F16 certify OOMs); the Euler-for-Spatial session keeps the Euler lane only.
 - **2026-09-04 21:07 F16 REPAIR DONE (rc=0, 3 h 43 min, USB-bound):** 17,409 caption frames checked against the tar their embeddings came
   from; **12,543 JPEGs replaced** — mapillary_expansion 10,399/11,812 differed (88.0 %; grey-level |diff| median 5.1, p90 18.8),
   mapillary_sequence 2,144/5,597 (38.3 %; median 5.6, p90 19.2) — higher than the diagnostic sample's 68 %/28 %. Old files in
