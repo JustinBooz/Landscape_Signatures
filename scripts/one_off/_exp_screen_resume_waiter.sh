@@ -10,7 +10,7 @@ set -u
 R=/home/jubooz/landscape_signatures
 LOG=$R/v2_data/logs/exp_screen.log
 say() { echo "[screen-resume-waiter $(date '+%m-%d %H:%M:%S')] $*" >> "$LOG"; }
-FALLBACK_MIN=${FALLBACK_MIN:-30}
+FALLBACK_MIN=${FALLBACK_MIN:-2}
 say "=== armed: waiting for vitl-patch-stream to be active, then inactive (fallback ${FALLBACK_MIN} min) ==="
 t=0
 until systemctl --user is-active --quiet vitl-patch-stream; do
@@ -32,5 +32,8 @@ if busy; then
   while busy; do sleep 300; done
   say "patch chain inactive -> relaunching screener through the gate (need 65G)"
 fi
+# VRAM guard (2026-09-04 20:05): s35 region axes / env-axes-fd / the max-extent test now share the cards; the 7B screener
+# needs ~20 GB on GPU 0 — wait until that much is free there (host-RAM gating alone cannot see it).
+until [ "$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits -i 0 2>/dev/null | head -1)" -lt 11000 ]; do say "GPU 0 busy ($(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits -i 0) MiB used) — waiting"; sleep 180; done
 exec /usr/bin/bash $R/scripts/one_off/_gated_run.sh 65 exp-screen /usr/bin/bash -c \
   "env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=6 SCREEN_ORDER=forward /home/jubooz/anaconda3/envs/baukultur_vpr/bin/python $R/scripts/one_off/screen_expansion_corpuswide.py >> $LOG 2>&1"
