@@ -772,4 +772,4 @@ Next: bridge `certify` on the repaired images vs the 2026-09-02 certification (`
 **F16 closed (2026-09-04 21:48).** Re-certification of the DINO.txt bridge on the repaired images (module unchanged):
 median frame AUC 0.7706 → 0.7753, 75 % > 0.55 in both, all gates PASS; per-term ΔAUC median −0.0004 (min −0.006, max +0.109).
 Accepted with deviation annex 2 in `v2/dinotxt_bridge_prereg.md`; captions stand; annotate re-run for consistency. The
-non-canonical expansion copies (577 GB, quarantined 15:51) deleted 21:50 on that acceptance (user: "reclaim as soon as safe").
+non-canonical expansion copies (577 GB, quarantined 15:51) deleted 21:49 on that acceptance (user: "reclaim as soon as safe"); they lived on DISK_1 (`v2_redownload/mapillary_expansion`, reached through the `v2_data/corrected_crops/mapillary_expansion` symlink), which went 192 → 707 GB free.

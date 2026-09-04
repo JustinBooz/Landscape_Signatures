@@ -29,7 +29,7 @@ Dated state, one line each:
 - **2026-09-04 21:48 F16 CLOSED — bridge re-certification on the corpus pixels PASSES, unchanged:** median frame AUC 0.7706 → 0.7753,
   75 % of terms > 0.55 (both), same 24 terms, all three gates; per-term ΔAUC median −0.0004 (min −0.006, max +0.109). Accepted with
   deviation annex 2 (`dinotxt_bridge_prereg.md`); captions stand (route (b) not needed); annotate re-running on GPU 1 (~25 min) for
-  pixel-consistent axis annotations. **577 GB quarantine DELETED 21:50** (user: reclaim as soon as safe). The structural guarantee
+  pixel-consistent axis annotations. **577 GB quarantine DELETED 21:49** (user: reclaim as soon as safe) — it lived on **DISK_1** (`v2_data/corrected_crops/mapillary_expansion` is a symlink to `/media/jubooz/DISK_1/v2_redownload/mapillary_expansion`), so DISK_1 went 192 → 707 GB free, not `/`. The structural guarantee
   (resolver + lint + hook) stays. Both other lanes cleared GPU 1 for this under the user's F16-first ruling.
 - **2026-09-04 21:45 OWNERSHIP: the screener units (`exp-screen-resume-waiter`, `exp-screen-missing-waiter`) pass to the pipeline session**
   (it sequences the GPUs around the F16 certify OOMs); the Euler-for-Spatial session keeps the Euler lane only.
