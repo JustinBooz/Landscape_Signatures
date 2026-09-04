@@ -1,4 +1,4 @@
-# Euler (ETH) for the spatial leg — plan (2026-09-04, DESIGNED, not executed)
+# Euler (ETH) for the spatial leg — plan (2026-09-04, DESIGNED, not executed; share limits filled in)
 
 **Constraint that shapes everything (user, 2026-09-04): the Euler public share is 48 CPU cores, 128 GiB RAM, no
 GPUs.** The point-cloud encoders (Utonia / Sonata / Concerto = PTv3 with CUDA sparse-conv + flash-attention; no CPU
@@ -55,14 +55,21 @@ is ~3 TB (≈ 41k 1-km tiles, mean 116 MB measured on the pilot sites; gen-2 til
 - If the local box is on the ETH network and disk is freed instead, the same asset build could run locally in
   ~2–3 days of background CPU; Euler wins on disk and on not fighting the patch decode for cores.
 
-## 5. Open before launch (user)
+## 5. Share limits (user, 2026-09-04) and what they imply
 
-1. Public-share limits: wall-clock per job, max concurrent cores/tasks, `$SCRATCH` quota and purge policy.
-2. Where the asset lives locally (DISK_2 has 441 G free today; the patch stream may grow into EXTERNAL_4) — this is
+| Resource | Limit | Consequence for the design |
+|---|---|---|
+| Compute | 48 cores, 128 GiB, no GPUs; jobs continuous up to **24 h** | 6 tasks × 8 cores fit one job; the array is cut into ≤ 24 h chunks and every task is idempotent, so a chunk that hits the wall simply re-submits and resumes — no batch is lost. National asset ≈ 4–8 h aggregate ⇒ one or two 24 h submissions. |
+| `/cluster/scratch/jubooz` | **2.50 TB soft / 2.70 TB hard; 1 M files soft** | The whole ~1 TB asset fits on scratch at once, with ≥ 1 TB headroom for rolling raw staging (peak ~50 GB per task) — no need to ship batch-by-batch. File count ~41k COPC + ~41k provenance + transient raw ≪ 1 M. Purge policy: check the scratch retention window; rsync the asset home as soon as it is complete. |
+| `/cluster/home/jubooz` | 45 GB soft / 50 GB hard | Holds the CPU conda env (~3–5 GB) and the code checkout; nothing else. |
+
+## 6. Open before launch (user)
+
+1. Where the asset lives locally (DISK_2 has 441 G free today; the patch stream may grow into EXTERNAL_4) — this is
    the storage decision already open in the design draft §15 (1).
-3. Whether the asset build waits for the max-extent GPU test verdict (which fixes the ladder parameters the
+2. Whether the asset build waits for the max-extent GPU test verdict (which fixes the ladder parameters the
    thinning bakes in) — recommended: yes; the test is 1.5 h once the patch sweep ends.
-4. Go on the identity check (two tiles) before any national batch.
+3. Go on the identity check (two tiles) before any national batch.
 
 Sequencing if approved: max-extent test (local, 1.5 h) → two-tile identity build on Euler + local → national array
 on Euler (~1 day) → rsync (~hours) → local `encode_windows.py` national pass (~1 GPU-day) → stage-1 battery on the
