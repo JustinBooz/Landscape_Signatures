@@ -736,3 +736,27 @@ low-double-digit grey levels) but unmeasured. Two routes for the user (`CAMPAIGN
 re-embed the affected frames from the canonical tars and re-run the bridge frame-AUC certification against the existing
 captions (GPU ~30 min); accept with a dated deviation if the gates hold; (b) re-extract from the canonical tars and
 re-caption the affected ~22k frames × 4 models (GPU-days). `s30` is already canonical-first for any new extraction.
+
+### F16 — structural guarantee (2026-09-04 15:40, user: "find a way of guaranteeing that this tar mixup will never happen again")
+
+Three layers, all in place today:
+1. **One resolver with identity at open time.** `graph_pipeline/corpus_tars.py` is the only sanctioned way from a corpus row
+   to a tar: `resolve(embedding_file)` / `resolve_basename()` use the canonical index built from the embeddings' OWN extraction
+   records (`<stem>.rows.json`: tar_path, size, mtime_ns, sha1); `open_tar()` / `verify_identity()` re-check size + (mtime_ns or
+   sha1) against that record every time a tar is opened (re-corrected expansion tars must sit under the screener-certified
+   canonical root) and RAISE on any drift. A secondary copy with the same basename is refused (self-test 2026-09-04). The index
+   build also writes `canonical_tar_candidates.parquet` — every copy seen per basename with its identity verdict — the evidence
+   for any quarantine (user go required).
+2. **A lint that fails new offenders.** `scripts/one_off/lint_no_tar_globs.py` scans scripts/, graph_pipeline/ and v2/ for
+   `*.tar` globs or hardcoded tar roots; anything not in `config/tar_reader_allowlist.yaml` (each entry with a reason: the
+   resolver, producers/extractors that define provenance, and 40 pre-2026-09-04 one-offs GRANDFATHERED by name — new files
+   are never exempt) fails the lint. It runs from the versioned pre-commit hook (`scripts/git-hooks/pre-commit`,
+   `core.hooksPath` set) together with the secret scan, so an offending reader cannot be committed.
+3. **Readers migrated.** `s30_extract_images.py` (caption images), `screen_expansion_corpuswide.py` (identity screener) and
+   `screen_expansion_missing_pass.py` (relocated frames by basename) now resolve through `corpus_tars` and verify identity
+   before every open. Still to migrate, sha-pinned by the running patch chain until `PATCH_STREAM_CERTIFIED`:
+   `dinotxt_bridge._tar_index` (fallback path only; disk-first) and the glob fallback in `extract_vitl_patch_stream.py`
+   (its primary path already reads `rows.json::tar_path`). Allowlisted with that reason and a deadline.
+Data repair (route (a)): `scripts/one_off/f16_repair_caption_images.py` replaces the caption JPEGs of the two Mapillary
+sources with the exact canonical member bytes (old files → `caption_campaign/images_VOID_F16/`; per-uid audit parquet/json),
+after which the DINO.txt bridge is re-certified on the corpus pixels and compared with the 2026-09-02 certification.

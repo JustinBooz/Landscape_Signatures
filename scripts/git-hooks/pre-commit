@@ -1,0 +1,11 @@
+#!/usr/bin/bash
+# Versioned pre-commit hook (install once: git config core.hooksPath scripts/git-hooks).
+# 1. no unsanctioned tar globs / roots (audit F16 guarantee); 2. no secrets in the staged diff.
+set -u
+R=$(git rev-parse --show-toplevel)
+PY=/home/jubooz/anaconda3/envs/baukultur_vpr/bin/python
+$PY "$R/scripts/one_off/lint_no_tar_globs.py" || exit 1
+if git diff --cached -U0 | /usr/bin/grep -E '^\+' | /usr/bin/grep -qE 'MLY\|[0-9]{10,}\|[0-9a-f]{20,}|hf_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}'; then
+  echo "[pre-commit] FAIL — a token-like secret is in the staged diff"; exit 1
+fi
+exit 0

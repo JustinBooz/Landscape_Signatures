@@ -79,18 +79,20 @@ def main():
     S = pd.read_parquet(SAMPLE)
     todo = S  # strict re-extract: nothing on disk is trusted (overwrite all)
     log(f"{len(S)} sampled; STRICT re-extract of all (existing files overwritten)")
-    idx = {}
-    for root in TAR_ROOTS:
-        for p in glob.glob(os.path.join(root, "**", "*.tar"), recursive=True):
-            idx.setdefault(os.path.basename(p), p)
-    log(f"tar index: {len(idx)} tars")
+    # 2026-09-04 (audit F16): the tar is the one the row's EMBEDDINGS came from,
+    # resolved through corpus_tars (canonical index; identity verified at open
+    # time) — the first-wins glob that read sibling pixels is gone for good.
+    from corpus_tars import resolve, verify_identity
+    log("tar resolution: corpus_tars canonical index")
     jobs = {}
     no_tar = []
     for r in todo.itertuples():
         tb = tar_basename(r.embedding_file)
-        tp = idx.get(tb)
-        if tp is None:
-            no_tar.append((str(r.image_uid), f"tar {tb} not found"))
+        try:
+            tp = resolve(r.embedding_file)[0]
+            verify_identity(tp)
+        except (KeyError, RuntimeError) as e:
+            no_tar.append((str(r.image_uid), f"tar {tb} unresolved: {e}"))
             continue
         jobs.setdefault(tp, []).append((str(r.image_uid), str(r.sample_key),
                                         str(r.image_type)))

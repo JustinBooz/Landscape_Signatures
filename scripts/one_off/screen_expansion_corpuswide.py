@@ -50,28 +50,19 @@ def main():
         f"{R}/graph_pipeline/outputs_v2_7b/embeddings_normed_shape.json"))["shape"]
     emb = np.memmap(f"{R}/graph_pipeline/outputs_v2_7b/embeddings_normed.mmap",
                     dtype=np.float16, mode="r", shape=tuple(shape))
-    # CANONICAL SOURCE PIN (2026-08-29). Every expansion tar basename exists in
-    # TWO roots with DIFFERENT content (463 MB vs 808 MB). The first-wins glob
-    # silently read the 463 MB copies, so the screen compared corrected
-    # embeddings against different pixels and reported a fabricated ~9%
-    # failure rate for three days. Measured verdict (40 frames, tar 000001):
-    #   Data_1/native_corrected (808 MB): median cos 0.9986, pass@0.90 = 1.000
-    #   v2_data/corrected_crops (463 MB): median cos 0.9918, pass@0.90 = 0.900
-    # The 808 MB root is authoritative and is searched FIRST; a basename found
-    # in more than one root is logged, never silently resolved.
-    CANONICAL_FIRST = ["/media/jubooz/Data_1/v2_expansion_corrected/native_corrected"]
-    roots = CANONICAL_FIRST + [r for r in TAR_ROOTS if r not in CANONICAL_FIRST]
-    idx, seen_dup = {}, 0
-    for root in roots:
-        for p in glob.glob(os.path.join(root, "**", "*.tar"), recursive=True):
-            b = os.path.basename(p)
-            if b in idx:
-                seen_dup += 1
-                continue
-            idx[b] = p
-    log(f"tar index: {len(idx)} tars (canonical-root-first; "
-        f"{seen_dup} duplicate basenames in secondary roots ignored)")
-    E = E.assign(tar=[idx.get(tar_basename(f)) for f in E.embedding_file])
+    # TAR RESOLUTION = corpus_tars (2026-09-04, audit F16 guarantee): the tar each
+    # frame's EMBEDDINGS came from, verified at open time against the extraction
+    # record (size + mtime_ns/sha1; re-corrected expansion tars = the screener-
+    # certified canonical root). Never a glob, never first-wins.
+    sys.path.insert(0, f"{R}/graph_pipeline")
+    from corpus_tars import resolve, verify_identity
+    def _tar(ef):
+        try:
+            return resolve(ef)[0]
+        except KeyError:
+            return None
+    log("tar resolution: corpus_tars canonical index (identity verified at open time)")
+    E = E.assign(tar=[_tar(f) for f in E.embedding_file])
     no_tar = E[E.tar.isna()]
     if len(no_tar):
         log(f"WARNING: {len(no_tar):,} frames with no tar (recorded)")
@@ -120,6 +111,7 @@ def main():
                 for r in g.itertuples()}
         uids, rows, mats, errs = [], [], [], []
         try:
+            verify_identity(tp)
             with tarfile.open(tp) as tf:
                 buf = []
                 for mem in tf:

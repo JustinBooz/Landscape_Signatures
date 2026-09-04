@@ -33,7 +33,10 @@ sys.path.insert(0, f"{R}/scripts/one_off")
 from screen_expansion_corpuswide import PARTS, BATCH, SHM  # noqa: E402
 
 LEDGER = "/media/jubooz/DISK_1/v2_redownload/mapillary_expansion/status"
-CANON = "/media/jubooz/Data_1/v2_expansion_corrected/native_corrected"
+# relocated frames live in a NEIGHBOURING tar (membership drift): resolve that tar by
+# basename through corpus_tars (canonical index + open-time identity), never a path string.
+sys.path.insert(0, f"{R}/graph_pipeline")
+from corpus_tars import resolve_basename, verify_identity  # noqa: E402
 OUT = f"{PARTS}/missing_pass"
 
 
@@ -137,7 +140,12 @@ def main():
         key = f"expansion-mapillary_expansion-{ti:06d}"
         if key in done:
             continue
-        tp = f"{CANON}/{key}.tar"
+        try:
+            tp = resolve_basename(f"{key}.tar")[0]
+            verify_identity(tp)
+        except (KeyError, RuntimeError) as e:
+            log(f"TAR UNRESOLVED {key}: {e}")
+            continue
         want = {f"{r.sample_key}.{r.image_type}.jpg": r for r in g.itertuples()}
         rows, uids, mats, frm = [], [], [], []
         try:

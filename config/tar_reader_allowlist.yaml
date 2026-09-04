@@ -1,0 +1,81 @@
+# Files allowed to glob for *.tar or name a tar root directly. Everything else that reads corpus
+# frames MUST go through graph_pipeline/corpus_tars.py (resolve / resolve_basename / open_tar).
+# Enforced by scripts/one_off/lint_no_tar_globs.py (pre-commit hook + driver lint stages).
+# Each entry needs a reason. PRODUCERS write the tars and define provenance; LEGACY/GRANDFATHERED
+# is pre-2026-09-04 code that must be migrated before any reuse. New files are NOT exempt.
+allow:
+  graph_pipeline/_run_wsf_v2.sh: driver (passes roots to extraction)
+  graph_pipeline/corpus_tars.py: the resolver itself
+  graph_pipeline/dinotxt_bridge.py: "_tar_index glob fallback (disk-first reads); sha-pinned by the patch chain \u2014 migrate to corpus_tars after PATCH_STREAM_CERTIFIED"
+  graph_pipeline/extract_archetype_images.py: "LEGACY (v1) \u2014 migrate before reuse"
+  graph_pipeline/s30_extract_images.py: TAR_ROOTS constant retained for the resolver's ROOTS list only (reads go through corpus_tars since 2026-09-04)
+  graph_pipeline/v2_dedup/phash.py: "registered dedup instrument, COMPLETED 2026-08 (roots recorded in its provenance) \u2014 migrate to corpus_tars before any re-run"
+  graph_pipeline/vlm_ablation.py: "LEGACY (v1 VLM) \u2014 migrate before reuse"
+  scripts/archive_ingestion/_gen_corrected_crops.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/archive_ingestion/_proto_apple_reproject.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/archive_ingestion/_proto_reassemble_test.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/archive_ingestion/_run_apple_offload.sh: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/archive_ingestion/_run_exp_recorrect.sh: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/archive_ingestion/_run_patch_backfill.sh: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/archive_ingestion/_run_v2_expfirst.sh: extraction driver
+  scripts/archive_ingestion/_run_v2_finalize.sh: extraction driver
+  scripts/archive_ingestion/_run_v2_stream_extract.sh: extraction driver
+  scripts/archive_ingestion/_v2_exp_finish.sh: extraction driver
+  scripts/archive_ingestion/_v2_seq_finish.sh: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/archive_ingestion/_v2_seq_usb_waiter.sh: extraction driver
+  scripts/archive_ingestion/_v2_stream_common.sh: extraction driver
+  scripts/archive_ingestion/_wait_repack_then_7b_core.sh: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/archive_ingestion/_wait_repack_then_vjepa.sh: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/archive_ingestion/archive_transcode_jxl.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/archive_ingestion/build_corrected_manifest.py: producer (manifest from the tars it was given; provenance recorded)
+  scripts/archive_ingestion/commons_fetch_pack.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/archive_ingestion/crop_qc.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/archive_ingestion/exp_lens_backfill.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/archive_ingestion/extract_7b_embeddings.py: extraction (records tar_path/size/sha1 per shard = the provenance)
+  scripts/archive_ingestion/extract_aim_embeddings.py: extraction (provenance recorded)
+  scripts/archive_ingestion/extract_fused_v2.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/archive_ingestion/extract_vith16plus_embeddings.py: v1 extraction (frozen)
+  scripts/archive_ingestion/extract_vith16plus_parallel.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/archive_ingestion/extract_vitl_patch_stream.py: "patch session's extractor \u2014 reads rows.json tar_path (provenance) with a glob FALLBACK; migrate the fallback to corpus_tars after PATCH_STREAM_CERTIFIED\
+    \ (sha-pinned until then)"
+  scripts/archive_ingestion/extract_vjepa2_embeddings.py: extraction (provenance recorded)
+  scripts/archive_ingestion/flickr_fetch_pack.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/archive_ingestion/mapillary_expansion_scrape.py: producer (scrape writes tars)
+  scripts/archive_ingestion/reproject_fix.py: producer (writes corrected tars)
+  scripts/archive_ingestion/reshard_sequence_v2.py: producer (reshard writes tars)
+  scripts/archive_ingestion/seq_lens_backfill.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/archive_ingestion/subset_repack.py: producer (repack writes tars)
+  scripts/archive_ingestion/undistort_expansion.py: producer (writes corrected tars)
+  scripts/archive_ingestion/undistort_seq.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/archive_ingestion/v2_reconcile.py: producer-side reconcile (ledger truth)
+  scripts/one_off/apple_lens_report.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/one_off/apple_lens_sweep.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/one_off/apple_resolve_census.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/one_off/build_expansion_identity_sidecar.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/one_off/build_gate_montages.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/one_off/cluster_subset_for_curation.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/one_off/delete_v1_dataset.sh: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/one_off/evaluate_latents.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/one_off/exp_lens_refetch_missing.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/one_off/extract_embeddings_external1.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/one_off/extract_representative_sample.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/one_off/fix_apple_endgame_duplicates.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/one_off/make_subset_sample_montage.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/one_off/make_v2_before_after.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/one_off/measure_v2_crop_geometry.py: "LEGACY diagnostic (2026-07) \u2014 migrate before reuse"
+  scripts/one_off/mine_negatives.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/one_off/montage_vlm_classes.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/one_off/offload_crops_to_disk2.sh: storage move (mirrors; identity by rsync -a)
+  scripts/one_off/preseed_crop_copy.sh: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/one_off/report_v2_geometry.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/one_off/sample_corpus_images.py: "LEGACY sampler (v1-era) \u2014 migrate before reuse"
+  scripts/one_off/screen_expansion_corpuswide.py: reads through corpus_tars since 2026-09-04; remaining hit = root constant kept for the report only
+  scripts/one_off/seq_bow_audit.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/one_off/show_axis01_pole.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/one_off/test_pipeline.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/one_off/v2_visual_qc.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/one_off/verify_expansion_not_returned.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/one_off/verify_recorrected_expansion.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
+  scripts/one_off/vlm_label_macros.py: "LEGACY (v1 VLM) \u2014 migrate before reuse"
+  scripts/one_off/vlm_label_subset_sample.py: "LEGACY (v1 VLM) \u2014 migrate before reuse"
+  scripts/one_off/wsc_download_probe.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"

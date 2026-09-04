@@ -26,6 +26,13 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-04 15:40 TAR MIX-UP GUARANTEE IN PLACE (user order).** (1) `corpus_tars.open_tar/verify_identity`: size + mtime_ns/sha1
+  checked against the extraction record at every open; secondary copies refused (self-test). (2) `lint_no_tar_globs.py` +
+  `config/tar_reader_allowlist.yaml` (74 reasoned entries; new files never exempt) in the versioned pre-commit hook
+  (`core.hooksPath=scripts/git-hooks`) with the secret scan. (3) s30 / screener / missing pass migrated to the resolver; the bridge
+  fallback + the patch extractor's glob fallback migrate after `PATCH_STREAM_CERTIFIED` (sha-pinned). Candidates file for the
+  quarantine list being rebuilt. F16 repair: ~2,500 caption JPEGs replaced so far; the expansion tars stream from the USB drive at
+  ~55 MB/s ⇒ repair ≈ 19:00, then certify on the idle 5090. `results_1_audit.md` F16 guarantee section; `DECISIONS.md` §10.
 - **2026-09-04 15:40 EULER SPATIAL PREP — BUILT + LOCALLY TESTED** (`v2/spatial/euler/`): region grid (582 × 10 km; 50,722 tiles);
   regional 0.5 m DSM / 2 m DTM mosaic builder — **byte-identical to the pilot rasters** over the Montreux overlap (5,000 samples, max
   diff 0.0 m); per-tile sidecar builder (surveys, latest year, generation, COPC header density via HTTP range — 27.2 pts/m² measured
