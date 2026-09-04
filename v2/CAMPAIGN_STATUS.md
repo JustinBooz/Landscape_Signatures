@@ -26,6 +26,12 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-04 16:25 EULER ROUND 1 HANDED TO THE "Euler for Spatial" SESSION (user).** State at handoff: jobs 12847278 (`sp_sidecars`,
+  200-task array) + 12847281 (`sp_identity`) PENDING on priority; env `$HOME/envs/spatial_cpu` built (Miniforge under `$HOME/miniforge3`,
+  symlinked `miniconda3`); package at `$HOME/landscape_signatures`; sbatch activation fix committed 3c352f2. Owed by that session:
+  confirm the first task logs pass activation; on completion `pull_from_euler.sh` → local `identity_check.py` (129 Montreux windows +
+  Rorschach) → PASS releases round 2 (national 2 m DSM: `pilot/fetch_dsm2_national.py` + a block-emitting sbatch, `SUBMIT_RASTERS=1`).
+  Plan: `v2/spatial/euler/DEPLOY_PLAN.md`. The pipeline session keeps sequencing/records only; its Euler queue monitor is stopped.
 - **2026-09-04 16:20 EULER ROUND 1 RESUBMITTED as 12847278 (`sp_sidecars`) + 12847281 (`sp_identity`).** First `sp_identity` (12845977)
   FAILED in 8 s: the env's PDAL `activate.d` script references an unset variable and the sbatch ran `conda activate` under `set -u`;
   fixed (activation outside `set -u`, `PDAL_DRIVER_PATH` defaulted; commit 3c352f2), resynced, the untouched sidecars array cancelled
