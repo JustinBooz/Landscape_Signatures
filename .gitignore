@@ -64,3 +64,10 @@ tools/Utonia/
 tools/Concerto/
 tools/vjepa2_repo/
 scripts/scratch/
+
+# Euler-side spatial products (local tests + cluster outputs) — never commit
+v2/spatial/euler/out/rasters_region/
+v2/spatial/euler/out/raw_rasters/
+v2/spatial/euler/out/sidecars/
+v2/spatial/euler/out/identity/
+v2/spatial/euler/out/_*.log

@@ -9,6 +9,9 @@ dependencies:
   - pyarrow
   - pandas
   - requests
+  - rasterio
+  - pyproj
+  - scipy
   - pdal            # writers.copc for the COPC octree
   - python-pdal
   - pip

@@ -1,0 +1,21 @@
+#!/usr/bin/bash
+#SBATCH --job-name=sp_identity
+#SBATCH --cpus-per-task=8
+#SBATCH --mem-per-cpu=3G
+#SBATCH --time=03:00:00
+#SBATCH --output=/cluster/scratch/%u/spatial/logs/identity_%j.out
+# Two-tile identity check, Euler side: fetch + prepare Montreux 2559-1142 and Rorschach (gen-2) with the
+# SAME pilot code path (fetch_pilot_data.py -> prep_rasters.py), then rsync the roots home and run
+# identity_check.py locally against the pilot data (side A). Tiles: pass as $TILES (default both).
+set -euo pipefail
+ROOT=/cluster/scratch/$USER/spatial/identity; mkdir -p "$ROOT" "$(dirname "$ROOT")/logs"
+source "$HOME/miniconda3/etc/profile.d/conda.sh" 2>/dev/null || true; conda activate "$HOME/envs/spatial_cpu"
+cd "$HOME/landscape_signatures/v2/spatial/pilot"
+# The pilot scripts write relative to the checkout (pilot/data[/<tile>], pilot/out/rasters[_<tile>]);
+# on Euler the checkout lives in $HOME (quota 45 GB; the two tiles need ~10 GB). Afterwards:
+#   rsync -aP euler:~/landscape_signatures/v2/spatial/pilot/{data,out} <local>/euler_identity/pilot/
+# and run identity_check.py with --root-a v2/spatial/pilot --root-b <local>/euler_identity/pilot.
+for T in ${TILES:-2559-1142 2757-1260}; do
+  python fetch_pilot_data.py --tile "$T" && python prep_rasters.py --tile "$T" --no-glo
+done
+echo "identity inputs ready in the checkout — rsync pilot/{data,out} home and run identity_check.py"
