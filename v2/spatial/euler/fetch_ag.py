@@ -69,11 +69,16 @@ def convert(las_path, out_dir):
         h = f.header
         pts = next(f.chunk_iterator(1_000_000))
         cls = np.asarray(pts.classification)
-    las = laspy.read(las_path)
+    las = None if las_path.lower().endswith(".laz") else laspy.read(las_path)
     out = os.path.join(out_dir, os.path.splitext(os.path.basename(las_path))[0] + ".laz")
-    las.write(out)
+    if las_path.lower().endswith(".laz"):
+        shutil.move(las_path, out)                        # already compressed: keep bytes as delivered
+    else:
+        las.write(out)
     hist = np.bincount(cls.astype(np.int64), minlength=128)[:128]
+    area = float((h.maxs[0] - h.mins[0]) * (h.maxs[1] - h.mins[1]))   # covered footprint from the header bounds
     return dict(file=os.path.basename(out), n_points=int(h.point_count), point_format=int(h.point_format.id),
+                area_m2=round(area, 1), density_measured_pts_m2=(round(h.point_count / area, 2) if area > 0 else None),
                 version=f"{h.version.major}.{h.version.minor}", mins=[float(v) for v in h.mins], maxs=[float(v) for v in h.maxs],
                 class_hist_sample={int(i): int(c) for i, c in enumerate(hist) if c}, sha1=sha1(out), bytes=os.path.getsize(out))
 
@@ -85,17 +90,36 @@ def fetch_municipality(name, root):
         return "skip"
     os.makedirs(out, exist_ok=True)
     zpath = os.path.join(out, "_download.zip"); t0 = time.time()
-    r = download(name, zpath)
+    if os.path.exists(zpath) and zipfile.is_zipfile(zpath):
+        r = dict(status="downloaded", url=URL.format(name=urllib.parse.quote(name)), bytes=os.path.getsize(zpath), reused=True)
+    else:
+        r = download(name, zpath)
     if r["status"] != "downloaded":
         json.dump(dict(source_id=SRC_ID, municipality=name, download=r, built=time.strftime("%FT%T")), open(prov + ".failed", "w"), indent=1)
         return r["status"]
-    files = []
+    files = []; members_all = []
     with zipfile.ZipFile(zpath) as z:
-        members = [m for m in z.namelist() if m.lower().endswith(".las")]
+        members_all = z.namelist()
+        members = [m for m in members_all if m.lower().endswith((".las", ".laz"))]
+        nested = [m for m in members_all if m.lower().endswith(".zip")]
+        for m in nested:                                  # one level of nested archives
+            npth = z.extract(m, os.path.join(out, "_las"))
+            with zipfile.ZipFile(npth) as z2:
+                for m2 in [x for x in z2.namelist() if x.lower().endswith((".las", ".laz"))]:
+                    lp = z2.extract(m2, os.path.join(out, "_las"))
+                    files.append(convert(lp, out))
+                    if os.path.exists(lp): os.unlink(lp)
+            os.unlink(npth)
         for m in members:
             lp = z.extract(m, os.path.join(out, "_las"))
-            files.append(convert(lp, out)); os.unlink(lp)
-    shutil.rmtree(os.path.join(out, "_las"), ignore_errors=True); os.unlink(zpath)
+            files.append(convert(lp, out))
+            if os.path.exists(lp): os.unlink(lp)
+    shutil.rmtree(os.path.join(out, "_las"), ignore_errors=True)
+    if not files:                                         # keep the archive for inspection, record its listing
+        json.dump(dict(source_id=SRC_ID, municipality=name, download=r, members=members_all[:200],
+                       error="no .las/.laz members found", built=time.strftime("%FT%T")), open(prov + ".failed", "w"), indent=1)
+        return "no_members"
+    os.unlink(zpath)
     tiles = {}
     for f in files:
         for tx in range(int(f["mins"][0] // 1000), int(f["maxs"][0] // 1000) + 1):
@@ -103,7 +127,10 @@ def fetch_municipality(name, root):
                 tiles.setdefault(f"{tx}-{ty}", []).append(f["file"])
     json.dump(dict(source_id=SRC_ID, provider="AGIS Aargau", year=2024, municipality=name, crs="EPSG:2056",
                    licence="AGIS open data (registry: open; attribution to confirm)", download=r, n_files=len(files),
-                   n_points=int(sum(f["n_points"] for f in files)), class_legend={str(k): v for k, v in CLASS_LEGEND.items()},
+                   n_points=int(sum(f["n_points"] for f in files)),
+                   density_measured_pts_m2=(round(sum(f["n_points"] for f in files) / sum(f["area_m2"] for f in files), 2) if files else None),
+                   density_source="LAS header point count / header-bounds footprint per file (partial edge tiles use their real footprint)",
+                   class_legend={str(k): v for k, v in CLASS_LEGEND.items()},
                    legend_source=LEGEND_SOURCE, thinning="none", noise_classes_removed=False, files=files, tiles=tiles,
                    seconds=round(time.time() - t0), built=time.strftime("%FT%T")), open(prov, "w"), indent=1)
     return "ok"
