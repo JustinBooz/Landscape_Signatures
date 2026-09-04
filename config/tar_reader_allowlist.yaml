@@ -6,7 +6,9 @@
 allow:
   graph_pipeline/_run_wsf_v2.sh: driver (passes roots to extraction)
   graph_pipeline/corpus_tars.py: the resolver itself
-  graph_pipeline/dinotxt_bridge.py: "_tar_index glob fallback (disk-first reads); sha-pinned by the patch chain \u2014 migrate to corpus_tars after PATCH_STREAM_CERTIFIED"
+  graph_pipeline/dinotxt_bridge.py: "PERMANENT: _tar_index glob is a fallback never reached on the certified path (caption frames are read from caption_campaign/images); the module's sha1 is recorded as `model_shas` in all\
+    \ 2,028 patch-stream rows.json files and checked by the stream's resume/identity logic \u2014 editing it would invalidate the certified stream's provenance chain. Migrate only in a deliberate re-certification that re-pins\
+    \ downstream (2026-09-04, patch session)."
   graph_pipeline/extract_archetype_images.py: "LEGACY (v1) \u2014 migrate before reuse"
   graph_pipeline/s30_extract_images.py: TAR_ROOTS constant retained for the resolver's ROOTS list only (reads go through corpus_tars since 2026-09-04)
   graph_pipeline/v2_dedup/phash.py: "registered dedup instrument, COMPLETED 2026-08 (roots recorded in its provenance) \u2014 migrate to corpus_tars before any re-run"
@@ -36,8 +38,7 @@ allow:
   scripts/archive_ingestion/extract_fused_v2.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
   scripts/archive_ingestion/extract_vith16plus_embeddings.py: v1 extraction (frozen)
   scripts/archive_ingestion/extract_vith16plus_parallel.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
-  scripts/archive_ingestion/extract_vitl_patch_stream.py: "patch session's extractor \u2014 reads rows.json tar_path (provenance) with a glob FALLBACK; migrate the fallback to corpus_tars after PATCH_STREAM_CERTIFIED\
-    \ (sha-pinned until then)"
+  scripts/archive_ingestion/extract_vitl_patch_stream.py: "patch session's extractor \u2014 primary path reads rows.json tar_path (provenance); glob fallback being migrated to corpus_tars (2026-09-04 19:58)"
   scripts/archive_ingestion/extract_vjepa2_embeddings.py: extraction (provenance recorded)
   scripts/archive_ingestion/flickr_fetch_pack.py: "GRANDFATHERED 2026-09-04 (pre-guarantee producer / one-off QC, July\u2013Aug) \u2014 migrate to corpus_tars before reuse"
   scripts/archive_ingestion/mapillary_expansion_scrape.py: producer (scrape writes tars)
