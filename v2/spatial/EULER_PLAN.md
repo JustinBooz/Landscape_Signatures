@@ -1,4 +1,4 @@
-# Euler (ETH) for the spatial leg — plan (2026-09-04, DESIGNED, not executed; share limits filled in)
+# Euler (ETH) for the spatial leg — plan (2026-09-04 13:15, DESIGNED, not executed; revised: field is the artefact, LiDAR streams)
 
 **Constraint that shapes everything (user, 2026-09-04): the Euler public share is 48 CPU cores, 128 GiB RAM, no
 GPUs.** The point-cloud encoders (Utonia / Sonata / Concerto = PTv3 with CUDA sparse-conv + flash-attention; no CPU
@@ -63,7 +63,7 @@ is ~3 TB (≈ 41k 1-km tiles, mean 116 MB measured on the pilot sites; gen-2 til
 | `/cluster/scratch/jubooz` | **2.50 TB soft / 2.70 TB hard; 1 M files soft** | The whole ~1 TB asset fits on scratch at once, with ≥ 1 TB headroom for rolling raw staging (peak ~50 GB per task) — no need to ship batch-by-batch. File count ~41k COPC + ~41k provenance + transient raw ≪ 1 M. Purge policy: check the scratch retention window; rsync the asset home as soon as it is complete. |
 | `/cluster/home/jubooz` | 45 GB soft / 50 GB hard | Holds the CPU conda env (~3–5 GB) and the code checkout; nothing else. |
 
-## 5b. Measured footprint (2026-09-04 12:55, frozen manifest) — the storage decision it forces
+## 5b. Measured footprint (2026-09-04 12:55, frozen manifest) — and why it does not force a purchase
 
 | quantity | value |
 |---|---|
@@ -72,18 +72,25 @@ is ~3 TB (≈ 41k 1-km tiles, mean 116 MB measured on the pilot sites; gen-2 til
 | lossless COPC asset at 100 / 116 (measured mean) / 150 MB per tile | **5.1 / 5.9 / 7.6 TB** |
 | what we own | 2 TB drive (empty) · Euler scratch 2.7 TB hard · local free: `/` 1.1 TB, DISK_2 0.44 TB |
 
-The spatial session's asset contract (lossless preferred; 0.16 m keep-nearest-centre thinning only where the source
-is denser than that) saves almost nothing nationally, because gen-1/gen-2 spacing (0.22–0.32 m) is already coarser
-than 0.16 m. So a **persisted lossless national asset does not fit on anything we own.** Options for the user:
+**Resolution (spatial session, 2026-09-04 13:10; adopted here as the design):** the LiDAR was never the artefact to
+keep — **the FIELD is.** Under the adopted window design every tile is touched exactly once (encode its ~22 windows,
+pool its scenes, done), so the national LiDAR is a **transient input streamed by region**, and the persisted outputs
+are small: 25 m field cells ≈ 32 M × 1,224 fp16 ≈ 80 GB (16 GB at PCA-256), scene reads 7.57 M × 3 radii ≈ 55 GB,
+class pools ≈ 75 GB — **≈ 200 GB, on the 2 TB drive with room to spare.** Consequences:
 
-1. **Transient waves (no new hardware).** Euler builds the asset in ~3 waves of ≤ 2.3 TB (scratch-bounded); each
-   wave is rsynced to the 2 TB drive + `/`, the local GPUs encode its windows (~8 h per wave), the wave is deleted.
-   Persisted record = embeddings + per-tile provenance + the Euler build recipe (re-buildable, not re-readable).
-   Cost: the design's "anything re-renders from the scene asset" promise (§2.5) becomes "anything re-builds it".
-2. **Buy ~8 TB** (one HDD; the asset is a cold archive read once per encode pass — the "spinning = image archives
-   only" placement rule would need an explicit exception for it). Lossless, persisted, simplest for rigor.
-3. **A coarser thinning as a registered deviation** (e.g. 0.3 m keep-nearest-centre ≈ half the W1 voxel): ~2× smaller
-   ⇒ ~3 TB — still above the 2 TB drive, and it changes the record. Not recommended.
+- Buying 8 TB buys nothing the pipeline needs; a coarser thinning cannot go below the W1 voxel (0.32 m) without
+  changing the record and would save only ~40 % anyway. Neither is pursued.
+- **Streaming scheme (local):** download a ~10 × 10 km block (~100 tiles, ~12 GB, ~2 min at 100 MB/s on the ETH LAN),
+  run `encode_windows.py` on it, keep field / reads / provenance, delete the LAZ. GPU-bound at ~5–6 s per tile ⇒
+  ~60 4090-hours ⇒ ~1.5–2 days on both cards with the download hidden underneath.
+- **Euler's remaining CPU role** (no GPU in any of it): the national 2 m DTM / 0.5 m DSM mosaics per region for
+  W3–W4 and the far ladder (those levels never touch LiDAR); density / provenance sidecars per tile; and, if
+  wanted, pre-cut window clouds for the dense cantonal sources (NE / GE / AG at 85–135 pts/m², where a 0.16 m
+  keep-nearest-centre thinning does bite) shipped as small per-window LAZ. The §1 "national COPC asset on scratch"
+  is therefore withdrawn; scratch holds region mosaics and sidecars (hundreds of GB), not the point clouds.
+- **The two-tile identity check stays exactly as agreed** (window centres: `euler/windows_2559-1142_W1.csv`, 129
+  windows) — it now certifies the Euler-side preprocessing (mosaics, sidecars, pre-cut dense windows) against the
+  local path, not a persisted asset.
 
 ## 6. Rulings (user, 2026-09-04)
 
