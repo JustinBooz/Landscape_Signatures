@@ -4,6 +4,6 @@
 set -euo pipefail
 HOST=${EULER_HOST:-euler.ethz.ch}
 DEST=${EULER_PULL_DEST:-/home/jubooz/landscape_signatures/v2/spatial/euler/out}
-rsync -aP --partial "$HOST:landscape_signatures/v2/spatial/euler/out/sidecars/" "$DEST/sidecars/"
+rsync -aP --partial "$HOST:/cluster/scratch/\$USER/spatial/sidecars/" "$DEST/sidecars/"   # sbatch writes to scratch (--root $ROOT)
 rsync -aP --partial "$HOST:landscape_signatures/v2/spatial/euler/out/identity/" "$DEST/identity/" 2>/dev/null || true
 rsync -aP --partial "$HOST:/cluster/scratch/\$USER/spatial/rasters_region/" "$DEST/rasters_region/" 2>/dev/null || true

@@ -56,7 +56,15 @@ def window_stats(blk, ras, sc, cx, cy, R, budget):
 
 def main(a):
     tx, ty = map(int, a.tile.split("-")); tile = (tx, ty)
-    W = pd.read_csv(a.windows)
+    if a.windows == "auto":
+        # derive the W1 centres exactly as encode_windows does (stride R/sqrt2 over the tile's scenes)
+        from encode_windows import window_centres
+        sfx = "" if tile == (2559, 1142) else f"_{tx}-{ty}"
+        sc_ = pd.read_parquet(os.path.join(a.root_a, "out", f"scenes{sfx}.parquet"))
+        C, stride = window_centres(sc_.x.to_numpy(), sc_.y.to_numpy(), a.R)
+        W = pd.DataFrame(dict(window=np.arange(len(C)), x=C[:, 0], y=C[:, 1], stride=stride, R=a.R, level=1, tile=a.tile))
+    else:
+        W = pd.read_csv(a.windows)
     A = load_side(a.root_a, tile, a.cycle); B = load_side(a.root_b, tile, a.cycle)
     rows = []; t0 = time.time()
     for w in W.itertuples():
@@ -89,6 +97,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--tile", required=True); ap.add_argument("--windows", required=True)
     ap.add_argument("--root-a", required=True); ap.add_argument("--root-b", required=True)
-    ap.add_argument("--cycle", default="2024"); ap.add_argument("--budget", type=int, default=300_000)
+    ap.add_argument("--cycle", default="2024"); ap.add_argument("--budget", type=int, default=300_000); ap.add_argument("--R", type=float, default=100.0)
     ap.add_argument("--thinned", action="store_true"); ap.add_argument("--out", default=os.path.join(HERE, "out", "identity"))
     sys.exit(0 if main(ap.parse_args()) else 1)
