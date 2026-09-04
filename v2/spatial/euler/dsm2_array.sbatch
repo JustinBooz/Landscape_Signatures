@@ -13,7 +13,9 @@ set -euo pipefail
 export http_proxy=${http_proxy:-http://proxy.service.consul:3128} https_proxy=${https_proxy:-http://proxy.service.consul:3128}
 export HTTP_PROXY="$http_proxy" HTTPS_PROXY="$https_proxy"
 ROOT=/cluster/scratch/$USER/spatial; mkdir -p "$ROOT/logs"
-source "$HOME/miniconda3/etc/profile.d/conda.sh" 2>/dev/null || true; conda activate "$HOME/envs/spatial_cpu"
+source "$HOME/miniconda3/etc/profile.d/conda.sh" 2>/dev/null || true
+# PDAL's activate.d script references PDAL_DRIVER_PATH unset -> dies under set -u (round-2 failure 2026-09-04)
+export PDAL_DRIVER_PATH="${PDAL_DRIVER_PATH:-}"; set +u; conda activate "$HOME/envs/spatial_cpu"; set -u
 cd "$HOME/landscape_signatures/v2/spatial/euler"
 REGION=$(sed -n "$((SLURM_ARRAY_TASK_ID+1))p" out/dsm2_regions.txt)
 python build_dsm2_region.py --region "$REGION" --root "$ROOT/dsm2_blocks" --workers 8
