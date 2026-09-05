@@ -26,6 +26,12 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-05 22:45 spatial leg — Aargau cap CORRECTED: it is the canton's per-client transfer quota (~9.5 GB per ~20 min), not
+  Euler's proxy** — a local stream with no proxy was cut cleanly at 9.50 GB ("short read"), the six-way Euler runs broke at ~1 GB each
+  (one shared IP), and a 4.7 MB/s local stream ran 42 min past 11.8 GB untouched. `fetch_ag.py` now streams archives > 8 GB at
+  ≤ 4 MB/s (half the quota); the 43 large municipalities (783 GB) run locally under `ag-local` at ~2.3 days; Euler keeps the
+  ≤ 9.5 GB set at full speed one at a time and still defers the large ones (separate IP = separate quota; a throttled Euler share of
+  the large set is the next lever if the local rate holds).
 - **2026-09-05 22:27 REGIONAL-ATOM TEST RUNNING (Euler session, user permission 22:20):** `s39-regional-atoms` (gated 40 G, CPU, OMP 12;
   `graph_pipeline/s39_regional_atoms.py` c01235f; battery PASS 8/8, marker sha-pinned). Reuses ea_common cell fields + TorusNull/GPD/BH +
   ea05 verbatim; adds IndVal.g A/B with block-bootstrap CI, equalised phi, NPMI, best site-group unions, presence classes, Gi* hot spots on

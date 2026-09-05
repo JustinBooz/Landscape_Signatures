@@ -61,6 +61,12 @@ def name_variants(name):
 # (measured 2026-09-05: all 57 successes <= 9.5 GB / <= 1227 s; the 42 larger municipalities always broke at
 # 7.5-9.8 GB). With a proxy in the environment the cap defaults to 9.2 GB; off-cluster (no proxy) there is none.
 MAX_BYTES = int(os.environ.get("AG_MAX_BYTES", "9200000000" if os.environ.get("https_proxy") or os.environ.get("HTTPS_PROXY") else "0"))
+# 2026-09-05 22:45 correction: the cap is the canton's PER-CLIENT TRANSFER QUOTA, not the proxy — a local
+# stream with no proxy was cut cleanly at 9.50 GB / ~1200 s ("short read"), six concurrent Euler tasks broke at
+# ~1 GB each (sharing one IP), and a 4.7 MB/s stream ran 42 min past 11.8 GB untouched. Archives above
+# THROTTLE_ABOVE are therefore streamed at <= MAX_RATE (default 4 MB/s ~ half the quota per window).
+THROTTLE_ABOVE = int(os.environ.get("AG_THROTTLE_ABOVE", "8000000000"))
+MAX_RATE = float(os.environ.get("AG_MAX_RATE", "4000000"))          # bytes / s
 
 
 def download(name, dest, tries=5):
@@ -85,9 +91,17 @@ def download(name, dest, tries=5):
                 if MAX_BYTES and total > MAX_BYTES:            # proxied streams die at ~1200 s (Euler, 2026-09-05): defer, don't burn the slot
                     return dict(status="deferred", url=url, bytes_expected=total, cap=MAX_BYTES,
                                 reason="exceeds the proxied-stream cap (~1200 s x ~7.7 MB/s); fetched off-cluster")
+                throttle = MAX_RATE > 0 and total > THROTTLE_ABOVE
+                if throttle:
+                    print(f"[ag]   {name}: {total/1e9:.1f} GB > {THROTTLE_ABOVE/1e9:.0f} GB -> throttled to {MAX_RATE/1e6:.1f} MB/s", flush=True)
+                t_start = time.time()
                 with open(dest + ".part", "wb") as f:
-                    for chunk in r.iter_content(1 << 22):
+                    for chunk in r.iter_content(1 << 20):
                         f.write(chunk); got += len(chunk)
+                        if throttle:
+                            ahead = got / MAX_RATE - (time.time() - t_start)   # seconds ahead of the rate budget
+                            if ahead > 0:
+                                time.sleep(min(ahead, 5.0))
                 if total and got != total:
                     raise IOError(f"short read {got}/{total}")
                 os.replace(dest + ".part", dest)
