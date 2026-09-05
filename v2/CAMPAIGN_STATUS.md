@@ -26,6 +26,10 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-05 11:20 SCORE STORAGE SET (patch session):** `.s35_score_args` = int8, bar 0.9, root `/media/jubooz/DISK_2/v2_patch_vitl`;
+  K(0.9): 4×4 raw 53 / centered 58, 8×8 raw 125 / centered 103 ⇒ ≈ 343 GiB on DISK_2 (441 free, 40 G floor). **Consequence for the
+  user:** the region-SAE codes (~272 GB, s36) then do not fit DISK_2 and would default to DISK_1 (NTFS via FUSE, slow); root NVMe has
+  641 GB free (ext4) — a ruling on the codes' home is needed before s36 writes.
 - **2026-09-05 11:05 USER RULINGS:** (1) corpus region-axis scores = **Option 2** (both frames, 0.9 bar, int8, ~330 GB → DISK_2) — relayed to
   the patch session (flag `v2_data/.s35_score_args`); (2) RAM: **cheap check first** — `ram-test` unit (gated 60 G, niced): 32 GB × 3 passes ×
   5 patterns with 120 s dwell, reports mismatching words + bit positions → `outputs_v2_7b/ram_pattern_test_*.json`; memtest86+ only on a hit.
