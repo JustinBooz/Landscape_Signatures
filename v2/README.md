@@ -58,8 +58,10 @@ to language, to place, and to terrain.
   half of what varies inside a 5-km cell is place-specific**. **Local axes (done 03:00):** searching inside each of
   53 zones for directions the 30 miss finds many (20 / 130 / 179 at the three sample rungs), but almost all are
   *shared* across zones rather than place-specific, they close only ~8 % of the adequacy gap, and half are
-  dominated by capture source. The unexplained local variance is not hidden landscape axes; it is capture and
-  fine-grained scene content the frame-level axes cannot carry — which is what the patch stream is for.
+  dominated by capture source. The precise statement (2026-09-05): the frame-level embedding has **no further linear,
+  cross-model-stable directions specific to those zones**. That test does not cover sparse, conjunctive or patch-level
+  regional features; those are the sparse-autoencoder atoms and their co-activations by place, which the Element
+  Atlas machinery and the patch stream address next.
 - **Language is grounded in the photographs** — with one open audit item (F16, 2026-09-04): for ~40 % of the 56k
   caption frames (Mapillary) the captioned image was a sibling processing version of the corpus member, not the member
   itself. Resolved 09-04 21:48: the images were replaced by the corpus pixels and the bridge re-certified on them with the
