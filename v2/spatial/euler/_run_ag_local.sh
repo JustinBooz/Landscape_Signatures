@@ -17,7 +17,12 @@ say() { echo "[ag-local $(date '+%F %T')] $*" | tee -a "$LOG"; }
 if [ -n "$WAIT_PID" ] && kill -0 "$WAIT_PID" 2>/dev/null; then
   say "waiting for pid $WAIT_PID (running fetch) to finish"; while kill -0 "$WAIT_PID" 2>/dev/null; do sleep 60; done
 fi
+refresh_deferred() {                    # municipalities Euler deferred (Content-Length > its proxied-stream cap) join the local list
+  ssh -o ConnectTimeout=20 jubooz@euler.ethz.ch 'for f in /cluster/scratch/jubooz/spatial/cantonal/ag_lidar2024/_municipalities/*/provenance.json.deferred; do [ -f "$f" ] && python3 -c "import json,sys;print(json.load(open(sys.argv[1]))[\"municipality\"])" "$f"; done' 2>/dev/null \
+    | while IFS= read -r m; do [ -n "$m" ] && ! /usr/bin/grep -qxF "$m" "$LIST" && { echo "$m" >> "$LIST"; say "added deferred: $m"; }; done
+}
 for pass in 1 2; do
+  refresh_deferred
   while IFS= read -r name; do
     [ -z "$name" ] && continue
     d="out/cantonal/ag_lidar2024/_municipalities/$(echo "$name" | sed -E 's/[^A-Za-z0-9_.-]/_/g')"

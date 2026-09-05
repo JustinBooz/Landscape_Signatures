@@ -55,6 +55,13 @@ Each item: what · why it matters · trigger/prerequisite · source. Ordering fo
 - **Dense-feature SAE for naming (DN-CBM-style auto-naming of atoms)** — optional; largely subsumed by the dino.txt bridge + patch SAEs. Source: `future_work.md` WS3c/WS3d.
 - **Human-coding study linkage**: the parallel study codes participant statements with the same 31 indicators; triangulation (image-derived vs human-coded vs proxy) becomes possible only when coded statements exist. Source: `v2/design_indicator_proxies.md` preamble.
 
+- **Recurring environmental features beyond linear axes (2026-09-05, ordered by the user; DRAFT design note
+  `v2/regional_features_design_note.md`, briefs in `v2/research_briefs/`)** — sparse-atom regional test on place
+  cells with ecology indicator statistics (IndVal.g A/B, equalised phi, combinations), dictionary completeness
+  audit, naming hygiene (SpLiCE centering + hub null in channel B), co-activation families/motifs, local-geometry
+  field + cross-modal agreement map, patch-level element mining; stages S0–S6 await the user's approval before any
+  registration; S6 (shared-dictionary / matching-pursuit SAEs, diffusion neighbourhoods) stays here until S0–S3 report.
+
 ## 6. Clustering / statistics follow-ons
 
 - **Image-level known-answer control (Controls C→A→B)** — certifies the TRANSDUCTION (images→embeddings→verdict), not just vectors: C = in-corpus tunnel/gallery island check via TLM3D `kunstbaute` (hours); A = ~100k stratified Swiss + 6 alien classes ≈148k through the battery harness, all four instruments must flip; B = provider-matched alien-fraction dose-response → image-level MDE. Open decision first: 100k base composition (dedup-by-coords, one frame per location). Best run on the v2 extraction; nothing exists as a runnable module. Source: `graph_pipeline/image_level_control_spec.md`; `future_work.md` §2b; memory `project_image_level_control`.
@@ -94,3 +101,11 @@ Each item: what · why it matters · trigger/prerequisite · source. Ordering fo
 - **swissBOUNDARIES3D acquisition** — unblocks s17 Bezirk/BFS-Nr levels and `coverage_gap.py` v2. Source: `DEFERRED_BACKLOG.md` C.
 - **F7 workspace hygiene**: clean commit; decide restore/remove of deleted `coding_agent_instructions.md`, `master_ingestion.py`; dead code `var_G` (`s19_unit_geometry.py:230`), `characterize_reorg._match_relabel` placeholder. Source: `DEFERRED_BACKLOG.md` A/D.
 - **Root `future_work.md` + `v2/DEFERRED_BACKLOG.md`** → archive (this file replaces them); keep `swiss_spatial_data_inventory.md` current even while §8 proxies stay deferred. Source: `future_work.md` "Indirect indicators".
+
+- **s32 block-permutation null, size-tolerant swap (raised 2026-09-04).** The deflated null swaps only exactly-equal-size 5 km blocks; at n = 1M only 25.5 % of rows can move (RESULTS §3 caveat). Options talked about, not built: swap within size BANDS (e.g. ±10 %) with row subsampling to the smaller block; or draw equal-size blocks as in s34. Would need a registered s32 amendment + battery re-certification; the null has never been the binding gate, so this is instrument hygiene, not a result change.
+
+### 2026-09-05 — region axes follow-ups (talked about, not developed)
+- **Subspace-level 8×8 ↔ 4×4 map.** The registered direction-cosine map between the 8×8 PCA loadings and the 4×4 MCCA axes is uninformative (median |cos| 0.18): the two bases are not axis-aligned. The right comparison is principal angles between the K-dim SPANS (or canonical correlation of the score matrices on the fit frames), which would also let 8×8 axes inherit cross-family standing at subspace level.
+- **8×8 single-view ceiling.** K(0.8) hit 128 on both variants; the reproducibility rule keeps passing deep into a single model's spectrum. Either extend max_k until the curve turns (cheap, minutes) or register a second criterion for the single-view frame (e.g. cross-model containment via the 4×4 four-view frame), so the reported count has a meaning beyond 'reproducible PCA'.
+- **`explained_frac_topK` relative to the full trace** (currently relative to the top-max_k eigenvalues; a reporting fix).
+- **Corpus-wide axis-score storage policy** (fp16 at K(0.8) needs ~630 GB): int8 with per-region scale, restricted views/variants, or a lower bar — decided per the user's ruling of 2026-09-05; whatever is chosen should become the registered §6 of the region-axis prereg.
