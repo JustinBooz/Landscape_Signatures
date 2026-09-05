@@ -67,6 +67,7 @@ MAX_BYTES = int(os.environ.get("AG_MAX_BYTES", "9200000000" if os.environ.get("h
 # THROTTLE_ABOVE are therefore streamed at <= MAX_RATE (default 4 MB/s ~ half the quota per window).
 THROTTLE_ABOVE = int(os.environ.get("AG_THROTTLE_ABOVE", "8000000000"))
 MAX_RATE = float(os.environ.get("AG_MAX_RATE", "4000000"))          # bytes / s
+RETRY_SLEEP_LARGE = int(os.environ.get("AG_RETRY_SLEEP_LARGE", "900"))   # s x attempt, archives > THROTTLE_ABOVE
 
 
 def download(name, dest, tries=5):
@@ -74,6 +75,7 @@ def download(name, dest, tries=5):
     municipalities), so a separate probe would double that wait — a 404 simply moves to the next
     name variant, a 429 backs off, anything else is the real stream."""
     variants = name_variants(name); vi = 0; url = URL.format(name=urllib.parse.quote(variants[0])); err = ""
+    total = 0
     for t in range(tries):
         try:
             t_req = time.time()
@@ -106,8 +108,14 @@ def download(name, dest, tries=5):
                     raise IOError(f"short read {got}/{total}")
                 os.replace(dest + ".part", dest)
                 return dict(status="downloaded", url=url, bytes=got)
-        except Exception as e:                            # IncompleteRead on multi-GB single streams: retry from zero
-            err = str(e)[:120]; time.sleep(60 * (t + 1))
+        except Exception as e:                            # IncompleteRead / short read: retry from zero after a cool-down
+            err = str(e)[:120]
+            print(f"[ag]   {name}: attempt {t + 1} broke after {time.time() - t_req:.0f} s: {err}", flush=True)
+            # 2026-09-06 00:10: rapid retries after a cut shrink the client's allowance (Schupfart: five cuts at exactly
+            # 1 GiB at ~1.3 MB/s while Euler's address still streamed 9.5 GB at 6-8 MB/s) — large archives wait
+            # RETRY_SLEEP_LARGE x attempt before the next try, small ones 60 s x attempt
+            large = total > THROTTLE_ABOVE
+            time.sleep((RETRY_SLEEP_LARGE if large else 60) * (t + 1))
     return dict(status="failed", url=url, error=err, tries=tries)
 
 

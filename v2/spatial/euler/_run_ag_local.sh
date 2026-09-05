@@ -9,6 +9,7 @@
 set -uo pipefail
 cd /home/jubooz/landscape_signatures/v2/spatial/euler
 PY=/home/jubooz/anaconda3/envs/baukultur_vpr/bin/python
+export AG_MAX_RATE=${AG_MAX_RATE:-2500000} AG_RETRY_SLEEP_LARGE=${AG_RETRY_SLEEP_LARGE:-900}   # 2026-09-06: below the canton's refill rate; slow retries
 LOG=/home/jubooz/landscape_signatures/v2_data/logs/ag_local.log
 LIST=out/ag_local_list.txt
 MIN_FREE_GB=${MIN_FREE_GB:-250}          # root partition; a 78 GB zip + one extracted tile + LAZ stays far below this
@@ -30,7 +31,7 @@ for pass in 1 2; do
     while [ "$(df --output=avail -BG / | tail -1 | tr -dc 0-9)" -lt "$MIN_FREE_GB" ]; do say "free space < ${MIN_FREE_GB}G — waiting"; sleep 600; done
     say "pass $pass: $name"
     "$PY" fetch_ag.py --municipality "$name" --root out >> "$LOG" 2>&1
-    sleep 120
+    sleep 600
   done < "$LIST"
 done
 n_ok=$(ls out/cantonal/ag_lidar2024/_municipalities/*/provenance.json 2>/dev/null | wc -l)

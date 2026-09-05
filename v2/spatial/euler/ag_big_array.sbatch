@@ -17,5 +17,5 @@ source "$HOME/miniconda3/etc/profile.d/conda.sh" 2>/dev/null || true
 # PDAL's activate.d script references PDAL_DRIVER_PATH unset -> dies under set -u (round-2 failure 2026-09-04)
 export PDAL_DRIVER_PATH="${PDAL_DRIVER_PATH:-}"; set +u; conda activate "$HOME/envs/spatial_cpu"; set -u
 cd "$HOME/landscape_signatures/v2/spatial/euler"
-export AG_MAX_BYTES=0 AG_MAX_RATE=3800000 AG_RETRY_DEFERRED=1
+export AG_MAX_BYTES=0 AG_MAX_RATE=3000000 AG_RETRY_DEFERRED=1 AG_RETRY_SLEEP_LARGE=900
 python fetch_ag.py --list out/ag_local_list.txt --reverse --index "$SLURM_ARRAY_TASK_ID" --nindex 43 --root "$ROOT"
