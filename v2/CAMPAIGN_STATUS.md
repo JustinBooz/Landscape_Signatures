@@ -26,6 +26,14 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-05 21:45 spatial leg — Aargau: Euler's proxy caps every stream at ~1200 s (≈ 9.5 GB), so 42 municipalities (783 GB of
+  archives; Zurzach 78, Brugg 52, Rheinfelden 29, Aarau 25) can never finish there (all 57 Euler successes ≤ 9.5 GB / ≤ 1227 s; every
+  larger one broke at 7.5–9.8 GB).** `fetch_ag.py` now DEFERS a municipality whose Content-Length exceeds the cap when a proxy is in the
+  environment (`provenance.json.deferred`, no slot burned; the 1-at-a-time array 12966433 keeps retrying the ≤ 9.5 GB failures, 34 of which
+  were pre-name-fix 404s). The 42 are fetched off-cluster by `v2/spatial/euler/_run_ag_local.sh` (unit `ag-local`, list
+  `out/ag_local_list.txt`, no stream cap — Aarau at 11 GB after 39 min, ~9 MB/s; ≈ 1–2 days; 250 G free-space guard on `/`; LAZ lands in
+  the same per-tile layout under `v2/spatial/euler/out/cantonal/ag_lidar2024/`). Merge rule: a tile's provenance lists its files whichever
+  path fetched them; the overlay pass reads Euler tiles + local tiles by the same loader contract.
 - **2026-09-05 21:45 USER RULING (via the Euler session, "Yes, do it") — REGIONAL-FEATURE TEST ON SPARSE FEATURES ordered; local-axes verdict
   narrowed to "no further LINEAR cross-model-stable zone-specific directions" (plain page 4d6de78).** Spec as proposed: (1) per-frame SAE
   codes for the selector rows with the certified m=32768/k=64 dictionaries (7B; ViT-L/DINO when region SAEs land); (2) atom ENRICHMENT per

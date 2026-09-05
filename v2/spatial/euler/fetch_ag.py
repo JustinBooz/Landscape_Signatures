@@ -57,6 +57,12 @@ def name_variants(name):
     return out
 
 
+# Euler's compute nodes reach the API only through the ETH proxy, which drops every stream at ~1200 s
+# (measured 2026-09-05: all 57 successes <= 9.5 GB / <= 1227 s; the 42 larger municipalities always broke at
+# 7.5-9.8 GB). With a proxy in the environment the cap defaults to 9.2 GB; off-cluster (no proxy) there is none.
+MAX_BYTES = int(os.environ.get("AG_MAX_BYTES", "9200000000" if os.environ.get("https_proxy") or os.environ.get("HTTPS_PROXY") else "0"))
+
+
 def download(name, dest, tries=5):
     """One request per attempt: the server BUILDS the archive before answering (minutes for large
     municipalities), so a separate probe would double that wait — a 404 simply moves to the next
@@ -76,6 +82,9 @@ def download(name, dest, tries=5):
                 if r.status_code != 200:
                     return dict(status=f"http_{r.status_code}", url=url)
                 total = int(r.headers.get("Content-Length", 0)); got = 0
+                if MAX_BYTES and total > MAX_BYTES:            # proxied streams die at ~1200 s (Euler, 2026-09-05): defer, don't burn the slot
+                    return dict(status="deferred", url=url, bytes_expected=total, cap=MAX_BYTES,
+                                reason="exceeds the proxied-stream cap (~1200 s x ~7.7 MB/s); fetched off-cluster")
                 with open(dest + ".part", "wb") as f:
                     for chunk in r.iter_content(1 << 22):
                         f.write(chunk); got += len(chunk)
@@ -114,6 +123,8 @@ def fetch_municipality(name, root):
     prov = os.path.join(out, "provenance.json")
     if os.path.exists(prov):
         return "skip"
+    if os.path.exists(prov + ".deferred") and not os.environ.get("AG_RETRY_DEFERRED"):
+        return "deferred"                                    # too large for this path; fetched off-cluster (see MAX_BYTES)
     if os.path.exists(prov + ".failed"):
         os.rename(prov + ".failed", prov + ".failed.prev")   # retry a failed municipality on re-run
     os.makedirs(out, exist_ok=True)
@@ -123,7 +134,8 @@ def fetch_municipality(name, root):
     else:
         r = download(name, zpath)
     if r["status"] != "downloaded":
-        json.dump(dict(source_id=SRC_ID, municipality=name, download=r, built=time.strftime("%FT%T")), open(prov + ".failed", "w"), indent=1)
+        tag = ".deferred" if r["status"] == "deferred" else ".failed"
+        json.dump(dict(source_id=SRC_ID, municipality=name, download=r, built=time.strftime("%FT%T")), open(prov + tag, "w"), indent=1)
         return r["status"]
     files = []; members_all = []
     with zipfile.ZipFile(zpath) as z:
