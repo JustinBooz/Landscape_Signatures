@@ -26,6 +26,11 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-05 20:50 STALL RESOLVED (patch session):** post-fix9 had been oomd-killed at 10:38 during the 7B two-view cross-check (105 GB
+  memmap + rank-256 whitening) with no log line, so its tail waited 10 h for an s36 that never launched. Now: `s36-region-sae` launched
+  20:35 (40 G gate, ~20 GB); post-score tail → score ×2 → s37; the cross-check re-queued as its own reported-only unit at 95 G (runs when
+  the box is quiet); a chain-watchdog logs a STALL line every 10 min whenever an expected unit is dead without an END. Lesson for all
+  lanes: watch unit state, not only logs — oomd leaves none.
 - **2026-09-05 20:40 CRITICAL PATH STALL FLAGGED (patch chain):** `post-score` has waited for "s36 END rc=0" since 19:21, but no s36 was
   ever admitted through the gate (no s36 line in `gated_queue.log`); `park-postfix9` still active; a `post-fix*`/`s36*` unit shows
   "loaded failed"; GPU 0 idle since ~19:00. Alerted the patch session to check post-fix9's exit and launch s36 (40 G gate; 91 G avail;
