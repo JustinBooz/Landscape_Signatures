@@ -1,6 +1,6 @@
 #!/usr/bin/bash
 #SBATCH --job-name=sp_ag
-#SBATCH --array=0-195%2          # 196 municipalities (AGIS rate-limits: 429 seen at 3 concurrent + probes) with corpus frames; on-demand zips up to ~25 GB, one stream each
+#SBATCH --array=0-195%1          # 196 municipalities (AGIS rate-limits: 429 seen at 3 concurrent + probes) with corpus frames; on-demand zips up to ~25 GB, one stream each
 #SBATCH --cpus-per-task=4
 #SBATCH --mem-per-cpu=4G         # laspy full read of one LAS at a time
 #SBATCH --time=24:00:00

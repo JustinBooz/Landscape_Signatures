@@ -64,11 +64,15 @@ def download(name, dest, tries=5):
     variants = name_variants(name); vi = 0; url = URL.format(name=urllib.parse.quote(variants[0])); err = ""
     for t in range(tries):
         try:
+            t_req = time.time()
             with requests.get(url, stream=True, timeout=(60, 1800)) as r:
+                print(f"[ag]   {name}: attempt {t + 1} HTTP {r.status_code} after {time.time() - t_req:.0f} s "
+                      f"(len={r.headers.get('Content-Length')}, retry-after={r.headers.get('Retry-After')})", flush=True)
                 if r.status_code == 404 and vi + 1 < len(variants):
                     vi += 1; url = URL.format(name=urllib.parse.quote(variants[vi])); continue
-                if r.status_code == 429:                      # rate limit: back off, never hammer
-                    time.sleep(180 * (t + 1)); continue
+                if r.status_code == 429:                      # rate limit: honour Retry-After, else back off hard
+                    ra = r.headers.get("Retry-After"); wait = int(ra) if (ra and ra.isdigit()) else 600 * (t + 1)
+                    print(f"[ag]   {name}: 429 — sleeping {wait} s", flush=True); time.sleep(wait); continue
                 if r.status_code != 200:
                     return dict(status=f"http_{r.status_code}", url=url)
                 total = int(r.headers.get("Content-Length", 0)); got = 0
