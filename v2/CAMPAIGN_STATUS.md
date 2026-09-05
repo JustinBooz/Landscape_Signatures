@@ -26,6 +26,9 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-05 17:10 TILE REGISTER FINAL:** `in_ch` from the DTM catalogue — 42,254 tiles in CH, 8,468 outside (5,088 scene tiles / 1,072,125 frames
+  = 6.5 % of the corpus across the border, far field from GLO-30 only); 1,238 in-CH tiles without LiDAR (lakes/gaps → DSM near field);
+  cantons final (nulled outside CH). `RESULTS.md` §6; `euler/out/tiles.parquet` committed.
 - **2026-09-05 16:30 SCRATCH RETENTION IS 15 DAYS** (rules file; touch sweeps forbidden): NE (929 GB) purges ≈ 09-19/20, AG likewise. The
   overlay pass is 2–3 weeks out, so **user decision: pull to a drive before 09-18, or re-fetch on Euler when the pass is scheduled**
   (idempotent; NE ~1 day, AG ~1–2 days). Recommendation: re-fetch (scratch as cache) unless a persisted raw copy is wanted.
