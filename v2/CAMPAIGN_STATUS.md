@@ -26,6 +26,13 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-05 23:30 s39 REGIONAL ATOMS — statistics DONE (22:28 → 23:04), terms running to ≈ 04:30 (Euler session; RESULTS §3f, 7138fc6):**
+  family 990,172 atom × class pairs (13,564 atoms × 73 powered classes), 12,602 members over 7,321 atoms. Presence-rule classes: joint zones
+  414 zone-specific / 1,087 shared / 12,063 unstructured; cantons 373; biogeoregions 1,769; **altitude bands the strongest layer (5,972
+  members)**. Zone-specific pairs: median specificity 0.40, lift 3.9 log2, z 18.6. Caveats: per-zone counts track FRAME count (ρ 0.62), not
+  cell count (0.09) — the four big lowland zones hold 255/414; source concentration > 2× the zone mix in 9 %. Motifs: 69,519 pairs, 16,546
+  class-specific, 124 sets (largest 293). Capture hygiene: within-cell capture R² median 0.0001, one capture atom at 0.77 (badged).
+  Outputs are ea02/ea04-shaped (`outputs_v2_7b/regional_atoms/`) — the CLS-atom leg of the four-leg atlas can consume them as they are.
 - **2026-09-05 23:30 spatial leg — Aargau large set from both ends:** local `ag-local` walks `out/ag_local_list.txt` smallest-first at
   ≤ 4 MB/s (measured ~3.4 MB/s; Schupfart 9.6 GB running); Euler array **12974184** (`ag_big_array.sbatch`, 43 tasks %1, `--list --reverse`,
   AG_MAX_RATE 3.8 MB/s, AG_RETRY_DEFERRED) walks it largest-first and starts only after the small-set array 12966433 (dependency
