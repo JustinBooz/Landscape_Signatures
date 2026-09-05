@@ -132,6 +132,7 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
 - **2026-09-04** — **Euler (ETH public share: 48 cores / 128 GiB / no GPUs / 24 h jobs / 2.5 TB scratch) builds the national scene asset** (per-1-km-tile COPC, §2.2 LoD thinning baked in, provenance per tile) as a SLURM array; encoders, SLFM, SAEs and nulls stay local. The build WAITS for the max-extent GPU test verdict; **GO on the two-tile identity check** (Montreux + one gen-2 site, Euler vs local, within the registered thinning tolerance) before any national batch. **The asset's local home = the user's empty 2 TB drive** (connected when the time comes; ext4, mounted by LABEL) — resolves §15 (1) for the asset. (user) — `spatial/EULER_PLAN.md`.
 - **2026-09-04** — **"If our spatial data can be higher quality by using Euler then we need to do that"** (user): Euler is used for every data-quality lever with no GPU in it — the higher-density cantonal clouds under the best-density rule (Neuchâtel 120, Geneva 100, Aargau 85 pts/m²; Bern city 30 only if its 50-ha order limit can be scripted), the gen-2 refresh as cantons publish, the regional raster mosaics and per-tile provenance sidecars (built and locally verified 15:40), and the path-network viewpoint set. API-rate-limited harvests and anything needing a model forward stay out of scope. — `spatial/EULER_PLAN.md`.
 - **2026-09-04** — Geneva LiDAR: **"I will not be manually extracting the geneva data"** (user); no scriptable route exists, so GE stays on the national swissSURFACE3D floor (best-AVAILABLE-density rule), recorded as route-blocked beside Riviera/Lausanne. Neuchâtel and Aargau ARE fetched by script on Euler. — `spatial/EULER_PLAN.md` §7.
+- **2026-09-05 20:40** — **Cantonal raw clouds: RE-FETCH on Euler when the overlay pass is scheduled** (scratch = cache; no drive pull) (user "Ref-fetch"). — `spatial/EULER_PLAN.md` §5.
 - The design draft `SPATIAL_ANALYSIS_DESIGN_DRAFT.md` is **user-owned**: agents read it, never edit or execute it.
 
 ## 9. Element Atlas / SLFM
@@ -139,6 +140,8 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
 - **2026-09-02 13:00** — **The Element Atlas is the CONSUMER AT THE END** of the patch-SAE, DINO.txt-atom and spatial-record lanes — "everything not done gets done rigorously and exhaustively before the element atlas" (user) — per-element record with pluggable channels (inventory: CLS + PATCH atoms · geography: every zone frame + partition · language: caption terms + DINO.txt patch terms + patch-SAE co-localization · form: LiDAR record · cross-channel agreement) — CS L6–7, L55–65.
 - **2026-09-02** — "Certified" means passed its own synthetic battery, **NOT user-approved — never one frame** is privileged for geography (user) — CS L58.
 - **2026-09-02** — Atlas registration stays `status: DRAFT` (ea04+ refuse until REGISTERED); rewrite for the reframed scope, REGISTER, run LAST; null amended before any real use (per-pair self-masked torus shift + GPD tail) (agent decision) — CS L20, L66–71.
+
+- **2026-09-05 20:40** — **"Rewrite element atlas for the four legs"** (user): the Element Atlas registration (`config/element_atlas_registration.yaml`, DRAFT) is rewritten for image (CLS + patch atoms) · language (caption terms, DINO.txt patch terms, patch-SAE co-localization, direction naming) · spatial form (2 m DSM + point-cloud field, interface until stage 1) · geography, then REGISTERED and run LAST. Executes in the pipeline/atlas lane.
 
 ## 10. Operations
 
@@ -199,3 +202,15 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
 ### 2026-09-05 ~12:10 — region-SAE codes on DISK_1 (user, relayed by the pipeline session)
 - **Ruling (verbatim):** "Just use disk 1" — the corpus-wide region-SAE codes (~272 GB, full top-64) are written to `/media/jubooz/DISK_1/v2_patch_vitl` (NTFS via ntfs-3g), 40 G floor kept, no fallback root without asking. Recorded in the s36 score manifest.
 - **2026-09-05 11:05 → 12:10** — Region-axis score bar: 0.9 ("Option 2") chosen, then reverted to the registered 0.8 operating bar 65 minutes later once the int8 footprint was known to fit DISK_2 (user).
+
+### 2026-09-05 ~15:30 — spatial leg: six rulings on the national run (user)
+
+1. **GPU budget: "I'm willing to budget 5 days of GPU on both cards if it means better quality data."** — the national field run may spend up to 5 days on both cards; the extra budget over the ~1-day baseline goes to data quality (finer near-field voxels, denser window overlap), each lever measured on the seven-site test before it is adopted.
+2. **"Utonia nationally now only."** — one encoder for the national run; Sonata / Concerto stay a comparison axis on site samples, not national.
+3. **National far-level node grid: approved** — the ladder's far levels (L5–L13) encoded on a common CH-wide node grid so ρ(feature distance, geographic distance) per level is measured on thousands of nodes, not 7 sites.
+4. **The spatial run takes the cards "after patches"** — no national spatial GPU work while the patch lane holds the cards; small tests only when a card is idle.
+5. **Cantonal high-density clouds: overlay pass** — the national field runs on the swisstopo cycle first; Neuchâtel / Aargau (and future cantonal) clouds are applied as a second pass where they exist (user: "your suggestion").
+6. **Storage: approved** — the national 2 m DSM and GLO-30 mosaics move to DISK_2 (ext4 NVMe); the field's ~200 GB placement is decided at run time (the 2 TB asset drive if connected).
+
+### 2026-09-05 ~12:30 — region-axis score bar: "Use .8 then" (user, relayed by the pipeline session; supersedes the 0.9 of "Option 2")
+- **Ruling (verbatim):** "Use .8 then" — corpus-wide region-axis scores at the 0.8 operating convention, int8, both frames. Footprint at 0.8: 8×8 252 GiB + 4×4 162 GiB + scales 8 GiB = 422 GiB > DISK_2's ~373 GiB usable ⇒ a split (8×8 → DISK_2, 4×4 → DISK_1 beside the SAE codes) was proposed to the user; nothing dropped pending the answer. Clarification recorded: K is published as a curve over bars 0.95…0.5 (0.5 = the continue-floor for an uncensored curve); the operating bar was never lowered.
