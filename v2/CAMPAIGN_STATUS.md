@@ -26,6 +26,19 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-05 22:27 REGIONAL ATOM TEST (s39) LAUNCHED — user 22:20 "Do the encode pass plus battery you have my permission"; 22:30
+  "you have my permission to go ahead with the research agents' recommendations" (design note REGISTERED, DECISIONS §5).** No encode
+  pass was needed: the full-corpus 7B codes exist (`interrogation/sae_native4096_m32768_k64_codes.npz`, 16,576,564 × 32,768, 2026-08-23).
+  New step `graph_pipeline/s39_regional_atoms.py` reuses the atlas core verbatim (cell_fields → TorusNull/GPD/BH q 0.01, floor 0.5; ea05
+  channel A) and adds the ecology statistics beside it (IndVal.g with specificity A / fidelity B + block-bootstrap CI, equalised phi,
+  NPMI, best site-group union per atom × layer), the presence-rule classes (zone-specific < 20 % / shared / global ≥ 80 %; "present" = at
+  or above the corpus incidence), Gi* hot spots on the 1-km lattice (BH per atom), Moran's I + Gini per atom, and co-activation motifs per
+  class (hypergeometric pairs, BH within class, in- vs out-of-class NPMI, connected components). **Battery PASS 22:26 (8 arms: regional
+  recovery 25/25, lattice hot spots 0.996 in / 0.002 out, global + hub 0 flagged, confound 0, null 0, unions Jaccard 1.0, motifs 3/3 with
+  0 spill, planted terms 20/20)**; marker sha-pinned. Amendment recorded (22:25): 5-km/10-km blocks are NOT torus classes (family
+  inflation → GPD extrapolation; battery recovered 1.5 %) — the lattice level is the Gi* hot-spot map. Units in the family: 53 joint
+  zones, cantons, biogeoregions, 8 altitude bands. Unit `s39-regional-atoms` (gate 40 G, CPU, ~2–4 h; log `v2_data/logs/s39_regional_atoms.log`;
+  outputs `outputs_v2_7b/regional_atoms/`). ViT-L arm waits for the s36 region-SAE codes.
 - **2026-09-05 22:30 USER (to the Euler session): "Do the encode pass plus battery, you have my permission"** — the regional-atom test's
   first stage is the Euler session's, not this session's. **Correction:** no encode pass is needed — full-data CSR codes for ALL 16,576,564
   rows already exist (`interrogation/sae_native4096_m32768_k64_codes.npz`, 6.1 GB, 08-23, certified dictionary; ea02 loads exactly this

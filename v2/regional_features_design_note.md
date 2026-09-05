@@ -1,6 +1,6 @@
 # Recurring environmental features beyond linear axes — consolidated design note
 
-**Status: DRAFT for user approval (2026-09-05 22:00, Euler session). Not registered, nothing runs on it.**
+**Status: REGISTERED 2026-09-05 ~22:30 — user: "you have my permission to go ahead with the research agents' recommendations" (DECISIONS §5). The proposed answers in §5 are adopted as written. Amendments land as dated edits BEFORE first real-data use of the stage they touch. Running code: `graph_pipeline/s39_regional_atoms.py` (S0, battery-gated).**
 Ordered by the user ("Yes, do it. And fan out some research agents to devise the best approaches to
 what I'm asking for") after the challenge to "no hidden regional directions". The pipeline/atlas session
 folds the approved parts into a dated pre-registration amendment. Four research briefs (web literature,
@@ -111,7 +111,7 @@ hypergraph motifs.
 
 | # | Stage | Instrument (existing → new) | Inputs (exist) | Outputs | Cost | Owner |
 |---|-------|-----------------------------|----------------|---------|------|-------|
-| S0 | **Regional atom test (ordered 21:45)** recast on place cells | ea02 torus null + GPD + BH q 0.01 + floor (exists) → add IndVal.g A/B with bootstrap CI and equalised phi per atom × unit; units = 53 joint zones, cantons, biogeoregions, altitude bands (TITAN change-points reported beside fixed bands), 1-km and 5-km lattice | per-frame SAE codes (encode pass, ~5 GB for the 9.5M selector rows), zone/cell tables | per-unit table: zone-specific (< 20 % presence rule as s34), shared-but-enriched, A/B/IndVal.g/lift/NPMI with CIs, n_eff, coverage, negative-control panel; maps | encode pass ≈ hours GPU; stats CPU hours | pipeline/atlas lane |
+| S0 | **Regional atom test (ordered 21:45)** recast on place cells — RUNNING 2026-09-05 22:27 (`s39_regional_atoms.py`, battery PASS 8/8; amendment 22:25: lattice level = Gi* hot spots, not block classes) | ea02 torus null + GPD + BH q 0.01 + floor (exists) → add IndVal.g A/B with bootstrap CI and equalised phi per atom × unit; units = 53 joint zones, cantons, biogeoregions, altitude bands (TITAN change-points reported beside fixed bands), 1-km and 5-km lattice | per-frame SAE codes (encode pass, ~5 GB for the 9.5M selector rows), zone/cell tables | per-unit table: zone-specific (< 20 % presence rule as s34), shared-but-enriched, A/B/IndVal.g/lift/NPMI with CIs, n_eff, coverage, negative-control panel; maps | encode pass ≈ hours GPU; stats CPU hours | pipeline/atlas lane |
 | S1 | **Completeness audit of the 7B dictionary** | probes per measured term on x / codes / residual; dark-matter ridge; seed overlap 0/1/2; random-dictionary control at equal k | 200k eval rows, caption frames × 11,571 terms, three seeds | per-term residual-decodability table; per-atom stability badge; explained-variance ladder | hours (CPU/GPU-light) | pipeline/atlas lane |
 | S2 | **Naming hygiene** | channel B: SpLiCE centering + the Amendment-3 hub-corrected null; nearest-term naming restricted to ViT-L/region atoms; information-scope badge (local vs global) per region atom; monosemanticity computed in the DINO.txt space | text matrices (`text_full_matrix`, `text_patch_matrix`), region SAE codes (s36) | corrected channel-B tables; triangulation A–B–C as Amendment 3 | hours | patch lane |
 | S3 | **Co-activation → families and motifs** | streamed 32,768² co-firing over the selector rows (O(N·k²), never N×N) → PMI/Jaccard graph → spectral clusters → cluster-restricted PCA + irreducibility indices; meta-SAE on the decoder; per-unit itemsets (Veech pairs → curveball C-score → indicspecies combinations → FACS with season × camera) | S0 codes | atom families, multi-dimensional candidates, per-unit motifs with A/B and FWER-controlled significance | GPU hours + CPU hours | pipeline/atlas lane |
@@ -134,7 +134,7 @@ capture badge, negative-control status, verbatim terms per channel with the chan
 (log relative-risk surfaces, Gi* with FDR). Thresholds (q, floors, the 20 %/80 % presence rule) are
 display cut-offs; disagreement between backbones, channels, or units is a finding and is printed as such.
 
-## 5. Open for user approval
+## 5. Registered answers (proposed 22:00, approved ~22:30)
 
 1. Unit set for S0 (proposed: 53 joint zones + cantons + biogeoregions + altitude bands + 1-km/5-km cells).
 2. Vocabulary for S1/S2 decomposition (proposed: the measured 11,571-term list, both channels, as
