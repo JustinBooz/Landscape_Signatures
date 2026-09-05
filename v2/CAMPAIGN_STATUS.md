@@ -26,6 +26,14 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-05 22:20 REGIONAL-FEATURES DESIGN NOTE DELIVERED (Euler session; DRAFT, not registered):** `v2/regional_features_design_note.md`
+  + briefs A–D in `v2/research_briefs/`. Changes it proposes for the ordered atom test: unit of replication = the PLACE CELL (1 km; 500 m
+  urban; frames are pseudoreplicates); beside the registered ea02 lift/torus/GPD/BH machinery, community-ecology indicator statistics
+  (IndVal.g specificity × fidelity with bootstrap CI, group-equalised phi, site-group COMBINATIONS as the continuum statistic), permutation
+  within capture exchangeability blocks, n_eff + sample coverage, a capture-atom negative-control panel, BY-FDR. **Naming hygiene flag
+  (verified in code, relayed to the patch session):** s37 channel B ranks terms by RAW cosine with no modality-gap centering and no
+  hub-corrected null; decoder-direction naming valid only for ViT-L/region atoms. §5 of the note lists four items for the user's approval.
+  Nothing runs until he approves; ownership of the S0 amendment draft still awaits his word.
 - **2026-09-05 21:45 spatial leg — Aargau: Euler's proxy caps every stream at ~1200 s (≈ 9.5 GB), so 42 municipalities (783 GB of
   archives; Zurzach 78, Brugg 52, Rheinfelden 29, Aarau 25) can never finish there (all 57 Euler successes ≤ 9.5 GB / ≤ 1227 s; every
   larger one broke at 7.5–9.8 GB).** `fetch_ag.py` now DEFERS a municipality whose Content-Length exceeds the cap when a proxy is in the
