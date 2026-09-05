@@ -44,11 +44,35 @@ def sha1(p):
     return h.hexdigest()
 
 
-def download(name, dest, tries=3):
-    url = URL.format(name=urllib.parse.quote(name))
+def name_variants(name):
+    """AGIS spells municipalities ASCII-transliterated (Böttstein -> Boettstein; verified 2026-09-05) and, judging
+    by the 404s, without the canton suffix; spaces/hyphens are tried as-is, then underscored, then removed."""
+    base = name.replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("Ä", "Ae").replace("Ö", "Oe").replace("Ü", "Ue").replace("é", "e").replace("è", "e")
+    nosfx = re.sub(r"\s*\((AG|SO|LU|ZH|BE)\)\s*$", "", base)
+    cands = [base, nosfx, nosfx.replace(" ", "_"), nosfx.replace(" ", ""), nosfx.replace("-", "_")]
+    out = []
+    for c in cands:
+        if c not in out:
+            out.append(c)
+    return out
+
+
+def download(name, dest, tries=5):
+    url = None
+    for cand in name_variants(name):
+        url = URL.format(name=urllib.parse.quote(cand))
+        try:
+            probe = requests.get(url, stream=True, timeout=(60, 900))
+        except Exception:
+            continue
+        if probe.status_code == 404:
+            probe.close(); continue
+        probe.close(); break
     for t in range(tries):
         try:
-            with requests.get(url, stream=True, timeout=(60, 600)) as r:
+            with requests.get(url, stream=True, timeout=(60, 900)) as r:
+                if r.status_code == 429:                      # rate limit: back off, never hammer
+                    time.sleep(180 * (t + 1)); continue
                 if r.status_code != 200:
                     return dict(status=f"http_{r.status_code}", url=url)
                 total = int(r.headers.get("Content-Length", 0)); got = 0
@@ -59,9 +83,9 @@ def download(name, dest, tries=3):
                     raise IOError(f"short read {got}/{total}")
                 os.replace(dest + ".part", dest)
                 return dict(status="downloaded", url=url, bytes=got)
-        except Exception as e:
-            err = str(e)[:120]; time.sleep(30 * (t + 1))
-    return dict(status="failed", url=url, error=err)
+        except Exception as e:                            # IncompleteRead on multi-GB single streams: retry from zero
+            err = str(e)[:120]; time.sleep(60 * (t + 1))
+    return dict(status="failed", url=url, error=err, tries=tries)
 
 
 def convert(las_path, out_dir):
@@ -90,6 +114,8 @@ def fetch_municipality(name, root):
     prov = os.path.join(out, "provenance.json")
     if os.path.exists(prov):
         return "skip"
+    if os.path.exists(prov + ".failed"):
+        os.rename(prov + ".failed", prov + ".failed.prev")   # retry a failed municipality on re-run
     os.makedirs(out, exist_ok=True)
     zpath = os.path.join(out, "_download.zip"); t0 = time.time()
     if os.path.exists(zpath) and zipfile.is_zipfile(zpath):

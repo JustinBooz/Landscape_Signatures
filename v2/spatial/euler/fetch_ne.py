@@ -99,7 +99,9 @@ def fetch_tile(tx, ty, cat, root):
             if href is None:
                 recs.append(dict(e=e, n=n, status="absent")); continue
             it = requests.get(href, timeout=60).json()
-            a = next(v for k, v in it["assets"].items() if k.endswith(".copc.laz"))
+            a = next((v for k, v in it["assets"].items() if k.endswith(".copc.laz")), None)
+            if a is None:                                   # item without a COPC asset: record, never raise in the pool
+                recs.append(dict(e=e, n=n, item=it.get("id"), status="no_copc_asset", assets=list(it.get("assets", {}))[:6])); continue
             dest = Path(out) / os.path.basename(a["href"])
             r = download(a["href"], dest)
             rec = dict(e=e, n=n, item=it["id"], href=a["href"], file=dest.name, status=r["status"],
