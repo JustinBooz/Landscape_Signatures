@@ -110,6 +110,7 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
 - **2026-09-02 19:45** — Forward precision: **"TF32 then, if it is better than bf16"** (user) — reverses the 16:52 TF32 decline. Adopt TF32 only if it passes the registered precision rule that bf16 failed (region-cos min ≥ 0.995 vs the fp32 reference; bf16 min 0.970) and is at least as good as bf16 on every reported statistic; dated prereg deviation + per-shard precision stamp (already-written fp32 shards stay, recorded) — patch session executes.
 - **2026-09-02 22:15** — TF32 ADOPTED (user confirmed in the patch session): lossless vs fp32 (region-cos min 0.99999), ≥ bf16 everywhere; the registered 1.5× speed floor is WAIVED for lossless candidates ("Amend", user; dated prereg amendment; 1.37–1.40× measured). Shards 1–69 fp32, stamped per shard.
 - **2026-09-05 11:05** — Corpus-wide region-axis scores: **Option 2 — both frames at the 0.9 containment bar, int8 (~330 GB), on DISK_2** (user: "Option 2"); fp16 at the 0.8 bar (~630 GB) rejected for space.
+- **2026-09-05 12:00** — Region-SAE codes (~272 GB, s36) are written to **DISK_1** (NTFS via FUSE) (user: "Just use disk 1"); scores stay on DISK_2.
 
 
 ## 8. Spatial leg
@@ -191,3 +192,6 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
 
 ### 2026-09-05 ~09:40 — patch lane may use both GPUs again (user, relayed by the spatial session)
 - **Ruling (verbatim):** "Tell the patch lane to go ahead." F16 closed (bridge re-certify PASS 21:48, annotate 22:08). GPU-1 hold lifted (`v2_data/.gpu1_allowed` restored); the region-axes/SAE/terms chain runs on both cards, coordinating VRAM with the screener workers and the spatial session as before.
+
+### 2026-09-05 ~11:00 — corpus-wide region-axis scores: Option 2 (user, relayed by the pipeline session)
+- **Ruling (verbatim):** "Option 2" — both frames, every registered view/variant, **at the 0.9 stability bar, int8** (per-region max-abs scale, fp16 sidecar) on **DISK_2** (ext4). K(0.9): 4×4 raw 53 / centered 58; 8×8 raw 125 / centered 103. Projected ≈ 360 GB. Recorded in the score manifest (dtype, bar, K per frame, root). Memory question: userland RAM pattern test first (pipeline session), memtest86+ only if it finds errors; the host guard stays permanent.
