@@ -1,6 +1,6 @@
 # Swiss Landscape Signatures — what we are doing, and what we are working towards
 
-*One page. Plain language. Current as of 2026-09-04 20:00. Detail lives in the five documents linked at the end.*
+*One page. Plain language. Current as of 2026-09-05 05:30. Detail lives in the five documents linked at the end.*
 
 ## The question
 
@@ -48,7 +48,11 @@ to language, to place, and to terrain.
   rule; K is published as a curve — 30 is a convention). Counted to the instrument's floor the stably *orderable*
   spectrum ends at 35, but the *shared* subspace is far larger: held-out cross-backbone agreement stays ≥ 0.3 on
   ~190 directions (≥ 0.5 on 120, ≥ 0.8 on 36) and decays smoothly — the count rule measures orderable axes, not
-  shared dimension, so both are reported as curves. (Caveat recorded 09-04: the instrument's block-permutation null
+  shared dimension, so both are reported as curves. **The DINO-specific frame (7B × ViT-L, done 09-05 05:22) orders far more:**
+  51 axes at the same bar (76 to the floor, agreement ≥ 0.87 to the stop), 73 of 76 with environment content, all national in
+  extent (median range 4.4 km), overlapping the three-backbone frame in only ~14–19 dimensions; its local axes are 209, all
+  shared across zones; it explains local variance far better (adequacy 0.43 alone, 0.50 with local axes, vs 0.19 / 0.26 for the
+  shared frame; reference 0.55). Names for both frames are measured terms awaiting your approval. (Caveat recorded 09-04: the instrument's block-permutation null
   can move only ~25 % of rows at corpus scale, so it is near-vacuous; stability, not the null, was the binding rule — no
   count changes.) They explain about a fifth of local variance: **roughly
   half of what varies inside a 5-km cell is place-specific**. **Local axes (done 03:00):** searching inside each of
