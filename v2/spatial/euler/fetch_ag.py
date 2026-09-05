@@ -58,19 +58,15 @@ def name_variants(name):
 
 
 def download(name, dest, tries=5):
-    url = None
-    for cand in name_variants(name):
-        url = URL.format(name=urllib.parse.quote(cand))
-        try:
-            probe = requests.get(url, stream=True, timeout=(60, 900))
-        except Exception:
-            continue
-        if probe.status_code == 404:
-            probe.close(); continue
-        probe.close(); break
+    """One request per attempt: the server BUILDS the archive before answering (minutes for large
+    municipalities), so a separate probe would double that wait — a 404 simply moves to the next
+    name variant, a 429 backs off, anything else is the real stream."""
+    variants = name_variants(name); vi = 0; url = URL.format(name=urllib.parse.quote(variants[0])); err = ""
     for t in range(tries):
         try:
-            with requests.get(url, stream=True, timeout=(60, 900)) as r:
+            with requests.get(url, stream=True, timeout=(60, 1800)) as r:
+                if r.status_code == 404 and vi + 1 < len(variants):
+                    vi += 1; url = URL.format(name=urllib.parse.quote(variants[vi])); continue
                 if r.status_code == 429:                      # rate limit: back off, never hammer
                     time.sleep(180 * (t + 1)); continue
                 if r.status_code != 200:
