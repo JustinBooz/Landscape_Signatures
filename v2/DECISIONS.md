@@ -109,7 +109,7 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
 - **2026-09-02 19:40** — Patch stream finishes AS SOON AS POSSIBLE: it may take all space on both GPUs; every other lane yields (screener paused, spatial spike stopped, refill/match lanes deprioritised) (user).
 - **2026-09-02 19:45** — Forward precision: **"TF32 then, if it is better than bf16"** (user) — reverses the 16:52 TF32 decline. Adopt TF32 only if it passes the registered precision rule that bf16 failed (region-cos min ≥ 0.995 vs the fp32 reference; bf16 min 0.970) and is at least as good as bf16 on every reported statistic; dated prereg deviation + per-shard precision stamp (already-written fp32 shards stay, recorded) — patch session executes.
 - **2026-09-02 22:15** — TF32 ADOPTED (user confirmed in the patch session): lossless vs fp32 (region-cos min 0.99999), ≥ bf16 everywhere; the registered 1.5× speed floor is WAIVED for lossless candidates ("Amend", user; dated prereg amendment; 1.37–1.40× measured). Shards 1–69 fp32, stamped per shard.
-- **2026-09-05 11:05** — Corpus-wide region-axis scores: **Option 2 — both frames at the 0.9 containment bar, int8 (~330 GB), on DISK_2** (user: "Option 2"); fp16 at the 0.8 bar (~630 GB) rejected for space.
+- **2026-09-05 12:10** — Corpus-wide region-axis scores: **both frames at the 0.8 bar (the registered operating convention), int8, on DISK_2** (user: "Use .8 then"; supersedes the 11:05 "Option 2" at 0.9 — moved to §11). fp16 (~630 GB) rejected for space; footprint at 0.8 int8 ≈ 320–360 GiB, confirmed by the disk guard at launch.
 - **2026-09-05 12:00** — Region-SAE codes (~272 GB, s36) are written to **DISK_1** (NTFS via FUSE) (user: "Just use disk 1"); scores stay on DISK_2.
 
 
@@ -195,3 +195,7 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
 
 ### 2026-09-05 ~11:00 — corpus-wide region-axis scores: Option 2 (user, relayed by the pipeline session)
 - **Ruling (verbatim):** "Option 2" — both frames, every registered view/variant, **at the 0.9 stability bar, int8** (per-region max-abs scale, fp16 sidecar) on **DISK_2** (ext4). K(0.9): 4×4 raw 53 / centered 58; 8×8 raw 125 / centered 103. Projected ≈ 360 GB. Recorded in the score manifest (dtype, bar, K per frame, root). Memory question: userland RAM pattern test first (pipeline session), memtest86+ only if it finds errors; the host guard stays permanent.
+
+### 2026-09-05 ~12:10 — region-SAE codes on DISK_1 (user, relayed by the pipeline session)
+- **Ruling (verbatim):** "Just use disk 1" — the corpus-wide region-SAE codes (~272 GB, full top-64) are written to `/media/jubooz/DISK_1/v2_patch_vitl` (NTFS via ntfs-3g), 40 G floor kept, no fallback root without asking. Recorded in the s36 score manifest.
+- **2026-09-05 11:05 → 12:10** — Region-axis score bar: 0.9 ("Option 2") chosen, then reverted to the registered 0.8 operating bar 65 minutes later once the int8 footprint was known to fit DISK_2 (user).
