@@ -26,6 +26,10 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-05 20:40 CRITICAL PATH STALL FLAGGED (patch chain):** `post-score` has waited for "s36 END rc=0" since 19:21, but no s36 was
+  ever admitted through the gate (no s36 line in `gated_queue.log`); `park-postfix9` still active; a `post-fix*`/`s36*` unit shows
+  "loaded failed"; GPU 0 idle since ~19:00. Alerted the patch session to check post-fix9's exit and launch s36 (40 G gate; 91 G avail;
+  announced peaks tonight: local-axes fdt 45 → 25 GB, screener 27 GB).
 - **2026-09-05 19:25 AARGAU: first pass stalled (57 ok / 90 failed; the old fetcher spent hours retrying >9 GB single streams that the
   proxy path drops at ~9.5 GB) → cancelled; rerun submitted with the fixed fetcher (name variants, 429 backoff, 5 retries, 2 concurrent),
   idempotent over the 57 done. Fallback under test: the same fetcher run LOCALLY (ETH LAN, no proxy) on Aarau's 24.6 GB archive — if
@@ -327,6 +331,9 @@ Dated state, one line each:
 - **2026-09-03 16:30 spatial leg — SPEED LEVERS ADOPTED (user: "3–4 weeks is too long; adopt everything short of renting GPUs").** Cost model: per-scene levels at ~3.3 s/scene × 7.57M = ~6,900 4090-hours (~105 days on both cards) as first built. Adopted: grid-share every level above L0 (node spacing 25/50/100/200 m for L1–L4, R/8 above; scenes assigned to the nearest node, distance recorded; nodes restricted to cells that hold scenes), 300k-voxel budget (hard cap 375k), bf16 default with one fp32 reference run, L1-first staging. Code: `scene_cloud.py` (BUDGET), `encode_ladder.py` (SHARE_SPACING, --budget, --amp/--no-amp), `_run_extent_test.sh` (adopted config + fp32 delta run), `measure_grid_sharing.py` (loss at 12.5/25/50/100 m from the existing tile embeddings → `GRID_SHARING_NOTES.md`; run pending — the shell safety classifier is down at 16:30). Projection: L1 national ~4–5 days, full ladder ~2 weeks on both cards. GPU test still awaits the user's word on the idle cards.
 - **2026-09-03 15:40 spatial leg — MAX-EXTENT TEST FULLY PREPARED: 7/7 sites** (swisstopo STAC back; Chiasso [2020] + Zermatt [2021 + 2022 re-flight] fetched). Loader rule fixed: **per 1-km tile the latest survey** (a site may mix years — Zermatt 8×2021 + 1×2022, Rorschach 8×2018 + 8×2024 gen-2; `years_used` persisted); empty-scene guard (lake surfaces). CPU dry runs clean at all seven sites; L13 fills 98–100 %. Only the GPU run (`_run_extent_test.sh`, ~1.5 h one card) remains — HELD pending the user's ruling on the idle GPUs.
 - **2026-09-03 15:05 spatial leg — max-extent DATA: 5 of 7 sites ready** (Montreux, Geneva [LiDAR 2019 + gen-2 2025], Basel [2023], Rorschach [2018 + gen-2 2024], Scuol [2020]); national GLO-30 LV95 mosaic built (38,966 × 34,700 cells at 30 m, int16, CH + 410 km); CPU dry runs from Scuol/Geneva/Montreux: L13 (409.6 km) fills 98–100 % of the 600k budget from the national mosaic, L0–L2 at 96k–749k voxels. Loader now resolves each site's latest survey year (`cycle_actual` in provenance). **Chiasso + Zermatt blocked by a swisstopo STAC outage** (HTTP 500 'connection failed' on v0.9 and v1, 15:00) — an auto-retry watches the endpoint and refetches. GPU test driver still HELD (user ruling; GPUs idle since the reboot — user asked which).
+- **2026-09-05 20:35 AMENDMENT 3 STAGE fdt OOM-KILLED at 10:36:58 (5 min after the FDt views loaded; nothing written) and
+  RELAUNCHED** (gate raised 45 → 60 G; `env-axes-a3-waiter`, ManagedOOMPreference=avoid). Nine hours lost; ETA FDt ≈ 00:00,
+  FDp ≈ 01:00 (2026-09-06).
 - **2026-09-05 10:15 AMENDMENT 3 REGISTERED + BUILT + ARMED (user "Go ahead": triangulate terms in the shared DINO
   image–text space; rulings "top 5", "keep everything, no flags").** New frame FDt = 7B CLS × ViT-L DINO.txt global
   vector (s38 `--frame FDt`; global-field gather of all 16.6M rows running, ~40 min); the 11,571 terms are being
