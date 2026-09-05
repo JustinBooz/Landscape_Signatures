@@ -88,6 +88,9 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
 
 - **2026-09-03 15:50** — DINO track: "investigate the global and local dimensions and axes more specifically on the DINOv3 models, even derive DINO specific regions and clusters … cross backbone is … conservative" (user; "go" + inform the pipeline agent + update docs). FD (7B × ViT-L) promoted to a first-class frame; F3 stays the family-general reference; DINO regions = the existing 7B variety-field zones (already 7B-only); DINO local axes = s34 on FD; ViT-L patch-term naming when the patch chain's gather lands; 7B clusters reported as DINO modes, signature gate not re-run. `v2/environment_axes_prereg.md` Amendment 2.
 
+- **2026-09-05 ~08:30** — Axis names: "Stick to top 5" (verbatim measured terms per pole); after the term-category inventory (apparatus, impossible place, evaluative, activity, vehicles, transient light, viewpoint, lemma fragments): "Keep everything and no flags for now" (user). No term is removed or flagged; the inventory is recorded in RESULTS §3d for later rulings.
+- **2026-09-05 ~08:45** — Push axis naming further with the two DINO models only, triangulating terms in the shared image–text space (user "Go ahead"): text-aligned DINO frame (7B CLS × ViT-L DINO.txt global vector), direction naming (channel C: term vectors against axis loadings, block null), terms as points in the axis frame (vocabulary legibility map), patch-space directions on the fit sample. `v2/environment_axes_prereg.md` Amendment 3.
+
 ## 6. Clustering
 
 - **2026-07-15** — All provider-locking gates (G1–G5, G7) are scored on the **M1 milestone corpus** (corrected core + re-extracted seq, no bing, no expansion) against the spatially-matched null (o2b); post-expansion compositions are reported, never gated (agent decision, D1/D2) — D15 D1, D2; PA #1.
@@ -106,6 +109,7 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
 - **2026-09-02 19:40** — Patch stream finishes AS SOON AS POSSIBLE: it may take all space on both GPUs; every other lane yields (screener paused, spatial spike stopped, refill/match lanes deprioritised) (user).
 - **2026-09-02 19:45** — Forward precision: **"TF32 then, if it is better than bf16"** (user) — reverses the 16:52 TF32 decline. Adopt TF32 only if it passes the registered precision rule that bf16 failed (region-cos min ≥ 0.995 vs the fp32 reference; bf16 min 0.970) and is at least as good as bf16 on every reported statistic; dated prereg deviation + per-shard precision stamp (already-written fp32 shards stay, recorded) — patch session executes.
 - **2026-09-02 22:15** — TF32 ADOPTED (user confirmed in the patch session): lossless vs fp32 (region-cos min 0.99999), ≥ bf16 everywhere; the registered 1.5× speed floor is WAIVED for lossless candidates ("Amend", user; dated prereg amendment; 1.37–1.40× measured). Shards 1–69 fp32, stamped per shard.
+- **2026-09-05 11:05** — Corpus-wide region-axis scores: **Option 2 — both frames at the 0.9 containment bar, int8 (~330 GB), on DISK_2** (user: "Option 2"); fp16 at the 0.8 bar (~630 GB) rejected for space.
 
 
 ## 8. Spatial leg
@@ -137,6 +141,7 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
 
 ## 10. Operations
 
+- **2026-09-05 11:05** — Host-RAM integrity: **cheap userland check first** (pattern test on ~32 GB free RAM, no downtime; `scripts/one_off/ram_pattern_test.py`), memtest86+ only if it finds errors (user: "Cheap check"); the s35 per-draw host guard stays permanent.
 - **2026-09-04** — **Corpus tars are read ONLY through `graph_pipeline/corpus_tars.py`** (canonical index from the embeddings' extraction records; identity verified at every open; never a glob, never first-wins); enforced by `lint_no_tar_globs.py` in the pre-commit hook and driver lint stages; non-identical duplicate copies are quarantined only with explicit user go (user: "guarantee this tar mixup never happens again") — `results_1_audit.md` F16.
 - **standing** — Environment = conda `baukultur_vpr` (the campaign's certified instrument): pip installs use `--no-deps` or are checked against the conda pin set (numpy 1.26.4 ABI; incident 2026-08-25); captioners run in `vlm_gemma4` / `vlm_molmo2`, one model at a time (agent rule) — CS L1354–1368.
 - **standing (PS)** — **Nothing GPU-heavy or provider-heavy starts without explicit user go**; pilots and probe lanes need their own go (user) — PS §8; D15 D13.
@@ -180,3 +185,9 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
 
 ### 2026-09-04 — patch-stream certification arm B, region-level bar (user)
 - **Ruling:** "yes as long as it doesn't mess up anything" — the absolute region-level bar (≥ 75 % of the 24 bridge terms > 0.55 at region-max AUC; failed 16/24, while the certified bridge itself reaches 15/24 at its own patch max) is replaced by a reproduction bar (per-term region-max AUC tracks the bridge's patch-max: median |Δ| ≤ 0.02, ≥ 75 % within ±0.05). Dated amendment in `v2/patch_stream_prereg.md` (15:40); no data changes — one verdict line in the certification report.
+
+### 2026-09-04 ~21:50 — F16 first; GPU 1 reserved for the bridge re-certification (user, relayed by the spatial session)
+- **Ruling (verbatim):** "we need to finish F16, it is the highest priority right now and the biggest possible foil to the rest of our work." Consequence for the patch lane: all GPU work (s35 null, s36 fits/scoring, s37 channel-B, text-matrix) pinned to GPU 0 until the pipeline session reports the F16 bridge certify done (flag file `v2_data/.gpu1_allowed` releases GPU 1 in every launcher).
+
+### 2026-09-05 ~09:40 — patch lane may use both GPUs again (user, relayed by the spatial session)
+- **Ruling (verbatim):** "Tell the patch lane to go ahead." F16 closed (bridge re-certify PASS 21:48, annotate 22:08). GPU-1 hold lifted (`v2_data/.gpu1_allowed` restored); the region-axes/SAE/terms chain runs on both cards, coordinating VRAM with the screener workers and the spatial session as before.
