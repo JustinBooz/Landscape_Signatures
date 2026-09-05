@@ -26,6 +26,11 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-05 12:35 RAM PATTERN TEST CLEAN:** 32 GB × 3 passes × 5 patterns (zeros, ones, 0x55, 0xAA, per-chunk LCG) with 120 s dwell —
+  **0 mismatching words** (`outputs_v2_7b/ram_pattern_test_20260905_1235.json`, 32 min, userland, no downtime). Negative evidence only
+  (whatever pages the kernel handed the process), but it is consistent with the software reading of the s35 flips (a CUDA-process-only,
+  high-byte write pattern). Ruling stands: no memtest86+ unless the permanent s35 guard (`host_bitflip_events.jsonl`) or this test ever
+  shows a hit; guards stay on.
 - **2026-09-05 12:25 SCORE PLACEMENT SPLIT (pipeline session's call within the user's rulings; override possible until the score step
   runs after s36):** at the 0.8 bar int8 the scores are 422 GiB (8×8 252 + 4×4 162 + scales 8) — ~50 GiB more than DISK_2 can hold above
   its 40 G floor. So: 8×8 scores → DISK_2 (~260 GiB), 4×4 scores → DISK_1 beside the SAE codes (~162 GiB; DISK_1 then ≈ 395 GB spare).
@@ -487,7 +492,8 @@ Dated state, one line each:
   (23.0 %) have a significant V-JEPA2 partner; 3,094/4,407 live V-JEPA2 atoms (70.2 %) have a 7B partner; GPD route
   7,228/2,886 (reported); OT concentration 0.05 (reported, not gated). Pair 1 (7b↔aim) was 11.3 % / 55.6 %. Pair 3
   (aim↔vjepa2) is the last. Outputs `outputs_v2_7b/interrogation/sae_crossmodel_match_7b_v2_vjepa2_v2.{json,_evidence.npz,_atoms_a/b.parquet}`.
-- **2026-09-05 12:35 USER RULING "Use .8 then" (scores at the 0.8 convention, int8): 422 GiB total vs DISK_2 ~373 GiB usable — split proposed (8×8 → DISK_2, 4×4 → DISK_1), awaiting the answer; `.s35_score_args` still at 0.9 until then; a multi-invocation tail script (`_run_post_score_tail.sh`: score per args line → s37) is ready for the split.
+- **2026-09-05 12:50 SPLIT ARMED (pipeline session's call keeping both rulings; user informed, may override before it runs): 8×8 scores → DISK_2, 4×4 → DISK_1, both int8 @0.8 (`v2_data/.s35_score_args_split`, two invocations). Units: `post-score` (waits for s36 END rc=0 → score ×2 → s37), `park-postfix9` (stops the old chain right after it launches s36). Score manifests per invocation merged into `score_meta.json` (both roots); REGION_AXES_DONE only when both lattices are scored.
+2026-09-05 12:35 USER RULING "Use .8 then" (scores at the 0.8 convention, int8): 422 GiB total vs DISK_2 ~373 GiB usable — split proposed (8×8 → DISK_2, 4×4 → DISK_1), awaiting the answer; `.s35_score_args` still at 0.9 until then; a multi-invocation tail script (`_run_post_score_tail.sh`: score per args line → s37) is ready for the split.
 2026-09-05 12:15 USER RULING "Just use disk 1" (via the pipeline session): region-SAE codes (~272 GB) → `/media/jubooz/DISK_1/v2_patch_vitl` (NTFS-FUSE, sequential per-shard writes), 40 G floor, no fallback; launcher + manifest updated, DECISIONS recorded. Storage map after the chain: DISK_2 = axis scores (~343 GiB), DISK_1 = stream shards 1–410 + SAE codes, EXTERNAL_4 = shards 411–2028 + 7B sample + gathers.
 2026-09-05 12:00 USER RULING "Option 2" (via the pipeline session): corpus-wide region-axis scores for both frames, all registered views/variants, int8 at the 0.9 bar on DISK_2 (K(0.9) 53/58 at 4×4, 125/103 at 8×8; ≈343 GiB) — `v2_data/.s35_score_args` set, `score --bar/--root` implemented, DECISIONS updated. s36's code-scoring stage got a disk guard + best-root selection (codes ≈270 GB → DISK_1 NTFS-FUSE after DISK_2 fills; sequential writes). Memory: userland RAM pattern test first (pipeline session). Crosscheck running.
 2026-09-05 10:50 region-axes results consolidated in `v2/RESULTS.md` §8 (K, layout badges, CLS containment R² 0.75 fwd / 0.41 rev at 4×4, 0.72 / 0.24 at 8×8, sensitivities, the uninformative direction-cosine 8×8↔4×4 map, the flip events); follow-ups (subspace-level map, single-view ceiling, explained-fraction fix, score storage policy) in `v2/FUTURE_WORK.md`. Crosscheck (7B two-view) running on GPU 0 → s36 → score (decision) → s37.
