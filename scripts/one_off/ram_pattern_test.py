@@ -32,7 +32,7 @@ def main():
         for pi, pat in enumerate(patterns + ["lcg"]):
             for ci, c in enumerate(chunks):
                 if pat == "lcg":
-                    seed = np.uint64(0x9E3779B97F4A7C15 * (ci + 1) + p)
+                    seed = np.uint64((0x9E3779B97F4A7C15 * (ci + 1) + p) & 0xFFFFFFFFFFFFFFFF)
                     idx = np.arange(n_words, dtype=np.uint64)
                     np.multiply(idx, np.uint64(6364136223846793005), out=idx); np.add(idx, seed, out=idx)
                     c[:] = idx
@@ -41,7 +41,7 @@ def main():
             time.sleep(a.dwell)
             for ci, c in enumerate(chunks):
                 if pat == "lcg":
-                    seed = np.uint64(0x9E3779B97F4A7C15 * (ci + 1) + p)
+                    seed = np.uint64((0x9E3779B97F4A7C15 * (ci + 1) + p) & 0xFFFFFFFFFFFFFFFF)
                     idx = np.arange(n_words, dtype=np.uint64)
                     np.multiply(idx, np.uint64(6364136223846793005), out=idx); np.add(idx, seed, out=idx)
                     bad = np.nonzero(c != idx)[0]
