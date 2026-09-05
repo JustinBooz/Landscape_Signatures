@@ -26,6 +26,16 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-05 21:45 USER RULING (via the Euler session, "Yes, do it") — REGIONAL-FEATURE TEST ON SPARSE FEATURES ordered; local-axes verdict
+  narrowed to "no further LINEAR cross-model-stable zone-specific directions" (plain page 4d6de78).** Spec as proposed: (1) per-frame SAE
+  codes for the selector rows with the certified m=32768/k=64 dictionaries (7B; ViT-L/DINO when region SAEs land); (2) atom ENRICHMENT per
+  place unit — 53 joint zones AND cantons/biogeoregions, altitude bands, 1-km/5-km lattice — with the registered spatial null (self-masked
+  torus shift + GPD, |log2 lift| ≥ 0.5, BH q 0.01 = ea02 machinery, no new instrument); (3) atom CO-ACTIVATION motifs per unit; (4) term
+  labels through existing channels only (verbatim); (5) per-unit report: zone-specific (< 20 % presence rule), shared-but-enriched, motifs
+  — characterize, never gate; battery first (planted regional atom recovered, planted global not flagged, hubs get no credit). Euler
+  session fans out research agents on approaches beyond this and sends a consolidated design note for the prereg amendment.
+  **Ownership: proposed to the pipeline/atlas lane — NOT started: lane work + heavy GPU/RAM jobs need the user's own word to this session;
+  sequencing slot = after s36/scores (GPU) and behind the local-axes fdt/fdp window (RAM).**
 - **2026-09-05 20:55 USER RULINGS (via the Euler session, c10a797):** (1) cantonal raw clouds are RE-FETCHED on Euler when the overlay pass
   is scheduled — scratch is a 15-day cache, no drive pull (Euler lane). (2) **Rewrite the Element Atlas registration for the four legs** —
   image (CLS + patch atoms) · language (caption terms, DINO.txt patch terms, patch-SAE co-localization, direction naming) · spatial form
