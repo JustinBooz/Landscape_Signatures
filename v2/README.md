@@ -66,7 +66,7 @@ to language, to place, and to terrain.
   motifs form 124 sets — so regional structure exists in the sparse features where linear axes found none. Read with
   its caveats: per-zone counts follow frame counts, not area, and a few atoms are capture, not landscape. Verbatim term
   labels land overnight; the patch-level arm follows the region SAEs.
-- **Language is grounded in the photographs** — with one open audit item (F16, 2026-09-04): for ~40 % of the 56k
+- **Language is grounded in the photographs** (audit F16, 2026-09-04, resolved the same day): for ~40 % of the 56k
   caption frames (Mapillary) the captioned image was a sibling processing version of the corpus member, not the member
   itself. Resolved 09-04 21:48: the images were replaced by the corpus pixels and the bridge re-certified on them with the
   same result (median AUC 0.771 → 0.775, all gates pass), so the captions stand and no re-captioning is needed. The cause can

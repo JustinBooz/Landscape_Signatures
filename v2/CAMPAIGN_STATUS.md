@@ -26,6 +26,10 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-05 23:45 s36 RE-RUN EXPLAINED (patch session):** the 23:25 re-entry was a deliberate operator stop, not a failure — the first run's
+  fit grid finished 23:23, but its code stage would have written 531 GiB of int32/fp32 CSR codes (prereg assumed ~272 GB), breaking the
+  4×4 score placement on DISK_1; store switched to int16/fp16 (266 GiB), both batteries re-pinned, relaunched; scoring at ~13 shards/min
+  (≈ 2.7 h) → panel/link → END → the score tail proceeds. Lesson: a deliberate stop still deserves an END/STOP line for the watchers.
 - **2026-09-05 23:30 s39 REGIONAL ATOMS — statistics DONE (22:28 → 23:04), terms running to ≈ 04:30 (Euler session; RESULTS §3f, 7138fc6):**
   family 990,172 atom × class pairs (13,564 atoms × 73 powered classes), 12,602 members over 7,321 atoms. Presence-rule classes: joint zones
   414 zone-specific / 1,087 shared / 12,063 unstructured; cantons 373; biogeoregions 1,769; **altitude bands the strongest layer (5,972
