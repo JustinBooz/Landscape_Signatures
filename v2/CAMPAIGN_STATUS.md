@@ -30,7 +30,7 @@ Dated state, one line each:
   stream to this machine is cut at exactly 1 GiB and delivered at ~1.3 MB/s, while Euler's address still gets 9.5 GB at 6–8 MB/s: the
   allowance behaves like a token bucket that shrinks after repeated cuts. `ag-local` PAUSED (resume timer 02:40, `ag-local-resume`), rate
   lowered to 2.5 MB/s, 10 min between municipalities, retries of large archives wait 15 min × attempt (`fetch_ag.py`
-  AG_RETRY_SLEEP_LARGE, break diagnostics logged); Euler large-set array resubmitted as **12974xxx** at 3.0 MB/s (see squeue) after the
+  AG_RETRY_SLEEP_LARGE, break diagnostics logged); Euler large-set array resubmitted as **12977121** at 3.0 MB/s after the
   small set. If the local allowance does not recover, the large set is Euler's alone (~3 days after the small set).
 - **2026-09-05 23:45 s36 RE-RUN EXPLAINED (patch session):** the 23:25 re-entry was a deliberate operator stop, not a failure — the first run's
   fit grid finished 23:23, but its code stage would have written 531 GiB of int32/fp32 CSR codes (prereg assumed ~272 GB), breaking the
