@@ -26,6 +26,11 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-05 22:30 USER (to the Euler session): "Do the encode pass plus battery, you have my permission"** — the regional-atom test's
+  first stage is the Euler session's, not this session's. **Correction:** no encode pass is needed — full-data CSR codes for ALL 16,576,564
+  rows already exist (`interrogation/sae_native4096_m32768_k64_codes.npz`, 6.1 GB, 08-23, certified dictionary; ea02 loads exactly this
+  file); my 21:45 line's "only summaries persisted" was wrong. Paths + selector provenance sent to that session; the battery is CPU-only
+  and enters the gate behind tonight's RAM window. Open for the user: atlas-registration ownership; design-note §5 items; channel-B fix.
 - **2026-09-05 22:15 COUPLING NARROWED (local-axes):** s38's marker now pins only the source of the four s37 primitives it imports, so other
   s37 edits no longer stale it; fdt-post (attribute → extent → names → report → channels B/C for FDt) queued at 45 G behind fdp (30 G).
   FDt preliminary (derive done): K@0.8 = 45, floor 67; subspace overlap with FD-51 = 45/45 principal cosines ≥ 0.8 (median 0.96) — the
