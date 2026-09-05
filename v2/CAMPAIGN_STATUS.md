@@ -26,6 +26,11 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-05 20:55 USER RULINGS (via the Euler session, c10a797):** (1) cantonal raw clouds are RE-FETCHED on Euler when the overlay pass
+  is scheduled — scratch is a 15-day cache, no drive pull (Euler lane). (2) **Rewrite the Element Atlas registration for the four legs** —
+  image (CLS + patch atoms) · language (caption terms, DINO.txt patch terms, patch-SAE co-localization, direction naming) · spatial form
+  (2 m DSM + point-cloud field; interface until stage 1) · geography — then REGISTER and run LAST. Integration document across all lanes;
+  the pipeline session proposes to own the registration text (no lane code) — awaiting the user's one-line confirmation.
 - **2026-09-05 20:40 USER RULINGS:** (1) cantonal raw clouds are RE-FETCHED on Euler when the overlay pass is scheduled (no drive pull;
   scratch = cache); (2) **rewrite the Element Atlas registration for the four legs** → handed to the pipeline/atlas lane.
 - **2026-09-05 20:50 STALL RESOLVED (patch session):** post-fix9 had been oomd-killed at 10:38 during the 7B two-view cross-check (105 GB
