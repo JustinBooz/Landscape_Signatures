@@ -1,6 +1,6 @@
 # Swiss Landscape Signatures — what we are doing, and what we are working towards
 
-*One page. Plain language. Current as of 2026-09-05 20:55. Detail lives in the five documents linked at the end.*
+*One page. Plain language. Current as of 2026-09-05 23:40. Detail lives in the five documents linked at the end.*
 
 ## The question
 
@@ -60,8 +60,12 @@ to language, to place, and to terrain.
   *shared* across zones rather than place-specific, they close only ~8 % of the adequacy gap, and half are
   dominated by capture source. The precise statement (2026-09-05): the frame-level embedding has **no further linear,
   cross-model-stable directions specific to those zones**. That test does not cover sparse, conjunctive or patch-level
-  regional features; those are the sparse-autoencoder atoms and their co-activations by place, which the Element
-  Atlas machinery and the patch stream address next.
+  regional features; those are the sparse-autoencoder atoms and their co-activations by place. **First pass of that
+  test (09-05 23:04):** of 13,564 sparse-autoencoder atoms, 414 atom–zone pairs are zone-specific under the registered
+  spatial null (median specificity 0.40, 3.9 log2 lift), altitude bands are the strongest place layer, and co-firing
+  motifs form 124 sets — so regional structure exists in the sparse features where linear axes found none. Read with
+  its caveats: per-zone counts follow frame counts, not area, and a few atoms are capture, not landscape. Verbatim term
+  labels land overnight; the patch-level arm follows the region SAEs.
 - **Language is grounded in the photographs** — with one open audit item (F16, 2026-09-04): for ~40 % of the 56k
   caption frames (Mapillary) the captioned image was a sibling processing version of the corpus member, not the member
   itself. Resolved 09-04 21:48: the images were replaced by the corpus pixels and the bridge re-certified on them with the
