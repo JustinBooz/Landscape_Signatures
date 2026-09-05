@@ -1,6 +1,6 @@
 # Swiss Landscape Signatures — what we are doing, and what we are working towards
 
-*One page. Plain language. Current as of 2026-09-05 05:30. Detail lives in the five documents linked at the end.*
+*One page. Plain language. Current as of 2026-09-05 10:50. Detail lives in the five documents linked at the end.*
 
 ## The question
 
@@ -112,8 +112,10 @@ must pass first. Nothing below is a finding until it lands.
 | Language naming (§18) | all three atom-match pairs done; naming from measured terms not yet scheduled | pipeline session | 09-05 (CPU, alongside) |
 
 **Phase 1 — locate structure inside frames (2026-09-05 → 09-10)** · gate: patch stream certified
-1. Region axes (s35, registered) on the 8×8 stream; expect the same stability-bound stop as F3 — the DINO
-   frame is where the tail is looked for.
+1. Region axes (s35, registered) on the 8×8 stream — **derived 09-05**: 84 (raw) / 80 (centered) orderable axes at 4×4, 128 / 127
+   at 8×8 (the instrument's ceiling); the frame-level axes are contained in them (R² 0.75 forward, 0.41 reverse); cross-check
+   running, then region SAEs. Overnight the run also caught three single-bit host-memory flips (non-ECC RAM) — see the status
+   log; a memtest is recommended at a lane boundary.
 2. Patch-level sparse autoencoders (needs the token path in `sae.py`; open Layer-B decision: raw-streaming
    refit vs projected reference) → region atoms with certified region↔term scoring (DINO.txt, 64 regions).
 3. FD environment axes + ViT-L patch-term naming for every axis pole.

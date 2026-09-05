@@ -34,6 +34,7 @@ Dated state, one line each:
   host-resident array in any lane without a guard; index arrays fault loudly, floats do not. **Recommendation:** run memtest86+ (several
   hours, full downtime — all units die; schedule it at a lane boundary) and check the BIOS memory profile (XMP/EXPO → JEDEC); until then
   keep every heavy job's host-side guards on and prefer memmap-backed (file, page-cache) arrays over long-lived anonymous buffers.
+  Evidence file (permanent guard in s35's null: validate → log → redraw): `graph_pipeline/outputs_v2_vitl/host_bitflip_events.jsonl`.
   s35 derive itself is COMPLETE (4×4 raw K=84 / centered 80; 8×8 raw 128 ceiling / centered 127) → crosscheck → s36 → s37.
 - **2026-09-05 10:10 SCREENER ETA CORRECTED:** measured 10 min 10 s per tar on the 4090 (part mtimes 09:21 → 09:31 → 09:41 → 09:51 →
   10:01), i.e. ~8 img/s for the 7B bf16 forward; 460 tars left ⇒ ≈ 09-08 midday (not "≈ 10:00 today"). It is ops, not a gate: nothing
