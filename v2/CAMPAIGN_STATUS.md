@@ -26,6 +26,11 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-05 16:01 NEUCHÂTEL FETCH COMPLETE on Euler: 859/859 corpus tiles, 3,436 parts (3,211 downloaded, 218 absent = outside the
+  cantonal survey, 3 items without a COPC asset, 4 pre-existing), 929 GB lossless on scratch** with per-tile provenance (class legend,
+  measured density 135–217 pts/m², sha1). No 2 TB drive is connected (EXTERNAL_3 has 932 GB free — too tight), so the raw set is NOT
+  pulled wholesale: the local streaming pass pulls it per region from Euler scratch (rsync ~12 GB blocks, encode, delete — the
+  transient-wave design), which needs no local staging; scratch retention (weeks) covers the window. Aargau first pass still running.
 - **2026-09-05 13:10 EULER DATA LANE:** national DSM done (yesterday). **Neuchâtel** 782/859 tiles; the 3 retried regions failed again on a
   second unguarded lookup (an item without a COPC asset) → guarded, resubmitted (12950111). **Aargau** 52/196 municipalities fetched,
   609 km-tile LAZ files; 83 failures = 27 name mismatches (AGIS transliterates umlauts: Böttstein → `Boettstein`, drops "(AG)") + single-
