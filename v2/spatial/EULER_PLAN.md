@@ -60,7 +60,7 @@ is ~3 TB (≈ 41k 1-km tiles, mean 116 MB measured on the pilot sites; gen-2 til
 | Resource | Limit | Consequence for the design |
 |---|---|---|
 | Compute | 48 cores, 128 GiB, no GPUs; jobs continuous up to **24 h** | 6 tasks × 8 cores fit one job; the array is cut into ≤ 24 h chunks and every task is idempotent, so a chunk that hits the wall simply re-submits and resumes — no batch is lost. National asset ≈ 4–8 h aggregate ⇒ one or two 24 h submissions. |
-| `/cluster/scratch/jubooz` | **2.50 TB soft / 2.70 TB hard; 1 M files soft** | The whole ~1 TB asset fits on scratch at once, with ≥ 1 TB headroom for rolling raw staging (peak ~50 GB per task) — no need to ship batch-by-batch. File count ~41k COPC + ~41k provenance + transient raw ≪ 1 M. Purge policy: check the scratch retention window; rsync the asset home as soon as it is complete. |
+| `/cluster/scratch/jubooz` | **2.50 TB soft / 2.70 TB hard; 1 M files soft; files older than 15 days are DELETED without notice, and changing time stamps to avoid the purge is an offence** (`__USAGE_RULES__`) | The whole ~1 TB asset fits on scratch at once, with ≥ 1 TB headroom for rolling raw staging (peak ~50 GB per task) — no need to ship batch-by-batch. File count ~41k COPC + ~41k provenance + transient raw ≪ 1 M. Purge policy: check the scratch retention window; rsync the asset home as soon as it is complete. |
 | `/cluster/home/jubooz` | 45 GB soft / 50 GB hard | Holds the CPU conda env (~3–5 GB) and the code checkout; nothing else. |
 
 ## 5b. Measured footprint (2026-09-04 12:55, frozen manifest) — and why it does not force a purchase
