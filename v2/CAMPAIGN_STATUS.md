@@ -26,6 +26,11 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-05 23:30 spatial leg — Aargau large set from both ends:** local `ag-local` walks `out/ag_local_list.txt` smallest-first at
+  ≤ 4 MB/s (measured ~3.4 MB/s; Schupfart 9.6 GB running); Euler array **12974184** (`ag_big_array.sbatch`, 43 tasks %1, `--list --reverse`,
+  AG_MAX_RATE 3.8 MB/s, AG_RETRY_DEFERRED) walks it largest-first and starts only after the small-set array 12966433 (dependency
+  afterany; ~28 h) so the two Euler streams never share the canton's quota. The two ends meet in the middle (~42 h instead of ~60 h);
+  a municipality fetched on either side lands in that side's per-tile layout, merged by the loader at the overlay pass.
 - **2026-09-05 23:25 s39 REGIONAL ATOMS — first real-data numbers (RESULTS §3f):** 990,172-pair family, 12,602 members over 7,321 of
   13,564 atoms; **414 zone-specific atoms in the joint zones** (373 cantons, 1,769 biogeoregions, 257 altitude bands) where the linear
   per-zone search found 0 directions; median lift 3.9 log2, z 18.6; counts scale with zone frames (ρ 0.62), not area; 9 % source-

@@ -205,6 +205,11 @@ def fetch_municipality(name, root):
 def main(a):
     if a.municipality:
         names = [a.municipality]
+    elif a.list:                                          # explicit name list (the off-cluster large set)
+        names = [l.strip() for l in open(a.list) if l.strip()]
+        if a.reverse:
+            names = names[::-1]
+        names = names[a.index::a.nindex]
     else:
         df = pd.read_csv(os.path.join(HERE, "out", "ag_municipalities_frames.csv"))
         names = list(df.iloc[:, 0].astype(str))[a.index::a.nindex]
@@ -218,4 +223,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--municipality", default=None); ap.add_argument("--index", type=int, default=0); ap.add_argument("--nindex", type=int, default=1)
     ap.add_argument("--root", default=os.path.join(HERE, "out"))
+    ap.add_argument("--list", default=None, help="file with one municipality per line (overrides the frames CSV)")
+    ap.add_argument("--reverse", action="store_true", help="walk --list from the end (largest first when sorted ascending)")
     main(ap.parse_args())
