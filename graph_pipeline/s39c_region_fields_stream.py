@@ -128,7 +128,7 @@ class Accumulator:
                 "xbar_g": xbar_g.astype(np.float32)}
 
 
-def elements_from_acc(acc, prefix, reg):
+def elements_from_acc(acc, prefix, reg, config=CONFIG):
     N = acc.n_frames
     el = pd.DataFrame({"element": [f"{prefix}:a{i}" for i in range(M)], "atom": np.arange(M, dtype=np.int32),
                        "freq": (acc.n_fire / max(N, 1)).astype(np.float32), "n_firing": acc.n_fire,
@@ -139,7 +139,7 @@ def elements_from_acc(acc, prefix, reg):
     el["nuisance_best_corr"] = np.float32(0.0); el["nuisance_best_cov"] = "n/a"; el["nuisance_suspect"] = False
     el["tier"] = "n/a"; el["tier_rank"] = np.int8(0); el["tier_basis"] = "s39c (no tiering)"
     el["seed_stability_unverified"] = True
-    ap_ = os.path.join(VITL_OUT, "region_sae", CONFIG, "atoms.parquet")
+    ap_ = os.path.join(VITL_OUT, "region_sae", config, "atoms.parquet")
     if os.path.exists(ap_):
         ra = pd.read_parquet(ap_).set_index("atom")
         for c in [c for c in ra.columns if c in ("seed_stable", "layout", "nuisance_suspect", "position_r2", "geo_gini_5km", "cls_atom", "cls_tier")]:
@@ -149,7 +149,7 @@ def elements_from_acc(acc, prefix, reg):
     return el
 
 
-def run(out, K_motifs=64, test_dir=None, max_shards=None, start_shard=0):
+def run(out, K_motifs=64, test_dir=None, max_shards=None, start_shard=0, config=CONFIG):
     t0 = time.time()
     reg = load_registration()
     fdir = os.path.join(out, "fields"); os.makedirs(fdir, exist_ok=True)
@@ -171,7 +171,7 @@ def run(out, K_motifs=64, test_dir=None, max_shards=None, start_shard=0):
     X, names = capture_design(fac, max_levels=int(reg["capture_factors"]["max_levels"]))
     X = np.asarray(X, np.float32)
     log(STEP, f"design {X.shape[1]} columns; {len(rows):,} selector rows; {len(cells):,} cells ({time.time()-t0:.0f}s)")
-    sae_dir = os.path.join(VITL_OUT, "region_sae", CONFIG)
+    sae_dir = os.path.join(VITL_OUT, "region_sae", config)
     cdir = os.path.realpath(os.path.join(sae_dir, "codes"))
     stems = sorted(f[:-len(".codes.npz")] for f in os.listdir(cdir) if f.endswith(".codes.npz"))
     if max_shards:
@@ -247,7 +247,7 @@ def run(out, K_motifs=64, test_dir=None, max_shards=None, start_shard=0):
         cc = sparse.csr_matrix((v_.astype(np.float32), (r_, c_)), shape=(len(cap_rows), M))
         sparse.save_npz(os.path.join(fdir, "caption_codes.npz"), cc)
         np.save(os.path.join(fdir, "caption_uids.npy"), cap_uid)
-    el = elements_from_acc(acc, "vitl_region", reg)
+    el = elements_from_acc(acc, "vitl_region", reg, config)
     el.to_parquet(os.path.join(out, "elements.parquet"), index=False)
     sel_p = os.path.join(fdir, "codes_selector.npz")
     if not os.path.exists(sel_p):
@@ -256,7 +256,7 @@ def run(out, K_motifs=64, test_dir=None, max_shards=None, start_shard=0):
         sparse.save_npz(sel_p, full[rows].tocsr(), compressed=False); del full
     meta = {"n_cells": int(len(cells)), "n_elements": M, "design_columns": list(names), "shape": [int(len(cells)), M],
             "r2_within_median": float(np.median(res["r2_within"])), "fields": ["field_mean_raw", "field_incidence", "field_mean_resid"],
-            "source": "s39c streaming accumulation of the UNTRUNCATED per-frame region maxima (config %s)" % CONFIG,
+            "source": "s39c streaming accumulation of the UNTRUNCATED per-frame region maxima (config %s)" % config,
             "motif_codes": f"codes_selector.npz = s39b top-{K_motifs}-per-frame pooled codes (motifs only)",
             "n_frames": int(acc.n_frames), "n_caption_frames": int(len(cap_rows)), "seconds": time.time() - t0}
     with open(meta_p, "w") as f:
@@ -292,8 +292,9 @@ def main():
     ap.add_argument("--max-shards", type=int, default=None)
     ap.add_argument("--test-against-cellfields", default=None, help="s39b test dir with a pooled codes file; runs both paths on the same truncated input")
     ap.add_argument("--start-shard", type=int, default=0, help="debug: skip the first N shards")
+    ap.add_argument("--config", default=CONFIG, help="region-SAE config dir (e.g. lattice8_vitl_m32768_k64_s0_e20 after the refit)")
     a = ap.parse_args()
-    return run(a.out, a.K_motifs, a.test_against_cellfields, a.max_shards, a.start_shard)
+    return run(a.out, a.K_motifs, a.test_against_cellfields, a.max_shards, a.start_shard, a.config)
 
 
 if __name__ == "__main__":
