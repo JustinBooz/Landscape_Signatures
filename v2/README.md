@@ -1,6 +1,6 @@
 # Swiss Landscape Signatures — what we are doing, and what we are working towards
 
-*One page. Plain language. Current as of 2026-09-05 23:40. Detail lives in the five documents linked at the end.*
+*One page. Plain language. Current as of 2026-09-06 04:10. Detail lives in the five documents linked at the end.*
 
 ## The question
 
@@ -52,7 +52,12 @@ to language, to place, and to terrain.
   51 axes at the same bar (76 to the floor, agreement ≥ 0.87 to the stop), 73 of 76 with environment content, all national in
   extent (median range 4.4 km), overlapping the three-backbone frame in only ~14–19 dimensions; its local axes are 209, all
   shared across zones; it explains local variance far better (adequacy 0.43 alone, 0.50 with local axes, vs 0.19 / 0.26 for the
-  shared frame; reference 0.55). Names for both frames are measured terms awaiting your approval. (Caveat recorded 09-04: the instrument's block-permutation null
+  shared frame; reference 0.55). A third frame — the text-aligned DINO.txt head paired with 7B (done 09-06 04:04) — orders
+  45 axes at the bar (67 to the floor) with the same geometry as the DINO frame (45 of 45 principal cosines ≥ 0.8), 64 of 67
+  environment, all national. Naming now triangulates three channels — captions, region tokens, and the text direction of
+  the axis itself — and their agreement tracks how stable the axis is: 41 % of the most stable poles share a word across
+  all three, under 8 % of the weakest; the direction channel is the most specific (zermatt · furka, cornfield · rapeseed,
+  swiss plateau, black forest, electric train · tram). All names are measured terms awaiting your approval. (Caveat recorded 09-04: the instrument's block-permutation null
   can move only ~25 % of rows at corpus scale, so it is near-vacuous; stability, not the null, was the binding rule — no
   count changes.) They explain about a fifth of local variance: **roughly
   half of what varies inside a 5-km cell is place-specific**. **Local axes (done 03:00):** searching inside each of
