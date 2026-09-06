@@ -107,6 +107,7 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
   top-firing frames for visual reading, no names assigned; (2) wait for the ViT-L arm's DINO.txt channel (provisional until the refit and
   channel-B rulings are executed); (3) **a targeted caption pass over these atoms' firing frames** with the existing prompt-free
   captioners — explicit go for new caption work on this scope (the 2026-08-25 "no new caption campaign" ruling concerned axis labels).
+- **2026-09-06 ~19:55** — Targeted caption pass launch: **"N = 300, molmo2 first"** (user, multiple-choice answer to the Euler session): 70,655 frames (≤ 10 per atom × capture day × camera; 121 atoms reach 300, 44 stay below 30), molmo2 alone first (≈ 14 h on one card; earliest the 4090 after the screener), qwen35 / gemma4 later for the four-family consensus if wanted. Registration `v2/targeted_caption_pass_prereg.md` (pipeline session); the s39 terms step unions the store via `--extra-caption-store`.
   Registered 18:10 as `v2/targeted_caption_pass_prereg.md` (top 300 in-zone firing frames per atom, three single-card families,
   26B excluded, own store, s39 `terms` union opt-in); the GPU launch still needs the user's go to the pipeline session.
 
