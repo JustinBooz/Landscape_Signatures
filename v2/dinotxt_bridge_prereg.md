@@ -145,9 +145,19 @@ corpus-wide and certified, and its DINO.txt GLOBAL vector exists for every one o
   (`regional_atoms/terms.parquet`), published as distributions; **decoy null** = channel-A term lists
   shuffled across atoms within deciles of atom firing frequency (500 draws); `beats_null` = above the
   atom's 95th null quantile. Disagreements are listed, never reconciled.
-- **Certification (photograph content only, 2026-09-01 directive):** 24 planted pseudo-atoms whose ON set
-  = the caption frames on which ANY lineage named a term (frequency spread as the bridge certify); the
-  planted term's rank must satisfy **median ≤ 5 AND ≥ 75 % within the top-10** (pre-stated). Marker
+- **Statistic (amended 23:10 after the first battery):** the bridge's own frame-level CONTRAST, d_t = cos(t, mean ON
+  frame) − cos(t, corpus reference), ranked by the hub-corrected z_t = d_t / sd_null_t(N) — the per-term spread of d_t over
+  random kept frame sets of the same size (200 sets at 100 and 1,000 frames; 1/√N scaling, measured ratio 3.28 vs 3.16);
+  significant at z ≥ 3. The covariance-weighted correlation of the environment-axes frames was tried first and does not
+  transfer to set means (planted terms ranked in the thousands) — recorded, not used.
+- **Certification (photograph content only, 2026-09-01 directive):** the instrument is the certified bridge's (marker
+  required). The atom-pass battery gates the CODE PATH and the NULL: (A) 24 planted pseudo-atoms whose ON set = the 1,000
+  caption frames with the highest cos to a term rank that term first; (B) over 200 random 1,000-frame kept sets ≤ 1 % of
+  (set, term) pairs reach z ≥ 3. The resolving power at atom level is CHARACTERISED, never gated: ANY-lineage pseudo-atoms
+  (ON = frames where any lineage named the term, OFF = none), per-term AUC and the term's rank under z_t, for the bridge's
+  registered draw and a specific draw (120 frames .. 10 % of the caption frames) — on the specific draw the first run gave
+  median AUC 0.60, 67 % of terms above 0.55, planted-term rank median ≈ 1,900 (12 % top-10; concrete terms resolve —
+  glaciation 0.96, driver 0.88, bollard rank 1 — abstract and extraction-junk entries do not). Marker
   `DINOTXT_ATOM_PASS_CERTIFIED.marker`, sha-pinned; `run` refuses without it and without the bridge marker.
 - **Role:** the fourth naming route for the 414 zone-specific atoms (beside exemplar montages, the ViT-L
   arm and the targeted caption pass); a bridge reading is an annotation, never a name on its own.

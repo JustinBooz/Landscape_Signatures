@@ -27,6 +27,11 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-06 23:30 AUDIT F17 (found by the atom-pass battery):** `region_terms/vocabulary.parquet` was rebuilt 16:41 in a different
+  row order while the text matrices were kept — beyond row ≈ 1,500 each text row is another term's embedding. s38c FDt/FDp names are
+  VALID (pre-drift order verified); the voided 16:41 channel-B run was scrambled; the hygiene re-run must rebuild both matrices and
+  `channel_b_reference.npz` first (patch session notified). Fingerprinted matrices for the atom pass are being built (`s42-textmatrix`,
+  GPU 0 shared); `s42` refuses un-fingerprinted matrices. Forensics: `results_1_audit.md` F17.
 - **2026-09-06 23:11 spatial leg — Aargau via the AGIS API is FINISHED on Euler: 121 municipalities fetched, 73 deferred (above the
   cap → the Geodatenshop order), 2 name variants the API does not know (Beinwil (Freiamt), Villmergen → added to the order); plus 9
   fetched locally. 1,062 km tiles / 629 GB on Euler scratch (purge clock ~09-19).** Everything the on-demand route can deliver is in

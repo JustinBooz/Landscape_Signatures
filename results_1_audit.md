@@ -773,3 +773,32 @@ Next: bridge `certify` on the repaired images vs the 2026-09-02 certification (`
 median frame AUC 0.7706 → 0.7753, 75 % > 0.55 in both, all gates PASS; per-term ΔAUC median −0.0004 (min −0.006, max +0.109).
 Accepted with deviation annex 2 in `v2/dinotxt_bridge_prereg.md`; captions stand; annotate re-run for consistency. The
 non-canonical expansion copies (577 GB, quarantined 15:51) deleted 21:49 on that acceptance (user: "reclaim as soon as safe"); they lived on DISK_1 (`v2_redownload/mapillary_expansion`, reached through the `v2_data/corrected_crops/mapillary_expansion` symlink), which went 192 → 707 GB free.
+
+## F17 — region-terms vocabulary rebuilt in a different row order while its text matrices were kept (found 2026-09-06 23:20 by the pipeline session while certifying the DINO.txt atom pass)
+
+**What was wrong.** `outputs_v2_vitl/region_terms/vocabulary.parquet` (11,571 measured terms, `term_id` = row) was rebuilt by
+the s37 relaunches of 2026-09-06 16:16 / 16:41 with an order that differs from the one the text matrices were built for
+(`text_full_matrix.npy` 09-05 10:15, `text_patch_matrix.npy` 09-04 23:25; the stage skips an existing matrix). Only 2,235 of
+11,571 rows kept their position. Beyond row ≈ 1,500 a text row is therefore the embedding of a *different* term: re-embedding
+40 vocabulary rows with `dinotxt_bridge.embed_texts` gave cos 0.53–0.90 to their own row and cos 1.000 to another nearby row
+(row 2100 "lingering snow" = row 2098 "boot"; row 5400 "bernina range" = row 5369 "ski lift infrastructure"; row 11100
+"traditional half-timbered house" = row 11239). The offsets are irregular — an order-unstable sort among `n_frames` ties in the
+vocab stage, not a shift.
+
+**How it was found.** The atom-pass battery planted pseudo-atoms from caption frames and ranked the planted term in the
+thousands; per-term AUCs matched the bridge's certified values for frequent terms (sky 0.831 vs 0.833) but not for rare ones
+(garda 0.45 vs 0.91, mini 0.29 vs 0.83). Per-source AUCs excluded a row misalignment of the ViT-L gather (road 0.85–0.94 in
+every source); embedding the discrepant terms fresh showed the text rows themselves were wrong.
+
+**What is affected.** The provisional channel-B run of 16:41–18:39 (already voided under Amendment 2) was scrambled. The s38c
+direction-naming runs on FDt (09-06 04:04) and FDp (09-05 22:35) are **valid**: their `term_coordinates.parquet` record the
+term order they saw, and the text rows are exactly the embeddings of the terms in that order (25 sampled rows ≥ 1,500, all
+cos 1.000). Channel A (captions) never reads the text matrices. The 09-04 bridge certification and annotation are unaffected
+(they embed their own 418-term vocabulary).
+
+**What changed.** (1) `scripts/one_off/build_text_matrix.py` embeds a vocabulary with the certified function and writes
+`vocab_sha1` + provenance into both matrix metas; (2) the atom pass (`s42`) refuses any text matrix without a matching
+fingerprint; (3) fingerprinted matrices for the current vocabulary are built for the atom pass; the region-terms owner (patch
+session) rebuilds theirs (or copies these), recomputes `channel_b_reference.npz`, makes the vocab order deterministic and adds
+the sha check to every reader before the hygiene re-run. **Rule:** a derived matrix keyed by the rows of another table carries
+that table's fingerprint, and readers refuse on a mismatch — the F16 guarantee, applied to vocabularies.

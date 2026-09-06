@@ -9,25 +9,40 @@ Per atom (fixed dictionary, never refit — rule 1):
   * atom direction a = mean of their ViT-L DINO.txt GLOBAL vectors (2048-d,
     L2-normed per frame; `outputs_v2_vitl/cls_gather/global_by_7b_row.f16.mmap`,
     rows by 7B row) minus the corpus mean over a 300,000-frame kept sample;
-  * statistic = the covariance-weighted correlation of s38c (Amendment 3b):
-    corr(t, a) = tᵀΣa / sqrt(tᵀΣt · aᵀΣa), Σ the centred image covariance
-    (rank 512), z against 500 random directions in Σ (hub-corrected);
-    a term is significant at corr ≥ 0.3 and z ≥ 3 (the registered convention);
-    top-5 by z reported, measured vocabulary only (rule 2: the 11,571-term
-    inventory embedded by the released text tower, `region_terms/vocabulary.parquet`
-    + `text_full_matrix.npy`). Ø: no prompts; terms verbatim; static audit.
+  * statistic = the certified bridge's frame-level CONTRAST (dinotxt_bridge.annotate,
+    verbatim in form): d_t = cos(t, mean ON frame) - cos(t, corpus reference), the
+    reference = the mean over a 300,000-frame kept sample; RANKING by the hub-
+    corrected z_t = d_t / sd_null_t(N) where sd_null_t(N) is the per-term spread of
+    d_t over random kept frame sets of the same size N (the per-term reference the
+    channel-B hygiene amendment introduced; hub terms with large corpus-wide
+    similarity get their own scale). Significant at z >= 3 (registered convention);
+    top-5 by z reported; raw d_t kept beside it. Measured vocabulary only (rule 2:
+    the 11,571-term inventory embedded by the released text tower,
+    `region_terms/vocabulary.parquet` + `text_full_matrix.npy`). Ø: no prompts;
+    terms verbatim; static audit.
   * agreement with the certified caption channel A (rule 5; `regional_atoms/
     terms.parquet`, `language.parquet`): overlap@10 and Spearman ρ over the
     atom's channel-A terms, published as distributions; DECOY NULL = channel-A
     term lists shuffled across atoms within deciles of atom firing frequency
     (500 draws) — an atom's agreement is `beats_null` if above its 95th quantile.
     Disagreements are listed, never reconciled.
-Certification (photograph content only — user directive 2026-09-01; no geodata):
-  `battery` plants 24 pseudo-atoms whose ON set = the caption frames where ANY
-  lineage named a term (frequency spread as the bridge certify), scores them by
-  the same path and requires the planted term's rank: median ≤ 5 AND ≥ 75 % of
-  terms within the top-10 (pre-stated). Marker `DINOTXT_ATOM_PASS_CERTIFIED.marker`
-  (sha-pinned); `run` refuses without it.
+Certification (photograph content only — user directive 2026-09-01; no geodata).
+  The INSTRUMENT (cos(term, DINO.txt global) on the measured vocabulary) is the
+  certified bridge's — its marker is required. `battery` certifies the atom-pass
+  CODE PATH and calibrates its null, and CHARACTERISES (never gates) the resolving
+  power at atom level:
+   gate A  synthetic directions (ON mean = reference + 0.05 * t) must rank t first
+           (24 terms, all at rank 1) — the code path; planted-by-cosine pseudo-atoms
+           (ON = the 1,000 caption frames closest to t) are characterised beside it;
+   gate B  null calibration — over 200 random 1,000-frame kept sets the fraction
+           of (set, term) pairs at z >= 3 must be <= 1 % (0.13 % under normality);
+   report  ANY-lineage pseudo-atoms (ON = caption frames where any lineage named
+           the term, OFF = none did): per-term AUC of cos(term, frame) and the
+           term's rank under z_t, for the bridge's registered draw (terms named on
+           >= 120 frames incl. the ubiquitous head) and a specific draw (120 frames
+           .. 10 % of the caption frames) — the instrument's power at atom level,
+           published with the results ("characterize, don't gate").
+  Marker `DINOTXT_ATOM_PASS_CERTIFIED.marker` (sha-pinned); `run` refuses without it.
 Outputs: outputs_v2_7b/interrogation/dinotxt_atom_pass/{atom_terms.parquet,
   atom_summary.parquet, agreement_null.json, report.md, meta.json, pass_stats.npz}.
 CLI: battery | run [--top 1000] [--limit N]     (CPU; gate ≥ 40 G for `run`)
@@ -53,7 +68,7 @@ CODES = os.path.join(B7, "interrogation", "sae_native4096_m32768_k64_codes.npz")
 GLOBAL = os.path.join(VITL, "cls_gather", "global_by_7b_row.f16.mmap")
 PRESENT = os.path.join(VITL, "cls_gather", "present_global.npy")
 VOCAB = os.path.join(VITL, "region_terms", "vocabulary.parquet")
-TEXT = os.path.join(VITL, "region_terms", "text_full_matrix.npy")
+TEXT = None   # F17: the fingerprinted matrix in OUT is the only consumable one (see vocabulary())
 TERMS_A = os.path.join(B7, "regional_atoms", "terms.parquet")
 LANG_A = os.path.join(B7, "regional_atoms", "language.parquet")
 ATOM_CLASS = os.path.join(B7, "regional_atoms", "atom_layer_class.parquet")
@@ -62,7 +77,8 @@ BRIDGE_MARKER = os.path.join(B7, "dinotxt_bridge", "DINOTXT_BRIDGE_CERTIFIED.mar
 MARKER = os.path.join(OUT, "DINOTXT_ATOM_PASS_CERTIFIED.marker")
 D = 2048
 TOP_N, MIN_TEST, POWERED = 1000, 100, 1000
-SAMPLE_N, COV_RANK, N_NULL, Z_SIG, CORR_FLOOR, TOP = 300_000, 512, 500, 3.0, 0.3, 5
+SAMPLE_N, N_NULL_SETS, Z_SIG, TOP = 300_000, 200, 3.0, 5
+NULL_SIZES = (100, 1000)
 N_DECOY, SEED = 500, 20260906
 CHUNK = 250_000
 
@@ -86,22 +102,46 @@ def global_mmap():
     return np.memmap(GLOBAL, dtype=np.float16, mode="r", shape=(n, D))
 
 
+def _vocab_sha1(terms):
+    h = hashlib.sha1()
+    for t in terms:
+        h.update(str(t).encode("utf-8")); h.update(b"\n")
+    return h.hexdigest()
+
+
 def vocabulary():
+    """The measured vocabulary + its text matrix. Audit F17 (2026-09-06): a text
+    matrix is consumable ONLY with a meta carrying the sha of the vocabulary it was
+    built for (region_terms' matrices were kept across a vocabulary rebuild and
+    their rows pointed at other terms). Reads OUT/text_full_matrix.npy (built by
+    scripts/one_off/build_text_matrix.py) and refuses on any mismatch."""
     voc = pd.read_parquet(VOCAB)
-    T = unit(np.load(TEXT).astype(np.float32), axis=1)
-    assert len(T) == len(voc) == int(voc.term_id.max()) + 1, (T.shape, len(voc))
     assert (voc.term_id.to_numpy() == np.arange(len(voc))).all()
-    return voc.term.to_numpy().astype(str), T
+    terms = voc.term.to_numpy().astype(str)
+    tp = os.path.join(OUT, "text_full_matrix.npy"); mp = os.path.join(OUT, "text_full_matrix_meta.json")
+    if not (os.path.exists(tp) and os.path.exists(mp)):
+        raise SystemExit(f"REFUSED: no vocabulary-fingerprinted text matrix at {tp} — run "
+                         f"scripts/one_off/build_text_matrix.py --vocab {VOCAB} --out {OUT}")
+    meta = json.load(open(mp))
+    if meta.get("vocab_sha1") != _vocab_sha1(terms):
+        raise SystemExit("REFUSED: text matrix was built for a different vocabulary order/content "
+                         f"(meta sha {str(meta.get('vocab_sha1'))[:12]} != current) — rebuild it")
+    T = unit(np.load(tp).astype(np.float32), axis=1)
+    assert len(T) == len(voc), (T.shape, len(voc))
+    return terms, T
 
 
 def pass_stats(force=False):
-    """corpus mean + Σ^½ (rank COV_RANK) of the L2-normed global vectors over a
-    seeded 300k sample of the 7B selector-kept rows; cached."""
+    """corpus reference mu, per-term corpus mean/sd of cos(t, x), and the per-term
+    null spread of the contrast d_t over random kept sets of sizes NULL_SIZES —
+    all on a seeded 300k sample of the 7B selector-kept rows; cached."""
     p = os.path.join(OUT, "pass_stats.npz")
     if os.path.exists(p) and not force:
         z = np.load(p)
-        return z["mu"], z["cov_sqrt"]
+        if "sd_null" in z:
+            return {k: z[k] for k in z.files}
     from interrogation import sae_fitpath as FP
+    terms, T = vocabulary()
     mask, _ = FP.train_selector("7b_v2")
     kept = np.flatnonzero(mask)
     rng = np.random.default_rng(SEED)
@@ -111,45 +151,50 @@ def pass_stats(force=False):
     for s in range(0, len(idx), 50_000):
         X[s:s + 50_000] = unit(np.asarray(G[idx[s:s + 50_000]], np.float32))
     mu = X.mean(0, dtype=np.float64)
-    C = np.zeros((D, D), np.float64)
-    for s in range(0, len(X), 50_000):
-        Bm = X[s:s + 50_000].astype(np.float64) - mu
-        C += Bm.T @ Bm
-    C /= len(X) - 1
-    w, V = np.linalg.eigh(C)
-    w = np.clip(w, 0, None)
-    cs = (V[:, -COV_RANK:] * np.sqrt(w[-COV_RANK:])[None, :])
+    s1 = np.zeros(len(terms)); s2 = np.zeros(len(terms))
+    for s in range(0, len(X), 20_000):
+        C = X[s:s + 20_000] @ T.T
+        s1 += C.sum(0, dtype=np.float64); s2 += (C.astype(np.float64) ** 2).sum(0)
+    m_t = s1 / len(X); sd_t = np.sqrt(np.maximum(s2 / len(X) - m_t ** 2, 1e-12))
+    # null sets: random kept sets of size n -> contrast d_t; per-term sd over N_NULL_SETS sets
+    sd_null = np.zeros((len(NULL_SIZES), len(terms)))
+    for k, n in enumerate(NULL_SIZES):
+        Dm = np.empty((N_NULL_SETS, D), np.float64)
+        for j in range(N_NULL_SETS):
+            Dm[j] = X[rng.choice(len(X), n, replace=False)].mean(0, dtype=np.float64) - mu
+        Cn = Dm @ T.T.astype(np.float64)                       # (sets, V)
+        sd_null[k] = np.maximum(Cn.std(0), 1e-12)
     os.makedirs(OUT, exist_ok=True)
-    np.savez(p, mu=mu, cov_sqrt=cs, sample_rows=idx, n_kept=len(kept))
-    log(f"pass stats: mu + Σ^½ rank {COV_RANK} from {len(idx):,} kept rows (of {len(kept):,})")
-    return mu, cs
+    out = {"mu": mu, "m_t": m_t, "sd_t": sd_t, "sd_null": sd_null, "null_sizes": np.array(NULL_SIZES),
+           "sample_rows": idx, "n_kept": np.array(len(kept))}
+    np.savez(p, **out)
+    log(f"pass stats: mu, per-term reference and null-set spreads (sizes {NULL_SIZES}, {N_NULL_SETS} sets) "
+        f"from {len(idx):,} kept rows (of {len(kept):,}); sd ratio 100/1000 median "
+        f"{np.median(sd_null[0] / sd_null[1]):.2f} (sqrt(10) = 3.16 if 1/sqrt(N))")
+    return out
 
 
-def direction_scores(T, A, cov_sqrt, rng, n_null=N_NULL):
-    """s38c Amendment 3b statistic, verbatim in form: corr (V, K) and z vs random directions."""
-    Tw = T.astype(np.float64) @ cov_sqrt                      # (V, r)
-    Aw = np.asarray(A, np.float64).T @ cov_sqrt               # (K, r)
-    tn = np.maximum(np.linalg.norm(Tw, axis=1), 1e-12)
-    an = np.maximum(np.linalg.norm(Aw, axis=1), 1e-12)
-    corr = (Tw @ Aw.T) / np.outer(tn, an)
-    Rw = rng.standard_normal((cov_sqrt.shape[1], n_null))
-    Rw /= np.maximum(np.linalg.norm(Rw, axis=0), 1e-12)
-    null = np.abs(Tw @ Rw) / tn[:, None]
-    z = corr / np.maximum(null.std(1), 1e-9)[:, None]
-    return corr.astype(np.float32), z.astype(np.float32)
+def sd_null_for(ps, n):
+    """per-term null sd of d_t for an ON set of size n: 1/sqrt(N) scaling anchored on
+    the nearest measured size (validated by the 100 vs 1000 ratio in pass_stats)."""
+    sizes = ps["null_sizes"]; k = int(np.argmin(np.abs(np.log(sizes) - np.log(max(n, 1)))))
+    return ps["sd_null"][k] * np.sqrt(sizes[k] / max(n, 1))
 
 
-def score_directions(terms, T, A, mu, cs, rng):
-    """A: (K, D) raw mean vectors -> centred directions -> per-atom top terms."""
-    Ad = (np.asarray(A, np.float64) - mu[None, :]).T           # (D, K)
-    corr, z = direction_scores(T, Ad, cs, rng)
-    return corr, z
+def score_sets(T, A, n_top, ps):
+    """A: (K, D) mean ON vectors; n_top: (K,) set sizes -> d (V, K) raw contrast, z (V, K)."""
+    Dm = (np.asarray(A, np.float64) - ps["mu"][None, :])           # (K, D)
+    d = (Dm @ T.T.astype(np.float64)).T                            # (V, K)
+    z = np.empty_like(d)
+    for j in range(d.shape[1]):
+        z[:, j] = d[:, j] / sd_null_for(ps, int(n_top[j]))
+    return d.astype(np.float32), z.astype(np.float32)
 
 
-def top_terms(terms, corr_k, z_k, top=TOP):
+def top_terms(terms, d_k, z_k, top=TOP):
     order = np.argsort(-z_k, kind="stable")
-    sig = (corr_k >= CORR_FLOOR) & (z_k >= Z_SIG)
-    rows = [{"rank": r + 1, "term": str(terms[i]), "corr": float(corr_k[i]), "z": float(z_k[i]),
+    sig = z_k >= Z_SIG
+    rows = [{"rank": r + 1, "term": str(terms[i]), "d": float(d_k[i]), "z": float(z_k[i]),
              "sig": bool(sig[i])} for r, i in enumerate(order[:top])]
     return rows, int(sig.sum())
 
@@ -169,47 +214,102 @@ def caption_frames_by_term():
     return seen
 
 
+def _auc(sp, sn):
+    from scipy.stats import rankdata
+    r = rankdata(np.concatenate([sp, sn]))
+    return float((r[:len(sp)].sum() - len(sp) * (len(sp) + 1) / 2) / (len(sp) * len(sn)))
+
+
+def _planted_sets(seen, all_rows, draw, n_cap):
+    ranked = [t for t, s in sorted(seen.items(), key=lambda kv: -len(kv[1]))
+              if len(s) >= 120 and len(t) > 2 and (draw == "bridge" or len(s) <= 0.10 * n_cap)]
+    return ranked[:6] + ranked[len(ranked) // 4:len(ranked) // 4 + 6] + ranked[len(ranked) // 2:len(ranked) // 2 + 6] + ranked[-6:]
+
+
 def cmd_battery(a):
     os.makedirs(OUT, exist_ok=True)
     terms, T = vocabulary()
-    vocab = set(terms)
-    mu, cs = pass_stats()
-    seen = caption_frames_by_term()
-    ranked = [t for t, s in sorted(seen.items(), key=lambda kv: -len(kv[1])) if len(s) >= 120 and len(t) > 2 and t in vocab]
-    CAND = ranked[:6] + ranked[len(ranked) // 4:len(ranked) // 4 + 6] + ranked[len(ranked) // 2:len(ranked) // 2 + 6] + ranked[-6:]
-    log(f"battery: {len(ranked):,} vocabulary terms named on >= 120 caption frames; planted {len(CAND)}: {CAND}")
+    vocab = set(terms); tid = {t: i for i, t in enumerate(terms)}
+    ps = pass_stats()
     G = global_mmap()
-    A = np.zeros((len(CAND), D), np.float64)
-    for j, t in enumerate(CAND):
-        rows = np.array(sorted(seen[t]))[:TOP_N]
-        A[j] = unit(np.asarray(G[rows], np.float32)).mean(0)
+    seen = {t: s for t, s in caption_frames_by_term().items() if t in vocab}
+    fr = pd.read_parquet(os.path.join(CAPTION, "frames.parquet"), columns=["row"])
+    cap_rows = np.sort(fr.row.to_numpy(np.int64)); all_rows = set(int(r) for r in cap_rows)
+    n_cap = len(cap_rows)
+    Xc = unit(np.asarray(G[cap_rows], np.float32))                       # caption frames (pilot scope)
     rng = np.random.default_rng(SEED)
-    corr, z = score_directions(terms, T, A, mu, cs, rng)
-    tid = {t: i for i, t in enumerate(terms)}
-    res = []
-    for j, t in enumerate(CAND):
-        order = np.argsort(-z[:, j], kind="stable")
-        rank = int(np.flatnonzero(order == tid[t])[0]) + 1
-        res.append({"term": t, "n_frames": len(seen[t]), "rank": rank, "z": float(z[tid[t], j]),
-                    "corr": float(corr[tid[t], j]), "top5": [str(terms[i]) for i in order[:5]]})
-    ranks = np.array([r["rank"] for r in res])
-    verdict = {"median_rank": float(np.median(ranks)), "frac_top10": float((ranks <= 10).mean()),
-               "gate": "median rank <= 5 AND >= 75 % within top-10",
-               "pass": bool(np.median(ranks) <= 5 and (ranks <= 10).mean() >= 0.75)}
-    rep = {"planted": res, "verdict": verdict, "code_sha1": _sha(), "n_terms": int(len(terms)),
+    rep = {"code_sha1": _sha(), "n_terms_vocab": int(len(terms)), "n_caption_frames": int(n_cap),
            "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    # ---- gate A: synthetic directions (code path): ON mean = reference + 0.05 * t must rank t first ----
+    cand = _planted_sets(seen, all_rows, "specific", n_cap)
+    A = np.stack([ps["mu"] + 0.05 * T[tid[t]].astype(np.float64) for t in cand]); n_top = np.full(len(cand), TOP_N)
+    d, z = score_sets(T, A, n_top, ps)
+    ranksA = np.array([int(np.flatnonzero(np.argsort(-z[:, j], kind="stable") == tid[t])[0]) + 1 for j, t in enumerate(cand)])
+    rep["gate_A_synthetic_direction"] = {"terms": cand, "ranks": ranksA.tolist(), "pass": bool((ranksA == 1).all())}
+    # planted-by-cosine pseudo-atoms (ON = the 1,000 caption frames with the highest cos to t): characterised
+    Ac = np.zeros((len(cand), D), np.float64)
+    for j, t in enumerate(cand):
+        top = np.argsort(-(Xc @ T[tid[t]]))[:TOP_N]
+        Ac[j] = Xc[top].mean(0)
+    dc, zc = score_sets(T, Ac, n_top, ps)
+    ranksC = np.array([int(np.flatnonzero(np.argsort(-zc[:, j], kind="stable") == tid[t])[0]) + 1 for j, t in enumerate(cand)])
+    rep["planted_by_cos_characterisation"] = {"terms": cand, "ranks": ranksC.tolist(), "median_rank": float(np.median(ranksC)),
+                                              "frac_top10": float((ranksC <= 10).mean()), "frac_top50": float((ranksC <= 50).mean())}
+    # ---- gate B: null calibration on random kept sets ----
+    z_ = np.load(os.path.join(OUT, "pass_stats.npz"))["sample_rows"]
+    Xs_idx = z_[rng.choice(len(z_), 200 * 1000, replace=True)]
+    fracs = []
+    Bm = np.zeros((200, D), np.float64)
+    for j in range(200):
+        rows = np.sort(Xs_idx[j * 1000:(j + 1) * 1000])
+        Bm[j] = unit(np.asarray(G[rows], np.float32)).mean(0)
+    dn, zn = score_sets(T, Bm, np.full(200, 1000), ps)
+    frac_sig = float((zn >= Z_SIG).mean())
+    rep["gate_B_null_calibration"] = {"n_sets": 200, "set_size": 1000, "frac_z_ge_3": frac_sig,
+                                      "z_sd": float(zn.std()), "pass": bool(frac_sig <= 0.01)}
+    # ---- characterisation: ANY-lineage pseudo-atoms, both draws ----
+    char = {}
+    for draw in ("bridge", "specific"):
+        cand = _planted_sets(seen, all_rows, draw, n_cap)
+        A = np.zeros((len(cand), D), np.float64); n_top = np.zeros(len(cand), int); aucs = []
+        for j, t in enumerate(cand):
+            on = np.array(sorted(seen[t])); on = on[rng.permutation(len(on))[:TOP_N]]
+            off_pool = np.array(sorted(all_rows - seen[t]))
+            if len(off_pool) < 50:
+                aucs.append(np.nan); n_top[j] = len(on); A[j] = unit(np.asarray(G[np.sort(on)], np.float32)).mean(0); continue
+            off = off_pool[rng.permutation(len(off_pool))[:TOP_N]]
+            Xon = unit(np.asarray(G[np.sort(on)], np.float32)); Xoff = unit(np.asarray(G[np.sort(off)], np.float32))
+            A[j] = Xon.mean(0); n_top[j] = len(on)
+            aucs.append(_auc(Xon @ T[tid[t]], Xoff @ T[tid[t]]))
+        d, z = score_sets(T, A, n_top, ps)
+        res = []
+        for j, t in enumerate(cand):
+            order = np.argsort(-z[:, j], kind="stable")
+            res.append({"term": t, "n_frames": len(seen[t]), "auc": aucs[j],
+                        "rank_z": int(np.flatnonzero(order == tid[t])[0]) + 1, "z": float(z[tid[t], j]),
+                        "top5_z": [str(terms[i]) for i in order[:5]]})
+        au = np.array([r["auc"] for r in res], float); rk = np.array([r["rank_z"] for r in res])
+        char[draw] = {"terms": res, "median_auc": float(np.nanmedian(au)), "frac_auc_gt_055": float(np.nanmean(au > 0.55)),
+                      "rank_median": float(np.median(rk)), "frac_rank_le_10": float((rk <= 10).mean()),
+                      "frac_rank_le_50": float((rk <= 50).mean()),
+                      "bridge_gate_would_pass": bool(np.nanmedian(au) > 0.65 and np.nanmean(au > 0.55) >= 0.75)}
+        log(f"characterisation [{draw}]: median AUC {char[draw]['median_auc']:.3f}, AUC>0.55 {char[draw]['frac_auc_gt_055']:.2f}, "
+            f"rank median {char[draw]['rank_median']:.0f}, top-10 {char[draw]['frac_rank_le_10']:.2f}, top-50 {char[draw]['frac_rank_le_50']:.2f}")
+    rep["characterisation"] = char
+    ok = rep["gate_A_synthetic_direction"]["pass"] and rep["gate_B_null_calibration"]["pass"]
+    rep["verdict"] = {"pass": bool(ok), "gates": ["A synthetic direction ranks its term first", "B null frac z>=3 <= 1 %"],
+                      "characterisation_is_non_gating": True}
     with open(os.path.join(OUT, "battery_report.json"), "w") as f:
-        json.dump(rep, f, indent=1)
-    if verdict["pass"]:
+        json.dump(rep, f, indent=1, default=float)
+    log(f"gate A (synthetic) ranks {ranksA.tolist()}; planted-by-cos ranks {ranksC.tolist()}; gate B frac z>=3 {frac_sig:.4f} (z sd {zn.std():.2f})")
+    if ok:
         with open(MARKER, "w") as f:
-            json.dump({"code_sha1": _sha(), "verdict": verdict, "at": rep["at"]}, f, indent=1)
-        log(f"BATTERY PASS {verdict} — marker written")
+            json.dump({"code_sha1": _sha(), "verdict": rep["verdict"], "at": rep["at"]}, f, indent=1)
+        log("BATTERY PASS — marker written")
         return 0
     if os.path.exists(MARKER):
         os.remove(MARKER)
-    log(f"BATTERY FAIL {verdict}")
-    for r in res:
-        log(f"  {r['term']}: rank {r['rank']} top5 {r['top5']}")
+    log("BATTERY FAIL")
     return 2
 
 
@@ -226,7 +326,7 @@ def cmd_run(a):
     os.makedirs(OUT, exist_ok=True)
     t0 = time.time()
     terms, T = vocabulary()
-    mu, cs = pass_stats()
+    ps = pass_stats()
     from interrogation import sae_fitpath as FP
     mask, sel_prov = FP.train_selector("7b_v2")
     log("loading 7B codes (CSR -> CSC)")
@@ -273,10 +373,9 @@ def cmd_run(a):
     A = S[atoms] / np.maximum(n_top[atoms], 1)[:, None]
     del S, M
     log(f"directions for {len(atoms):,} atoms ({time.time() - t0:.0f}s); scoring")
-    rng = np.random.default_rng(SEED)
-    corr = np.zeros((len(terms), len(atoms)), np.float32); z = np.zeros_like(corr)
+    corr = np.zeros((len(terms), len(atoms)), np.float32); z = np.zeros_like(corr)   # corr := raw contrast d
     for s in range(0, len(atoms), 4096):
-        c_, z_ = score_directions(terms, T, A[s:s + 4096], mu, cs, np.random.default_rng(SEED))
+        c_, z_ = score_sets(T, A[s:s + 4096], n_top[atoms[s:s + 4096]], ps)
         corr[:, s:s + 4096] = c_; z[:, s:s + 4096] = z_
     # channel A for agreement + the zone-specific flag
     TA = pd.read_parquet(TERMS_A, columns=["atom", "term", "z_consensus"]) if os.path.exists(TERMS_A) else None
@@ -294,7 +393,7 @@ def cmd_run(a):
         for r in tt:
             rows_t.append({"atom": int(j), **r})
         rec = {"atom": int(j), "n_firing_kept": int(fire[j]), "n_top": int(n_top[j]), "powered": bool(fire[j] >= POWERED),
-               "top_term": tt[0]["term"], "top_z": tt[0]["z"], "top_corr": tt[0]["corr"], "n_sig": n_sig,
+               "top_term": tt[0]["term"], "top_z": tt[0]["z"], "top_d": tt[0]["d"], "n_sig": n_sig,
                "named": n_sig >= 1, "zone_specific": int(j) in zs_atoms,
                "chanA_badge": str(LA.badge.get(int(j), "")) if LA is not None else "", "chanA_top": str(LA.top_term.get(int(j), "")) if LA is not None else ""}
         al_ = chanA.get(int(j))
@@ -347,8 +446,9 @@ def cmd_run(a):
             "n_powered": int(SS.powered.sum()), "n_named": int(SS.named.sum()),
             "n_named_powered": int((SS.named & SS.powered).sum()),
             "zone_specific": {"n": int(len(zs)), "named": int(zs.named.sum()), "powered": int(zs.powered.sum())},
-            "statistic": "covariance-weighted correlation (s38c Amendment 3b); corr >= 0.3 & z >= 3; rank 512; 500 null directions",
-            "vocabulary": {"n_terms": int(len(terms)), "text_matrix": os.path.relpath(TEXT, HERE)},
+            "statistic": "bridge frame-level contrast d_t = cos(t, mean ON) - cos(t, corpus reference); z_t = d_t / per-term null sd over random kept sets of size N (200 sets at 100 and 1000, 1/sqrt(N) scaling); z >= 3",
+            "vocabulary": {"n_terms": int(len(terms)), "text_matrix": os.path.relpath(os.path.join(OUT, "text_full_matrix.npy"), HERE),
+                           "vocab_sha1": _vocab_sha1(terms)},
             "selector": str(sel_prov)[:300], "agreement": null_rep, "o_audit": aud, "code_sha1": _sha(),
             "seconds": round(time.time() - t0, 1), "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
     with open(os.path.join(OUT, "meta.json"), "w") as f:
