@@ -26,6 +26,14 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-06 02:30 spatial leg — Aargau, REVERSAL of the 00:15 reading: the throttle CAUSES the 1 GiB cuts.** Every throttled
+  stream on both addresses died at 1.008–1.011 GiB (local Schupfart ×5; Euler Bergdietikon after the fetcher sync), as did the six-way
+  Euler runs sharing one pipe; unthrottled single streams run to ~9.5 GB / ~20 min. A client reading slower than the server produces
+  fills a ~1 GiB proxy buffer and the upstream is dropped. Throttle removed on both sides (`AG_MAX_RATE` default 0); the throttled Euler
+  large-set array 12977121 CANCELLED; the small-set array continues unthrottled with deferral. The large set stays open: the local driver
+  (resume 02:40) runs it unthrottled one at a time with 15 min × attempt retry spacing as the controlled test of the ~9.5 GB / 20 min
+  limit (Aarau's 11.8 GB / 41 min stream on 09-05 21:04 says it is not absolute — possibly a cached archive served without the
+  on-the-fly job limit); next lever if it holds: prime the archive, wait, then fetch.
 - **2026-09-06 00:15 spatial leg — Aargau: the local address is PENALISED.** After Aarau's five cuts and Schupfart's rapid retries every
   stream to this machine is cut at exactly 1 GiB and delivered at ~1.3 MB/s, while Euler's address still gets 9.5 GB at 6–8 MB/s: the
   allowance behaves like a token bucket that shrinks after repeated cuts. `ag-local` PAUSED (resume timer 02:40, `ag-local-resume`), rate

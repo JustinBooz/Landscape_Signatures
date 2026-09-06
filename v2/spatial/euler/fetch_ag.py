@@ -66,7 +66,11 @@ MAX_BYTES = int(os.environ.get("AG_MAX_BYTES", "9200000000" if os.environ.get("h
 # ~1 GB each (sharing one IP), and a 4.7 MB/s stream ran 42 min past 11.8 GB untouched. Archives above
 # THROTTLE_ABOVE are therefore streamed at <= MAX_RATE (default 4 MB/s ~ half the quota per window).
 THROTTLE_ABOVE = int(os.environ.get("AG_THROTTLE_ABOVE", "8000000000"))
-MAX_RATE = float(os.environ.get("AG_MAX_RATE", "4000000"))          # bytes / s
+# 2026-09-06 02:30 REVERSAL: throttling is what CAUSES the 1 GiB cuts — every throttled stream on BOTH addresses
+# (local Schupfart x5, Euler Bergdietikon after the sync) died at 1.008-1.011 GiB, and the six-way Euler runs that
+# shared one pipe at ~1.3 MB/s each did the same; unthrottled streams run to ~9.5 GB / ~20 min. Reading slower than
+# the server produces fills a ~1 GiB proxy buffer and the upstream is dropped. Default = NO throttle (0).
+MAX_RATE = float(os.environ.get("AG_MAX_RATE", "0"))                # bytes / s; 0 = unthrottled
 RETRY_SLEEP_LARGE = int(os.environ.get("AG_RETRY_SLEEP_LARGE", "900"))   # s x attempt, archives > THROTTLE_ABOVE
 
 
