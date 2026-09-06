@@ -98,6 +98,11 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
   inflate the geographic family ~40× and push true pairs onto the GPD extrapolation (battery: 1.5 % of inside-blocks recovered); the
   1-km lattice level is reported as Getis–Ord Gi* hot spots of the residual field (5×5-cell window, BH q 0.01 per atom over cells,
   brief D §2), Moran's I and Gini per atom. The class family = joint zones + cantons + biogeoregions + altitude bands, one BH family.
+  Amendment 2026-09-06 15:27 (BEFORE the ViT-L arm's first real-data language use): channel A (ea05) is scoped to atoms with ≥ 1
+  positive geographic member, ranked by max z and capped at 8,000 per arm (`terms_scope.json`) — with every region atom caption-
+  eligible the unrestricted step would run ~20 h; the 7B arm (5,653 eligible, all tested) is unaffected. The ViT-L arm's cell fields
+  are accumulated UNTRUNCATED by `s39c_region_fields_stream.py` (identity-tested against `ea_common.cell_fields`); the s39b top-64
+  frame pooling serves only the motif step.
 
 ## 6. Clustering
 

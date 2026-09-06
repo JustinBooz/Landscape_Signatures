@@ -26,6 +26,10 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-06 15:27 s39 ViT-L arm: fields DONE (all 32,768 region atoms powered, 0 dead; within-cell R² median 0.0007; 81 min at 6
+  threads); battery re-run PASS 8/8 (marker re-pinned after the hardening edits); membership running.** Amendment recorded: channel A
+  scoped to geographic member atoms (cap 8,000). The two dead-ends of the day are recorded: top-64 frame pooling starves 26,520 atoms
+  (fields now streamed untruncated); a silent child death at 13:51 with no memory event → BLAS thread cap 6 (host prior).
 - **2026-09-06 13:35 s39 ViT-L arm RELAUNCHED with untruncated fields.** The frame-level top-64 pooling (s39b) left 26,520 of 32,768
   region atoms without any frame (all are live at the region level) — unit stopped at 13:24 before it computed fields on that. New
   `s39c_region_fields_stream.py` accumulates the 1-km cell fields for ALL atoms by streaming the shard codes once (per-frame max over
