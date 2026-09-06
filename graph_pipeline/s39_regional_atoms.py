@@ -791,8 +791,9 @@ def step_report(variant, reg, out, force=False):
     tt = {}
     if terms is not None and len(terms):
         tcol = "term" if "term" in terms.columns else terms.columns[1]
+        zcol = "z_consensus" if "z_consensus" in terms.columns else terms.columns[-1]
         for a, g in terms.groupby("atom" if "atom" in terms.columns else "element"):
-            tt[a] = ", ".join(map(str, g.sort_values(g.columns[-1], ascending=False)[tcol].head(5).tolist()))
+            tt[a] = ", ".join(map(str, g.sort_values(zcol, ascending=False)[tcol].head(5).tolist()))
     for L, g in m48.groupby("class_label"):
         g = g.sort_values("indval_g", ascending=False).head(8)
         items = [f"a{int(r.atom)} (IndVal {r.indval_g:.2f} [{r.indval_lo:.2f},{r.indval_hi:.2f}], A {r.A_g:.2f}, "

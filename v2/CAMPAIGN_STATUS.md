@@ -26,6 +26,15 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-06 04:21 s39 REGIONAL ATOMS DONE (rc 0; RESULTS §3f final).** Terms: 5,653 atoms tested, 3,115 term-associated; **the 414
+  zone-specific atoms are unnamed structure** — median 4 firing caption frames (40 reach the 30-frame floor, 13 term-associated), because
+  the caption sample is stratified over 193 zones. Naming routes for them: the ViT-L region-atom arm (DINO.txt channel, valid there) when
+  the s36 codes land; exemplar montages of their top-firing frames for visual reading (no names); a targeted caption pass over their
+  firing frames would need a user ruling (2026-08-25 "no new caption campaign" was for axis labels).
+- **2026-09-06 04:10 spatial leg — Aargau limit measured exactly: a stream is cut at 1,201 s** (Schmiedrued attempt 1: 9.43 GB); the
+  second request 15 min later completed within the window (Schupfart 9.56 GB, Schmiedrued 9.58 GB at ~10 MB/s). Municipalities above
+  ~12 GB need the "second request is served from the finished archive" behaviour (Aarau's 41-min stream) to hold — the driver's
+  15-min retry spacing tests it on the next larger ones (Zeiningen 12.9 GB onward). Local pass 1: 2 of 45 done.
 - **2026-09-06 02:30 spatial leg — Aargau, REVERSAL of the 00:15 reading: the throttle CAUSES the 1 GiB cuts.** Every throttled
   stream on both addresses died at 1.008–1.011 GiB (local Schupfart ×5; Euler Bergdietikon after the fetcher sync), as did the six-way
   Euler runs sharing one pipe; unthrottled single streams run to ~9.5 GB / ~20 min. A client reading slower than the server produces
