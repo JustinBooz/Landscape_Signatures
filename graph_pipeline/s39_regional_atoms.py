@@ -774,7 +774,7 @@ def step_motifs(variant, reg, out, force=False):
 TERMS_MAX_ATOMS = 8000      # channel A budget (~3.4 s per atom): geographic members first, by max |z|
 
 
-def step_terms(variant, reg, out, force=False, n_perm=None, limit=None, max_atoms=TERMS_MAX_ATOMS):
+def step_terms(variant, reg, out, force=False, n_perm=None, limit=None, max_atoms=TERMS_MAX_ATOMS, extra_store=None):
     """Channel A (ea05 verbatim) for the atoms that are geographic MEMBERS somewhere (ruling step 4: term
     labels for enriched atoms) — the ViT-L region dictionary makes every atom caption-eligible, so the family
     is restricted to positive members ranked by max z and capped at `max_atoms`; the other atoms' caption
@@ -787,8 +787,30 @@ def step_terms(variant, reg, out, force=False, n_perm=None, limit=None, max_atom
     codes = sparse.load_npz(os.path.join(out, "fields", "caption_codes.npz")).tocsc()
     uids = np.load(os.path.join(out, "fields", "caption_uids.npy"), allow_pickle=True).astype(str)
     cache = pd.read_parquet(os.path.join(REPO, "v2_data", "caption_campaign", "caption_terms_cache.parquet"))
-    fr = pd.read_parquet(os.path.join(REPO, "v2_data", "caption_campaign", "frames.parquet")).set_index("image_uid").reindex(uids)
+    fr_all = pd.read_parquet(os.path.join(REPO, "v2_data", "caption_campaign", "frames.parquet"))
     L = reg["families"]["language"]
+    scope_extra = None
+    if extra_store:                                   # opt-in union with a targeted caption store (pipeline contract 2026-09-06)
+        marker = os.path.join(extra_store, "TARGETED_CAPTIONS_DONE.marker")
+        if not os.path.exists(marker):
+            raise SystemExit(f"[s39] REFUSED: {marker} missing — the targeted caption store is not complete")
+        fr_x = pd.read_parquet(os.path.join(extra_store, "frames.parquet"))
+        cache_x = pd.read_parquet(os.path.join(extra_store, "caption_terms_cache.parquet"))
+        fr_x = fr_x[~fr_x.image_uid.astype(str).isin(set(uids))]          # never double-count a main-campaign frame
+        fu = pd.read_parquet(os.path.join(out, "units", "frame_units.parquet"), columns=["row"])
+        rows = fu.row.to_numpy()
+        pos = np.searchsorted(rows, fr_x.row.to_numpy()); pos = np.clip(pos, 0, len(rows) - 1)
+        hit = rows[pos] == fr_x.row.to_numpy()
+        fr_x = fr_x[hit]; pos = pos[hit]
+        sel = sparse.load_npz(os.path.join(out, "fields", "codes_selector.npz")).tocsr()
+        codes = sparse.vstack([codes.tocsr(), sel[pos]]).tocsc(); del sel
+        uids = np.concatenate([uids, fr_x.image_uid.astype(str).to_numpy()])
+        cache_x = cache_x[cache_x.image_uid.astype(str).isin(set(fr_x.image_uid.astype(str)))]
+        cache = pd.concat([cache, cache_x], ignore_index=True)
+        fr_all = pd.concat([fr_all, fr_x[[c for c in fr_all.columns if c in fr_x.columns]]], ignore_index=True)
+        scope_extra = {"store": extra_store, "n_extra_frames": int(len(fr_x)), "n_extra_caption_rows": int(len(cache_x))}
+        log(STEP, f"terms: targeted store joined — {len(fr_x):,} extra frames ({os.path.basename(extra_store)})")
+    fr = fr_all.drop_duplicates("image_uid").set_index("image_uid").reindex(uids)
     strata_cols = [fr[c].astype(str).to_numpy() for c in L["match_strata"]]
     mem = pd.read_parquet(os.path.join(out, "membership.parquet"), columns=["atom", "member", "log2_lift", "z"])
     pos = mem[mem.member & (mem.log2_lift >= 0.5)]
@@ -799,7 +821,8 @@ def step_terms(variant, reg, out, force=False, n_perm=None, limit=None, max_atom
     codes_m = (codes @ D).tocsc()
     with open(os.path.join(out, "terms_scope.json"), "w") as f:
         json.dump({"rule": "atoms with >= 1 positive geographic member, ranked by max z, capped", "max_atoms": int(max_atoms),
-                   "n_member_atoms": int(len(rank)), "n_tested_scope": int(len(chosen)),
+                   "n_member_atoms": int(len(rank)), "n_tested_scope": int(len(chosen)), "n_caption_frames": int(codes.shape[0]),
+                   "extra_store": scope_extra,
                    "n_caption_eligible_before": int((np.diff(codes.indptr) >= int(L["min_positives"])).sum())}, f, indent=1)
     log(STEP, f"terms scope: {len(chosen):,} member atoms of {len(rank):,} (cap {max_atoms:,})")
     return EA05.run(variant, reg, force=force, adir=out, inputs=(codes_m, uids, cache, strata_cols), n_perm=n_perm,
@@ -1098,6 +1121,8 @@ def main():
     ap.add_argument("--out-dir", default=None, help="output directory overriding outputs_<variant>/regional_atoms")
     ap.add_argument("--element-prefix", default=None, help="element id prefix for --codes runs (e.g. vitl_region)")
     ap.add_argument("--terms-max-atoms", type=int, default=TERMS_MAX_ATOMS)
+    ap.add_argument("--extra-caption-store", default=None,
+                    help="opt-in: a targeted caption store (frames.parquet + caption_terms_cache.parquet + TARGETED_CAPTIONS_DONE.marker) unioned with the main campaign for the terms step")
     a = ap.parse_args()
     if a.step == "battery":
         return run_battery(n_perm=a.n_perm or 200, lang_perm=a.n_perm_lang or 60, keep=a.keep)
@@ -1114,7 +1139,7 @@ def main():
              "membership": lambda: step_membership(a.variant, reg, out, a.force, a.n_perm),
              "classify": lambda: step_classify(a.variant, reg, out, a.force),
              "motifs": lambda: step_motifs(a.variant, reg, out, a.force),
-             "terms": lambda: step_terms(a.variant, reg, out, a.force, a.n_perm_lang, a.limit, a.terms_max_atoms),
+             "terms": lambda: step_terms(a.variant, reg, out, a.force, a.n_perm_lang, a.limit, a.terms_max_atoms, a.extra_caption_store),
              "report": lambda: step_report(a.variant, reg, out, a.force)}
     order = ["units", "fields", "membership", "classify", "motifs", "terms", "report"]
     todo = order if a.step == "all" else [a.step]
