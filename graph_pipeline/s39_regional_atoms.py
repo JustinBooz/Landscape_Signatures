@@ -294,6 +294,18 @@ def step_fields(variant, reg, out, force=False, codes_path=None, element_prefix=
     fs_p = os.path.join(idir, f"{stem}_feature_stats.parquet")
     fs = pd.read_parquet(fs_p) if (os.path.exists(fs_p) and codes_path is None) else None
     el = elements_table(codes, element_prefix or variant, reg, fs)
+    if codes_path is not None:                      # ViT-L region arm: join the region-SAE atom badges (seed stability first)
+        ap_ = os.path.join(_HERE, "outputs_v2_vitl", "region_sae", "lattice8_vitl_m32768_k64_s0", "atoms.parquet")
+        if os.path.exists(ap_):
+            ra = pd.read_parquet(ap_)
+            key = "atom" if "atom" in ra.columns else ra.columns[0]
+            ra = ra.set_index(key)
+            for c in [c for c in ra.columns if c in ("seed_stable", "layout", "nuisance_suspect", "nuisance_best_cov", "nuisance_best_corr", "position_badge")]:
+                el[f"region_{c}" if c.startswith("nuisance") else c] = ra[c].reindex(el.atom.to_numpy()).to_numpy()
+            if "seed_stable" in el.columns:
+                el["seed_stability_unverified"] = False
+                log(STEP, f"region atom badges joined: seed_stable {int(pd.Series(el.seed_stable).fillna(False).astype(bool).sum()):,} of {len(el):,} "
+                          f"(PROVISIONAL: the region SAE ran 2 epochs; a refit awaits the user's ruling)")
     el.to_parquet(os.path.join(out, "elements.parquet"), index=False)
     log(STEP, f"elements: {int(el.powered.sum()):,} powered of {len(el):,} ({int(el.dead.sum()):,} dead)")
     # caption-frame codes for channel A (the identity-screened caption sample, selector rows only)
