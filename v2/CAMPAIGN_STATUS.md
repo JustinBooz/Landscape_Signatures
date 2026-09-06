@@ -26,6 +26,10 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-06 22:20 s39 ViT-L arm — resumed after the reboot (user: "resume everything"), then rc=139 (segfault) at 22:13 in the
+  provisional terms step at 6 BLAS threads beside the screener, the caption extraction and the s35 cross-check's projection pass;
+  relaunched with 1 BLAS thread (driver 204edcf), held by the 40 G gate until RAM frees. Still provisional: stopped and re-run once
+  on the `_e20` codes if they land first.**
 - **2026-09-06 22:15 spatial leg — Euler Aargau small-set array 12966433 COMPLETE: 119 municipalities fetched (LAZ km tiles with
   provenance), 72 deferred (> 9.2 GB → the Geodatenshop order), 5 to sweep (2 unattempted incl. Baden, 1 retry, 2 name-variant 404s) —
   sweep array 13093830 (`ag_sweep.sbatch`, `out/ag_sweep_list.txt`). Locally 9 of the 9.5–11 GB tier. Scratch purge clock: the
