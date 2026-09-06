@@ -1,6 +1,6 @@
 # Swiss Landscape Signatures — what we are doing, and what we are working towards
 
-*One page. Plain language. Current as of 2026-09-06 04:30. Detail lives in the five documents linked at the end.*
+*One page. Plain language. Current as of 2026-09-06 16:20. Detail lives in the five documents linked at the end.*
 
 ## The question
 
@@ -129,8 +129,8 @@ must pass first. Nothing below is a finding until it lands.
 **Phase 1 — locate structure inside frames (2026-09-05 → 09-10)** · gate: patch stream certified
 1. Region axes (s35, registered) on the 8×8 stream — **derived 09-05**: 84 (raw) / 80 (centered) orderable axes at 4×4, 128 / 127
    at 8×8 (the instrument's ceiling); the frame-level axes are contained in them (R² 0.75 forward, 0.41 reverse); cross-check
-   done; region SAEs started 20:35 on 09-05 (a 10-hour stall — an out-of-memory kill that left no log line — cost the day; a
-   watchdog now catches that), then corpus scores (int8, 0.8 bar, split across DISK_2 / DISK_1) and region terms ≈ 09-06/07.
+   done; region SAEs done 09-06 11:35 (after a 10-hour stall on 09-05 — an out-of-memory kill that left no log line; a watchdog
+   now catches that); corpus scores written 16:14 (int8, 0.8 bar, 422 GB split across DISK_2 / DISK_1); region terms running.
    The three "memory flips" the run caught were traced to a CUDA-process-only write pattern; a 32 GB userland RAM test was clean.
 2. Patch-level sparse autoencoders (needs the token path in `sae.py`; open Layer-B decision: raw-streaming
    refit vs projected reference) → region atoms with certified region↔term scoring (DINO.txt, 64 regions).
