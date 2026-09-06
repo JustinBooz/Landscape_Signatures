@@ -359,8 +359,13 @@ def split_rows(fr, cells, frac=0.05, seed=SEED):
     return rows(~is_ev), rows(is_ev)
 
 
+TAG = os.environ.get("S36_TAG", "")        # Amendment 3 (2026-09-06): "e20" = 20-epoch refit of the 8x8 configs
+
+
 def cfg_name(lat, view, m, k, seed):
-    return f"lattice{lat}_{view}_m{m}_k{k}_s{seed}"
+    """Config directory name; the fit-budget tag applies to the 8x8 ViT-L configs only (the 4x4
+    Layer-A check arm keeps its registered 2-epoch fits)."""
+    return f"lattice{lat}_{view}_m{m}_k{k}_s{seed}" + (f"_{TAG}" if TAG and lat == 8 else "")
 
 
 def view_path(lat, view):

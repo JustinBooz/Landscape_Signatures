@@ -116,3 +116,7 @@ significance routes are untouched (`s36_region_sae.no_ot_arm`).
 "Region atoms are entries of a sparse dictionary of chosen size over region tokens; each is a
 candidate element, numbered, badged, tiered. Names are measured terms, attached downstream."
 Never "the SAE discovered N elements".
+
+### Amendment 3 — fit budget (2026-09-06 17:40, user ruling "Refit 20 epochs and re-score", DECISIONS 2026-09-06)
+
+The registered grid was fitted at the streaming trainer's default budget (2 epochs, 2,916 steps, batch 8,192); atom-level seed reproducibility came out ~14× below the CLS SAEs fitted at 45k–181k steps (RESULTS §8b). The primary 8×8 config (32768 / 64) is refitted at **20 epochs (~29k steps)** for seeds 0, 1, 2 (config directories tagged `_e20`, `S36_TAG=e20`), the corpus codes are re-scored from the tagged seed-0 fit (replacing the 2-epoch codes on DISK_1, which are deleted before the re-score for space), and panel / link / the term scoring (reg. 3) and the ViT-L regional test (s39) re-run on the new codes. The 4×4 Layer-A check arm keeps its 2-epoch fits (its purpose is the cross-backbone check, not the atom inventory). The 2-epoch 8×8 numbers are voided once the 20-epoch results replace them; the comparison (FVU, dead fraction, seed-cos and co-firing stability at 2 vs 20 epochs) is reported once as a fit-budget sensitivity.

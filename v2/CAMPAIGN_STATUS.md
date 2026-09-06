@@ -32,6 +32,8 @@ Dated state, one line each:
   top 150 → 54,997). Driver `_run_targeted_captions.sh` (select → extract → identity gate → molmo2 / qwen35 / gemma4 lanes on vLLM
   0.27.1 → terms cache) into its own store `v2_data/caption_campaign/targeted/regional_atoms/`; 26B excluded (needs both cards).
   Cost at 88.6k: molmo2 ≈ 18 h, qwen35 ≈ 45 h, gemma4 ≈ 49 h (5090 only). **Waits for the user's launch go + free cards.**
+  Consumer ready 18:40 (Euler session, defb7e5): `s39_regional_atoms.py terms --extra-caption-store <dir>` (opt-in, marker-gated,
+  main-set dedup, selector rows only; ea05 untouched; scope in `terms_scope.json`); runs on the 7B arm when the pass completes.
 - **2026-09-06 18:00 spatial leg — Aargau probe answered by the canton's manual (no API request spent):** the Geodatenshop manual
   (Juli 2024) states the direct download offers only the predefined perimeters *Kanton und/oder Gemeinde*; custom extents are ordered
   in the shop (coordinates / administrative boundaries / drawn polygon) and deliveries > 15 GB go by post on a customer-supplied
