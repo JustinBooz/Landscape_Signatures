@@ -27,6 +27,10 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-07 00:20 s39 — DINO.txt reading folded (s42 atom pass, pipeline lane; RESULTS §3f/§4b):** `regional_atoms_annex.md` +
+  `zone_specific_atoms_annotated.parquet` (417 atom × zone rows over all 414 zone-specific atoms: statistics, capture badge, channel A
+  where associated (4), DINO.txt top-5 as an annotation, never a name) and the montage index per sheet (`s39e_regional_atom_annex.py`,
+  0d58cd9). The reading also screens capture atoms (a4439 reads *dashboard camera · dash cam*). Refreshed after the targeted captions.
 - **2026-09-07 00:08 DINO.txt ATOM PASS DONE (s42):** battery PASS on the fingerprinted matrices (planted-term rank median 14, 79 %
   top-100; AUC 0.77 = the bridge's; null calibrated) → run 4 min: 32,758 atoms read, **all 414 zone-specific atoms carry a DINO.txt
   top-5** (motorboat/sailboat · heavy snowfall · eiger/jungfrau glacier · lake como · railways · power lines · fog · camper van · cyclists);
