@@ -26,6 +26,12 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-06 11:36 s36 REGION SAEs DONE (rc=0; int16/fp16 codes ≈ 266 GiB on DISK_1, 442 GB left there):** the post-score tail now
+  launches the two axis-score invocations (8×8 int8 @0.8 → DISK_2, 361 GB free; 4×4 → DISK_1), then s37 region terms (channel B
+  provisional unless the naming fix is approved). The ViT-L arm of the regional-atom test (s39 on the region codes) can run after the
+  scores. **User decision pending (spatial lane, 08:15): Aargau — 36 large municipalities (≈ 740 GB, the urban centres: Aarau, Baden,
+  Brugg, Zurzach, Rheinfelden …) are not fetchable through the AGIS API's 1,201-s stream cap; options (a) one careful sub-municipal
+  tile probe, (b) a data request to AGIS, (c) accept partial coverage.**
 - **2026-09-06 08:15 spatial leg — Aargau large set: BLOCKED on the API's 1,201-s stream cap (needs a decision).** The cap is absolute:
   a second request 15 min after a cut is cut again at 1,201 s (Gebenstorf 10.7 GB: 10.23 GB on attempt 2), so the "finished archive"
   hypothesis is dead; first attempts are additionally cut at ~1.09 GiB about half the time (Euler too, unthrottled). At the server's
