@@ -27,10 +27,8 @@ sys.path.insert(0, os.path.join(R, "graph_pipeline"))
 
 
 def vocab_sha1(terms):
-    h = hashlib.sha1()
-    for t in terms:
-        h.update(str(t).encode("utf-8")); h.update(b"\n")
-    return h.hexdigest()
+    # recipe shared with s37 (patch session, 2026-09-06): sha1 of "\n".join(terms), utf-8, no trailing newline
+    return hashlib.sha1("\n".join(str(t) for t in terms).encode("utf-8")).hexdigest()
 
 
 def main():
