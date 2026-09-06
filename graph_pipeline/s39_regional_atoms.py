@@ -120,6 +120,15 @@ def out_dir(variant):
     return os.path.join(iio.out_dir(variant), OUT_NAME)
 
 
+def load_codes_any(path):
+    """scipy CSR from either a scipy save_npz file or the compact s36/s39b format (int16 indices, fp16 data)."""
+    z = np.load(path)
+    if "format" in z.files:
+        return sparse.load_npz(path).tocsr()
+    return sparse.csr_matrix((z["data"].astype(np.float32), z["indices"].astype(np.int32), z["indptr"].astype(np.int64)),
+                             shape=tuple(int(x) for x in z["shape"]))
+
+
 def registration(reg=None):
     """The atlas YAML supplies the machinery constants; the design note is the instrument."""
     reg = reg or load_registration()
@@ -253,7 +262,7 @@ def run_fields(codes, cid, X, names, out, reg, cells_expected):
     return meta
 
 
-def step_fields(variant, reg, out, force=False):
+def step_fields(variant, reg, out, force=False, codes_path=None, element_prefix=None):
     from interrogation import io as iio
     from interrogation import sae_fitpath as FP
     from element_atlas import ea02_fields as EA02
@@ -274,7 +283,7 @@ def step_fields(variant, reg, out, force=False):
         codes = sparse.load_npz(sel_p).tocsr()
         log(STEP, f"codes (selector rows) reloaded {codes.shape} nnz {codes.nnz:,}")
     else:
-        full = sparse.load_npz(os.path.join(idir, f"{stem}_codes.npz")).tocsr()
+        full = load_codes_any(codes_path or os.path.join(idir, f"{stem}_codes.npz"))
         if full.shape[0] != mask.shape[0]:
             raise SystemExit(f"[s39] codes rows {full.shape[0]} != manifest {mask.shape[0]}")
         log(STEP, f"codes loaded {full.shape} nnz {full.nnz:,} ({time.time()-t0:.0f}s)")
@@ -283,8 +292,8 @@ def step_fields(variant, reg, out, force=False):
         sparse.save_npz(sel_p, codes, compressed=False)
         log(STEP, f"codes subset {codes.shape} nnz {codes.nnz:,} -> {sel_p} ({time.time()-t0:.0f}s)")
     fs_p = os.path.join(idir, f"{stem}_feature_stats.parquet")
-    fs = pd.read_parquet(fs_p) if os.path.exists(fs_p) else None
-    el = elements_table(codes, variant, reg, fs)
+    fs = pd.read_parquet(fs_p) if (os.path.exists(fs_p) and codes_path is None) else None
+    el = elements_table(codes, element_prefix or variant, reg, fs)
     el.to_parquet(os.path.join(out, "elements.parquet"), index=False)
     log(STEP, f"elements: {int(el.powered.sum()):,} powered of {len(el):,} ({int(el.dead.sum()):,} dead)")
     # caption-frame codes for channel A (the identity-screened caption sample, selector rows only)
@@ -1047,15 +1056,22 @@ def main():
     ap.add_argument("--n-perm-lang", type=int, default=None)
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--keep", action="store_true")
+    ap.add_argument("--codes", default=None, help="codes npz overriding the registered 7B dictionary (e.g. the pooled ViT-L region codes)")
+    ap.add_argument("--out-dir", default=None, help="output directory overriding outputs_<variant>/regional_atoms")
+    ap.add_argument("--element-prefix", default=None, help="element id prefix for --codes runs (e.g. vitl_region)")
     a = ap.parse_args()
     if a.step == "battery":
         return run_battery(n_perm=a.n_perm or 200, lang_perm=a.n_perm_lang or 60, keep=a.keep)
     reg = load_registration()
-    out = out_dir(a.variant); os.makedirs(out, exist_ok=True)
+    out = a.out_dir or out_dir(a.variant); os.makedirs(out, exist_ok=True)
+    regj = registration(reg)
+    if a.codes:
+        regj["codes_override"] = {"path": a.codes, "element_prefix": a.element_prefix,
+                                  "note": "ViT-L region-SAE codes pooled to frame level (s39b); manifest/selector/units of the anchor variant"}
     with open(os.path.join(out, "registration.json"), "w") as f:
-        json.dump(registration(reg), f, indent=1, default=str)
+        json.dump(regj, f, indent=1, default=str)
     steps = {"units": lambda: step_units(a.variant, reg, out, a.force),
-             "fields": lambda: step_fields(a.variant, reg, out, a.force),
+             "fields": lambda: step_fields(a.variant, reg, out, a.force, a.codes, a.element_prefix),
              "membership": lambda: step_membership(a.variant, reg, out, a.force, a.n_perm),
              "classify": lambda: step_classify(a.variant, reg, out, a.force),
              "motifs": lambda: step_motifs(a.variant, reg, out, a.force),

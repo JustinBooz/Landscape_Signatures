@@ -26,6 +26,12 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-06 11:40 s39 ViT-L ARM LAUNCHED (unit `s39-vitl`, gate 40 G, CPU)** — REGION_SAE_DONE landed 11:35 (config
+  lattice8_vitl_m32768_k64_s0, FVU 0.159, corpus codes complete: 2,028 shards / 265 GB on DISK_1). `s39b_region_codes_pool.py` pools each
+  frame's 64 region rows to one frame code (max per atom, top 64 atoms, region count kept; per-shard identity check; read-only on the
+  patch lane's codes) → `s39_regional_atoms.py --codes --out-dir --element-prefix vitl_region` runs the certified chain on the 7B anchor's
+  selector/units. Outputs `outputs_v2_vitl/regional_atoms/`; log `v2_data/logs/s39_vitl.log`; ~2 h pooling + ~1.5 h chain + ~5 h terms.
+  Channel B naming of region atoms (registration 3, s37) is the patch lane's step and is joined when it lands.
 - **2026-09-06 11:45 ViT-L ARM OF THE REGIONAL-ATOM TEST LAUNCHED (Euler session, per the 21:45 spec + 22:30 permission):** `s39-vitl` (40 G,
   CPU): step 1 pools the s36 region codes per frame (max over 64 regions per atom, top-64 atoms + region count; positional CSR, ~1.06 B nnz;
   read-only on DISK_1; per-shard identity check, checkpointed), step 2 = the s39 chain with `--element-prefix vitl_region` (7B anchor
