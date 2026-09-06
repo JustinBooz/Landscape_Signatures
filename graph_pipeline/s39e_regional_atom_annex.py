@@ -16,9 +16,9 @@ def main():
     mem = pd.read_parquet(os.path.join(OUT, "membership.parquet"))
     cap = pd.read_parquet(os.path.join(OUT, "zone_specific_capture_check.parquet"))
     zs = per[(per.layer == "zone_k48") & (per.geo_class == "zone-specific")][["atom", "top_class_by_indval"]]
-    m = mem[(mem.layer == "zone_k48") & mem.member & (mem.log2_lift >= 0.5)].merge(zs, on="atom")
-    m = m[m.class_label == m.top_class_by_indval]
-    m = m.merge(cap[["atom", "badge", "top_seq_share", "n_days"]], on="atom", how="left")
+    m = mem[(mem.layer == "zone_k48") & mem.member & (mem.log2_lift >= 0.5)].merge(zs, on="atom")   # every positive member zone
+    m["is_top_indval_zone"] = m.class_label == m.top_class_by_indval
+    m = m.merge(cap[["atom", "badge", "top_seq_share", "n_days"]], on="atom", how="left")             # badge computed in the top-IndVal zone
     # channel A (ea05 consensus) if present
     tp = os.path.join(OUT, "terms.parquet"); lang_p = os.path.join(OUT, "language.parquet")
     chanA = {}
@@ -35,7 +35,7 @@ def main():
     m["dinotxt_top5"] = m.atom.map(dt).fillna("")
     m = m.merge(su[["atom", "top_z", "beats_null", "spearman"]].rename(columns={"top_z": "dinotxt_top_z", "beats_null": "dinotxt_beats_chanA_null", "spearman": "dinotxt_chanA_spearman"}), on="atom", how="left")
     m = m.sort_values(["class_label", "indval_g"], ascending=[True, False])
-    cols = ["atom", "class_label", "n_cells", "indval_g", "indval_lo", "indval_hi", "A_g", "log2_lift", "z", "q", "badge", "top_seq_share", "n_days",
+    cols = ["atom", "class_label", "is_top_indval_zone", "n_cells", "indval_g", "indval_lo", "indval_hi", "A_g", "log2_lift", "z", "q", "badge", "top_seq_share", "n_days",
             "channel_A_top5", "dinotxt_top5", "dinotxt_top_z", "dinotxt_beats_chanA_null", "dinotxt_chanA_spearman"]
     m[cols].to_parquet(os.path.join(OUT, "zone_specific_atoms_annotated.parquet"), index=False)
     lines = ["# s39 regional atoms — annotation annex for the zone-specific 7B atoms", "",
@@ -45,7 +45,7 @@ def main():
     for z, g in m.groupby("class_label", sort=True):
         lines.append(f"## zone {int(z)} ({int(g.n_cells.iloc[0])} cells) — {len(g)} zone-specific atoms")
         for r in g.itertuples():
-            lines.append(f"- a{int(r.atom)} · IndVal {r.indval_g:.2f} [{r.indval_lo:.2f},{r.indval_hi:.2f}] · A {r.A_g:.2f} · lift {r.log2_lift:.2f} · z {r.z:.1f} · "
+            lines.append(f"- a{int(r.atom)}{'' if r.is_top_indval_zone else ' (secondary zone)'} · IndVal {r.indval_g:.2f} [{r.indval_lo:.2f},{r.indval_hi:.2f}] · A {r.A_g:.2f} · lift {r.log2_lift:.2f} · z {r.z:.1f} · "
                          f"capture {r.badge} ({r.top_seq_share:.2f}, {int(r.n_days) if pd.notna(r.n_days) else '?'} d)"
                          + (f" · channel A: {r.channel_A_top5}" if r.channel_A_top5 else "")
                          + (f" · DINO.txt: {r.dinotxt_top5}" if r.dinotxt_top5 else ""))
@@ -63,7 +63,7 @@ def main():
         if not any("DINO.txt reading" in l for l in out):
             out.insert(4, "DINO.txt reading per sheet (s42 atom pass, top-5 by z over the measured vocabulary): an annotation, not a name.")
         open(ip, "w").write("\n".join(out) + "\n")
-    print(f"annex: {len(m)} rows, {int((m.channel_A_top5 != '').sum())} with channel A, {int((m.dinotxt_top5 != '').sum())} with DINO.txt; "
+    print(f"annex: {len(m)} rows over {m.atom.nunique()} atoms, {int((m.channel_A_top5 != '').sum())} with channel A, {int((m.dinotxt_top5 != '').sum())} with DINO.txt; "
           f"badges {m.badge.value_counts().to_dict()}")
     return 0
 
