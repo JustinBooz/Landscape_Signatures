@@ -62,6 +62,8 @@ direct download: km tiles `<E>_<N>.laz`, point format 6, classes 1/2/3/6/7/64).
 | Schmiedrued | 9.6 | 3003 |
 | Schupfart | 9.6 | 1958 |
 
+**Add to the order (API returns 404 for every name variant tried):** Beinwil (Freiamt), Villmergen.
+
 **Order text (German, for the Bemerkungen field):**
 
 > Bestellung der LiDAR-Punktwolke 2024 (AGIS.kai_lidarpoint24, klassifizierte LAZ-Kacheln, LV95) für die oben

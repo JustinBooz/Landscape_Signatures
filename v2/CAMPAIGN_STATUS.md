@@ -28,8 +28,9 @@ s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` 
 
 Dated state, one line each:
 - **2026-09-06 23:11 spatial leg — Aargau via the AGIS API is FINISHED on Euler: 121 municipalities fetched, 73 deferred (above the
-  cap → the Geodatenshop order), 2 unresolvable name variants (see the failed records); plus 9 fetched locally.** Everything the
-  on-demand route can deliver is in the per-tile layout with provenance; the rest is the user's order.
+  cap → the Geodatenshop order), 2 name variants the API does not know (Beinwil (Freiamt), Villmergen → added to the order); plus 9
+  fetched locally. 1,062 km tiles / 629 GB on Euler scratch (purge clock ~09-19).** Everything the on-demand route can deliver is in
+  the per-tile layout with provenance; the rest is the user's order.
 - **2026-09-06 22:45 COMPLETENESS PASS LAUNCHED (user ~21:30 "Approved, let's do it"):** (a) **ViT-L fourth backbone** — variant
   `vitl_v2` added (config + loaders; rows by 7B row; `scripts/one_off/build_vitl_variant.py`), chain `vitl-fourth` (gate 45 G): build →
   CLS dictionary m32768/k64 20 ep + seeds (GPU, waits for a card) → feature stats → battery + **7B × ViT-L match** → variety field +
