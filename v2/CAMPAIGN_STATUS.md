@@ -26,6 +26,11 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-06 19:50 s39 montages DONE (76 sheets, 24 zones; `outputs_v2_7b/regional_atoms/montages/`) and a NEW capture badge:** the
+  sheets exposed single-drive atoms (a4078 = one dashcam's motorway run), invisible to the source check; a capture-day × camera
+  sequence proxy classifies the 414 zone-specific atoms as **215 sequence_concentrated / 199 multi_sequence** (RESULTS §3f). Consequence
+  for the targeted caption pass: the top-300-by-activation selection must be capped per capture day × camera per atom, else it captions
+  one drive (told the pipeline session). Real recurring content survives the badge (a5521 tram-rail streets, a1871 Ticino woodland).
 - **2026-09-06 18:50 s39 ViT-L arm — the raw-cosine channel-B table is VOIDED by the patch lane (agreement 0/32,522; Amendment 2:
   centering + hub-corrected z + maxT bar applied 18:40, done-marker withdrawn).** My read-only join of it is DELETED (no stale results);
   the hub-dominated rankings I saw (*wide-angle, scan, remote village, mountain summit, lights* across unrelated atoms) were the defect.
