@@ -26,6 +26,15 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-06 08:15 spatial leg — Aargau large set: BLOCKED on the API's 1,201-s stream cap (needs a decision).** The cap is absolute:
+  a second request 15 min after a cut is cut again at 1,201 s (Gebenstorf 10.7 GB: 10.23 GB on attempt 2), so the "finished archive"
+  hypothesis is dead; first attempts are additionally cut at ~1.09 GiB about half the time (Euler too, unthrottled). At the server's
+  8–10 MB/s the deliverable size is ≤ ~10.5 GB per municipality: locally 6 done (Schupfart, Schmiedrued, Sarmenstorf, Dürrenäsch,
+  Spreitenbach, Merenschwand), the driver now skips > 11 GB (`AG_MAX_BYTES`), Euler keeps ≤ 9.2 GB. **36 municipalities (Aarau 24.6,
+  Baden 40.6, Brugg 51.9, Zurzach 78.4, Rheinfelden 29.1 … ≈ 740 GB) are not fetchable through this route.** Options for the user:
+  (a) one careful probe of a sub-municipal perimeter (the API's `kachel_` prefix answered a structured 404 — tile ids may be the
+  7-digit `<E>_<N>` member names), run only in a gap between streams; (b) a data request to AGIS for the large municipalities;
+  (c) accept partial coverage — the overlay pass is "where cantonal clouds exist" by ruling 5, but the missing set is the urban centres.
 - **2026-09-06 04:21 s39 REGIONAL ATOMS DONE (Euler session; RESULTS §3f final, 60e4c58):** terms 3,115/5,653 atoms term-associated; the
   414 zone-specific atoms are UNNAMED BY CONSTRUCTION — the caption sample is stratified over 193 zones (~300 scenes each), so a
   zone-concentrated atom meets a median of 4 captioned frames; 40 reach the 30-frame floor, 13 named (a1871 zone 0 Ticino: leaf · fall ·
