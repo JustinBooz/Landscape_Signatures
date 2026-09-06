@@ -40,10 +40,10 @@ Each item: what · why it matters · trigger/prerequisite · source. Ordering fo
 
 ## 4. ⭐⭐ Patch stream — follow-ons (stream + certification + 7B fit-sample pass are registered/queued, not listed)
 
-- **Region axes on the 8×8 lattice** (per-region analogue of the global-30) and **region↔term scoring** against DINO.txt terms — the two consumers the prereg names beyond SAEs. Prerequisite: complete stream marker. Source: `future_work.md` §2a-2; `v2/patch_stream_prereg.md`.
+- ~~Region axes on the 8×8 lattice and region↔term scoring~~ — DONE 2026-09-05/06 (RESULTS §8, §8c); the follow-ons still open are the **subspace-level cross-family standing of the 8×8 axes** (the registered direction map was uninformative by construction) and, if channel B stays empty after the hygiene re-run, a **targeted caption pass over region-atom firing frames** (same design as the zone-specific-atom pass).
 - **Patch-SAE co-localization as an atlas language channel** (element ↔ caption term ↔ patch term agreement). Prerequisite: §2 patch-SAE path. Source: `CAMPAIGN_STATUS.md` 2026-09-02 13:00.
 - **Patch-level geographic aggregation** — whether within-frame localization (e.g. elements systematically far from the camera) carries geographic information beyond frame coords; register only if it does. Source: `ELEMENT_ATLAS_SPEC.md` §7.3.
-- **7B-token vs own-SSL patch distillation** for SLFM (Q2) — depends on the 7B fit-sample 8×8 pass landing. Source: `SLFM_SPEC.md` §6.
+- **7B-token vs own-SSL patch distillation** for SLFM (Q2) — the 7B fit-sample 8×8 pass has landed (Layer-A views of the 4×4 frame). Source: `SLFM_SPEC.md` §6.
 
 ## 5. Language follow-ons (Rodewald request CLOSED 2026-08-23 — the vocabulary is the 31 registered indicators + the data-driven pole terms; nothing below waits on external terms)
 

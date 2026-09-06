@@ -111,6 +111,14 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
   Registered 18:10 as `v2/targeted_caption_pass_prereg.md` (top 300 in-zone firing frames per atom, three single-card families,
   26B excluded, own store, s39 `terms` union opt-in); the GPU launch still needs the user's go to the pipeline session.
 
+- **2026-09-06 ~21:30** — Completeness pass (user: "Approved, let's do it", to the pipeline session's audit): (1) records fixed
+  tonight (RESULTS §8 stale "scores not written"; FUTURE_WORK §4 done items); (2) **ViT-L as a fourth backbone** through the
+  existing apparatus — variety field + zone tree (fourth partner cut, zone-stability badge extended), CLS sparse dictionary +
+  7B↔ViT-L cross-model match (the within-family control for the 11–23 % cross-family partner rates) — queued once the refit has the
+  5090; geometry battery + clustering confirm chain on ViT-L at low priority; (3) **DINO.txt atom pass on the 7B CLS atoms**
+  (bridge prereg §4, never scheduled) registered as the fourth naming route for the 414 zone-specific atoms. The 53 joint zones stay
+  the DINOv3-7B tree for every frame (09-03 ruling unchanged) — they are not recomputed.
+
 ## 6. Clustering
 
 - **2026-07-15** — All provider-locking gates (G1–G5, G7) are scored on the **M1 milestone corpus** (corrected core + re-extracted seq, no bing, no expansion) against the spatially-matched null (o2b); post-expansion compositions are reported, never gated (agent decision, D1/D2) — D15 D1, D2; PA #1.
