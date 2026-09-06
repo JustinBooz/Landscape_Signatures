@@ -12,7 +12,7 @@ export OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=12 MKL_NUM_THREADS=12 CUDA_VISIBL
 OUT=/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl/regional_atoms
 echo "[s39-vitl $(date '+%F %T')] START" >> "$LOG"
 $PY s39b_region_codes_pool.py --K 64 --out "$OUT" >> "$LOG" 2>&1 || { echo "[s39-vitl $(date '+%F %T')] POOL FAILED rc=$?" >> "$LOG"; exit 2; }
-$PY s39c_region_fields_stream.py --out "$OUT" >> "$LOG" 2>&1 || { echo "[s39-vitl $(date '+%F %T')] FIELDS FAILED rc=$?" >> "$LOG"; exit 3; }
+$PY s39c_region_fields_stream.py --out "$OUT" >> "$LOG" 2>&1; rc=$?; [ $rc -ne 0 ] && { echo "[s39-vitl $(date "+%F %T")] FIELDS FAILED rc=$rc" >> "$LOG"; exit 3; }
 $PY s39_regional_atoms.py all --variant 7b_v2 --n-perm 500 --codes "$OUT/fields/codes_frame_max64.npz" --out-dir "$OUT" --element-prefix vitl_region >> "$LOG" 2>&1
 rc=$?
 echo "[s39-vitl $(date '+%F %T')] END rc=$rc" >> "$LOG"

@@ -35,18 +35,28 @@ STEP = "s39c"
 REPO = os.path.dirname(_HERE)
 
 
-def frame_max(z):
-    """Untruncated per-frame maxima from a shard's (n*64 x M) compact CSR: (frame, atom, vmax, count)."""
-    indptr = z["indptr"]; ind = z["indices"].astype(np.int64); val = z["data"].astype(np.float32)
-    n_rows = len(indptr) - 1
-    row = np.repeat(np.arange(n_rows, dtype=np.int64), np.diff(indptr))
-    key = (row // R) * M + ind
+def frame_max(z, f0=0, f1=None):
+    """Untruncated per-frame maxima for frames [f0, f1) of a shard's (n*64 x M) compact CSR:
+    (frame (absolute), atom, vmax, count) and the shard's frame count. Memory is bounded by the slice."""
+    indptr = z["indptr"]
+    n = (len(indptr) - 1) // R
+    f1 = n if f1 is None else min(f1, n)
+    r0, r1 = int(indptr[f0 * R]), int(indptr[f1 * R])
+    ind = z["indices"][r0:r1].astype(np.int64); val = z["data"][r0:r1].astype(np.float32)
+    sub = indptr[f0 * R:f1 * R + 1] - r0
+    row = np.repeat(np.arange(len(sub) - 1, dtype=np.int64), np.diff(sub))
+    key = (row // R + f0) * M + ind
+    del row, ind
     order = np.argsort(key, kind="stable")
     key_s = key[order]; val_s = val[order]
+    del key, val, order
     uniq, start = np.unique(key_s, return_index=True)
     vmax = np.maximum.reduceat(val_s, start)
     cnt = np.diff(np.append(start, len(key_s)))
-    return uniq // M, uniq % M, vmax, cnt, n_rows // R
+    return uniq // M, uniq % M, vmax, cnt, n
+
+
+CHUNK_FRAMES = 20000       # ~86 M region entries per chunk at k = 64 -> < 4 GB of working arrays
 
 
 def truncate_topk(fr, at, vmax, cnt, K):
@@ -139,7 +149,7 @@ def elements_from_acc(acc, prefix, reg):
     return el
 
 
-def run(out, K_motifs=64, test_dir=None, max_shards=None):
+def run(out, K_motifs=64, test_dir=None, max_shards=None, start_shard=0):
     t0 = time.time()
     reg = load_registration()
     fdir = os.path.join(out, "fields"); os.makedirs(fdir, exist_ok=True)
@@ -166,6 +176,8 @@ def run(out, K_motifs=64, test_dir=None, max_shards=None):
     stems = sorted(f[:-len(".codes.npz")] for f in os.listdir(cdir) if f.endswith(".codes.npz"))
     if max_shards:
         stems = stems[:max_shards]
+    if start_shard:
+        stems = stems[start_shard:]
     # caption frames (untruncated codes for channel A)
     frq = pd.read_parquet(os.path.join(REPO, "v2_data", "caption_campaign", "frames.parquet"), columns=["image_uid", "row"])
     cap_rows = frq.row.to_numpy(); cap_uid = frq.image_uid.to_numpy().astype(str)
@@ -175,34 +187,57 @@ def run(out, K_motifs=64, test_dir=None, max_shards=None):
     cap_order = np.argsort(cap_rows); cap_rows, cap_uid = cap_rows[cap_order], cap_uid[cap_order]
     cap_parts = []; seen_rows = []
     acc = Accumulator(len(cells), X.shape[1], len(rows))
-    t1 = time.time()
+    ck_dir = os.path.join(out, "s39c_checkpoint"); os.makedirs(ck_dir, exist_ok=True)
+    ck_p = os.path.join(ck_dir, "acc.npz"); prog_p = os.path.join(ck_dir, "progress.json")
+    done = set()
+    if test_dir is None and os.path.exists(ck_p) and os.path.exists(prog_p):
+        zc = np.load(ck_p, allow_pickle=True)
+        for k in ("S_raw", "S_inc", "sq", "XtY", "XtX", "xsum", "n_c", "n_fire", "act_sum", "act_max"):
+            setattr(acc, k, zc[k])
+        acc.n_frames = int(zc["n_frames"])
+        cap_parts = [tuple(x) for x in zc["cap_parts"]] if "cap_parts" in zc.files else []
+        done = set(json.load(open(prog_p))["done"])
+        log(STEP, f"resumed checkpoint: {len(done)} shards, {acc.n_frames:,} frames")
+    t1 = time.time(); n_new = 0
     for i, st in enumerate(stems):
+        if st in done:
+            continue
         z = np.load(os.path.join(cdir, st + ".codes.npz"))
         gi = np.load(os.path.join(cdir, st + ".global_index.npy"))
         if test_dir is not None:
             seen_rows.append(gi)
-        fr, at, vmax, cnt, n = frame_max(z)
-        if test_dir is not None:
-            fr, at, vmax, cnt = truncate_topk(fr, at, vmax, cnt, K_motifs)
+        n = (len(z["indptr"]) - 1) // R
         pos = np.searchsorted(rows, gi); pos = np.clip(pos, 0, len(rows) - 1)
         keep = rows[pos] == gi                                  # selector membership per frame
-        if not keep.any():
-            continue
         kf = np.flatnonzero(keep)
         remap = np.full(n, -1, np.int64); remap[kf] = np.arange(len(kf))
-        sel = remap[fr] >= 0
-        acc.add(remap[fr[sel]], at[sel], vmax[sel], cell_idx[pos[kf]], X[pos[kf]])
-        # caption frames in this shard
         cp = np.searchsorted(cap_rows, gi); cp = np.clip(cp, 0, max(len(cap_rows) - 1, 0))
-        is_cap = (len(cap_rows) > 0) & (cap_rows[cp] == gi) if len(cap_rows) else np.zeros(n, bool)
-        if is_cap.any():
-            cf = np.flatnonzero(is_cap)
-            rm2 = np.full(n, -1, np.int64); rm2[cf] = cp[cf]
+        is_cap = (cap_rows[cp] == gi) if len(cap_rows) else np.zeros(n, bool)
+        rm2 = np.full(n, -1, np.int64); rm2[np.flatnonzero(is_cap)] = cp[is_cap]
+        for f0 in range(0, n, CHUNK_FRAMES):
+            fr, at, vmax, cnt, _ = frame_max(z, f0, f0 + CHUNK_FRAMES)
+            if test_dir is not None:
+                fr, at, vmax, cnt = truncate_topk(fr, at, vmax, cnt, K_motifs)
+            sel = remap[fr] >= 0
+            if sel.any():
+                kf_c = np.unique(fr[sel])
+                # local frame index within this chunk's kept frames
+                loc = np.full(n, -1, np.int64); loc[kf_c] = np.arange(len(kf_c))
+                acc.add(loc[fr[sel]], at[sel], vmax[sel], cell_idx[pos[kf_c]], X[pos[kf_c]])
             s2 = rm2[fr] >= 0
-            cap_parts.append((rm2[fr[s2]], at[s2], vmax[s2]))
-        if (i + 1) % 100 == 0:
-            log(STEP, f"shards {i + 1}/{len(stems)}, frames {acc.n_frames:,} ({(time.time() - t1) / 60:.1f} min)")
-    log(STEP, f"accumulated {acc.n_frames:,} selector frames from {len(stems)} shards; finishing fields")
+            if s2.any():
+                cap_parts.append((rm2[fr[s2]], at[s2], vmax[s2]))
+        done.add(st); n_new += 1
+        if n_new % 100 == 0:
+            log(STEP, f"shards {len(done)}/{len(stems)}, frames {acc.n_frames:,} ({(time.time() - t1) / 60:.1f} min)")
+        if test_dir is None and n_new % 200 == 0:
+            np.savez(ck_p + ".tmp.npz", S_raw=acc.S_raw, S_inc=acc.S_inc, sq=acc.sq, XtY=acc.XtY, XtX=acc.XtX, xsum=acc.xsum,
+                     n_c=acc.n_c, n_fire=acc.n_fire, act_sum=acc.act_sum, act_max=acc.act_max, n_frames=acc.n_frames,
+                     cap_parts=np.array(cap_parts, dtype=object))
+            os.replace(ck_p + ".tmp.npz", ck_p)
+            json.dump({"done": sorted(done)}, open(prog_p, "w"))
+            log(STEP, f"checkpoint at {len(done)} shards")
+    log(STEP, f"accumulated {acc.n_frames:,} selector frames from {len(done)} shards; finishing fields")
     res = acc.finish(float(reg["capture_factors"].get("ridge", 1e-3)), fdir)
     np.save(os.path.join(fdir, "capture_beta.npy"), res["beta"])
     np.save(os.path.join(fdir, "r2_within.npy"), res["r2_within"])
@@ -256,8 +291,9 @@ def main():
     ap.add_argument("--K-motifs", type=int, default=64)
     ap.add_argument("--max-shards", type=int, default=None)
     ap.add_argument("--test-against-cellfields", default=None, help="s39b test dir with a pooled codes file; runs both paths on the same truncated input")
+    ap.add_argument("--start-shard", type=int, default=0, help="debug: skip the first N shards")
     a = ap.parse_args()
-    return run(a.out, a.K_motifs, a.test_against_cellfields, a.max_shards)
+    return run(a.out, a.K_motifs, a.test_against_cellfields, a.max_shards, a.start_shard)
 
 
 if __name__ == "__main__":
