@@ -26,6 +26,12 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-06 11:45 ViT-L ARM OF THE REGIONAL-ATOM TEST LAUNCHED (Euler session, per the 21:45 spec + 22:30 permission):** `s39-vitl` (40 G,
+  CPU): step 1 pools the s36 region codes per frame (max over 64 regions per atom, top-64 atoms + region count; positional CSR, ~1.06 B nnz;
+  read-only on DISK_1; per-shard identity check, checkpointed), step 2 = the s39 chain with `--element-prefix vitl_region` (7B anchor
+  manifest/selector/units/zones; same torus family; ea05 channel A). Names from registration 3's channel B (s37, patch lane) joined when
+  they land. ≈ 2 h pooling + 1.5 h chain + 5 h terms → `outputs_v2_vitl/regional_atoms/`. I/O note: shares DISK_1 (FUSE NTFS) with the
+  4×4 score writer later today — sequential streams, acceptable.
 - **2026-09-06 11:36 s36 REGION SAEs DONE (rc=0; int16/fp16 codes ≈ 266 GiB on DISK_1, 442 GB left there):** the post-score tail now
   launches the two axis-score invocations (8×8 int8 @0.8 → DISK_2, 361 GB free; 4×4 → DISK_1), then s37 region terms (channel B
   provisional unless the naming fix is approved). The ViT-L arm of the regional-atom test (s39 on the region codes) can run after the
