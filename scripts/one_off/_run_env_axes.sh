@@ -34,6 +34,37 @@ for stage in "$@"; do
     f3-post)   # attribution · extent · names · report over ALL axes to the floor bar (K@0.5)
       for c in attribute extent names report; do run "$c" --frame F3 || { say "F3 post $c FAILED"; exit 6; }; done
       say "F3 POST DONE (all axes to the floor) — $GP/outputs_v2_7b/env_axes/F3/env_axes_report.md" ;;
+    fd-post)   # resume the FD chain after attribution (extent · names · report · DINO local axes)
+      for c in extent names report; do run "$c" --frame FD || { say "FD post $c FAILED"; exit 9; }; done
+      say "FD DONE — $GP/outputs_v2_7b/env_axes/FD/env_axes_report.md"
+      ( cd "$GP" && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=${OMP_NUM_THREADS:-12} "$PY" s34_local_axes.py battery >> "$L" 2>&1 ) || { say "s34 battery FAILED"; exit 10; }
+      ( cd "$GP" && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=${OMP_NUM_THREADS:-12} "$PY" s34_local_axes.py derive --frame FD --rungs A B C --progress >> "$L" 2>&1 ) || { say "s34 FD derive FAILED"; exit 11; }
+      say "DINO LOCAL AXES DONE — $GP/outputs_v2_7b/local_axes_FD/local_axes_report.md" ;;
+    fd-report)   # report + DINO local axes only
+      run report --frame FD || { say "FD report FAILED"; exit 9; }
+      say "FD DONE — $GP/outputs_v2_7b/env_axes/FD/env_axes_report.md"
+      ( cd "$GP" && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=${OMP_NUM_THREADS:-12} "$PY" s34_local_axes.py battery >> "$L" 2>&1 ) || { say "s34 battery FAILED"; exit 10; }
+      ( cd "$GP" && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=${OMP_NUM_THREADS:-12} "$PY" s34_local_axes.py derive --frame FD --rungs A B C --progress >> "$L" 2>&1 ) || { say "s34 FD derive FAILED"; exit 11; }
+      say "DINO LOCAL AXES DONE — $GP/outputs_v2_7b/local_axes_FD/local_axes_report.md" ;;
+    fdt)   # Amendment 3: text-aligned DINO frame → full characterization → channel B → channel C (direction) + terms
+      rung derive --frame FDt --max-k 128; rc=$?
+      [ $rc -ne 0 ] && { say "FDt derive rc=$rc"; exit 12; }
+      for c in attribute extent names report; do run "$c" --frame FDt || { say "FDt $c FAILED"; exit 13; }; done
+      ( cd "$GP" && env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=${ENV_AXES_GPU:-0} OMP_NUM_THREADS=8 "$PY" s38b_channel_b.py run --frame FDt >> "$L" 2>&1 ) || { say "FDt channel B FAILED"; exit 14; }
+      ( cd "$GP" && env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=${ENV_AXES_GPU:-0} OMP_NUM_THREADS=8 "$PY" s38c_direction_naming.py battery >> "$L" 2>&1 ) || { say "s38c battery FAILED"; exit 15; }
+      ( cd "$GP" && env OMP_NUM_THREADS=12 "$PY" s38c_direction_naming.py direction --frame FDt >> "$L" 2>&1 ) || { say "FDt direction FAILED"; exit 16; }
+      say "FDt DONE — $GP/outputs_v2_7b/env_axes/triangulation_FDt.md" ;;
+    fdt-post)   # resume FDt after its derive: characterization → channel B → channel C
+      for c in attribute extent names report; do run "$c" --frame FDt || { say "FDt $c FAILED"; exit 13; }; done
+      ( cd "$GP" && env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=${ENV_AXES_GPU:-0} OMP_NUM_THREADS=8 "$PY" s38b_channel_b.py run --frame FDt >> "$L" 2>&1 ) || { say "FDt channel B FAILED"; exit 14; }
+      ( cd "$GP" && env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=${ENV_AXES_GPU:-0} OMP_NUM_THREADS=8 "$PY" s38c_direction_naming.py battery >> "$L" 2>&1 ) || { say "s38c battery FAILED"; exit 15; }
+      ( cd "$GP" && env OMP_NUM_THREADS=12 "$PY" s38c_direction_naming.py direction --frame FDt >> "$L" 2>&1 ) || { say "FDt direction FAILED"; exit 16; }
+      say "FDt DONE — $GP/outputs_v2_7b/env_axes/triangulation_FDt.md" ;;
+    fdp)   # Amendment 3: patch-space frame on the fit sample → direction naming + direction localization
+      ( cd "$GP" && env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=${ENV_AXES_GPU:-0} S32_DEVICE=cuda OMP_NUM_THREADS=12 "$PY" s38c_direction_naming.py derive-fdp --max-k 128 >> "$L" 2>&1 ) || { say "FDp derive FAILED"; exit 17; }
+      ( cd "$GP" && env OMP_NUM_THREADS=12 "$PY" s38c_direction_naming.py direction --frame FDp >> "$L" 2>&1 ) || { say "FDp direction FAILED"; exit 18; }
+      ( cd "$GP" && env OMP_NUM_THREADS=12 "$PY" s38c_direction_naming.py localize --frame FDp >> "$L" 2>&1 ) || { say "FDp localize FAILED"; exit 19; }
+      say "FDp DONE — $GP/outputs_v2_7b/env_axes/triangulation_FDp.md" ;;
     fd)
       run gather-vitl || { say "ViT-L gather FAILED (key mismatch)"; exit 7; }
       rung derive --frame FD --max-k 128; rc=$?

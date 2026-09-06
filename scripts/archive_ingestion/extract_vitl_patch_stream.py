@@ -52,9 +52,13 @@ CLS_DIR = os.path.join(R, "training_data_v2_7b")
 OUT_META = os.path.join(GP, "outputs_v2_vitl")
 INDEX = os.path.join(OUT_META, "patch_stream_index.json")
 RUN_MANIFEST = os.path.join(OUT_META, "run_manifest.json")
-ROOTS = ["/media/jubooz/DISK_1/v2_patch_vitl",
-         "/media/jubooz/EXTERNAL_4/v2_patch_vitl",
-         "/media/jubooz/DISK_2/v2_patch_vitl"]
+# Placement amendment 2026-09-03 14:50: DISK_1 is NTFS and, after the 14:38 kernel-update reboot,
+# only mounts through ntfs-3g/FUSE (ntfs3 refuses its dirty flag). Shards 1-410 already there are
+# READ through the index; NEW shards go to the ext4 roots first. DISK_1 stays last (never
+# dropped: the index must keep resolving).
+ROOTS = ["/media/jubooz/EXTERNAL_4/v2_patch_vitl",
+         "/media/jubooz/DISK_2/v2_patch_vitl",
+         "/media/jubooz/DISK_1/v2_patch_vitl"]
 FLOOR_GB = 40
 CONTRACT = "vitl-patch8x8-int8-maxabs-v1"   # bump => every sidecar is re-extracted
 CROP, G_NATIVE, L, D = 518, 33, 8, 1024
@@ -138,29 +142,10 @@ def cls_stems():
     return sorted(f[:-3] for f in fs)
 
 
-_TAR_INDEX = None
-
-
-def tar_index():
-    global _TAR_INDEX
-    if _TAR_INDEX is None:
-        sys.path.insert(0, GP)
-        from dinotxt_bridge import CANON_EXP
-        from s30_extract_images import TAR_ROOTS
-        idx = {}
-        for root in [CANON_EXP] + [r for r in TAR_ROOTS if r != CANON_EXP]:
-            for p in glob.glob(os.path.join(root, "**", "*.tar"), recursive=True):
-                idx.setdefault(os.path.basename(p), []).append(p)
-        _TAR_INDEX = idx
-    return _TAR_INDEX
-
-
 def resolve_tar(stem):
-    """The tar the 7B CLS shard came from: rows.json tar_path if present with the
-    recorded size; else the prefix-consistent index entry. None if unresolvable."""
-    sys.path.insert(0, GP)
-    from s30_extract_images import tar_basename
-    from dinotxt_bridge import CANON_EXP
+    """The tar the 7B CLS shard came from: rows.json tar_path if present with the recorded size
+    (the primary, size-verified path); else the CANONICAL resolver `corpus_tars.resolve` (registered
+    2026-09-04 after audit F16 — never a glob, never first-wins). None if unresolvable."""
     rj = os.path.join(CLS_DIR, stem + ".rows.json")
     if os.path.exists(rj):
         try:
@@ -170,14 +155,13 @@ def resolve_tar(stem):
                 return tp
         except Exception:
             pass
-    prefix = stem.split("__", 1)[0]
-    b = tar_basename(stem + ".pt")
-    for p in tar_index().get(b, []):
-        if prefix == "native_corrected" and p.startswith(CANON_EXP):
-            return p
-        if prefix in PREFIX_DIR and PREFIX_DIR[prefix] in p:
-            return p
-    return None
+    try:
+        sys.path.insert(0, GP)
+        from corpus_tars import resolve
+        tp, _status = resolve(stem + ".pt")
+        return tp if tp and os.path.exists(tp) else None
+    except Exception:
+        return None
 
 
 def load_cls_shard(stem):
@@ -388,7 +372,7 @@ class Tower:
     dict of f32 GPU tensors: regions_al (B,64,1024), regions_raw (B,64,1024),
     global (B,2048), cls_raw (B,1024)."""
 
-    def __init__(self, precision="fp32"):
+    def __init__(self, precision="fp32", compile=False):
         import torch
         sys.path.insert(0, GP)
         from dinotxt_bridge import _model
@@ -397,6 +381,11 @@ class Tower:
         self.model, _tok, meta = _model()
         self.meta = meta
         vm = self.model.visual_model
+        self.compiled = bool(compile)
+        if compile:
+            # kernel fusion only (inductor, default mode; no CUDA graphs); numerics are re-benched
+            # against the UNCOMPILED fp32 reference under the registered rule before use
+            vm.backbone = torch.compile(vm.backbone, dynamic=False)
         assert vm.use_class_token and vm.use_patch_tokens and \
             vm.patch_tokens_pooler_type == "mean", "vision tower config differs from the bridge's"
         self.vm = vm
@@ -503,7 +492,8 @@ def process_shard(stem, tower, root, sample_uids, batch, workers, shas, precisio
         "n_decode_fail": n_decode_fail, "tar_path": tar_path,
         "lattice": f"{L}x{L}", "grid_native": G_NATIVE, "dim": D,
         "dtype": "int8", "quant": "per-token max-abs, scale fp16",
-        "precision": precision, "contract": CONTRACT, "model_shas": shas,
+        "precision": precision, "compiled": bool(getattr(tower, "compiled", False)),
+        "contract": CONTRACT, "model_shas": shas,
         "code_sha1": code_sha(), "seconds": round(dt, 1),
         "img_per_s": round(int(done.sum()) / max(dt, 1e-6), 2),
         "n_sample_rows": len(samp_rows),
@@ -566,6 +556,7 @@ def cmd_bench(a):
     import torch
     tower = Tower("fp32")
     shas = model_shas(tower)
+    tower_c = Tower("fp32", compile=True) if a.compile else tower   # candidates' tower
     stems = [s for s in cls_stems() if resolve_tar(s) is not None]
     # a mid-size shard with >= n frames, from the corpus's bulk (native_corrected)
     stem = None
@@ -606,11 +597,15 @@ def cmd_bench(a):
     for prec in ["fp32"] + [c for c in cands if c != "fp32"]:
         outs = []
         torch.cuda.synchronize(); t0 = time.time()
+        tw = tower if prec == "fp32" else tower_c
+        if tw is not tower and prec == cands[0] and a.compile:
+            tw.forward(X[:a.batch], precision=prec)          # warm-up: compile once, off the clock
+            torch.cuda.synchronize()
         for i in range(0, len(X), a.batch):
-            outs.append(tower.forward(X[i:i + a.batch], precision=prec)["regions_al"])
+            outs.append(tw.forward(X[i:i + a.batch], precision=prec)["regions_al"])
         torch.cuda.synchronize(); dt = time.time() - t0
         res[prec] = {"img_per_s": len(X) / dt, "regions": torch.cat(outs)}
-        log(f"{prec}: {len(X) / dt:.1f} img/s (batch {a.batch})")
+        log(f"{prec}{'+compile' if (tw is not tower and a.compile) else ''}: {len(X) / dt:.1f} img/s (batch {a.batch})")
     q8, _ = quantize_int8_np(res["fp32"]["regions"].cpu().numpy())
     cq = cosr(torch.from_numpy(dequantize_np(q8, np.abs(res["fp32"]["regions"].cpu().numpy()).max(-1) / 127.0)),
               res["fp32"]["regions"].cpu())
@@ -648,12 +643,13 @@ def cmd_bench(a):
     ips = res[decision]["img_per_s"]
     n_corpus = 16_576_564
     bench = {"shard": stem, "n_frames": int(len(X)), "batch": a.batch, "invariance": inv,
+             "candidates_compiled": bool(a.compile),
              "precision_rule": rule, "precision_decision": decision,
              "img_per_s": {k: v["img_per_s"] for k, v in res.items()},
              "projected_corpus_hours": n_corpus / ips / 3600,
              "measured_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
     _update_manifest(bench=bench, precision_decision=decision, model_shas=shas,
-                     contract=CONTRACT, code_sha1=code_sha())
+                     contract=CONTRACT, code_sha1=code_sha(), compile_decision=bool(a.compile and decision != "fp32"))
     log(f"DECISION precision={decision}; projected corpus {bench['projected_corpus_hours']:.1f} h "
         f"at {ips:.1f} img/s; manifest {RUN_MANIFEST}")
     assert inv["cos_min_b1_vs_b64"] >= 0.9999 and inv["cos_min_b8_vs_b64"] >= 0.9999, \
@@ -667,8 +663,10 @@ def cmd_run(a):
     precision = a.precision or mf.get("precision_decision")
     if not precision:
         raise SystemExit("no precision decision: run `bench` first (arm F) or pass --precision")
-    tower = Tower(precision)
+    compile_ = mf.get("compile_decision", False) if a.compile is None else bool(a.compile)
+    tower = Tower(precision, compile=compile_)
     shas = model_shas(tower)
+    log(f"run: precision {precision}, compiled backbone {compile_}")
     mf0 = json.load(open(RUN_MANIFEST)) if os.path.exists(RUN_MANIFEST) else {}
     hist = mf0.get("precision_history", [])
     hist.append({"precision": precision, "worker": a.worker_tag or f"pid{os.getpid()}",
@@ -819,8 +817,10 @@ def main():
     p.add_argument("--workers", type=int, default=6)
     p.add_argument("--bench-prefix", default="native_corrected__")
     p.add_argument("--candidates", default="bf16", help="precision candidates vs the fp32 reference, e.g. bf16,tf32")
+    p.add_argument("--compile", action="store_true", help="candidates run on a torch.compile'd backbone (reference stays uncompiled)")
     p = sub.add_parser("run"); p.set_defaults(fn=cmd_run)
     p.add_argument("--precision", choices=["fp32", "bf16", "tf32"], default=None)
+    p.add_argument("--compile", type=int, choices=[0, 1], default=None, help="override run_manifest compile_decision")
     p.add_argument("--sample-uids", default=os.path.join(CLS_DIR, "patch_fit_sample_uids_2026-09-02.txt"))
     p.add_argument("--batch", type=int, default=32)
     p.add_argument("--workers", type=int, default=6)

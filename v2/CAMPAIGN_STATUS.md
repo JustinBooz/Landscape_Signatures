@@ -28,7 +28,8 @@ s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` 
 Dated state, one line each:
 - **2026-09-06 16:16 REGION AXES SCORED + REGION SAEs DONE + REGION TERMS RUNNING (patch chain):** `REGION_AXES_DONE.marker`; corpus scores
   int8 @0.8 — 8×8 256 GB on DISK_2 (105 GB left), 4×4 166 GB on DISK_1 (276 GB left); s36 codes 266 GiB on DISK_1; `s37-region-terms`
-  launched 16:14 (channel B provisional — the naming fix is still unapproved). ViT-L regional-atom arm (`s39-vitl`) in its membership stage.
+  launched 16:14 (channel B provisional — the naming fix is still unapproved); `s39-vitl` (relaunched 15:28 after an rc=1 at 15:25, owner-fixed) in
+  its null pass; the 7B two-view cross-check (`s35-crosscheck`, reported-only) stays queued at 95 G until the box is quiet.
 - **2026-09-06 15:27 s39 ViT-L arm: fields DONE (all 32,768 region atoms powered, 0 dead; within-cell R² median 0.0007; 81 min at 6
   threads); battery re-run PASS 8/8 (marker re-pinned after the hardening edits); membership running.** Amendment recorded: channel A
   scoped to geographic member atoms (cap 8,000). The two dead-ends of the day are recorded: top-64 frame pooling starves 26,520 atoms

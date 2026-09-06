@@ -7,7 +7,7 @@ cd /home/jubooz/landscape_signatures/graph_pipeline
 PY=/home/jubooz/anaconda3/envs/dinotxt/bin/python; LOG=../v2_data/logs/s37_region_terms.log
 export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 CUDA_DEVICE_ORDER=PCI_BUS_ID PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 say(){ echo "[s37-run $(date '+%m-%d %H:%M:%S')] $*" | tee -a "$LOG"; }
-gpu_pick(){ for g in 0 1; do f=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits -i $g | tr -d ' '); [ "${f:-0}" -ge 8000 ] && { echo $g; return; }; done; echo ""; }
+gpu_pick(){ [ -f /home/jubooz/landscape_signatures/v2_data/.gpu1_allowed ] && GPUS="0 1" || GPUS="0"; for g in $GPUS; do f=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits -i $g | tr -d ' '); [ "${f:-0}" -ge 8000 ] && { echo $g; return; }; done; echo ""; }
 for m in outputs_v2_vitl/PATCH_STREAM_CERTIFIED.marker outputs_v2_vitl/region_axes/REGION_AXES_DONE.marker outputs_v2_vitl/region_sae/REGION_SAE_DONE.marker outputs_v2_7b/dinotxt_bridge/DINOTXT_BRIDGE_CERTIFIED.marker; do
   [ -f "$m" ] || { say "ABORT: $m missing"; exit 2; }; done
 say "=== battery ==="; CUDA_VISIBLE_DEVICES= $PY s37_region_terms.py battery >>"$LOG" 2>&1 || { say "ABORT: battery FAIL"; exit 2; }

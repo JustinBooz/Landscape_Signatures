@@ -178,6 +178,22 @@ def match(Aa, Ab, blocks, n_perm, seed=0):
         return SM.match_backbones(Aa, Ab, blocks, q=0.01, n_perm=n_perm, top=64, seed=seed)
 
 
+def save_codes(path, A):
+    """Compact per-shard CSR: indices int16 (dict <= 32768), data fp16, indptr int64 — 4 B per entry
+    (~270 GB corpus-wide) instead of scipy's int32+fp32 (8 B, 531 GiB measured 2026-09-05)."""
+    A = A.tocsr()
+    assert A.shape[1] <= 32768, "int16 indices need dict <= 32768"
+    np.savez(path, shape=np.array(A.shape, np.int64), indptr=A.indptr.astype(np.int64),
+             indices=A.indices.astype(np.int16), data=A.data.astype(np.float16))
+
+
+def load_codes(path):
+    from scipy import sparse
+    z = np.load(path)
+    return sparse.csr_matrix((z["data"].astype(np.float32), z["indices"].astype(np.int32), z["indptr"]),
+                             shape=tuple(int(x) for x in z["shape"]))
+
+
 def t1_pairs(m):
     """T1 = mutual-best AND significant under the block-shuffle null (A-side BH family)."""
     sig = np.asarray(m["significant"])
@@ -466,7 +482,22 @@ def cmd_score(a):
     blk = (np.floor(man.lv95_easting.values / 5000).astype(np.int64) * 100000 + np.floor(man.lv95_northing.values / 5000).astype(np.int64))
     blk_cats, blk_idx = np.unique(blk, return_inverse=True)
     man["blk"] = blk_idx
-    root = X.pick_root()
+    # root with enough space for the full codes (~ N*64 rows x (64 idx int32 + 64 val fp32) ~ 270 GB at k=64):
+    # per-shard CSR npz; pick the root with the most free space above its floor (DISK_1 NTFS-FUSE is
+    # acceptable here: sequential per-shard writes), refuse if none fits
+    need_gb = 16_576_564 * 64 * p["_meta"]["k"] * 4 / 2**30 * 1.05      # int16 idx + fp16 val
+    if getattr(a, "root", None):                       # user ruling 2026-09-05 ("Just use disk 1"): explicit root, no fallback
+        root = a.root
+        os.makedirs(root, exist_ok=True)
+        free_best = X.free_gb(root) - X.FLOOR_GB
+    else:
+        cands = [(X.free_gb(r) - X.FLOOR_GB, r) for r in X.ROOTS if os.path.isdir(os.path.dirname(r)) or os.path.ismount(os.path.dirname(r))]
+        cands = [(f, r) for f, r in cands if f > 0]
+        free_best, root = max(cands) if cands else (0, X.pick_root())
+    log(f"score: need ~{need_gb:.0f} GiB for full codes; root {root} has {free_best:.0f} GiB above its 40 G floor")
+    if free_best < need_gb and not PARTIAL:
+        raise SystemExit(f"REFUSED: {root} has only {free_best:.0f} GiB above the floor for ~{need_gb:.0f} GiB of codes — ask the user (no fallback)")
+    os.makedirs(root, exist_ok=True)
     sd = os.path.join(root, "region_sae_codes" + ("_PARTIAL_DRYRUN" if PARTIAL else ""), name)
     os.makedirs(sd, exist_ok=True)
     link = os.path.join(od, "codes")
@@ -494,7 +525,7 @@ def cmd_score(a):
         T = X.dequantize_np(q, sc).reshape(n * 64, 1024)
         norms = np.linalg.norm(T, axis=1).astype(np.float16)
         A = SAE.encode_csr(p, (l2(T[s0:s0 + a.batch]) for s0 in range(0, len(T), a.batch)), len(T), batch=a.batch)
-        sparse.save_npz(os.path.join(sd, st + ".codes.npz"), A.astype(np.float32))   # scipy has no fp16 sparse
+        save_codes(os.path.join(sd, st + ".codes.npz"), A)                        # compact int16/fp16 CSR
         np.save(os.path.join(sd, st + ".norms.npy"), norms)
         np.save(os.path.join(sd, st + ".global_index.npy"), g.global_index.values.astype(np.int64))
         src, typ, ugc, month = _cats(g)
@@ -512,7 +543,8 @@ def cmd_score(a):
     if acc is not None:
         np.savez(acc_p + ".tmp.npz", **acc); os.replace(acc_p + ".tmp.npz", acc_p)
     json.dump(prog, open(prog_p, "w"))
-    json.dump({"config": name, "dir": sd, "n_shards": len(prog), "n_frames": sum(prog.values()),
+    json.dump({"config": name, "dir": sd, "root": root, "root_ruling": "user 2026-09-05: DISK_1 (NTFS via ntfs-3g), no fallback",
+               "n_shards": len(prog), "n_frames": sum(prog.values()),
                "src_cats": src_cats, "type_cats": type_cats, "n_blocks": int(len(blk_cats)),
                "complete": (not PARTIAL) and len(prog) == len(vidx), "at": time.strftime("%Y-%m-%dT%H:%M:%S")},
               open(os.path.join(od, "score_meta.json"), "w"), indent=1)
@@ -685,6 +717,7 @@ def main():
     p = sub.add_parser("score")
     p.add_argument("--device", default="cuda"); p.add_argument("--batch", type=int, default=8192)
     p.add_argument("--max-stems", type=int, default=0)
+    p.add_argument("--root", default=None, help="explicit root for the codes (user 2026-09-05: DISK_1)")
     p = sub.add_parser("panel"); p.add_argument("--geo", action="store_true", default=True)
     p = sub.add_parser("link"); p.add_argument("--n-perm", type=int, default=50)
     a = ap.parse_args()

@@ -19,8 +19,10 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pyproj import Transformer
 
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT / 'data'
-TILE = (2559, 1142)          # Montreux: lakeshore + dense town + slope to Glion; double LiDAR coverage 2018+2024
+import argparse
+_ap = argparse.ArgumentParser(); _ap.add_argument('--tile', default='2559-1142'); _ap.add_argument('--no-glo', action='store_true'); _args = _ap.parse_args()
+TILE = tuple(int(v) for v in _args.tile.split('-'))
+DATA = ROOT / 'data' if TILE == (2559, 1142) else ROOT / 'data' / _args.tile     # Montreux keeps its original layout
 LIDAR_R, DSM05_R, ALTI05_R, ALTI2_R = 1, 3, 1, 17   # km-tile half-widths around TILE
 FAR_KM = 250                                        # far-field box half-width (true horizon for 4,000 m peaks)
 STAC = 'https://data.geo.admin.ch/api/stac/v0.9/collections/{col}/items'
@@ -147,6 +149,7 @@ def plan():
             glo.append((name, DATA / 'glo30' / Path(name).name))
     prov['glo30'] = {'lon_range': [lon0, lon1], 'lat_range': [lat0, lat1], 'n_tiles': len(glo), 'far_km': FAR_KM,
                      'note': 'Copernicus GLO-30 DSM, EGM2008 heights; AWS open bucket copernicus-dem-30m'}
+    if _args.no_glo: glo = []
     log('planned: glo30 tiles', len(glo), 'lon', lon0, lon1, 'lat', lat0, lat1)
     return jobs + glo, prov
 

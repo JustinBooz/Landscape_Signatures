@@ -7,7 +7,7 @@ cd /home/jubooz/landscape_signatures/graph_pipeline
 PY=/home/jubooz/anaconda3/envs/dinotxt/bin/python; LOG=../v2_data/logs/s36_region_sae.log
 export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 CUDA_DEVICE_ORDER=PCI_BUS_ID PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True SAE_NULL_JOBS=6
 say(){ echo "[s36-run $(date '+%m-%d %H:%M:%S')] $*" | tee -a "$LOG"; }
-gpu_pick(){ for g in 0 1; do f=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits -i $g | tr -d ' '); [ "${f:-0}" -ge 12000 ] && { echo $g; return; }; done; echo ""; }
+gpu_pick(){ [ -f /home/jubooz/landscape_signatures/v2_data/.gpu1_allowed ] && GPUS="0 1" || GPUS="0"; for g in $GPUS; do f=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits -i $g | tr -d ' '); [ "${f:-0}" -ge 12000 ] && { echo $g; return; }; done; echo ""; }
 [ -f outputs_v2_vitl/PATCH_STREAM_CERTIFIED.marker ] || { say "ABORT: PATCH_STREAM_CERTIFIED.marker missing"; exit 2; }
 [ -f outputs_v2_vitl/region_axes/gather/gather_meta.json ] || { say "ABORT: reg-1 gather missing (run s35 first)"; exit 2; }
 say "=== battery ==="; CUDA_VISIBLE_DEVICES= $PY s36_region_sae.py battery >>"$LOG" 2>&1 || { say "ABORT: battery FAIL"; exit 2; }
@@ -15,7 +15,8 @@ for stage in fit score; do
   for attempt in $(seq 1 20); do
     G=$(gpu_pick); [ -n "$G" ] || { say "$stage: no GPU with >= 12 GB free — waiting 300 s"; sleep 300; continue; }
     say "=== $stage on GPU $G (attempt $attempt) ==="
-    CUDA_VISIBLE_DEVICES=$G $PY s36_region_sae.py $stage --device cuda >>"$LOG" 2>&1; rc=$?; say "$stage rc=$rc"
+    EXTRA=""; [ "$stage" = "score" ] && EXTRA="--root /media/jubooz/DISK_1/v2_patch_vitl"   # user ruling 2026-09-05: codes on DISK_1
+    CUDA_VISIBLE_DEVICES=$G $PY s36_region_sae.py $stage --device cuda $EXTRA >>"$LOG" 2>&1; rc=$?; say "$stage rc=$rc"
     [ $rc -eq 0 ] && break; sleep 300
   done
   [ $rc -eq 0 ] || { say "ABORT: $stage never completed"; exit 3; }

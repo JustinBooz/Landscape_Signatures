@@ -32,7 +32,11 @@ import s32_axis_discovery as S32          # noqa: E402  (certified instrument, i
 import s34_local_axes as S34              # noqa: E402  (zones, matched draws)
 import s37_region_terms as S37            # noqa: E402  (channel A statistic, Ø audit)
 
-FRAMES = {"F3": ["7b_v2", "aim_v2", "vjepa2_v2"], "FD": ["7b_v2", "vitl_v2"]}
+FRAMES = {"F3": ["7b_v2", "aim_v2", "vjepa2_v2"], "FD": ["7b_v2", "vitl_v2"],
+          "FDt": ["7b_v2", "vitl_global_v2"]}     # Amendment 3: ViT-L DINO.txt global (2048-d)
+VITL_FIELDS = {"vitl_v2": ("cls_raw", 1024, "cls_raw_by_7b_row.f16.mmap", "present.npy", "gather_report.json"),
+               "vitl_global_v2": ("global", 2048, "global_by_7b_row.f16.mmap", "present_global.npy",
+                                  "gather_report_global.json")}
 ANCHOR = "7b_v2"
 SEED_DISC = 20260824            # the registered discovery seed (identity gate depends on it)
 SEED = 20260903
@@ -45,6 +49,7 @@ LEGIBLE_R, VARY_RHO, EXTENT_LO, EXTENT_HI = 0.3, 0.5, 0.2, 0.8
 POLE_Q, POLE_MIN, N_PERM_TERMS = 0.10, 200, 199
 VG_MAX_M, VG_MIN_M, VG_NLAG, VG_NUGGET_M, VG_N, VG_SEEDS = 10000.0, 25.0, 20, 50.0, 200000, 20000
 VITL_DIR = "/media/jubooz/DISK_1/v2_patch_vitl"
+VITL_ROOTS = (VITL_DIR, "/media/jubooz/EXTERNAL_4/v2_patch_vitl")
 VITL_OUT = os.path.join(HERE, "outputs_v2_vitl")
 VITL_GATHER = os.path.join(VITL_OUT, "cls_gather")
 STREAM_MARKER = os.path.join(VITL_OUT, "PATCH_STREAM_CERTIFIED.marker")
@@ -61,7 +66,13 @@ CAPTURE_SEED_TERMS = [
     "overexposed", "underexposed", "artifact", "artefact", "photo", "photograph", "image",
     "picture", "frame", "snapshot", "screenshot", "video", "gopro", "dashcam", "lowres",
     "motion", "smear", "smudge", "raindrop", "droplet", "dirt", "scratch", "crack", "glass",
+    # source / platform names emitted by the caption models (Amendment 1, 2026-09-03)
+    "google", "mapillary", "apple", "streetview", "dash", "webcam",
 ]
+APPARATUS_COVARS = ("source", "image_type", "fov_variant", "suffix", "is_ugc", "camera_type")
+SEASON_COVARS = ("month",)
+SRC_MIN_N = 20000               # source-invariance: matched n per source (Amendment 1)
+S32_DEVICE = os.environ.get("S32_DEVICE", "cpu")
 
 
 def log(m):
@@ -73,8 +84,13 @@ def _sha(path):
 
 
 def module_shas():
+    """Pins: this module, s32 and s34 whole; for the peer-owned s37 only the SOURCE of the
+    primitives actually used (channel_a_one, fw_matrix, block_null_max, o_audit), so unrelated
+    edits to s37 do not invalidate the marker (2026-09-05: two refusals from peer edits)."""
+    import inspect
+    src = "".join(inspect.getsource(f) for f in (S37.channel_a_one, S37.fw_matrix, S37.block_null_max, S37.o_audit))
     return {"s38": _sha(__file__), "s32": _sha(S32.__file__), "s34": _sha(S34.__file__),
-            "s37": _sha(S37.__file__)}
+            "s37": hashlib.sha1(src.encode()).hexdigest()}
 
 
 def out_root():
@@ -99,12 +115,55 @@ def containment(a, Q):
 
 
 # =============================================================================
+# GPU evaluation of the s32 deflated null (Amendment 1, 2026-09-03). Same permutation
+# stream (S32._block_perm on the same rng), same statistic (cross blocks of the whitened
+# views → top eigenvalue of the concat correlation matrix in float64); only the
+# (n × r)ᵀ(n × r) products run on the GPU in strict fp32 (TF32 OFF). s32 on disk is untouched;
+# the patch is applied at run time and certified by battery arm 7 (per-perm agreement).
+# =============================================================================
+def deflated_null_gpu(Zd, blocks, n_perm, rng, device=None):
+    import torch
+    device = device or S32_DEVICE
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
+    order_of, by_size = S32._blocks_index(blocks)
+    n = len(blocks)
+    m = len(Zd)
+    # footprint: only view 0 stays resident; each permuted view is gathered on the CPU and
+    # uploaded per permutation (≈ 2 GB/view at 1M × 512) — peak VRAM ≈ (m) × n × r × 4 B
+    Z0 = [np.ascontiguousarray(Z, dtype=np.float32) for Z in Zd]
+    G0 = torch.from_numpy(Z0[0]).to(device)
+    dims = [Z.shape[1] for Z in Zd]
+    off = np.concatenate([[0], np.cumsum(dims)]).astype(int)
+    tops = np.empty(n_perm, dtype=np.float64)
+    for p in range(n_perm):
+        Zp = [G0] + [torch.from_numpy(Z0[v][S32._block_perm(order_of, by_size, rng, n)]).to(device)
+                     for v in range(1, m)]
+        M = np.eye(off[-1], dtype=np.float64)
+        for i in range(m):
+            for j in range(i + 1, m):
+                Rij = (Zp[i].T @ Zp[j]).double().cpu().numpy() / (n - 1)
+                M[off[i]:off[i + 1], off[j]:off[j + 1]] = Rij
+                M[off[j]:off[j + 1], off[i]:off[i + 1]] = Rij.T
+        tops[p] = float(np.linalg.eigvalsh(M)[-1])
+    del G0, Zp
+    torch.cuda.empty_cache()
+    return tops
+
+
+_CPU_NULL = S32.deflated_null
+
+
+def use_gpu_null(on):
+    S32.deflated_null = deflated_null_gpu if on else _CPU_NULL
+
+
+# =============================================================================
 # Views (real data)
 # =============================================================================
-def vitl_paths():
-    return (os.path.join(VITL_GATHER, "cls_raw_by_7b_row.f16.mmap"),
-            os.path.join(VITL_GATHER, "present.npy"),
-            os.path.join(VITL_GATHER, "gather_report.json"))
+def vitl_paths(variant="vitl_v2"):
+    _, _, mm, pr, rp = VITL_FIELDS[variant]
+    return (os.path.join(VITL_GATHER, mm), os.path.join(VITL_GATHER, pr), os.path.join(VITL_GATHER, rp))
 
 
 def load_view(v, ridx):
@@ -112,10 +171,10 @@ def load_view(v, ridx):
     from interrogation import io as iio
     srt = np.argsort(ridx)
     inv = np.empty_like(srt); inv[srt] = np.arange(len(srt))
-    if v == "vitl_v2":
-        mp, pp, _ = vitl_paths()
+    if v in VITL_FIELDS:
+        mp, pp, _ = vitl_paths(v)
         N = len(np.load(pp, mmap_mode="r"))
-        mm = np.memmap(mp, np.float16, "r", shape=(N, 1024))
+        mm = np.memmap(mp, np.float16, "r", shape=(N, VITL_FIELDS[v][1]))
         X = np.asarray(mm[ridx[srt]], np.float32)[inv]
         X /= np.maximum(np.linalg.norm(X, axis=1, keepdims=True), 1e-6)
         return X
@@ -128,7 +187,7 @@ def partners(variants):
     from interrogation import io as iio
     N = iio.manifest_len(ANCHOR)
     out = {ANCHOR: np.arange(N, dtype=np.int64)}
-    need = [v for v in variants if v not in (ANCHOR, "vitl_v2")]
+    need = [v for v in variants if v not in (ANCHOR,) and v not in VITL_FIELDS]
     if need:
         al = pd.read_parquet(os.path.join(iio.out_dir(ANCHOR), "cross_variant_alignment.parquet"),
                              columns=[f"global_index_{v}" for v in [ANCHOR] + need] + ["confident"])
@@ -138,10 +197,11 @@ def partners(variants):
             p = np.full(N, -1, np.int64)
             p[g7] = al[f"global_index_{v}"].to_numpy(np.int64)
             out[v] = p
-    if "vitl_v2" in variants:
-        _, pp, _ = vitl_paths()
-        pres = np.load(pp)
-        out["vitl_v2"] = np.where(pres, np.arange(N, dtype=np.int64), -1)
+    for v in variants:
+        if v in VITL_FIELDS:
+            _, pp, _ = vitl_paths(v)
+            pres = np.load(pp)
+            out[v] = np.where(pres, np.arange(N, dtype=np.int64), -1)
     return out
 
 
@@ -236,6 +296,31 @@ def zone_profile(T, zone, sd_corpus, zones=None):
                          "r_min": rmin, "rho": rho,
                          "legible": bool(rmin >= LEGIBLE_R), "varying": bool(rho >= VARY_RHO)})
     return recs
+
+
+def source_invariance(T, src, min_n=SRC_MIN_N, rng=None):
+    """Per axis: min over sources (with ≥ min_n frames; matched n = min_n drawn per source) of
+    the min pairwise cross-view |corr| INSIDE the source. An axis that agrees across backbones
+    only when sources are mixed is a source axis; one that agrees within every source is
+    source-invariant."""
+    rng = rng or np.random.default_rng(SEED)
+    K = T[0].shape[1]
+    m = len(T)
+    per_src = {}
+    for sname in np.unique(src):
+        idx = np.flatnonzero(src == sname)
+        if len(idx) < min_n:
+            continue
+        idx = rng.choice(idx, size=min_n, replace=False)
+        r = np.empty(K)
+        for k in range(K):
+            cs = [abs(float(np.corrcoef(T[i][idx, k], T[j][idx, k])[0, 1]))
+                  for i in range(m) for j in range(i + 1, m)]
+            r[k] = min(cs)
+        per_src[str(sname)] = r
+    if not per_src:
+        return {}, np.full(K, np.nan)
+    return per_src, np.min(np.stack(list(per_src.values())), 0)
 
 
 def extent_fraction(recs, weights):
@@ -483,6 +568,38 @@ def run_battery():
     rep["gates"]["subsumption"] = bool(K6 >= 9 and cons and sub >= 0.9)
     log(f"arm6: K_ext {K6}; {len(cons)} global-missed axis×view pairs; subsumed {sub}")
 
+    # arm 7 — GPU null equivalence (same rng stream ⇒ per-perm agreement)
+    gpu_ok = None
+    try:
+        import torch
+        gpu_ok = torch.cuda.is_available()
+    except Exception:
+        gpu_ok = False
+    if gpu_ok:
+        Zs_ = S32.mcca(views, 48, n_comp=16)[3]
+        Zd_ = S32.deflate_whiten(Zs_, S32.mcca(views, 48, n_comp=16)[1], 3)
+        tc = _CPU_NULL(Zd_, blocks, 30, np.random.default_rng(77))
+        tg = deflated_null_gpu(Zd_, blocks, 30, np.random.default_rng(77), device="cuda")
+        rel = float(np.max(np.abs(tc - tg) / np.maximum(np.abs(tc), 1e-9)))
+        rep["arms"]["7_gpu_null"] = {"max_rel_diff": rel, "n_perm": 30, "cpu_null95": float(np.percentile(tc, 95)),
+                                     "gpu_null95": float(np.percentile(tg, 95))}
+        rep["gates"]["gpu_null_equivalent"] = rel < 1e-3
+        log(f"arm7: GPU null max rel diff {rel:.2e}")
+    else:
+        rep["arms"]["7_gpu_null"] = {"skipped": "no CUDA device at battery time"}
+        log("arm7: SKIPPED (no CUDA) — derive with S32_DEVICE=cuda will refuse")
+    # arm 8 — source invariance: a source-bound latent vs a source-invariant one
+    rng8 = np.random.default_rng(8)
+    n8 = 60000
+    src8 = rng8.integers(0, 3, n8)
+    lat_inv = rng8.standard_normal(n8)
+    lat_src = np.array([-1.0, 0.0, 1.0])[src8] + 0.15 * rng8.standard_normal(n8)
+    T8 = [np.stack([lat_inv, lat_src], 1) + 0.3 * rng8.standard_normal((n8, 2)) for _ in range(2)]
+    _, rmin8 = source_invariance(T8, src8, min_n=15000, rng=rng8)
+    rep["arms"]["8_source_invariance"] = {"r_min_invariant": float(rmin8[0]), "r_min_source_bound": float(rmin8[1])}
+    rep["gates"]["source_invariance"] = bool(rmin8[0] >= LEGIBLE_R and rmin8[1] < LEGIBLE_R)
+    log(f"arm8: within-source r_min invariant {rmin8[0]:.2f} / source-bound {rmin8[1]:.2f}")
+    rep["gpu_certified"] = bool(gpu_ok and rep["gates"].get("gpu_null_equivalent", False))
     rep["verdict"] = "PASS" if all(rep["gates"].values()) else "FAIL"
     rep["seconds"] = time.time() - t0
     rep["shas"] = module_shas()
@@ -493,7 +610,8 @@ def run_battery():
     log(f"battery verdict: {rep['verdict']} ({rep['seconds']:.0f}s)")
     if rep["verdict"] == "PASS":
         with open(MARKER, "w") as f:
-            json.dump({"verdict": "PASS", **rep["shas"], "at": time.strftime("%Y-%m-%dT%H:%M:%S")}, f)
+            json.dump({"verdict": "PASS", **rep["shas"], "gpu_certified": rep["gpu_certified"],
+                       "at": time.strftime("%Y-%m-%dT%H:%M:%S")}, f)
         log(f"marker written: {MARKER}")
         return 0
     if os.path.exists(MARKER):
@@ -522,11 +640,15 @@ def cmd_gather_vitl(a):
     import torch
     from interrogation import io as iio
     os.makedirs(VITL_GATHER, exist_ok=True)
-    mp, pp, rp = vitl_paths()
+    variant = {"cls_raw": "vitl_v2", "global": "vitl_global_v2"}[a.field]
+    field, dim = VITL_FIELDS[variant][0], VITL_FIELDS[variant][1]
+    mp, pp, rp = vitl_paths(variant)
     man = iio.manifest_cols(("embedding_file", "row_index_in_file", "sample_key", "image_type"), ANCHOR)
     N = len(man)
-    mm = np.memmap(mp, np.float16, "r+" if os.path.exists(mp) else "w+", shape=(N, 1024))
+    mm = np.memmap(mp, np.float16, "r+" if os.path.exists(mp) else "w+", shape=(N, dim))
     present = np.load(pp) if os.path.exists(pp) else np.zeros(N, bool)
+    idx_p = os.path.join(VITL_OUT, "patch_stream_index.json")
+    index = json.load(open(idx_p)) if os.path.exists(idx_p) else {}
     files = man.embedding_file.to_numpy()
     order = np.argsort(files, kind="stable")
     uf, start = np.unique(files[order], return_index=True)
@@ -538,11 +660,15 @@ def cmd_gather_vitl(a):
         if present[rows].all():
             continue
         stem = f[:-3] if f.endswith(".pt") else f
-        p = os.path.join(VITL_DIR, stem + ".vitl.cls.pt")
-        if not os.path.exists(p):
+        # sidecar location from the stream index (stem -> dir; the stream moved from DISK_1 to
+        # EXTERNAL_4 after the 2026-09-03 reboot), falling back to the known roots
+        cands = [os.path.join(idx_dir, stem + ".vitl.cls.pt")] if (idx_dir := index.get(stem)) else []
+        cands += [os.path.join(r_, stem + ".vitl.cls.pt") for r_ in VITL_ROOTS]
+        p = next((c for c in cands if os.path.exists(c)), None)
+        if p is None:
             missing.append(stem); continue
         t = torch.load(p, map_location="cpu", weights_only=False)
-        cls = t["cls_raw"].numpy()
+        cls = t[field].numpy()
         rif = man.row_index_in_file.to_numpy()[rows]
         sk = man.sample_key.to_numpy()[rows]
         it = man.image_type.to_numpy()[rows]
@@ -558,7 +684,7 @@ def cmd_gather_vitl(a):
             mm.flush(); np.save(pp, present)
             log(f"gathered {done} shards ({present.sum():,} rows) {time.time() - t0:.0f}s")
     mm.flush(); np.save(pp, present)
-    rep = {"n_files": int(len(uf)), "n_gathered_now": done, "n_rows_present": int(present.sum()),
+    rep = {"field": field, "dim": dim, "n_files": int(len(uf)), "n_gathered_now": done, "n_rows_present": int(present.sum()),
            "n_rows": int(N), "missing_shards": missing, "key_mismatch_shards": mism,
            "complete": bool(present.sum() == N), "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
     json.dump(rep, open(rp, "w"), indent=1)
@@ -629,14 +755,19 @@ def cmd_derive(a):
     d = frame_dir(frame)
     rep_p = os.path.join(d, "discovery_report.json")
     ax_dir = os.path.join(iio.out_dir(ANCHOR), "axis_discovery")
-    if frame == "FD":
+    if frame in ("FD", "FDt"):
         if not os.path.exists(STREAM_MARKER):
             log("REFUSED: FD needs PATCH_STREAM_CERTIFIED.marker"); return 2
-        g = json.load(open(vitl_paths()[2]))
+        g = json.load(open(vitl_paths(variants[1])[2]))
         if not g["complete"]:
             log(f"REFUSED: ViT-L CLS gather incomplete ({g['n_rows_present']:,}/{g['n_rows']:,})"); return 2
         if not os.path.exists(os.path.join(out_root(), "F3", "discovery_report.json")):
             log("REFUSED: FD family tags need the F3 extended frame first"); return 2
+    if S32_DEVICE != "cpu":
+        if not json.load(open(MARKER)).get("gpu_certified"):
+            log("REFUSED: S32_DEVICE=cuda but the battery did not certify the GPU null (arm 7)"); return 2
+        use_gpu_null(True)
+        log(f"deflated null on {S32_DEVICE} (arm-7 certified; strict fp32, same permutation stream)")
     rows = np.load(os.path.join(ax_dir, "sample_rows_anchor.npy"))
     part = partners(variants)
     okr = np.ones(len(rows), bool)
@@ -660,6 +791,7 @@ def cmd_derive(a):
                                     pair_floor=PAIR_FLOOR, seed=SEED_DISC, max_k=a.max_k,
                                     progress=True)
         rep.update({"frame": frame, "variants": variants, "seed": SEED_DISC, "max_k": a.max_k,
+                    "null_device": S32_DEVICE,
                     "n_rows_dropped": int((~okr).sum()), "shas": module_shas(),
                     "pair_names": {f"{i}-{j}": f"{variants[i]}~{variants[j]}"
                                    for i in range(len(variants)) for j in range(i + 1, len(variants))}})
@@ -668,7 +800,7 @@ def cmd_derive(a):
         np.save(os.path.join(d, "rows_7b.npy"), rows)
         for v, X in zip(variants, views):
             np.save(os.path.join(d, f"mu_{v}.npy"), X.mean(0, dtype=np.float64))
-        S = scores_of(views[0], axes[0][:, :max(K, 1)])
+        S = scores_of(views[0], axes[0])                 # SD for every component (to the floor)
         np.save(os.path.join(d, "score_sd_7b.npy"), S.std(0))
         with open(rep_p, "w") as f:
             json.dump(rep, f, indent=1, default=float)
@@ -754,14 +886,32 @@ def cmd_derive(a):
 # =============================================================================
 # attribute
 # =============================================================================
+def axis_bar(rep, k):
+    """Highest containment bar at which axis k is inside the discovered prefix."""
+    for b in ("0.95", "0.9", "0.85", "0.8", "0.75", "0.7", "0.65", "0.6", "0.55", "0.5"):
+        if k < int(rep["K_curve"].get(b, 0)):
+            return float(b)
+    return float("nan")
+
+
 def _load_frame(frame):
+    """All axes down to the floor bar 0.5 (user mandate 2026-09-03: recover as many axes as
+    possible); K@0.8 stays the operating convention and every axis carries its `bar`."""
     d = frame_dir(frame)
     rep = json.load(open(os.path.join(d, "discovery_report.json")))
-    K = int(rep["K"])
+    K = int(rep.get("K_curve", {}).get("0.5", rep["K"]))
     variants = rep["variants"]
     axes = {v: np.load(os.path.join(d, f"axes_{v}.npy"))[:, :K] for v in variants}
     mu = {v: np.load(os.path.join(d, f"mu_{v}.npy")) for v in variants}
-    sd = np.load(os.path.join(d, "score_sd_7b.npy"))[:K]
+    sd = np.load(os.path.join(d, "score_sd_7b.npy"))
+    if len(sd) < K:                                   # frame derived before the to-the-floor rule
+        rows = np.load(os.path.join(d, "rows_7b.npy"))
+        X = load_view(ANCHOR, rows)
+        sd = scores_of(X, np.load(os.path.join(d, f"axes_{ANCHOR}.npy")), mu[ANCHOR]).std(0)
+        del X
+        np.save(os.path.join(d, "score_sd_7b.npy"), sd)
+        log(f"score SD recomputed for all {len(sd)} components")
+    sd = sd[:K]
     return d, rep, K, variants, axes, mu, sd
 
 
@@ -803,9 +953,22 @@ def cmd_attribute(a):
         else:
             v = man[c].fillna("_na").astype(str).to_numpy()
         covs[c] = np.unique(v, return_inverse=True)[1]
-    cs = capture_share(S, cell, covs)
-    log(f"capture share: n {cs['n']:,} in {cs['n_cells']:,} cells; within R² median "
-        f"{np.median(cs['r2_within']):.3f}, max {cs['r2_within'].max():.3f}")
+    cs = capture_share(S, cell, covs)                                   # registered joint (all)
+    cs_app = capture_share(S, cell, {c: covs[c] for c in APPARATUS_COVARS})   # Amendment 1: badge basis
+    cs_sea = capture_share(S, cell, {c: covs[c] for c in SEASON_COVARS})
+    log(f"capture share: n {cs['n']:,} in {cs['n_cells']:,} cells; within R² joint median "
+        f"{np.median(cs['r2_within']):.3f} / apparatus median {np.median(cs_app['r2_within']):.3f} "
+        f"(max {cs_app['r2_within'].max():.3f}) / season median {np.median(cs_sea['r2_within']):.3f}")
+    # source invariance (Amendment 1): agreement of the views INSIDE each source at matched n
+    T = []
+    for v in variants:
+        Xv = load_view(v, partners(variants)[v][rows]) if v != ANCHOR else None
+        T.append(S if v == ANCHOR else scores_of(Xv, axes[v], mu[v]))
+        del Xv
+    per_src, rmin_src = source_invariance(T, man.source.fillna("_na").astype(str).to_numpy())
+    del T
+    log(f"source invariance over {list(per_src)}: r_min median {np.nanmedian(rmin_src):.2f}, "
+        f"min {np.nanmin(rmin_src):.2f}")
     # 4b channel A on the caption frames + 4c environment share
     voc = pd.read_parquet(os.path.join(S37.OUT, "vocabulary.parquet"))
     meta = json.load(open(os.path.join(S37.OUT, "vocabulary_meta.json")))
@@ -825,8 +988,22 @@ def cmd_attribute(a):
     k_pole = max(POLE_MIN, int(POLE_Q * len(ridx)))
     rng = np.random.default_rng(SEED)
     poles = {}
+    pt_p = os.path.join(d, "pole_terms.json")
+    if os.path.exists(pt_p) and json.load(open(pt_p)).get("K", 0) <= K and not a.recompute_terms:
+        old = json.load(open(pt_p))["poles"]
+        poles = {int(k): v for k, v in old.items()}
+        for k in poles:                       # re-classify against the current capture list
+            for pole in poles[k].values():
+                for x in pole["top"]:
+                    x["class"] = "capture" if capture_partition([x["term"]], cap_list)[0] else "environment"
+                sig = [x for x in pole["top"] if x["sig"]]
+                pole["env_share"] = (float(np.mean([x["class"] == "environment" for x in sig]))
+                                     if sig and pole["n_sig"] <= len(pole["top"]) else pole["env_share"])
+        log(f"channel A: reused {len(poles)} axes' pole terms from disk (re-classified)")
     t0 = time.time()
     for k in range(K):
+        if k in poles:
+            continue
         poles[k] = pole_terms_channel_a(P, Sc[:, k], blocks, prior_p, rng, k_pole,
                                         vocab=voc.term.to_numpy(), is_capture=is_cap)
         if (k + 1) % 10 == 0:
@@ -835,10 +1012,16 @@ def cmd_attribute(a):
     for k in range(K):
         pp, nn = poles[k]["pos"], poles[k]["neg"]
         es = [x for x in (pp["env_share"], nn["env_share"]) if x is not None]
-        recs.append({"axis": k, "r2_within": float(cs["r2_within"][k]),
+        recs.append({"axis": k, "bar": axis_bar(rep, k), "r2_within": float(cs["r2_within"][k]),
+                     "r2_apparatus": float(cs_app["r2_within"][k]),
+                     "r2_season": float(cs_sea["r2_within"][k]),
                      **{f"eta2_{c}": float(cs["eta2"][c][k]) for c in cs["eta2"]},
                      "place_share": float(cs["place_share"][k]),
-                     "capture_suspect": bool(cs["r2_within"][k] >= CAPTURE_BAR),
+                     "capture_suspect": bool(cs_app["r2_within"][k] >= CAPTURE_BAR),
+                     "seasonal": bool(cs_sea["r2_within"][k] >= CAPTURE_BAR),
+                     "r_min_within_source": float(rmin_src[k]),
+                     **{f"r_min_src_{sname}": float(v[k]) for sname, v in per_src.items()},
+                     "source_bound": bool(np.isfinite(rmin_src[k]) and rmin_src[k] < LEGIBLE_R),
                      "n_sig_pos": pp["n_sig"], "n_sig_neg": nn["n_sig"],
                      "env_share_pos": pp["env_share"], "env_share_neg": nn["env_share"],
                      "capture_content": bool(len(es) == 2 and max(es) < CONTENT_BAR),
@@ -853,7 +1036,8 @@ def cmd_attribute(a):
                "at": time.strftime("%Y-%m-%dT%H:%M:%S")},
               open(os.path.join(d, "pole_terms.json"), "w"), indent=1)
     n_cs = sum(r["capture_suspect"] for r in recs); n_cc = sum(r["capture_content"] for r in recs)
-    log(f"DONE attribute {a.frame}: {n_cs}/{K} capture-suspect (R²≥{CAPTURE_BAR}), "
+    log(f"seasonal {sum(r['seasonal'] for r in recs)}/{K}; source-bound {sum(r['source_bound'] for r in recs)}/{K}")
+    log(f"DONE attribute {a.frame}: {n_cs}/{K} capture-suspect (apparatus R²≥{CAPTURE_BAR}), "
         f"{n_cc}/{K} capture-content (env share<{CONTENT_BAR} both poles); Ø audit {aud}; "
         f"capture list {cap_status}")
     return 0
@@ -989,6 +1173,17 @@ def cmd_report(a):
         os.path.join(d, "extent_summary.parquet")) else None
     fam = pd.read_parquet(os.path.join(d, "family_tags.parquet")).set_index("axis") if os.path.exists(
         os.path.join(d, "family_tags.parquet")) else None
+    if fam is not None and len(fam) < K:          # tags were written for K@0.8 only — extend to the floor
+        f3 = json.load(open(os.path.join(out_root(), "F3", "discovery_report.json")))
+        A3 = np.load(os.path.join(out_root(), "F3", f"axes_{ANCHOR}.npy"))
+        Q8, Q5 = orth(A3[:, :f3["K"]]), orth(A3[:, :f3["K_curve"]["0.5"]])
+        A = np.load(os.path.join(d, f"axes_{ANCHOR}.npy"))
+        recs = [{"axis": k, "cos_F3_K08": containment(A[:, k], Q8), "cos_F3_K05": containment(A[:, k], Q5)} for k in range(K)]
+        for r_ in recs:
+            r_["family_tag"] = "family-general" if r_["cos_F3_K08"] >= FAMILY_COS else "DINO-specific"
+        fam = pd.DataFrame(recs); fam.to_parquet(os.path.join(d, "family_tags.parquet"), index=False)
+        fam = fam.set_index("axis")
+        log(f"family tags extended to all {K} axes")
     names = json.load(open(os.path.join(d, "names.json")))["names"] if os.path.exists(
         os.path.join(d, "names.json")) else {}
     rows = []
@@ -996,12 +1191,15 @@ def cmd_report(a):
         c = pc.get(k, {})
         gate = ("containment" if not c.get("stable", True) else "pair" if not c.get("pair_ok", True)
                 else "holdout" if not c.get("holdout_ok", True) else "null" if not c.get("null_ok", True) else "")
-        r_ = {"axis": k, "lambda": c.get("lambda"), "cos_hf": c.get("halffull_subspace_cos"),
+        r_ = {"axis": k, "bar": axis_bar(rep, k), "lambda": c.get("lambda"), "cos_hf": c.get("halffull_subspace_cos"),
               "min_pair": c.get("min_pairwise_corr"), "binding_gate": gate,
               "family_tag": fam.family_tag[k] if fam is not None else "F3",
               "capture_suspect": bool(att.capture_suspect[k]) if att is not None else None,
               "r2_within": float(att.r2_within[k]) if att is not None else None,
               "capture_content": bool(att.capture_content[k]) if att is not None else None,
+              "seasonal": bool(att.seasonal[k]) if att is not None and "seasonal" in att else None,
+              "source_bound": bool(att.source_bound[k]) if att is not None and "source_bound" in att else None,
+              "r_min_within_source": float(att.r_min_within_source[k]) if att is not None and "r_min_within_source" in att else None,
               "env_share": (min(x for x in (att.env_share_pos[k], att.env_share_neg[k]) if x is not None)
                             if att is not None and (att.env_share_pos[k] is not None or att.env_share_neg[k] is not None) else None),
               "extent_badge": ext.extent_badge[k] if ext is not None else None,
@@ -1012,24 +1210,31 @@ def cmd_report(a):
         rows.append(r_)
     tab = pd.DataFrame(rows)
     tab.to_parquet(os.path.join(d, "env_axes_table.parquet"), index=False)
-    summ = {"frame": a.frame, "K": K, "K_curve": rep["K_curve"], "gates": rep.get("gates"),
+    summ = {"frame": a.frame, "K_at_08": int(rep["K"]), "K_reported_to_floor": K, "K_curve": rep["K_curve"], "gates": rep.get("gates"),
             "provisional": bool(rep.get("provisional", False)),
             "n_capture_suspect": int(tab.capture_suspect.sum()) if att is not None else None,
             "n_capture_content": int(tab.capture_content.sum()) if att is not None else None,
             "extent_badges": tab.extent_badge.value_counts().to_dict() if ext is not None else None,
             "family_tags": tab.family_tag.value_counts().to_dict() if fam is not None else None,
-            "environment_axes": int(((~tab.capture_suspect.fillna(False)) & (~tab.capture_content.fillna(False))).sum()) if att is not None else None,
+            "n_seasonal": int(tab.seasonal.fillna(False).sum()) if att is not None else None,
+            "n_source_bound": int(tab.source_bound.fillna(False).sum()) if att is not None else None,
+            "environment_axes": int(((~tab.capture_suspect.fillna(False)) & (~tab.capture_content.fillna(False))
+                                     & (~tab.source_bound.fillna(False))).sum()) if att is not None else None,
             "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
     json.dump(summ, open(os.path.join(d, "env_axes_report.json"), "w"), indent=1, default=float)
     lines = [f"# {a.frame} legible environment axes — report", f"\n{json.dumps(summ, default=float)}",
-             "\n| axis | gate | family | capture R² | env share | extent | f | range km | + terms | − terms |",
-             "|---|---|---|---|---|---|---|---|---|---|"]
+             "\n| axis | bar | gate | family | apparatus R² | season R² | src r_min | env share | extent | f | range km | + terms | − terms |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     def fmt(x, spec):
         return "" if x is None or (isinstance(x, float) and not np.isfinite(x)) else format(x, spec)
     for r_ in rows:
-        lines.append("| %d | %s | %s | %s%s | %s%s | %s | %s | %s | %s | %s |" % (
-            r_["axis"], r_["binding_gate"], r_["family_tag"],
-            fmt(r_["r2_within"], ".2f"), " ⚑" if r_["capture_suspect"] else "",
+        r2a = att.r2_apparatus[r_["axis"]] if att is not None and "r2_apparatus" in att else r_["r2_within"]
+        r2s = att.r2_season[r_["axis"]] if att is not None and "r2_season" in att else None
+        lines.append("| %d | %s | %s | %s | %s%s | %s%s | %s%s | %s%s | %s | %s | %s | %s | %s |" % (
+            r_["axis"], fmt(r_["bar"], ".2f"), r_["binding_gate"], r_["family_tag"],
+            fmt(None if r2a is None else float(r2a), ".2f"), " ⚑" if r_["capture_suspect"] else "",
+            fmt(None if r2s is None else float(r2s), ".2f"), " ❄" if r_["seasonal"] else "",
+            fmt(r_["r_min_within_source"], ".2f"), " ⚑" if r_["source_bound"] else "",
             fmt(r_["env_share"], ".2f"), " ⚑" if r_["capture_content"] else "",
             r_["extent_badge"] or "", fmt(r_["f_lv"], ".2f"), fmt(r_["range_km"], ".1f"),
             r_["pos_terms"], r_["neg_terms"]))
@@ -1044,6 +1249,8 @@ def main():
                                     "extent", "names", "report"])
     ap.add_argument("--frame", choices=list(FRAMES), default="F3")
     ap.add_argument("--max-k", type=int, default=MAX_K)
+    ap.add_argument("--recompute-terms", action="store_true")
+    ap.add_argument("--field", choices=["cls_raw", "global"], default="cls_raw")
     a = ap.parse_args()
     return {"battery": lambda a: run_battery(), "gather-vitl": cmd_gather_vitl,
             "bootstrap-f3": cmd_bootstrap_f3,

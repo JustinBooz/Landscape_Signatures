@@ -14,9 +14,11 @@ from rasterio.warp import reproject, Resampling
 from rasterio.transform import from_origin
 
 ROOT = Path(__file__).resolve().parent
-DATA, OUT = ROOT / 'data', ROOT / 'out'
-RAS = OUT / 'rasters'; RAS.mkdir(parents=True, exist_ok=True)
-TILE = (2559, 1142); FAR_KM = 250
+import argparse
+_ap = argparse.ArgumentParser(); _ap.add_argument('--tile', default='2559-1142'); _ap.add_argument('--no-glo', action='store_true'); _args = _ap.parse_args()
+TILE = tuple(int(v) for v in _args.tile.split('-')); FAR_KM = 250
+DATA = ROOT / 'data' if TILE == (2559, 1142) else ROOT / 'data' / _args.tile
+OUT = ROOT / 'out'; RAS = OUT / 'rasters' if TILE == (2559, 1142) else OUT / f'rasters_{_args.tile}'; RAS.mkdir(parents=True, exist_ok=True)
 
 def mosaic_swiss(sub, res, R, name):
     """Place aligned swisstopo 1-km COG tiles into one float32 array; NaN where no tile / nodata."""
@@ -76,7 +78,9 @@ def main():
     metas['alti05'] = mosaic_swiss('alti05', 0.5, 1, 'alti05')
     metas['dsm05'] = mosaic_swiss('dsm05', 0.5, 3, 'dsm05')
     metas['alti2'] = mosaic_swiss('alti2', 2.0, 17, 'alti2')
-    metas['glo30'] = mosaic_glo30()
+    metas['glo30'] = None if _args.no_glo else mosaic_glo30()
+    if _args.no_glo:
+        metas['built'] = time.strftime('%Y-%m-%d %H:%M:%S'); json.dump(metas, open(RAS / 'rasters_meta.json', 'w'), indent=1); print('DONE (no glo) %.0fs' % (time.time() - t)); return
     # datum offset: GLO-30 vs swissALTI3D 2 m on random points inside the 2 m mosaic (land only = non-NaN in alti2)
     rng = np.random.default_rng(0); a2 = np.load(RAS / 'alti2.npy', mmap_mode='r'); g = np.load(RAS / 'glo30.npy', mmap_mode='r')
     m2 = metas['alti2']; xs = rng.uniform(m2['x0'], m2['x0'] + m2['n'] * m2['res'], 200000); ys = rng.uniform(m2['y_top'] - m2['n'] * m2['res'], m2['y_top'], 200000)

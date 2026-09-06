@@ -18,15 +18,20 @@ if [ ! -d "$OUT/PRE_F16_2026-09-02" ]; then
   done
   say "pre-F16 bridge outputs moved to PRE_F16_2026-09-02/"
 fi
-# CERTIFY ONLY first (~10 min on GPU 1 — agreed with the patch session: its 7B
-# fit-sample worker on the 4090 waits while this runs). annotate is a separate,
-# longer step (~25 min) and runs afterwards only when no 7b-sample* unit is active.
+# CERTIFY ONLY first (~10 min, ~10 GB VRAM). Pick the card with >= 20 GB FREE (two OOMs at 12 GB free: the bridge's 528-px batch needs more than the margin left beside the screener) at launch time
+# (21:13 attempt OOM'd on GPU 0: screener 18.5 GB + s35 null left 600 MB); poll every 60 s;
+# retry the certify up to 3 times if it still fails. annotate is a separate, longer step later.
 PY=/home/jubooz/anaconda3/envs/dinotxt/bin/python
 GP=$R/graph_pipeline
-say "certify (n_per_class=240) on GPU 0 (the idle 5090; certify-1 holds VRAM but is CPU-bound) through the gate"
-/usr/bin/bash $R/scripts/one_off/_gated_run.sh 30 f16-bridge-certify /usr/bin/bash -c \
-  "cd $GP && env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 PYTHONUNBUFFERED=1 $PY dinotxt_bridge.py certify --n-per-class 240 >> $R/v2_data/logs/dinotxt_axes.log 2>&1"
-rc=$?; say "certify rc=$rc"
+pick_gpu() { nvidia-smi --query-gpu=index,memory.free --format=csv,noheader,nounits | awk -F', ' '$2>=20000{print $1; exit}'; }
+run_bridge() {  # <subcommand...> ; returns rc
+  local g=""; while [ -z "$g" ]; do g=$(pick_gpu); [ -z "$g" ] && sleep 60; done
+  say "bridge $1 on GPU $g ($(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits -i $g) MiB free) through the gate"
+  /usr/bin/bash $R/scripts/one_off/_gated_run.sh 30 f16-bridge-$1 /usr/bin/bash -c \
+    "cd $GP && env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=$g PYTHONUNBUFFERED=1 $PY dinotxt_bridge.py $* >> $R/v2_data/logs/dinotxt_axes.log 2>&1"
+}
+rc=1; for attempt in 1 2 3; do run_bridge certify --n-per-class 240; rc=$?; say "certify attempt $attempt rc=$rc"; [ $rc -eq 0 ] && break; sleep 120; done
+[ $rc -ne 0 ] && { say "certify FAILED 3x — stopping (no comparison, no annotate)"; exit 3; }
 /home/jubooz/anaconda3/envs/baukultur_vpr/bin/python - <<'PY' >> "$LOG" 2>&1
 import json, os
 O="/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_7b/dinotxt_bridge"
@@ -42,7 +47,5 @@ PY
 # annotate: wait until the patch session's 7B fit-sample units are gone, then run.
 say "annotate: waiting for no active 7b-sample* / certify-* unit"
 while systemctl --user list-units --no-legend --state=active '7b-sample*' 'certify-*' | /usr/bin/grep -q .; do sleep 300; done
-/usr/bin/bash $R/scripts/one_off/_gated_run.sh 30 f16-bridge-annotate /usr/bin/bash -c \
-  "cd $GP && env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=1 PYTHONUNBUFFERED=1 $PY dinotxt_bridge.py annotate --n-frames 500 >> $R/v2_data/logs/dinotxt_axes.log 2>&1"
-say "annotate rc=$?"
+run_bridge annotate --n-frames 500; say "annotate rc=$?"
 say "=== done ==="

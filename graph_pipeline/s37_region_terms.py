@@ -334,8 +334,9 @@ def _region_codes_for_frames(fr_rows):
     have = np.array([os.path.exists(os.path.join(cd, s + ".codes.npz")) for s in fr_rows.stem])
     fr_rows = fr_rows[have].reset_index(drop=True)
     parts, cells_parts = [], []
+    from s36_region_sae import load_codes
     for st, g in fr_rows.groupby("stem", sort=False):
-        A = sparse.load_npz(os.path.join(cd, st + ".codes.npz")).tocsr()
+        A = load_codes(os.path.join(cd, st + ".codes.npz"))
         rows = (g.row_index_in_file.values[:, None] * CELLS + np.arange(CELLS)[None, :]).ravel()
         blk = A[rows]
         M = blk.shape[1]
@@ -429,8 +430,11 @@ def cmd_channel_b(a):
     tp = os.path.join(OUT, "text_patch_matrix.npy")
     if not os.path.exists(tp):
         model, tok, _prov = DB._model()
-        _Tf, Tp = DB.embed_texts(model, tok, list(voc.term))
-        np.save(tp, Tp.float().cpu().numpy().astype(np.float16))
+        terms = list(voc.term); parts = []
+        for i in range(0, len(terms), 500):                 # block-wise: embed_texts keeps a block's 80x templates on the GPU
+            _Tf, Tp_b = DB.embed_texts(model, tok, terms[i:i + 500], chunk=256)
+            parts.append(np.asarray(Tp_b, np.float32).astype(np.float16)); del _Tf, Tp_b; torch.cuda.empty_cache()
+        np.save(tp, np.concatenate(parts))
         del model
         torch.cuda.empty_cache()
     Tp = torch.from_numpy(np.load(tp).astype(np.float32)).to(a.device)          # (V, 1024) normed
@@ -503,6 +507,11 @@ def cmd_channel_b(a):
                 log(f"  regions {i + 1}/{len(stems)} shards")
     aud = o_audit(__file__, emitted_terms=[str(voc.term[j]) for v in rank_a.values() for j in v[:50]], vocabulary=list(voc.term))
     json.dump({"n_atoms": len(rank_a), "n_poles": len(pole), "top_regions": a.top_regions, "o_audit": aud,
+               "ranking_statistic": "raw cosine of the activation-weighted mean region token vs the text vectors — "
+                                    "UNCENTERED (no modality-gap centering) and UN-NULLED (no hub-corrected null); "
+                                    "provisional until the registered hygiene amendment (per-modality mean-centering + "
+                                    "hub-corrected null) is approved and applied (pipeline/Euler note 2026-09-05)",
+               "provisional": True,
                "partial": PARTIAL, "at": time.strftime("%Y-%m-%dT%H:%M:%S")}, open(os.path.join(OUT, "channel_b_meta.json"), "w"), indent=1)
     log(f"channel B DONE: {len(rank_a)} atoms, {len(pole)} poles; Ø audit {aud}")
     return 0

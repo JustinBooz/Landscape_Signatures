@@ -9,7 +9,7 @@ Concerto), so the effective voxel is grid/scale metres; `scale` is stage-0 measu
 Pooling: mean over every hierarchy level (5 vectors) + the demo-style upcast finest-level mean; all persisted.
 Runs in the `spatial3d` conda env on the GPU given by CUDA_VISIBLE_DEVICES. Resumable per output file.
 """
-import argparse, json, math, os, sys, time
+import argparse, json, math, os, re, sys, time
 from pathlib import Path
 import numpy as np, pandas as pd, torch
 
@@ -17,29 +17,114 @@ ROOT = Path(__file__).resolve().parent
 PILOT = ROOT / 'pilot'; OUT = ROOT / 'embed'; OUT.mkdir(exist_ok=True)
 TILE = (2559, 1142); BLOCK_X0, BLOCK_Y0 = (TILE[0] - 1) * 1000, (TILE[1] - 1) * 1000
 CLASS_NOISE = (7, 18)
+NG = 10
+CLASS_GROUPS = {2: 0, 3: 1, 6: 2, 9: 3, 17: 4, 14: 5, 15: 5, 26: 6, 27: 7, 1: 8}   # swissSURFACE3D gen-1/gen-2; 9 = other
+CLASS_NAMES = ['ground', 'vegetation', 'building_roof', 'water', 'bridge', 'wire_tower', 'facade', 'ext27', 'unclassified', 'other']
+# Cross-schema rule (2026-09-04, agreed with the Euler lane): codes map BY MEANING into the same 10 groups. Noise codes are
+# REMOVED first. Any code not in a source's map -> group 9 'other': pooled in the scene pools (all returns), never in a named
+# class pool. A named group a schema lacks (e.g. façade) is simply absent for that source; provenance carries the schema.
+SOURCE_CLASS_MAPS = {
+    'swisssurface3d': CLASS_GROUPS,
+    'ne_lidar2022': {1: 8, 2: 0, 3: 1, 4: 1, 5: 1, 6: 2, 9: 3, 17: 4, 31: 9},          # 31 = custom SITN code; semantics pending the SITN legend
+    'ag_lidar2024':  {1: 8, 2: 0, 3: 1, 6: 2, 9: 3, 17: 4, 64: 5},                     # 64 = lines/masts (AGIS)
+    'ge_lidar2025':  {1: 8, 2: 0, 3: 1, 4: 1, 5: 1, 6: 2, 9: 3, 17: 4},                # TerraScan legend: extend once read from SITG
+}
+SOURCE_NOISE_CODES = {'swisssurface3d': (7, 18), 'ne_lidar2022': (7, 18), 'ag_lidar2024': (7,), 'ge_lidar2025': (7, 18)}
+def class_groups_for(source_id):
+    return SOURCE_CLASS_MAPS.get(source_id, CLASS_GROUPS), SOURCE_NOISE_CODES.get(source_id, CLASS_NOISE)
 
 class PointBlock:
     """3x3 km block of one swissSURFACE3D cycle, sorted into 20 m cells (numpy only; mirrors pilot/render_pano)."""
     CELL = 20.0
-    def __init__(self, cycle, data_dir=PILOT / 'data' / 'surface3d'):
+    def __init__(self, cycle, data_dir=None, tile=(2559, 1142), source_id='swisssurface3d'):
         import laspy
+        self.source_id = source_id; class_map, noise = class_groups_for(source_id)
+        self.tile = tuple(tile); self.X0, self.Y0 = (self.tile[0] - 1) * 1000, (self.tile[1] - 1) * 1000
+        if data_dir is None:
+            data_dir = PILOT / 'data' / 'surface3d' if self.tile == (2559, 1142) else PILOT / 'data' / f'{self.tile[0]}-{self.tile[1]}' / 'surface3d'
         xs, ys, zs, cl, it = [], [], [], [], []
-        self.files = sorted(data_dir.glob(f'swisssurface3d_{cycle}_*'))
+        allf = sorted(Path(data_dir).glob('*.laz')) + sorted(Path(data_dir).glob('*.las'))
+        assert allf, f'no point-cloud files in {data_dir}'
+        # provenance sidecar (asset layout): {"source_id":..., "years": {"<file name>": year}} — lets non-swisstopo names (AG "2643_1235.laz") carry a year
+        prov = {}
+        pj = Path(data_dir) / 'provenance.json'
+        if pj.exists():
+            try: prov = json.load(open(pj))
+            except Exception: prov = {}
+        if prov.get('source_id') and source_id == 'swisssurface3d':
+            source_id = prov['source_id']; self.source_id = source_id; class_map, noise = class_groups_for(source_id)
+        def fkey(f):
+            m = re.match(r'swisssurface3d_(\d{4})_(\d{4}-\d{4})', f.name)
+            if m: return int(m.group(1)), m.group(2)
+            m = re.match(r'(?:.*_)?(\d{4})_(\d{4})\.la[sz]$', f.name)                     # AGIS-style <E>_<N>.laz
+            yr = int(prov.get('years', {}).get(f.name, prov.get('year', 0)) or 0)
+            return yr, (f'{m.group(1)}-{m.group(2)}' if m else f.stem)
+        keys = {f: fkey(f) for f in allf}; years = sorted({k[0] for k in keys.values()})
+        n_tiles = len({k[1] for k in keys.values()})
+        if cycle not in ('latest', None) and int(cycle) in years and sum(k[0] == int(cycle) for k in keys.values()) >= 0.8 * n_tiles:
+            self.files = [f for f in allf if keys[f][0] == int(cycle)]; self.cycle_actual = int(cycle); self.years_used = [int(cycle)]
+        else:
+            # per 1-km tile, the LATEST survey available (a site may mix survey years; Zermatt = 8 tiles 2021 + 1 tile 2022)
+            best = {}
+            for f in allf:
+                yr, tid = keys[f]
+                if tid not in best or yr > keys[best[tid]][0]: best[tid] = f
+            self.files = sorted(best.values()); self.years_used = sorted({keys[f][0] for f in self.files}); self.cycle_actual = max(self.years_used)
+            if cycle not in ('latest', None):
+                print(f'PointBlock: cycle {cycle} not (fully) present in {Path(data_dir).name} (years {years}) -> per-tile latest, years used {self.years_used}', flush=True)
         for f in self.files:
             las = laspy.read(f)
-            xs.append((np.asarray(las.x) - BLOCK_X0).astype(np.float32)); ys.append((np.asarray(las.y) - BLOCK_Y0).astype(np.float32))
+            xs.append((np.asarray(las.x) - self.X0).astype(np.float32)); ys.append((np.asarray(las.y) - self.Y0).astype(np.float32))
             zs.append(np.asarray(las.z).astype(np.float32)); cl.append(np.asarray(las.classification).astype(np.uint8))
             it.append(np.asarray(las.intensity).astype(np.float32))
         x = np.concatenate(xs); y = np.concatenate(ys); z = np.concatenate(zs); cls = np.concatenate(cl); inten = np.concatenate(it)
-        keep = ~np.isin(cls, CLASS_NOISE)
+        keep = ~np.isin(cls, noise)
         x, y, z, cls, inten = x[keep], y[keep], z[keep], cls[keep], inten[keep]
+        grp = np.full(len(cls), NG - 1, np.uint8)                         # default group 9 'other'
+        for c, g in class_map.items():
+            grp[cls == c] = g
+        self.class_histogram = {int(c): int(n) for c, n in zip(*np.unique(cls, return_counts=True))}
         self.nc = int(math.ceil(3000 / self.CELL))
         cx = np.clip((x / self.CELL).astype(np.int32), 0, self.nc - 1); cy = np.clip((y / self.CELL).astype(np.int32), 0, self.nc - 1)
         key = cy.astype(np.int64) * self.nc + cx; order = np.argsort(key, kind='stable')
-        self.x, self.y, self.z, self.cls, self.inten = x[order], y[order], z[order], cls[order], inten[order]
+        self.x, self.y, self.z, self.cls, self.inten, self.grp = x[order], y[order], z[order], cls[order], inten[order], grp[order]
         counts = np.bincount(key[order], minlength=self.nc * self.nc)
         self.start = np.concatenate([[0], np.cumsum(counts)]).astype(np.int64); self.n = len(x); self.cycle = cycle
-        self.X0, self.Y0 = BLOCK_X0, BLOCK_Y0
+    @classmethod
+    def from_asset(cls, asset_root, tile, cycle='latest'):
+        """Load the 3x3 neighbourhood of `tile` from the NATIONAL SCENE ASSET layout agreed with the Euler lane (2026-09-04):
+        <asset_root>/<tx>-<ty>/*.laz (swisstopo names; cantonal sources with their registry prefix) + optional provenance.json.
+        Same cell index and the same per-tile-latest-survey rule as the pilot loader."""
+        import tempfile, shutil
+        root = Path(asset_root); tx, ty = tile
+        tmp = Path(tempfile.mkdtemp(prefix='asset_block_'))
+        try:
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    d = root / f'{tx + dx}-{ty + dy}'
+                    if d.is_dir():
+                        for f in d.glob('*.laz'):
+                            (tmp / f.name).symlink_to(f.resolve())
+            # merge the nine tiles' sidecars: per-file years from every neighbour, source_id from the central tile
+            merged = {'years': {}}
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    pj = root / f'{tx + dx}-{ty + dy}' / 'provenance.json'
+                    if not pj.exists(): continue
+                    try: pv = json.load(open(pj))
+                    except Exception: continue
+                    merged['years'].update(pv.get('years', {}))
+                    if pv.get('year') and not pv.get('years'):
+                        for f in (root / f'{tx + dx}-{ty + dy}').glob('*.laz'): merged['years'].setdefault(f.name, pv['year'])
+                    if (dx, dy) == (0, 0) and pv.get('source_id'): merged['source_id'] = pv['source_id']
+            if merged['years'] or merged.get('source_id'): json.dump(merged, open(tmp / 'provenance.json', 'w'))
+            blk = cls(cycle, data_dir=tmp, tile=tile); blk.asset_root = str(root)
+            prov = [root / f'{tx + dx}-{ty + dy}' / 'provenance.json' for dx in (-1, 0, 1) for dy in (-1, 0, 1)]
+            blk.asset_provenance = [json.load(open(p)) for p in prov if p.exists()]
+            return blk
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
     def gather(self, vx, vy, r):
         cx0 = max(0, int((vx - r) / self.CELL)); cx1 = min(self.nc - 1, int((vx + r) / self.CELL))
         cy0 = max(0, int((vy - r) / self.CELL)); cy1 = min(self.nc - 1, int((vy + r) / self.CELL))
@@ -120,6 +205,33 @@ def merge_shards(pattern):
     merged = {k: np.concatenate([p[k] for p in parts]) for k in keys}
     m = json.loads(str(parts[0]['meta'])); m['n_scenes'] = int(len(merged['scene_id'])); m['shards'] = [Path(f).name for f in files]
     out = OUT / f'{pattern}.npz'; np.savez_compressed(out, meta=json.dumps(m), **merged); return out
+
+@torch.inference_mode()
+def encode_dense(model, transform, coord, device, amp=False, grp=None):
+    """Per-VOXEL features (finest level, upcast demo convention) with voxel centroids in the input frame (metres, relative to
+    the window centre) and, if `grp` (per input point) is given, a majority class group per voxel (-1 if unknown)."""
+    n_in = len(coord)
+    pt = dict(coord=coord.astype(np.float32), color=np.zeros_like(coord, dtype=np.float32), normal=np.zeros_like(coord, dtype=np.float32))
+    pt = transform(pt); inv = pt['inverse'].cpu().numpy() if isinstance(pt['inverse'], torch.Tensor) else np.asarray(pt['inverse'])
+    n_vox = int(pt['coord'].shape[0])
+    for k in pt.keys():
+        if isinstance(pt[k], torch.Tensor): pt[k] = pt[k].to(device, non_blocking=True)
+    with torch.autocast('cuda', dtype=torch.bfloat16, enabled=amp):
+        point = model(pt)
+    p = point
+    for _ in range(2):
+        parent = p.pop('pooling_parent'); i2 = p.pop('pooling_inverse'); parent.feat = torch.cat([parent.feat, p.feat[i2]], -1); p = parent
+    while 'pooling_parent' in p.keys():
+        parent = p.pop('pooling_parent'); i2 = p.pop('pooling_inverse'); parent.feat = p.feat[i2]; p = parent
+    feat = p.feat.float().cpu().numpy()                                   # (n_vox, D)
+    cnt = np.bincount(inv, minlength=n_vox).astype(np.float32); cnt[cnt == 0] = 1
+    cen = np.stack([np.bincount(inv, weights=coord[:, d], minlength=n_vox) / cnt for d in range(3)], 1).astype(np.float32)
+    g = None
+    if grp is not None:
+        g = np.full(n_vox, -1, np.int64); gg = np.asarray(grp).astype(np.int64)
+        # majority group per voxel via a (voxel, group) histogram
+        key = inv.astype(np.int64) * 16 + np.clip(gg, 0, 15); h = np.bincount(key, minlength=n_vox * 16).reshape(n_vox, 16); g[h.sum(1) > 0] = h.argmax(1)[h.sum(1) > 0]
+    return dict(feat=feat, coord=cen, grp=g, n_in=n_in, n_vox=n_vox)
 
 def main():
     ap = argparse.ArgumentParser()

@@ -14,7 +14,9 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'out'; OUT.mkdir(exist_ok=True)
 MANIFEST = '/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_7b/manifest.parquet'
 CENSUS = '/media/jubooz/DISK_1/landscape_signatures_v2_offload/graph_pipeline_outputs/mapillary_offroad_census/census_images.parquet'
-TILE = (2559, 1142)
+import argparse
+_ap = argparse.ArgumentParser(); _ap.add_argument('--tile', default='2559-1142'); _args = _ap.parse_args()
+TILE = tuple(int(v) for v in _args.tile.split('-')); SFX = '' if TILE == (2559, 1142) else '_' + _args.tile
 H_CAM = {'google': 2.5, 'apple': 2.5, 'mapillary_pano': 2.0, 'mapillary_pano_ch': 2.0,
          'mapillary_expansion': 1.6, 'mapillary_sequence': 1.6, 'flickr': 1.6, 'commons': 1.6}
 
@@ -65,10 +67,10 @@ sc['scene_has_heading'] = sc.n_heading > 0
 print('scenes', len(sc), '| with heading %.1f%%' % (100 * sc.scene_has_heading.mean()),
       '| frames/scene %.2f' % sc.n_frames.mean())
 print('scenes by main source:', sc.source_main.value_counts().to_dict())
-sc.to_parquet(OUT / 'scenes.parquet', index=False)
-fr.drop(columns=['mapillary_image_id_int']).to_parquet(OUT / 'frames.parquet', index=False)
+sc.to_parquet(OUT / f'scenes{SFX}.parquet', index=False)
+fr.drop(columns=['mapillary_image_id_int']).to_parquet(OUT / f'frames{SFX}.parquet', index=False)
 json.dump({'tile': TILE, 'h_cam': H_CAM, 'manifest': MANIFEST, 'census': CENSUS, 'n_frames': int(len(fr)),
            'n_scenes': int(len(sc)), 'heading_frames_frac': float(ok.mean()),
            'heading_scenes_frac': float(sc.scene_has_heading.mean()), 'built': time.strftime('%Y-%m-%d %H:%M:%S')},
-          open(OUT / 'viewpoints_meta.json', 'w'), indent=1)
-print('wrote', OUT / 'scenes.parquet', OUT / 'frames.parquet')
+          open(OUT / f'viewpoints_meta{SFX}.json', 'w'), indent=1)
+print('wrote', OUT / f'scenes{SFX}.parquet')

@@ -127,6 +127,29 @@ downstream step refuses without it; arms A, B, D, F gate — C, E characterize)
   the 7B extractor idiom); the first shard's measured img/s and the projected corpus time are
   recorded in the run manifest before the run continues.
 
+## Amendment 2026-09-04 15:05 (certification arm A2 — reference input; after the first full run)
+The first full A2 run (14:56) failed at 82.6 % of caption frames ≥ 0.999 (median 1.0, p00 0.82). Diagnosis
+(`scripts/one_off/_diag_a2.py`, 200 frames/source): the failures are confined to **mapillary_expansion (68 %)
+and mapillary_sequence (28 %)** caption frames, whose s30 caption jpgs have the same size as the corrected
+tar members but different pixels (mean |diff| 12–39/255 — different processing, not re-encoding); apple,
+google, flickr, commons and both pano sources are pixel-identical. The stream is on the corpus tars by
+construction; the arm's *reference* was wrong for those frames. A2 now gates on the same pixels: (i) the
+s30 jpgs of the pixel-identical sources (~42k frames) + (ii) a seeded source-stratified sample of 20,000
+fit-sample frames decoded from their stored TAR BYTES by the stream's own decoder (every source, incl.
+mapillary). The mapillary s30 frames are measured on a 2,000-frame sample and **reported as a finding**
+(captions for those frames describe a different image version than the corpus embeddings — handed to the
+caption/bridge lane), never gated. Gate floors unchanged (median ≥ 0.999, ≥ 99 % ≥ 0.999).
+
+## Amendment 2026-09-04 15:40 (certification arm B — region-level bar; after the first full run; user "yes")
+First full run: frame-level bars all PASS (median AUC 0.775, 18/24 > 0.55, per-term delta vs the bridge median
+−0.0004); region-max median 0.72 PASS; **the absolute bar "≥ 75 % of terms > 0.55 at region-max" FAILED at 16/24**.
+The 8 misses (white, blue, asia, manicure, particular, controlled-access, travel blog, the contrast) are colour and
+abstract words that do not localize — and the certified bridge itself reaches only 15/24 on the same bar at its
+own 1,089-patch max. The bar exceeded the reference instrument; it is replaced by a REPRODUCTION bar for the region
+level: per-term |region-max AUC − bridge patch-max AUC| median ≤ 0.02 and ≥ 75 % of terms within ±0.05 (measured
+0.009 and 22/24; the two outside, "mini" +0.15 and "controlled-access" +0.07, are mapillary-heavy terms whose bridge
+numbers came from the off-copy s30 pixels — F16). The old fraction is reported, not gated. No data changes.
+
 ## 7. Downstream chain (each gets its own registration; listed here for ordering only)
 1. Region dimension + axis discovery (s31/s32 machinery on 8×8 ViT-L regions; exchangeability
    blocks = images within 500 m cells — regions of one image are never independent);

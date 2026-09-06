@@ -1,6 +1,6 @@
 canton,scenes,source,density
 ZH,1614377,swisssurface3d_gen2,32
-AG,996740,ag_lidar2024,85
+AG,996740,ag_lidar2024,70
 BE,654483,swisssurface3d_gen1,17
 TI,513966,swisssurface3d_gen1,17
 VS,505994,swisssurface3d_gen1,17
@@ -14,12 +14,12 @@ SO,149918,swisssurface3d_gen1,17
 ZG,134835,swisssurface3d_gen2,32
 FR,132345,swisssurface3d_gen1,17
 UR,119256,swisssurface3d_gen1,17
-GE,101763,ge_lidar2025,100
+GE,101763,swisssurface3d_gen1,17
 GL,89143,swisssurface3d_gen2,32
 SH,79323,swisssurface3d_gen2,32
 BL,75155,swisssurface3d_gen1,17
 OW,56920,swisssurface3d_gen1,17
-NE,50381,ne_lidar2022,120
+NE,50381,ne_lidar2022,175
 JU,43029,swisssurface3d_gen1,17
 NW,40267,swisssurface3d_gen1,17
 BS,35299,swisssurface3d_gen1,17

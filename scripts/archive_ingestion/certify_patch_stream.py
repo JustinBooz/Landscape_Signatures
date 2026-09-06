@@ -302,12 +302,23 @@ def arm_F():
 
 
 # ---------------------------------------------------------------- arm A2
-def arm_A2(idx, max_frames=None, batch=32):
-    """Persisted global vs the certified bridge's own forward on the caption frames."""
+MAPILLARY_S30_MISMATCH = {"mapillary_expansion", "mapillary_sequence"}
+
+
+def arm_A2(idx, max_frames=None, batch=32, n_fit=20000, seed=0):
+    """Persisted global vs the certified bridge's own forward on the SAME pixels.
+    Amendment 2026-09-04 (after the first full run): the s30 caption jpgs of the two mapillary
+    sources differ from the corrected tar members (68 % / 28 % of their caption frames; mean
+    |pixel diff| 12-39 of 255 — different processing) while every other source is pixel-identical.
+    The gate therefore runs on (i) the caption frames of the pixel-identical sources via their
+    s30 jpgs and (ii) a seeded, source-stratified sample of fit-sample frames from their stored
+    TAR BYTES (every source incl. mapillary, decoded by the stream's own `_decode`). The
+    mapillary s30 frames are measured and REPORTED as the discrepancy finding, not gated."""
     import torch
     import torch.nn.functional as Fnn
+    import pandas as pd
     import dinotxt_bridge as DB
-    from ws3d_causal_ablation import load_crop01
+    from ws3d_causal_ablation import load_crop01, IMAGENET_MEAN, IMAGENET_STD
     _cand, _seen, all_uids = bridge_candidates()
     man = manifest_rows(all_uids)
     have = [u for u in man.image_uid if os.path.exists(os.path.join(DB.IMG_DIR, f"{u}.jpg"))]
@@ -316,21 +327,21 @@ def arm_A2(idx, max_frames=None, batch=32):
         man = man.sample(n=min(max_frames, len(man)), random_state=0)
     log(f"A2: {len(man):,} caption frames with s30 jpgs (of {len(all_uids):,})")
     persisted = gather_by_uid(man, idx, want=("global",))
-    uids = [u for u in man.image_uid if u in persisted]
-    log(f"A2: {len(uids):,} frames persisted in the stream so far")
-    if not uids:
-        rec = {"status": "PENDING (no caption frame persisted yet)", "n_frames": 0}
-        _save("A2", rec)
-        return rec
+    man = man[man.image_uid.isin(set(persisted))]
+    is_map = man.source.isin(MAPILLARY_S30_MISMATCH).to_numpy()
+    uids_ok = list(man.image_uid[~is_map])
+    uids_map = list(man.image_uid[is_map])
+    rng = np.random.default_rng(seed)
+    uids_map_s = list(rng.permutation(uids_map)[:2000])           # discrepancy report sample
+    log(f"A2: {len(uids_ok):,} pixel-identical-source frames (gate) + {len(uids_map):,} mapillary "
+        f"s30 frames (report on {len(uids_map_s):,})")
     model, tok, prov = DB._model()
-    mean = torch.tensor(np.array(DB.IMAGENET_MEAN, np.float32).reshape(3, 1, 1)).cuda()
-    std = torch.tensor(np.array(DB.IMAGENET_STD, np.float32).reshape(3, 1, 1)).cuda()
+    mean = torch.tensor(np.array(IMAGENET_MEAN, np.float32).reshape(3, 1, 1)).cuda()
+    std = torch.tensor(np.array(IMAGENET_STD, np.float32).reshape(3, 1, 1)).cuda()
     P = int(model.visual_model.backbone.patch_size)
-    cs = []
-    t0 = time.time()
-    for i in range(0, len(uids), batch):
-        arrs = [load_crop01(os.path.join(DB.IMG_DIR, f"{u}.jpg")) for u in uids[i:i + batch]]
-        x = torch.from_numpy(np.stack(arrs)).cuda()
+
+    def fwd(x_u8):
+        x = x_u8.cuda().float().div_(255.0)
         x = (x - mean) / std
         H, W = x.shape[-2:]
         nH, nW = -(-H // P) * P, -(-W // P) * P
@@ -338,17 +349,75 @@ def arm_A2(idx, max_frames=None, batch=32):
             x = Fnn.interpolate(x, size=(nH, nW), mode="bicubic", align_corners=False)
         with torch.no_grad():
             g, _pt, _raw = model.encode_image_with_patch_tokens(x)
-        g = g.float().cpu().numpy()
-        gp = np.stack([persisted[u]["global"] for u in uids[i:i + batch]])
-        cs.append(cos_rows(g, gp))
-        if (i // batch) % 200 == 0:
-            log(f"  A2 {i + len(arrs):,}/{len(uids):,}  {(i + len(arrs)) / (time.time() - t0):.1f} img/s")
-    cs = np.concatenate(cs)
-    rec = {"n_frames": int(cs.size), "cos": q(cs), "provenance": prov,
-           "threshold": 0.999, "n_below": int((cs < 0.999).sum()),
-           "frac_ge": float((cs >= 0.999).mean())}
-    rec["gate"] = bool(rec["cos"]["p50"] >= 0.999 and rec["frac_ge"] >= 0.99)
-    rec["gate_rule"] = "median cos >= 0.999 AND >= 99 % of frames >= 0.999 (fp16 storage of an un-normalized 2048-d global)"
+        return g.float().cpu().numpy()
+
+    def s30_cos(uids):
+        out = []
+        t0 = time.time()
+        for i in range(0, len(uids), batch):
+            arrs = [(np.asarray(load_crop01(os.path.join(DB.IMG_DIR, f"{u}.jpg"))) * 255).round().astype(np.uint8)
+                    for u in uids[i:i + batch]]
+            g = fwd(torch.from_numpy(np.stack(arrs)))
+            gp = np.stack([persisted[u]["global"] for u in uids[i:i + batch]])
+            out.append(cos_rows(g, gp))
+            if (i // batch) % 200 == 0:
+                log(f"  A2 s30 {i + len(arrs):,}/{len(uids):,}  {(i + len(arrs)) / (time.time() - t0):.1f} img/s")
+        return np.concatenate(out) if out else np.zeros(0, np.float32)
+
+    # (i) pixel-identical sources via s30 jpgs
+    cs_ok = s30_cos(uids_ok)
+    # (iii) mapillary s30 frames — reported only
+    cs_map = s30_cos(uids_map_s)
+    # (ii) fit-sample frames from their stored tar bytes, every source
+    mc = pd.read_parquet(MANIFEST, columns=["sample_key", "image_type", "source"])
+    src_of = pd.Series(mc.source.values, index=pd.Index(mc.sample_key + X.UID_SEP + mc.image_type))
+    del mc
+    stems = [st for st in sorted(idx) if os.path.exists(os.path.join(idx[st], st + X.SAMPLE_SUFFIX))]
+    per_stem = max(1, int(np.ceil(n_fit / max(len(stems), 1))))
+    cs_fit, src_fit = [], []
+    t0 = time.time()
+    for k, st in enumerate(stems):
+        smp = torch.load(os.path.join(idx[st], st + X.SAMPLE_SUFFIX), map_location="cpu", weights_only=False)
+        jp = smp.get("jpeg")
+        if not jp:
+            continue
+        sh = load_shard(st, idx, want=("global",))
+        take = [j for j in rng.permutation(len(jp)) if jp[j] is not None][:per_stem]
+        if not take:
+            continue
+        arrs = [X._decode((0, jp[j]))[1] for j in take]
+        keep = [t for t, a_ in zip(take, arrs) if a_ is not None]
+        arrs = [a_ for a_ in arrs if a_ is not None]
+        if not arrs:
+            continue
+        g = fwd(torch.from_numpy(np.stack(arrs)))
+        gp = np.stack([sh["global"][smp["rows"][j]] for j in keep]).astype(np.float32)
+        cs_fit.append(cos_rows(g, gp))
+        src_fit.extend(src_of.reindex([smp["uids"][j] for j in keep]).fillna("?").tolist())
+        if (k + 1) % 200 == 0:
+            log(f"  A2 tar-bytes {k + 1}/{len(stems)} stems, {sum(len(c) for c in cs_fit):,} frames, {(time.time() - t0) / 60:.1f} min")
+    cs_fit = np.concatenate(cs_fit) if cs_fit else np.zeros(0, np.float32)
+    src_fit = np.array(src_fit)
+    cs_gate = np.concatenate([cs_ok, cs_fit])
+    os.makedirs(OUT, exist_ok=True)
+    np.savez(os.path.join(OUT, "arm_A2_per_frame.npz"), uids_s30=np.array(uids_ok), cos_s30=cs_ok.astype(np.float32),
+             uids_map=np.array(uids_map_s), cos_map=cs_map.astype(np.float32), cos_fit=cs_fit.astype(np.float32),
+             src_fit=src_fit)
+    per_src_fit = {str(sname): {"n": int((src_fit == sname).sum()), "frac_ge": float((cs_fit[src_fit == sname] >= 0.999).mean())}
+                   for sname in np.unique(src_fit)}
+    rec = {"n_frames_gate": int(cs_gate.size), "n_s30_identical_sources": int(cs_ok.size), "n_fit_tar_bytes": int(cs_fit.size),
+           "cos_gate": q(cs_gate), "cos_s30_identical_sources": q(cs_ok), "cos_fit_tar_bytes": q(cs_fit),
+           "fit_tar_bytes_per_source": per_src_fit, "provenance": prov, "threshold": 0.999,
+           "frac_ge": float((cs_gate >= 0.999).mean()) if cs_gate.size else 0.0,
+           "n_below": int((cs_gate < 0.999).sum()),
+           "finding_mapillary_s30_vs_corpus": {"n_caption_frames": len(uids_map), "n_measured": int(cs_map.size),
+                                               "cos": q(cs_map), "frac_below_0.999": float((cs_map < 0.999).mean()) if cs_map.size else None,
+                                               "note": "s30 caption jpgs of mapillary_expansion/mapillary_sequence differ from the corrected tar "
+                                                       "members (same size, mean |pixel diff| 12-39/255); captions for these frames describe a "
+                                                       "different image version than the corpus embeddings — reported to the caption/bridge lane"}}
+    rec["gate"] = bool(cs_gate.size and rec["cos_gate"]["p50"] >= 0.999 and rec["frac_ge"] >= 0.99)
+    rec["gate_rule"] = ("median cos >= 0.999 AND >= 99 % of frames >= 0.999, on the same pixels: s30 jpgs of the pixel-identical "
+                        "sources + fit-sample frames from stored tar bytes (Amendment 2026-09-04)")
     rec["status"] = "PASS" if rec["gate"] else "FAIL"
     if max_frames:
         rec["status"] += f" (SUBSAMPLE n={max_frames}; not the full-stream gate)"
@@ -408,13 +477,21 @@ def arm_B(idx, n_per_class=240, seed=0):
                   "n_pos_overlap_with_bridge": b.get("n_pos")}
         aucs_f.append(auc_f); aucs_r.append(auc_r)
     aucs_f, aucs_r = np.array(aucs_f), np.array(aucs_r)
+    d_r = np.array([v["delta_region64_vs_patch1089"] for v in res.values()
+                    if v.get("delta_region64_vs_patch1089") is not None])
     gates = {}
     if aucs_r.size:
+        # Amendment 2026-09-04 (user "yes", after the first full run): the absolute region-level
+        # fraction bar (>= 75 % of terms > 0.55 at region-max) exceeded what the certified bridge
+        # itself achieves at its own 1,089-patch max on these 24 terms (15/24; colour/abstract
+        # words do not localize). The region level is gated on REPRODUCING the bridge's patch-max
+        # AUC per term instead; the old fraction is reported, not gated.
         gates = {"n_terms_tested_ge_12": bool(aucs_r.size >= 12),
                  "frame_median_auc_ge_0.70": bool(np.median(aucs_f) >= 0.70),
                  "frame_frac_above_0.55_ge_0.75": bool((aucs_f > 0.55).mean() >= 0.75),
                  "region64_median_auc_ge_0.70": bool(np.median(aucs_r) >= 0.70),
-                 "region64_frac_above_0.55_ge_0.75": bool((aucs_r > 0.55).mean() >= 0.75),
+                 "region64_tracks_bridge_patchmax_median_absdelta_le_0.02": bool(d_r.size and np.median(np.abs(d_r)) <= 0.02),
+                 "region64_tracks_bridge_patchmax_frac_within_0.05_ge_0.75": bool(d_r.size and (np.abs(d_r) <= 0.05).mean() >= 0.75),
                  "bridge_gate_median_auc_above_0.65": bool(np.median(aucs_f) >= 0.65)}
     rec = {"terms": res, "cand": cand, "n_terms": int(aucs_r.size), "n_per_class": n_per_class,
            "seed": seed, "vocab_size": len(terms),
@@ -423,6 +500,9 @@ def arm_B(idx, n_per_class=240, seed=0):
                                              if "auc_frame" in v and v["delta_region64_vs_patch1089"] is not None]),
            "delta_frame_vs_bridge": q([v["delta_frame_vs_bridge"] for v in res.values()
                                        if "auc_frame" in v and v["delta_frame_vs_bridge"] is not None]),
+           "reported_region64_frac_above_0.55": float((aucs_r > 0.55).mean()) if aucs_r.size else None,
+           "reported_bridge_patchmax_frac_above_0.55": float(np.mean([v["bridge_auc_patch_max1089"] > 0.55 for v in res.values()
+                                                                     if v.get("bridge_auc_patch_max1089") is not None])) if res else None,
            "gates": gates}
     rec["gate"] = bool(gates) and all(gates.values())
     rec["status"] = "PASS" if rec["gate"] else ("PENDING (no term testable yet)" if not gates else "FAIL")

@@ -154,6 +154,33 @@ Stages: `battery → gather → derive → crosscheck (7B two-view, RAM-heavy, s
 `score` carries a self-check (fit frames through the corpus int8 path reproduce the derive path,
 p99 rel. err < 0.02) that gates `REGION_AXES_DONE.marker`.
 
+## Amendment 2 (2026-09-05 01:50, data-forced, before any consumer uses the 8×8 frame)
+The first real 8×8 run stopped at K = 7 with a cliff: min canonical cos 0.98 at k=7, **0.08 at k=8, 0.905 at k=9**;
+eigenvalues 8 and 9 are tied (ratio 1.009), so the two halves' top-8 spans include different members — ordering
+jitter, the failure the CLS rule handles with a containment margin (s32 Amendments 2+4) and which the v0.1 single-view
+rule (half-A vs half-B top-k) lacked; the battery's planted spectrum had no ties. **The 8×8 rule is now the registered
+containment form:** c_k = min canonical cos between the shipped FULL-fit top-k score span and each half's top-(k+3)
+span; K(bar) as before. Battery arm (a′) gains a planted equal-eigenvalue pair (must recover K = 12; the half-half
+curve is reported to show the collapse). The 4×4 four-view results are unaffected (s32 rule). The 8×8 lattice is
+re-derived and re-scored with this rule; the K = 7 numbers are void.
+
+## Note 2026-09-05 02:10 (ceiling → max_k 128; reporting only)
+First real run: 4×4 four-view K(0.8) = 64 in both variants (raw K(0.95)=34, K(0.9)=53; cell-centered
+K(0.95)=30, K(0.9)=58) and 8×8 under Amendment 2 K(0.8) = 63 (K(0.95)=42) — all at the instrument's
+default `max_k` 64, i.e. right-censored. Per Amendment 5 of the CLS prereg (K is a CURVE, uncensored),
+both lattices are re-derived at `max_k` 128 (ranks 64/128/256 swept) before any scoring; if 128 is
+reached the count is reported as "≥ 128 (censored)". No rule change.
+
+## Note 2026-09-04 21:20 (null strength — measured, reported; no gate change)
+The pipeline/local-axes sessions measured that the certified `s32._block_perm` swaps blocks only within
+exactly-equal-size classes, so on real block-size distributions most rows never move (25.5 % movable on
+the 1M CLS anchor rows) and `null_ok` is close to vacuous at corpus scale; it was never the binding gate
+(stability + pair floors bind). On the s35 fit-sample rows the frame-level swap moves **54.4 % of rows** at
+5 km (2,161 blocks; sizes q10/50/90 = 2/37/216 frames) and 93.7 % at the 500 m sensitivity scale; the
+nested null's within-frame cell shuffle moves every row for position-type structure regardless
+(`region_axes/null_movable_fraction.json`). `null_ok` is read as CHARACTERIZATION in the s35 report; a
+size-tolerant swap is a pending s32 amendment (theirs) that `discover_nested` inherits automatically.
+
 ## 10. Language
 "Region axes are shared linear directions of region-token space with a discovered count;
 they are numbered, not named. Names, where they appear downstream, are measured caption

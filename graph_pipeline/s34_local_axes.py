@@ -331,7 +331,9 @@ def rank_zones(vf_dir, iio):
     z48 = Z.zone_z_joint_k48.to_numpy()
     keys = _site_key(Z.gx.to_numpy(), Z.gy.to_numpy())
     others = {}
-    for v in VARIANTS[1:]:
+    # the tie-break badge compares the 7B zones with the OTHER backbones' own zone schemes —
+    # a fixed pair, independent of the frame's views (vitl_v2 has no variety field)
+    for v in ("aim_v2", "vjepa2_v2"):
         p = os.path.join(iio.out_dir(v), "variety_field", iio.native_tag(v),
                          "dimzones_assignment.parquet")
         if os.path.exists(p):
@@ -372,15 +374,8 @@ def assemble(iio, FP, Z):
     import pandas as pd
     t0 = time.time()
     mask, prov = FP.train_selector(VARIANTS[0])
-    al = pd.read_parquet(os.path.join(iio.out_dir(VARIANTS[0]),
-                                      "cross_variant_alignment.parquet"),
-                         columns=[f"global_index_{v}" for v in VARIANTS]
-                         + ["confident"])
-    al = al[al.confident.to_numpy()]
-    g7 = al[f"global_index_{VARIANTS[0]}"].to_numpy(np.int64)
-    partner = {v: np.full(len(mask), -1, np.int64) for v in VARIANTS[1:]}
-    for v in VARIANTS[1:]:
-        partner[v][g7] = al[f"global_index_{v}"].to_numpy(np.int64)
+    import s38_environment_axes as S38          # partner rows (alignment parquet / ViT-L gather)
+    partner = S38.partners(VARIANTS)
     keep = mask.copy()
     for v in VARIANTS[1:]:
         keep &= partner[v] >= 0
@@ -423,12 +418,11 @@ def draw_zone(ctx, z, rung, rng):
 
 def load_views(iio, ctx, rows7, Qg):
     """Residualized views (float32) for the drawn 7B rows, uid-joined partners."""
+    import s38_environment_axes as S38
     views = []
     for v in VARIANTS:
         ridx = rows7 if v == VARIANTS[0] else ctx["partner"][v][rows7]
-        srt = np.argsort(ridx)
-        inv = np.empty_like(srt); inv[srt] = np.arange(len(srt))
-        X = iio.load_rows(v, ridx[srt])[inv]
+        X = S38.load_view(v, ridx)
         views.append(residualize(X, Qg[v]))
     return views
 
@@ -439,13 +433,27 @@ def run_derive(a):
     from interrogation import io as iio
     from interrogation import sae_fitpath as FP
     anchor = VARIANTS[0]
-    out = os.path.join(iio.out_dir(anchor), "local_axes")
+    frame = getattr(a, "frame", "F3")
+    ax_dir = os.path.join(iio.out_dir(anchor), "axis_discovery")   # B14 anchor rows (both frames)
+    if frame == "FD":                       # DINO track (env-axes prereg Amendment 2)
+        VARIANTS[:] = ["7b_v2", "vitl_v2"]
+        fd = os.path.join(iio.out_dir(anchor), "env_axes", "FD")
+        fd_rep = os.path.join(fd, "discovery_report.json")
+        if not os.path.exists(fd_rep):
+            log("REFUSED: --frame FD needs the FD global frame (s38 derive --frame FD)"); return 2
+        k_glob = int(json.load(open(fd_rep))["K"])
+        out = os.path.join(iio.out_dir(anchor), "local_axes_FD")
+        Qg = {v: orthonormal(np.load(os.path.join(fd, f"axes_{v}.npy"))[:, :k_glob])
+              for v in VARIANTS}
+        log(f"frame FD: variants {VARIANTS}, global span K={k_glob} from {fd}")
+    else:
+        out = os.path.join(iio.out_dir(anchor), "local_axes")
+        Qg = {v: orthonormal(np.load(os.path.join(ax_dir, f"axes_{v}.npy"))[:, :K_GLOBAL])
+              for v in VARIANTS}
+        k_glob = K_GLOBAL
     cache = os.path.join(out, "_cache")
     os.makedirs(cache, exist_ok=True)
     vf_dir = os.path.join(iio.out_dir(anchor), "variety_field", iio.native_tag(anchor))
-    ax_dir = os.path.join(iio.out_dir(anchor), "axis_discovery")
-    Qg = {v: orthonormal(np.load(os.path.join(ax_dir, f"axes_{v}.npy"))[:, :K_GLOBAL])
-          for v in VARIANTS}
     R, Z = rank_zones(vf_dir, iio)
     R.to_parquet(os.path.join(out, "zones_ranked.parquet"), index=False)
     log(f"{len(R)} zones ranked; stable (persistence>=0.5): {int(R.stable.sum())}")
@@ -619,7 +627,7 @@ def run_derive(a):
     SM["shipped"] = [shipped.get(z) == r for z, r in zip(SM.zone, SM.rung)]
     SM.to_parquet(os.path.join(out, "local_axes_summary.parquet"), index=False)
     rep = {"prereg": "v2/local_axis_discovery_prereg.md", "seed": SEED,
-           "K_global": K_GLOBAL, "rungs": {k: list(v[:2]) for k, v in RUNGS.items()},
+           "K_global": k_glob, "frame": frame, "rungs": {k: list(v[:2]) for k, v in RUNGS.items()},
            "n_zones": int(len(R)), "n_stable": int(R.stable.sum()),
            "selector": ctx["selector"], "marker_sha1": json.load(open(MARKER)),
            "per_rung": {}, "classes": CL["class"].value_counts().to_dict() if len(CL) else {},
@@ -640,7 +648,7 @@ def run_derive(a):
         json.dump(rep, f, indent=1, default=float)
     lines = ["# v2 local axis discovery — report",
              f"\nregions: 7B joint zones K=48 ({len(R)} zones, {int(R.stable.sum())} "
-             f"stable); global frame K={K_GLOBAL}; seed {SEED}",
+             f"stable); global frame K={k_glob} ({frame}); seed {SEED}",
              "\n| rank | zone | sites | persistence | xb-Jaccard | " +
              " | ".join(f"K@{r} (n)" for r in rungs) + " | classes (shipped) |",
              "|---|---|---|---|---|" + "---|" * len(rungs) + "---|"]
@@ -669,6 +677,7 @@ def main():
     ap.add_argument("--rungs", nargs="+", default=["A", "B", "C"])
     ap.add_argument("--zones", type=int, nargs="*", default=[])
     ap.add_argument("--progress", action="store_true")
+    ap.add_argument("--frame", choices=["F3", "FD"], default="F3")
     a = ap.parse_args()
     if a.cmd == "battery":
         return run_battery()

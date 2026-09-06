@@ -7,7 +7,7 @@ set -u
 cd /home/jubooz/landscape_signatures
 PY=/home/jubooz/anaconda3/envs/baukultur_vpr/bin/python
 S=scripts/archive_ingestion/extract_7b_patch_sample.py
-G=${1:-0}; PART=${2:-}; B=${3:-16}
+G=${1:-0}; PART=${2:-}; B=${3:-16}; REV=${4:-}
 LOG=v2_data/logs/7b_patch_sample_g$G.log
 [ "$G" = "0" ] && NEED_MB=20000 || NEED_MB=18500
 export CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=$G OMP_NUM_THREADS=4 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
@@ -16,7 +16,7 @@ freeg(){ nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits -i $G 
 log "=== selftest (CPU) ==="
 CUDA_VISIBLE_DEVICES= $PY $S selftest >>"$LOG" 2>&1; rc=$?; log "selftest rc=$rc"
 [ $rc -eq 0 ] || { log "ABORT: selftest failed"; exit 2; }
-PARGS=(); [ -n "$PART" ] && PARGS=(--part "$PART")
+PARGS=(); [ -n "$PART" ] && PARGS=(--part "$PART"); [ "$REV" = "reverse" ] && PARGS+=(--reverse)
 for attempt in $(seq 1 40); do
   m1=$(freeg); sleep 20; m2=$(freeg); sleep 20; m3=$(freeg)
   m=$(printf '%s\n' "$m1" "$m2" "$m3" | sort -n | head -1)

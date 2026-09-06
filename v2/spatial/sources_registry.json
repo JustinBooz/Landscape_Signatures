@@ -1,6 +1,6 @@
 {
- "_doc": "Machine-readable source registry for the spatial record's resolution ladder (SPATIAL_ANALYSIS_DESIGN_DRAFT.md §2.2). RULE (user 2026-09-01): the near field always takes the BEST AVAILABLE DENSITY at each place; no density-comparison experiment is required. Resolution: for a scene, pick the highest-density entry whose `cantons` contains the scene's canton and whose `access` is usable; fall back down the list. Densities are pts/m2 as stated by the provider (see POINT_CLOUD_SOURCES.md for verbatim quotes and URLs).",
- "updated": "2026-09-01",
+ "_doc": "Machine-readable source registry for the spatial record's resolution ladder (SPATIAL_ANALYSIS_DESIGN_DRAFT.md §2.2). RULE (user 2026-09-01): the near field always takes the BEST AVAILABLE DENSITY at each place; no density-comparison experiment is required. Resolution: for a scene, pick the highest-density entry whose `cantons` contains the scene's canton and whose `access` is usable; fall back down the list. Densities are pts/m2 as stated by the provider (see POINT_CLOUD_SOURCES.md for verbatim quotes and URLs). Sources with usable=false are skipped by the resolver (GE 2025: no scriptable route, user declined manual extraction).",
+ "updated": "2026-09-04",
  "sources": [
   {
    "id": "ne_street2020",
@@ -20,15 +20,17 @@
    "id": "ne_lidar2022",
    "provider": "SITN Neuchâtel",
    "year": 2022,
-   "density": 120,
+   "density": 175,
    "cantons": [
     "NE"
    ],
-   "classes": "~15 incl. facades",
-   "format": "COPC LAZ 1.4",
+   "classes": "ASPRS 1-18 + custom 31 (~1 %, legend not published, requested from SITN; mapped to group 'other')",
+   "format": "COPC LAZ 1.4, 3,218 x 500 m parts, point format 7",
    "access": "open",
    "route": "https://sitn.ne.ch/services/stac/ne/lidar2022/pointcloud/collection.json",
-   "fetch": "stac"
+   "fetch": "stac",
+   "density_note": "MEASURED 2026-09-04 (Euler lane sidecars, density_measured_pts_m2 = COPC header count / STAC footprint): 135-217 pts/m2 per 500 m part; brochure said ~100-120",
+   "coverage_corpus": "815 corpus tiles / 143,993 frames"
   },
   {
    "id": "ge_lidar2025",
@@ -40,10 +42,11 @@
    ],
    "classes": "16 (TerraScan)",
    "format": "LAS 1.4 PDRF1, 250 m tiles",
-   "access": "open",
+   "access": "open, but SITG interactive extractor only — NO scriptable route; user declined manual extraction (2026-09-04) ⇒ GE stays on the swissSURFACE3D floor",
    "route": "https://sitg.ge.ch/donnees/lidar-aerien-2025-03",
    "fetch": "sitg_extractor",
-   "note": "annual series 2025-2028; 2023 edition equally >=100 pts/m2 with 21 classes"
+   "note": "annual series 2025-2028; 2023 edition equally >=100 pts/m2 with 21 classes",
+   "usable": false
   },
   {
    "id": "riviera_2024",
@@ -75,15 +78,17 @@
    "id": "ag_lidar2024",
    "provider": "AGIS Aargau",
    "year": 2024,
-   "density": 85,
+   "density": 70,
    "cantons": [
     "AG"
    ],
-   "classes": "1,2,3,6,7,9,17,64",
+   "classes": "1 unclassified, 2 ground, 3 vegetation, 6 building, 7 noise, 64 (unpublished; mapped to wire/tower per AGIS docs)",
    "format": "LAS",
    "access": "open",
    "route": "https://api.geo.ag.ch/v1/data/downloads/AGIS.kai_lidarpoint24/download/LAS/gemeinde_{name}",
-   "fetch": "api_per_municipality"
+   "fetch": "api_per_municipality",
+   "density_note": "MEASURED 2026-09-04 (Euler lane, header count / header-bounds footprint) on Wiliberg, 6 km tiles: municipality 76.3 pts/m2; per tile min 53.1 / median 69.8 / max 114.3 — vs the AGIS-stated mean 85 (SD 65); per-tile spread recorded in each tile's provenance",
+   "layout": "<asset>/cantonal/ag_lidar2024/<tx>-<ty>/<E>_<N>.laz + provenance.json"
   },
   {
    "id": "swisssurface3d_gen2",
@@ -257,5 +262,6 @@
    "note": "BATHYMETRIC, all LU lakes; partners NW/OW/SZ/UR + swisstopo"
   }
  ],
- "_restricted_note": "The densest near-field geometry in CH is mobile-mapping street survey (100s-1000s pts/m2, captured ~2 m above the kerb). It exists in Stadt Zurich, NE, GE, Stadt Bern, TG, AR, AI, OW, SO-municipalities and Stadt Luzern; only GE 2012 is open. ASTRA/SBB/Swissgrid corridors not yet investigated. See POINT_CLOUD_SOURCES.md section 3."
+ "_restricted_note": "The densest near-field geometry in CH is mobile-mapping street survey (100s-1000s pts/m2, captured ~2 m above the kerb). It exists in Stadt Zurich, NE, GE, Stadt Bern, TG, AR, AI, OW, SO-municipalities and Stadt Luzern; only GE 2012 is open. ASTRA/SBB/Swissgrid corridors not yet investigated. See POINT_CLOUD_SOURCES.md section 3.",
+ "_raster_products": "2026-09-04 redesign: no per-region mosaics. National products only: (1) 2 m DSM aggregated from the 0.5 m swissSURFACE3D raster over the 50,722 scene/neighbour tiles (~77 GB; the 0.5 m tiles stream through and are not kept), (2) GLO-30 LV95 mosaic CH+410 km (done, 2.7 GB). Points serve every window with R <= 400 m from the streamed LiDAR tiles; the 2 m DSM serves 2.6-30 m voxels; GLO-30 beyond. No DTM is needed by the encoder."
 }

@@ -108,7 +108,7 @@ def project(X, mu, V, chunk=262144):
     return out
 
 
-def repro_discover(X, blocks, k_max=64, seed=SEED, n_eval=200_000):
+def repro_discover(X, blocks, k_max=64, seed=SEED, n_eval=200_000, stab_margin=3):
     """Single-view reproducibility: PCA on two disjoint block halves; c_k = mean canonical
     cos between the half-A and half-B top-k SCORE subspaces on a common evaluation set of
     rows (seeded, block-stratified draw from all rows); K(bar) = largest contiguous prefix
@@ -124,8 +124,17 @@ def repro_discover(X, blocks, k_max=64, seed=SEED, n_eval=200_000):
     mu, V, ev = pca_axes(X, k_max)
     ev_all = ev
     ie = np.sort(rng.choice(len(X), size=min(n_eval, len(X)), replace=False))
-    Sa, Sb = project(X[ie], mu_a, Va), project(X[ie], mu_b, Vb)
-    curve = [cancor(Sa[:, :k], Sb[:, :k], np.min) for k in range(1, k_max + 1)]
+    Sa, Sb, Sf = project(X[ie], mu_a, Va), project(X[ie], mu_b, Vb), project(X[ie], mu, V)
+    # Amendment 2 (2026-09-05, data-forced): HALF-vs-FULL CONTAINMENT with margin — the shipped
+    # full-fit top-k score span must lie inside EACH half's top-(k+margin) span (min canonical cos);
+    # a plain half-A/half-B top-k comparison collapses at near-tied eigenvalues (measured: ratio
+    # 1.009 at 8/9 -> min cos 0.08 at k=8, 0.905 at k=9), the ordering-jitter failure the CLS rule
+    # already guards against (s32 Amendments 2+4, stab_margin 3).
+    def contain(k):
+        kh = min(k + stab_margin, k_max)
+        return min(cancor(Sf[:, :k], Sa[:, :kh], np.min), cancor(Sf[:, :k], Sb[:, :kh], np.min))
+    curve = [contain(k) for k in range(1, k_max + 1)]
+    curve_halfhalf_min = [cancor(Sa[:, :k], Sb[:, :k], np.min) for k in range(1, k_max + 1)]
     curve_mean = [cancor(Sa[:, :k], Sb[:, :k], np.mean) for k in range(1, k_max + 1)]
 
     def prefix(bar):
@@ -138,9 +147,10 @@ def repro_discover(X, blocks, k_max=64, seed=SEED, n_eval=200_000):
         return K
     k_curve = {str(b): prefix(b) for b in BAR_GRID}
     K = k_curve[str(OPERATING_BAR)]
-    rep = {"rule": "single-view reproducibility (s31-B machinery, MIN canonical cos = cos of the "
-                   "largest principal angle between half-A/half-B top-k score subspaces; battery-forced)",
-           "repro_curve_min": curve, "repro_curve_mean_reported": curve_mean, "K_curve": k_curve, "K": K, "k_max": k_max,
+    rep = {"rule": "single-view reproducibility: HALF-vs-FULL containment — min canonical cos between the full-fit "
+                   f"top-k score span and each half's top-(k+{stab_margin}) span (Amendment 2; margin absorbs near-tie ordering jitter)",
+           "repro_curve_min": curve, "repro_curve_halfhalf_min_reported": curve_halfhalf_min,
+           "repro_curve_mean_reported": curve_mean, "K_curve": k_curve, "K": K, "k_max": k_max, "stab_margin": stab_margin,
            "ceiling_reached": bool(K >= k_max), "n": int(len(X)), "n_blocks": int(len(uniq)),
            "n_half_a": int(ia.size), "n_half_b": int(ib.size), "n_eval": int(ie.size),
            "eigvals": ev_all.tolist(),
@@ -184,9 +194,32 @@ def nested_null_factory(cells_per_frame):
         nf = n // cells_per_frame
         tops = np.empty(n_perm, dtype=np.float64)
 
+        n_bad = [0]
+
         def perm_once():
-            perm = S32._block_perm(order_of, by_size, rng, n)
-            return rng.permuted(perm.reshape(nf, cells_per_frame), axis=1).reshape(-1)
+            for attempt in range(8):
+                perm = S32._block_perm(order_of, by_size, rng, n)
+                bad0 = np.flatnonzero((perm < 0) | (perm >= n))
+                out = rng.permuted(perm.reshape(nf, cells_per_frame), axis=1).reshape(-1)
+                bad1 = np.flatnonzero((out < 0) | (out >= n))
+                if bad0.size == 0 and bad1.size == 0:
+                    return out
+                # rare host-side corruption of the permutation (seen 2026-09-05, ~1 in 1e4 draws:
+                # values like 7.2e16 where a row index belongs) — log provenance and redraw
+                n_bad[0] += 1
+                src = "block_perm" if bad0.size else "cell_shuffle"
+                pos = (bad0 if bad0.size else bad1)[:5]
+                vals = (perm if bad0.size else out)[pos]
+                log(f"  null: corrupt permutation ({src}) — {bad0.size + bad1.size} bad entries, e.g. pos {pos.tolist()} "
+                    f"vals {vals.tolist()} (n {n}); redraw {attempt + 1}")
+                try:                                   # citable event log (host single-bit flips, 2026-09-05)
+                    with open(os.path.join(OUT_META, "host_bitflip_events.jsonl"), "a") as fh:
+                        fh.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%S"), "stage": "s35 null", "source": src,
+                                             "n_bad": int(bad0.size + bad1.size), "pos": pos.tolist(), "vals": [int(v) for v in vals],
+                                             "n": int(n), "pid": os.getpid()}) + "\n")
+                except Exception:
+                    pass
+            raise RuntimeError("permutation corrupt 8 times in a row")
         if not _use_gpu():
             for p in range(n_perm):
                 Zp = [Zd[0]] + [Z[perm_once()] for Z in Zd[1:]]
@@ -195,22 +228,69 @@ def nested_null_factory(cells_per_frame):
         # GPU path (identical statistic): views resident on the GPU in fp16, permutation
         # gather on the GPU, cross blocks accumulated in fp32 over row chunks
         import torch
+        import torch.nn.functional as Fnn
         dev = torch.device("cuda")
-        G = [torch.from_numpy(np.ascontiguousarray(Z)).to(dev, torch.float16) for Z in Zd]
-        m, dims = len(G), [Z.shape[1] for Z in Zd]
-        chunk = 1 << 19
-        for p in range(n_perm):
-            P = [None] + [torch.from_numpy(perm_once()).to(dev) for _ in range(m - 1)]
-            Rs = {(i, j): torch.zeros(dims[i], dims[j], device=dev, dtype=torch.float32)
-                  for i in range(m) for j in range(i + 1, m)}
-            for s0 in range(0, n, chunk):
-                sl = slice(s0, min(n, s0 + chunk))
-                Zc = [G[0][sl].float()] + [G[v][P[v][sl]].float() for v in range(1, m)]
-                for (i, j), R in Rs.items():
-                    R.addmm_(Zc[i].T, Zc[j])
-            tops[p] = _top_eig_from_cross({k: (R / (n - 1)).double().cpu().numpy() for k, R in Rs.items()}, dims)
-        del G
+        # Rows are PADDED to a multiple of 8 columns (zeros): torch's vectorized fp16 gather kernel
+        # asserted intermittently on 255-wide views (a deflated null direction) — rows of 255 halfs
+        # are not 16-byte aligned (device-side asserts at k = 1/27/44/60 on both cards, never on the
+        # 256-wide raw variant; the permutation itself verified clean 1,500x). Zero columns add zero
+        # cross blocks and cannot change the top MAXVAR eigenvalue (accumulation slices them off).
+        m, dims = len(Zd), [Z.shape[1] for Z in Zd]
+        # host-data integrity check (single high-byte writes were seen in fresh int64 arrays in this
+        # process): a hit on the whitened views would show as non-finite or absurd magnitudes
+        for vi, Z in enumerate(Zd):
+            if not np.isfinite(Z).all() or float(np.abs(Z).max()) > 1e4:
+                log(f"  null: WARNING whitened view {vi} has non-finite/absurd entries (max {float(np.nanmax(np.abs(Z))):.3g}) — host memory integrity suspect")
+        G = []
+        for Z in Zd:
+            pad = (-Z.shape[1]) % 8
+            Zp = np.ascontiguousarray(np.pad(Z, ((0, 0), (0, pad))) if pad else Z)
+            G.append(torch.from_numpy(Zp).to(dev, torch.float16))
+        chunk = 1 << 17                                  # small fp32 temporaries: the card is shared
+        pin = torch.empty(n, dtype=torch.int64).pin_memory()
+        p = 0
+        while p < n_perm:
+            try:
+                P = [None]
+                for _ in range(m - 1):
+                    pm = np.ascontiguousarray(perm_once())
+                    # upload through a persistent PINNED buffer with explicit synchronization: the pure-numpy
+                    # generator is clean over 20k draws, so the host-side garbage (seen only inside the CUDA
+                    # process) is a late async transfer landing in freed, reused pageable memory
+                    pin.copy_(torch.from_numpy(pm))
+                    t = torch.empty(n, dtype=torch.int64, device=dev)
+                    t.copy_(pin, non_blocking=False)
+                    torch.cuda.synchronize()
+                    lo, hi = int(t.min()), int(t.max())               # guard: the gather kernel asserted on
+                    if lo < 0 or hi >= n or t.numel() != n:            # indices that are valid on the host
+                        raise RuntimeError(f"index tensor corrupt after upload: min {lo} max {hi} n {n} "
+                                           f"(host min {pm.min()} max {pm.max()})")
+                    P.append(t)
+                Rs = {(i, j): torch.zeros(dims[i], dims[j], device=dev, dtype=torch.float32)
+                      for i in range(m) for j in range(i + 1, m)}
+                for s0 in range(0, n, chunk):
+                    sl = slice(s0, min(n, s0 + chunk))
+                    # row gather via F.embedding (a different kernel from the vectorized index gather,
+                    # which asserted on host-valid indices in this torch nightly)
+                    Zc = [G[0][sl, :dims[0]].float()] + \
+                         [Fnn.embedding(P[v][sl], G[v])[:, :dims[v]].float() for v in range(1, m)]
+                    for (i, j), R in Rs.items():
+                        R.addmm_(Zc[i].T, Zc[j])
+                torch.cuda.synchronize()
+                cross = {k: (R / (n - 1)).double().cpu().numpy().copy() for k, R in Rs.items()}
+                torch.cuda.synchronize()
+                tops[p] = _top_eig_from_cross(cross, dims)
+                p += 1
+            except torch.cuda.OutOfMemoryError:          # a co-tenant burst: free, wait, retry the same permutation
+                del P, Rs
+                torch.cuda.empty_cache()
+                log("  GPU null: CUDA OOM (shared card) — retrying this permutation in 60 s")
+                time.sleep(60)
+        del G, pin
+        torch.cuda.synchronize()
         torch.cuda.empty_cache()
+        if n_bad[0]:
+            log(f"  null: {n_bad[0]} corrupt permutation draw(s) redrawn in this call")
         return tops
     return deflated_null_nested
 
@@ -362,6 +442,17 @@ def run_battery():
     align1 = float(min(np.linalg.norm(Q.T @ V1[:, k]) for k in range(max(K1, 1))))
     Xn = rng.standard_normal((n, 96)).astype(np.float32)
     Kn, _, repn = repro_discover(Xn, blocks, k_max=40, n_eval=n)
+    # near-tie: two planted latents with EQUAL scale (ordering jitter between halves) inside 12
+    sc = np.linspace(3.0, 1.2, 12); sc[7] = sc[8]
+    Lt2 = rng.standard_normal((n, 12)) * sc
+    X2 = (Lt2 @ M.T + 0.35 * rng.standard_normal((n, 96))).astype(np.float32)
+    K2, (_mu2, V2), rep2 = repro_discover(X2, blocks, k_max=40, n_eval=n)
+    align2 = float(min(np.linalg.norm(Q.T @ V2[:, k]) for k in range(max(K2, 1))))
+    res["a1_near_tie"] = {"K_true": 12, "K_found": int(K2), "min_alignment": align2, "K_curve": rep2["K_curve"],
+                          "halfhalf_min_head": rep2["repro_curve_halfhalf_min_reported"][:12]}
+    gates["a1_near_tie_dimension_exact"] = K2 == 12
+    gates["a1_near_tie_axes_in_planted_subspace"] = align2 >= 0.9
+    log(f"(a') near-tie: K {K2}/12, align {align2:.3f}, half-half min at the tie {rep2['repro_curve_halfhalf_min_reported'][7]:.3f}")
     res["a1_single_view"] = {"K_true": 12, "K_found": int(K1), "min_alignment": align1,
                              "K_curve": rep1["K_curve"], "repro_curve_head": rep1["repro_curve_min"][:16],
                              "K_noise": int(Kn), "noise_curve_head": repn["repro_curve_min"][:6]}
@@ -534,6 +625,11 @@ def cmd_gather(a):
     prog_p = os.path.join(GATHER, "gather_progress.json")
     prog = json.load(open(prog_p)) if os.path.exists(prog_p) else {}
     cls_scores = np.full((F, Kc), np.nan, np.float32)
+    part = os.path.join(GATHER, "cls_scores_partial.npy")
+    if os.path.exists(part):                                # resume: keep the CLS scores already gathered
+        prev = np.load(part)
+        if prev.shape == cls_scores.shape:
+            cls_scores = prev
     layer_a_missing = {bk: 0 for bk in BACKBONES}
     off = 0
     t0 = time.time()
@@ -633,11 +729,24 @@ def cmd_derive(a):
                "battery_marker": json.load(open(MARKER)), "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
     results = {}
     for lat, cells in (("4", 16), ("8", 64)):
+        if lat not in a.lattices:
+            continue
         cell = _cell_index(F, cells)
         blocks = _blocks_rows(fr, "block5km", cells)
         for variant in ("raw", "centered"):
             od = os.path.join(OUT, f"lattice{lat}", variant)
             os.makedirs(od, exist_ok=True)
+            rp = os.path.join(od, "discovery_report.json")
+            if os.path.exists(rp):
+                prev = json.load(open(rp))
+                done_at_max = (prev.get("max_k_requested") == a.max_k
+                               or (lat == "4" and len(prev.get("per_component", [])) > 64 and prev.get("K", 0) < a.max_k)
+                               or (lat == "8" and len(prev.get("repro_curve_min", [])) == a.max_k))
+                if done_at_max:
+                    results[f"lattice{lat}/{variant}"] = {"K": int(prev["K"]), "K_curve": prev["K_curve"],
+                                                         "n_layout": prev["common"]["n_layout"], "seconds": prev.get("seconds"), "resumed": True}
+                    log(f"lattice{lat}/{variant}: already derived at max_k {a.max_k} (K = {prev['K']}) — kept")
+                    continue
             names = (["fit4_vitl"] + [f"fit4_{b}" for b in BACKBONES]) if lat == "4" else ["fit8_aligned"]
             paths = []
             for nm in names:
@@ -664,6 +773,7 @@ def cmd_derive(a):
                 np.savez(os.path.join(od, "projector_vitl8.npz"), mu=mu, V=V, K=K)
                 scores = project(views[0], mu, V[:, :max(K, 1)])
             rep["seconds"] = time.time() - t0
+            rep["max_k_requested"] = a.max_k
             rep["common"] = _report_common(scores, cell, fr, cells, K)
             # containment vs the CLS frame (frame means of the region scores)
             if K:
@@ -677,6 +787,14 @@ def cmd_derive(a):
                                                  "seconds": rep["seconds"]}
             log(f"lattice{lat}/{variant}: K = {K} (curve {rep['K_curve']}), layout-badged "
                 f"{rep['common']['n_layout']}, {rep['seconds'] / 60:.1f} min")
+    if "8" not in a.lattices:
+        rep_all["results"] = results
+        prev = os.path.join(OUT, "derive_report.json")
+        if os.path.exists(prev):
+            old_res = json.load(open(prev)).get("results", {}); old_res.update(results); rep_all["results"] = old_res
+        json.dump(rep_all, open(prev, "w"), indent=1, default=float)
+        log(f"derive DONE (lattices {a.lattices}) -> {OUT}")
+        return 0
     # 500 m block sensitivity (8x8 raw, the frame of record) — reported
     cell = _cell_index(F, 64)
     K5, _, rep5 = repro_discover(np.load(os.path.join(GATHER, "fit8_aligned.npy"), mmap_mode="r"),
@@ -689,7 +807,8 @@ def cmd_derive(a):
     # 8x8 <-> 4x4 map: cosines between the 8x8 PCA loadings and the 4x4 ViT-L-side axes
     V8 = np.load(os.path.join(OUT, "lattice8/raw/projector_vitl8.npz"))
     A4 = np.load(os.path.join(OUT, "lattice4/raw/axes_fit4_vitl.npy"))
-    K8, K4 = int(V8["K"]), results["lattice4/raw"]["K"]
+    K8 = int(V8["K"])
+    K4 = results["lattice4/raw"]["K"] if "lattice4/raw" in results else int(json.load(open(os.path.join(OUT, "lattice4/raw/discovery_report.json")))["K"])
     if K8 and K4:
         a4 = A4[:, :K4] / np.linalg.norm(A4[:, :K4], axis=0, keepdims=True)
         C = np.abs(V8["V"][:, :K8].T @ a4)
@@ -704,8 +823,11 @@ def cmd_derive(a):
                                       n_perm=n_perm, max_k=a.max_k, seed=SEED, progress=True)
         results["lattice8/crosscheck_7b_twoview"] = {"K": int(K7), "K_curve": rep7["K_curve"]}
         json.dump(rep7, open(os.path.join(OUT, "lattice8", "crosscheck_7b_report.json"), "w"), indent=1, default=float)
+    prev = os.path.join(OUT, "derive_report.json")
+    if os.path.exists(prev) and "4" not in a.lattices:       # 8x8-only re-run keeps the 4x4 results
+        old_res = json.load(open(prev)).get("results", {}); old_res.update(results); results = old_res
     rep_all["results"] = results
-    json.dump(rep_all, open(os.path.join(OUT, "derive_report.json"), "w"), indent=1, default=float)
+    json.dump(rep_all, open(prev, "w"), indent=1, default=float)
     if not PARTIAL:
         json.dump({"module_sha1": module_sha(), "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
                    "results": results}, open(os.path.join(OUT, "REGION_AXES_DERIVED.marker"), "w"), indent=1)
@@ -753,11 +875,19 @@ def cmd_score(a):
     _refuse_unless_ready()
     if not PARTIAL and not os.path.exists(os.path.join(OUT, "REGION_AXES_DERIVED.marker")):
         raise SystemExit("REFUSED: derive has not completed (REGION_AXES_DERIVED.marker)")
+    bar = str(getattr(a, "bar", str(OPERATING_BAR)))
     P8 = {v: np.load(os.path.join(OUT, f"lattice8/{v}/projector_vitl8.npz")) for v in ("raw", "centered")}
-    K8 = int(P8["raw"]["K"]); K8c = int(P8["centered"]["K"])
+    r8 = {v: json.load(open(os.path.join(OUT, f"lattice8/{v}/discovery_report.json"))) for v in ("raw", "centered")}
+    K8 = int(r8["raw"]["K_curve"][bar]); K8c = int(r8["centered"]["K_curve"][bar])
     r4 = {v: json.load(open(os.path.join(OUT, f"lattice4/{v}/discovery_report.json"))) for v in ("raw", "centered")}
-    K4 = {v: int(r4[v]["K"]) for v in r4}
-    names4 = ["fit4_vitl"] + [f"fit4_{b}" for b in BACKBONES]
+    K4 = {v: int(r4[v]["K_curve"][bar]) for v in r4}
+    log(f"score: bar {bar} -> K8 raw {K8} / centered {K8c}; K4 {K4}")
+    sel_views = [x.strip() for x in getattr(a, "views4", "vitl,7b,aim,vjepa2").split(",") if x.strip()]
+    sel_vars = [x.strip() for x in getattr(a, "variants", "raw,centered").split(",") if x.strip()]
+    names4 = [f"fit4_{b}" for b in ["vitl"] + list(BACKBONES) if b in sel_views]
+    r4 = {v: r4[v] for v in r4 if v in sel_vars}
+    K4 = {v: K4[v] for v in r4}
+    int8 = getattr(a, "dtype", "fp16") == "int8"
     A4 = {v: {nm: np.load(os.path.join(OUT, f"lattice4/{v}/axes_{nm}.npy"))[:, :max(K4[v], 1)].astype(np.float32)
               for nm in names4} for v in r4}
     cm8 = np.load(os.path.join(GATHER, "fit8_aligned.cell_means.npy"))
@@ -765,20 +895,64 @@ def cmd_score(a):
     man = pd.read_parquet(MANIFEST, columns=["global_index", "embedding_file", "row_index_in_file"])
     N = int(man.global_index.max()) + 1
     man["stem"] = man.embedding_file.str.replace(r"\.pt$", "", regex=True)
-    root = X.pick_root()
+    root = getattr(a, "root", None) or X.pick_root()
+    os.makedirs(root, exist_ok=True)
+    # disk guard (2026-09-05): K(0.8) came out at 128 (8x8) / 80-84 (4x4), far above the ~30 the prereg
+    # sized for; refuse rather than fill a drive. Bytes = fp16 x cells x K x N per memmap.
+    bpe = 1 if int8 else 2
+    need = 0
+    if "8" in getattr(a, "lattices", ["4", "8"]):
+        need += N * 64 * ((max(K8, 1) if "raw" in sel_vars else 0) + (max(K8c, 1) if "centered" in sel_vars else 0)) * bpe
+    if "4" in getattr(a, "lattices", ["4", "8"]):
+        need += N * 16 * sum(max(K4[v], 1) for v in r4) * bpe * len(names4)
+    need = int(need * (1.02 if int8 else 1.0))                 # int8: + fp16 scale sidecars
+    # resume (2026-09-06): memmaps already on this root count against the projection, otherwise a
+    # completed lattice is refused on re-entry (the 8x8 root had 64 GiB free after its own 256 GiB)
+    sd0 = os.path.join(root, "region_scores" + ("_PARTIAL_DRYRUN" if PARTIAL else ""))
+    pref = tuple(f"scores{l}" for l in getattr(a, "lattices", ["4", "8"]))
+    existing = sum(os.path.getsize(os.path.join(sd0, f)) for f in os.listdir(sd0)
+                   if f.startswith(pref) and f.endswith(".npy")) if os.path.isdir(sd0) else 0
+    need = max(need - existing, 0)
+    free = X.free_gb(root) - X.FLOOR_GB
+    log(f"score: projected {need / 2**30:.0f} GiB of fp16 score memmaps (after {existing / 2**30:.0f} GiB already on disk); "
+        f"root {root} has {free:.0f} GiB above its floor")
+    if need / 2**30 > free:
+        raise SystemExit(f"REFUSED: projected {need / 2**30:.0f} GiB exceeds the {free:.0f} GiB available on {root} — "
+                         "reduce K / precision / views per the user's decision before scoring")
     sd = os.path.join(root, "region_scores" + ("_PARTIAL_DRYRUN" if PARTIAL else ""))
     os.makedirs(sd, exist_ok=True)
     link = os.path.join(OUT, "scores")
     if not os.path.islink(link):
         os.symlink(sd, link)
-    prog_p = os.path.join(sd, "score_progress.json")
+    lats = getattr(a, "lattices", ["4", "8"])
+    prog_p = os.path.join(sd, f"score_progress_{''.join(lats)}.json")
     prog = json.load(open(prog_p)) if os.path.exists(prog_p) else {}
     mode = "r+" if any(not k.startswith("_") for k in prog) else "w+"
-    M = {"scores8_raw": _mm(os.path.join(sd, "scores8_raw.npy"), (N, 64, max(K8, 1)), mode),
-         "scores8_centered": _mm(os.path.join(sd, "scores8_centered.npy"), (N, 64, max(K8c, 1)), mode)}
-    for v in r4:
-        for nm in names4:
-            M[f"scores4_{nm[5:]}_{v}"] = _mm(os.path.join(sd, f"scores4_{nm[5:]}_{v}.npy"), (N, 16, max(K4[v], 1)), mode)
+    M, SC = {}, {}
+    dt = np.int8 if int8 else np.float16
+
+    def mm(name, shape):
+        M[name] = np.lib.format.open_memmap(os.path.join(sd, name + ".npy"), mode=mode, dtype=dt, shape=shape)
+        if int8:
+            SC[name] = np.lib.format.open_memmap(os.path.join(sd, name + ".scale.npy"), mode=mode, dtype=np.float16, shape=shape[:2])
+
+    def put(name, gi_sl, val):                                   # val (b, cells, K) fp32
+        if int8:
+            sc_ = np.abs(val).max(-1, keepdims=True) / 127.0
+            sc_ = np.maximum(sc_, 1e-8)
+            M[name][gi_sl] = np.clip(np.rint(val / sc_), -127, 127).astype(np.int8)
+            SC[name][gi_sl] = sc_[..., 0].astype(np.float16)
+        else:
+            M[name][gi_sl] = val.astype(np.float16)
+    if "8" in lats:
+        if "raw" in sel_vars:
+            mm("scores8_raw", (N, 64, max(K8, 1)))
+        if "centered" in sel_vars:
+            mm("scores8_centered", (N, 64, max(K8c, 1)))
+    if "4" in lats:
+        for v in r4:
+            for nm in names4:
+                mm(f"scores4_{nm[5:]}_{v}", (N, 16, max(K4[v], 1)))
     vidx = X.load_index()
     stems = sorted(vidx) if not a.max_stems else sorted(vidx)[:a.max_stems]
     grp = man.groupby("stem")
@@ -796,7 +970,7 @@ def cmd_score(a):
         # order for aim/vjepa2 (the F8 lesson): join by uid, never by position
         uids = np.array([X.uid_for(x, y) for x, y in zip(sh["sample_keys"], sh["image_type"])])
         la, la_missing = {}, {}
-        for bk in BACKBONES:
+        for bk in (BACKBONES if "4" in lats else ()):
             d = torch.load(PTL.layer_a_path(LAYER_A[bk], st), map_location="cpu", weights_only=False)
             lu = np.array([X.uid_for(x, y) for x, y in zip(d["sample_keys"], d["image_type"])])
             pos = pd.Index(lu).get_indexer(uids)
@@ -809,17 +983,21 @@ def cmd_score(a):
         for s0 in range(0, n, 2048):
             sl = slice(s0, min(n, s0 + 2048))
             T = X.dequantize_np(q[sl], sc[sl])                       # (b, 64, 1024) fp32
-            M["scores8_raw"][gi[sl]] = ((T - P8["raw"]["mu"].astype(np.float32)) @ P8["raw"]["V"][:, :max(K8, 1)].astype(np.float32)).astype(np.float16)
-            Tc = T - cm8[None, :, :]
-            M["scores8_centered"][gi[sl]] = ((Tc - P8["centered"]["mu"].astype(np.float32)) @ P8["centered"]["V"][:, :max(K8c, 1)].astype(np.float32)).astype(np.float16)
-            T4 = pool_8_to_4(T)                                      # (b, 16, 1024)
-            views = {"fit4_vitl": T4}
-            for bk in BACKBONES:
-                views[f"fit4_{bk}"] = la[bk][sl].astype(np.float32)
-            for v in r4:
-                for nm in names4:
-                    Xv = views[nm] if v == "raw" else views[nm] - cm4[nm][None, :, :]
-                    M[f"scores4_{nm[5:]}_{v}"][gi[sl]] = (Xv @ A4[v][nm]).astype(np.float16)
+            if "8" in lats:
+                if "scores8_raw" in M:
+                    put("scores8_raw", gi[sl], (T - P8["raw"]["mu"].astype(np.float32)) @ P8["raw"]["V"][:, :max(K8, 1)].astype(np.float32))
+                if "scores8_centered" in M:
+                    Tc = T - cm8[None, :, :]
+                    put("scores8_centered", gi[sl], (Tc - P8["centered"]["mu"].astype(np.float32)) @ P8["centered"]["V"][:, :max(K8c, 1)].astype(np.float32))
+            if "4" in lats:
+                T4 = pool_8_to_4(T)                                  # (b, 16, 1024)
+                views = {"fit4_vitl": T4}
+                for bk in BACKBONES:
+                    views[f"fit4_{bk}"] = la[bk][sl].astype(np.float32)
+                for v in r4:
+                    for nm in names4:
+                        Xv = views[nm] if v == "raw" else views[nm] - cm4[nm][None, :, :]
+                        put(f"scores4_{nm[5:]}_{v}", gi[sl], Xv @ A4[v][nm])
         prog[st] = n
         prog.setdefault("_layer_a_missing", {})
         for bk, mcount in la_missing.items():
@@ -827,33 +1005,53 @@ def cmd_score(a):
         json.dump(prog, open(prog_p, "w"))
         if (k + 1) % 25 == 0 or k + 1 == len(stems):
             log(f"  score {k + 1}/{len(stems)} shards, {_rows(prog):,} rows, {(time.time() - t0) / 60:.1f} min")
-    for m in M.values():
+    for m in list(M.values()) + list(SC.values()):
         m.flush()
     # self-check: fit-sample frames scored through the corpus (int8 stream) path must reproduce
     # the derive (fp16 sample sidecar) path within int8 tolerance (arm D level)
     fr = pd.read_parquet(os.path.join(GATHER, "frames.parquet"), columns=["stem", "row"])
-    fit8 = np.load(os.path.join(OUT, "lattice8/raw/fit_scores.npy"), mmap_mode="r")
+    # the check runs on a lattice scored in THIS run (the two lattices may live on different roots):
+    # 8x8 -> scores8_raw vs lattice8/raw fit scores (64 cells); 4x4-only -> scores4_vitl_raw vs
+    # lattice4/raw fit scores (view 0 = ViT-L, zero-mean projection on the raw variant; 16 cells)
+    if "8" in lats:
+        ck_name, ck_fit, ck_cells = "scores8_raw", "lattice8/raw/fit_scores.npy", 64
+    else:
+        ck_name, ck_fit, ck_cells = "scores4_vitl_raw", "lattice4/raw/fit_scores.npy", 16
+    if ck_name not in M:
+        M[ck_name] = np.load(os.path.join(sd, ck_name + ".npy"), mmap_mode="r")
+        if os.path.exists(os.path.join(sd, ck_name + ".scale.npy")):
+            SC[ck_name] = np.load(os.path.join(sd, ck_name + ".scale.npy"), mmap_mode="r"); int8 = True
+    fit_ck = np.load(os.path.join(OUT, ck_fit), mmap_mode="r")
     mi = man.set_index(["stem", "row_index_in_file"]).global_index
     done = {k for k in prog if not k.startswith("_")}
     sel = fr[fr.stem.isin(done)]
     rel = []
     for idx, r in sel.head(2000).iterrows():
         gi = int(mi.loc[(r.stem, int(r.row))])
-        a = fit8[idx * 64:(idx + 1) * 64].astype(np.float32)
-        b = M["scores8_raw"][gi].astype(np.float32)
+        a = fit_ck[idx * ck_cells:(idx + 1) * ck_cells].astype(np.float32)
+        b = M[ck_name][gi].astype(np.float32)
+        if int8 and ck_name in SC:
+            b = b * SC[ck_name][gi].astype(np.float32)[:, None]
         rel.append(float(np.abs(a - b).max() / max(np.abs(a).max(), 1e-6)))
     rel = np.array(rel)
-    check = {"n_frames": int(rel.size), "rel_err_p50": float(np.median(rel)) if rel.size else None,
+    check = {"lattice_checked": ck_name, "n_frames": int(rel.size), "rel_err_p50": float(np.median(rel)) if rel.size else None,
              "rel_err_p99": float(np.percentile(rel, 99)) if rel.size else None,
              "pass": bool(rel.size and np.percentile(rel, 99) < 0.02)}
     log(f"score self-check (corpus path vs derive path, {rel.size} fit frames): p50 {check['rel_err_p50']}, "
         f"p99 {check['rel_err_p99']} -> {'PASS' if check['pass'] else 'FAIL'}")
     json.dump({"N": N, "K8": K8, "K8_centered": K8c, "K4": K4, "views4": [n[5:] for n in names4],
+               "variants": sel_vars, "dtype": "int8" if int8 else "fp16", "bar": bar, "root": root,
                "fit_identity_check": check,
                "rows_scored": _rows(prog), "layer_a_missing": prog.get("_layer_a_missing"),
                "partial": PARTIAL, "dir": sd,
-               "at": time.strftime("%Y-%m-%dT%H:%M:%S")}, open(os.path.join(OUT, "score_meta.json"), "w"), indent=1)
-    if not PARTIAL and check["pass"] and sum(1 for k in prog if not k.startswith("_")) == len(vidx):
+               "at": time.strftime("%Y-%m-%dT%H:%M:%S")}, open(os.path.join(OUT, f"score_meta_{''.join(lats)}.json"), "w"), indent=1)
+    merged = {}
+    for f in sorted(os.listdir(OUT)):
+        if f.startswith("score_meta_") and f.endswith(".json"):
+            merged[f[len("score_meta_"):-5]] = json.load(open(os.path.join(OUT, f)))
+    json.dump(merged, open(os.path.join(OUT, "score_meta.json"), "w"), indent=1)
+    both = all(any(k in merged and merged[k].get("rows_scored") for k in keys) for keys in (("8", "48"), ("4", "48")))
+    if not PARTIAL and check["pass"] and sum(1 for k in prog if not k.startswith("_")) == len(vidx) and both:
         json.dump({"module_sha1": module_sha(), "at": time.strftime("%Y-%m-%dT%H:%M:%S"), "rows": _rows(prog)},
                   open(os.path.join(OUT, "REGION_AXES_DONE.marker"), "w"), indent=1)
         log("REGION_AXES_DONE.marker written")
@@ -871,12 +1069,21 @@ def main():
     p.add_argument("--max-k", type=int, default=64)
     p.add_argument("--ranks", type=int, nargs="+", default=[64, 128, 256])
     p.add_argument("--with-crosscheck", action="store_true")
+    p.add_argument("--lattices", default="4,8", help="which lattices to (re)derive, e.g. 8")
     p = sub.add_parser("crosscheck")
     p.add_argument("--n-perm", type=int, default=100)
     p.add_argument("--max-k", type=int, default=64)
     p.add_argument("--ranks", type=int, nargs="+", default=[64, 128, 256])
     p = sub.add_parser("score"); p.add_argument("--max-stems", type=int, default=0)
+    p.add_argument("--lattices", default="4,8", help="which score memmaps to (re)write, e.g. 8")
+    p.add_argument("--dtype", choices=["fp16", "int8"], default="fp16", help="int8 = per-region max-abs scale (fp16 sidecar)")
+    p.add_argument("--bar", default=str(OPERATING_BAR), help="stability bar whose K(bar) truncates each frame (user 2026-09-05: 0.9)")
+    p.add_argument("--root", default=None, help="explicit SSD root for the score memmaps (default: pick_root)")
+    p.add_argument("--views4", default="vitl,7b,aim,vjepa2", help="4x4 views to score corpus-wide")
+    p.add_argument("--variants", default="raw,centered", help="variants to score corpus-wide")
     a = ap.parse_args()
+    if hasattr(a, "lattices"):
+        a.lattices = [x.strip() for x in a.lattices.split(",") if x.strip()]
     return {"battery": lambda a: run_battery(), "gather": cmd_gather, "derive": cmd_derive,
             "crosscheck": cmd_crosscheck, "score": cmd_score}[a.cmd](a)
 

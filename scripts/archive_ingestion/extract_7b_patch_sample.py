@@ -52,6 +52,24 @@ def save_index(idx):
     os.replace(INDEX + ".tmp", INDEX)
 
 
+def update_index(stem, d):
+    """Lock-safe merge (two GPU workers share the index; user 2026-09-04: both cards)."""
+    with X._Locked(INDEX):
+        idx = load_index()
+        idx[stem] = d
+        save_index(idx)
+    return idx
+
+
+def part_filter(stems, part):
+    """--part "0,1/3": keep stems whose sorted position % 3 is in {0, 1} (static 2:1 split)."""
+    if not part:
+        return stems
+    res, n = part.split("/")
+    keep = {int(r) for r in res.split(",")}
+    return [s for i, s in enumerate(stems) if i % int(n) in keep]
+
+
 def sample_stems(vidx):
     return [s for s in sorted(vidx) if os.path.exists(os.path.join(vidx[s], s + X.SAMPLE_SUFFIX))]
 
@@ -111,10 +129,12 @@ def process_stem(stem, vidx, model, E7, batch):
 def cmd_run(a):
     import torch
     vidx = X.load_index()
-    stems = sample_stems(vidx)
+    stems = part_filter(sample_stems(vidx), a.part)
     idx = load_index()
     todo = [s for s in stems if not (s in idx and os.path.exists(os.path.join(idx[s], s + SUFFIX)))]
-    log(f"{len(stems)} shards with sample sidecars; {len(todo)} to do")
+    if a.reverse:
+        todo = todo[::-1]          # a helper worker eats the same list from the other end
+    log(f"{len(stems)} shards with sample sidecars in part {a.part or 'all'}; {len(todo)} to do{' (reverse)' if a.reverse else ''}")
     if not todo:
         return
     model, E7, prov = build_model()
@@ -124,6 +144,9 @@ def cmd_run(a):
         root = X.pick_root()
         d = os.path.join(root, SUBDIR)
         os.makedirs(d, exist_ok=True)
+        idx = load_index()
+        if stem in idx and os.path.exists(os.path.join(idx[stem], stem + SUFFIX)):
+            continue               # done by the other worker meanwhile
         rec, why = process_stem(stem, vidx, model, E7, a.batch)
         if rec is None:
             log(f"[{k + 1}/{len(todo)}] {stem}: SKIP ({why})")
@@ -131,8 +154,7 @@ def cmd_run(a):
         rec["provenance"] = prov
         p = os.path.join(d, stem + SUFFIX)
         torch.save(rec, p + ".tmp"); os.replace(p + ".tmp", p)
-        idx[stem] = d
-        save_index(idx)
+        idx = update_index(stem, d)          # lock-safe merge (the 14:16 patch had hit the wrong lines)
         cc = rec["cls_cos"].numpy()
         cc = cc[np.isfinite(cc)]
         n_rows += len(rec["rows"]); n_bad += int((cc < 0.999).sum()) if cc.size else 0
@@ -159,6 +181,8 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run"); r.add_argument("--batch", type=int, default=16)
+    r.add_argument("--part", default=None, help='static split "residues/N", e.g. "0,1/3"')
+    r.add_argument("--reverse", action="store_true", help="process the todo list from the end (helper worker)")
     sub.add_parser("selftest")
     a = ap.parse_args()
     {"run": cmd_run, "selftest": cmd_selftest}[a.cmd](a)
