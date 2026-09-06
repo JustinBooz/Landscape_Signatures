@@ -26,6 +26,11 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-06 18:45 s39 ViT-L arm — channel B (s37, raw cosine, PROVISIONAL) joined read-only** to the ViT-L zone membership
+  (`outputs_v2_vitl/regional_atoms/vitl_membership_zone_channel_b_join.parquet`). Reading withheld: the raw-cosine rankings are hub-
+  dominated (*wide-angle, scan, remote village, mountain summit, lights* recur across unrelated atoms) — exactly the modality-gap/hub
+  defect the approved hygiene re-run (design note S2) corrects; terms are re-joined after it. Two provisional dependencies stand
+  (atom identities → 20-epoch refit; term scores → channel-B re-run).
 - **2026-09-06 18:39 REGION TERMS (s37) PROVISIONAL RUN DONE:** channel A + channel B (raw cosine, uncentered, un-nulled) + agree:
   32,768 atoms / 510 poles, Ø audit clean; **agreement 0 of 32,522 atoms, channel-B rank-correlation median −0.49** — the hub
   artefact the approved hygiene re-run (per-modality centering + hub-corrected null, DECISIONS 17:40) exists to remove. NOT a
