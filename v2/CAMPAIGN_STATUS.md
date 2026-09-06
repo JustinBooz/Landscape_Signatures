@@ -26,6 +26,11 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-06 18:00 spatial leg — Aargau probe answered by the canton's manual (no API request spent):** the Geodatenshop manual
+  (Juli 2024) states the direct download offers only the predefined perimeters *Kanton und/oder Gemeinde*; custom extents are ordered
+  in the shop (coordinates / administrative boundaries / drawn polygon) and deliveries > 15 GB go by post on a customer-supplied
+  drive (CHF 100, 5–7 working days; download link ≤ 15 GB in ~3 days). **Draft order** for the 36 large municipalities (≈ 740 GB)
+  or the whole canton on the user's empty 2 TB drive: `v2/spatial/euler/out/ag_geodatenshop_order.md` — the user places it.
 - **2026-09-06 17:40 USER RULINGS (four, via the Euler session's multiple-choice):** Aargau large set → probe a sub-municipal unit in a
   stream gap, then a data request to AGIS; ViT-L region SAE → 20-epoch refit + re-score (patch lane); channel B → hygiene re-run
   approved (patch lane); unnamed zone-specific 7B atoms → exemplar montages (Euler session) + wait for the ViT-L arm + a targeted
