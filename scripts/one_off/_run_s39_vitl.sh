@@ -8,7 +8,7 @@ set -uo pipefail
 cd /home/jubooz/landscape_signatures/graph_pipeline
 LOG=/home/jubooz/landscape_signatures/v2_data/logs/s39_vitl.log
 PY=/home/jubooz/anaconda3/envs/baukultur_vpr/bin/python
-export OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=12 MKL_NUM_THREADS=12 CUDA_VISIBLE_DEVICES=""
+export OMP_NUM_THREADS=6 OPENBLAS_NUM_THREADS=6 MKL_NUM_THREADS=6 CUDA_VISIBLE_DEVICES=""   # 2026-09-06 14:10: <= 6 threads beside the scorer + screener (BLAS oversubscription segfaults silently on this host)
 OUT=/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl/regional_atoms
 echo "[s39-vitl $(date '+%F %T')] START" >> "$LOG"
 $PY s39b_region_codes_pool.py --K 64 --out "$OUT" >> "$LOG" 2>&1 || { echo "[s39-vitl $(date '+%F %T')] POOL FAILED rc=$?" >> "$LOG"; exit 2; }
