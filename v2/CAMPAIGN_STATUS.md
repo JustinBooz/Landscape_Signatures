@@ -26,6 +26,12 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-06 20:28 REBOOT (M.2 swap; user) — all job units stopped by the pipeline session, mine included.** Euler session plan after
+  the box is back: `s39-vitl` is NOT relaunched — its provisional terms step (ea05 at ~3,900 of 7,598 atoms, no intra-step checkpoint)
+  is superseded within a day by the `_e20` refit re-run, on which terms run once; the ViT-L interim (membership / classify / motifs) is
+  already recorded. `ag-local` is NOT relaunched — every remaining list entry is above the 11 GB cap (9 municipalities of the 9.5–11 GB
+  tier fetched locally; the rest is the Geodatenshop order). First actions after the reboot: uptime -s, mounts (DISK_1 via ntfs-3g),
+  Euler arrays unaffected.
 - **2026-09-06 19:50 s39 montages DONE (76 sheets, 24 zones; `outputs_v2_7b/regional_atoms/montages/`) and a NEW capture badge:** the
   sheets exposed single-drive atoms (a4078 = one dashcam's motorway run), invisible to the source check; a capture-day × camera
   sequence proxy classifies the 414 zone-specific atoms as **215 sequence_concentrated / 199 multi_sequence** (RESULTS §3f). Consequence
@@ -746,7 +752,8 @@ Dated state, one line each:
   (23.0 %) have a significant V-JEPA2 partner; 3,094/4,407 live V-JEPA2 atoms (70.2 %) have a 7B partner; GPD route
   7,228/2,886 (reported); OT concentration 0.05 (reported, not gated). Pair 1 (7b↔aim) was 11.3 % / 55.6 %. Pair 3
   (aim↔vjepa2) is the last. Outputs `outputs_v2_7b/interrogation/sae_crossmodel_match_7b_v2_vjepa2_v2.{json,_evidence.npz,_atoms_a/b.parquet}`.
-- **2026-09-06 18:45 s37 provisional pass ENDED 18:39 (channel B uncentered; agree 0/32,522) → VOIDED, done-marker withdrawn; Amendment 2 APPLIED 18:40 (battery 14/14 incl. gates c2), launcher picks the `_e20` primary automatically; reg. 3 re-runs at the end of the refit chain (unit s36-refit-e20, seed-0 fit in progress on GPU 0).
+- **2026-09-06 20:30 REBOOT (user, M.2 swap): all units stopped by the pipeline session incl. s36-refit-e20 (seed-0 fit mid-way, checkpointed) and the queued s35-crosscheck. After the box is back: check mounts (DISK_1 ntfs-3g), then relaunch `_run_s36_refit_e20.sh` through the gate — the fit resumes from its ckpt.pt; nothing is relaunched until the user says so.
+2026-09-06 18:45 s37 provisional pass ENDED 18:39 (channel B uncentered; agree 0/32,522) → VOIDED, done-marker withdrawn; Amendment 2 APPLIED 18:40 (battery 14/14 incl. gates c2), launcher picks the `_e20` primary automatically; reg. 3 re-runs at the end of the refit chain (unit s36-refit-e20, seed-0 fit in progress on GPU 0).
 2026-09-06 18:05 RULINGS 17:40 (via the Euler session, DECISIONS 9ca17fd): region-SAE **20-epoch refit + re-score** and **channel-B hygiene re-run** both approved. Refit chain LAUNCHED 18:00 (unit s36-refit-e20, gate 40G; Amendment 3 in `v2/region_sae_prereg.md`; configs tagged `_e20`): fits seeds 0/1/2 (~2.7 h each) → seed-cos diag → DELETE the 2-epoch codes (265 GB, DISK_1 cannot hold both) → re-score → panel → link → s37 (with hygiene). ETA REGION_SAE_DONE ≈ 2026-09-07 15:00. Channel-B hygiene: Amendment 2 written (`v2/region_term_scoring_prereg.md`), code prepared as `scripts/one_off/_patch_s37_hygiene.py` and battery-tested on a scratch copy (new gate c2: term-specific hub → raw cosine top-1 0.71, corrected z 1.00, planted above bar 1.00); applied the moment the current provisional s37 unit ends (module sha-pinned while it runs); the refit driver then runs s37 with it.
 2026-09-06 17:20 s37 CHANNEL A DONE 17:10 (after an oom-kill 16:35 → sparse cell firing + GPU maxT null, battery re-certified incl. GPU≡CPU z): atoms 8/32,522 with a FWER-significant term (ON sets median 179 of 55,971 caption frames → no power at 32k-atom resolution; descriptive top-50 kept), poles 81/510 with coherent vocabularies. Channel B (provisional) running on GPU 0; agree + marker follow. RESULTS §8c.
 2026-09-06 16:20 REGION AXES SCORED (marker 16:14): 8×8 → DISK_2 256 GB (self-check p99 0.0096), 4×4 → DISK_1 166 GB (p99 0.0118); two re-entries needed after the 4×4 write (self-check looked for the 8×8 file on the 4×4 root; disk guard re-projected a finished lattice) — both fixed, battery re-pinned. DISK_2 now 105 GB free. s37 region terms QUEUED 16:14 (gate 40G; channel B provisional unless the hygiene amendment is approved before it starts).
