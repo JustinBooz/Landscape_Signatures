@@ -1,6 +1,6 @@
 # Swiss Landscape Signatures — what we are doing, and what we are working towards
 
-*One page. Plain language. Current as of 2026-09-06 04:10. Detail lives in the five documents linked at the end.*
+*One page. Plain language. Current as of 2026-09-06 04:30. Detail lives in the five documents linked at the end.*
 
 ## The question
 
@@ -69,8 +69,12 @@ to language, to place, and to terrain.
   test (09-05 23:04):** of 13,564 sparse-autoencoder atoms, 414 atom–zone pairs are zone-specific under the registered
   spatial null (median specificity 0.40, 3.9 log2 lift), altitude bands are the strongest place layer, and co-firing
   motifs form 124 sets — so regional structure exists in the sparse features where linear axes found none. Read with
-  its caveats: per-zone counts follow frame counts, not area, and a few atoms are capture, not landscape. Verbatim term
-  labels land overnight; the patch-level arm follows the region SAEs.
+  its caveats: per-zone counts follow frame counts, not area, and a few atoms are capture, not landscape. **Names (09-06
+  04:21):** 3,115 of 5,653 tested atoms are term-associated, but the zone-specific ones are mostly *unnamed by construction*
+  — the caption sample is spread evenly over 193 zones, so an atom concentrated in one zone meets only a handful of
+  captioned frames (median 4; 13 named, e.g. Ticino leaf · fall · canopy). Unnamed geographic members are a first-class
+  state in the Atlas; the routes to names are the patch-level arm (region atoms carry the DINO.txt term channel) or,
+  on your ruling, a targeted caption pass over those atoms' frames; exemplar montages need no names.
 - **Language is grounded in the photographs** (audit F16, 2026-09-04, resolved the same day): for ~40 % of the 56k
   caption frames (Mapillary) the captioned image was a sibling processing version of the corpus member, not the member
   itself. Resolved 09-04 21:48: the images were replaced by the corpus pixels and the bridge re-certified on them with the

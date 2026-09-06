@@ -26,6 +26,13 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-06 04:21 s39 REGIONAL ATOMS DONE (Euler session; RESULTS §3f final, 60e4c58):** terms 3,115/5,653 atoms term-associated; the
+  414 zone-specific atoms are UNNAMED BY CONSTRUCTION — the caption sample is stratified over 193 zones (~300 scenes each), so a
+  zone-concentrated atom meets a median of 4 captioned frames; 40 reach the 30-frame floor, 13 named (a1871 zone 0 Ticino: leaf · fall ·
+  fallen leaf · canopy; a5248 zone 9: statue). Shared-enriched: 506/1,087 eligible, 272 named. Routes to names: (1) the ViT-L region-atom
+  arm (s36 codes + the DINO.txt patch-term channel) — the Euler session runs s39 on them when they land; (2) exemplar montages of
+  top-firing frames per zone-specific atom (no names; offered); (3) a targeted caption pass over those frames — **needs the user's
+  ruling** (the 08-25 "no new caption campaign" was for axis labels). Atlas: "unnamed geographic member" stays a first-class row state.
 - **2026-09-06 04:21 s39 REGIONAL ATOMS DONE (rc 0; RESULTS §3f final).** Terms: 5,653 atoms tested, 3,115 term-associated; **the 414
   zone-specific atoms are unnamed structure** — median 4 firing caption frames (40 reach the 30-frame floor, 13 term-associated), because
   the caption sample is stratified over 193 zones. Naming routes for them: the ViT-L region-atom arm (DINO.txt channel, valid there) when
