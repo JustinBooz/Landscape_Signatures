@@ -88,6 +88,55 @@ def block_null_max(P, on, prior_p, blocks, n_perm, rng):
     return out
 
 
+def _block_perms_torch(order_of, by_size, gen, n, n_perm, device):
+    """n_perm block permutations (blocks swapped within equal-size classes) drawn on the device —
+    the same null as S32._block_perm, vectorised over draws (2026-09-06: the per-draw Python loop
+    made ~30k conditions x 100 draws infeasible)."""
+    import torch
+    perm = torch.empty((n_perm, n), dtype=torch.int64, device=device)
+    for size, bs in by_size.items():
+        stack = torch.from_numpy(np.stack([order_of[b] for b in bs]).astype(np.int64)).to(device)   # (nb, size)
+        tgt = torch.argsort(torch.rand((n_perm, len(bs)), generator=gen, device=device), dim=1)   # (n_perm, nb)
+        perm[:, stack.reshape(-1)] = stack[tgt].reshape(n_perm, -1)
+    return perm
+
+
+def channel_a_one_torch(Pt, tot, on, prior_p_t, bidx, n_perm, gen, alpha=Q_FDR):
+    """channel_a_one on the device: identical Fightin'-Words z (PT.fw_z algebra, A0 prior) and the
+    same maxT block-permutation null; the permutations are drawn on the device. Pt: (F, V) fp32
+    presence; tot: (V,) column sums; on: (F,) numpy weights (>0 = ON)."""
+    import torch
+    if 1.0 / (n_perm + 1) > alpha:
+        raise ValueError("null resolution insufficient for alpha")
+    order_of, by_size = bidx
+    F = Pt.shape[0]
+    w = torch.from_numpy((np.asarray(on) > 0).astype(np.float32)).to(Pt.device)
+    perms = _block_perms_torch(order_of, by_size, gen, F, n_perm, Pt.device)
+    ON = torch.cat([w[None], w[perms]], 0)                            # row 0 = observed condition
+    y_a = ON @ Pt                                                     # exact integer counts in fp32
+    n_a = ON.sum(1, keepdim=True)
+    y_b = tot[None] - y_a; n_b = F - n_a
+    a_w = PT.A0 * prior_p_t
+    la = torch.log((y_a + a_w) / (n_a + PT.A0 - y_a - a_w))
+    lb = torch.log((y_b + a_w) / (n_b + PT.A0 - y_b - a_w))
+    z_all = (la - lb) / torch.sqrt(1.0 / (y_a + a_w) + 1.0 / (y_b + a_w))
+    z = z_all[0]; null = z_all[1:].abs().max(1).values
+    pv = (1 + (null[None, :] >= z.abs()[:, None]).sum(1)).double() / (n_perm + 1)
+    sig = (pv <= alpha) & (z > 0)
+    return z.double().cpu().numpy(), pv.cpu().numpy(), sig.cpu().numpy()
+
+
+def _torch_setup(P, prior_p, blocks, device):
+    """Device copies for channel_a_one_torch (TF32 off: the counts must stay exact)."""
+    import torch
+    torch.backends.cuda.matmul.allow_tf32 = False
+    Pt = torch.from_numpy(np.ascontiguousarray(P, dtype=np.float32)).to(device)
+    tot = Pt.sum(0)
+    prior_p_t = torch.from_numpy(np.asarray(prior_p, np.float32)).to(device)
+    gen = torch.Generator(device=device); gen.manual_seed(SEED)
+    return Pt, tot, prior_p_t, S32._blocks_index(blocks), gen
+
+
 def bh(pv, q):
     pv = np.asarray(pv); m = pv.size
     if m == 0:
@@ -198,6 +247,27 @@ def run_battery():
                           "false_on_unplanted_atoms": n_sig_unplanted,
                           "false_rate_per_atom": (fp + n_sig_unplanted) / n_atoms}
     gates["a_planted_recovered"] = tp >= 0.9 * n_planted
+    try:
+        import torch
+        has_cuda = torch.cuda.is_available()
+    except Exception:
+        has_cuda = False
+    if has_cuda:
+        Pt, tot, prior_p_t, bidx, gen = _torch_setup(P, prior_p, blocks, "cuda")
+        tp_g = fp_g = 0; n_sig_unplanted_g = 0; dz = 0.0
+        for a in range(n_atoms):
+            z_g, pv_g, sig_g = channel_a_one_torch(Pt, tot, A[:, a], prior_p_t, bidx, 100, gen)
+            dz = max(dz, float(np.abs(z_g - fw_matrix(P, A[:, a], prior_p)).max()))
+            pt = dict(planted).get(a)
+            if pt is not None:
+                tp_g += bool(sig_g[pt]); fp_g += int(sig_g.sum() - bool(sig_g[pt]))
+            else:
+                n_sig_unplanted_g += int(sig_g.sum())
+        res["a_channel_a_torch"] = {"planted_recovered": tp_g, "false_on_planted_atoms": fp_g,
+                                    "false_on_unplanted_atoms": n_sig_unplanted_g, "max_abs_dz_vs_cpu": dz}
+        gates["a_torch_planted_recovered"] = tp_g >= 0.9 * n_planted
+        gates["a_torch_fwer_held"] = (fp_g + n_sig_unplanted_g) / n_atoms <= 0.1
+        gates["a_torch_z_matches_cpu"] = dz < 1e-3
     gates["a_fwer_held"] = (fp + n_sig_unplanted) <= max(1, 0.1 * n_atoms)     # false rejections at ~alpha per condition
     log(f"(a) channel A: {tp}/{n_planted} planted recovered, false {fp + n_sig_unplanted} over {n_atoms} atoms")
     # (b) localization: planted atom fires in a fixed cell set; inherited heat map == planted;
@@ -333,18 +403,20 @@ def _region_codes_for_frames(fr_rows):
     cd = sm["dir"]
     have = np.array([os.path.exists(os.path.join(cd, s + ".codes.npz")) for s in fr_rows.stem])
     fr_rows = fr_rows[have].reset_index(drop=True)
-    parts, cells_parts = [], []
+    parts, cell_parts = [], []
     from s36_region_sae import load_codes
     for st, g in fr_rows.groupby("stem", sort=False):
         A = load_codes(os.path.join(cd, st + ".codes.npz"))
         rows = (g.row_index_in_file.values[:, None] * CELLS + np.arange(CELLS)[None, :]).ravel()
-        blk = A[rows]
+        blk = A[rows].tocoo()                                     # (n*cells, M), ~64 nnz per row
         M = blk.shape[1]
-        dense = blk.toarray().reshape(len(g), CELLS, M)
-        parts.append(sparse.csr_matrix(dense.max(1)))
-        cells_parts.append((dense > 0).astype(np.uint8))          # (n, cells, M) uint8 is big; keep per-shard
+        fmax = np.zeros((len(g), M), np.float32)
+        np.maximum.at(fmax, (blk.row // CELLS, blk.col), blk.data)
+        parts.append(sparse.csr_matrix(fmax))
+        cell_parts.append(sparse.csr_matrix((np.ones(blk.nnz, np.uint8), (blk.row, blk.col)), shape=blk.shape))
     Fm = sparse.vstack(parts).tocsr()
-    return fr_rows, Fm, cells_parts, int(have.sum()), int((~have).sum())
+    cells = sparse.vstack(cell_parts).tocsc()                     # (F*cells, M) firing, sparse (dense was ~117 GB)
+    return fr_rows, Fm, cells, int(have.sum()), int((~have).sum())
 
 
 def cmd_channel_a(a):
@@ -356,20 +428,35 @@ def cmd_channel_a(a):
     voc = pd.read_parquet(os.path.join(OUT, "vocabulary.parquet"))
     P = sparse.load_npz(os.path.join(OUT, "presence.npz")).tocsr()
     fr = _caption_frame_rows()
-    fr, Fm, cells_parts, n_have, n_miss = _region_codes_for_frames(fr)
+    fr, Fm, cells_csc, n_have, n_miss = _region_codes_for_frames(fr)
     keep = pd.Index(json.load(open(os.path.join(OUT, "vocabulary_meta.json")))["uids"]).get_indexer(fr.image_uid)
     P = P[keep].toarray().astype(np.float32)
     blocks = fr.block5km.values
     prior_p = np.maximum(P.mean(0), 1e-5); prior_p /= prior_p.sum()
     rng = np.random.default_rng(SEED)
     atoms = np.flatnonzero(np.asarray((Fm > 0).sum(0)).ravel() >= a.min_frames)
+    import torch
+    use_gpu = torch.cuda.is_available()
+    if use_gpu:
+        Pt, tot, prior_p_t, bidx, gen = _torch_setup(P, prior_p, blocks, "cuda")
+        def one(on):
+            return channel_a_one_torch(Pt, tot, on, prior_p_t, bidx, a.n_perm, gen)
+        # identity check of the statistic against the certified CPU form on the first atoms
+        dz = max(float(np.abs(one(Fm[:, at].toarray().ravel())[0] - fw_matrix(P, Fm[:, at].toarray().ravel(), prior_p)).max())
+                 for at in atoms[:3])
+        log(f"channel A on GPU: max |z_gpu - z_cpu| over 3 atoms = {dz:.2e}")
+        if dz > 1e-3:
+            raise SystemExit("REFUSED: GPU channel-A statistic disagrees with the certified CPU form")
+    else:
+        def one(on):
+            return channel_a_one(P, on, prior_p, blocks, a.n_perm, rng)
     log(f"channel A: {len(fr):,} caption frames with codes ({n_miss} without), {len(atoms):,} atoms with >= {a.min_frames} frames, "
-        f"{P.shape[1]:,} terms, {a.n_perm} block permutations")
+        f"{P.shape[1]:,} terms, {a.n_perm} block permutations, device {'cuda' if use_gpu else 'cpu'}")
     recs = []
     t0 = time.time()
     for i, at in enumerate(atoms):
         on = Fm[:, at].toarray().ravel()
-        z, pv, sig = channel_a_one(P, on, prior_p, blocks, a.n_perm, rng)
+        z, pv, sig = one(on)
         order = np.argsort(-z)
         recs.append({"atom": int(at), "n_frames_on": int((on > 0).sum()), "n_sig": int(sig.sum()),
                      "ranked_terms": [str(voc.term[j]) for j in order[:50]], "z_top": z[order[:50]].tolist(),
@@ -391,7 +478,7 @@ def cmd_channel_a(a):
             for sign, name in ((1, "+"), (-1, "-")):
                 v = sign * fm[:, k]
                 on = (v >= np.quantile(v, 0.9)).astype(np.float32)
-                z, pv, sig = channel_a_one(P, on, prior_p, blocks, a.n_perm, rng)
+                z, pv, sig = one(on)
                 order = np.argsort(-z)
                 pole_recs.append({"variant": variant, "axis": k, "pole": name, "n_sig": int(sig.sum()),
                                   "ranked_terms": [str(voc.term[j]) for j in order[:50]], "z_top": z[order[:50]].tolist(),
@@ -399,13 +486,12 @@ def cmd_channel_a(a):
     pd.DataFrame(pole_recs).to_parquet(os.path.join(OUT, "axis_pole_terms_channel_a.parquet"), index=False)
     # localization for the top significant pair of each atom (inherited + direct)
     loc = {}
-    cell_fire = np.concatenate([c.max(2) if False else c for c in cells_parts], 0) if cells_parts else None  # (F, cells, M) uint8
     for r in recs[: a.max_loc_atoms]:
         if not r["sig_terms"]:
             continue
         t = int(voc.index[voc.term == r["sig_terms"][0]][0])
         tf = P[:, t] > 0
-        Ac = cell_fire[:, :, r["atom"]].astype(np.float32)
+        Ac = cells_csc[:, r["atom"]].toarray().reshape(len(fr), CELLS).astype(np.float32)
         loc[f"{r['atom']}::{r['sig_terms'][0]}"] = {"inherited": heat_inherited(Ac, tf).tolist(),
                                                    "direct_z": heat_direct(Ac, tf, blocks, rng, 50).tolist()}
     json.dump(loc, open(os.path.join(OUT, "term_localization_channel_a.json"), "w"))

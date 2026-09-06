@@ -10,9 +10,10 @@ say(){ echo "[s37-run $(date '+%m-%d %H:%M:%S')] $*" | tee -a "$LOG"; }
 gpu_pick(){ [ -f /home/jubooz/landscape_signatures/v2_data/.gpu1_allowed ] && GPUS="0 1" || GPUS="0"; for g in $GPUS; do f=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits -i $g | tr -d ' '); [ "${f:-0}" -ge 8000 ] && { echo $g; return; }; done; echo ""; }
 for m in outputs_v2_vitl/PATCH_STREAM_CERTIFIED.marker outputs_v2_vitl/region_axes/REGION_AXES_DONE.marker outputs_v2_vitl/region_sae/REGION_SAE_DONE.marker outputs_v2_7b/dinotxt_bridge/DINOTXT_BRIDGE_CERTIFIED.marker; do
   [ -f "$m" ] || { say "ABORT: $m missing"; exit 2; }; done
-say "=== battery ==="; CUDA_VISIBLE_DEVICES= $PY s37_region_terms.py battery >>"$LOG" 2>&1 || { say "ABORT: battery FAIL"; exit 2; }
+G=$(gpu_pick); say "battery + channel-a on GPU '${G:-cpu}' (2026-09-06: channel A's maxT null runs as one GEMM per condition on the device)"
+say "=== battery ==="; CUDA_VISIBLE_DEVICES=$G $PY s37_region_terms.py battery >>"$LOG" 2>&1 || { say "ABORT: battery FAIL"; exit 2; }
 say "=== vocab ===";   CUDA_VISIBLE_DEVICES= $PY s37_region_terms.py vocab   >>"$LOG" 2>&1 || { say "ABORT: vocab"; exit 3; }
-say "=== channel-a (CPU) ==="; CUDA_VISIBLE_DEVICES= $PY s37_region_terms.py channel-a >>"$LOG" 2>&1 || { say "ABORT: channel-a"; exit 4; }
+say "=== channel-a ==="; CUDA_VISIBLE_DEVICES=$G $PY s37_region_terms.py channel-a >>"$LOG" 2>&1 || { say "ABORT: channel-a"; exit 4; }
 for attempt in $(seq 1 20); do
   G=$(gpu_pick); [ -n "$G" ] || { say "channel-b: no GPU with >= 8 GB free — waiting 300 s"; sleep 300; continue; }
   say "=== channel-b on GPU $G (attempt $attempt) ==="
