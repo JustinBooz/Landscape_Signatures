@@ -384,7 +384,9 @@ def cmd_vocab(a):
     rows = [(t, c, " " in t, t in top400) + tuple(per_model[m].get(t, 0) for m in sorted(per_model))
             for t, c in cnt.items() if c >= VOCAB_FLOOR]
     voc = pd.DataFrame(rows, columns=["term", "n_frames", "multiword", "bridge_top400"] + [f"n_{m}" for m in sorted(per_model)])
-    voc = voc.sort_values("n_frames", ascending=False).reset_index(drop=True)
+    # deterministic order (2026-09-06 defect: an unstable sort among n_frames ties re-ordered the vocabulary
+    # between runs while the cached text matrices kept the old row order -> scrambled term embeddings)
+    voc = voc.sort_values(["n_frames", "term"], ascending=[False, True], kind="mergesort").reset_index(drop=True)
     voc["term_id"] = np.arange(len(voc))
     voc.to_parquet(os.path.join(OUT, "vocabulary.parquet"), index=False)
     # frame x term presence (sparse) over the caption frames — the channel-A input
@@ -398,7 +400,15 @@ def cmd_vocab(a):
                 rows_.append(i); cols_.append(j)
     P = sparse.csr_matrix((np.ones(len(rows_), np.float32), (rows_, cols_)), shape=(len(uids), len(voc)))
     sparse.save_npz(os.path.join(OUT, "presence.npz"), P)
-    json.dump({"n_frames": len(uids), "n_terms": int(len(voc)), "n_multiword": int(voc.multiword.sum()),
+    vs = vocab_sha(voc)
+    for mat in ("text_patch_matrix", "text_full_matrix"):                # cached text matrices must match THIS vocabulary
+        mp = os.path.join(OUT, mat + ".npy"); mm = os.path.join(OUT, mat + "_meta.json")
+        if os.path.exists(mp):
+            have = json.load(open(mm)).get("vocab_sha1") if os.path.exists(mm) else None
+            if have != vs:
+                log(f"vocab: {mat}.npy was built for another vocabulary order (sha {have} != {vs}) -> removed; it is rebuilt from this vocabulary")
+                os.remove(mp)
+    json.dump({"n_frames": len(uids), "n_terms": int(len(voc)), "n_multiword": int(voc.multiword.sum()), "vocab_sha1": vs,
                "n_bridge_top400": int(voc.bridge_top400.sum()), "floor": VOCAB_FLOOR, "models": sorted(per_model),
                "source": TERM_CACHE, "uids": uids, "at": time.strftime("%Y-%m-%dT%H:%M:%S")},
               open(os.path.join(OUT, "vocabulary_meta.json"), "w"))
@@ -411,6 +421,11 @@ def _primary_cfg():
     """The reg.-2 primary config directory (follows S36_TAG, e.g. the 20-epoch refit `_e20`)."""
     import s36_region_sae as S36
     return S36.cfg_name(8, "vitl", 32768, 64, 0)
+
+
+def vocab_sha(voc):
+    """sha1 of the ordered term list — the identity every text matrix must carry."""
+    return hashlib.sha1("\n".join(map(str, voc.term)).encode()).hexdigest()
 
 
 def _caption_frame_rows():
@@ -534,6 +549,31 @@ def cmd_channel_a(a):
     return 0
 
 
+def build_text_matrices(voc, device):
+    """Both DINO.txt text matrices (full-frame Tf and patch-aligned Tp) from the ordered vocabulary in one
+    pass of the certified bridge (block-wise; embed_texts keeps a block's 80x templates on the GPU); metas
+    carry the vocabulary sha so a stale matrix is refused/rebuilt, never silently reused."""
+    import torch
+    import dinotxt_bridge as DB
+    model, tok, prov = DB._model()
+    terms = list(voc.term); pf, pp = [], []
+    t0 = time.time()
+    for i in range(0, len(terms), 500):
+        Tf_b, Tp_b = DB.embed_texts(model, tok, terms[i:i + 500], chunk=256)
+        pf.append(np.asarray(Tf_b, np.float32).astype(np.float16)); pp.append(np.asarray(Tp_b, np.float32).astype(np.float16))
+        del Tf_b, Tp_b; torch.cuda.empty_cache()
+        if (i // 500) % 5 == 0:
+            log(f"  text matrices {min(i + 500, len(terms))}/{len(terms)} terms, {(time.time() - t0) / 60:.1f} min")
+    del model; torch.cuda.empty_cache()
+    vs = vocab_sha(voc)
+    for name, parts in (("text_full_matrix", pf), ("text_patch_matrix", pp)):
+        M = np.concatenate(parts); np.save(os.path.join(OUT, name + ".npy"), M)
+        json.dump({"n_terms": int(len(voc)), "dim": int(M.shape[1]), "vocab_sha1": vs, "provenance": prov, "block_terms": 500,
+                   "vocabulary": "vocabulary.parquet", "templates": "meta_templates (80)", "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                   "seconds": time.time() - t0}, open(os.path.join(OUT, name + "_meta.json"), "w"), indent=1)
+    log(f"text matrices rebuilt for vocabulary sha {vs} ({len(terms):,} terms, {(time.time() - t0) / 60:.1f} min)")
+
+
 def _center(X, mu, device):
     """L2-normalise rows, remove the modality mean mu (a normalised-token mean), re-normalise."""
     import torch
@@ -598,15 +638,13 @@ def cmd_channel_b(a):
     _refuse(need=(os.path.join(SAE_OUT, "REGION_SAE_DONE.marker"),))
     voc = pd.read_parquet(os.path.join(OUT, "vocabulary.parquet"))
     tp = os.path.join(OUT, "text_patch_matrix.npy")
+    vs = vocab_sha(voc)
+    mp = os.path.join(OUT, "text_patch_matrix_meta.json")
+    if os.path.exists(tp) and (not os.path.exists(mp) or json.load(open(mp)).get("vocab_sha1") != vs):
+        log("channel B: text_patch_matrix.npy does not carry this vocabulary's sha -> rebuilt")
+        os.remove(tp)
     if not os.path.exists(tp):
-        model, tok, _prov = DB._model()
-        terms = list(voc.term); parts = []
-        for i in range(0, len(terms), 500):                 # block-wise: embed_texts keeps a block's 80x templates on the GPU
-            _Tf, Tp_b = DB.embed_texts(model, tok, terms[i:i + 500], chunk=256)
-            parts.append(np.asarray(Tp_b, np.float32).astype(np.float16)); del _Tf, Tp_b; torch.cuda.empty_cache()
-        np.save(tp, np.concatenate(parts))
-        del model
-        torch.cuda.empty_cache()
+        build_text_matrices(voc, a.device)
     Tp = torch.from_numpy(np.load(tp).astype(np.float32)).to(a.device)          # (V, 1024) normed
     Tp = Tp / Tp.norm(dim=1, keepdim=True).clamp_min(1e-6)
     mu_txt = Tp.mean(0)
@@ -749,8 +787,12 @@ def main():
     p.add_argument("--min-regions", type=int, default=50); p.add_argument("--regions", action="store_true")
     p.add_argument("--max-stems", type=int, default=0)
     sub.add_parser("agree")
+    p = sub.add_parser("text-matrices"); p.add_argument("--device", default="cuda")
     a = ap.parse_args()
-    return {"battery": lambda a: run_battery(), "vocab": cmd_vocab, "channel-a": cmd_channel_a,
+    def cmd_text_matrices(a):
+        import pandas as pd
+        voc = pd.read_parquet(os.path.join(OUT, "vocabulary.parquet")); build_text_matrices(voc, a.device); return 0
+    return {"battery": lambda a: run_battery(), "text-matrices": cmd_text_matrices, "vocab": cmd_vocab, "channel-a": cmd_channel_a,
             "channel-b": cmd_channel_b, "agree": cmd_agree}[a.cmd](a)
 
 

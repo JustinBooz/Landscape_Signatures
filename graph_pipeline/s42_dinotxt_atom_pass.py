@@ -68,7 +68,7 @@ CODES = os.path.join(B7, "interrogation", "sae_native4096_m32768_k64_codes.npz")
 GLOBAL = os.path.join(VITL, "cls_gather", "global_by_7b_row.f16.mmap")
 PRESENT = os.path.join(VITL, "cls_gather", "present_global.npy")
 VOCAB = os.path.join(VITL, "region_terms", "vocabulary.parquet")
-TEXT = None   # F17: the fingerprinted matrix in OUT is the only consumable one (see vocabulary())
+TEXT_DIR = os.environ.get("S42_TEXT_DIR", os.path.join(VITL, "region_terms"))   # F17: fingerprinted matrices only (see vocabulary())
 TERMS_A = os.path.join(B7, "regional_atoms", "terms.parquet")
 LANG_A = os.path.join(B7, "regional_atoms", "language.parquet")
 ATOM_CLASS = os.path.join(B7, "regional_atoms", "atom_layer_class.parquet")
@@ -118,10 +118,10 @@ def vocabulary():
     voc = pd.read_parquet(VOCAB)
     assert (voc.term_id.to_numpy() == np.arange(len(voc))).all()
     terms = voc.term.to_numpy().astype(str)
-    tp = os.path.join(OUT, "text_full_matrix.npy"); mp = os.path.join(OUT, "text_full_matrix_meta.json")
+    tp = os.path.join(TEXT_DIR, "text_full_matrix.npy"); mp = os.path.join(TEXT_DIR, "text_full_matrix_meta.json")
     if not (os.path.exists(tp) and os.path.exists(mp)):
-        raise SystemExit(f"REFUSED: no vocabulary-fingerprinted text matrix at {tp} — run "
-                         f"scripts/one_off/build_text_matrix.py --vocab {VOCAB} --out {OUT}")
+        raise SystemExit(f"REFUSED: no vocabulary-fingerprinted text matrix at {tp} (region_terms `text-matrices`, "
+                         f"or scripts/one_off/build_text_matrix.py --vocab {VOCAB} --out {TEXT_DIR})")
     meta = json.load(open(mp))
     if meta.get("vocab_sha1") != _vocab_sha1(terms):
         raise SystemExit("REFUSED: text matrix was built for a different vocabulary order/content "
@@ -129,6 +129,10 @@ def vocabulary():
     T = unit(np.load(tp).astype(np.float32), axis=1)
     assert len(T) == len(voc), (T.shape, len(voc))
     return terms, T
+
+
+def text_matrix_path():
+    return os.path.join(TEXT_DIR, "text_full_matrix.npy")
 
 
 def pass_stats(force=False):
@@ -447,7 +451,7 @@ def cmd_run(a):
             "n_named_powered": int((SS.named & SS.powered).sum()),
             "zone_specific": {"n": int(len(zs)), "named": int(zs.named.sum()), "powered": int(zs.powered.sum())},
             "statistic": "bridge frame-level contrast d_t = cos(t, mean ON) - cos(t, corpus reference); z_t = d_t / per-term null sd over random kept sets of size N (200 sets at 100 and 1000, 1/sqrt(N) scaling); z >= 3",
-            "vocabulary": {"n_terms": int(len(terms)), "text_matrix": os.path.relpath(os.path.join(OUT, "text_full_matrix.npy"), HERE),
+            "vocabulary": {"n_terms": int(len(terms)), "text_matrix": os.path.relpath(text_matrix_path(), HERE),
                            "vocab_sha1": _vocab_sha1(terms)},
             "selector": str(sel_prov)[:300], "agreement": null_rep, "o_audit": aud, "code_sha1": _sha(),
             "seconds": round(time.time() - t0, 1), "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
