@@ -1,0 +1,71 @@
+#!/usr/bin/env python
+"""s39e — annotation annex for the zone-specific atoms of the regional-feature test: one row per (atom, zone)
+with the registered statistics, the capture-sequence badge (s39 check), channel A (ea05 consensus terms),
+and the DINO.txt reading (s42 atom pass, bridge annex 3: top-5 by z over the 11,571 measured terms — an
+ANNOTATION, never a name; use rank, not the sig flag). Writes zone_specific_atoms_annotated.parquet and
+regional_atoms_annex.md, and appends the DINO.txt reading to montages/index.md. No names are assigned.
+"""
+import os, re, sys, json
+import pandas as pd
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "outputs_v2_7b", "regional_atoms")
+DT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "outputs_v2_7b", "interrogation", "dinotxt_atom_pass")
+
+def main():
+    per = pd.read_parquet(os.path.join(OUT, "atom_layer_class.parquet"))
+    mem = pd.read_parquet(os.path.join(OUT, "membership.parquet"))
+    cap = pd.read_parquet(os.path.join(OUT, "zone_specific_capture_check.parquet"))
+    zs = per[(per.layer == "zone_k48") & (per.geo_class == "zone-specific")][["atom", "top_class_by_indval"]]
+    m = mem[(mem.layer == "zone_k48") & mem.member & (mem.log2_lift >= 0.5)].merge(zs, on="atom")
+    m = m[m.class_label == m.top_class_by_indval]
+    m = m.merge(cap[["atom", "badge", "top_seq_share", "n_days"]], on="atom", how="left")
+    # channel A (ea05 consensus) if present
+    tp = os.path.join(OUT, "terms.parquet"); lang_p = os.path.join(OUT, "language.parquet")
+    chanA = {}
+    if os.path.exists(tp) and os.path.exists(lang_p):
+        lang = pd.read_parquet(lang_p); assoc = set(lang[lang.p <= 0.01].atom)
+        t = pd.read_parquet(tp)
+        for a, g in t.groupby("atom"):
+            if a in assoc:
+                chanA[a] = " · ".join(g.sort_values("z_consensus", ascending=False).term.head(5).astype(str))
+    m["channel_A_top5"] = m.atom.map(chanA).fillna("")
+    # DINO.txt reading (s42)
+    at = pd.read_parquet(os.path.join(DT, "atom_terms.parquet")); su = pd.read_parquet(os.path.join(DT, "atom_summary.parquet"))
+    dt = {a: " · ".join(g.sort_values("rank").term.head(5).astype(str)) for a, g in at.groupby("atom")}
+    m["dinotxt_top5"] = m.atom.map(dt).fillna("")
+    m = m.merge(su[["atom", "top_z", "beats_null", "spearman"]].rename(columns={"top_z": "dinotxt_top_z", "beats_null": "dinotxt_beats_chanA_null", "spearman": "dinotxt_chanA_spearman"}), on="atom", how="left")
+    m = m.sort_values(["class_label", "indval_g"], ascending=[True, False])
+    cols = ["atom", "class_label", "n_cells", "indval_g", "indval_lo", "indval_hi", "A_g", "log2_lift", "z", "q", "badge", "top_seq_share", "n_days",
+            "channel_A_top5", "dinotxt_top5", "dinotxt_top_z", "dinotxt_beats_chanA_null", "dinotxt_chanA_spearman"]
+    m[cols].to_parquet(os.path.join(OUT, "zone_specific_atoms_annotated.parquet"), index=False)
+    lines = ["# s39 regional atoms — annotation annex for the zone-specific 7B atoms", "",
+             "Columns are ANNOTATIONS, never names: capture badge (s39 sequence check), channel A = ea05 consensus caption terms "
+             "(only where term-associated at q ≤ 0.01), DINO.txt = s42 atom pass top-5 by z over the measured vocabulary (rank, not sig). "
+             "Sorted by zone, then IndVal_g.", ""]
+    for z, g in m.groupby("class_label", sort=True):
+        lines.append(f"## zone {int(z)} ({int(g.n_cells.iloc[0])} cells) — {len(g)} zone-specific atoms")
+        for r in g.itertuples():
+            lines.append(f"- a{int(r.atom)} · IndVal {r.indval_g:.2f} [{r.indval_lo:.2f},{r.indval_hi:.2f}] · A {r.A_g:.2f} · lift {r.log2_lift:.2f} · z {r.z:.1f} · "
+                         f"capture {r.badge} ({r.top_seq_share:.2f}, {int(r.n_days) if pd.notna(r.n_days) else '?'} d)"
+                         + (f" · channel A: {r.channel_A_top5}" if r.channel_A_top5 else "")
+                         + (f" · DINO.txt: {r.dinotxt_top5}" if r.dinotxt_top5 else ""))
+        lines.append("")
+    open(os.path.join(OUT, "regional_atoms_annex.md"), "w").write("\n".join(lines))
+    # montage index: append the DINO.txt reading per sheet
+    ip = os.path.join(OUT, "montages", "index.md")
+    if os.path.exists(ip):
+        out = []
+        for l in open(ip).read().splitlines():
+            mm = re.search(r"atom a(\d+)", l)
+            if mm and int(mm.group(1)) in dt and "DINO.txt:" not in l:
+                l = l.replace(" · `montages/", f" · DINO.txt: {dt[int(mm.group(1))]} · `montages/")
+            out.append(l)
+        if not any("DINO.txt reading" in l for l in out):
+            out.insert(4, "DINO.txt reading per sheet (s42 atom pass, top-5 by z over the measured vocabulary): an annotation, not a name.")
+        open(ip, "w").write("\n".join(out) + "\n")
+    print(f"annex: {len(m)} rows, {int((m.channel_A_top5 != '').sum())} with channel A, {int((m.dinotxt_top5 != '').sum())} with DINO.txt; "
+          f"badges {m.badge.value_counts().to_dict()}")
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
