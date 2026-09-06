@@ -15,6 +15,12 @@ Scope (registered in v2/targeted_caption_pass_prereg.md):
     scene (the top-firing one — the caption is joined to ITS OWN code row).
   * frames already in the stratified campaign (frames.parquet) are not
     re-captioned: their captions are in the main cache already.
+  * CAPTURE-SEQUENCE CAP (Euler session's finding 2026-09-06 18:50, RESULTS §3f:
+    215 of the 414 atoms are one drive — top capture day x camera > 50 % of
+    in-zone firings or < 5 capture days): at most CAP (10) frames per
+    (atom, capture day x camera make|model) key, filled from the next keys in
+    activation order; the atom's badge (zone_specific_capture_check.parquet)
+    is carried into sample.parquet.
   * dedup across atoms; every frame records the atoms it was drawn for.
   * stratification columns (zone_k193/39/10/4, site_id) recomputed exactly as
     s30_caption_sample (7B appearance tree, nearest site <= 3.5 km) so the
@@ -52,6 +58,32 @@ GATE = f"{R}/v2_data/curation/subset_content_gate.parquet"
 K_STRAT, REF_KS = 193, (4, 10, 39)
 SITE_RADIUS_M = 3500.0
 LIFT_FLOOR = 0.5
+SEQ_CAP = 10          # frames per (atom, capture day x camera) key
+OVERDRAW = 20         # candidates per atom = OVERDRAW x top (the cap needs depth)
+
+
+def capture_key(df):
+    """capture day x camera make|model, as the s39 capture check: ISO for
+    apple / mapillary_expansion, 'YYYY-MM-DD HH:MM:SS' (or free text) for
+    flickr / commons, epoch ms for mapillary_pano* / mapillary_sequence,
+    month only for google. Unparseable -> 'unknown'."""
+    src = df.source.astype(str).to_numpy()
+    cd = df.capture_date.astype("string")
+    day = pd.Series(["unknown"] * len(df), index=df.index, dtype=object)
+    ms = np.isin(src, ("mapillary_pano", "mapillary_pano_ch", "mapillary_sequence"))
+    if ms.any():
+        t = pd.to_datetime(pd.to_numeric(cd[ms], errors="coerce"), unit="ms", errors="coerce", utc=True)
+        day[ms] = t.dt.strftime("%Y-%m-%d").fillna("unknown").to_numpy()
+    iso = np.isin(src, ("apple", "mapillary_expansion", "flickr", "commons"))
+    if iso.any():
+        t = pd.to_datetime(cd[iso], errors="coerce", utc=True, format="mixed")
+        day[iso] = t.dt.strftime("%Y-%m-%d").fillna("unknown").to_numpy()
+    gg = src == "google"
+    if gg.any():
+        day[gg] = cd[gg].fillna("unknown").astype(str).to_numpy()
+    mk = df.camera_make.astype("string").str.lower().fillna("none").to_numpy()
+    md = df.camera_model.astype("string").str.lower().fillna("none").to_numpy()
+    return np.array([f"{d}|{a}|{b}" for d, a, b in zip(day, mk, md)], dtype=object)
 
 
 def log(m):
@@ -120,7 +152,7 @@ def main():
         idx, act = col.indices, col.data
         inz = np.isin(z48[idx], cls)
         idx, act = idx[inz], act[inz]
-        order = np.argsort(-act, kind="stable")[: 2 * a.top]
+        order = np.argsort(-act, kind="stable")[: OVERDRAW * a.top]
         per_atom[atom] = {"zones": cls, "firing_in_zone": int(inz.sum()),
                           "firing_total": int(col.nnz)}
         for i in order:
@@ -135,7 +167,8 @@ def main():
     man_path = config.manifest_path()
     avail = set(pq.ParquetFile(man_path).schema_arrow.names)
     cols = ["image_uid", "sample_key", "embedding_file", "image_type", "source",
-            "lv95_easting", "lv95_northing"] + [c for c in ("is_zero_vector", "is_low_norm") if c in avail]
+            "lv95_easting", "lv95_northing", "capture_date", "camera_make", "camera_model"] + \
+        [c for c in ("is_zero_vector", "is_low_norm") if c in avail]
     uniq = np.unique(P.row.to_numpy())
     man = pd.read_parquet(man_path, columns=cols)
     M = man.iloc[uniq].reset_index(drop=True); M["row"] = uniq
@@ -154,19 +187,28 @@ def main():
     M["eligible"] = ~bad & (~is_fc | gated_ok)
     main_frames = pd.read_parquet(f"{MAIN}/frames.parquet", columns=["image_uid"])
     M["in_campaign"] = M.image_uid.astype(str).isin(set(main_frames.image_uid.astype(str)))
+    M["seq_key"] = capture_key(M)
     log(f"candidates {len(M):,}: ineligible {int((~M.eligible).sum()):,}, "
-        f"already in the stratified campaign {int(M.in_campaign.sum()):,}")
+        f"already in the stratified campaign {int(M.in_campaign.sum()):,}; "
+        f"capture keys {M.seq_key.nunique():,} ({int((M.seq_key.str.startswith('unknown')).sum()):,} unknown-day)")
 
     # per-atom: eligible, not already captioned, one frame per exact scene, top N
-    P = P.merge(M[["row", "image_uid", "lv95_easting", "lv95_northing", "eligible", "in_campaign"]], on="row")
+    P = P.merge(M[["row", "image_uid", "lv95_easting", "lv95_northing", "eligible", "in_campaign", "seq_key"]], on="row")
     P = P[P.eligible & ~P.in_campaign]
     P = P.sort_values(["atom", "act"], ascending=[True, False])
     P = P.drop_duplicates(["atom", "lv95_easting", "lv95_northing"], keep="first")
+    # capture-sequence cap: <= SEQ_CAP per (atom, day x camera), then top N by activation
+    P["seq_rank"] = P.groupby(["atom", "seq_key"]).cumcount()
+    P = P[P.seq_rank < SEQ_CAP]
     P["rank"] = P.groupby("atom").cumcount()
     P = P[P["rank"] < a.top]
     ach = P.groupby("atom").size()
+    nkeys = P.groupby("atom").seq_key.nunique()
+    badge = pd.read_parquet(f"{ATOMS}/zone_specific_capture_check.parquet").set_index("atom")
     for atom in per_atom:
         per_atom[atom]["achieved"] = int(ach.get(atom, 0))
+        per_atom[atom]["capture_keys_used"] = int(nkeys.get(atom, 0))
+        per_atom[atom]["badge"] = str(badge.badge.get(atom, "unbadged"))
     # frame table (dedup across atoms)
     G = (P.groupby("row").agg(act_max=("act", "max"), atoms=("atom", lambda s: sorted(int(x) for x in s)))
            .reset_index())
@@ -174,6 +216,8 @@ def main():
     half = P[P["rank"] < a.top // 2].row.nunique()
     log(f"frames at top {a.top}: {len(G):,} ({int((P['rank'] < a.top).sum()):,} atom-frame pairs); "
         f"at top {a.top // 2}: {half:,}")
+    G["badges"] = G.atoms.apply(lambda al: sorted({str(badge.badge.get(x, "unbadged")) for x in al}))
+    G["any_multi_sequence"] = G.badges.apply(lambda b: "multi_sequence" in b)
     S = G.merge(M.drop(columns=["eligible", "in_campaign"]), on="row")
 
     # stratification columns via the nearest variety-field site (<= 3.5 km)
@@ -195,6 +239,9 @@ def main():
            "atoms_at_target": int(sum(v["achieved"] >= a.top for v in per_atom.values())),
            "atoms_below_30": int(sum(v["achieved"] < 30 for v in per_atom.values())),
            "n_frames": int(len(S)), "n_frames_at_half": int(half),
+           "seq_cap": SEQ_CAP, "n_frames_multi_sequence_atoms": int(S.any_multi_sequence.sum()),
+           "atoms_by_badge": {b: int(sum(v["badge"] == b for v in per_atom.values()))
+                              for b in ("sequence_concentrated", "multi_sequence", "unbadged")},
            "n_atom_frame_pairs": int(len(P)),
            "excluded_ineligible": int((~M.eligible).sum()),
            "excluded_already_captioned": int(M.in_campaign.sum()),

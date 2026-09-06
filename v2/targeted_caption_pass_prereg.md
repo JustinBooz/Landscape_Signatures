@@ -27,6 +27,12 @@ never had. Nothing else changes: same Ø elicitation, same families, same extrac
   scene** — the top-firing one (deviation from the M4 lowest-row representative, stated: the caption is joined
   to *its own* code row, so the captioned frame must be the firing frame).
 - Frames already in the stratified campaign are **not re-captioned** (their captions are in the main cache).
+- **Capture-sequence cap (amendment 2026-09-06 19:50, from the montage finding RESULTS §3f — 215 of the 414 atoms are
+  single-drive concentrated):** at most **10 frames per (atom, capture day × camera make|model)** key, filled from the
+  next keys in activation order (candidate depth 20 × N); the atom's badge (`zone_specific_capture_check.parquet`:
+  sequence_concentrated / multi_sequence) is carried per atom and per frame. Day parsing per source as the check
+  (ISO for apple / expansion, timestamp text for flickr / commons, epoch ms for the mapillary pano / sequence
+  sources, month for google; unparseable → unknown).
 - Deduplicated across atoms; `atoms` (list) and `n_atoms` recorded per frame.
 - Stratification columns (`zone_k193/39/10/4`, `site_id`) recomputed exactly as `s30_caption_sample`
   (7B appearance tree, nearest variety-field site ≤ 3.5 km; −1 outside) so the consumers' match strata
@@ -66,3 +72,7 @@ throughput; the identity gate result; the store sizes. Names stay **measured ter
 
 Per 100k frames: molmo2 ≈ 20 h, qwen35 ≈ 50 h, gemma4 ≈ 55 h (gemma4 fits the 5090 only). Real counts are
 in `select_report*.json` beside the store.
+
+Sized 2026-09-06 19:47 with the cap: **N = 300 → 70,655 frames** (121 atoms reach 300; 44 below 30 — single-drive atoms
+bounded by keys × 10; 45,427 frames belong to at least one multi-sequence atom); **N = 150 → 45,870**. Lane mix 85 %
+mapillary_expansion, then sequence / pano_ch / flickr / google / apple / commons.
