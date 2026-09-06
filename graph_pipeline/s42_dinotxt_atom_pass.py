@@ -446,7 +446,7 @@ def cmd_run(a):
         json.dump(null_rep, f, indent=1)
     zs = SS[SS.zone_specific]
     meta = {"top_n": a.top, "min_test": MIN_TEST, "powered": POWERED, "n_atoms_tested": int(len(SS)),
-            "n_powered": int(SS.powered.sum()), "n_named": int(SS.named.sum()),
+            "n_powered": int(SS.powered.sum()), "n_named_z3_vacuous_at_N1000": int(SS.named.sum()),
             "n_named_powered": int((SS.named & SS.powered).sum()),
             "zone_specific": {"n": int(len(zs)), "named": int(zs.named.sum()), "powered": int(zs.powered.sum())},
             "statistic": "bridge frame-level contrast d_t = cos(t, mean ON) - cos(t, corpus reference); z_t = d_t / per-term null sd over random kept sets of size N (200 sets at 100 and 1000, 1/sqrt(N) scaling); z >= 3",
