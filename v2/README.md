@@ -135,6 +135,10 @@ must pass first. Nothing below is a finding until it lands.
 2. Patch-level sparse autoencoders (needs the token path in `sae.py`; open Layer-B decision: raw-streaming
    refit vs projected reference) → region atoms with certified region↔term scoring (DINO.txt, 64 regions).
 3. FD environment axes + ViT-L patch-term naming for every axis pole.
+4. **Completeness pass (your go 09-06 evening):** ViT-L becomes a fourth backbone through the same apparatus — its own sparse
+   dictionary and the 7B ↔ ViT-L atom match (the within-family control for the cross-family partner rates), its own variety field
+   and zone tree recorded as a fourth partner cut against the 7B zones (which stay the unit set) — and the DINO.txt atom pass on the
+   7B atoms (bridge annex 3), a fourth naming route for the 414 zone-specific atoms. Geometry battery + confirm chain on ViT-L later.
 
 **Phase 2 — spatial leg to a national record (2026-09-04 → ~09-25)** · your rulings at each step
 1. Max-extent GPU test → stage-1 encoder-level battery → 3–4-tile pilot across the acquisition strata.
