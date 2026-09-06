@@ -36,6 +36,9 @@ Dated state, one line each:
   top-5** (motorboat/sailboat · heavy snowfall · eiger/jungfrau glacier · lake como · railways · power lines · fog · camper van · cyclists);
   agreement with channel A 32 % above the decoy null, Spearman 0.21, exact-word overlap low (different words, same content).
   RESULTS §4b. Handed to the Euler session for the atlas / regional-atom report.
+  Folded by the Euler session 00:40 (0d58cd9): `regional_atoms_annex.md` + `zone_specific_atoms_annotated.parquet` (417 atom×zone rows: statistics,
+  capture badge, channel A where present, DINO.txt top-5 as an annotation column); the reading doubles as a capture screen (a4439 reads
+  *dashboard camera · dash cam*) and Ticino atoms read Italian-lake place terms consistently.
 - **2026-09-06 23:30 AUDIT F17 (found by the atom-pass battery):** `region_terms/vocabulary.parquet` was rebuilt 16:41 in a different
   row order while the text matrices were kept — beyond row ≈ 1,500 each text row is another term's embedding. s38c FDt/FDp names are
   VALID (pre-drift order verified); the voided 16:41 channel-B run was scrambled; the hygiene re-run must rebuild both matrices and
