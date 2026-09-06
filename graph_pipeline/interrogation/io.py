@@ -84,10 +84,11 @@ def _cfg_for(variant: str):
 # aim_v2 shares the 4096 width (and therefore the "native4096" TAG STRING) with 7b —
 # an unrelated space; disambiguate by VARIANT, never by tag (config.py D17 note).
 NATIVE_DIM = {"7b": 4096, "vith16plus": 1280, "vjepa2": 1664,
-              "7b_v2": 4096, "aim_v2": 4096, "vjepa2_v2": 1664}
+              "7b_v2": 4096, "aim_v2": 4096, "vjepa2_v2": 1664,
+              "vitl_v2": 1024}   # fourth backbone (2026-09-06): rows by 7B row
 VARIANT_OUT = {"7b": "outputs", "vith16plus": "outputs_vith16plus", "vjepa2": "outputs_vjepa2",
                "7b_v2": "outputs_v2_7b", "aim_v2": "outputs_v2_aim",
-               "vjepa2_v2": "outputs_v2_vjepa2"}
+               "vjepa2_v2": "outputs_v2_vjepa2", "vitl_v2": "outputs_v2_vitl"}
 
 
 def out_dir(variant: str = "7b") -> str:

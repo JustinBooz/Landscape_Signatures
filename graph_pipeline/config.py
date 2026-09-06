@@ -145,6 +145,24 @@ _VARIANT_CONFIG = {
         "out_subdir": "outputs_v2_vjepa2",
         "embedding_dim": 1664,
     },
+    # ViT-L/16 (dinov3_vitl16, the DINO.txt-aligned distilled model) — the FOURTH
+    # BACKBONE (user 2026-09-06 ~21:30, completeness pass): the DINO-pair partner
+    # of the environment-axes frame and the patch-stream model, now put through
+    # the same apparatus as the trio (dictionary + cross-model match, variety
+    # field + zone tree; geometry battery + confirm chain at low priority).
+    # Rows are BY 7B ROW: the CLS gather (outputs_v2_vitl/cls_gather, sample keys
+    # verified per shard) is keyed by the 7B manifest row, so the manifest is the
+    # 7B manifest verbatim and every image-level sidecar is inherited 1:1.
+    # No .pt shards exist (pt_dir unused): embeddings_normed.mmap is written by
+    # scripts/one_off/build_vitl_variant.py (L2 of the raw CLS gather).
+    # NOT in all_variant_output_dirs() (the trio's cross-backbone steps are
+    # complete and their alignment table has no vitl column yet); the match and
+    # the zone-partner steps name the pair explicitly.
+    "vitl_v2": {
+        "pt_dir": "/home/jubooz/landscape_signatures/training_data_v2_vitl_UNUSED",
+        "out_subdir": "outputs_v2_vitl",
+        "embedding_dim": 1024,
+    },
     # Synthetic known-answer validation (synthetic_validation.py): datasets with
     # known K / intrinsic dim / topology are run through the REAL steps to verify
     # the machinery. The harness writes the normed memmap + manifest directly

@@ -122,3 +122,33 @@ per-term ΔAUC median −0.0004 (min −0.0062 `yellow dashed line`, max +0.1089
 certification is insensitive to the sibling-pixel defect; the existing captions stand (route (b) not warranted).
 `annotate` re-run on the repaired images for pixel consistency of the delivered axis annotations. Outputs of the 09-02 run
 kept under `dinotxt_bridge/PRE_F16_2026-09-02/`; comparison `f16_certification_comparison.json`.
+
+### Deviation annex 3 — the atom pass, full-corpus frame level (2026-09-06 ~22:50; user ruling ~21:30 "Approved, let's do it")
+
+Rule 4 (per-atom annotation) was registered at pilot scope (rule 3: the 55,971 caption frames) with the
+full-corpus extension waiting on the patch-sidecar backfill. The backfill has landed: the ViT-L stream is
+corpus-wide and certified, and its DINO.txt GLOBAL vector exists for every one of the 16,576,564 rows
+(`outputs_v2_vitl/cls_gather/global_by_7b_row.f16.mmap`, keyed by 7B row). The atom pass therefore runs
+**frame-level over the full corpus** (`graph_pipeline/s42_dinotxt_atom_pass.py`):
+
+- **Fixed dictionary (rule 1):** the certified 7B CLS dictionary (m 32768 / k 64), never refit; its
+  selector-kept codes define each atom's ON set = its top-1,000 frames by code value (atoms with fewer
+  than 100 kept firing frames untested; "powered" = ≥ 1,000, the s39 rule).
+- **Atom direction** = mean of the ON set's L2-normed global vectors minus the corpus mean over a seeded
+  300,000-frame kept sample. **Statistic** = the certified s38c covariance-weighted correlation
+  (Amendment 3b of the environment-axes registration): corr(t, a) = tᵀΣa / √(tᵀΣt · aᵀΣa), Σ the centred
+  image covariance (rank 512) of the same sample, z against 500 random directions in Σ (hub-corrected);
+  significant at corr ≥ 0.3 and z ≥ 3; top-5 by z reported.
+- **Measured vocabulary only (rule 2):** the 11,571-term inventory embedded by the released text tower
+  (`region_terms/vocabulary.parquet`, `text_full_matrix.npy`). Ø: no prompts; terms verbatim; static audit.
+- **Agreement (rule 5):** overlap@10 and Spearman ρ against the certified caption channel A per atom
+  (`regional_atoms/terms.parquet`), published as distributions; **decoy null** = channel-A term lists
+  shuffled across atoms within deciles of atom firing frequency (500 draws); `beats_null` = above the
+  atom's 95th null quantile. Disagreements are listed, never reconciled.
+- **Certification (photograph content only, 2026-09-01 directive):** 24 planted pseudo-atoms whose ON set
+  = the caption frames on which ANY lineage named a term (frequency spread as the bridge certify); the
+  planted term's rank must satisfy **median ≤ 5 AND ≥ 75 % within the top-10** (pre-stated). Marker
+  `DINOTXT_ATOM_PASS_CERTIFIED.marker`, sha-pinned; `run` refuses without it and without the bridge marker.
+- **Role:** the fourth naming route for the 414 zone-specific atoms (beside exemplar montages, the ViT-L
+  arm and the targeted caption pass); a bridge reading is an annotation, never a name on its own.
+Outputs: `outputs_v2_7b/interrogation/dinotxt_atom_pass/`.
