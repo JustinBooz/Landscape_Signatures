@@ -31,9 +31,10 @@ Certification (photograph content only — user directive 2026-09-01; no geodata
   certified bridge's — its marker is required. `battery` certifies the atom-pass
   CODE PATH and calibrates its null, and CHARACTERISES (never gates) the resolving
   power at atom level:
-   gate A  synthetic directions (ON mean = reference + 0.05 * t) must rank t first
-           (24 terms, all at rank 1) — the code path; planted-by-cosine pseudo-atoms
-           (ON = the 1,000 caption frames closest to t) are characterised beside it;
+   gate A  planted-by-cosine pseudo-atoms (ON = the 1,000 caption frames closest to
+           t): median rank of t <= 25 and >= 75 % of the 24 terms within the top-100
+           (a scrambled pairing gives ~5,000 — F17); the rank distribution itself is
+           published as the resolving power, not gated;
    gate B  null calibration — over 200 random 1,000-frame kept sets the fraction
            of (set, term) pairs at z >= 3 must be <= 1 % (0.13 % under normality);
    report  ANY-lineage pseudo-atoms (ON = caption frames where any lineage named
@@ -242,21 +243,21 @@ def cmd_battery(a):
     rng = np.random.default_rng(SEED)
     rep = {"code_sha1": _sha(), "n_terms_vocab": int(len(terms)), "n_caption_frames": int(n_cap),
            "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
-    # ---- gate A: synthetic directions (code path): ON mean = reference + 0.05 * t must rank t first ----
-    cand = _planted_sets(seen, all_rows, "specific", n_cap)
-    A = np.stack([ps["mu"] + 0.05 * T[tid[t]].astype(np.float64) for t in cand]); n_top = np.full(len(cand), TOP_N)
-    d, z = score_sets(T, A, n_top, ps)
-    ranksA = np.array([int(np.flatnonzero(np.argsort(-z[:, j], kind="stable") == tid[t])[0]) + 1 for j, t in enumerate(cand)])
-    rep["gate_A_synthetic_direction"] = {"terms": cand, "ranks": ranksA.tolist(), "pass": bool((ranksA == 1).all())}
-    # planted-by-cosine pseudo-atoms (ON = the 1,000 caption frames with the highest cos to t): characterised
+    # ---- gate A (code path): planted-by-cosine pseudo-atoms — ON = the 1,000 caption frames with the
+    # highest cos to t; the pipeline must put t near the top. Bar: median rank <= 25 AND >= 75 % of the 24
+    # planted terms within the top-100 (a scrambled term<->row pairing gives ranks ~5,000; F17). The exact
+    # rank distribution is the instrument's resolving power at atom level and is published, not gated.
+    cand = _planted_sets(seen, all_rows, "specific", n_cap); n_top = np.full(len(cand), TOP_N)
     Ac = np.zeros((len(cand), D), np.float64)
     for j, t in enumerate(cand):
         top = np.argsort(-(Xc @ T[tid[t]]))[:TOP_N]
         Ac[j] = Xc[top].mean(0)
     dc, zc = score_sets(T, Ac, n_top, ps)
-    ranksC = np.array([int(np.flatnonzero(np.argsort(-zc[:, j], kind="stable") == tid[t])[0]) + 1 for j, t in enumerate(cand)])
-    rep["planted_by_cos_characterisation"] = {"terms": cand, "ranks": ranksC.tolist(), "median_rank": float(np.median(ranksC)),
-                                              "frac_top10": float((ranksC <= 10).mean()), "frac_top50": float((ranksC <= 50).mean())}
+    ranksA = np.array([int(np.flatnonzero(np.argsort(-zc[:, j], kind="stable") == tid[t])[0]) + 1 for j, t in enumerate(cand)])
+    rep["gate_A_planted_by_cos"] = {"terms": cand, "ranks": ranksA.tolist(), "median_rank": float(np.median(ranksA)),
+                                    "frac_top10": float((ranksA <= 10).mean()), "frac_top100": float((ranksA <= 100).mean()),
+                                    "bar": "median rank <= 25 AND >= 75 % within top-100",
+                                    "pass": bool(np.median(ranksA) <= 25 and (ranksA <= 100).mean() >= 0.75)}
     # ---- gate B: null calibration on random kept sets ----
     z_ = np.load(os.path.join(OUT, "pass_stats.npz"))["sample_rows"]
     Xs_idx = z_[rng.choice(len(z_), 200 * 1000, replace=True)]
@@ -298,12 +299,12 @@ def cmd_battery(a):
         log(f"characterisation [{draw}]: median AUC {char[draw]['median_auc']:.3f}, AUC>0.55 {char[draw]['frac_auc_gt_055']:.2f}, "
             f"rank median {char[draw]['rank_median']:.0f}, top-10 {char[draw]['frac_rank_le_10']:.2f}, top-50 {char[draw]['frac_rank_le_50']:.2f}")
     rep["characterisation"] = char
-    ok = rep["gate_A_synthetic_direction"]["pass"] and rep["gate_B_null_calibration"]["pass"]
-    rep["verdict"] = {"pass": bool(ok), "gates": ["A synthetic direction ranks its term first", "B null frac z>=3 <= 1 %"],
+    ok = rep["gate_A_planted_by_cos"]["pass"] and rep["gate_B_null_calibration"]["pass"]
+    rep["verdict"] = {"pass": bool(ok), "gates": ["A planted-by-cos: median rank <= 25 & >= 75 % top-100", "B null frac z>=3 <= 1 %"],
                       "characterisation_is_non_gating": True}
     with open(os.path.join(OUT, "battery_report.json"), "w") as f:
         json.dump(rep, f, indent=1, default=float)
-    log(f"gate A (synthetic) ranks {ranksA.tolist()}; planted-by-cos ranks {ranksC.tolist()}; gate B frac z>=3 {frac_sig:.4f} (z sd {zn.std():.2f})")
+    log(f"gate A planted-by-cos ranks {ranksA.tolist()} (median {np.median(ranksA):.0f}, top-100 {(ranksA <= 100).mean():.2f}); gate B frac z>=3 {frac_sig:.4f} (z sd {zn.std():.2f})")
     if ok:
         with open(MARKER, "w") as f:
             json.dump({"code_sha1": _sha(), "verdict": rep["verdict"], "at": rep["at"]}, f, indent=1)
