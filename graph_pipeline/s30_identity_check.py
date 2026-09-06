@@ -11,7 +11,8 @@ sys.path.insert(0, "/home/jubooz/landscape_signatures/graph_pipeline")
 from ws3d_causal_ablation import _load_dino7b, load_crop01, IMAGENET_MEAN, IMAGENET_STD
 
 R = "/home/jubooz/landscape_signatures"
-M = pd.read_parquet(f"{R}/v2_data/caption_campaign/images_manifest.parquet")
+STORE = os.environ.get("CAPTION_STORE", f"{R}/v2_data/caption_campaign")   # 2026-09-06 store-aware
+M = pd.read_parquet(f"{STORE}/images_manifest.parquet")
 M = M[M.extracted]
 if "in_campaign" in M.columns: M = M[M.in_campaign]
 rng = np.random.default_rng(20260813)
@@ -38,5 +39,5 @@ cos = np.array(cos)
 res = {"n": len(cos), "median": float(np.median(cos)), "min": float(cos.min()),
        "p05": float(np.percentile(cos,5)),
        "pass": bool(np.median(cos) >= 0.98 and cos.min() >= 0.90)}
-json.dump(res, open(f"{R}/v2_data/caption_campaign/identity_check.json","w"), indent=2)
+json.dump(res, open(f"{STORE}/identity_check.json","w"), indent=2)
 print(f"[idcheck] RESULT {json.dumps(res)}", flush=True)

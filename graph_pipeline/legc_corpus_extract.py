@@ -18,8 +18,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import legc_caption_concept as CC  # noqa: E402
 
-OUT = os.path.join("/home/jubooz/landscape_signatures/v2_data/caption_campaign",
-                   "caption_terms_cache.parquet")
+# 2026-09-06: store-aware — CAPTION_STORE points a targeted pass at its own
+# captions/ and cache; absent arm files are skipped (logged), never fatal.
+STORE = os.environ.get("CAPTION_STORE", "/home/jubooz/landscape_signatures/v2_data/caption_campaign")
+CAPTION_DIR = os.path.join(STORE, "captions")
+OUT = os.path.join(STORE, "caption_terms_cache.parquet")
 
 
 def log(m):
@@ -32,7 +35,10 @@ def main():
         return 1
     rows = []
     for fam in CC.FAMILIES:
-        path = os.path.join(CC.CAPTION_DIR, f"arm-empty_{fam}.jsonl")
+        path = os.path.join(CAPTION_DIR, f"arm-empty_{fam}.jsonl")
+        if not os.path.exists(path):
+            log(f"{fam}: no arm file in {CAPTION_DIR} — skipped")
+            continue
         last = {}
         with open(path) as f:
             for line in f:

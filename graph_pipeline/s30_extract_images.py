@@ -17,8 +17,13 @@ from multiprocessing import Pool
 import pandas as pd
 
 R = "/home/jubooz/landscape_signatures"
-SAMPLE = f"{R}/graph_pipeline/outputs_v2_7b/variety_field/native4096/caption_sample.parquet"
-OUT = f"{R}/v2_data/caption_campaign/images"
+# 2026-09-06: store-aware (targeted passes live in their own store; the
+# stratified campaign files are never edited). CAPTION_STORE / CAPTION_SAMPLE
+# default to the stratified campaign.
+STORE = os.environ.get("CAPTION_STORE", f"{R}/v2_data/caption_campaign")
+SAMPLE = os.environ.get("CAPTION_SAMPLE",
+                        f"{R}/graph_pipeline/outputs_v2_7b/variety_field/native4096/caption_sample.parquet")
+OUT = f"{STORE}/images"
 # ORDER IS A CONTRACT (2026-09-01): first root wins on basename. The canonical
 # expansion tars are the Data_1 native_corrected copies (~808 MB/shard); the
 # v2_data/corrected_crops/mapillary_expansion copies (~463 MB) are NOT canonical
@@ -109,12 +114,12 @@ def main():
     M = S.copy()
     M["image_path"] = [os.path.join(OUT, f"{u}.jpg") for u in M.image_uid.astype(str)]
     M["extracted"] = [os.path.exists(p) for p in M.image_path]
-    M.to_parquet(f"{R}/v2_data/caption_campaign/images_manifest.parquet",
+    M.to_parquet(f"{STORE}/images_manifest.parquet",
                  index=False)
     rep = {"sampled": int(len(S)), "on_disk": int(n_disk),
            "extracted_this_run": int(done_n), "missing": len(missing),
            "missing_examples": missing[:20]}
-    with open(f"{R}/v2_data/caption_campaign/extract_report.json", "w") as f:
+    with open(f"{STORE}/extract_report.json", "w") as f:
         json.dump(rep, f, indent=2)
     log(f"REPORT: on_disk {n_disk}/{len(S)}  missing {len(missing)}")
     if missing:

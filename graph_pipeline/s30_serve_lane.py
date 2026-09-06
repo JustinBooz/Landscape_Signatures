@@ -34,7 +34,12 @@ import requests
 from PIL import Image
 
 R = "/home/jubooz/landscape_signatures"
-C = f"{R}/v2_data/caption_campaign"
+MAINC = f"{R}/v2_data/caption_campaign"
+# 2026-09-06: store-aware. CAPTION_STORE selects the frame list / images /
+# captions (a targeted pass lives in its own store); the engine-build probe is
+# per (model, engine) and always read from / written to the MAIN store, whose
+# serial captions it compares against.
+C = os.environ.get("CAPTION_STORE", MAINC)
 PROBE_N = 32
 _append_lock = threading.Lock()
 
@@ -103,13 +108,13 @@ def _engine_version(port):
 
 
 def probe_path(model, engine):
-    return f"{C}/probes/engine_probe_{model}_{engine}.json"
+    return f"{MAINC}/probes/engine_probe_{model}_{engine}.json"
 
 
 def cmd_probe(a, cfg, url, engine):
     """Engine-build gate: regenerate PROBE_N already-captioned frames, compare."""
     decode = _decode_cfg(cfg, a.model)
-    out_path = f"{C}/captions/arm-empty_{a.model}.jsonl"
+    out_path = f"{MAINC}/captions/arm-empty_{a.model}.jsonl"
     serial = [r for r in jsonl_read(out_path)
               if r.get("type") == "caption" and r.get("text")
               and "engine" not in r]
@@ -119,7 +124,7 @@ def cmd_probe(a, cfg, url, engine):
     import random
     random.seed(20260814)
     picks = random.sample(serial, PROBE_N)
-    jdir = f"{C}/images"
+    jdir = f"{MAINC}/images"   # serial captions live in the main store
     pairs, fails = [], []
     for r in picks:
         uid = r["image_uid"]
@@ -152,7 +157,7 @@ def cmd_probe(a, cfg, url, engine):
            "median_words_serial": med_serial, "median_words_vllm": med_vllm,
            "length_ratio": round(ratio, 3), "median_seconds": med_dt,
            "request_failures": fails, "pairs": pairs[:6], "utc": utcnow()}
-    os.makedirs(f"{C}/probes", exist_ok=True)
+    os.makedirs(f"{MAINC}/probes", exist_ok=True)
     with open(probe_path(a.model, engine), "w") as f:
         json.dump(rep, f, indent=1)
     log(f"PROBE {verdict}: n={n} empty={n_empty} leak={n_leak} "

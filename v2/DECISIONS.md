@@ -107,6 +107,8 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
   top-firing frames for visual reading, no names assigned; (2) wait for the ViT-L arm's DINO.txt channel (provisional until the refit and
   channel-B rulings are executed); (3) **a targeted caption pass over these atoms' firing frames** with the existing prompt-free
   captioners — explicit go for new caption work on this scope (the 2026-08-25 "no new caption campaign" ruling concerned axis labels).
+  Registered 18:10 as `v2/targeted_caption_pass_prereg.md` (top 300 in-zone firing frames per atom, three single-card families,
+  26B excluded, own store, s39 `terms` union opt-in); the GPU launch still needs the user's go to the pipeline session.
 
 ## 6. Clustering
 
