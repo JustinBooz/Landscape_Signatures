@@ -103,6 +103,10 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
   eligible the unrestricted step would run ~20 h; the 7B arm (5,653 eligible, all tested) is unaffected. The ViT-L arm's cell fields
   are accumulated UNTRUNCATED by `s39c_region_fields_stream.py` (identity-tested against `ea_common.cell_fields`); the s39b top-64
   frame pooling serves only the motif step.
+- **2026-09-06 ~17:40** — The 414 unnamed zone-specific 7B atoms: **all three routes** (user, multi-select): (1) exemplar montages of
+  top-firing frames for visual reading, no names assigned; (2) wait for the ViT-L arm's DINO.txt channel (provisional until the refit and
+  channel-B rulings are executed); (3) **a targeted caption pass over these atoms' firing frames** with the existing prompt-free
+  captioners — explicit go for new caption work on this scope (the 2026-08-25 "no new caption campaign" ruling concerned axis labels).
 
 ## 6. Clustering
 
@@ -126,6 +130,9 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
 - **2026-09-05 12:00** — Region-SAE codes (~272 GB, s36) are written to **DISK_1** (NTFS via FUSE) (user: "Just use disk 1"); scores stay on DISK_2.
 
 
+- **2026-09-06 ~17:40** — ViT-L region SAE (2-epoch fits; 74 of 32,768 atoms seed-stable): **"Refit 20 epochs and re-score"** (user, to the Euler session's multiple-choice question; patch lane executes). The ViT-L regional test (s39) re-runs on the new codes; current ViT-L results stay PROVISIONAL.
+- **2026-09-06 ~17:40** — Channel B region-term scoring hygiene (design note S2: SpLiCE-style centering + the Amendment-3 hub-corrected null): **"Approve the hygiene re-run"** (user); s37 re-runs after the current pass; naming tables switch to the corrected scores.
+
 ## 8. Spatial leg
 
 - **2026-08-16** — LiDAR-derived geometry becomes a first-class modality: the latent space is visual × linguistic × SPATIAL (user) — `../v1/future_work_v1.md` §2a-1.
@@ -147,6 +154,8 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
 - **2026-09-04** — Geneva LiDAR: **"I will not be manually extracting the geneva data"** (user); no scriptable route exists, so GE stays on the national swissSURFACE3D floor (best-AVAILABLE-density rule), recorded as route-blocked beside Riviera/Lausanne. Neuchâtel and Aargau ARE fetched by script on Euler. — `spatial/EULER_PLAN.md` §7.
 - **2026-09-05 20:40** — **Cantonal raw clouds: RE-FETCH on Euler when the overlay pass is scheduled** (scratch = cache; no drive pull) (user "Ref-fetch"). — `spatial/EULER_PLAN.md` §5.
 - The design draft `SPATIAL_ANALYSIS_DESIGN_DRAFT.md` is **user-owned**: agents read it, never edit or execute it.
+
+- **2026-09-06 ~17:40** — Aargau large set (36 municipalities, ≈ 740 GB, above the API's ~10.5 GB deliverable size): **"Probe, then ask AGIS"** (user, multiple-choice answer to the Euler session). One or two spaced requests for a sub-municipal download unit, run only in a gap between streams; if none exists, a data request to the canton for the large municipalities (the user sends it; the Euler session drafts the list). Coverage stays partial meanwhile.
 
 ## 9. Element Atlas / SLFM
 
