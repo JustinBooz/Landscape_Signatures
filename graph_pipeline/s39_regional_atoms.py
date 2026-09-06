@@ -771,13 +771,39 @@ def step_motifs(variant, reg, out, force=False):
 # ----------------------------------------------------------------------------
 # terms (channel A: Fightin'-Words on the Ø captions; ea05 verbatim)
 # ----------------------------------------------------------------------------
-def step_terms(variant, reg, out, force=False, n_perm=None, limit=None):
+TERMS_MAX_ATOMS = 8000      # channel A budget (~3.4 s per atom): geographic members first, by max |z|
+
+
+def step_terms(variant, reg, out, force=False, n_perm=None, limit=None, max_atoms=TERMS_MAX_ATOMS):
+    """Channel A (ea05 verbatim) for the atoms that are geographic MEMBERS somewhere (ruling step 4: term
+    labels for enriched atoms) — the ViT-L region dictionary makes every atom caption-eligible, so the family
+    is restricted to positive members ranked by max z and capped at `max_atoms`; the other atoms' caption
+    columns are zeroed so ea05 never tests them (recorded in terms_scope.json)."""
     from element_atlas import ea05_language as EA05
     p = os.path.join(out, "language.parquet")
     if os.path.exists(p) and not force:
         log(STEP, f"terms SKIP (exists) {p}"); return 0
     require_battery("terms")
-    return EA05.run(variant, reg, force=force, adir=out, n_perm=n_perm, limit=limit, battery_mode=True)
+    codes = sparse.load_npz(os.path.join(out, "fields", "caption_codes.npz")).tocsc()
+    uids = np.load(os.path.join(out, "fields", "caption_uids.npy"), allow_pickle=True).astype(str)
+    cache = pd.read_parquet(os.path.join(REPO, "v2_data", "caption_campaign", "caption_terms_cache.parquet"))
+    fr = pd.read_parquet(os.path.join(REPO, "v2_data", "caption_campaign", "frames.parquet")).set_index("image_uid").reindex(uids)
+    L = reg["families"]["language"]
+    strata_cols = [fr[c].astype(str).to_numpy() for c in L["match_strata"]]
+    mem = pd.read_parquet(os.path.join(out, "membership.parquet"), columns=["atom", "member", "log2_lift", "z"])
+    pos = mem[mem.member & (mem.log2_lift >= 0.5)]
+    rank = pos.groupby("atom").z.max().sort_values(ascending=False)
+    chosen = rank.index.to_numpy()[:max_atoms]
+    keep = np.zeros(codes.shape[1], bool); keep[chosen] = True
+    D = sparse.diags(keep.astype(np.float32))
+    codes_m = (codes @ D).tocsc()
+    with open(os.path.join(out, "terms_scope.json"), "w") as f:
+        json.dump({"rule": "atoms with >= 1 positive geographic member, ranked by max z, capped", "max_atoms": int(max_atoms),
+                   "n_member_atoms": int(len(rank)), "n_tested_scope": int(len(chosen)),
+                   "n_caption_eligible_before": int((np.diff(codes.indptr) >= int(L["min_positives"])).sum())}, f, indent=1)
+    log(STEP, f"terms scope: {len(chosen):,} member atoms of {len(rank):,} (cap {max_atoms:,})")
+    return EA05.run(variant, reg, force=force, adir=out, inputs=(codes_m, uids, cache, strata_cols), n_perm=n_perm,
+                    limit=limit, battery_mode=True)
 
 
 # ----------------------------------------------------------------------------
@@ -1071,6 +1097,7 @@ def main():
     ap.add_argument("--codes", default=None, help="codes npz overriding the registered 7B dictionary (e.g. the pooled ViT-L region codes)")
     ap.add_argument("--out-dir", default=None, help="output directory overriding outputs_<variant>/regional_atoms")
     ap.add_argument("--element-prefix", default=None, help="element id prefix for --codes runs (e.g. vitl_region)")
+    ap.add_argument("--terms-max-atoms", type=int, default=TERMS_MAX_ATOMS)
     a = ap.parse_args()
     if a.step == "battery":
         return run_battery(n_perm=a.n_perm or 200, lang_perm=a.n_perm_lang or 60, keep=a.keep)
@@ -1087,7 +1114,7 @@ def main():
              "membership": lambda: step_membership(a.variant, reg, out, a.force, a.n_perm),
              "classify": lambda: step_classify(a.variant, reg, out, a.force),
              "motifs": lambda: step_motifs(a.variant, reg, out, a.force),
-             "terms": lambda: step_terms(a.variant, reg, out, a.force, a.n_perm_lang, a.limit),
+             "terms": lambda: step_terms(a.variant, reg, out, a.force, a.n_perm_lang, a.limit, a.terms_max_atoms),
              "report": lambda: step_report(a.variant, reg, out, a.force)}
     order = ["units", "fields", "membership", "classify", "motifs", "terms", "report"]
     todo = order if a.step == "all" else [a.step]
