@@ -26,6 +26,10 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-06 18:39 REGION TERMS (s37) PROVISIONAL RUN DONE:** channel A + channel B (raw cosine, uncentered, un-nulled) + agree:
+  32,768 atoms / 510 poles, Ø audit clean; **agreement 0 of 32,522 atoms, channel-B rank-correlation median −0.49** — the hub
+  artefact the approved hygiene re-run (per-modality centering + hub-corrected null, DECISIONS 17:40) exists to remove. NOT a
+  result; nothing enters RESULTS until the hygiene re-run (patch session) lands. GPU 0 now carries only the region-SAE refit.
 - **2026-09-06 18:15 TARGETED CAPTION PASS BUILT + SIZED (caption lane, pipeline session), NOT LAUNCHED:** registration
   `v2/targeted_caption_pass_prereg.md`; selector `s40_targeted_caption_select.py` (dry run 24 s): 414 zone-specific atoms → top 300
   in-zone firing frames each, scene-deduped, 418 already captioned excluded → **88,610 frames** (192 atoms reach 300; 4 below 30;
