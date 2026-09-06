@@ -46,7 +46,9 @@ Dated state, one line each:
   0.27.1 → terms cache) into its own store `v2_data/caption_campaign/targeted/regional_atoms/`; 26B excluded (needs both cards).
   19:50 amendment after the montage finding (215/414 atoms single-drive): ≤ 10 frames per (atom, capture day × camera) →
   **N = 300 → 70,655 frames** (121 atoms at 300, 44 below 30); N = 150 → 45,870; badge carried. Cost at 70.7k: molmo2 ≈ 15 h,
-  qwen35 ≈ 36 h, gemma4 ≈ 39 h (5090 only). **Waits for the user's launch go (+ N) and free cards.**
+  qwen35 ≈ 36 h, gemma4 ≈ 39 h (5090 only). **LAUNCHED 20:17 as `targeted-captions` (gate 45 G) on the user's ruling ~19:55
+  (DECISIONS: N = 300, molmo2 first)**: select → extract (CPU, now) → identity gate + molmo2 lane wait for a card with ≥ 22 GB free
+  and no compute app (earliest the 4090 after the screener ~09-08) → terms cache → marker; qwen35 / gemma4 only on a further ruling.
   Consumer ready 18:40 (Euler session, defb7e5): `s39_regional_atoms.py terms --extra-caption-store <dir>` (opt-in, marker-gated,
   main-set dedup, selector rows only; ea05 untouched; scope in `terms_scope.json`); runs on the 7B arm when the pass completes.
 - **2026-09-06 18:00 spatial leg — Aargau probe answered by the canton's manual (no API request spent):** the Geodatenshop manual
