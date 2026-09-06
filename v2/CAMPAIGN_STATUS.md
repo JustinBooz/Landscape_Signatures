@@ -26,6 +26,10 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-06 22:15 spatial leg — Euler Aargau small-set array 12966433 COMPLETE: 119 municipalities fetched (LAZ km tiles with
+  provenance), 72 deferred (> 9.2 GB → the Geodatenshop order), 5 to sweep (2 unattempted incl. Baden, 1 retry, 2 name-variant 404s) —
+  sweep array 13093830 (`ag_sweep.sbatch`, `out/ag_sweep_list.txt`). Locally 9 of the 9.5–11 GB tier. Scratch purge clock: the
+  Euler tiles date from 09-04/05 → pull or re-fetch before ~09-19 unless the shop delivery supersedes them.**
 - **2026-09-06 20:53 REBOOT (drive check) + RESUME; EMPTY DRIVES IN USE (user):** box paused 20:28, back 20:40 (all mounts up).
   Resumed: screener + waiter (GPU 1), targeted-captions (extract; images on **DISK_3**, symlinked), region-SAE refit on a new driver
   (`_run_s36_refit_e20_v2.sh`: no deletion of the 2-epoch codes, e20 codes → **EXTERNAL_3** `/media/jubooz/EXTERNAL_3/v2_patch_vitl`),
