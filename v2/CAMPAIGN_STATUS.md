@@ -26,6 +26,12 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-06 13:35 s39 ViT-L arm RELAUNCHED with untruncated fields.** The frame-level top-64 pooling (s39b) left 26,520 of 32,768
+  region atoms without any frame (all are live at the region level) — unit stopped at 13:24 before it computed fields on that. New
+  `s39c_region_fields_stream.py` accumulates the 1-km cell fields for ALL atoms by streaming the shard codes once (per-frame max over
+  the 64 regions, no truncation; the same FE-OLS residualization as `ea_common.cell_fields`, identity-tested on a 3-shard sample:
+  means/incidence exact, residuals/betas ≤ 1e-10), writes elements + untruncated caption codes; the top-64 pooled codes serve only the
+  motif step (recorded in fields_meta). ~100 min streaming + chain + terms.
 - **2026-09-06 11:40 s39 ViT-L ARM LAUNCHED (unit `s39-vitl`, gate 40 G, CPU)** — REGION_SAE_DONE landed 11:35 (config
   lattice8_vitl_m32768_k64_s0, FVU 0.159, corpus codes complete: 2,028 shards / 265 GB on DISK_1). `s39b_region_codes_pool.py` pools each
   frame's 64 region rows to one frame code (max per atom, top 64 atoms, region count kept; per-shard identity check; read-only on the
