@@ -27,10 +27,12 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
-- **2026-09-07 11:10 FREEZE (user): report and record only, no changes until 2026-09-08 22:00.** State frozen as of 11:06 — running:
-  `exp-screen-g1` (GPU 1, ≈ 09-08), `s37-region-terms` (amended, GPU 0, ~1.5 h, patch), `s35-crosscheck` (admitted 11:02 at 96 G),
-  `s36-refit-e20` chain, `s39-vitl-e20` + `s36-epoch-curve` queued (patch/Euler); waiting on RAM/cards: `vitl-fourth` (match stage,
-  70 G) and `targeted-captions`.
+- **2026-09-07 11:10 FREEZE (user): report and record only, no changes until 2026-09-08 22:00** — both this session and the patch
+  session (instructed 11:20). Corrected state as of 13:20 (verified, not projected): **running** — `exp-screen-g1` (GPU 1, ≈ 09-08);
+  `targeted-captions` (admitted 11:13, before the freeze reached the queue; waiting for GPU 1) and `vitl-fourth` (admitted 11:19; the
+  7B × ViT-L match, CPU). **Finished** — `s37-region-terms` amended, rc 0 at 13:09, `REGION_TERMS_DONE.marker` written. **Dead, not
+  relaunched under the freeze** — `s35-crosscheck` oomd-killed 11:11 (5th time, rank-256 whitening step; reported-only arm),
+  `s36-refit-e20`; **stopped** — `s36-consensus`, `s36-epoch-curve`, `s39-vitl-e20`.
 - **2026-09-07 11:00 TARGETED CAPTIONS: identity gate PASS** (200 re-embeds, median cos 0.9984, min 0.9829) on 69,965 extracted frames
   (690 exact members absent from three early expansion tars, reported). **The molmo2 lane then failed 5 attempts: vLLM 0.27.1 refuses
   `allenai/Molmo2-O-7B` without `--trust-remote-code` ("contains custom code which must be executed") — my serve wrapper omits that
