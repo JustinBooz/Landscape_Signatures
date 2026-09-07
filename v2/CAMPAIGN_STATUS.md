@@ -27,6 +27,11 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-07 10:15 ViT-L DICTIONARY DONE (fourth backbone, overnight on GPU 0 05:59–07:55):** m 32768 / k 64, 20 epochs, matryoshka,
+  n_train 9,251,679, **held-out FVU 0.115** (dead 0.13; seeds 1/2 at 5 epochs 0.120 / 0.121) vs 7B 0.180 · AIM 0.087 · V-JEPA2 0.032;
+  full-corpus codes written (6.2 GB); feature stats + SAE battery PASS 07:57. The **7B × ViT-L match** started 07:57, was killed by my
+  09:58 stop (I took the unit for idle) and is PAUSED with the whole chain until the e20 link stage ends (~11:40; its null phases spike
+  to 121 GB). One fit attempt died on the display-GPU watchdog (launch timed out) and the retry succeeded — the known GPU-0 hazard.
 - **2026-09-07 10:00 OVERNIGHT:** targeted-captions extracted 69,965 / 70,655 frames (690 exact members absent from three early expansion
   tars; reported), then FAILED 05:13 at the identity check — a driver bug (the card picker's waiting line was captured as the GPU id);
   fixed in both new drivers (log-only picker + host-RAM-aware waits, since the e20 link stage holds ~115 GB) and relaunched 09:59 with
