@@ -127,6 +127,36 @@ term; a planted hub term gets |z| < 3. S3 — a planted two-atom conjunction is 
 its planted unit only. S4 — a planted low-dimensional pocket and a planted cross-modal-agreement cell
 are recovered under the block null.
 
+## Amendment 1 (2026-09-07 11:15 — Gaussian-kernel multi-scale reading; user ruling ~01:00 via the pipeline session; BEFORE any real-data use)
+
+**Object.** Where an atom concentrates as a function of spatial scale — the discovery reading the 1-km cells and the class
+family cannot give (a class is a fixed polygon; a cell is one scale).
+
+**Instrument (`graph_pipeline/s39f_multiscale_reading.py`; CPU; runs on the 7B arm first, on the ViT-L arm when it re-runs on the
+`_e20` codes).** Input = the capture-residualized 1-km cell field of every powered atom (`fields/field_mean_resid.npy`, observed
+cells only) on the frame lattice with occupancy mask O. For bandwidth σ ∈ {1, 2, 5} km (Gaussian kernel, truncated at 3σ) the
+smoothed field is the Nadaraya–Watson estimate F_σ = (G_σ ∗ (F·O)) / (G_σ ∗ O), masked where the kernel occupancy weight is
+below 0.5 of one cell. Per atom × σ: (a) **peak z** = max over cells of (F_σ − mean_σ)/sd_σ with mean/sd over observed cells at that
+scale; (b) **concentration** = share of the positive smoothed mass in the top 1 % of cells; (c) the peak location (cell → E/N) and
+the **hot area** = cells with standardized F_σ ≥ 3 in the peak's connected component. Characteristic scale = the σ with the largest
+peak z (reported with all three values — larger σ average more, so the profile, not the argmax, is the finding).
+
+**Null.** The registered toroidal shift, applied to the atom FIELD against the fixed occupancy (no classes): K = 200 cyclic shifts
+of the 1-km lattice (min shift 10 km, seed 20260902), peak z and concentration recomputed per shift; per atom × σ empirical p with
+the floor 1/(K+1) resolved by the same POT-GPD tail as ea04 (`gpd_tail_vectorised` on the n_top largest draws); one BH family per
+scale over the powered atoms, q = 0.01 — reported as a badge, never a filter. Held-out blocks stay 5 km; the class family and
+its unit set (the 7B joint zones) are unchanged.
+
+**Battery (marker-gated).** Synthetic lattice with planted Gaussian blobs of σ_true ∈ {1, 2, 5} km at known centres, low-amplitude
+smooth null fields (the existing generator's nulls) and a global atom: (1) characteristic scale = σ_true for ≥ 80 % of planted
+atoms; (2) peak within 2 σ_true of the planted centre for ≥ 90 %; (3) null atoms with q > 0.01 at every scale for ≥ 95 %; (4) the
+global atom never significant. Marker `outputs_synthetic/regional_atoms_battery/MULTISCALE_BATTERY_CERTIFIED.marker`, sha-pinned.
+
+**Outputs.** `multiscale/atom_scale_profile.parquet` (atom × σ: peak_z, p, q, concentration, peak_cell, peak_E, peak_N, hot_area_cells),
+`multiscale/atom_scale_summary.parquet` (atom: characteristic σ, profile, n significant scales), per-σ peak-location maps of the
+zone-specific atoms, `multiscale_meta.json` (RAM peak, seconds). RAM peak ≈ 6 GB (the 1.8 GB residual field slice + 256-atom grid
+chunks of 81 MB × the shift loop); gate 16 G; runtime ≈ 2 h on the 7B arm at K = 200.
+
 ## 4. Reporting (never gating)
 
 Per feature × unit: A, B, IndVal.g with CI, log2 lift, NPMI, n_eff, coverage, seed-stability badge,
