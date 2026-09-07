@@ -36,9 +36,15 @@ gpu_free(){ local g=$1 need=$2 f apps bus
   bus=$(nvidia-smi --query-gpu=pci.bus_id --format=csv,noheader -i "$g" | tr -d ' ')
   apps=$(nvidia-smi --query-compute-apps=gpu_bus_id,process_name --format=csv,noheader 2>/dev/null | /usr/bin/grep -vi gnome-remote-desktop | /usr/bin/grep -c "$bus")
   [ "${f:-0}" -ge "$need" ] && [ "${apps:-1}" -eq 0 ]; }
-wait_gpu(){ local need=$1 w=0
-  while true; do for g in 0 1; do gpu_free "$g" "$need" && { echo "$g"; return 0; }; done
-    [ $((w % 1800)) -eq 0 ] && say "  waiting for a card with >= ${need} MiB free and no compute app (${w}s)"
+# a GPU stage also needs host RAM (the streaming fit pages a 34 GB memmap; other lanes' link/null stages
+# hold up to ~115 GB): require RAM_NEED_G available on two consecutive checks before taking a card
+RAM_NEED_G=${RAM_NEED_G:-40}
+wait_gpu(){ local need=$1 w=0 ok=0 a
+  while true; do
+    a=$(free -g | awk '/^Mem:/{print $7}')
+    if [ "${a:-0}" -ge "$RAM_NEED_G" ]; then ok=$((ok+1)); else ok=0; fi
+    if [ $ok -ge 2 ]; then for g in 0 1; do gpu_free "$g" "$need" && { echo "$g"; return 0; }; done; fi
+    [ $((w % 1800)) -eq 0 ] && say "  waiting for a card with >= ${need} MiB free and no compute app, and >= ${RAM_NEED_G} G RAM available (now ${a} G) (${w}s)"
     sleep 60; w=$((w + 60)); done; }
 # run a GPU python stage with up to 3 attempts, re-picking the emptiest card each time
 gpu_stage(){ local name=$1; shift; local rc=1
