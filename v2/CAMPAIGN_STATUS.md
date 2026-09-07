@@ -27,6 +27,11 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-07 10:00 OVERNIGHT:** targeted-captions extracted 69,965 / 70,655 frames (690 exact members absent from three early expansion
+  tars; reported), then FAILED 05:13 at the identity check — a driver bug (the card picker's waiting line was captured as the GPU id);
+  fixed in both new drivers (log-only picker + host-RAM-aware waits, since the e20 link stage holds ~115 GB) and relaunched 09:59 with
+  `vitl-fourth`. `s39-vitl` (ViT-L regional-atom arm, provisional codes) ended rc 0 at 07:10 (Euler session records). GPU 0 free since
+  the e20 score ended; the link stage (host) runs to ~11:40; `s36-epoch-curve` (patch) queued at 40 G.
 - **2026-09-07 01:00 RULING (region-atom discovery):** after the refit — diagnose (seed curve + co-firing match), consensus atoms; **if
   still weak: dictionary sweep m {4,096, 8,192} × k {32, 64}** (patch session); **Gaussian-kernel multi-scale regional reading at 1/2/5 km
   regardless** (Euler session; design-note amendment). DECISIONS §5.
