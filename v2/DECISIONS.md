@@ -119,6 +119,14 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
   (bridge prereg §4, never scheduled) registered as the fourth naming route for the 414 zone-specific atoms. The 53 joint zones stay
   the DINOv3-7B tree for every frame (09-03 ruling unchanged) — they are not recomputed.
 
+- **2026-09-07 ~01:00** — Region-atom discovery, conditional plan (user: "We will follow your recommendations"): (1) when the 20-epoch
+  refit lands, DIAGNOSE first — seed-agreement curve at 5/10/20 epochs and seed matching by image co-firing (the certified matcher),
+  not decoder cosine; report a **consensus-atom set** (mutual-best across the three seeds); (2) **if the results are still weak, sweep the
+  dictionary: m ∈ {4,096, 8,192} × k ∈ {32, 64}** on the 8×8 region tokens, same battery, same 5 km holdout (approved conditionally);
+  (3) **regardless of the refit outcome, add a Gaussian-kernel multi-scale reading (bandwidths 1 / 2 / 5 km) to the regional-atom
+  test** beside the 1 km cells and the torus null (an amendment to `v2/regional_features_design_note.md`, Euler session); held-out
+  blocks stay at 5 km (tighter blocks would leak). Owners: sweep = patch session (s36); kernel reading = Euler session (s39).
+
 ## 6. Clustering
 
 - **2026-07-15** — All provider-locking gates (G1–G5, G7) are scored on the **M1 milestone corpus** (corrected core + re-extracted seq, no bing, no expansion) against the spatially-matched null (o2b); post-expansion compositions are reported, never gated (agent decision, D1/D2) — D15 D1, D2; PA #1.

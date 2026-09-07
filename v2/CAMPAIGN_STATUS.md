@@ -27,6 +27,9 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-07 01:00 RULING (region-atom discovery):** after the refit — diagnose (seed curve + co-firing match), consensus atoms; **if
+  still weak: dictionary sweep m {4,096, 8,192} × k {32, 64}** (patch session); **Gaussian-kernel multi-scale regional reading at 1/2/5 km
+  regardless** (Euler session; design-note amendment). DECISIONS §5.
 - **2026-09-07 07:10 s39 ViT-L arm DONE (rc 0; PROVISIONAL; RESULTS §3f ViT-L subsection):** 22,162 members over 16,011 region atoms;
   joint zones 4 zone-specific / 1,387 shared; altitude the structuring layer (17,219 members); terms 2,017 of 7,598 tested atoms.
   Elements recur everywhere; scene atoms carry the regional signature. Re-run on the `_e20` codes when the patch lane pings
