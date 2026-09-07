@@ -27,6 +27,19 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-07 13:15 USER RULING — FREEZE until 2026-09-08 22:00 (credits): "keep reporting and recording results but don't change
+  anything".** This session records only: no launches, no relaunches, no code changes. State parked: `s39-vitl-e20` (ViT-L arm on the
+  refit codes) is STOPPED — held at 11:05 for the s35 cross-check's 90 GB peak, nothing computed yet (pooling checkpoints at 0), driver
+  `_run_s39_vitl_e20.sh` ready; the Gaussian multi-scale reading (`s39f_multiscale_reading.py`) is BUILT and battery-certified 5/5, run
+  not started; the channel-B join and the annex refresh wait; the targeted caption pass cannot finish before 09-08 night (molmo2 wrapper
+  bug in the pipeline lane, fixed at the unfreeze), so the terms union is planned around that.
+- **2026-09-07 13:09 REGION_TERMS_DONE on the `_e20` codes (patch lane): the amended channel-B table (centered, hub-corrected) is ready
+  for the ViT-L naming.** Carry-in for my join when the freeze lifts: use `ranked_terms` / `z_top` (rankings are specific now — atom 1
+  = *ski run · slopes · ski lift · piste*, atom 0 = *noise barrier · billboard · high-voltage power line*); **do NOT use channel B's
+  `n_sig` / `sig_terms`** — the bar does not discriminate (every atom clears it, median 3,606 terms) because the null draws random
+  region sets while an atom's regions are co-activation-selected; a selection-aware null is in FUTURE_WORK, unrun. Channel A stays
+  power-limited (14 of 29,878 atoms) and the A×B agreement badge is 0/29,877 — expected, not a contradiction. Watermark terms appear on
+  some poles (capture artefact, badged). Per-region top-3 terms for all 1.06 B regions on EXTERNAL_4 (12 GB, symlinked).
 - **2026-09-07 11:10 FREEZE (user): report and record only, no changes until 2026-09-08 22:00** — both this session and the patch
   session (instructed 11:20). Corrected state as of 13:20 (verified, not projected): **running** — `exp-screen-g1` (GPU 1, ≈ 09-08);
   `targeted-captions` (admitted 11:13, before the freeze reached the queue; waiting for GPU 1) and `vitl-fourth` (admitted 11:19; the

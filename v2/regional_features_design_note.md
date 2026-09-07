@@ -151,7 +151,16 @@ scale over the powered atoms, q = 0.01 — a badge, never a filter. Consequence 
 means concentration beyond the 2σ block scale; the profile across σ is the reading. Alongside, each statistic's percentile among
 all powered atoms at that scale is reported (an empirical reference, not a null).
 
-**Battery (marker-gated).** Synthetic lattice with planted Gaussian blobs of σ_true ∈ {1, 2, 5} km at known centres, low-amplitude
+**Corrections made during the build, BEFORE any real-data run (2026-09-07 11:00–11:07).** (a) The characteristic scale is the
+argmax over σ of the scale-normalized Laplacian response σ²·(−∇²F_σ), averaged over the peak's hot component — the peak z alone
+rises monotonically with σ and cannot identify a blob's own width; (b) the response is computed on the hole-filled
+Nadaraya–Watson field (the raw field's zeros at unobserved cells dominate the Laplacian at small σ); (c) the permutation blocks are
+σ/2 (min 1 cell) and carry their occupancy holes with them, so a blob of width σ is split through its core under the null and the
+draws keep the observed lattice's hole structure.
+
+**Battery (marker-gated) — PASS 2026-09-07 11:07 (5/5 arms: characteristic scale 0.80, peak location 1.00, nulls not significant
+at 5 km 1.00, global atoms never significant 1.00, planted blobs significant at their own scale 1.00).** Synthetic lattice with
+planted Gaussian blobs of σ_true ∈ {1, 2, 5} km at known centres, low-amplitude
 smooth null fields (the existing generator's nulls) and a global atom: (1) characteristic scale = σ_true for ≥ 80 % of planted
 atoms; (2) peak within 2 σ_true of the planted centre for ≥ 90 %; (3) null atoms (smooth low-amplitude fields, no planted blob) with
 q > 0.01 at σ = 5 km for ≥ 95 %; (4) the global atom never significant at any scale; (5) planted blobs significant at their own
