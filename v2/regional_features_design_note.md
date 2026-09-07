@@ -141,16 +141,21 @@ scale; (b) **concentration** = share of the positive smoothed mass in the top 1 
 the **hot area** = cells with standardized F_σ ≥ 3 in the peak's connected component. Characteristic scale = the σ with the largest
 peak z (reported with all three values — larger σ average more, so the profile, not the argmax, is the finding).
 
-**Null.** The registered toroidal shift, applied to the atom FIELD against the fixed occupancy (no classes): K = 200 cyclic shifts
-of the 1-km lattice (min shift 10 km, seed 20260902), peak z and concentration recomputed per shift; per atom × σ empirical p with
-the floor 1/(K+1) resolved by the same POT-GPD tail as ea04 (`gpd_tail_vectorised` on the n_top largest draws); one BH family per
-scale over the powered atoms, q = 0.01 — reported as a badge, never a filter. Held-out blocks stay 5 km; the class family and
-its unit set (the 7B joint zones) are unchanged.
+**Null (corrected 11:30, before any run — a cyclic shift of one field against the fixed lattice leaves a peak statistic
+unchanged, so the torus shift has no power here; the torus null stays where it belongs, in the class family).** Per atom × σ a
+**block permutation** of the atom's cell values among observed cells: the lattice is tiled into blocks of side 2σ (2, 4 and 10 km
+for σ = 1, 2, 5), the blocks' contents are permuted among block positions (within-block structure kept, between-block structure
+broken — the spatially-aware null of brief D §2 / brief B §4), and peak z and concentration are recomputed on the permuted field;
+K = 200 draws (seed 20260902), empirical p with the floor 1/(K+1) resolved by the same POT-GPD tail as ea04, one BH family per
+scale over the powered atoms, q = 0.01 — a badge, never a filter. Consequence stated with the result: a significant peak at σ
+means concentration beyond the 2σ block scale; the profile across σ is the reading. Alongside, each statistic's percentile among
+all powered atoms at that scale is reported (an empirical reference, not a null).
 
 **Battery (marker-gated).** Synthetic lattice with planted Gaussian blobs of σ_true ∈ {1, 2, 5} km at known centres, low-amplitude
 smooth null fields (the existing generator's nulls) and a global atom: (1) characteristic scale = σ_true for ≥ 80 % of planted
-atoms; (2) peak within 2 σ_true of the planted centre for ≥ 90 %; (3) null atoms with q > 0.01 at every scale for ≥ 95 %; (4) the
-global atom never significant. Marker `outputs_synthetic/regional_atoms_battery/MULTISCALE_BATTERY_CERTIFIED.marker`, sha-pinned.
+atoms; (2) peak within 2 σ_true of the planted centre for ≥ 90 %; (3) null atoms (smooth low-amplitude fields, no planted blob) with
+q > 0.01 at σ = 5 km for ≥ 95 %; (4) the global atom never significant at any scale; (5) planted blobs significant at their own
+scale for ≥ 90 %. Marker `outputs_synthetic/regional_atoms_battery/MULTISCALE_BATTERY_CERTIFIED.marker`, sha-pinned.
 
 **Outputs.** `multiscale/atom_scale_profile.parquet` (atom × σ: peak_z, p, q, concentration, peak_cell, peak_E, peak_N, hot_area_cells),
 `multiscale/atom_scale_summary.parquet` (atom: characteristic σ, profile, n significant scales), per-σ peak-location maps of the
