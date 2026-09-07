@@ -43,9 +43,16 @@ gpu_free(){ local g=$1 need=$2 f apps
   f=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits -i "$g" | tr -d ' ')
   apps=$(nvidia-smi --query-compute-apps=gpu_bus_id,process_name --format=csv,noheader 2>/dev/null | /usr/bin/grep -vi gnome-remote-desktop | /usr/bin/grep -c "$(nvidia-smi --query-gpu=pci.bus_id --format=csv,noheader -i "$g" | tr -d ' ')")
   [ "${f:-0}" -ge "$need" ] && [ "${apps:-1}" -eq 0 ]; }
-wait_gpu(){ local cands=$1 need=$2 w=0
-  while true; do for g in $cands; do gpu_free "$g" "$need" && { echo "$g"; return 0; }; done
-    [ $((w % 1800)) -eq 0 ] && say "  waiting for a card in {$cands} with >= ${need} MiB free and no compute app (${w}s)"
+# stdout of wait_gpu is the captured card id -> log-only messages inside (2026-09-07: the tee'd waiting line was
+# captured into CUDA_VISIBLE_DEVICES and crashed the identity check). Also requires host RAM (the identity
+# check loads the 7B on the host; other lanes' link/null stages hold up to ~115 GB).
+RAM_NEED_G=${RAM_NEED_G:-40}
+wait_gpu(){ local cands=$1 need=$2 w=0 ok=0 a
+  while true; do
+    a=$(free -g | awk '/^Mem:/{print $7}')
+    if [ "${a:-0}" -ge "$RAM_NEED_G" ]; then ok=$((ok+1)); else ok=0; fi
+    if [ $ok -ge 2 ]; then for g in $cands; do gpu_free "$g" "$need" && { echo "$g"; return 0; }; done; fi
+    [ $((w % 1800)) -eq 0 ] && echo "[targeted $(date '+%m-%d %H:%M:%S')]   waiting for a card in {$cands} with >= ${need} MiB free and no compute app, and >= ${RAM_NEED_G} G RAM (now ${a} G) (${w}s)" >> "$LOG"
     sleep 60; w=$((w + 60)); done; }
 
 # ---- [0] select ----

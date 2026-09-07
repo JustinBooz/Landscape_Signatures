@@ -44,7 +44,7 @@ wait_gpu(){ local need=$1 w=0 ok=0 a
     a=$(free -g | awk '/^Mem:/{print $7}')
     if [ "${a:-0}" -ge "$RAM_NEED_G" ]; then ok=$((ok+1)); else ok=0; fi
     if [ $ok -ge 2 ]; then for g in 0 1; do gpu_free "$g" "$need" && { echo "$g"; return 0; }; done; fi
-    [ $((w % 1800)) -eq 0 ] && say "  waiting for a card with >= ${need} MiB free and no compute app, and >= ${RAM_NEED_G} G RAM available (now ${a} G) (${w}s)"
+    [ $((w % 1800)) -eq 0 ] && echo "[vitl-4th $(date '+%m-%d %H:%M:%S')]   waiting for a card with >= ${need} MiB free and no compute app, and >= ${RAM_NEED_G} G RAM available (now ${a} G) (${w}s)" >> "$LOG"   # log only: stdout is the captured GPU id
     sleep 60; w=$((w + 60)); done; }
 # run a GPU python stage with up to 3 attempts, re-picking the emptiest card each time
 gpu_stage(){ local name=$1; shift; local rc=1
