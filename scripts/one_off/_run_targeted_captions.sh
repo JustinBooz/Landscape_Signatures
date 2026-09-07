@@ -76,7 +76,9 @@ fi
 mkdir -p "$CAPTION_STORE/captions"
 for m in $MODELS; do
   if [ -s "$CAPTION_STORE/captions/arm-empty_$m.DONE.json" ]; then say "[3] $m DONE — skip"; continue; fi
-  case $m in gemma4) CANDS="0"; PORT=8791;; qwen35) CANDS="1 0"; PORT=8792;; molmo2) CANDS="1 0"; PORT=8793;; *) die "unknown family $m";; esac
+  # vLLM at 0.9 utilisation needs an EXCLUSIVE card: the 5090 is shared by the patch lane (s37 etc.), so the
+  # single-card families are pinned to the 4090 (GPU 1, free after the screener); gemma4 (12B) only fits the 5090.
+  case $m in gemma4) CANDS="0"; PORT=8791;; qwen35) CANDS="1"; PORT=8792;; molmo2) CANDS="1"; PORT=8793;; *) die "unknown family $m";; esac
   case $m in gemma4) HF=google/gemma-4-12B-it;; qwen35) HF=Qwen/Qwen3.5-9B;; molmo2) HF=allenai/Molmo2-O-7B;; esac
   for attempt in 1 2 3 4 5; do
     G=$(wait_gpu "$CANDS" 22000); say "[3] $m attempt $attempt: serving on GPU $G port $PORT"
