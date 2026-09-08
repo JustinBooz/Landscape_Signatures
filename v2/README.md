@@ -139,6 +139,9 @@ must pass first. Nothing below is a finding until it lands.
    dictionary and the 7B ↔ ViT-L atom match (the within-family control for the cross-family partner rates), its own variety field
    and zone tree recorded as a fourth partner cut against the 7B zones (which stay the unit set) — and the DINO.txt atom pass on the
    7B atoms (bridge annex 3), a fourth naming route for the 414 zone-specific atoms. Geometry battery + confirm chain on ViT-L later.
+   **Done 09-08:** the DINO family shares ~73 % of its atom vocabulary across scales (7B ↔ ViT-L) against 11–23 % across SSL
+   families, and ViT-L's zone tree reproduces the 7B zones at AMI 0.77 (AIM 0.63) — the 7B unit set is family-robust. Every one of
+   the 414 zone-specific atoms carries a DINO.txt reading.
 
 **Phase 2 — spatial leg to a national record (2026-09-04 → ~09-25)** · your rulings at each step
 1. Max-extent GPU test → stage-1 encoder-level battery → 3–4-tile pilot across the acquisition strata.

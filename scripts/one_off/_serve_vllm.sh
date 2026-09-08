@@ -11,15 +11,23 @@ MODEL_KEY=${1:?model key}; GPU=${2:?gpu}; PORT=${3:?port}; LOG=${4:-/home/jubooz
 case "$MODEL_KEY" in
   gemma4)  HF=google/gemma-4-12B-it;  REV=707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7; SEQS=12 ;;
   qwen35)  HF=Qwen/Qwen3.5-9B;        REV=c202236235762e1c871ad0ccb60c8ee5ba337b9a; SEQS=8 ;;
-  molmo2)  HF=allenai/Molmo2-O-7B;    REV=784410650d12be9bc086118fdefa32d2c3bced86; SEQS=8 ;;
+  molmo2)  HF=allenai/Molmo2-O-7B;    REV=784410650d12be9bc086118fdefa32d2c3bced86; SEQS=4 ;;
   *) echo "unknown model key $MODEL_KEY (gemma4_26b needs both cards — pipeline-parallel — and is not served here)"; exit 2 ;;
 esac
 export CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=$GPU
 export HF_HOME=/media/jubooz/EXTERNAL_4/hf_cache_main HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 VLLM=/home/jubooz/anaconda3/envs/vllm_serve/bin/vllm
 echo "[serve-$MODEL_KEY $(date '+%m-%d %H:%M:%S')] model=$HF rev=$REV gpu=$GPU port=$PORT" >> "$LOG"
-"$VLLM" serve "$HF" --revision "$REV" --dtype bfloat16 --max-model-len 4096 \
-  --gpu-memory-utilization 0.9 --max-num-seqs "$SEQS" --port "$PORT" >> "$LOG" 2>&1 &
+# molmo2 needs its custom code and the campaign's FINAL server args (serve_molmo2_server.log 08-14 22:46 onward, the
+# configuration every campaign caption + the engine probe were produced with): trust-remote-code, max_model_len 5120,
+# enforce-eager, utilisation 0.93, 8192 batched tokens, 4 seqs. The first-attempt args I copied on 09-06 lacked all of this.
+if [ "$MODEL_KEY" = molmo2 ]; then
+  "$VLLM" serve "$HF" --revision "$REV" --trust-remote-code --dtype bfloat16 --max-model-len 5120 --enforce-eager \
+    --gpu-memory-utilization 0.93 --max-num-batched-tokens 8192 --max-num-seqs "$SEQS" --port "$PORT" >> "$LOG" 2>&1 &
+else
+  "$VLLM" serve "$HF" --revision "$REV" --dtype bfloat16 --max-model-len 4096 \
+    --gpu-memory-utilization 0.9 --max-num-seqs "$SEQS" --port "$PORT" >> "$LOG" 2>&1 &
+fi
 SP=$!
 for i in $(seq 1 120); do
   sleep 10

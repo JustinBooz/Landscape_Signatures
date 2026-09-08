@@ -184,6 +184,26 @@ Inputs: the certified 7B dictionary's full-corpus codes (`interrogation/sae_nati
   different words (a1: channel A *leaf · forest · canopy*, bridge *leaf litter · beech · winter forest · woodland trail*), so word-level
   overlap understates agreement; disagreements are listed per atom, not reconciled.
 
+### 4c. ViT-L as the fourth backbone — dictionary, 7B ↔ ViT-L match, zone tree (chain `vitl-fourth`, 2026-09-07 05:59 → 09-08 01:45; ruling 2026-09-06 ~21:30)
+
+Provenance: `graph_pipeline/outputs_v2_vitl/{V2_ALIGNMENT_ATTESTED.marker,interrogation/,variety_field/native1024/}`,
+`outputs_v2_7b/interrogation/sae_crossmodel_match_7b_v2_vitl_v2.{json,_evidence.npz,_atoms_a/b.parquet}`; log `v2_data/logs/vitl_fourth_backbone.log`.
+Variant `vitl_v2` = the raw ViT-L CLS (1024-d, L2) of the certified patch stream, rows by 7B row (attested; manifest a byte copy of 7B's).
+
+- **Dictionary (m 32768 / k 64, 20 epochs, matryoshka, n_train 9,251,679, 5 km holdout):** held-out FVU **0.115**, dead 0.13; seeds 1/2
+  (5 epochs) 0.120 / 0.121 — vs 7B 0.180 · AIM 0.087 · V-JEPA2 0.032. Codes for all 16,576,564 rows; SAE battery PASS.
+- **7B ↔ ViT-L cross-model match (Amendment 5 instrument, S = 1,000,000, n_perm 500) — the within-family control:** **73.3 % of live 7B
+  atoms have a significant ViT-L partner (24,025 / 32,755) and 79.3 % of ViT-L atoms a 7B partner (25,974 / 32,766); 6,898 mutual-best
+  pairs; LAP-matched fraction 0.73** — against the cross-family rates 11.3 % (AIM, 1,783 mutual-best) and 23.0 % (V-JEPA2, 3,107). The
+  DINO family shares roughly three quarters of its atom vocabulary across scales; two SSL families share a tenth to a quarter.
+- **Variety field + zone tree (same chain as the trio; K* cuts Z_dim 32 / Z_grad 48 / Z_joint 48, 279 finest-common-refinement zones):**
+  against the 7B joint-K48 zones (the unit set), ViT-L agrees at **AMI 0.77 / ARI 0.49** (AIM 0.63 / 0.27), at K = 193 on the character
+  tree **AMI 0.91** (AIM 0.82); per 7B zone the best Jaccard against ViT-L's zones is median **0.55** (AIM 0.26), **29 of 53 zones ≥ 0.5**
+  (AIM 13); joint-tree AMI vs K: 0.52 / 0.67 / 0.71 / 0.77 at K 10 / 20 / 30 / 48. Recorded as the fourth partner cut
+  (`zone_partner_vs_7b.parquet`: per-zone Jaccard for all partners, trio and all-partner means, the s34 persistence badge — 8 stable).
+  Reading: the 7B zones are far more reproducible within the DINO family than across families; "read against the 7B zones" is a
+  family-robust choice and a cross-family approximation — both frames stay as ruled.
+
 ## 5. Clustering confirm chain (s07g → s07h → s07e → s14 × 3 backbones; driver `v2-confirm-refill8`, `CLUSTER_MIN_SIZE=100`, `CROSS_VARIANT_ALIGNMENT` exported)
 
 - Leiden step 6 COMPLETE on all three backbones, 33 runs (`O*/leiden_*_k100_*_res*_seed*.meta.json`; CS "Clustering" bullet). Reference = snn_jaccard k=100 res 1.0 seed 0 on the raw tag (zero DR).
