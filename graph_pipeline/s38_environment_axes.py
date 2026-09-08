@@ -418,6 +418,7 @@ def pole_terms_channel_a(P, scores, blocks, prior_p, rng, k_pole, n_perm=N_PERM_
                                          else "environment")})
         if is_capture is not None and sig.sum():
             rec["env_share"] = float(1.0 - is_capture[sig].mean())
+        rec["_full"] = (z.astype(np.float32), pv.astype(np.float32))   # all terms (stripped from JSON)
         out[name] = rec
     return out
 
@@ -1008,6 +1009,16 @@ def cmd_attribute(a):
                                         vocab=voc.term.to_numpy(), is_capture=is_cap)
         if (k + 1) % 10 == 0:
             log(f"  channel A: {k + 1}/{K} axes ({time.time() - t0:.0f}s)")
+    # full per-pole vectors over the whole vocabulary (user 2026-09-08: "more than top-20") —
+    # only for poles computed in this run (reused poles carry no vectors)
+    fullz = np.full((K, 2, P.shape[1]), np.nan, np.float32); fullp = np.full((K, 2, P.shape[1]), np.nan, np.float32)
+    for k in range(K):
+        for j, name in enumerate(("pos", "neg")):
+            f = poles[k][name].pop("_full", None)
+            if f is not None:
+                fullz[k, j], fullp[k, j] = f
+    np.savez_compressed(os.path.join(d, "channel_a_full.npz"), z=fullz, p=fullp,
+                        poles=np.array(["pos", "neg"]), terms=voc.term.to_numpy().astype(str))
     recs = []
     for k in range(K):
         pp, nn = poles[k]["pos"], poles[k]["neg"]

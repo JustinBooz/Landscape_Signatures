@@ -53,7 +53,8 @@ say "p0 edge ceilings"
 $NI "$PY_BAUK" check_edge_ceilings.py --manifest "$OUT/manifest.parquet" --k 50 \
   --consumers s09_gpu_mst s07i_persistent_homology s07n_geodesics --json "$OUT/gates/edge_ceilings_$V.json" >>"$LOGDIR/vitl_p0.edge_ceilings.log" 2>&1 || die "edge-ceiling preflight FAILED"
 # ---- p1 substrate: s02 (skip) -> s03 -> s04 sharded GPU kNN ----
-step p1.s02_04 "$OUT/neighbors_k100_$T.npy" 1 env S04_MAX_SHARD_GB=14 "$PY_BAUK" run_pipeline.py --start 2 --end 4
+# s02 is already materialised (build_vitl_variant.py; no .pt shards exist, so s02's pt-set fingerprint would refuse) — start at s03
+step p1.s03_04 "$OUT/neighbors_k100_$T.npy" 1 env S04_MAX_SHARD_GB=14 "$PY_BAUK" run_pipeline.py --start 3 --end 4
 for k in 50 200; do have "$OUT/neighbors_k${k}_$T.npy" || die "s04 k=$k arrays missing"; done
 # prefix slices k 5/10/25 for the H0 k-profile (the trio's persistent_homology_*_k{5,10,25} inputs)
 for k in 5 10 25; do

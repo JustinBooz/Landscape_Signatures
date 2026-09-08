@@ -850,22 +850,39 @@ def cmd_crosscheck(a):
     # fp32 memmap, 13 GB) — the same convention as the 256-d Layer-A sidecars of the 4x4 arm. Identical
     # result, one pass over the 105 GB instead of three.
     kmax = max(a.ranks)
-    assert kmax <= 256, "the cached 256-d projection covers ranks <= 256 only"
-    X7 = np.load(os.path.join(GATHER, "fit8_7b.npy"), mmap_mode="r")
-    pp = os.path.join(GATHER, "fit8_7b_p256.npy")
-    if not os.path.exists(pp):
-        mu, V, ev = pca_axes(X7, 256)
-        P = np.lib.format.open_memmap(pp + ".tmp.npy", mode="w+", dtype=np.float32, shape=(X7.shape[0], 256))
-        for s0 in range(0, X7.shape[0], 262144):
-            P[s0:s0 + 262144] = (X7[s0:s0 + 262144].astype(np.float32) - mu) @ V
-        P.flush(); del P
-        os.replace(pp + ".tmp.npy", pp)
-        np.savez(pp + ".meta.npz", mu=mu, V=V, ev=ev)
-        log(f"7B 8x8 view projected to its top-256 PCs (eigenvalue sum {float(ev[:256].sum()):.4g}; 256th/1st {float(ev[255] / max(ev[0], 1e-12)):.2e})")
-    v = [np.load(os.path.join(GATHER, "fit8_aligned.npy"), mmap_mode="r"), np.load(pp, mmap_mode="r")]
+    assert kmax <= 256, "the cached 256-d projections cover ranks <= 256 only"
+
+    def p256(stem):
+        """Cache the top-256 PCA projection of a fit-sample view (chunked covariance path). The MCCA
+        whitens each view to rank <= 256, and PCA-whitening at rank r of X equals PCA-whitening at rank
+        r of its top-256 PCA projection (r <= 256), so this is rank-equivalent — and it is what makes the
+        arm runnable: `discover()` copies each view three times (fit/holdout + two block halves), which on
+        the native views peaked ~90 GB and was oomd-killed five times (2026-09-06/07)."""
+        src = np.load(os.path.join(GATHER, stem + ".npy"), mmap_mode="r")
+        pp = os.path.join(GATHER, stem + "_p256.npy")
+        if not os.path.exists(pp):
+            mu, V, ev = pca_axes(src, 256)
+            # fp16 store (2026-09-08): `discover()` copies each view for the fit/holdout split and both block
+            # halves, so the view's dtype sets the peak; fp32 peaked 66 GB and was oomd-killed a 6th time.
+            # The whitening covariance path casts each chunk to float64 anyway, and the tokens themselves are
+            # int8-quantised upstream, so fp16 costs nothing this arm can resolve.
+            P = np.lib.format.open_memmap(pp + ".tmp.npy", mode="w+", dtype=np.float16, shape=(src.shape[0], 256))
+            for s0 in range(0, src.shape[0], 262144):
+                P[s0:s0 + 262144] = (src[s0:s0 + 262144].astype(np.float32) - mu) @ V
+            P.flush(); del P
+            os.replace(pp + ".tmp.npy", pp)
+            np.savez(pp + ".meta.npz", mu=mu, V=V, ev=ev)
+            log(f"{stem} projected to its top-256 PCs (eigenvalue sum {float(ev[:256].sum()):.4g}; "
+                f"256th/1st {float(ev[255] / max(ev[0], 1e-12)):.2e})")
+        if np.load(pp, mmap_mode="r").dtype != np.float16:      # supersede an fp32 cache from an earlier attempt
+            os.remove(pp)
+            return p256(stem)
+        return np.load(pp, mmap_mode="r")
+
+    v = [p256("fit8_aligned"), p256("fit8_7b")]
     K7, _, rep7 = discover_nested(v, _blocks_rows(fr, "block5km", 64), 64, ranks=tuple(a.ranks),
                                   n_perm=a.n_perm, max_k=a.max_k, seed=SEED, progress=True)
-    rep7["view_7b"] = "top-256 PCA projection of the native-4096 fit-sample tokens (rank-equivalent for ranks <= 256)"
+    rep7["views"] = "both views as their top-256 PCA projections (ViT-L aligned 1024-d, 7B native 4096-d) — rank-equivalent for ranks <= 256"
     os.makedirs(os.path.join(OUT, "lattice8"), exist_ok=True)
     json.dump(rep7, open(os.path.join(OUT, "lattice8", "crosscheck_7b_report.json"), "w"), indent=1, default=float)
     rp = os.path.join(OUT, "derive_report.json")
