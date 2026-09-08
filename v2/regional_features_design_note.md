@@ -171,6 +171,20 @@ scale for ≥ 90 %. Marker `outputs_synthetic/regional_atoms_battery/MULTISCALE_
 zone-specific atoms, `multiscale_meta.json` (RAM peak, seconds). RAM peak ≈ 6 GB (the 1.8 GB residual field slice + 256-atom grid
 chunks of 81 MB × the shift loop); gate 16 G; runtime ≈ 2 h on the 7B arm at K = 200.
 
+## Amendment 2 (2026-09-09 00:15 — the consensus-atom reading; user ruling 2026-09-06 §5, relayed; BEFORE first real-data use)
+
+The ViT-L region dictionary's atoms are not all reproducible across fits, so the regional test is read TWICE: over all powered
+atoms and over the reproducible subsets the patch lane certifies in the scored config's `atoms.parquet` — `seed_stable` (the
+certified permutation matcher, 717 atoms, a strict subset of the next), `consensus_mutual_best` (mutual-best co-firing partners
+across all three seeds, 1,586) and `consensus_transitive` (also transitively consistent, 1,184). `s39g_consensus_reading.py`
+re-reads nothing and re-tests nothing: the statistic, the null and the effect floor stay the registered ones. What changes is the
+BH FAMILY — it is recomputed within each subset and stated per table, because the all-atom q is conservative for a subset while
+the subset's own family is what "the test on this set" means. Published side by side: `consensus/membership_<set>.parquet`,
+`consensus/atom_layer_class_<set>.parquet` (the presence rule unchanged) and `consensus/consensus_comparison.{parquet,md}` — per
+set × layer the pairs, members and the presence-rule counts, so the reading is "does regional structure concentrate in the
+reproducible atoms?" answered as a comparison, never as a filter. Interpretive weight sits with the consensus atoms (35.5 % of
+them carry a T1 link to a 7B scene atom vs 5.8 % of all atoms; 137 nuisance suspects and 13 layout atoms among them).
+
 ## 4. Reporting (never gating)
 
 Per feature × unit: A, B, IndVal.g with CI, log2 lift, NPMI, n_eff, coverage, seed-stability badge,
