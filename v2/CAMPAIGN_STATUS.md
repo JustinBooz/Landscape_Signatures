@@ -27,6 +27,11 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-08 23:40 ViT-L GEOMETRY BATTERY LAUNCHED (user: "we need the vit-l geometry battery"):** `vitl-geometry` (gate 60 G;
+  `scripts/one_off/_run_vitl_geometry_battery.sh`, the trio's wsf recipe on `vitl_v2`/native1024): edge-ceiling preflight → s04 sharded
+  GPU kNN k 50/100/200 (~50 GB host) → H0 k 50 + prefix k 5/10/25 → HDBSCAN density → s07j/s07m intrinsic dimension → s07n geodesics +
+  7B↔ViT-L geodesic concordance (identity alignment, rows by 7B row) → reference graph + Leiden → s07g clusterability (floor 100) →
+  s07l geometry concordance. GPU stages run on GPU 0 and pause the screener (per-tar resume). Waits for RAM (38 G available now).
 - **2026-09-08 22:59 TARGETED CAPTIONS RUNNING (molmo2, GPU 1 exclusive):** the server needed three things the August logs held —
   `--trust-remote-code`, the campaign's final engine args (max_model_len 5120, enforce-eager, util 0.93, 4 seqs) and
   `VLLM_USE_FLASHINFER_SAMPLER=0` (without it vLLM JIT-compiles a flashinfer op, which fails here: no nvcc, and the pip cu13 nvcc is
@@ -652,6 +657,17 @@ Dated state, one line each:
 - **2026-09-03 16:30 spatial leg — SPEED LEVERS ADOPTED (user: "3–4 weeks is too long; adopt everything short of renting GPUs").** Cost model: per-scene levels at ~3.3 s/scene × 7.57M = ~6,900 4090-hours (~105 days on both cards) as first built. Adopted: grid-share every level above L0 (node spacing 25/50/100/200 m for L1–L4, R/8 above; scenes assigned to the nearest node, distance recorded; nodes restricted to cells that hold scenes), 300k-voxel budget (hard cap 375k), bf16 default with one fp32 reference run, L1-first staging. Code: `scene_cloud.py` (BUDGET), `encode_ladder.py` (SHARE_SPACING, --budget, --amp/--no-amp), `_run_extent_test.sh` (adopted config + fp32 delta run), `measure_grid_sharing.py` (loss at 12.5/25/50/100 m from the existing tile embeddings → `GRID_SHARING_NOTES.md`; run pending — the shell safety classifier is down at 16:30). Projection: L1 national ~4–5 days, full ladder ~2 weeks on both cards. GPU test still awaits the user's word on the idle cards.
 - **2026-09-03 15:40 spatial leg — MAX-EXTENT TEST FULLY PREPARED: 7/7 sites** (swisstopo STAC back; Chiasso [2020] + Zermatt [2021 + 2022 re-flight] fetched). Loader rule fixed: **per 1-km tile the latest survey** (a site may mix years — Zermatt 8×2021 + 1×2022, Rorschach 8×2018 + 8×2024 gen-2; `years_used` persisted); empty-scene guard (lake surfaces). CPU dry runs clean at all seven sites; L13 fills 98–100 %. Only the GPU run (`_run_extent_test.sh`, ~1.5 h one card) remains — HELD pending the user's ruling on the idle GPUs.
 - **2026-09-03 15:05 spatial leg — max-extent DATA: 5 of 7 sites ready** (Montreux, Geneva [LiDAR 2019 + gen-2 2025], Basel [2023], Rorschach [2018 + gen-2 2024], Scuol [2020]); national GLO-30 LV95 mosaic built (38,966 × 34,700 cells at 30 m, int16, CH + 410 km); CPU dry runs from Scuol/Geneva/Montreux: L13 (409.6 km) fills 98–100 % of the 600k budget from the national mosaic, L0–L2 at 96k–749k voxels. Loader now resolves each site's latest survey year (`cycle_actual` in provenance). **Chiasso + Zermatt blocked by a swisstopo STAC outage** (HTTP 500 'connection failed' on v0.9 and v1, 15:00) — an auto-retry watches the endpoint and refetches. GPU test driver still HELD (user ruling; GPUs idle since the reboot — user asked which).
+- **2026-09-08 23:40 FULL TERM VECTORS (user "Go": more than top-20).** Channels A and B now persist the whole-vocabulary
+  vector per pole (`channel_a_full.npz` z/p, `channel_b_full.npz` contrast; channel C already had all terms in
+  `term_coordinates.parquet`); batteries re-pinned. The sheet builder adds whole-vocabulary Spearman agreement per pole
+  (A–B, A–C, B–C) and writes `term_sheets/<frame>_full.parquet` (one row per term × pole, capture flag). Queued as
+  `env-axes-full-terms` (45 G): channel A re-run + channel B for F3 → FDt → FD (~4–6 h on the shared box). Interim
+  sheets with C at top-20 rebuilt: FDt poles with a word shared by all three channels 51/134 (was 35 at top-5).
+- **2026-09-08 23:15 TERM SHEETS (user: "include them, top terms … to mask capture nuisance terms and triangulate
+  meaning/concepts").** Per axis pole and frame: channel A top-20 (z, FWER *), channel B top-20 (contrast), channel C
+  top-20 (corr, *; s38c TOP 5 → 20, battery re-pinned, FDt/FDp direction re-run), capture-class terms marked, words
+  shared by all channels listed — `O7/env_axes/term_sheets/<frame>_terms.{md,parquet}` (builder
+  `scripts/one_off/env_axes_term_sheets.py`). Read-only freeze (user 2026-09-07) ended 22:00; first change after it.
 - **2026-09-06 (afternoon) F17 GUARD IN s38b/s38c.** The patch session's 16:41 s37 relaunch re-sorted `region_terms/
   vocabulary.parquet` while the cached text matrices kept the old row order (defect F17, found by the pipeline session);
   the pipeline session verified my channel-B / channel-C runs are VALID (term_coordinates recorded the order they saw).
