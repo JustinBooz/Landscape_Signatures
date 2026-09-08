@@ -16,6 +16,10 @@ case "$MODEL_KEY" in
 esac
 export CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=$GPU
 export HF_HOME=/media/jubooz/EXTERNAL_4/hf_cache_main HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+# The August servers ran with VLLM_USE_FLASHINFER_SAMPLER=0 ("FlashInfer top-p/top-k sampling disabled",
+# serve_molmo2_server.log 08-14 21:52). Without it vLLM JIT-compiles the flashinfer sampling op, which fails in
+# this env (no nvcc; with the pip cu13 nvcc the bundled cccl headers are incompatible) — 2026-09-08 22:56.
+export VLLM_USE_FLASHINFER_SAMPLER=0
 VLLM=/home/jubooz/anaconda3/envs/vllm_serve/bin/vllm
 echo "[serve-$MODEL_KEY $(date '+%m-%d %H:%M:%S')] model=$HF rev=$REV gpu=$GPU port=$PORT" >> "$LOG"
 # molmo2 needs its custom code and the campaign's FINAL server args (serve_molmo2_server.log 08-14 22:46 onward, the

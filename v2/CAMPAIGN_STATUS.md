@@ -27,6 +27,11 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-08 22:59 TARGETED CAPTIONS RUNNING (molmo2, GPU 1 exclusive):** the server needed three things the August logs held —
+  `--trust-remote-code`, the campaign's final engine args (max_model_len 5120, enforce-eager, util 0.93, 4 seqs) and
+  `VLLM_USE_FLASHINFER_SAMPLER=0` (without it vLLM JIT-compiles a flashinfer op, which fails here: no nvcc, and the pip cu13 nvcc is
+  header-incompatible with flashinfer's bundled cccl). Wrapper carries all three now; 70,655 frames to caption at K = 6; rate in the
+  lane log every 200 frames. Screener resumed on GPU 0 22:54 (`exp-screen-g0`, 1,218 parts done of 1,330).
 - **2026-09-08 22:45 UNFREEZE — this session resumed in the recorded order.** (1) `s39-vitl-e20` relaunched (gate 40 G, CPU,
   single-threaded BLAS): the ViT-L regional arm re-runs end to end on the 20-epoch `_e20` codes (pool → untruncated streamed fields →
   chain → scoped terms; wipes the provisional 2-epoch outputs), ≈ 6 h. (2) Channel-B join + annex refresh follow when it lands, using
