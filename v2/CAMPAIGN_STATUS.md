@@ -27,6 +27,16 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-08 22:45 UNFREEZE — this session resumed in the recorded order.** (1) `s39-vitl-e20` relaunched (gate 40 G, CPU,
+  single-threaded BLAS): the ViT-L regional arm re-runs end to end on the 20-epoch `_e20` codes (pool → untruncated streamed fields →
+  chain → scoped terms; wipes the provisional 2-epoch outputs), ≈ 6 h. (2) Channel-B join + annex refresh follow when it lands, using
+  `ranked_terms`/`z_top` only (never that table's significance flags). (3) The Gaussian multi-scale reading (battery 5/5) runs on the
+  7B arm after the ViT-L pooling frees the disk lane. Targeted captions: relaunched by the pipeline lane, marker ≈ 09-09 afternoon,
+  then the terms union + a second annex refresh.
+- **2026-09-08 ViT-L zone tree (pipeline lane, RESULTS §4c) — to be folded into the annex as each zone's family-robustness column:**
+  the ViT-L zone partition agrees with the 7B joint-K48 zones at AMI 0.77 / ARI 0.49 (AIM 0.63 / 0.27), AMI 0.91 at K = 193; per 7B
+  zone the best ViT-L Jaccard is median 0.55 with 29 of 53 zones ≥ 0.5 (AIM 13) — `outputs_v2_vitl/variety_field/native1024/
+  zone_partner_vs_7b.{parquet,json}` (per-zone Jaccard per partner + the s34 persistence badge).
 - **2026-09-08 22:45 UNFREEZE (user: "assess current state and fix any problems"):** (1) **`vitl-fourth` DONE 01:45** — 7B ↔ ViT-L
   match 73.3 % / 79.3 % partnered (6,898 mutual-best) vs 11–23 % cross-family; ViT-L zone tree vs the 7B zones AMI 0.77 (K48) / 0.91
   (K193), 29/53 zones Jaccard ≥ 0.5 (AIM 13) → RESULTS §4c. (2) Screener died 22:34 09-07 on the 4090 (CUDA illegal memory access in
