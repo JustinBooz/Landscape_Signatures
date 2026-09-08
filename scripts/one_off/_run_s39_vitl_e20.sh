@@ -18,6 +18,7 @@ if [ -d "$OUT" ] && [ ! -f "$OUT/.config_$CONFIG" ]; then
 fi
 mkdir -p "$OUT"; touch "$OUT/.config_$CONFIG"
 $PY s39b_region_codes_pool.py --K 64 --config "$CONFIG" --out "$OUT" >> "$LOG" 2>&1; rc=$?; [ $rc -ne 0 ] && { echo "[s39-vitl-e20 $(date '+%F %T')] POOL FAILED rc=$rc" >> "$LOG"; exit 2; }
+$PY s39_regional_atoms.py units --variant 7b_v2 --out-dir "$OUT" >> "$LOG" 2>&1; rc=$?; [ $rc -ne 0 ] && { echo "[s39-vitl-e20 $(date "+%F %T")] UNITS FAILED rc=$rc" >> "$LOG"; exit 5; }
 $PY s39c_region_fields_stream.py --config "$CONFIG" --out "$OUT" >> "$LOG" 2>&1; rc=$?; [ $rc -ne 0 ] && { echo "[s39-vitl-e20 $(date '+%F %T')] FIELDS FAILED rc=$rc" >> "$LOG"; exit 3; }
 $PY s39_regional_atoms.py all --variant 7b_v2 --n-perm 500 --codes "$OUT/fields/codes_frame_max64.npz" --out-dir "$OUT" --element-prefix vitl_region >> "$LOG" 2>&1; rc=$?
 echo "[s39-vitl-e20 $(date '+%F %T')] END rc=$rc" >> "$LOG"
