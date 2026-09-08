@@ -140,9 +140,20 @@ def elements_from_acc(acc, prefix, reg, config=CONFIG):
     el["tier"] = "n/a"; el["tier_rank"] = np.int8(0); el["tier_basis"] = "s39c (no tiering)"
     el["seed_stability_unverified"] = True
     ap_ = os.path.join(VITL_OUT, "region_sae", config, "atoms.parquet")
+    ra = None
     if os.path.exists(ap_):
-        ra = pd.read_parquet(ap_).set_index("atom")
-        for c in [c for c in ra.columns if c in ("seed_stable", "layout", "nuisance_suspect", "position_r2", "geo_gini_5km", "cls_atom", "cls_tier")]:
+        for attempt in range(3):                      # the patch lane rewrites this file IN PLACE (consensus pass 2026-09-08 22:59)
+            try:
+                ra = pd.read_parquet(ap_).set_index("atom"); break
+            except Exception as e:                    # truncated/partial read -> wait and retry, then continue without badges
+                print(f"[s39c] atoms.parquet unreadable (attempt {attempt + 1}: {str(e)[:60]}) — retrying in 120 s", flush=True)
+                time.sleep(120)
+        if ra is None:
+            print("[s39c] atoms.parquet still unreadable — elements written WITHOUT the region-atom badges; re-join them later "
+                  "(seed_stable / consensus_* / layout / nuisance)", flush=True)
+    if ra is not None:
+        for c in [c for c in ra.columns if c in ("seed_stable", "layout", "nuisance_suspect", "position_r2", "geo_gini_5km", "cls_atom", "cls_tier",
+                                                 "consensus_mutual_best", "consensus_transitive", "cofire_corr_s1", "cofire_corr_s2")]:
             el[c] = ra[c].reindex(el.atom.to_numpy()).to_numpy()
         if "seed_stable" in el.columns:
             el["seed_stability_unverified"] = False
