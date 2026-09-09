@@ -27,6 +27,13 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-09 09:45 s39 ViT-L arm COMPLETE (rc 0) and NAMED; annex refreshed with the zone-robustness column (RESULTS §3f).**
+  Terms: channel A 2,016 of 6,669 eligible; amended channel B joined for all 13,392 member rows (`membership_named.parquet`).
+  Reading: consensus atoms carry environmental content at altitude/biogeoregion scale (*glacial · retreating glacier · proglacial*
+  in the top altitude band; *palm tree · subtropical · lake maggiore* in the south; *produce · young crop · growing season*), while the
+  7 zone-specific region atoms are circumstantial (*overcast day*, *nighttime*, *boat*, *food*, *waste*, *railing*, *staff*) and none
+  is in the consensus set. The 7B annex now carries each zone's best partner Jaccard + persistence badge, so "zone-specific" is read
+  against how well that zone survives the backbone change (e.g. zone 0: ViT-L 0.43, AIM 0.52).
 - **2026-09-09 09:00 8×8 REGION AXES: SHARED COUNT RESOLVED (patch session, RESULTS §8):** the 7B two-view cross-check (8th attempt,
   fp16 projections, 50 % of the 5 km blocks, rank cap 128) gives **K = 31 at the 0.8 bar** for the 8×8 lattice when the 7B view must
   co-reproduce each component — the earlier 128 / 127 was a single-view ceiling artefact; the cross-model-shared 8×8 structure is ~31

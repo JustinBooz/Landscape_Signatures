@@ -33,17 +33,30 @@ def main():
     at = pd.read_parquet(os.path.join(DT, "atom_terms.parquet")); su = pd.read_parquet(os.path.join(DT, "atom_summary.parquet"))
     dt = {a: " · ".join(g.sort_values("rank").term.head(5).astype(str)) for a, g in at.groupby("atom")}
     m["dinotxt_top5"] = m.atom.map(dt).fillna("")
+    # zone family-robustness (pipeline lane 2026-09-08, RESULTS §4c): how well each 7B zone survives the backbone change
+    zp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "outputs_v2_vitl", "variety_field", "native1024", "zone_partner_vs_7b.parquet")
+    if os.path.exists(zp):
+        z = pd.read_parquet(zp).set_index("zone")
+        for src, dst in (("best_jaccard_vitl_v2", "zone_jaccard_vitl"), ("best_jaccard_aim_v2", "zone_jaccard_aim"),
+                         ("mean_jaccard_trio", "zone_jaccard_trio_mean"), ("stable_badge", "zone_stable_badge")):
+            if src in z.columns:
+                m[dst] = z[src].reindex(m.class_label.to_numpy()).to_numpy()
     m = m.merge(su[["atom", "top_z", "beats_null", "spearman"]].rename(columns={"top_z": "dinotxt_top_z", "beats_null": "dinotxt_beats_chanA_null", "spearman": "dinotxt_chanA_spearman"}), on="atom", how="left")
     m = m.sort_values(["class_label", "indval_g"], ascending=[True, False])
     cols = ["atom", "class_label", "is_top_indval_zone", "n_cells", "indval_g", "indval_lo", "indval_hi", "A_g", "log2_lift", "z", "q", "badge", "top_seq_share", "n_days",
-            "channel_A_top5", "dinotxt_top5", "dinotxt_top_z", "dinotxt_beats_chanA_null", "dinotxt_chanA_spearman"]
+            "channel_A_top5", "dinotxt_top5", "dinotxt_top_z", "dinotxt_beats_chanA_null", "dinotxt_chanA_spearman"] + \
+           [c for c in ("zone_jaccard_vitl", "zone_jaccard_aim", "zone_jaccard_trio_mean", "zone_stable_badge") if c in m.columns]
     m[cols].to_parquet(os.path.join(OUT, "zone_specific_atoms_annotated.parquet"), index=False)
     lines = ["# s39 regional atoms — annotation annex for the zone-specific 7B atoms", "",
              "Columns are ANNOTATIONS, never names: capture badge (s39 sequence check), channel A = ea05 consensus caption terms "
              "(only where term-associated at q ≤ 0.01), DINO.txt = s42 atom pass top-5 by z over the measured vocabulary (rank, not sig). "
              "Sorted by zone, then IndVal_g.", ""]
     for z, g in m.groupby("class_label", sort=True):
-        lines.append(f"## zone {int(z)} ({int(g.n_cells.iloc[0])} cells) — {len(g)} zone-specific atoms")
+        rb = ""
+        if "zone_jaccard_vitl" in g.columns and pd.notna(g.zone_jaccard_vitl.iloc[0]):
+            rb = (f" — zone robustness: best ViT-L Jaccard {g.zone_jaccard_vitl.iloc[0]:.2f}, AIM {g.zone_jaccard_aim.iloc[0]:.2f}"
+                  f"{', persistent' if bool(g.zone_stable_badge.iloc[0]) else ''}")
+        lines.append(f"## zone {int(z)} ({int(g.n_cells.iloc[0])} cells) — {len(g)} zone-specific atoms{rb}")
         for r in g.itertuples():
             lines.append(f"- a{int(r.atom)}{'' if r.is_top_indval_zone else ' (secondary zone)'} · IndVal {r.indval_g:.2f} [{r.indval_lo:.2f},{r.indval_hi:.2f}] · A {r.A_g:.2f} · lift {r.log2_lift:.2f} · z {r.z:.1f} · "
                          f"capture {r.badge} ({r.top_seq_share:.2f}, {int(r.n_days) if pd.notna(r.n_days) else '?'} d)"
