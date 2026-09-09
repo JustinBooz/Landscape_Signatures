@@ -88,7 +88,7 @@ def fw_block(T, present, ind, prior_p, a0):
 
 
 def run(variant, reg, force=False, synthetic_root=None, adir=None, inputs=None,
-        limit=None, n_perm=None, battery_mode=False):
+        limit=None, n_perm=None, battery_mode=False, min_family_positives=0):
     adir = adir or atlas_dir(variant)
     out_p = os.path.join(adir, "language.parquet")
     if os.path.exists(out_p) and not force:
@@ -140,15 +140,30 @@ def run(variant, reg, force=False, synthetic_root=None, adir=None, inputs=None,
         for d in range(n_perm):
             fneg, _ = matched_draws(strata, fake[:, d], pool, int(L["neg_per_pos"]), 1, rng, pool_by)
             ind[fake[:, d], d + 1] = 1; ind[fneg[:, 0], d + 1] = -1
-        cons = None; per_model = {}
+        cons = None; per_model = {}; skipped = []
         for m in models:
             T, vocab, present = TM[m]
             if present.sum() == 0:
                 continue
+            # A family enters the MIN-consensus only if it actually captioned enough of THIS element's positives.
+            # (2026-09-10: with the targeted caption store — one family over 70,655 frames — the other three families
+            #  had ~9 captioned positives per element, contributed z ≈ 0 and the min erased the real signal. Absence
+            #  was never counted as depletion, the `present` mask handles that; the defect was min-over-underpowered.)
+            if min_family_positives:
+                n_cap_pos = int(present[top].sum())
+                if n_cap_pos < int(min_family_positives):
+                    skipped.append((m, n_cap_pos)); continue
             z = fw_block(T, present, ind, priors[m], a0)          # V x (1+n_perm)
             per_model[m] = (z, vocab)
         # consensus on the union vocabulary: min over models present (term absent
         # from a model's vocabulary = not attested there -> that model contributes 0)
+        if not per_model:                      # every family underpowered -> keep the best-covered one, flagged
+            best = max(models, key=lambda mm: int(TM[mm][2][top].sum()))
+            T, vocab, present = TM[best]
+            if present[top].sum() == 0:
+                continue
+            per_model[best] = (fw_block(T, present, ind, priors[best], a0), vocab)
+            skipped = [(m, n) for m, n in skipped if m != best]
         vocab_u = np.unique(np.concatenate([v for _, v in per_model.values()]))
         Z = np.full((len(vocab_u), n_perm + 1, len(per_model)), 0.0, np.float32)
         for k, (m, (z, vocab)) in enumerate(per_model.items()):
@@ -169,6 +184,9 @@ def run(variant, reg, force=False, synthetic_root=None, adir=None, inputs=None,
         lang_rows.append({"element": el.element.iloc[a], "atom": int(el.atom.iloc[a]),
                           "n_positives": int(len(top)), "n_negatives": int(len(neg)),
                           "n_fallback_negatives": int(nfb), "n_models": len(per_model),
+                          "models_used": "+".join(per_model.keys()),
+                          "models_underpowered": "+".join(f"{m}:{n}" for m, n in skipped),
+                          "single_family": bool(len(per_model) == 1),
                           "max_consensus_z": obs_max, "null_max_mean": float(null_max.mean()),
                           "null_max_q99": float(np.quantile(null_max, 0.99)),
                           "top_term": str(vocab_u[int(np.nanargmax(cons[:, 0]))])})

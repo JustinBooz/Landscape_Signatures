@@ -826,7 +826,7 @@ def step_terms(variant, reg, out, force=False, n_perm=None, limit=None, max_atom
                    "n_caption_eligible_before": int((np.diff(codes.indptr) >= int(L["min_positives"])).sum())}, f, indent=1)
     log(STEP, f"terms scope: {len(chosen):,} member atoms of {len(rank):,} (cap {max_atoms:,})")
     return EA05.run(variant, reg, force=force, adir=out, inputs=(codes_m, uids, cache, strata_cols), n_perm=n_perm,
-                    limit=limit, battery_mode=True)
+                    limit=limit, battery_mode=True, min_family_positives=int(L["min_positives"]))
 
 
 # ----------------------------------------------------------------------------
