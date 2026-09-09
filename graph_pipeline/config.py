@@ -794,6 +794,11 @@ def all_variant_output_dirs():
             "7b_v2": os.path.join(BASE_DIR, f"outputs_v2_7b{_sfx}"),
             "aim_v2": os.path.join(BASE_DIR, f"outputs_v2_aim{_sfx}"),
             "vjepa2_v2": os.path.join(BASE_DIR, f"outputs_v2_vjepa2{_sfx}"),
+            # fourth backbone (2026-09-09, geometry battery): s07l/s07m/s07n resolve
+            # variant dirs through this map. Cross-backbone iterators (s07e/s07h)
+            # therefore see a fourth dir once it exists — it carries the substrate,
+            # kNN, HDBSCAN and (after p3) the reference Leiden labels.
+            "vitl_v2": os.path.join(BASE_DIR, f"outputs_v2_vitl{_sfx}"),
         }
     else:
         candidates = {

@@ -880,8 +880,26 @@ def cmd_crosscheck(a):
         return np.load(pp, mmap_mode="r")
 
     v = [p256("fit8_aligned"), p256("fit8_7b")]
-    K7, _, rep7 = discover_nested(v, _blocks_rows(fr, "block5km", 64), 64, ranks=tuple(a.ranks),
+    rows = _blocks_rows(fr, "block5km", 64)
+    ranks = tuple(r for r in a.ranks if r <= a.max_rank)
+    # Documented approximation for this REPORTED-ONLY arm (2026-09-09, after seven oomd kills): the certified
+    # `discover()` holds ~4 full-size copies of each view (fit/holdout split, both block halves, the whitened
+    # Zs and one deflated copy per component), which on 12.8M rows peaks 45-65 GB — unrunnable beside the other
+    # lanes on this box. The arm therefore runs on a seeded fraction of the 5 km BLOCKS (whole blocks, so the
+    # block null and the half-split stay valid) and with the whitening rank capped. Both are recorded in the
+    # report; the registered full-data instrument is unchanged for every other lattice/variant.
+    if a.blocks_frac < 1.0:
+        bl = np.asarray(rows)
+        uniq = np.unique(bl)
+        keep = np.random.default_rng(SEED).choice(uniq, size=max(1, int(round(len(uniq) * a.blocks_frac))), replace=False)
+        m = np.isin(bl, keep)
+        v = [np.ascontiguousarray(x[m]) for x in v]
+        rows = bl[m]
+        log(f"crosscheck: {a.blocks_frac:.2f} of the 5 km blocks -> {len(keep):,} blocks, {m.sum():,} of {len(bl):,} rows")
+    K7, _, rep7 = discover_nested(v, rows, 64, ranks=ranks,
                                   n_perm=a.n_perm, max_k=a.max_k, seed=SEED, progress=True)
+    rep7["approximation"] = {"blocks_frac": a.blocks_frac, "n_rows": int(len(rows)), "ranks": list(ranks),
+                             "max_rank": a.max_rank, "reason": "reported-only arm; the full-data run was oomd-killed 7x (45-65 GB peak)"}
     rep7["views"] = "both views as their top-256 PCA projections (ViT-L aligned 1024-d, 7B native 4096-d) — rank-equivalent for ranks <= 256"
     os.makedirs(os.path.join(OUT, "lattice8"), exist_ok=True)
     json.dump(rep7, open(os.path.join(OUT, "lattice8", "crosscheck_7b_report.json"), "w"), indent=1, default=float)
@@ -1110,6 +1128,7 @@ def main():
     p.add_argument("--n-perm", type=int, default=100)
     p.add_argument("--max-k", type=int, default=64)
     p.add_argument("--ranks", type=int, nargs="+", default=[64, 128, 256])
+    p.add_argument("--blocks-frac", type=float, default=1.0); p.add_argument("--max-rank", type=int, default=256)
     p = sub.add_parser("score"); p.add_argument("--max-stems", type=int, default=0)
     p.add_argument("--lattices", default="4,8", help="which score memmaps to (re)write, e.g. 8")
     p.add_argument("--dtype", choices=["fp16", "int8"], default="fp16", help="int8 = per-region max-abs scale (fp16 sidecar)")
