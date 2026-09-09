@@ -34,7 +34,9 @@ say(){ echo "[targeted $(date '+%m-%d %H:%M:%S')] $*" | tee -a "$LOG"; }
 WEBHOOK_URL=$(/usr/bin/grep -E '^WEBHOOK_URL=' "$REPO/.env" 2>/dev/null | head -1 | cut -d= -f2- | tr -d '"' | tr -d "'")
 post(){ [ -n "${WEBHOOK_URL:-}" ] || return 0; local p; p=$(python3 -c 'import json,sys;print(json.dumps({"text":sys.argv[1]}))' "$1"); curl -s -m 12 -X POST -H 'Content-type: application/json' -d "$p" "$WEBHOOK_URL" >/dev/null 2>&1; return 0; }
 die(){ say "FATAL: $1"; post ":x: targeted-captions ABORTED: $1"; exit 1; }
-[ -f "$CAPTION_STORE/TARGETED_CAPTIONS_DONE.marker" ] && { say "already DONE"; exit 0; }
+# the DONE marker means "every requested family is in the cache": a run asking for a family without a DONE.json proceeds
+ALL_IN=1; for m in $MODELS; do [ -s "$CAPTION_STORE/captions/arm-empty_$m.DONE.json" ] || ALL_IN=0; done
+[ -f "$CAPTION_STORE/TARGETED_CAPTIONS_DONE.marker" ] && [ "$ALL_IN" = 1 ] && { say "already DONE for MODELS='$MODELS'"; exit 0; }
 say "=== targeted caption pass (PID $$) store=$CAPTION_STORE TOP=$TOP MODELS='$MODELS' ==="
 
 # card picker: index of a card with >= NEED MiB free and no compute app of its own
@@ -95,7 +97,11 @@ for m in $MODELS; do
   say "[3] $m complete: $(cat "$CAPTION_STORE/captions/arm-empty_$m.DONE.json")"
   post ":speech_balloon: targeted captions: $m lane complete"
 done
-# ---- [4] terms cache ----
+# ---- [4] terms cache (rebuilt whenever a family landed after the cache was written) ----
+if [ -s "$CAPTION_STORE/caption_terms_cache.parquet" ] && [ -n "$(find "$CAPTION_STORE/captions" -name 'arm-empty_*.DONE.json' -newer "$CAPTION_STORE/caption_terms_cache.parquet" 2>/dev/null)" ]; then
+  say "[4] a family landed after the cache — rebuilding the terms cache (and clearing the DONE marker)"
+  rm -f "$CAPTION_STORE/caption_terms_cache.parquet" "$CAPTION_STORE/caption_terms_cache.provenance.json" "$CAPTION_STORE/TARGETED_CAPTIONS_DONE.marker"
+fi
 if [ -s "$CAPTION_STORE/caption_terms_cache.parquet" ]; then say "[4] terms cache present — skip"; else
   ( cd graph_pipeline && env CUDA_VISIBLE_DEVICES= nice -n 10 "$PY" legc_corpus_extract.py ) >> "$LOG" 2>&1 || die "terms cache"
 fi

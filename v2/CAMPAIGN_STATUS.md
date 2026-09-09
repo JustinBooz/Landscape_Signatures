@@ -27,6 +27,9 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-09 19:05 RULING: gemma4 (the reference family) queued for the targeted caption pass on the 5090** — `targeted-gemma4-waiter`
+  launches the lane once `VITL_GEOMETRY_BATTERY_DONE` exists and the screener is inactive (≈ midnight); ~39 h exclusive on GPU 0 →
+  ≈ 09-11 afternoon; the store's term cache is rebuilt on landing and the terms union re-runs. Patch lane's e40 re-score must use GPU 1.
 - **2026-09-09 13:45 ViT-L arm: a THIRD run is queued behind the user's "Extend to 40 epochs" ruling (patch lane, Amendment 4, ETA
   tomorrow morning).** No new code needed — `_run_s39_vitl_e20.sh` takes `S39_CONFIG`, so the e40 run is one launch that wipes the e20
   outputs (units step now precedes fields, so the wipe is safe) and re-runs pool → fields → chain → terms → consensus → naming.

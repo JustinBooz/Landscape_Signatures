@@ -129,6 +129,11 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
   test** beside the 1 km cells and the torus null (an amendment to `v2/regional_features_design_note.md`, Euler session); held-out
   blocks stay at 5 km (tighter blocks would leak). Owners: sweep = patch session (s36); kernel reading = Euler session (s39).
 
+- **2026-09-09 ~19:00** — Targeted caption pass, second family: **"Queue Gemma on the 5090, that's the reference model"** (user).
+  gemma4 (12B) lane over the same 70,655 frames, exclusive 5090 (~39 h at the August rate), sequenced after the ViT-L geometry
+  battery's Leiden stage and the screener's end (waiter unit); the targeted term cache is rebuilt when it lands and the s39 terms union
+  re-runs (Euler session). qwen35 remains "if wanted".
+
 ## 6. Clustering
 
 - **2026-07-15** — All provider-locking gates (G1–G5, G7) are scored on the **M1 milestone corpus** (corrected core + re-extracted seq, no bing, no expansion) against the spatially-matched null (o2b); post-expansion compositions are reported, never gated (agent decision, D1/D2) — D15 D1, D2; PA #1.
