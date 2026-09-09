@@ -249,6 +249,10 @@ def run_battery(k_draws=100, seed=20260907):
         cols.append(0.08 * g[gx, gy] + rng.normal(0, 0.15, n)); kinds.append("null"); truth.append((None, None, None))
     for _ in range(5):                                             # global atoms: flat + noise
         cols.append(0.5 + rng.normal(0, 0.15, n)); kinds.append("global"); truth.append((None, None, None))
+    for _ in range(20):                                            # SPIKY nulls: heavy-tailed single-cell values, NO spatial clustering
+        f = rng.normal(0, 0.15, n)                                 # (the real atom fields look like this — the 2026-09-09 finding)
+        spikes = rng.choice(n, 40, replace=False); f[spikes] += rng.lognormal(1.5, 0.6, 40)
+        cols.append(f); kinds.append("spiky_null"); truth.append((None, None, None))
     F = np.stack(cols, 1).astype(np.float32); kinds = np.array(kinds)
     out = os.path.join(BATTERY_ROOT, "multiscale_battery"); os.makedirs(out, exist_ok=True)
     prof, summ = run_reading(F, gx, gy, np.arange(n), np.arange(F.shape[1]), out, k_draws=k_draws, seed=seed, step="s39f-battery")
@@ -263,14 +267,24 @@ def run_battery(k_draws=100, seed=20260907):
         r = prof[(prof.atom == a) & (prof.scale_km == s)].iloc[0]
         dist_ok.append(np.hypot(r.peak_gx - cx, r.peak_gy - cy) <= 2 * s)
         sig_own.append(bool(r.q_peak <= 0.01))
-    nl = np.flatnonzero(kinds == "null"); gl = np.flatnonzero(kinds == "global")
+    nl = np.flatnonzero(kinds == "null"); gl = np.flatnonzero(kinds == "global"); sp = np.flatnonzero(kinds == "spiky_null")
     null_ok = np.mean([prof[(prof.atom == a) & (prof.scale_km == 5)].q_peak.iloc[0] > 0.01 for a in nl])
     glob_ok = np.mean([(prof[prof.atom == a].q_peak > 0.01).all() for a in gl])
+    # concentration arms (the statistic reported as primary on real data, 2026-09-09): planted blobs must be
+    # concentration-significant at their own scale; smooth nulls, spiky nulls and global atoms must not be.
+    sig_conc = [bool(prof[(prof.atom == a) & (prof.scale_km == truth[a][0])].q_conc.iloc[0] <= 0.01) for a in pl]
+    conc_null = np.mean([(prof[prof.atom == a].q_conc > 0.01).all() for a in nl])
+    conc_spiky = np.mean([(prof[prof.atom == a].q_conc > 0.01).all() for a in sp])
+    conc_glob = np.mean([(prof[prof.atom == a].q_conc > 0.01).all() for a in gl])
     arms = {"characteristic_scale": {"frac": float(ok_scale), "pass": bool(ok_scale >= 0.8)},
             "peak_location": {"frac": float(np.mean(dist_ok)), "pass": bool(np.mean(dist_ok) >= 0.9)},
             "null_not_significant_5km": {"frac": float(null_ok), "pass": bool(null_ok >= 0.95)},
             "global_never_significant": {"frac": float(glob_ok), "pass": bool(glob_ok >= 0.99)},
-            "planted_significant_own_scale": {"frac": float(np.mean(sig_own)), "pass": bool(np.mean(sig_own) >= 0.9)}}
+            "planted_significant_own_scale": {"frac": float(np.mean(sig_own)), "pass": bool(np.mean(sig_own) >= 0.9)},
+            "conc_planted_significant": {"frac": float(np.mean(sig_conc)), "pass": bool(np.mean(sig_conc) >= 0.9)},
+            "conc_smooth_null_not_significant": {"frac": float(conc_null), "pass": bool(conc_null >= 0.95)},
+            "conc_spiky_null_not_significant": {"frac": float(conc_spiky), "pass": bool(conc_spiky >= 0.95)},
+            "conc_global_not_significant": {"frac": float(conc_glob), "pass": bool(conc_glob >= 0.95)}}
     verdict = "PASS" if all(v["pass"] for v in arms.values()) else "FAIL"
     with open(MARKER, "w") as f:
         json.dump({"verdict": verdict, "code_sha1": code_sha1(), "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

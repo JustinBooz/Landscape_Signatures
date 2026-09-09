@@ -160,6 +160,13 @@ Inputs: the certified 7B dictionary's full-corpus codes (`interrogation/sae_nati
 - **Terms (channel A, scoped):** 12,514 atoms have a positive member (31,634 are caption-eligible); the 8,000 with the largest z were tested, 7,598 eligible, **2,017 term-associated**; of the 1,387 shared-enriched zone atoms 556 are term-associated, of the 4 zone-specific 2. Channel B (DINO.txt region terms) is voided for this dictionary and returns with the amended registration 3 on the refit codes.
 - Provisional dependencies: atom identities (refit + re-score) and channel-B scores (hygiene amendment); the `_e20` re-run wipes this directory (`scripts/one_off/_run_s39_vitl_e20.sh`).
 
+## 3f. Full-vocabulary term sheets and whole-vocabulary agreement (user 2026-09-08 "more than top-20"; `graph_pipeline/outputs_v2_7b/env_axes/term_sheets/`)
+
+- Channels A and B now persist their score for every one of the 11,571 terms per pole (`channel_a_full.npz` caption z / FWER p; `channel_b/channel_b_full.npz` region-token contrast); channel C already carried all terms (`term_coordinates.parquet`). Sheets: `<frame>_terms.md` (top-20 per channel with statistics, ⚑ capture-class terms, words shared by all channels) and `<frame>_full.parquet` (one row per term × pole with A_z, A_p, B_contrast, C_corr, is_capture) for masking and concept triangulation.
+- **Whole-vocabulary agreement, F3 (Spearman over all terms per pole between the caption channel and the region-token channel, 2026-09-09 03:05): median ρ = 0.26 (q25 0.15, q75 0.32) over 70 poles; by containment bar 0.95 → 0.33, 0.90 → 0.28, 0.85–0.75 → 0.18–0.20, 0.55 → 0.16.** Two independent language routes over the entire vocabulary agree positively on every axis and more so on the stable ones — the same gradient the top-k statistics showed, now without a cutoff.
+- F17b (2026-09-09 02:22–02:40): the channel-B frame × term profile cache was built under the pre-re-sort vocabulary order and reused once after the 09-06 re-sort; the affected F3 run was voided, the cache keyed by `vocab_sha1` and rebuilt, the run repeated (agreement back to 18/70). Earlier channel-B results predate the re-sort and stand.
+- FDt (adds A–C and B–C) and FD follow (running).
+
 ## 4. Language
 
 - **Caption corpus (Ø elicitation, no instruction): 167,913 captions = 3 families × 55,971 identity-screened frames** (gemma4 / qwen35 / molmo2; final identity gate median cos 0.9992); 26B is the weighted 4th family (re-roll closed at 0.254 %, 7 cells quarantined) (CS 2026-08-15, "Language" bullet). Ablation finding: Molmo2 falsely refuses under ANY instruction (0.0 % unreadable at Ø vs 25.7/65.1/70.4 % instructed; 803/803 refused frames captioned richly by the same model at Ø) — registered per-cell quarantine (CS 2026-08-10).

@@ -1,0 +1,23 @@
+{
+ "tile": [
+  2719,
+  1081
+ ],
+ "h_cam": {
+  "google": 2.5,
+  "apple": 2.5,
+  "mapillary_pano": 2.0,
+  "mapillary_pano_ch": 2.0,
+  "mapillary_expansion": 1.6,
+  "mapillary_sequence": 1.6,
+  "flickr": 1.6,
+  "commons": 1.6
+ },
+ "manifest": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_7b/manifest.parquet",
+ "census": "/media/jubooz/DISK_1/landscape_signatures_v2_offload/graph_pipeline_outputs/mapillary_offroad_census/census_images.parquet",
+ "n_frames": 5776,
+ "n_scenes": 2759,
+ "heading_frames_frac": 0.5296052631578947,
+ "heading_scenes_frac": 0.7542587894164552,
+ "built": "2026-09-03 15:04:02"
+}

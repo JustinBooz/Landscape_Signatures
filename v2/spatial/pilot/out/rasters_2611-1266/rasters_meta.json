@@ -1,0 +1,31 @@
+{
+ "alti05": {
+  "x0": 2610000,
+  "y_top": 1268000,
+  "res": 0.5,
+  "n": 6000,
+  "tiles_used": 9,
+  "tiles_found": 9,
+  "nan_frac": 0.0
+ },
+ "dsm05": {
+  "x0": 2608000,
+  "y_top": 1270000,
+  "res": 0.5,
+  "n": 14000,
+  "tiles_used": 49,
+  "tiles_found": 49,
+  "nan_frac": 0.0
+ },
+ "alti2": {
+  "x0": 2594000,
+  "y_top": 1284000,
+  "res": 2.0,
+  "n": 17500,
+  "tiles_used": 589,
+  "tiles_found": 589,
+  "nan_frac": 0.5191836734693878
+ },
+ "glo30": null,
+ "built": "2026-09-03 15:01:44"
+}

@@ -158,7 +158,19 @@ Nadaraya–Watson field (the raw field's zeros at unobserved cells dominate the 
 σ/2 (min 1 cell) and carry their occupancy holes with them, so a blob of width σ is split through its core under the null and the
 draws keep the observed lattice's hole structure.
 
-**Battery (marker-gated) — PASS 2026-09-07 11:07 (5/5 arms: characteristic scale 0.80, peak location 1.00, nulls not significant
+**Null INADEQUACY found on real data (2026-09-09 07:45) — the significance layer of this amendment is VOID; the descriptive layer stands.**
+Two facts, both from the battery extended with the failure modes the real fields showed: (a) **peak z has no power** under a
+value-preserving permutation — the maximum of a smoothed field is set by the marginal tail of the cell values, which the permutation
+keeps, so the null reproduces the observed statistic (real data: p median 0.42 / 0.45 / 0.57 at σ = 1 / 2 / 5 km; 0, 1 and 2 atoms of
+13,564 significant); (b) **concentration over-rejects on smooth fields** — a σ/2 block permutation destroys the autocorrelation that a
+smooth field legitimately has, so 22.5 % of smooth autocorrelated null atoms are flagged (battery arm 0.775 against the 0.95 bar) and
+only 78 % of planted blobs are caught. The marker is therefore **FAIL / withdrawn** and the run step refuses; the p/q columns are
+deleted from `atom_scale_profile.parquet` (no stale results). The fix, registered for the next attempt: a null that preserves the
+field's own smoothness — Moran spectral randomisation (Wagner & Dray 2015, brief D §2) or variogram-matched Gaussian surrogates —
+with the statistic taken as concentration RELATIVE to a matched-smoothness reference. Until then the multi-scale reading is
+characterization only: characteristic scale, peak z, concentration, hot area and peak location as effect sizes with percentiles.
+
+**Battery (marker-gated) — the peak-recovery arms PASS 2026-09-07 11:07 (5/5: characteristic scale 0.80, peak location 1.00, nulls not significant
 at 5 km 1.00, global atoms never significant 1.00, planted blobs significant at their own scale 1.00).** Synthetic lattice with
 planted Gaussian blobs of σ_true ∈ {1, 2, 5} km at known centres, low-amplitude
 smooth null fields (the existing generator's nulls) and a global atom: (1) characteristic scale = σ_true for ≥ 80 % of planted
