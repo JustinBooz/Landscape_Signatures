@@ -27,6 +27,13 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-10 00:40 TERMS UNION (Euler session) ENDED rc 0 — RESULT NOT USABLE YET:** the 414 zone-specific atoms are now tested at
+  ~291 positives each (power fixed) but only 21 are term-associated and the unnamed ones sit at consensus z 0.66 vs a null bar of
+  0.82 with `n_models = 4`. Diagnosis (pipeline session): the targeted frames carry molmo2 captions only, and the language step
+  builds every family's presence matrix over ALL frames — for gemma4 / gemma4_26b / qwen35 the new positives read as zero presence for
+  every term (absence ≠ depletion), so three strongly negative per-family z's swamp the one real one in the Stouffer consensus.
+  Fix (theirs): per-family contrasts restricted to frames that family captioned; consensus over families present with ≥ min
+  positives; then re-run. The zone profiles (s43) already mask per family and are unaffected.
 - **2026-09-09 20:31 7B term union DONE (rc 0) — NEGATIVE result on naming, recorded (RESULTS §3f).** On the enlarged caption set
   (106,480 frames) 5,262 member atoms were eligible and 1,598 term-associated; but of the 414 zone-specific atoms only **54 are
   term-associated and 14 carry a printable term** (13 before the pass), and those read generically (*mountain*, *mountain · snow*,
