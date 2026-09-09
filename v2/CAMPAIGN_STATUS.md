@@ -27,6 +27,13 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-09 13:40 TARGETED CAPTION PASS landed (pipeline lane, 13:34) and the 7B term union is RUNNING (`s39-terms-union`, ≈ 5 h).**
+  69,965 molmo2 captions over the 70,655 selected frames (690 frames had no tar member, recorded missing). Coverage of the 414
+  zone-specific atoms, the point of the pass: captioned frames per atom **median 4 → 194**, atoms clearing the 30-frame floor
+  **40 → 377 (91 %)**, every atom gained frames (median +180, cap 300 by the capture-sequence rule). Scope now covers all 6,634 member
+  atoms; 5,262 of them are caption-eligible. Caveat carried in the outputs, not just the log: the new frames are ONE family (molmo2,
+  per the ruling), so the annex marks any atom whose captioned frames are > 50 % targeted as `channel_A_single_family` — those term
+  associations have no cross-model consensus behind them (564ccaa).
 - **2026-09-09 13:34 TARGETED CAPTION PASS DONE:** molmo2 over the 70,655 selected frames — 69,965 captions (690 frames' tar members
   absent, recorded as missing), 14.7 h on the 4090 at 1.3 frames/s; term cache extracted (certified A5 extractor); store
   `v2_data/caption_campaign/targeted/regional_atoms/` + `TARGETED_CAPTIONS_DONE.marker`. Handed to the Euler session for the s39
