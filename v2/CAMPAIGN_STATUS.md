@@ -27,6 +27,14 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-10 00:20 CORRECTION — last night's naming result was MY artefact, withdrawn and re-running.** The pipeline lane flagged the
+  numbers as unreadable; reading ea05 confirmed the mechanism (their first diagnosis, "absence read as depletion", is wrong — the
+  `present` mask already excludes uncaptioned frames): the consensus is the MIN z over families, and a family counted as present on any
+  captioned positive, so the three families that never captioned the targeted frames entered the min at z ≈ 0 on ~9 positives and erased
+  molmo2's signal. **The claim "the ceiling is the caption vocabulary, not the sample" is withdrawn** (RESULTS §3f). Fix committed
+  (372675b): a family joins the consensus only with ≥ 30 captioned positives for that element; single-family elements are reported as
+  such, never dropped; `models_used` / `models_underpowered` / `single_family` recorded per element; ea05's default is unchanged for
+  other lanes. Battery re-passed 8/8, union re-running (≈ 6 h).
 - **2026-09-10 00:40 TERMS UNION (Euler session) ENDED rc 0 — RESULT NOT USABLE YET:** the 414 zone-specific atoms are now tested at
   ~291 positives each (power fixed) but only 21 are term-associated and the unnamed ones sit at consensus z 0.66 vs a null bar of
   0.82 with `n_models = 4`. Diagnosis (pipeline session, corrected 00:55 after reading ea05): the step already excludes uncaptioned
