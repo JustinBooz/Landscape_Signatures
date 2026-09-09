@@ -29,11 +29,12 @@ s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` 
 Dated state, one line each:
 - **2026-09-10 00:40 TERMS UNION (Euler session) ENDED rc 0 — RESULT NOT USABLE YET:** the 414 zone-specific atoms are now tested at
   ~291 positives each (power fixed) but only 21 are term-associated and the unnamed ones sit at consensus z 0.66 vs a null bar of
-  0.82 with `n_models = 4`. Diagnosis (pipeline session): the targeted frames carry molmo2 captions only, and the language step
-  builds every family's presence matrix over ALL frames — for gemma4 / gemma4_26b / qwen35 the new positives read as zero presence for
-  every term (absence ≠ depletion), so three strongly negative per-family z's swamp the one real one in the Stouffer consensus.
-  Fix (theirs): per-family contrasts restricted to frames that family captioned; consensus over families present with ≥ min
-  positives; then re-run. The zone profiles (s43) already mask per family and are unaffected.
+  0.82 with `n_models = 4`. Diagnosis (pipeline session, corrected 00:55 after reading ea05): the step already excludes uncaptioned
+  frames from a family's counts, but its consensus is the **MIN z over the models present**, and a model counts as present with any
+  captioned positive — the targeted positives are molmo2-only except the ~9 main-campaign frames among them, so gemma4 / 26B / qwen35
+  enter the min with ~9 positives and z ≈ 0, and the min erases molmo2's signal. Fix (theirs): a model is present for an atom only
+  with ≥ min_positives (30) captioned positives; consensus over those; single-model atoms reported as such (T2-like), not dropped;
+  re-run. s43 (zone profiles) uses the weighted Stouffer over captioned frames per family and is unaffected.
 - **2026-09-09 20:31 7B term union DONE (rc 0) — NEGATIVE result on naming, recorded (RESULTS §3f).** On the enlarged caption set
   (106,480 frames) 5,262 member atoms were eligible and 1,598 term-associated; but of the 414 zone-specific atoms only **54 are
   term-associated and 14 carry a printable term** (13 before the pass), and those read generically (*mountain*, *mountain · snow*,
