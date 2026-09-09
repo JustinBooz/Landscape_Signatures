@@ -151,6 +151,7 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
 - **2026-09-05 12:00** — Region-SAE codes (~272 GB, s36) are written to **DISK_1** (NTFS via FUSE) (user: "Just use disk 1"); scores stay on DISK_2.
 
 
+- **2026-09-09 16:05** — Region-SAE fit budget, after the 2/5/10/20-epoch seed-agreement curve came out monotone and still rising (reproducible atoms 80 → 216 → 371 → 647; held-out FVU 0.159 → 0.130): **"Extend to 40 epochs"** (user). Registered as Amendment 4 of `v2/region_sae_prereg.md`: 3 seeds × 40 epochs and the whole chain re-run on the new seed-0 fit (corpus codes, panel, link, consensus atoms, reg. 3). Cost quoted before the ruling and accepted: ≈ 11 GPU h of fits + ≈ 6 h re-score + ≈ 6 h link + ≈ 2 h reg. 3 (≈ 25 GPU h), and it supersedes every e20 artefact. The §5 dictionary sweep (m ∈ {4096, 8192} × k ∈ {32, 64}) remains NOT triggered — the curve attributes the weak seed agreement to the fit budget, not the dictionary.
 - **2026-09-06 ~17:40** — ViT-L region SAE (2-epoch fits; 74 of 32,768 atoms seed-stable): **"Refit 20 epochs and re-score"** (user, to the Euler session's multiple-choice question; patch lane executes). The ViT-L regional test (s39) re-runs on the new codes; current ViT-L results stay PROVISIONAL.
 - **2026-09-06 ~17:40** — Channel B region-term scoring hygiene (design note S2: SpLiCE-style centering + the Amendment-3 hub-corrected null): **"Approve the hygiene re-run"** (user); s37 re-runs after the current pass; naming tables switch to the corrected scores.
 
