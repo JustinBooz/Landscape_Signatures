@@ -54,9 +54,12 @@ def fw_vec(ya, n_a, yb, n_b, a0_mass=A0):
     ya = np.asarray(ya, np.float64); yb = np.asarray(yb, np.float64)
     total = ya.sum() + yb.sum()
     a0 = a0_mass * (ya + yb) / max(total, 1.0)
-    la = np.log((ya + a0) / (n_a - ya + a0)); lb = np.log((yb + a0) / (n_b - yb + a0))
-    var = 1.0 / (ya + a0) + 1.0 / (n_a - ya + a0) + 1.0 / (yb + a0) + 1.0 / (n_b - yb + a0)
-    return (la - lb) / np.sqrt(var)
+    present = (ya + yb) > 0            # the certified function only scores terms present in either group
+    with np.errstate(divide="ignore", invalid="ignore"):
+        la = np.log((ya + a0) / (n_a - ya + a0)); lb = np.log((yb + a0) / (n_b - yb + a0))
+        var = 1.0 / (ya + a0) + 1.0 / (n_a - ya + a0) + 1.0 / (yb + a0) + 1.0 / (n_b - yb + a0)
+        z = (la - lb) / np.sqrt(var)
+    return np.where(present, z, 0.0)
 
 
 def stouffer_vec(Z, weights):
