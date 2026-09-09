@@ -63,6 +63,11 @@ Each item: what · why it matters · trigger/prerequisite · source. Ordering fo
   registration; S6 (shared-dictionary / matching-pursuit SAEs, diffusion neighbourhoods) stays here until S0–S3 report.
 
 ## 6. Clustering / statistics follow-ons
+- **Smoothness-preserving null for the multi-scale reading (2026-09-09; blocks the significance layer of design-note Amendment 1)** —
+  the block permutation fails both ways: peak z has no power (the marginal tail is preserved), concentration gives 22.5 % false
+  positives (a smooth field's own autocorrelation is destroyed). Needed: Moran spectral randomisation (Wagner & Dray 2015) or
+  variogram-matched Gaussian surrogates, with concentration measured relative to a matched-smoothness reference; the battery's four
+  concentration arms (planted, smooth null, spiky null, global) must pass before the significance columns return.
 
 - **Image-level known-answer control (Controls C→A→B)** — certifies the TRANSDUCTION (images→embeddings→verdict), not just vectors: C = in-corpus tunnel/gallery island check via TLM3D `kunstbaute` (hours); A = ~100k stratified Swiss + 6 alien classes ≈148k through the battery harness, all four instruments must flip; B = provider-matched alien-fraction dose-response → image-level MDE. Open decision first: 100k base composition (dedup-by-coords, one frame per location). Best run on the v2 extraction; nothing exists as a runnable module. Source: `graph_pipeline/image_level_control_spec.md`; `future_work.md` §2b; memory `project_image_level_control`.
 - **Calibrate the two inactive s14 gates** (`spatial_coherence_min`, `geodata_purity_min`) from s13 null percentiles so the terminal s14 actually constrains candidates. Source: `DEFERRED_BACKLOG.md` B3; `config/candidate_signature_criteria.yaml`.

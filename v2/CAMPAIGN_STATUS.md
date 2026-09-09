@@ -27,6 +27,11 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-09 07:50 s39 multi-scale reading — DESCRIPTIVE result delivered, SIGNIFICANCE VOID, instrument gated off (RESULTS §3f).**
+  Characteristic scale 1 km for 9,130 of 13,564 atoms, 2 km for 3,023, 5 km for 1,411 — censored at the cell size, matching Moran's I
+  0.09 and the single-drive badge. The null failed both ways (peak z no power, p median 0.42–0.57; concentration 22.5 % false positives
+  on smooth fields in the extended battery), so the marker is withdrawn, the p/q columns deleted and the fix registered (Moran spectral
+  randomisation / variogram-matched surrogates). Also fixed: an earlier edit of mine had duplicated the 7B tail bullets in RESULTS §3f.
 - **2026-09-09 03:30 s39 ViT-L arm on the REFIT codes — membership/classify/motifs/consensus DONE (RESULTS §3f).** 19,083 members over
   14,097 atoms; joint zones 7 zone-specific vs 414 for the 7B scene atoms — the refit CONFIRMS that elements recur and scenes carry the
   region. Motifs 9,314 pairs / 1,028 class-specific / 39 sets. **Consensus reading (Amendment 2): structure concentrates in the
