@@ -27,6 +27,12 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-09 03:30 s39 ViT-L arm on the REFIT codes — membership/classify/motifs/consensus DONE (RESULTS §3f).** 19,083 members over
+  14,097 atoms; joint zones 7 zone-specific vs 414 for the 7B scene atoms — the refit CONFIRMS that elements recur and scenes carry the
+  region. Motifs 9,314 pairs / 1,028 class-specific / 39 sets. **Consensus reading (Amendment 2): structure concentrates in the
+  reproducible atoms — structured atom × layer per atom 0.094 (all) → 0.150 (mutual-best) → 0.160 (seed-stable);** biogeoregion
+  specificity rises 1.5 % → 5.2 %. Terms running (≈ 6 h), then the channel-B join + annex refresh (with the ViT-L zone-partner Jaccard
+  as the family-robustness column). The 7B multi-scale reading (`s39f-multiscale`, gate 16 G) launched in parallel.
 - **2026-09-09 00:15 s39 — consensus-atom reading BUILT and registered (design note Amendment 2, DECISIONS §5; `s39g_consensus_reading.py`,
   code path exercised on the synthetic outputs).** The patch lane's consensus pass finished rc=0 at 00:11: `consensus_mutual_best`
   1,586 atoms, `consensus_transitive` 1,184, `seed_stable` 717 (a strict subset; matched-pair r median 0.82). Both readings — all atoms
