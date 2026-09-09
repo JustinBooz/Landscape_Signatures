@@ -31,7 +31,7 @@ Dated state, one line each:
   Characteristic scale 1 km for 9,130 of 13,564 atoms, 2 km for 3,023, 5 km for 1,411 — censored at the cell size, matching Moran's I
   0.09 and the single-drive badge. The null failed both ways (peak z no power, p median 0.42–0.57; concentration 22.5 % false positives
   on smooth fields in the extended battery), so the marker is withdrawn, the p/q columns deleted and the fix registered (Moran spectral
-  randomisation / variogram-matched surrogates). Also fixed: an earlier edit of mine had duplicated the 7B tail bullets in RESULTS §3f.
+  randomisation / variogram-matched surrogates). Also repaired in RESULTS §3f: an earlier edit of mine had duplicated the 7B tail bullets AND left the superseded 2-epoch ViT-L block in place — both deleted (no-stale-results rule); §3f now carries one 7B reading, the multi-scale bullet and one ViT-L (refit) reading.
 - **2026-09-09 03:30 s39 ViT-L arm on the REFIT codes — membership/classify/motifs/consensus DONE (RESULTS §3f).** 19,083 members over
   14,097 atoms; joint zones 7 zone-specific vs 414 for the 7B scene atoms — the refit CONFIRMS that elements recur and scenes carry the
   region. Motifs 9,314 pairs / 1,028 class-specific / 39 sets. **Consensus reading (Amendment 2): structure concentrates in the
