@@ -27,6 +27,12 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-09 20:31 7B term union DONE (rc 0) — NEGATIVE result on naming, recorded (RESULTS §3f).** On the enlarged caption set
+  (106,480 frames) 5,262 member atoms were eligible and 1,598 term-associated; but of the 414 zone-specific atoms only **54 are
+  term-associated and 14 carry a printable term** (13 before the pass), and those read generically (*mountain*, *mountain · snow*,
+  *road · lane · car · vehicle · tree*). The pass removed the support excuse — coverage went from 40 to 377 atoms above the floor — so
+  the ceiling is the caption vocabulary at this granularity, not the sample. DINO.txt still gives all 414 a specific reading; the annex
+  carries both, plus the family flag. gemma4 (≈ 09-11) tests the single-family part of the ceiling.
 - **2026-09-09 20:00 annex carries the ZONE CONCEPT line (pipeline lane's `zone_concepts/`, RESULTS §4d, user-ruled ~19:50).** Each
   zone section of `regional_atoms_annex.md` now opens with that zone's leading cluster of words verbatim, its above-null share, its
   capture share and how many zones share it — linked, not copied, so it follows the file's 09-11 re-run (e.g. zone 0 / Ticino: **stone**
