@@ -28,7 +28,7 @@ s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` 
 
 Dated state, one line each:
 - **2026-09-09 20:19 ZONE CONCEPT PROFILES DONE (s43, ruling ~19:50 "a cluster of words"):** 53 zones × clusters of words from the
-  union caption set (125,936 frames, 12,441 terms, torus null, A8 consensus) — 190 clusters, 120 zone-specific; woodland-and-lake
+  union caption set (125,936 frames, 12,441 terms, torus null, A8 consensus) — 211 clusters, 122 zone-specific; woodland-and-lake
   (zone 0), ski resort (12), snow peaks (20), rural crops (30), steep hillside (5), highway zones (43, 50) …; convergence with the
   atom route reported per zone. RESULTS §4d; sheets `outputs_v2_7b/zone_concepts/zone_concepts.md`. Handed to the Euler session
   for the annex. Re-runs when gemma4 lands (≈ 09-11).
