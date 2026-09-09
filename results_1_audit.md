@@ -802,3 +802,11 @@ fingerprint; (3) fingerprinted matrices for the current vocabulary are built for
 session) rebuilds theirs (or copies these), recomputes `channel_b_reference.npz`, makes the vocab order deterministic and adds
 the sha check to every reader before the hygiene re-run. **Rule:** a derived matrix keyed by the rows of another table carries
 that table's fingerprint, and readers refuse on a mismatch — the F16 guarantee, applied to vocabularies.
+
+**F17b (2026-09-09 02:40, local-axes session).** A second derivative of the vocabulary row order was found reused across the
+16:41 re-sort: the environment-axes channel-B cache, a 200,000 × 11,571 frame × term profile matrix built 09-04. The F3 channel-B
+re-run of 02:22 read it under the new order (cached-vs-fresh profile correlation 0.18; agreement fell from 18 to 9 of 70 poles) —
+caught by the drop, verified by recomputation, stopped before FDt was touched. The cache is now keyed by `vocab_sha1` and rebuilt,
+batteries re-pinned, the chain relaunched (channel B F3 → full terms FDt → FD). The 09-05/09-06 channel-B results (F3, FD, FDt)
+predate the re-sort and stand; only the 02:22 F3 file is void until the re-run lands. **Rule restated for every consumer: any
+artefact derived from the vocabulary row order — matrices, caches, profiles — carries the vocabulary sha and refuses on mismatch.**
