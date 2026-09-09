@@ -29,6 +29,24 @@ def main():
             if a in assoc:
                 chanA[a] = " · ".join(g.sort_values("z_consensus", ascending=False).term.head(5).astype(str))
     m["channel_A_top5"] = m.atom.map(chanA).fillna("")
+    # share of each atom's firing caption frames that come from the TARGETED store (single family: molmo2) —
+    # a term association resting mostly on those rests on one model, not on the four-family consensus
+    store = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "v2_data", "caption_campaign",
+                         "targeted", "regional_atoms", "frames.parquet")
+    up = os.path.join(OUT, "fields", "caption_uids.npy")
+    if os.path.exists(store) and os.path.exists(up):
+        import numpy as _np
+        from scipy import sparse as _sp
+        uids = _np.load(up, allow_pickle=True).astype(str)
+        tgt = set(pd.read_parquet(store, columns=["image_uid"]).image_uid.astype(str))
+        is_t = _np.array([u in tgt for u in uids])
+        cc = _sp.load_npz(os.path.join(OUT, "fields", "caption_codes.npz")).tocsc()
+        share = {}
+        for a in m.atom.unique():
+            col = cc.getcol(int(a)); n = len(col.indices)
+            share[int(a)] = float(is_t[col.indices].mean()) if n else float("nan")
+        m["targeted_caption_share"] = m.atom.map(share)
+        m["channel_A_single_family"] = m.targeted_caption_share > 0.5
     # DINO.txt reading (s42)
     at = pd.read_parquet(os.path.join(DT, "atom_terms.parquet")); su = pd.read_parquet(os.path.join(DT, "atom_summary.parquet"))
     dt = {a: " · ".join(g.sort_values("rank").term.head(5).astype(str)) for a, g in at.groupby("atom")}
@@ -45,11 +63,13 @@ def main():
     m = m.sort_values(["class_label", "indval_g"], ascending=[True, False])
     cols = ["atom", "class_label", "is_top_indval_zone", "n_cells", "indval_g", "indval_lo", "indval_hi", "A_g", "log2_lift", "z", "q", "badge", "top_seq_share", "n_days",
             "channel_A_top5", "dinotxt_top5", "dinotxt_top_z", "dinotxt_beats_chanA_null", "dinotxt_chanA_spearman"] + \
-           [c for c in ("zone_jaccard_vitl", "zone_jaccard_aim", "zone_jaccard_trio_mean", "zone_stable_badge") if c in m.columns]
+           [c for c in ("zone_jaccard_vitl", "zone_jaccard_aim", "zone_jaccard_trio_mean", "zone_stable_badge",
+                        "targeted_caption_share", "channel_A_single_family") if c in m.columns]
     m[cols].to_parquet(os.path.join(OUT, "zone_specific_atoms_annotated.parquet"), index=False)
     lines = ["# s39 regional atoms — annotation annex for the zone-specific 7B atoms", "",
              "Columns are ANNOTATIONS, never names: capture badge (s39 sequence check), channel A = ea05 consensus caption terms "
-             "(only where term-associated at q ≤ 0.01), DINO.txt = s42 atom pass top-5 by z over the measured vocabulary (rank, not sig). "
+             "(only where term-associated at q ≤ 0.01; marked (molmo2 only) where more than half the atom's captioned frames come "
+             "from the targeted pass, which ran ONE family — those associations have no cross-model consensus behind them), DINO.txt = s42 atom pass top-5 by z over the measured vocabulary (rank, not sig). "
              "Sorted by zone, then IndVal_g.", ""]
     for z, g in m.groupby("class_label", sort=True):
         rb = ""
@@ -60,7 +80,7 @@ def main():
         for r in g.itertuples():
             lines.append(f"- a{int(r.atom)}{'' if r.is_top_indval_zone else ' (secondary zone)'} · IndVal {r.indval_g:.2f} [{r.indval_lo:.2f},{r.indval_hi:.2f}] · A {r.A_g:.2f} · lift {r.log2_lift:.2f} · z {r.z:.1f} · "
                          f"capture {r.badge} ({r.top_seq_share:.2f}, {int(r.n_days) if pd.notna(r.n_days) else '?'} d)"
-                         + (f" · channel A: {r.channel_A_top5}" if r.channel_A_top5 else "")
+                         + (f" · channel A{'(molmo2 only)' if getattr(r, 'channel_A_single_family', False) else ''}: {r.channel_A_top5}" if r.channel_A_top5 else "")
                          + (f" · DINO.txt: {r.dinotxt_top5}" if r.dinotxt_top5 else ""))
         lines.append("")
     open(os.path.join(OUT, "regional_atoms_annex.md"), "w").write("\n".join(lines))
