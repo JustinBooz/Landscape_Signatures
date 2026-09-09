@@ -15,6 +15,6 @@ for E in 5 10; do
     [ $rc -eq 0 ] && break; sleep 120
   done
   [ $rc -eq 0 ] || { say "ABORT: fit e$E never completed"; exit 4; }
-  say "=== seed-cos diag (e$E) ==="; (S36_TAG=e$E OMP_NUM_THREADS=8 $PY scripts/one_off/_s36_seed_cos_diag.py >>"$LOG" 2>&1) && say "diag e$E ok" || say "diag e$E failed"
+  say "=== seed-cos diag (e$E) ==="; (cd .. && S36_TAG=e$E OMP_NUM_THREADS=8 $PY scripts/one_off/_s36_seed_cos_diag.py >>"v2_data/logs/s36_region_sae.log" 2>&1)   # the diag reads repo-root paths && say "diag e$E ok" || say "diag e$E failed"
 done
 say "=== CURVE DONE ==="
