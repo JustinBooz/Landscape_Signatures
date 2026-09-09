@@ -27,6 +27,10 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-09 13:34 TARGETED CAPTION PASS DONE:** molmo2 over the 70,655 selected frames — 69,965 captions (690 frames' tar members
+  absent, recorded as missing), 14.7 h on the 4090 at 1.3 frames/s; term cache extracted (certified A5 extractor); store
+  `v2_data/caption_campaign/targeted/regional_atoms/` + `TARGETED_CAPTIONS_DONE.marker`. Handed to the Euler session for the s39
+  `terms --extra-caption-store` union on the 7B arm and the annex refresh. qwen35 / gemma4 lanes not run (your "if wanted").
 - **2026-09-09 13:30 REGION-SAE SEED CURVE (patch session, RESULTS §8b):** atoms with a ≥ 0.8 seed partner per pair 130 → 336 → 560 →
   930 at 2 / 5 / 10 / 20 epochs (across all three seeds 80 → 216 → 371 → 647), held-out FVU 0.159 → 0.130, dead 0.20 → 0.39 — seed
   agreement was a fit-budget artefact, monotone and **still climbing at 20 epochs**. Per the 09-07 ruling the next lever is the one the
