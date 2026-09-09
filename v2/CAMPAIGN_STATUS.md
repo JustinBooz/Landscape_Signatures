@@ -27,6 +27,10 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-09 ~14:00 RULING (user, via the patch session): region SAE extended to 40 epochs** — `s36-refit-e40` launched (3 seeds ×
+  40 epochs ≈ 11 GPU h on GPU 1, then seed-cos diag = fifth curve point, re-score to EXTERNAL_3 with the e20 codes kept, panel, link,
+  consensus, reg. 3; ETA 09-10 morning; Amendment 4). Everything e20 becomes superseded when the chain lands. GPU plan: patch fits on
+  GPU 1, screener + the battery's Leiden on GPU 0 — no conflict.
 - **2026-09-09 13:40 TARGETED CAPTION PASS landed (pipeline lane, 13:34) and the 7B term union is RUNNING (`s39-terms-union`, ≈ 5 h).**
   69,965 molmo2 captions over the 70,655 selected frames (690 frames had no tar member, recorded missing). Coverage of the 414
   zone-specific atoms, the point of the pass: captioned frames per atom **median 4 → 194**, atoms clearing the 30-frame floor
