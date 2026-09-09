@@ -78,12 +78,24 @@ def main():
              "from the targeted pass, whose families are named in the marker — fewer families than the main campaign's four means "
              "less cross-model consensus behind that association), DINO.txt = s42 atom pass top-5 by z over the measured vocabulary (rank, not sig). "
              "Sorted by zone, then IndVal_g.", ""]
+    zcp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "outputs_v2_7b", "zone_concepts", "zone_clusters.parquet")
+    zclusters = None
+    if os.path.exists(zcp):                       # the zone's leading cluster of words (pipeline lane, RESULTS §4d; re-run on 09-11)
+        zz = pd.read_parquet(zcp).sort_values(["share_above_null", "mean_Z"], ascending=False)
+        zclusters = zz.drop_duplicates("zone").set_index("zone")
     for z, g in m.groupby("class_label", sort=True):
+        zc = ""
+        if zclusters is not None and int(z) in zclusters.index:
+            r0 = zclusters.loc[int(z)]
+            ws = r0.words if isinstance(r0.words, str) else " · ".join(map(str, list(r0.words)[:8]))
+            zc = (f"\n\nZone concept (top cluster, words verbatim; `outputs_v2_7b/zone_concepts/zone_concepts.md`): "
+                  f"**{r0.lead}** — {ws} · above-null share {r0.share_above_null:.2f} · capture share {r0.capture_share:.2f}"
+                  f" · shared with {int(r0.n_zones_shared)} zones\n")
         rb = ""
         if "zone_jaccard_vitl" in g.columns and pd.notna(g.zone_jaccard_vitl.iloc[0]):
             rb = (f" — zone robustness: best ViT-L Jaccard {g.zone_jaccard_vitl.iloc[0]:.2f}, AIM {g.zone_jaccard_aim.iloc[0]:.2f}"
                   f"{', persistent' if bool(g.zone_stable_badge.iloc[0]) else ''}")
-        lines.append(f"## zone {int(z)} ({int(g.n_cells.iloc[0])} cells) — {len(g)} zone-specific atoms{rb}")
+        lines.append(f"## zone {int(z)} ({int(g.n_cells.iloc[0])} cells) — {len(g)} zone-specific atoms{rb}{zc}")
         for r in g.itertuples():
             lines.append(f"- a{int(r.atom)}{'' if r.is_top_indval_zone else ' (secondary zone)'} · IndVal {r.indval_g:.2f} [{r.indval_lo:.2f},{r.indval_hi:.2f}] · A {r.A_g:.2f} · lift {r.log2_lift:.2f} · z {r.z:.1f} · "
                          f"capture {r.badge} ({r.top_seq_share:.2f}, {int(r.n_days) if pd.notna(r.n_days) else '?'} d)"

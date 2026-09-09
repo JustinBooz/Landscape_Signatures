@@ -27,6 +27,11 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-09 20:00 annex carries the ZONE CONCEPT line (pipeline lane's `zone_concepts/`, RESULTS §4d, user-ruled ~19:50).** Each
+  zone section of `regional_atoms_annex.md` now opens with that zone's leading cluster of words verbatim, its above-null share, its
+  capture share and how many zones share it — linked, not copied, so it follows the file's 09-11 re-run (e.g. zone 0 / Ticino: **stone**
+  — stone · metal · stone wall · wall · mediterranean · italy · italian · railing · como, above-null 1.00). Read beside each atom's own
+  DINO.txt and channel-A words, that gives the zone's vocabulary and the atom's side by side without inventing a name for either.
 - **2026-09-09 20:19 ZONE CONCEPT PROFILES DONE (s43, ruling ~19:50 "a cluster of words"):** 53 zones × clusters of words from the
   union caption set (125,936 frames, 12,441 terms, torus null, A8 consensus) — 211 clusters, 122 zone-specific; woodland-and-lake
   (zone 0), ski resort (12), snow peaks (20), rural crops (30), steep hillside (5), highway zones (43, 50) …; convergence with the
