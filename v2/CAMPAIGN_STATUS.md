@@ -27,6 +27,11 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-09 20:19 ZONE CONCEPT PROFILES DONE (s43, ruling ~19:50 "a cluster of words"):** 53 zones × clusters of words from the
+  union caption set (125,936 frames, 12,441 terms, torus null, A8 consensus) — 190 clusters, 120 zone-specific; woodland-and-lake
+  (zone 0), ski resort (12), snow peaks (20), rural crops (30), steep hillside (5), highway zones (43, 50) …; convergence with the
+  atom route reported per zone. RESULTS §4d; sheets `outputs_v2_7b/zone_concepts/zone_concepts.md`. Handed to the Euler session
+  for the annex. Re-runs when gemma4 lands (≈ 09-11).
 - **2026-09-09 19:05 RULING: gemma4 (the reference family) queued for the targeted caption pass on the 5090** — `targeted-gemma4-waiter`
   launches the lane once `VITL_GEOMETRY_BATTERY_DONE` exists and the screener is inactive (≈ midnight); ~39 h exclusive on GPU 0 →
   ≈ 09-11 afternoon; the store's term cache is rebuilt on landing and the terms union re-runs. Patch lane's e40 re-score must use GPU 1.

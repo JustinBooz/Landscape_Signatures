@@ -142,6 +142,11 @@ must pass first. Nothing below is a finding until it lands.
    **Done 09-08:** the DINO family shares ~73 % of its atom vocabulary across scales (7B ↔ ViT-L) against 11–23 % across SSL
    families, and ViT-L's zone tree reproduces the 7B zones at AMI 0.77 (AIM 0.63) — the 7B unit set is family-robust. Every one of
    the 414 zone-specific atoms carries a DINO.txt reading.
+   **Concepts for the zones (09-09):** the direct route — each zone's own caption vocabulary against the rest of the corpus, with a
+   spatial null, clustered into words that co-occur — gives 190 clusters over the 53 zones, 120 of them zone-specific: Ticino reads
+   *leaf · canopy · forest floor · stone wall · mediterranean · boat · palm*, a ski zone *ski · lift · chairlift*, a plateau zone
+   *rural · field · crop · corn*. Where the atoms' DINO.txt and caption readings say the same words, the concept has emerged from
+   three independent channels; that agreement is reported per zone, never forced.
 
 **Phase 2 — spatial leg to a national record (2026-09-04 → ~09-25)** · your rulings at each step
 1. Max-extent GPU test → stage-1 encoder-level battery → 3–4-tile pilot across the acquisition strata.

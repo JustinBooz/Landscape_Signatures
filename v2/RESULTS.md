@@ -215,6 +215,32 @@ Variant `vitl_v2` = the raw ViT-L CLS (1024-d, L2) of the certified patch stream
   Reading: the 7B zones are far more reproducible within the DINO family than across families; "read against the 7B zones" is a
   family-robust choice and a cross-family approximation — both frames stay as ruled.
 
+### 4d. Zone concept profiles — the direct route (s43, registration `v2/zone_concept_profiles_prereg.md`; battery PASS; run 2026-09-09 20:10–20:19; `outputs_v2_7b/zone_concepts/`)
+
+- **What:** for each of the 53 joint zones, every term's Fightin' Words z per caption family (in-zone vs the family's other captioned
+  frames) over the **union caption set — 125,936 frames** (stratified campaign 55,971 × four families + the targeted store 69,965 ×
+  molmo2), **12,441 terms** (≥ 50 frames), the certified A8 weighted consensus, and a 200-shift torus null of the zone's own site set
+  (self-masked); then the zone's top-60 terms clustered by co-occurrence on its frames (Jaccard, average linkage, silhouette-picked
+  k). **Characterised, never gated** (ruling 2026-09-09 ~19:50): every zone gets its clusters with the null level beside each word.
+- **Result: 190 clusters of words over the 53 zones** (median 2 per zone, median 3.5 words; cohesion median 0.26; 120 clusters are
+  zone-specific — above null in one zone only — and 14 are shared by ≥ 5 zones; only 3 clusters are more than half capture terms).
+  Read as concepts, e.g. zone 0 (Ticino): *leaf · fallen leaf · canopy · foliage · forest floor · dappled · woodland* (44 words) ·
+  *stone · stone wall · mediterranean · italy · como* · *boat · lakeside* · *palm · palm tree*; zone 12: *ski · lift · skier · ski
+  resort · chairlift*; zone 20: *snow · mountain · peak · rugged · rocky* + *scenic mountain road · snow-capped mountain* (shared by 6
+  zones); zone 30: *rural · countryside · field · house · hill* + *crop · agricultural · corn · open field*; zone 5: *steep ·
+  hillside · mountainous · curve · retaining …*; zones 43 and 50: *highway · car · lane · traffic · multi-lane* with capture shares
+  10–15 % (dashcam-dominated zones read as what they are).
+- **Convergence with the atom route (reported per zone):** e.g. zone 0's clusters share *leaf · foliage · boat · como · mediterranean ·
+  wall · metal · trail · narrow · autumn* with the DINO.txt readings of its 22 zone-specific atoms and *canopy · dappled · fallen ·
+  branch · autumn · boat …* with their channel-A terms — two independent channels and the direct route agree on the woodland-and-lake
+  concept; zone 43's 117 atoms share *highway · lane · car · barrier · concrete · busy · industrial* with the DINO.txt readings.
+- **Caveats printed with the sheets:** (i) "above null" counts are large in big zones (≈ 1,000 of 12,441 terms in zone 0's 6,554
+  frames) — the torus null tests location, not effect size, so the clusters and their Z, not the count, are the reading; (ii) the
+  semantic view (DINO.txt text space) clusters the same words differently (ARI vs co-occurrence median −0.02): the two views do
+  not agree, so the reported concept is the co-occurrence cluster, the semantic grouping is an annex; (iii) the targeted frames
+  carry one family, so consensus tiers there are structurally T2 — printed, not used to drop terms; (iv) small zones (zone 1: 220
+  frames) have wide nulls.
+
 ## 5. Clustering confirm chain (s07g → s07h → s07e → s14 × 3 backbones; driver `v2-confirm-refill8`, `CLUSTER_MIN_SIZE=100`, `CROSS_VARIANT_ALIGNMENT` exported)
 
 - Leiden step 6 COMPLETE on all three backbones, 33 runs (`O*/leiden_*_k100_*_res*_seed*.meta.json`; CS "Clustering" bullet). Reference = snn_jaccard k=100 res 1.0 seed 0 on the raw tag (zero DR).
