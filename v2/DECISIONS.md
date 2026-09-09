@@ -135,6 +135,12 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
   battery's Leiden stage and the screener's end (waiter unit); the targeted term cache is rebuilt when it lands and the s39 terms union
   re-runs (Euler session). qwen35 remains "if wanted".
 
+- **2026-09-09 ~19:50** — Zone concepts, the direct route: **"Definitely 1. I want a concept to emerge, not pass some arbitrary
+  gate and I doubt concepts for a zone will be a clean single word, but more usefully a cluster of words."** (user). Registered as
+  `v2/zone_concept_profiles_prereg.md` (`s43_zone_concept_profiles.py`): per zone, Fightin' Words over the union caption set with
+  the A8 consensus and a torus-shift null, clusters of words (co-occurrence + DINO.txt views), convergence with the atom route
+  reported; characterised, never gated.
+
 ## 6. Clustering
 
 - **2026-07-15** — All provider-locking gates (G1–G5, G7) are scored on the **M1 milestone corpus** (corrected core + re-extracted seq, no bing, no expansion) against the spatially-matched null (o2b); post-expansion compositions are reported, never gated (agent decision, D1/D2) — D15 D1, D2; PA #1.
