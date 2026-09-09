@@ -27,6 +27,11 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-09 13:45 ViT-L arm: a THIRD run is queued behind the user's "Extend to 40 epochs" ruling (patch lane, Amendment 4, ETA
+  tomorrow morning).** No new code needed — `_run_s39_vitl_e20.sh` takes `S39_CONFIG`, so the e40 run is one launch that wipes the e20
+  outputs (units step now precedes fields, so the wipe is safe) and re-runs pool → fields → chain → terms → consensus → naming.
+  The e20 block in RESULTS §3f is labelled CURRENT-until-e40; the qualitative reading (elements recur, scenes carry the region) has now
+  held across the 2- and 20-epoch dictionaries.
 - **2026-09-09 ~14:00 RULING (user, via the patch session): region SAE extended to 40 epochs** — `s36-refit-e40` launched (3 seeds ×
   40 epochs ≈ 11 GPU h on GPU 1, then seed-cos diag = fifth curve point, re-score to EXTERNAL_3 with the e20 codes kept, panel, link,
   consensus, reg. 3; ETA 09-10 morning; Amendment 4). Everything e20 becomes superseded when the chain lands. GPU plan: patch fits on
