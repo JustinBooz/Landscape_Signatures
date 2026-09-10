@@ -27,6 +27,15 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-10 14:20 spatial coverage ruling executed (EULER_PLAN §8 + §8.1, DECISIONS §8; 6f9f939).** Order route dropped; buffers
+  computed from our own ladder — **1 km for returns** (read to L4 = 800 m + 100 m pool) and **10 km for rasters** (L5–L7 discs, where a
+  foreign 1–5 m DSM beats GLO-30); corpus at stake 4.3 % within 2 km of the border, 18.5 % within 10 km. Source inventory done
+  (`neighbour_lidar_sources.md`): **France IGN LiDAR HD is the one high-density enumerable source** (≥ 10 pts/m², WFS), Liechtenstein is
+  already inside swissSURFACE3D (widen the STAC bbox, no new lane), Bavaria and South Tyrol admitted; **Baden-Württemberg's cloud is
+  e-mail-order + fee and Austria/Italy are order- or raster-only → excluded by the ruling**, their open rasters serve the raster buffer,
+  so no viewpoint loses a record. Volume on our geometry ≈ **115 GB for the French returns strip** (not the 2–5 TB a 10–20 km strip
+  would need), fetched per region (fetch → encode → delete). Cantonal pull running: Aargau 1,062 tiles → DISK_3 then EXTERNAL_3
+  (`ag_tile_roots.csv`); Neuchâtel stays on scratch for re-fetch (929 GB fits nowhere, static STAC, no rate limit).
 - **2026-09-10 02:00 RULING (spatial coverage):** consistent + exhaustive + no manual orders — cross-border high-res LiDAR from the
   neighbouring countries for the border buffer, the national 2 m cloud as the fallback wherever no higher resolution exists; the
   Aargau Geodatenshop order is dropped (its 73 municipalities default to the national cloud). DECISIONS §8; register amendment +

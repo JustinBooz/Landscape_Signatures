@@ -165,3 +165,28 @@ DISK_3 to a 30 GB floor and continues on EXTERNAL_3, recording the root of every
 the loader; nothing is deleted on Euler. **Neuchâtel (929 GB) is NOT pulled — it does not fit anywhere and its
 source is a static STAC with no rate limit, so re-fetching it is cheaper than storing it** (the 2026-09-05 re-fetch
 ruling still governs there). Aargau is pulled instead because its API route is now closed for the large tiles.
+
+### 8.1 Source outcome (inventory 2026-09-10, `v2/spatial/neighbour_lidar_sources.md`) and what the ruling admits
+
+The "no individual orders" rule decides most of the map by itself, because it excludes every source that is ordered
+rather than enumerated:
+| jurisdiction | returns (point cloud) | admitted? | raster fallback for the 10 km buffer |
+|---|---|---|---|
+| France (IGN LiDAR HD) | ≥ 10 pts/m², 1 km COPC.LAZ, Etalab 2.0, WFS-enumerable (`data.geopf.fr`, `IGNF_NUAGES-DE-POINTS-LIDAR-HD:dalle`) | **yes — the one high-density enumerable source** | n/a (returns) |
+| Liechtenstein | already inside swissSURFACE3D (swisstopo 2024 campaign, released Jan 2026) | **yes — no separate lane, widen the STAC bbox** | n/a |
+| Bavaria (LDBV) | ≥ 4 pts/m², 1 km LAZ, CC BY 4.0, Metalink bulk | **yes** (small yield: only the Lake Constance frontage) | open DGM/DOM |
+| South Tyrol | Solar Tirol 2013 LAS, CC0, WFS coverage index | **yes, semi-scriptable** | open rasters |
+| Baden-Württemberg | ALS_3 ≥ 8 pts/m² but **e-mail order, fee from €60** | **no — excluded by the ruling** | **open DGM/DOM rasters on the portal → these serve the Schaffhausen/Basel/Bodensee frontage** |
+| Austria (Tirol, Vorarlberg) | Tirol charges €86/h; Vorarlberg publishes rasters only | **no** | Vorarlberg 50 cm terrain COG, Tirol rasters |
+| Italy (Lombardy, Piedmont, Aosta) | PEC request / raster-only / 5 m DTM | **no** | open DTM/DSM (5 m Piedmont, PST-A Aosta) |
+
+Consequence, and it is a good one: **the ruling costs us almost nothing in returns.** The only excluded high-density
+cloud is Baden-Württemberg's, and its own portal publishes DGM/DOM rasters that already beat GLO-30 for the raster
+buffer, so no viewpoint loses its record — it loses returns it would otherwise have had within ~1 km of that frontage.
+
+**Volume, recomputed on OUR geometry (the inventory's 2–5 TB assumed a 10–20 km strip of returns; our returns buffer
+is ~1 km).** Border lengths ≈ FR 572 km, IT 744 km, AT 180 km, DE 347 km, LI 41 km. A 1 km returns strip is therefore
+≈ 570 km² against France at ~200 MB/km² ≈ **115 GB**, plus Bavaria's Bodensee frontage and South Tyrol at a few tens
+of GB. The 10 km raster buffer is a few tens of GB at 1–5 m. **That fits the remaining Euler soft quota (~0.77 TB)
+without touching the cantonal clouds** — but the fetch still runs per region (fetch → encode → delete) rather than as
+a bulk store, so scratch never carries more than one region's returns at a time.
