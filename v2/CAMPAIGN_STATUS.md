@@ -27,6 +27,11 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-10 02:20 RULING: the national spatial dataset build BEGINS in the background** (path-network extension parked). Stage 1
+  battery + the streaming builder (fetch → COPC asset → encode windows → per-viewpoint records → discard) go to the Euler/spatial
+  session now; the encode runs on GPU headroom (GPU 1 after the e40 chain, both cards after gemma4 ≈ 09-11), spatially stratified so a
+  coarse complete layer exists early. Spike rate 0.75 s/scene ⇒ ~1,576 GPU-h for all scenes × the registered encoders — the
+  session quotes the per-encoder and per-rung cost before the first region. DECISIONS §8.
 - **2026-09-10 14:20 spatial coverage ruling executed (EULER_PLAN §8 + §8.1, DECISIONS §8; 6f9f939).** Order route dropped; buffers
   computed from our own ladder — **1 km for returns** (read to L4 = 800 m + 100 m pool) and **10 km for rasters** (L5–L7 discs, where a
   foreign 1–5 m DSM beats GLO-30); corpus at stake 4.3 % within 2 km of the border, 18.5 % within 10 km. Source inventory done

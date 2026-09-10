@@ -201,6 +201,13 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
 
 - **2026-09-10 ~02:00** — **Exhaustive coverage, no individual orders** (user): "I want to make sure coverage is consistent, exhaustive, and doesn't rely on me making individual orders. We likely need high res data from surrounding countries and to default to the 2m national cloud if a higher res is not available." Executed as `EULER_PLAN.md` §8 (2026-09-10): the Aargau Geodatenshop order is dropped and its 73 municipalities fall back to the national 2 m cloud; the best-density register extends to DE / FR / IT / AT / LI open LiDAR for a **1 km point-cloud buffer** (returns are read to L4 = 800 m + 100 m pool) and a **10 km raster buffer** (L5–L7 discs, where foreign 1–5 m DSM beats GLO-30); coverage rule = best available density per tile with the national 2 m cloud as the guaranteed fallback everywhere, source + density + licence carried in the provenance sidecar as covariates; machine-enumerable sources only, portal-only sources recorded and unused. Corpus at stake: 4.3 % of frames within 2 km of the border, 18.5 % within 10 km.
 
+- **2026-09-10 ~02:20** — Spatial dataset build (user): **"Forget the path network extension for now. Can we begin making this
+  dataset in the background?"** → the path-network viewpoint extension is parked (FUTURE_WORK only); the national per-viewpoint
+  spatial record (stage 3 of design v0.4, the 7,571,599 scene positions) starts NOW as a background build on whatever GPU headroom
+  exists — streamed by region (fetch → asset → encode → persist records → discard points), resumable, ordered so that a complete
+  coarse national layer exists at every point in time (spatially stratified, then densified); stage 1 (record-format
+  certification battery) is built first and runs inside the same driver; the cost is reported, not gated. Euler/spatial session.
+
 ## 9. Element Atlas / SLFM
 
 - **2026-09-02 13:00** — **The Element Atlas is the CONSUMER AT THE END** of the patch-SAE, DINO.txt-atom and spatial-record lanes — "everything not done gets done rigorously and exhaustively before the element atlas" (user) — per-element record with pluggable channels (inventory: CLS + PATCH atoms · geography: every zone frame + partition · language: caption terms + DINO.txt patch terms + patch-SAE co-localization · form: LiDAR record · cross-channel agreement) — CS L6–7, L55–65.
