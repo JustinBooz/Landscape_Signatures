@@ -27,6 +27,12 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-10 18:40 USER RULING (via the pipeline session): "No stop the spatial process. Finish the patch session's 40-epoch chain
+  and the terms union."** Confirmed on this side: **no GPU job of mine is running or has been started** — the national build was never
+  launched (it was quoted and designed only, EULER_PLAN §9), and nvidia-smi shows no compute processes for this session. The spatial
+  leg is HELD: stage-1 battery and the streaming builder may be written as code, nothing runs on either card. CPU/disk work that
+  finished before the ruling: the Aargau tile pull COMPLETED at 15:37 — **1,063 tiles, 358 GB, all on DISK_3** (94 GB free left;
+  EXTERNAL_3 untouched at 406 GB), roots recorded in `out/ag_tile_roots.csv`; Neuchâtel stays on Euler for re-fetch as recorded.
 - **2026-09-10 18:35 RULING: spatial build STOPPED (stage 3 held); priority = the e40 region-SAE chain + the terms union.** gemma4 caption
   lane launched now on GPU 0 (waiter cancelled; ~39 h → ≈ 09-12 morning; then the two-family union re-run); the e40 chain relaunch is
   the patch session's on GPU 1 (link stage oomd-killed 16:17 with 117 G free now); the ViT-L battery is in s05 (CPU) and its Leiden
