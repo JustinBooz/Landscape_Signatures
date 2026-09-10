@@ -27,6 +27,11 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-10 19:00 count reconciliation with the pipeline lane (my correction).** I had been quoting the UNCORRECTED p; the file's own
+  badge is the BH-corrected family-wise reading and it is the registered number. Zone-specific atoms: **286 term-associated (q ≤ 0.01)**,
+  121 unnamed-though-tested, 7 underpowered; 305 at p ≤ 0.01, 302 by max-consensus-z > null q99, 297 with printable terms; **154 of the
+  286 are multi-sequence**. All atoms: 2,537 at q vs 2,724 at p. RESULTS §3f now leads with the BH count and carries the p count beside
+  it, criteria written out; the lane map cites all three and points at §3f.
 - **2026-09-10 18:40 USER RULING (via the pipeline session): "No stop the spatial process. Finish the patch session's 40-epoch chain
   and the terms union."** Confirmed on this side: **no GPU job of mine is running or has been started** — the national build was never
   launched (it was quoted and designed only, EULER_PLAN §9), and nvidia-smi shows no compute processes for this session. The spatial
@@ -58,8 +63,7 @@ Dated state, one line each:
   Aargau Geodatenshop order is dropped (its 73 municipalities default to the national cloud). DECISIONS §8; register amendment +
   execution with the Euler session.
 - **2026-09-10 05:00 corrected term union DONE (rc 0) — the targeted caption pass WORKED (RESULTS §3f).** With the per-family power
-  floor: 2,724 of 5,262 eligible atoms term-associated (1,880 under the defect); **zone-specific atoms named 13 → 297 of 414**
-  (54 → 305 term-associated). Terms are specific and place-consistent for the 157 named atoms that are not single drives — zone 9
+  floor: 2,724 of 5,262 eligible atoms term-associated (1,880 under the defect); **zone-specific atoms named 13 → 286 of 414 at the registered BH bar** (305 at uncorrected p; 297 carry printable terms). Terms are specific and place-consistent for the 157 named atoms that are not single drives — zone 9
   *grapevine · countryside · majestic mountain*, zone 46 *street · city street · urban · bustle*, zone 38 *highway · concrete barrier ·
   overpass*, zone 0 *canopy · foliage · forest floor*. 391 rest on the single targeted family (flagged; gemma4 ≈ 09-11 makes it a
   two-family check). Annex refreshed: 300 of 417 rows now carry channel-A terms beside the DINO.txt reading and the capture badge.
