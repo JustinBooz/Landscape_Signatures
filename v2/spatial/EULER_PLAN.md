@@ -120,3 +120,48 @@ Thinning (spatial contract): none in the raw fetch; 0.16 m keep-nearest-centre o
 (all NE parts are), applied in the pre-cut step or at read time, recorded per tile. Class schemas are mapped to the
 encoder's class groups by the spatial session (NE code 31 open).
 
+## 8. Amendment 2026-09-10 — exhaustive coverage without individual orders (user ruling ~02:00, DECISIONS §8)
+
+**Ruling.** "Coverage is consistent, exhaustive, and doesn't rely on me making individual orders. We likely need high
+res data from surrounding countries and to default to the 2 m national cloud if a higher res is not available."
+
+**(1) The Aargau Geodatenshop order is DROPPED.** No per-municipality request to any authority from now on. The 73
+municipalities above the API's deliverable size (and the two name variants the API never resolved) fall back to the
+national 2 m cloud like any other uncovered ground; 121 municipalities + 9 fetched locally keep their cantonal returns.
+`out/ag_geodatenshop_order.md` is retained as a record of the route, not as a task.
+
+**(2) Buffer geometry — what actually needs foreign data, from our own ladder.** The ladder is R_k = 50·2^k m
+(k = 0..12) and the source hand-over is measured (EXTENT_NOTES): returns feed the fine levels, the national 2 m DSM
+covers L5–L6 at 100 %, DSM/DTM split at L7, GLO-30 beyond. So two different buffers, not one:
+- **Point-cloud buffer ≈ 1 km.** Returns are read up to L4 (R = 800 m) plus the field's largest pool radius (100 m):
+  a viewpoint within ~0.9 km of the border reads foreign ground with returns. Foreign LiDAR is needed only there.
+- **Raster buffer ≈ 10 km.** For L5–L7 discs (1.6–6.4 km) of a border viewpoint the ground beyond the national DSM
+  currently falls straight to GLO-30 (30 m). Any foreign 1–5 m DSM/DTM is a strict improvement over that, out to
+  ~6.4 km + pool radius, taken to 10 km for margin.
+**Corpus at stake (measured on the tile register, 2026-09-10):** 1,072,125 frames (6.47 %) sit in tiles outside CH;
+705,461 frames (4.3 %) lie within 2 km of an out-of-CH tile, 3,068,442 (18.5 %) within 10 km, 4,824,090 (29.1 %)
+within 15 km. The 1-km point-cloud buffer therefore touches ~4 % of the corpus and the 10-km raster buffer ~19 %.
+
+**(3) Coverage rule (replaces "cantonal where it exists").** Per tile: best available density wins — cantonal /
+foreign returns > national 2 m cloud > foreign 1–5 m DSM/DTM > GLO-30 — and **the national 2 m cloud is the
+guaranteed fallback for every CH tile**, so no viewpoint is ever without a record. The chosen source, its density and
+its licence ride the window's provenance sidecar as covariates, which is what makes source a testable confound rather
+than a silent one. Nothing is fetched per request; every source is enumerated by script or it is not used.
+
+**(4) Foreign sources.** Inventory with licence, density, format and whether the source is machine-enumerable:
+`v2/spatial/neighbour_lidar_sources.md` (DE Baden-Württemberg + Bavaria, FR IGN LiDAR HD, IT Lombardy / Piedmont /
+Aosta / South Tyrol, AT Vorarlberg / Tirol, LI). Portal-only sources are recorded and NOT used, by this ruling.
+
+**(5) Euler scratch against the 09-19 purge (measured 2026-09-10).** Quota 1.73 TB used of 2.50 TB soft / 2.70 TB
+hard; `cantonal/` holds 1.6 TB (Aargau 629 GB, Neuchâtel 929 GB), `dsm2_blocks/` 56 GB. Files dated 09-04/05 are
+purged from ~09-19/20 and **timestamps must not be touched**. A foreign-source fetch of the 1-km point-cloud buffer
+is small (a strip of ~1,900 km² at 10–25 pts/m² ≈ 150–400 GB); the 10-km raster buffer is a few tens of GB at 1–5 m.
+Both fit the remaining ~0.8 TB of soft quota only if the cantonal clouds leave scratch first — hence (6).
+
+**(6) Local pull, capacity-adapted (announced before running).** Destination capacity has changed since the ruling:
+EXTERNAL_3 has 406 GB free (not 672 GB — the region-SAE codes moved there) and DISK_3 452 GB. Aargau alone is
+629 GB, so no single drive holds it. `_pull_cantonal.sh` (running since 2026-09-10) pulls Aargau per tile, fills
+DISK_3 to a 30 GB floor and continues on EXTERNAL_3, recording the root of every tile in `out/ag_tile_roots.csv` for
+the loader; nothing is deleted on Euler. **Neuchâtel (929 GB) is NOT pulled — it does not fit anywhere and its
+source is a static STAC with no rate limit, so re-fetching it is cheaper than storing it** (the 2026-09-05 re-fetch
+ruling still governs there). Aargau is pulled instead because its API route is now closed for the large tiles.
