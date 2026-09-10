@@ -210,6 +210,12 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
 
 - **2026-09-10 ~02:20** — **Path-network extension parked; the national per-viewpoint spatial record begins as a background build** (user: "Forget the path network extension for now. Can we begin making this dataset in the background?"). Quoted before the first region (`EULER_PLAN.md` §9, measured not extrapolated): the unit is the window, not the scene — 1,986,036 windows nationally over W1–W4 = **921 GPU-h (38 card-days on one card, 19 on two)**, against 1,576 GPU-h for per-scene encoding; records 69 GB on EXTERNAL_3; **Utonia only, bf16** (per the 09-05 ruling); block-stratified round-robin cell order so a complete coarse national layer exists at every moment; background job yielding to every ruled lane, one card at a time through the emptiest-card picker.
 
+- **2026-09-10 ~18:35** — **"No stop the spatial process. Finish the patch session's 40-epoch chain and the terms union."** (user) →
+  the 02:20 "begin the national spatial build in the background" is SUPERSEDED (moved to §11): stage 3 is HELD; stage 1 may be built
+  as code only. Priority on the cards: the 40-epoch region-SAE chain (patch session, GPU 1; its link stage was oomd-killed 16:17)
+  and the terms union's second family — the gemma4 caption lane starts now on GPU 0 instead of waiting for the ViT-L battery; the
+  battery's remaining GPU stage (reference Leiden) yields and resumes after.
+
 ## 9. Element Atlas / SLFM
 
 - **2026-09-02 13:00** — **The Element Atlas is the CONSUMER AT THE END** of the patch-SAE, DINO.txt-atom and spatial-record lanes — "everything not done gets done rigorously and exhaustively before the element atlas" (user) — per-element record with pluggable channels (inventory: CLS + PATCH atoms · geography: every zone frame + partition · language: caption terms + DINO.txt patch terms + patch-SAE co-localization · form: LiDAR record · cross-channel agreement) — CS L6–7, L55–65.
@@ -238,6 +244,8 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
 - **OPEN (needs user)** — Data_2 is 100 % full — CS L22, L97.
 
 ## 11. Superseded rulings (both states, dated)
+- **2026-09-10 02:20 → 18:35** — "begin making the spatial dataset in the background" → "stop the spatial process; finish the
+  40-epoch chain and the terms union" (stage 3 held; path-network extension stays parked).
 
 - **2026-07-15 → 2026-07-15** — D10 "AIM-7B deferred beyond v2" (audit) → REVERSED same day by **D17**: AIM-7B is the third backbone, replacing vith16plus (user) — D15 D10/D17; PA #3.
 - **2026-07-15 → 2026-07-16/17** — D8 dual-FOV emission (fov90 + fov72, G3-M2 leg, fov90 crops transient) → **fov90-ONLY**, fov72 deleted, G3-M2 dropped (user); the PAD 2026-07-17 draft relocating the FOV lever to a mapillary_pano dual emission was NOT what ran — the executed pano lanes emitted fov90 ×4 only; PS §2's "dual-FOV 90/72" wording is stale — D15 D8; PAD L366; CS L1130–1132.
