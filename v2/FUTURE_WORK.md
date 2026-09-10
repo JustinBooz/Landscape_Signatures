@@ -27,6 +27,7 @@ Each item: what · why it matters · trigger/prerequisite · source. Ordering fo
 - **Named risks**: multiplicity explosion (atoms × layers × rungs), name→identity leakage in readers, layer vintage mismatch, seductive cartography (uncertainty rendering is a hard contract). Source: §8.
 
 ## 3. ⭐⭐ Spatial leg — beyond the running stage-0 spike (design v0.4 is DECIDED and recorded in `DECISIONS.md` §8; stages 1–6 are designed, none built)
+- **Path-network extension — PARKED 2026-09-10 by user ruling** ("Forget the path network extension for now"); revisit after the national per-viewpoint record exists.
 
 - **§15 six open decisions** (user): storage allocation (scene asset vs panorama family vs SLFM shard cache; EXTERNAL_3 reformat vs DISK_2-only with migration); K/grid/β defaults + two-role rule; heading materialization as manifest columns + Mapillary `computed_altitude` harvest; whether C4 coverage-bias audit runs in the first national pass; prereg amendments (`permanova_v2` geometry block, `NUISANCE_FIELDS`, B8 heading lane, G-space tag); sequencing authority vs the running campaign. Source: `SPATIAL_ANALYSIS_DESIGN_DRAFT.md` §15.
 - **Stage 1 — certification battery** on the frozen record format (format decisions are stage-0 measurements). Source: §8, §12.

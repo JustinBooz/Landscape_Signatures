@@ -208,6 +208,8 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
   coarse national layer exists at every point in time (spatially stratified, then densified); stage 1 (record-format
   certification battery) is built first and runs inside the same driver; the cost is reported, not gated. Euler/spatial session.
 
+- **2026-09-10 ~02:20** — **Path-network extension parked; the national per-viewpoint spatial record begins as a background build** (user: "Forget the path network extension for now. Can we begin making this dataset in the background?"). Quoted before the first region (`EULER_PLAN.md` §9, measured not extrapolated): the unit is the window, not the scene — 1,986,036 windows nationally over W1–W4 = **921 GPU-h (38 card-days on one card, 19 on two)**, against 1,576 GPU-h for per-scene encoding; records 69 GB on EXTERNAL_3; **Utonia only, bf16** (per the 09-05 ruling); block-stratified round-robin cell order so a complete coarse national layer exists at every moment; background job yielding to every ruled lane, one card at a time through the emptiest-card picker.
+
 ## 9. Element Atlas / SLFM
 
 - **2026-09-02 13:00** — **The Element Atlas is the CONSUMER AT THE END** of the patch-SAE, DINO.txt-atom and spatial-record lanes — "everything not done gets done rigorously and exhaustively before the element atlas" (user) — per-element record with pluggable channels (inventory: CLS + PATCH atoms · geography: every zone frame + partition · language: caption terms + DINO.txt patch terms + patch-SAE co-localization · form: LiDAR record · cross-channel agreement) — CS L6–7, L55–65.

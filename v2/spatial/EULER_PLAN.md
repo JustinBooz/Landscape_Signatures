@@ -190,3 +190,51 @@ is ~1 km).** Border lengths ≈ FR 572 km, IT 744 km, AT 180 km, DE 347 km, LI 4
 of GB. The 10 km raster buffer is a few tens of GB at 1–5 m. **That fits the remaining Euler soft quota (~0.77 TB)
 without touching the cantonal clouds** — but the fetch still runs per region (fetch → encode → delete) rather than as
 a bulk store, so scratch never carries more than one region's returns at a time.
+
+## 9. Amendment 2026-09-10 — the national per-viewpoint record as a background build (user ruling ~02:20, DECISIONS §8)
+
+**Ruling.** "Forget the path network extension for now. Can we begin making this dataset in the background?" The path
+extension is parked in FUTURE_WORK; the national per-viewpoint spatial record starts as a background build that yields
+to every ruled lane.
+
+**Cost, quoted before the first region and MEASURED, not extrapolated.** The unit of work is the WINDOW, not the
+scene (features are computed once per window and read per scene, stride R/√2), so the spike's 0.75 s/scene is not the
+national rate. Window counts computed on the real viewpoint coordinates (7,189,628 distinct LV95 scene positions from
+16,576,564 frames), times per window measured on the seven pilot sites (Utonia, bf16, 4090):
+
+| level | R | stride | windows nationally | s/window | GPU-h (one card) | windows/scene |
+|---|---|---|---|---|---|---|
+| W1 | 100 m | 71 m | 1,068,214 | 0.99 | 294 | 0.149 |
+| W2 | 200 m | 141 m | 576,007 | 2.06 | 330 | 0.080 |
+| W3 | 400 m | 283 m | 247,769 | 4.06 | 279 | 0.034 |
+| W4 | 800 m | 566 m | 94,046 | 0.70 | 18 | 0.013 |
+| **all four** | | | **1,986,036** | | **921 GPU-h** | 0.276 |
+
+**921 GPU-h = 38 card-days on one card, 19 days on two** — against 1,576 GPU-h if scenes were encoded individually,
+i.e. the field design pays for itself 1.7× at these radii, and the per-scene equivalent is 0.461 s.
+
+**Encoder for the first national pass: Utonia only, bf16** — the 2026-09-05 ruling ("Utonia nationally now only");
+Sonata and Concerto stay a comparison axis on site samples, so a second encoder would multiply the 921 GPU-h with no
+national claim attached. bf16 is already what the quoted times were measured in (W2–W3 run above the 375 k fp32 design
+cap without OOM in bf16). Batching is NOT assumed in the quote: the rate is dominated by voxels per forward, so
+batching can only help the small levels (W4), and any gain will be measured on the first region before it is claimed.
+
+**Order — a complete coarse national layer at every moment (ruling item 2).** 38,687 1-km cells carry scenes
+(median 42 scenes/cell, p90 415). The build walks cells **block-stratified round-robin**: Switzerland is cut into
+20 × 20 km blocks and one 1-km cell is taken from each block in rotation, so any prefix of the run is spread over the
+whole country while consecutive cells still share LiDAR tiles (I/O locality). Within a cell all four levels are
+encoded, so a cell is either complete or absent — never half-described. Progress is therefore reported as national
+coverage (cells done / 38,687), not as a bounding box.
+
+**Footprint (announced before launching, ruling item 5).** Records: 4 levels × 1,224-d fp16 = 9.6 KiB per viewpoint →
+**69 GB for all 7,189,628 viewpoints** on EXTERNAL_3 (406 GB free today), plus provenance (source, density, licence,
+clipped fraction, window id, distance to window centre) per record. Buffered tiles are transient: one region's COPC
+assets at a time, ≤ ~40 GB, deleted after the region's windows are encoded. Host RAM: the encoder's window budget is
+300 k voxels (375 k cap), ~10–14 GB resident per worker; the build takes ONE card at a time through the emptiest-card
+picker with the RAM-aware wait and never pre-empts a running lane.
+
+**Sequence.** (1) stage-1 record-format certification battery (a synthetic region with planted geometry: record count
+= scene count, provenance fields non-null, source/density match the register, re-running a region is idempotent, a
+killed region resumes without duplication); (2) the streaming builder (fetch region → best-density asset per the
+09-10 coverage rule → encode_windows on the GPU → persist per-viewpoint records → discard points), resumable per
+region; (3) first region only after the battery passes and only on GPU 1 once the e40 chain lands.
