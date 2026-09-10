@@ -57,6 +57,26 @@ Units live at 15:40 on 2026-09-02 (`systemctl --user`): `v2-confirm-refill8`, `s
 
 **B14 frame adequacy (gates all axis interpretation; battery 5/5 after 7 amendments).** 402 five-km cells, n_match 256, 780,807 rows: 30-axis global-frame adequacy skill median **0.184** (q10 0.139, q90 0.226, min 0.066; **100 % of cells < 0.7**); pooled variance-optimal PCA-30 reference median **0.551** (q10 0.379, q90 0.684) ⇒ ~half of local top-30 variance is place-specific and the discovered axes trade ~2/3 of achievable variance capture for cross-model agreement. Holonomy: median chord residual 2.05 vs floor 3.42 — within noise, ordering-certified diagnostic only, no path-dependence claim (`O7/b14/b14_report.json`; CS 2026-08-25). Interpretation gate SATISFIED: labels ship with the adequacy map beside them.
 
+**Fourth backbone — ViT-L (dinov3_vitl16 CLS, `vitl_v2`/native1024; the trio's battery recipe, chain `vitl-geometry`, 2026-09-09 00:03 →
+09-10 20:04; provenance `outputs_v2_vitl/{persistent_homology_native1024*.json, hdbscan_noise_summary.csv, id_extra_native1024.json,
+intrinsic_dim_crosscheck_native1024.json, geodesics/native1024/, clusterability_report.json}`, `outputs_v2_7b/geodesics/native4096/
+concord_7b_v2-native4096_vs_vitl_v2-native1024.json`, `outputs_v2_7b/geometry_concordance_7b_v2-native4096_vs_vitl_v2-native1024.json`).**
+- **Intrinsic dimension:** DANCo + PH-dim consensus **15.2** (DANCo 11, PH 19.4); FisherS 17.7; Eckmann–Ruelle floor 14.4; TwoNN 12.7
+  (tol 0.05, discard 0.1); Levina–Bickel MacKay k=99 ≈ 10.3 — between its 7B teacher (21.9) and the other families (15.6 / 12.2).
+- **H0 (k = 50, bridge-corrected):** 7 raw components, giant **99.973 %**, real-barcode gap ratio **0.324** (with bridges 33.4) →
+  **continuum-leaning**; k-profile k 5 / 10 / 25 written beside it. **Density:** HDBSCAN-EOM at the reference setting mcs100/ms25 → 7
+  clusters, 0 noise (collapse; leaf arm 11,218 fragments / 84.9 % noise); at mcs ≥ 2,500 a second EOM cluster splits off with 12 %
+  noise (reported). **Clusterability (s07g, floor 100):** continuum-leaning, 2 counted signals (H0 giant + EOM collapse); reference
+  Leiden k100 snn res1.0: 400,708 raw → **297 effective communities** (2.6 % of rows below the floor). Same verdict as the trio.
+- **Geodesics (B1, 1,999,000 landmark pairs, 0 unreachable):** median geodesic/ambient **3.67** (p95 4.53), fold pairs **4.6 %** —
+  folded like the trio (7B 4.02 / AIM 3.06 / V-JEPA2 2.95). **7B ↔ ViT-L geodesic concordance:** Spearman **0.77** (Pearson on log 0.78)
+  over the shared landmark pairs (identity alignment: rows by 7B row) — the first cross-backbone geodesic pair recorded.
+- **7B ↔ ViT-L geometry concordance (s07l, all 16,576,564 rows):** linear CKA (debiased) **0.895** (rbf 0.907; null −0.0005); SVCCA top-32
+  0.957 / top-128 0.860 / top-256 0.651; kNN-Jaccard@10 mean **0.364** (twin-free 0.333; twins 15.6 % of rows); reference-partition AMI
+  **0.63** (ARI 0.37; the 7B seed ceiling is 0.86) — beside the cross-family partition AMIs of 0.44–0.72 in §5. Reading: the distilled
+  model shares the teacher's coarse geometry almost entirely (CKA 0.9, top-32 SVCCA 0.96) and its neighbourhoods only partly
+  (Jaccard 0.36), which is the within-family baseline for every cross-family concordance in this section.
+
 ## 3. Global axes (s32 MAXVAR-MCCA, prereg `v2/axis_discovery_prereg.md` + Amendments 1–5; battery 12/12)
 
 - **Discovered K = 30** at the registered stability bar cos 0.8; **K is published as a curve** (Amendment 5): K(0.95)=5, K(0.9)=21, K(0.85)=24, **K(0.8)=30**, K(0.75)=32, K(0.7)=32, K(0.65)=32, K(0.6)=32, right-censored below 0.586 (extension run queued behind the confirm chain). 0.8 is an operating convention, not a finding (`O7/axis_discovery/discovery_report.json::K, K_curve`; CS 2026-08-24 17:58).

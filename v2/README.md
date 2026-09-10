@@ -147,6 +147,9 @@ must pass first. Nothing below is a finding until it lands.
    *leaf · canopy · forest floor · stone wall · mediterranean · boat · palm*, a ski zone *ski · lift · chairlift*, a plateau zone
    *rural · field · crop · corn*. Where the atoms' DINO.txt and caption readings say the same words, the concept has emerged from
    three independent channels; that agreement is reported per zone, never forced.
+   **ViT-L through the geometry battery (09-10):** continuum-leaning on every instrument, intrinsic dimension 15, folded geodesics —
+   the same reading as the three families, and its geometry agrees with its 7B teacher at CKA 0.9 while sharing only a third of its
+   neighbourhoods, the within-family baseline every cross-family number is now read against.
 
 **Phase 2 — spatial leg to a national record (2026-09-04 → ~09-25)** · your rulings at each step
 1. Max-extent GPU test → stage-1 encoder-level battery → 3–4-tile pilot across the acquisition strata.
