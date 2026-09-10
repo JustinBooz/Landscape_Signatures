@@ -27,6 +27,12 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-10 05:00 corrected term union DONE (rc 0) — the targeted caption pass WORKED (RESULTS §3f).** With the per-family power
+  floor: 2,724 of 5,262 eligible atoms term-associated (1,880 under the defect); **zone-specific atoms named 13 → 297 of 414**
+  (54 → 305 term-associated). Terms are specific and place-consistent for the 157 named atoms that are not single drives — zone 9
+  *grapevine · countryside · majestic mountain*, zone 46 *street · city street · urban · bustle*, zone 38 *highway · concrete barrier ·
+  overpass*, zone 0 *canopy · foliage · forest floor*. 391 rest on the single targeted family (flagged; gemma4 ≈ 09-11 makes it a
+  two-family check). Annex refreshed: 300 of 417 rows now carry channel-A terms beside the DINO.txt reading and the capture badge.
 - **2026-09-10 01:01 EXPANSION IDENTITY SCREENER COMPLETE:** all 1,330 expansion tars screened (ALL TARS DONE; per-tar parts on
   disk; pass@0.90 ≈ 0.97–0.99 throughout). The missing-member second pass fired on its own (80,249 member_missing rows across the
   tars, GPU 0). The gemma4 caption lane waits only for the ViT-L battery now.
