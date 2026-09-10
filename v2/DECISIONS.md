@@ -191,6 +191,14 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
 
 - **2026-09-06 ~17:40** — Aargau large set (36 municipalities, ≈ 740 GB, above the API's ~10.5 GB deliverable size): **"Probe, then ask AGIS"** (user, multiple-choice answer to the Euler session). One or two spaced requests for a sub-municipal download unit, run only in a gap between streams; if none exists, a data request to the canton for the large municipalities (the user sends it; the Euler session drafts the list). Coverage stays partial meanwhile.
 
+- **2026-09-10 ~02:00** — Spatial coverage policy (user): **"I want to make sure coverage is consistent, exhaustive, and doesn't rely
+  on me making individual orders. We likely need high res data from surrounding countries and to default to the 2m national cloud if
+  a higher res is not available."** Consequences: (1) the per-municipality Geodatenshop order for the 73 large Aargau municipalities
+  is DROPPED as a route — those tiles default to the national cloud; (2) the best-density source register gains the neighbouring
+  countries (DE, FR, IT, AT, LI) for the border buffer, at whatever open high-resolution LiDAR each publishes; (3) the coverage rule
+  is: best available density per tile, national 2 m cloud as the guaranteed fallback everywhere, no gaps, no manual orders; the
+  source and its density ride every tile's provenance sidecar as a covariate. Register amendment and execution: Euler session.
+
 ## 9. Element Atlas / SLFM
 
 - **2026-09-02 13:00** — **The Element Atlas is the CONSUMER AT THE END** of the patch-SAE, DINO.txt-atom and spatial-record lanes — "everything not done gets done rigorously and exhaustively before the element atlas" (user) — per-element record with pluggable channels (inventory: CLS + PATCH atoms · geography: every zone frame + partition · language: caption terms + DINO.txt patch terms + patch-SAE co-localization · form: LiDAR record · cross-channel agreement) — CS L6–7, L55–65.

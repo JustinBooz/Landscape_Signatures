@@ -27,6 +27,10 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-10 02:00 RULING (spatial coverage):** consistent + exhaustive + no manual orders — cross-border high-res LiDAR from the
+  neighbouring countries for the border buffer, the national 2 m cloud as the fallback wherever no higher resolution exists; the
+  Aargau Geodatenshop order is dropped (its 73 municipalities default to the national cloud). DECISIONS §8; register amendment +
+  execution with the Euler session.
 - **2026-09-10 05:00 corrected term union DONE (rc 0) — the targeted caption pass WORKED (RESULTS §3f).** With the per-family power
   floor: 2,724 of 5,262 eligible atoms term-associated (1,880 under the defect); **zone-specific atoms named 13 → 297 of 414**
   (54 → 305 term-associated). Terms are specific and place-consistent for the 157 named atoms that are not single drives — zone 9
