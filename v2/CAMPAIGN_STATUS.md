@@ -36,8 +36,9 @@ Dated state, one line each:
 - **2026-09-10 18:35 RULING: spatial build STOPPED (stage 3 held); priority = the e40 region-SAE chain + the terms union.** gemma4 caption
   lane launched now on GPU 0 (waiter cancelled; ~39 h → ≈ 09-12 morning; then the two-family union re-run); the e40 chain relaunch is
   the patch session's on GPU 1 (link stage oomd-killed 16:17 with 117 G free now); the ViT-L battery is in s05 (CPU) and its Leiden
-  stage resumes on a free card after. **Terms union with the presence fix (04:59): 286 of the 414 zone-specific atoms term-associated**
-  (154 multi-drive, 132 single-drive; 121 unnamed; 391 single-model readings pending gemma4).
+  stage resumes on a free card after. **Terms union with the presence fix (04:59): 286 of the 414 zone-specific atoms term-associated by the file's badge (BH q ≤ 0.01;
+  154 multi-drive) — 305 at uncorrected p ≤ 0.01, 302 by max consensus z > null q99; RESULTS §3f (Euler session) is the home and
+  states the criterion.** 391 of the 414 rest on the single targeted family pending gemma4.
 - **2026-09-10 02:20 RULING: the national spatial dataset build BEGINS in the background** (path-network extension parked). Stage 1
   battery + the streaming builder (fetch → COPC asset → encode windows → per-viewpoint records → discard) go to the Euler/spatial
   session now; the encode runs on GPU headroom (GPU 1 after the e40 chain, both cards after gemma4 ≈ 09-11), spatially stratified so a
