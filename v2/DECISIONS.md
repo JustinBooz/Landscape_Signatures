@@ -57,6 +57,18 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
 - **2026-08-23** — Mandate: **finalize / execute / close out geometry + language + clustering** (user) — CS L5.
 - **2026-09-02** — Close-out plan **Go** (09:15); critical path = clustering; user-requested audit of the 08-31/09-01 work → three lanes re-run on corrected instruments (forensics F12–F14) (user) — CS L72, L130–133.
 
+- **2026-09-11 ~11:45** — **The deliverable is a set of VALID REGIONS, each characterised by embeddings, geometry and words** (user: "The point is
+  that I want to be able to identify valid regions and characterize them with embeddings/geometry/words. I have not done that and you are reporting it
+  as a result instead of a failure, which is what it is to me." → recommendation → "Proceed"). Consequences: (1) the 0-signature / continuum outcome is
+  the answer to "are there clusters in embedding space", NOT the deliverable, and is reported as such; (2) a new lane, **content regionalization**
+  (`v2/content_regionalization_prereg.md`, step s44): regions derived in GEOGRAPHIC space from the per-place field of the shared content axes
+  (F3-35 cross-family primary; FD-76 DINO-pair and the raw cell-mean embedding as comparison frames), spatially constrained clustering on the 1-km
+  cell lattice, a K ladder (no single K chosen), per-region validity = boundary contrast against a variogram-matched smooth-field null +
+  split-half reproducibility (halves by capture sequence) + cross-backbone reproducibility on the same axes + capture badge; output = a region map
+  with a validity score per region and the list of what failed; (3) then one profile per surviving region (axes with names, atoms with two-channel
+  words, word clusters, montages, geometry, capture share); (4) comparison against the 53 variety zones, cantons and biogeoregions. The 53
+  variety zones stay the unit set of the finished lanes; they were never validated as content regions and are not the deliverable.
+
 ## 4. Geometry
 
 - **2026-07-15** — G6 verdict instrument = the certified s07g **V2 density-mode-persistence** readout + maximally-scaled H0, on the full row set AND a scene-deduped variant, within each corrected source, the expansion, and pooled; the retired sphere/dispersion argparse default may never carry the verdict (agent decision, D5) — D15 D5; PA #2(f); PAD L165–176.
