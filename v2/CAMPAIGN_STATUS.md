@@ -27,6 +27,9 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-11 03:05 ZONE CONCEPT PROFILES RE-RUN on the two-family set (RESULTS §4d updated in place):** 200 clusters, 115 zone-
+  specific, cohesion 0.28, one capture-dominated cluster; the molmo2-only concepts stand and sharpen (zone 20 gains *glacier · ice ·
+  crevasse*). Two-family terms union running (Euler, since 03:00).
 - **2026-09-11 03:00 / 06:55 — both halves of the user's 18:35 ruling ("finish the 40-epoch chain and the terms union") are now
   RUNNING, both CPU-only, the GPU hold untouched.** (1) Term union re-run on the TWO-FAMILY store (molmo2 + gemma4, 139,930 caption rows
   over the same 69,965 frames): with both families above the power floor on every targeted positive set, the min-over-families consensus
