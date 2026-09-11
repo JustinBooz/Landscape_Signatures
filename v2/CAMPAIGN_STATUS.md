@@ -36,8 +36,11 @@ Dated state, one line each:
 - **2026-09-11 08:10 REGION TERMS ON THE 40-EPOCH CODES DONE (patch, reg. 3):** channel B ranks all 32,767 atoms and 510 poles (bar
   vacuous — ranking only, as stated); **agreement with channel A: 0 of 30,554 atoms, Spearman median −0.47 (q05 −0.53, q95 −0.41)** —
   the SAME systematic negative correlation as the voided provisional run (−0.468 → −0.469) despite the hygiene amendment. Flagged to
-  the patch session: a consistent negative ρ over 30k atoms is not disagreement, it is a sign/orientation convention between the two
-  channels' rankings (or in the agreement code) and must be resolved before any channel-B reading is cited.
+  the patch session; **resolved 08:55 as the statistic's fill convention, not a sign flip:** the agreement Spearman fills each
+  channel's missing terms to the tail, and pushing synthetic lists through that path gives −0.478 ± 0.035 for two DISJOINT top-lists
+  (+0.38 for lists sharing 40 of 50) — the observed −0.469 sits on the disjoint value, i.e. the two channels' top-lists barely
+  intersect (overlap@10 ≥ 1 for 232 of 30,554 atoms). RESULTS §8c carries the calibration; a fill-free full-vocabulary orientation
+  test (`agreement_orientation.json`) is running for the sign-sensitive reading.
 - **2026-09-11 08:49 TWO-FAMILY term union DONE (rc 0) — the cross-model check costs 22 % of the names and removes the caveat
   (RESULTS §3f).** With molmo2 + gemma4 both above the power floor on every targeted set: zone-specific atoms **222 term-associated**
   (286 single-family), 130 of them multi-drive (154), and **0 named atoms rest on one family** (299 did) — 217 named by the two
