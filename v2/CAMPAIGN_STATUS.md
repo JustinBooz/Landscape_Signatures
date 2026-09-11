@@ -39,8 +39,12 @@ Dated state, one line each:
   the patch session; **resolved 08:55 as the statistic's fill convention, not a sign flip:** the agreement Spearman fills each
   channel's missing terms to the tail, and pushing synthetic lists through that path gives −0.478 ± 0.035 for two DISJOINT top-lists
   (+0.38 for lists sharing 40 of 50) — the observed −0.469 sits on the disjoint value, i.e. the two channels' top-lists barely
-  intersect (overlap@10 ≥ 1 for 232 of 30,554 atoms). RESULTS §8c carries the calibration; a fill-free full-vocabulary orientation
-  test (`agreement_orientation.json`) is running for the sign-sensitive reading.
+  intersect (overlap@10 ≥ 1 for 232 of 30,554 atoms). **Closed 09:40 (`agreement_orientation.json`, RESULTS §8c):** fill-free,
+  sign-sensitive Spearman over the full 11,571-term vocabulary on 20 sampled atoms −0.025 (range −0.09 … +0.04, 6 positive) — no
+  systematic sign; fill-free intersection Spearman median 0.00 (only 50 atoms have enough shared terms; the two top-lists share a
+  median of 1 term). Verdict: the caption and region-token channels are **unrelated at atom level, not opposed** — channel A has
+  no atom-level power (12 significant of 30,554) and the text tower ranks a different part of the vocabulary; the ρ column is not a
+  disagreement measure. Pole-level channel A (81 of 510) and atom-level channel B stand as separate products.
 - **2026-09-11 08:49 TWO-FAMILY term union DONE (rc 0) — the cross-model check costs 22 % of the names and removes the caveat
   (RESULTS §3f).** With molmo2 + gemma4 both above the power floor on every targeted set: zone-specific atoms **222 term-associated**
   (286 single-family), 130 of them multi-drive (154), and **0 named atoms rest on one family** (299 did) — 217 named by the two
