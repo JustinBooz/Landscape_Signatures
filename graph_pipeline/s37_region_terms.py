@@ -49,6 +49,10 @@ SAE_OUT = os.path.join(OUT_META, "region_sae" + SFX)
 STREAM_MARKER = os.path.join(OUT_META, "PATCH_STREAM_CERTIFIED.marker")
 BRIDGE_MARKER = os.path.join(HERE, "outputs_v2_7b/dinotxt_bridge/DINOTXT_BRIDGE_CERTIFIED.marker")
 TERM_CACHE = os.path.join(R, "v2_data/caption_campaign/caption_terms_cache.parquet")
+# Union caption set (user ruling 2026-09-11 ~10:20, DECISIONS): the targeted pass adds 69,965 frames
+# (molmo2 + gemma4, same extractor config, disjoint from the stratified 55,971) — the caption channel
+# runs over main ∪ targeted, deduplicated by image_uid with the main store first.
+TERM_CACHES = [TERM_CACHE, os.path.join(R, "v2_data/caption_campaign/targeted/regional_atoms/caption_terms_cache.parquet")]
 INVENTORY_TOP400 = os.path.join(R, "v2_data/curation/a2_vocab_inventory.json")
 MANIFEST = os.path.join(HERE, "outputs_v2_7b/manifest.parquet")
 VOCAB_FLOOR = 50
@@ -370,7 +374,18 @@ def cmd_vocab(a):
     import pandas as pd
     import collections
     os.makedirs(OUT, exist_ok=True)
-    d = pd.read_parquet(TERM_CACHE)
+    parts, seen, srcs = [], set(), {}
+    for cp in TERM_CACHES:
+        if not os.path.exists(cp):
+            log(f"vocab: caption cache absent, skipped: {cp}")
+            continue
+        dd = pd.read_parquet(cp)
+        dd = dd[~dd.image_uid.isin(seen)]                     # main store first; a uid is never double-counted
+        seen.update(dd.image_uid.unique())
+        srcs[os.path.basename(os.path.dirname(cp)) or "main"] = int(dd.image_uid.nunique())
+        parts.append(dd)
+    d = pd.concat(parts, ignore_index=True)
+    log(f"vocab: caption sources {srcs} -> {d.image_uid.nunique():,} frames, models {sorted(d.model.unique())}")
     frames = collections.defaultdict(set)
     per_model = collections.defaultdict(lambda: collections.Counter())
     for u, m, t in zip(d.image_uid, d.model, d.terms):
@@ -409,6 +424,7 @@ def cmd_vocab(a):
                 log(f"vocab: {mat}.npy was built for another vocabulary order (sha {have} != {vs}) -> removed; it is rebuilt from this vocabulary")
                 os.remove(mp)
     json.dump({"n_frames": len(uids), "n_terms": int(len(voc)), "n_multiword": int(voc.multiword.sum()), "vocab_sha1": vs,
+               "caption_sources": srcs,
                "n_bridge_top400": int(voc.bridge_top400.sum()), "floor": VOCAB_FLOOR, "models": sorted(per_model),
                "source": TERM_CACHE, "uids": uids, "at": time.strftime("%Y-%m-%dT%H:%M:%S")},
               open(os.path.join(OUT, "vocabulary_meta.json"), "w"))
