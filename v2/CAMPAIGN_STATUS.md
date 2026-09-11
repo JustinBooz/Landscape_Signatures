@@ -27,6 +27,14 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-11 03:00 / 06:55 — both halves of the user's 18:35 ruling ("finish the 40-epoch chain and the terms union") are now
+  RUNNING, both CPU-only, the GPU hold untouched.** (1) Term union re-run on the TWO-FAMILY store (molmo2 + gemma4, 139,930 caption rows
+  over the same 69,965 frames): with both families above the power floor on every targeted positive set, the min-over-families consensus
+  becomes a real cross-model check on the new frames — the question is how many of the 286 BH-named zone-specific atoms survive it.
+  (2) ViT-L arm on the 40-epoch codes (`s39-vitl-e40`, config `..._s0_e40`, 267 GB on EXTERNAL_3): the refit doubled reproducibility
+  (**seed_stable 1,114, was 717**; seed-pair T1 ≈ 2,820, was ≈ 2,400) and also raised **nuisance suspects to 505 (was 357)** — longer
+  fits resolve more capture-correlated structure, so the badge stays prominent in every ViT-L reading. My e20 regional-atom outputs are
+  wiped by the run (no stale results); the patch lane keeps its own e20 artefacts labelled superseded.
 - **2026-09-11 02:54 GEMMA4 TARGETED CAPTIONS DONE:** 69,965 captions in 8.3 h on the 5090 (2.3 frames/s — four times the August rate);
   the store's term cache rebuilt with two families (molmo2 + gemma4, 139,930 rows), `TARGETED_CAPTIONS_DONE.marker` re-written.
   Handed to the Euler session for the two-family terms union; the zone concept profiles (s43) re-run now on the enlarged set.
