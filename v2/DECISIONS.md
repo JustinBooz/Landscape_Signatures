@@ -167,6 +167,11 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
 - **2026-09-06 ~17:40** — ViT-L region SAE (2-epoch fits; 74 of 32,768 atoms seed-stable): **"Refit 20 epochs and re-score"** (user, to the Euler session's multiple-choice question; patch lane executes). The ViT-L regional test (s39) re-runs on the new codes; current ViT-L results stay PROVISIONAL.
 - **2026-09-06 ~17:40** — Channel B region-term scoring hygiene (design note S2: SpLiCE-style centering + the Amendment-3 hub-corrected null): **"Approve the hygiene re-run"** (user); s37 re-runs after the current pass; naming tables switch to the corrected scores.
 
+- **2026-09-11 ~10:20** — Region-term caption channel gets the targeted captions (user: "Ok do that", on the recommendation that the
+  two-family targeted captions be fed into s37's channel A rather than training the region dictionary longer): the region↔term
+  scoring reads the union caption set (stratified campaign + targeted store, molmo2 + gemma4) for channel A; the 80-epoch point is
+  held in reserve. Patch session (s37).
+
 ## 8. Spatial leg
 
 - **2026-08-16** — LiDAR-derived geometry becomes a first-class modality: the latent space is visual × linguistic × SPATIAL (user) — `../v1/future_work_v1.md` §2a-1.

@@ -27,6 +27,9 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-11 10:20 RULING: the two-family targeted captions go into the region-term caption channel** (s37 channel A over the union
+  caption set; the same power fix that took the 7B atoms from 13 to 222 names); no further region-dictionary training (80 epochs in
+  reserve). Handed to the patch session.
 - **2026-09-11 09:45 USER RULING "Vit-l confirm chain and then spatial build" — stage 1 BUILT and CERTIFIED the same morning, no card
   taken (EULER_PLAN §9.1).** `record_build.py` + `record_battery.py`, **battery PASS 6/6** (completeness, provenance, fallback-no-gaps,
   idempotence, resume, pass-0 order), marker sha-pinned; real runs refuse without it. The order now matches the ruling's words at
