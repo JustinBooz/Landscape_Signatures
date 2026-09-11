@@ -69,7 +69,7 @@ meta.json}`. Frames F3 (primary), FD, RAW. CPU only; through the gated queue.
 **What this does not do.** It does not name regions (names are verbatim measured terms, approval-gated), and it does
 not choose K for the reader; it says at each rung which regions survive and why the others fail.
 
-## 6. Amendment 1 — choosing the rung (registered 2026-09-11 18:05; user: "we still need a principled way of selecting a k … not just picking one arbitrarily" → "Go ahead")
+## 6. Amendment 1 — choosing the rung (registered 2026-09-11 22:48; user: "we still need a principled way of selecting a k … not just picking one arbitrarily" → "Go ahead")
 
 The working rung is no longer "finest K with ≥ half valid". It is the **finest rung of the ladder that passes all four criteria**, each
 computed on the same tree and printed as a curve so the reader sees why:
