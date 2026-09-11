@@ -68,3 +68,25 @@ meta.json}`. Frames F3 (primary), FD, RAW. CPU only; through the gated queue.
 
 **What this does not do.** It does not name regions (names are verbatim measured terms, approval-gated), and it does
 not choose K for the reader; it says at each rung which regions survive and why the others fail.
+
+## 6. Amendment 1 — choosing the rung (registered 2026-09-11 18:05; user: "we still need a principled way of selecting a k … not just picking one arbitrarily" → "Go ahead")
+
+The working rung is no longer "finest K with ≥ half valid". It is the **finest rung of the ladder that passes all four criteria**, each
+computed on the same tree and printed as a curve so the reader sees why:
+
+1. **Null-bounded:** every region at K is sharper than the variogram-matched smooth field (no region a gradient alone could produce).
+2. **Stability:** split-half ARI and every cross-backbone ARI at K are within a margin of their maximum over the ladder, and so are they at
+   every coarser rung (a monotone chain from the top). Margin convention **0.25** of the maximum; the rungs at margins 0.10 and 0.50 are
+   printed beside it as the sensitivity.
+3. **Cross-frame agreement:** the frame's mean ARI with the other two frames (F3 / FD / RAW on the same cells) at K is within the same
+   margin of its maximum, chain rule as in 2.
+4. **Gap against the smooth null:** with W(K) = within-region sum of squares of the neighbour-pooled field divided by the total, the drop
+   W(K_prev) − W(K) at each rung must exceed the 95th percentile of the same drop on smooth-field draws regionalised by the same tree
+   procedure (100 draws F3, 60 draws FD / RAW), chain rule from the top. The Tibshirani gap log W_null − log W_obs is printed with it.
+
+Two rungs are published: the **working rung** (finest passing all four) and the **fine layer** (finest passing the two null-based
+criteria 1 and 4, where stability may already be decaying). The atlas may show both as a hierarchy. **The same rule is applied to
+the variety zones** on the content field: criterion 2 from their own recorded invariance / stability curves (`distinguished_k_curves`),
+criterion 4 with the zone partition held fixed at each of its rungs (does the zone partition explain more content variance than a smooth
+field would at that rung, and where does the gain stop). The zones are not retired (user 2026-09-11); this puts both partitions under
+one rule. Outputs `content_regions/k_selection/`.
