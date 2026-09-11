@@ -27,6 +27,7 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-11 11:20 — plain-language v2 summary written** (`v2/V2_SUMMARY_2026-09-11.md`: per strand what was tested, what came out, what it means, what is weak; verdict = continuum established, 0 signatures on three backbones, 30–35 stable nameable axes, regions differ by position and scene/element frequency not by own directions, zone concepts as word clusters). Copied to the Drive results folder root and `v2_snapshot_2026-09-11/` (with RESULTS, DECISIONS, README, CAMPAIGN_STATUS) via the GVFS mount.
 - **2026-09-11 10:20 RULING: the two-family targeted captions go into the region-term caption channel** (s37 channel A over the union
   caption set; the same power fix that took the 7B atoms from 13 to 222 names); no further region-dictionary training (80 epochs in
   reserve). Handed to the patch session.
@@ -1387,4 +1388,3 @@ Dated state, one line each:
 
 ---
 Older dated entries (2026-07-14 → 2026-08-25): [`archive/CAMPAIGN_LOG_2026-07-14_to_2026-08-25.md`](archive/CAMPAIGN_LOG_2026-07-14_to_2026-08-25.md).
-- **2026-09-11 11:20 — plain-language v2 summary written** (`v2/V2_SUMMARY_2026-09-11.md`: per strand what was tested, what came out, what it means, what is weak; verdict = continuum established, 0 signatures on three backbones, 30–35 stable nameable axes, regions differ by position and scene/element frequency not by own directions, zone concepts as word clusters). Copied to the Drive results folder root and `v2_snapshot_2026-09-11/` (with RESULTS, DECISIONS, README, CAMPAIGN_STATUS) via the GVFS mount.
