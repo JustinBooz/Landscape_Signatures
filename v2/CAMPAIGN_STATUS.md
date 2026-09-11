@@ -27,6 +27,9 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-11 02:54 GEMMA4 TARGETED CAPTIONS DONE:** 69,965 captions in 8.3 h on the 5090 (2.3 frames/s — four times the August rate);
+  the store's term cache rebuilt with two families (molmo2 + gemma4, 139,930 rows), `TARGETED_CAPTIONS_DONE.marker` re-written.
+  Handed to the Euler session for the two-family terms union; the zone concept profiles (s43) re-run now on the enlarged set.
 - **2026-09-10 20:04 ViT-L GEOMETRY BATTERY DONE (fourth backbone; RESULTS §2 block):** ID consensus 15.2; H0 continuum-leaning (gap
   0.32, giant 99.97 %); density collapse; clusterability continuum-leaning 2 signals (297 effective Leiden communities); geodesics
   median distortion 3.67, folds 4.6 %; 7B↔ViT-L geodesic Spearman 0.77; s07l CKA 0.895, kNN-Jaccard 0.36, partition AMI 0.63. Every
