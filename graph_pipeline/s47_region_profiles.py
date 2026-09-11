@@ -38,6 +38,7 @@ RUNGS = [12, 48]
 N_NULL_ATOMS = 200
 N_NULL_WORDS = 100
 TOP_ATOMS = 12
+MIN_INCIDENCE = 0.01                    # an enriched atom must fire in >= 1 % of the region's frames (rare exclusive atoms are single drives)
 TOP_TERMS = 40
 N_MONTAGE = 16
 MONTAGE_CANDIDATES = 3000
@@ -171,9 +172,7 @@ def main():
             zmean = F[m].mean(0); order = np.argsort(-np.abs(zmean))
             L += ["", "## Axes (mean standardised position of the region's cells; verbatim pole terms of the environment-axes table)", "",
                   "| axis | z | pole terms (the side the region sits on) |", "|---|---|---|"]
-            for k in order[:8]:
-                if abs(zmean[k]) < 0.5:
-                    break
+            for k in order[:6]:
                 L.append(f"| {k} | {zmean[k]:+.2f} | {terms_ax.get(int(k), ('', ''))[0 if zmean[k] > 0 else 1]} |")
             L.append(""); L.append("all 35: " + " ".join(f"{k}:{zmean[k]:+.1f}" for k in range(len(zmean))))
             # atoms
@@ -184,10 +183,10 @@ def main():
                 if len(sh) < 5:
                     null[s] = corpus_inc; continue
                 w = cell_n[sh]; null[s] = (INC[sh] * w[:, None]).sum(0) / w.sum()
-            mu_n, sd_n = null.mean(0), np.maximum(null.std(0), 1e-6)
+            mu_n, sd_n = null.mean(0), np.maximum(null.std(0), 0.1 * corpus_inc + 1e-6)   # floor: a null that never sees the atom is not evidence
             zat = (inc_in - mu_n) / sd_n; lift = inc_in / np.maximum(corpus_inc, 1e-9)
-            top = [i for i in np.argsort(-zat) if lift[i] >= 2.0][:TOP_ATOMS]
-            L += ["", f"## Atoms (7B scene atoms enriched in the region; incidence vs {N_NULL_ATOMS} torus shifts of the region's cell set; lift ≥ 2; annotations, not names)", "",
+            top = [i for i in np.argsort(-zat) if lift[i] >= 2.0 and inc_in[i] >= MIN_INCIDENCE][:TOP_ATOMS]
+            L += ["", f"## Atoms (7B scene atoms enriched in the region; incidence vs {N_NULL_ATOMS} torus shifts of the region's cell set; lift ≥ 2, incidence ≥ {MIN_INCIDENCE:.0%} of the region's frames; annotations, not names)", "",
                   "| atom | lift | z | incidence in region | DINO.txt top-5 (s42) | caption channel A (s39) |", "|---|---|---|---|---|---|"]
             for i in top:
                 at = int(powered[i])
