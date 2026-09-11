@@ -238,3 +238,38 @@ picker with the RAM-aware wait and never pre-empts a running lane.
 killed region resumes without duplication); (2) the streaming builder (fetch region → best-density asset per the
 09-10 coverage rule → encode_windows on the GPU → persist per-viewpoint records → discard points), resumable per
 region; (3) first region only after the battery passes and only on GPU 1 once the e40 chain lands.
+
+### 9.1 Stage 1 built and CERTIFIED (2026-09-11; user ruling 09:45 "Vit-l confirm chain and then spatial build")
+
+`v2/spatial/record_build.py` (orchestrator + record writer; the encoding stays `encode_windows.py`, unchanged and
+certified) and `v2/spatial/record_battery.py` (stage-1 certification, **PASS 6/6**, marker sha-pinned over both
+files). Real runs REFUSE until the marker is valid and a card is released — `--dry-run` plans and prices only.
+
+**The run order now realises the ruling's own words ("one viewpoint per 1 km cell across the whole country first,
+then densify") at WINDOW level, not cell level.** Every window is tagged with its 1-km cell and its rank inside it
+(rank 0 = the window serving that cell's most viewpoints); the run is sorted by (rank, 20-km block, seeded jitter).
+**Pass 0 therefore puts one window in every inhabited cell in the country**, and each later pass densifies:
+
+| level | pass 0 windows | pass 0 GPU-h | frames covered by pass 0 | full level GPU-h |
+|---|---|---|---|---|
+| W1 (100 m) | 38,689 | 10.6 | 1,393,686 | 294 |
+| W2 (200 m) | 38,708 | 22.1 | 2,511,078 | 330 |
+| W3 (400 m) | 38,531 | 43.5 | 4,731,855 | 279 |
+| W4 (800 m) | 38,203 | 7.4 | 9,249,400 | 18 |
+| **all four** | **154,131** | **83.6** | — | **921** |
+
+So **a complete coarse national record at all four scales costs ~3.5 card-days (83.6 GPU-h), 9 % of the full build**,
+and the widest level alone — 7.4 GPU-h, one overnight — already describes 9.2 M of the 16.6 M frames, because an
+800 m window serves many viewpoints. The remaining 837 GPU-h is densification that can stop at any point without
+leaving a hole in the map.
+
+**Certification arms (all PASS):** completeness (one record per viewpoint per level, none lost or duplicated);
+provenance (source_id / density / licence / encoder / cycle / voxel / window id / offset / clipped fraction non-null
+on every row and matching what the coverage rule chose); **fallback (a tile with no high-density source is written
+with the national 2 m cloud, never dropped — the "no gaps" half of §8)**; idempotence (a finished cell rebuilds
+byte-identically); resume (a killed run rebuilds exactly the lost shards, no duplicates); order (pass 0 touches
+every inhabited cell exactly once).
+
+**Footprint at launch:** records ≈ 70 GB for all four levels on EXTERNAL_3 (406 GB free); buffered points transient,
+one region at a time, deleted after encoding; ~10–14 GB host RAM per worker; one card at a time through the
+emptiest-card picker, GPU 1 first, yielding to every ruled lane. Nothing starts until the ViT-L confirm chain lands.

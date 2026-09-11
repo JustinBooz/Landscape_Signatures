@@ -27,6 +27,12 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-11 09:45 USER RULING "Vit-l confirm chain and then spatial build" — stage 1 BUILT and CERTIFIED the same morning, no card
+  taken (EULER_PLAN §9.1).** `record_build.py` + `record_battery.py`, **battery PASS 6/6** (completeness, provenance, fallback-no-gaps,
+  idempotence, resume, pass-0 order), marker sha-pinned; real runs refuse without it. The order now matches the ruling's words at
+  WINDOW level: **pass 0 = one window in every inhabited 1-km cell nationally — 154,131 windows, 83.6 GPU-h (3.5 card-days) for a
+  complete coarse record at all four scales, 9 % of the 921 GPU-h full build**; W4 alone (7.4 GPU-h, one night) already covers 9.25 M
+  of 16.58 M frames. Records ≈ 70 GB on EXTERNAL_3. Waiting on the confirm chain before any GPU.
 - **2026-09-11 09:45 RULING (idle cards): ViT-L clustering confirm chain now, then the national spatial build.** Chain driver being
   written on the trio's phase-3 recipe (`_run_wsf_v2.sh phase3` + the refill's env: SOFTMIX_KREF_FLOOR / MEDOID_MIN_SIZE /
   CLUSTER_MIN_SIZE 100, HDBSCAN_KNN_K 50); the Euler session builds stage 1 (battery) + the streaming builder meanwhile and takes the
