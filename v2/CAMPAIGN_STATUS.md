@@ -27,6 +27,10 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-11 09:45 RULING (idle cards): ViT-L clustering confirm chain now, then the national spatial build.** Chain driver being
+  written on the trio's phase-3 recipe (`_run_wsf_v2.sh phase3` + the refill's env: SOFTMIX_KREF_FLOOR / MEDOID_MIN_SIZE /
+  CLUSTER_MIN_SIZE 100, HDBSCAN_KNN_K 50); the Euler session builds stage 1 (battery) + the streaming builder meanwhile and takes the
+  cards when the chain lands.
 - **2026-09-11 08:49 TWO-FAMILY TERMS UNION DONE (Euler session; RESULTS §3f is the home):** with molmo2 + gemma4 on the targeted
   frames the min-over-models consensus is a real cross-model check — **222 of the 414 zone-specific atoms term-associated by the badge
   (BH q ≤ 0.01; 231 at p ≤ 0.01; 245 by z > null q99), 130 of them multi-drive**; 185 unnamed, 7 underpowered; 391 rest on the two

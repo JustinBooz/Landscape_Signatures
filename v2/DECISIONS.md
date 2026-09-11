@@ -216,6 +216,12 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
   and the terms union's second family — the gemma4 caption lane starts now on GPU 0 instead of waiting for the ViT-L battery; the
   battery's remaining GPU stage (reference Leiden) yields and resumes after.
 
+- **2026-09-11 ~09:45** — Idle cards (user): **"Vit-l confirm chain and then spatial build"** → (1) the clustering confirm chain runs
+  on the fourth backbone now (full graphs + Leiden, stability/confidence/medoids, spatial/external/negative controls, soft-mixture,
+  nuisance, STL enrichment, s07g/s07h/s07e/s14 with the fragment floor 100 — the trio's phase-3 recipe, ViT-L read against the trio
+  through the identity alignment); (2) the national spatial build (stage 3, held since 09-10 18:35) starts AFTER the chain, on the
+  02:20 design (stage 1 battery first, stratified order, cost quoted before the first region); the path-network extension stays parked.
+
 ## 9. Element Atlas / SLFM
 
 - **2026-09-02 13:00** — **The Element Atlas is the CONSUMER AT THE END** of the patch-SAE, DINO.txt-atom and spatial-record lanes — "everything not done gets done rigorously and exhaustively before the element atlas" (user) — per-element record with pluggable channels (inventory: CLS + PATCH atoms · geography: every zone frame + partition · language: caption terms + DINO.txt patch terms + patch-SAE co-localization · form: LiDAR record · cross-channel agreement) — CS L6–7, L55–65.
@@ -244,6 +250,8 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
 - **OPEN (needs user)** — Data_2 is 100 % full — CS L22, L97.
 
 ## 11. Superseded rulings (both states, dated)
+- **2026-09-10 18:35 → 2026-09-11 09:45** — "stop the spatial process" → "ViT-L confirm chain and then spatial build" (the
+  build resumes after the chain, on the 02:20 design).
 - **2026-09-10 02:20 → 18:35** — "begin making the spatial dataset in the background" → "stop the spatial process; finish the
   40-epoch chain and the terms union" (stage 3 held; path-network extension stays parked).
 
