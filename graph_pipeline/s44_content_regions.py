@@ -49,7 +49,7 @@ JACCARD_BAR = 0.5
 RAW_PCA = 64
 REFINE_ITERS = 10
 MARKER = "CONTENT_REGIONS_CERTIFIED.marker"
-BATTERY_NOISE = 0.3                     # per-cell noise sd relative to a unit-variance field (cell means at n >= 8; the real
+BATTERY_NOISE = 0.45                    # per-cell noise sd relative to a unit-variance field (cell means at n >= 8; the real
                                         # split-half reliability per axis is measured in `fields` and printed beside this)
 
 
