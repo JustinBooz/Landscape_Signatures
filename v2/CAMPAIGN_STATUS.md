@@ -27,6 +27,12 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-11 08:49 TWO-FAMILY TERMS UNION DONE (Euler session; RESULTS §3f is the home):** with molmo2 + gemma4 on the targeted
+  frames the min-over-models consensus is a real cross-model check — **222 of the 414 zone-specific atoms term-associated by the badge
+  (BH q ≤ 0.01; 231 at p ≤ 0.01; 245 by z > null q99), 130 of them multi-drive**; 185 unnamed, 7 underpowered; 391 rest on the two
+  targeted families, 16 on four. Fewer than the single-family 286 because two families must now agree; readings are cleaner (a6242
+  *water · lake · boat*; a6050 *track · train · railway · station*; a3111 *power · tower · power line*; a5255 *crane · construction
+  site*; a16277 *cyclist · bicycle · bike*). Over all tested atoms: 2,482 of 5,262 term-associated.
 - **2026-09-11 08:10 REGION TERMS ON THE 40-EPOCH CODES DONE (patch, reg. 3):** channel B ranks all 32,767 atoms and 510 poles (bar
   vacuous — ranking only, as stated); **agreement with channel A: 0 of 30,554 atoms, Spearman median −0.47 (q05 −0.53, q95 −0.41)** —
   the SAME systematic negative correlation as the voided provisional run (−0.468 → −0.469) despite the hygiene amendment. Flagged to
