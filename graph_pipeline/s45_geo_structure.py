@@ -287,8 +287,9 @@ def cmd_subspace(a):
     rng = np.random.default_rng(a.seed)
     pars, _ = S44.fit_variograms(fld["gx"], fld["gy"], fld["F"], rng)
     rngs = pars[:, 0] * 3.0
-    sets = {"long": np.flatnonzero(rngs >= LONG_RANGE_CELLS), "short": np.flatnonzero(rngs < LONG_RANGE_CELLS)}
-    log(f"subspace {a.frame}: practical ranges (cells) {np.round(rngs, 1).tolist()}; long {sets['long'].tolist()} short {sets['short'].tolist()}")
+    thr = float(np.median(rngs))               # split at the MEDIAN practical range (a fixed 5-km cut left "short" empty:
+    sets = {"long": np.flatnonzero(rngs >= thr), "short": np.flatnonzero(rngs < thr)}   # every axis exceeds 5 km at cell level, 16:03)
+    log(f"subspace {a.frame}: practical ranges (cells) {np.round(rngs, 1).tolist()}; split at median {thr:.1f}; long {sets['long'].tolist()} short {sets['short'].tolist()}")
     for name, ax in sets.items():
         d = out_dir(name, a.frame)
         if os.path.exists(os.path.join(d, "regions.parquet")) and not a.force:
@@ -304,7 +305,7 @@ def cmd_subspace(a):
         if fld["terms"]:
             regions["extreme_axes_terms"] = regions.extreme_axes.map(
                 lambda s: "; ".join(f"axis {k} {'+' if v > 0 else '−'}{abs(v):.1f} ({axis_terms(fld['terms'], k, v)})" for k, v in json.loads(s)))
-        meta.update({"subspace": name, "axes": ax.tolist(), "ranges_cells": rngs.round(2).tolist(), "frame": a.frame})
+        meta.update({"subspace": name, "axes": ax.tolist(), "ranges_cells": rngs.round(2).tolist(), "split_cells": thr, "frame": a.frame})
         cells["cell"] = fld["cells"][idx]
         regions.to_parquet(os.path.join(d, "regions.parquet"), index=False); ladder.to_parquet(os.path.join(d, "ladder.parquet"), index=False)
         cells.to_parquet(os.path.join(d, "cells.parquet"), index=False); json.dump(meta, open(os.path.join(d, "meta.json"), "w"), indent=2)
