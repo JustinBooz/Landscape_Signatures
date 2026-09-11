@@ -775,15 +775,35 @@ def cmd_agree(a):
             pa = {t: i for i, t in enumerate(ra)}; pb = {t: i for i, t in enumerate(rb)}
             xa = np.array([pa.get(t, len(ra)) for t in common]); xb = np.array([pb.get(t, len(rb)) for t in common])
             rho = float(np.corrcoef(np.argsort(np.argsort(xa)), np.argsort(np.argsort(xb)))[0, 1])
+        # fill-free statistic (2026-09-11): the registered `spearman_top` fills each channel's MISSING terms
+        # to the tail, which on near-disjoint top-lists FORCES rho = -0.478 +- 0.035 (calibrated in
+        # `scripts/one_off/_s37_agree_orientation.py`; an agreeing pair gives +0.38). It is kept for the
+        # registered badge but is not interpretable on its own; `spearman_intersection` uses only terms both
+        # channels rank (>= 5 required) and is the number to read.
+        inter = [t for t in ra if t in set(rb)]
+        rho_i = float("nan")
+        if len(inter) >= 5:
+            pa_i = {t: i for i, t in enumerate(ra)}; pb_i = {t: i for i, t in enumerate(rb)}
+            xa_i = np.array([pa_i[t] for t in inter]); xb_i = np.array([pb_i[t] for t in inter])
+            rho_i = float(np.corrcoef(np.argsort(np.argsort(xa_i)), np.argsort(np.argsort(xb_i)))[0, 1])
         badge = bool(ov >= AGREE_OVERLAP and (rho == rho) and rho >= AGREE_RHO)
-        rows.append({"atom": at, "overlap_at10": ov, "spearman_top": rho, "language_agree": badge,
+        rows.append({"atom": at, "overlap_at10": ov, "overlap_at50": len(set(ra[:50]) & set(rb[:50])),
+                     "n_intersection": len(inter), "spearman_intersection": rho_i,
+                     "spearman_top_FILL_BIASED": rho, "spearman_top": rho, "language_agree": badge,
                      "caption_only": bool(A.loc[at].n_sig > 0 and not badge),
                      "top10_channel_a": list(A.loc[at].ranked_terms[:10]), "top10_channel_b": list(B.loc[at].ranked_terms[:10]),
                      "n_sig_channel_a": int(A.loc[at].n_sig)})
     df = pd.DataFrame(rows)
     df.to_parquet(os.path.join(OUT, "atom_terms_agreement.parquet"), index=False)
+    ok = df.spearman_intersection.notna()
     summ = {"n_atoms": len(df), "n_language_agree": int(df.language_agree.sum()), "overlap_dist": np.bincount(df.overlap_at10, minlength=11).tolist(),
-            "rho_quantiles": df.spearman_top.quantile([0.05, 0.25, 0.5, 0.75, 0.95]).round(3).to_dict(),
+            "overlap_at10_mean": float(df.overlap_at10.mean()), "overlap_at50_mean": float(df.overlap_at50.mean()),
+            "intersection_size_quantiles": np.quantile(df.n_intersection, [0.1, 0.5, 0.9]).tolist(),
+            "n_with_ge5_common": int(ok.sum()),
+            "spearman_intersection_quantiles": (df.spearman_intersection[ok].quantile([0.05, 0.5, 0.95]).round(3).to_dict() if ok.any() else None),
+            "rho_quantiles_FILL_BIASED": df.spearman_top.quantile([0.05, 0.25, 0.5, 0.75, 0.95]).round(3).to_dict(),
+            "fill_bias_calibration": {"disjoint_lists": -0.478, "sd": 0.035, "agreeing_lists": 0.38,
+                                      "source": "scripts/one_off/_s37_agree_orientation.py"},
             "V": V, "partial": PARTIAL, "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
     json.dump(summ, open(os.path.join(OUT, "agreement_summary.json"), "w"), indent=1, default=float)
     if not PARTIAL:
