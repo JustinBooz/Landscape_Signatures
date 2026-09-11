@@ -75,13 +75,26 @@ def main():
     sm = os.path.join(a.out, "registration.json")
     if os.path.exists(sm):
         cfg = str(json.load(open(sm)).get("codes_override", {}).get("path", ""))[-60:]
+    # which vocabulary named these atoms (it was re-scored on the union caption set 2026-09-11) — recorded, not assumed
+    vocab = {}
+    for mp in ("channel_b_meta.json", "vocabulary_meta.json", "text_full_matrix_meta.json"):
+        fp = os.path.join(a.region_terms, mp)
+        if os.path.exists(fp):
+            try:
+                j = json.load(open(fp))
+                for k in ("vocab_sha1", "n_terms", "n_vocab", "n_caption_frames", "config"):
+                    if k in j and k not in vocab:
+                        vocab[k] = j[k]
+            except Exception:  # noqa: BLE001
+                pass
     lines = [f"# ViT-L region atoms — naming reading ({time.strftime('%F %H:%M')})", "",
              "Channel B = the amended (centered, hub-corrected) region↔term table, read by RANK (`ranked_terms` / `z_top`); "
              "its `n_sig` / `sig_terms` are NOT used — that bar clears every atom because the null draws random region sets "
              "while an atom's regions are co-activation-selected. Channel A is power-limited at region level and appears only "
              "where a family-wise association exists. **Only the reproducible core (mutual-best consensus or seed-stable) is "
              "published**; outside it the rankings decay into generic caption vocabulary. Capture badges travel with each row. "
-             f"No name is invented. {('Codes: ' + cfg) if cfg else ''}", ""]
+             f"No name is invented. {('Codes: ' + cfg) if cfg else ''}"
+             + (f" · Vocabulary: {json.dumps(vocab)}" if vocab else ""), ""]
     nb = int(pd.Series(m.get("nuisance_suspect", False)).fillna(False).astype(bool).sum())
     lines.append(f"Member rows {len(m):,} over {m.atom.nunique():,} atoms; reproducible core {int(core.sum()):,} rows "
                  f"over {m[core].atom.nunique():,} atoms; capture-suspect rows {nb:,}.\n")
