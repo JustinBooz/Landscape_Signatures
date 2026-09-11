@@ -27,6 +27,14 @@ Element-Atlas prerequisites, not started. Host RAM (125 GB) is the shared wall: 
 s07e ~27 G + patch stream ~11 G; every heavy job enters through `_gated_run.sh` with a gate ≥ its true peak.
 
 Dated state, one line each:
+- **2026-09-11 08:15 — amended channel B ready on the e40 codes (patch lane, REGION_TERMS_DONE 08:10); the ViT-L naming join is now a
+  script (`s39h_vitl_naming.py`), not an ad-hoc step.** It enforces the two rules rather than remembering them: channel B is read by
+  RANK (`ranked_terms` / `z_top`), never by its `n_sig` / `sig_terms` (that bar clears all 32,767 atoms — median 3,634 terms — because
+  the null draws random region sets while atoms are co-activation-selected; selection-aware null registered, unrun), and **only the
+  reproducible core (consensus_mutual_best or seed_stable) is published**, since outside it the rankings decay into generic caption
+  vocabulary. Capture badges (nuisance_suspect 505 on e40, layout 15) travel with every row. Channel A stays power-limited at region
+  level (12 of 30,554 atoms family-wise, flat across 2/20/40 epochs), so the A×B agreement badge of 0/30,554 is expected, not a
+  contradiction. It runs when the e40 chain reaches its end (pooling now).
 - **2026-09-11 03:05 ZONE CONCEPT PROFILES RE-RUN on the two-family set (RESULTS §4d updated in place):** 200 clusters, 115 zone-
   specific, cohesion 0.28, one capture-dominated cluster; the molmo2-only concepts stand and sharpen (zone 20 gains *glacier · ice ·
   crevasse*). Two-family terms union running (Euler, since 03:00).
