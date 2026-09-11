@@ -233,7 +233,8 @@ def fit_variograms(gx, gy, F, rng, max_cells=30.0, nlag=16, n_seeds=3000):
 
 def grf_draw(gx, gy, pars, rng):
     """Exponential-covariance GRF per axis by circulant embedding on the padded lattice, sampled at the cells."""
-    W = int(gx.max()) + 1; H = int(gy.max()) + 1
+    gx = gx - gx.min(); gy = gy - gy.min()          # origin-shifted: the field is stationary; absolute lattice indices
+    W = int(gx.max()) + 1; H = int(gy.max()) + 1     # (LV95 km) had made the FFT grid ~60x larger than the extent (15:50 fix)
     P, Q = 2 * W, 2 * H
     ix = np.minimum(np.arange(P), P - np.arange(P)); iy = np.minimum(np.arange(Q), Q - np.arange(Q))
     h = np.sqrt(ix[:, None] ** 2 + iy[None, :] ** 2)

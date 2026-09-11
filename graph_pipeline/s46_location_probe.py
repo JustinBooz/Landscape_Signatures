@@ -95,7 +95,7 @@ def load_embeddings(view, rows7):
     return X, ok
 
 
-def capture_beta(X, Dm, cell, n_sub=400_000, seed=0):
+def capture_beta(X, Dm, cell, n_sub=200_000, seed=0):
     """Within-cell OLS of the embedding on the capture design (a subsample): beta (p x D) in float32."""
     import torch
     rng = np.random.default_rng(seed)
@@ -107,9 +107,12 @@ def capture_beta(X, Dm, cell, n_sub=400_000, seed=0):
     def demean(T):
         m = torch.zeros(len(u), T.shape[1], device=dev).index_add_(0, inv_t, T) / cnt[:, None]
         return T - m[inv_t]
-    Xw, Dw = demean(Xs), demean(Ds)
-    beta = torch.linalg.solve(Dw.T @ Dw + 1e-3 * torch.eye(Dw.shape[1], device=dev), Dw.T @ Xw)
-    return beta.cpu().numpy()
+    Dw = demean(Ds)
+    Xs = demean(Xs)                      # in place of a second copy
+    beta = torch.linalg.solve(Dw.T @ Dw + 1e-3 * torch.eye(Dw.shape[1], device=dev), Dw.T @ Xs)
+    out = beta.cpu().numpy()
+    del Xs, Ds, Dw, beta; torch.cuda.empty_cache()
+    return out
 
 
 def train_probe(X, Dm, Dbar, beta, y, C, idx_train, idx_test, seed=0):
@@ -145,6 +148,7 @@ def train_probe(X, Dm, Dbar, beta, y, C, idx_train, idx_test, seed=0):
         for b0 in range(0, len(idx_test), 32768):
             ii = idx_test[b0:b0 + 32768]
             top5[b0:b0 + len(ii)] = W(feats(ii)).topk(5, dim=1).indices.cpu().numpy()
+    del W, opt, beta_t; torch.cuda.empty_cache()
     return top5
 
 
@@ -244,7 +248,9 @@ def main():
             log(f"{view}/{split}: top-1 {m['top1']:.3f} top-5 {m['top5']:.3f} (chance {1 / C:.4f}); km error median {m['km_median']:.1f}, "
                 f"within 10 km {m['within_10km']:.2f} / 30 km {m['within_30km']:.2f}")
             blocks[f"recall_{view}_{split}"] = rec
+            import torch; torch.cuda.empty_cache()
         del X
+        np.savez(os.path.join(d, "confusions_partial.npz"), **{k.replace("/", "__"): v for k, v in confs.items()})
     np.savez(os.path.join(d, "confusions.npz"), **{k.replace("/", "__"): v for k, v in confs.items()})
     # regions
     main_key = f"{S44.ANCHOR}/full"
