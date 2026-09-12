@@ -69,6 +69,12 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
   words, word clusters, montages, geometry, capture share); (4) comparison against the 53 variety zones, cantons and biogeoregions. The 53
   variety zones stay the unit set of the finished lanes; they were never validated as content regions and are not the deliverable.
 
+- **2026-09-12 ~09:10** — **Content regions adopted for the atlas (user: "I'll adopt your recommendation as well"):** the FINE map = the persistent
+  region set of the DINO-pair frame (FD, 76 axes; 41 lineages, 94 % coverage; chosen over the raw frame because its regions carry a cross-backbone
+  test), the COARSE, model-independent layer = the F3 frame at K = 12 (10 valid regions); the variety zones stay (not retired, user 2026-09-11)
+  as a field overlay and comparison partition. Rung selection = Amendment 2 persistence (Amendment 1's chain rule stands in the record as the
+  registered-then-superseded rule). Profiles (s47) re-run on the FD persistent set. Also: "Relaunch the vit-l confirm chain (make sure it finishes)".
+
 ## 4. Geometry
 
 - **2026-07-15** — G6 verdict instrument = the certified s07g **V2 density-mode-persistence** readout + maximally-scaled H0, on the full row set AND a scene-deduped variant, within each corrected source, the expansion, and pooled; the retired sphere/dispersion argparse default may never carry the verdict (agent decision, D5) — D15 D5; PA #2(f); PAD L165–176.
