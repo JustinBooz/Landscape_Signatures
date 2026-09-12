@@ -69,6 +69,14 @@ layers:                        # R1 — the cultural-geography layer set (absent
                       role: "continuous municipality targets (27 route-A columns) — element x indicator correlation panel, NOT a class layer"}
 
 signature_frame:               # R2 — what "signature" means for element -> signature
+  # 2026-09-12 RULING (DECISIONS): the PRIMARY signature frame is the CONTENT-REGION set — the FD persistent lineages
+  # (content_regionalization Amendment 2; `content_regions/persistence/FD/cells_persistent.parquet`, 41 lineages, finest
+  # admitted region per 1-km cell; regional atoms on it in `regional_atoms_fd/`, layer fd_region) with the F3 K = 12 regions as
+  # the coarse model-independent layer. The variety zones below stay as the COMPARISON partition and field overlay (not retired).
+  primary_frame: content_regions_fd_persistent
+  primary_source: content_regions/persistence/FD/cells_persistent.parquet
+  primary_col: lineage
+  coarse_layer: {source: content_regions/F3/cells.parquet, col: region_k12}
   # The CERTIFIED joint-scheme zones of the 7B variety field (s27 amendment 3; K* = 48 is the
   # instrument's certified ceiling — a K=193 cut exists only for the caption sample and is NOT
   # certified, so it is not a rung). Contiguity-Ward on a disconnected lattice yields more labels
