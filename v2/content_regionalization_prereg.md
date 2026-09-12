@@ -112,3 +112,17 @@ by 5-km blocks (multinomial logistic + gradient boosting; F3 / FD / RAW fields; 
 on STL lines (as s45); (d) PERMANOVA of STL on the atom composition (as s45). If STL is recoverable from the field at high
 accuracy, the fine structure is in the field and the partitioner is at fault; if not, the photographs carry coarser structure than
 the terrain typology — a finding either way. Outputs `content_regions/persistence/<frame>/` and `content_regions/stl_check/`.
+
+## 8. Amendment 3 — sample-size floors for the adopted region set (registered 2026-09-12 09:40; user: "If we need more captions or anything else we need to make sure we have them and that sample sizes are robust and principled")
+
+- **Word profiles:** every FD persistent lineage carries **≥ 1,000 captioned frames** (the rung-B size of the local-axes ladder; at n = 1,000 a term at
+  a 1 % base rate enriched 3× reaches a Fightin' Words z ≈ 4.5, i.e. detectable at the registered bars). Lineages below the floor receive a
+  targeted caption pass (s50): eligible as the campaign sampler, not already captioned, one frame per exact scene, ≤ 5 per capture day × camera,
+  allocated across the lineage's cells in proportion to their frame counts, seeded; families molmo2 + gemma4 (the two-family design of the atom
+  pass). Store `v2_data/caption_campaign/targeted/fd_lineages/`.
+- **Lineage-specific atoms (channel A):** as the zone-specific atom pass — **300 in-lineage firing frames per lineage-specific atom** (top by
+  activation, scene-deduplicated, ≤ 10 per capture sequence), for atoms not already covered by the 2026-09-06 pass; run after s39 on the
+  lineages classifies them. Same two families.
+- **Atom membership on lineages:** the s39 class-power floors stand (≥ 30 cells and ≥ 15 five-km blocks per class); lineages below them are
+  described, never tested, and listed.
+- Backfill order (user "Go ahead"): s39 on lineages → caption floors → s43 on lineages → s34 / s38 on lineages → Element Atlas registration.
