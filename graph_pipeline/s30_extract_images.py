@@ -96,7 +96,7 @@ def main():
         try:
             tp = resolve(r.embedding_file)[0]
             verify_identity(tp)
-        except (KeyError, RuntimeError) as e:
+        except (KeyError, RuntimeError, TypeError) as e:      # TypeError: the canonical index carries a non-string (NaN) path for a tar not on disk (2026-09-12)
             no_tar.append((str(r.image_uid), f"tar {tb} unresolved: {e}"))
             continue
         jobs.setdefault(tp, []).append((str(r.image_uid), str(r.sample_key),
