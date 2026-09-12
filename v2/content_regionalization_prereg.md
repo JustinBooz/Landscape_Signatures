@@ -126,3 +126,7 @@ the terrain typology — a finding either way. Outputs `content_regions/persiste
 - **Atom membership on lineages:** the s39 class-power floors stand (≥ 30 cells and ≥ 15 five-km blocks per class); lineages below them are
   described, never tested, and listed.
 - Backfill order (user "Go ahead"): s39 on lineages → caption floors → s43 on lineages → s34 / s38 on lineages → Element Atlas registration.
+- **Sized 2026-09-12 11:17 (s40 on the lineages, dry run):** 1,060 lineage-specific atoms (27 of 41 lineages; 379 sequence-concentrated, 681
+  multi-sequence) → **240,819 uncaptioned frames at N = 300** (728 atoms reach the target, 55 have < 30 in-lineage frames). Run in full at the
+  registered N, **multi-sequence atoms first** (their 179,254 frames), sequence-concentrated atoms last (a single drive's 300 frames add little
+  power and carry the badge); two families, sequential on the 4090 after the lineage floor pass (≈ 2 days of GPU). Store `targeted/fd_atoms/`.

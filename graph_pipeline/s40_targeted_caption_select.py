@@ -90,12 +90,15 @@ def log(m):
     print(f"[s40 {time.strftime('%H:%M:%S')}] {m}", flush=True)
 
 
+LAYER = "zone_k48"      # unit layer; --layer fd_region with --atoms-dir regional_atoms_fd for the FD persistent lineages (2026-09-12)
+
+
 def zone_atoms():
     al = pd.read_parquet(f"{ATOMS}/atom_layer_class.parquet")
-    zs = al[(al.layer == "zone_k48") & (al.geo_class == "zone-specific")]
+    zs = al[(al.layer == LAYER) & (al.geo_class == "zone-specific")]
     mem = pd.read_parquet(f"{ATOMS}/membership.parquet",
                           columns=["atom", "layer", "class_label", "member", "log2_lift"])
-    mem = mem[(mem.layer == "zone_k48") & mem.member & (mem.log2_lift >= LIFT_FLOOR)]
+    mem = mem[(mem.layer == LAYER) & mem.member & (mem.log2_lift >= LIFT_FLOOR)]
     by = mem.groupby("atom").class_label.apply(lambda s: sorted(int(c) for c in s))
     out = {}
     for r in zs.itertuples():
@@ -128,15 +131,21 @@ def main():
     ap.add_argument("--top", type=int, default=300)
     ap.add_argument("--store", default=STORE_DEFAULT)
     ap.add_argument("--dry", action="store_true", help="report counts only")
+    ap.add_argument("--layer", default=None, help="unit layer column in frame_units (default zone_k48)")
+    ap.add_argument("--atoms-dir", default=None, help="regional-atoms output dir (default outputs_v2_7b/regional_atoms)")
+    ap.add_argument("--campaign", default="regional_atoms")
     a = ap.parse_args()
+    global ATOMS, LAYER
+    if a.atoms_dir: ATOMS = a.atoms_dir
+    if a.layer: LAYER = a.layer
     assert config.VARIANT == "7b_v2", "run under LANDSCAPE_VARIANT=7b_v2"
     os.makedirs(a.store, exist_ok=True)
     t0 = time.time()
 
     atoms = zone_atoms()
     log(f"{len(atoms)} zone-specific atoms; zones per atom max {max(len(v) for v in atoms.values())}")
-    fu = pd.read_parquet(f"{ATOMS}/units/frame_units.parquet", columns=["row", "zone_k48"])
-    rows = fu.row.to_numpy(np.int64); z48 = fu.zone_k48.to_numpy(np.int32)
+    fu = pd.read_parquet(f"{ATOMS}/units/frame_units.parquet", columns=["row", LAYER])
+    rows = fu.row.to_numpy(np.int64); z48 = fu[LAYER].to_numpy(np.int32)
     log(f"frame_units {len(fu):,}")
     codes = sparse.load_npz(f"{ATOMS}/fields/codes_selector.npz")
     assert codes.shape[0] == len(fu), (codes.shape, len(fu))
@@ -230,7 +239,7 @@ def main():
         S[f"zone_k{k}"] = lab[six]
     S.loc[d > SITE_RADIUS_M, [f"zone_k{k}" for k in cuts]] = -1
     S["is_oversample"] = False
-    S["campaign"] = "regional_atoms"
+    S["campaign"] = a.campaign
     log(f"sites: {int((d <= SITE_RADIUS_M).sum()):,} within {SITE_RADIUS_M:.0f} m; "
         f"{int((d > SITE_RADIUS_M).sum()):,} outside (zone = -1)")
 
