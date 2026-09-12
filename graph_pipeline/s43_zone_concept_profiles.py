@@ -32,6 +32,7 @@ OUT = os.path.join(B7, "zone_concepts")
 MARKER = os.path.join(OUT, "ZONE_CONCEPTS_CERTIFIED.marker")
 MAIN = os.path.join(R, "v2_data", "caption_campaign")
 TARGETED = os.path.join(MAIN, "targeted", "regional_atoms")
+EXTRA_STORES = []          # further targeted stores joined into the union (set by callers, e.g. s47 adds targeted/fd_lineages; 2026-09-12)
 ZONES = os.path.join(B7, "variety_field", "native4096", "dimzones_assignment.parquet")
 CONCEPT_MARKER = os.path.join(HERE, "outputs_synthetic", "caption_concept_battery", "CAPTION_CONCEPT_BATTERY_CERTIFIED.marker")
 SITE_RADIUS_M, MIN_SHIFT_M = 3500.0, 10000.0
@@ -75,7 +76,7 @@ def load_union(vocab_min=MIN_FRAMES_TERM):
     from interrogation import io as iio
     import legc_caption_concept as CC
     caches = []
-    for store in (MAIN, TARGETED):
+    for store in (MAIN, TARGETED, *EXTRA_STORES):
         cp = os.path.join(store, "caption_terms_cache.parquet"); fp = os.path.join(store, "frames.parquet")
         if os.path.exists(cp) and os.path.exists(fp):
             c = pd.read_parquet(cp); f = pd.read_parquet(fp, columns=["image_uid", "row", "source"])
