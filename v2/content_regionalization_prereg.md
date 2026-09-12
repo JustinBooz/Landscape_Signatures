@@ -91,7 +91,7 @@ criterion 4 with the zone partition held fixed at each of its rungs (does the zo
 field would at that rung, and where does the gain stop). The zones are not retired (user 2026-09-11); this puts both partitions under
 one rule. Outputs `content_regions/k_selection/`.
 
-## 7. Amendment 2 — regions by persistence, and the STL check (registered 2026-09-12 00:20, POST HOC after the Amendment-1 verdicts; user: "That just isn't fine enough … why wouldn't a significant and finer structure emerge here?" → "Do both")
+## 7. Amendment 2 — regions by persistence, and the STL check (registered 2026-09-12 08:35, POST HOC after the Amendment-1 verdicts; user: "That just isn't fine enough … why wouldn't a significant and finer structure emerge here?" → "Do both")
 
 **Why (recorded as a change of rule after seeing results).** Amendment 1 scores partition reproducibility (ARI between whole
 partitions at one K) and a chain from the top; fine regions that are individually sharp and reproduced (24 of 48 at K 48, 28 of
