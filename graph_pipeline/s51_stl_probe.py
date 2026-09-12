@@ -83,9 +83,14 @@ def main():
     stl = pd.read_parquet(os.path.join(iio.out_dir("7b_v2"), "stl_point_validation.parquet"), columns=["TYP_NR", "NAME_DE"])
     names = stl.drop_duplicates("TYP_NR").set_index("TYP_NR").NAME_DE.to_dict()
     fd["typ"] = stl.TYP_NR.to_numpy()[fd.row.to_numpy()]
+    # capture design on the FULL draw (the row set the location probe used; a labelled subset hit a mixed-timezone parse), then subset
+    reg = load_registration(); fac = EA02.capture_factors("7b_v2", fd.row.to_numpy(np.int64), reg)
+    Dm_all, dnames = capture_design(fac, max_levels=int(reg["capture_factors"]["max_levels"])); Dm_all = Dm_all.astype(np.float32)
+    fd["_i"] = np.arange(len(fd))
     fd = fd[fd.typ >= 0].reset_index(drop=True)
     cells_per_type = fd.groupby("typ").cell.nunique(); keep = cells_per_type[cells_per_type >= MIN_CELLS_TYPE].index
     fd = fd[fd.typ.isin(keep)].reset_index(drop=True)
+    Dm = Dm_all[fd["_i"].to_numpy()]; Dbar = Dm.mean(0); del Dm_all
     classes, y = np.unique(fd.typ.to_numpy(), return_inverse=True); C = len(classes)
     fd["block"] = (fd.gx // BLOCK_CELLS) * 100000 + (fd.gy // BLOCK_CELLS)
     log(f"{len(fd):,} labelled frames, {C} types (≥ {MIN_CELLS_TYPE} cells); majority {np.bincount(y).max() / len(y):.3f}")
@@ -99,8 +104,6 @@ def main():
         folds.append((tr, te))
     log("folds: " + ", ".join(f"{len(tr):,}/{len(te):,}" for tr, te in folds))
     rows7 = fd.row.to_numpy(np.int64); cell = fd.cell.to_numpy()
-    reg = load_registration(); fac = EA02.capture_factors("7b_v2", rows7, reg)
-    Dm, dnames = capture_design(fac, max_levels=int(reg["capture_factors"]["max_levels"])); Dm = Dm.astype(np.float32); Dbar = Dm.mean(0)
     results = {"n_frames": int(len(fd)), "n_types": int(C), "majority": float(np.bincount(y).max() / len(y)), "models": {}, "types": {int(t): names.get(int(t), "") for t in classes}}
     preds = pd.DataFrame({"row": rows7, "cell": cell, "block": fd.block.to_numpy(), "y": y})
     # coordinates-only baseline
