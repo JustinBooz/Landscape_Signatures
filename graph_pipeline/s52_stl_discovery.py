@@ -85,18 +85,23 @@ def run_battery():
     idx = np.flatnonzero(mask); sub = np.zeros(len(gx), bool)
     seed_i = idx[rng.integers(len(idx))]; dd = (gx - gx[seed_i]) ** 2 + (gy - gy[seed_i]) ** 2; sub[idx[np.argsort(dd[idx])[:400]]] = True
     axes = rng.choice(f2["F"].shape[1], 3, replace=False)
-    for key in ("F", "F_raw"):
-        f2[key] = f2[key].copy(); f2[key][np.ix_(sub, axes)] += 1.5
-    f2["halves"] = {h: (m, (lambda Fv: (Fv.copy(), Fv.__setitem__(np.ix_(sub, axes), Fv[np.ix_(sub, axes)] + 1.5)))(Fv)[0]) for h, (m, Fv) in fld["halves"].items()}
-    f2["views"] = {v: (m, (lambda Fv: (Fv.copy(), Fv.__setitem__(np.ix_(sub, axes), Fv[np.ix_(sub, axes)] + 1.5)))(Fv)[0]) for v, (m, Fv) in fld["views"].items()}
+    def bump(Fv):
+        G = Fv.copy(); G[np.ix_(sub, axes)] += 1.5; return G
+    f2["F"] = bump(fld["F"]); f2["F_raw"] = bump(fld["F_raw"])
+    f2["halves"] = {h: (m, bump(Fv)) for h, (m, Fv) in fld["halves"].items()}
+    f2["views"] = {v: (m, bump(Fv)) for v, (m, Fv) in fld["views"].items()}
     regions, adm, cells, meta = subtypes_for(f2, mask, 30, 5)
     truth = sub[cells.cell_index.to_numpy()].astype(np.int32)
     best = 0.0; best_adm = False
     for K in KS_SUB:
         if f"region_k{K}" not in cells: continue
         lab = cells[f"region_k{K}"].to_numpy(); J = S44.best_jaccard(np.where(truth == 1, 0, 1).astype(np.int32), lab)[0]
+        r = int(np.bincount(lab[truth == 1]).argmax()); a_ = adm[(adm.K == K) & (adm.region == r)]; rr = regions[(regions.K == K) & (regions.region == r)]
+        log(f"  A: K={K} J={J:.2f} region {r}: valid {bool(rr.valid.iloc[0]) if len(rr) else None} sharper {bool(rr.sharper_than_smooth.iloc[0]) if len(rr) else None} "
+            f"split {bool(rr.split_half_ok.iloc[0]) if len(rr) else None} cross {bool(rr.cross_backbone_ok.iloc[0]) if len(rr) else None} capture_sens {bool(rr.capture_sensitive.iloc[0]) if len(rr) else None} "
+            f"j_prev {float(a_.j_prev.iloc[0]) if len(a_) else None:.2f} j_next {float(a_.j_next.iloc[0]) if len(a_) else None:.2f} admitted {bool(a_.admitted.iloc[0]) if len(a_) else None}")
         if J > best:
-            best = J; r = int(np.bincount(lab[truth == 1]).argmax()); a_ = adm[(adm.K == K) & (adm.region == r)]; best_adm = bool(a_.admitted.iloc[0]) if len(a_) else False
+            best = J; best_adm = bool(a_.admitted.iloc[0]) if len(a_) else False
     res["A_jaccard"] = float(best); res["A_admitted"] = best_adm; res["A_pass"] = bool(best >= 0.5 and best_adm)
     log(f"battery A: planted subtype recovered at Jaccard {best:.2f}, admitted {best_adm}")
     # B: smooth field inside the type (GRF with the type's variogram) -> few admitted
