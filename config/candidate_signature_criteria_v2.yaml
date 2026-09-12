@@ -46,6 +46,7 @@ reference_configuration:
     7b_v2: native4096
     aim_v2: native4096      # same STRING as 7b_v2's — unrelated space; see header
     vjepa2_v2: native1664
+    vitl_v2: native1024        # fourth backbone (DINOv3 ViT-L CLS, identity-aligned to 7B rows; ruling 2026-09-06 / 09-11), added 2026-09-12 for the confirm chain
   k: 100
   graph_type: snn_jaccard
   resolution: 1.0
