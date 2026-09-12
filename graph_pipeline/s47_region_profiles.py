@@ -180,7 +180,7 @@ def main():
                   f"- cells {int(m.sum()):,} · frames {int(rr.n_frames):,} (drawn {len(fr_r):,}) · capture sequences {int(rr.n_sequences) if pd.notna(rr.n_sequences) else '?'} · top sequence share {rr.top_sequence_share:.2f} · 5-km blocks {int(rr.n_eff_blocks5) if pd.notna(rr.n_eff_blocks5) else '?'}",
                   f"- elevation {np.nanmean(lay.elev.to_numpy()[m]):.0f} ± {np.nanstd(lay.elev.to_numpy()[m]):.0f} m · majority canton {cant[mc] if mc >= 0 else '?'} ({mcs:.2f}) · biogeoregion {bio.get(mb, '?')} ({mbs:.2f}) · variety zone {mz} ({mzs:.2f})",
                   f"- source mix: " + ", ".join(f"{k} {v:.2f}" for k, v in smix.items()),
-                  f"- tests: boundary contrast {rr.bc:.2f} vs smooth-null q95 {rr.bc_null_q95:.2f} · halves {rr.jaccard_half_A:.2f} / {rr.jaccard_half_B:.2f} · AIM {rr.jaccard_aim_v2:.2f} · V-JEPA2 {rr.jaccard_vjepa2_v2:.2f} · raw-vs-residualised {rr.jaccard_raw_vs_resid:.2f}"]
+                  f"- tests: boundary contrast {rr.bc:.2f} vs smooth-null q95 {rr.bc_null_q95:.2f} · halves {rr.jaccard_half_A:.2f} / {rr.jaccard_half_B:.2f} · " + " · ".join(f"{c.replace('jaccard_', '')} {rr[c]:.2f}" for c in rr.index if c.startswith("jaccard_") and c not in ("jaccard_half_A", "jaccard_half_B", "jaccard_raw_vs_resid")) + f" · raw-vs-residualised {rr.jaccard_raw_vs_resid:.2f}"]
             cross = {name: float(S44.best_jaccard_any_rung(np.where(m, 0, 1).astype(np.int32), tree)[0]) for name, tree in others.items()}
             L.append("- cross-frame standing (best Jaccard at any rung): " + ", ".join(f"{k} {v:.2f}" for k, v in cross.items()))
             # axes
