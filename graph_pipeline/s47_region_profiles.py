@@ -75,6 +75,8 @@ def shift_cells(gx, gy, sel, rng, min_shift=10):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rungs", default="12,48")
+    ap.add_argument("--frame", default="F3", choices=list(S44.FRAMES))
+    ap.add_argument("--persistent", action="store_true", help="profile the persistent lineages (s49) of the frame instead of the valid regions at --rungs")
     ap.add_argument("--no-montage", action="store_true")
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
@@ -84,7 +86,10 @@ def main():
     import s39d_regional_atom_montages as S39D
     from element_atlas.ea_common import cell_coords, cell_key
     rng = np.random.default_rng(a.seed)
-    d = out_dir(); R = S44.out_root(); F3 = os.path.join(R, FRAME)
+    global FRAME
+    FRAME = a.frame
+    d = os.path.join(S44.out_root(), "profiles", FRAME + ("_persistent" if a.persistent else "")); os.makedirs(d, exist_ok=True)
+    R = S44.out_root(); F3 = os.path.join(R, FRAME)
     cells = pd.read_parquet(os.path.join(F3, "cells.parquet"))
     regions = pd.read_parquet(os.path.join(F3, "regions.parquet"))
     z = np.load(os.path.join(F3, "fields.npz"))
@@ -98,7 +103,7 @@ def main():
     rungs = [int(k) for k in a.rungs.split(",")]
     # ---- other frames for cross-frame standing ----
     others = {}
-    for name in ("FD", "RAW", "composition"):
+    for name in [f for f in ("F3", "FD", "RAW") if f != FRAME] + ["composition"]:
         p = os.path.join(R, name, "cells.parquet")
         if os.path.exists(p):
             c = pd.read_parquet(p).set_index("cell").reindex(cells.cell)
@@ -149,13 +154,23 @@ def main():
     cache = os.path.join(d, "_tiles"); os.makedirs(cache, exist_ok=True)
     from PIL import Image, ImageDraw
     index_rows = []
-    for K in rungs:
+    if a.persistent:
+        lin = pd.read_parquet(os.path.join(R, "persistence", FRAME, "lineages.parquet"))
+        todo = [(int(x.K_finest), int(x.region_finest), int(x.lineage), str(x.rungs)) for x in lin.itertuples()]
+        log(f"persistent mode: {len(todo)} lineages of frame {FRAME}")
+    else:
+        todo = []
+        for K in rungs:
+            RK = regions[regions.K == K].set_index("region")
+            todo += [(K, int(r), -1, str(K)) for r in sorted(RK.index[RK.valid])]
+    for K, r, lineage_id, rungs_str in todo:
         lab = cells[f"region_k{K}"].to_numpy(np.int32)
         RK = regions[regions.K == K].set_index("region")
-        for r in sorted(RK.index[RK.valid]):
+        if True:
             t0 = time.time()
             m = lab == r; sel = np.flatnonzero(m); rr = RK.loc[r]
-            L = [f"# Region K{K} · r{r} (frame {FRAME}; valid at every test; s47 {time.strftime('%Y-%m-%d %H:%M')})", ""]
+            tag = f"lineage {lineage_id} (rungs {rungs_str}), represented at K{K} r{r}" if lineage_id >= 0 else f"K{K} · r{r}"
+            L = [f"# Region {tag} (frame {FRAME}; valid at every test; s47 {time.strftime('%Y-%m-%d %H:%M')})", ""]
             # identity
             maj = lambda col: (lambda a: (int(np.bincount(a).argmax()), float(np.bincount(a).max() / len(a))) if len(a) else (-1, np.nan))(lay[col].to_numpy()[m][lay[col].to_numpy()[m] >= 0])
             mc, mcs = maj("canton"); mb, mbs = maj("biogeoregion"); mz, mzs = maj("zone_k48")
@@ -224,7 +239,8 @@ def main():
                 L += ["", "## Geometry (variety field of the region's 2-km sites vs national median)", "",
                       f"- participation ratio {v.variety_pr.median():.1f} (national {nat['variety_pr']:.1f}) · TwoNN {v.twonn.median():.1f} (national {nat['twonn']:.1f}) · road density {v.road_density.median():.2f} · sites {int(s_ok.sum())}"]
             # montage
-            mpath = os.path.join(d, f"K{K}_r{r}.jpg")
+            stem = f"L{lineage_id:02d}_K{K}_r{r}" if lineage_id >= 0 else f"K{K}_r{r}"
+            mpath = os.path.join(d, f"{stem}.jpg")
             if not a.no_montage and len(fr_r) >= N_MONTAGE and not os.path.exists(mpath):
                 cand = fr_r.sample(min(MONTAGE_CANDIDATES, len(fr_r)), random_state=a.seed)
                 rows7 = cand.row.to_numpy(np.int64); o = np.argsort(rows7)
@@ -255,20 +271,20 @@ def main():
                         f"{int(m.sum()):,} cells · {int(rr.n_frames):,} frames · no name assigned", fill=(240, 240, 240))
                 im.save(mpath, quality=88)
                 L += ["", f"## Montage", "", f"`{os.path.basename(mpath)}` — 16 exemplar frames ({unresolved} unresolved)"]
-            open(os.path.join(d, f"K{K}_r{r}.md"), "w").write("\n".join(L) + "\n")
-            index_rows.append({"K": K, "region": r, "cells": int(m.sum()), "frames": int(rr.n_frames), "canton": cant[mc] if mc >= 0 else "?", "biogeoregion": bio.get(mb, "?"),
+            open(os.path.join(d, f"{stem}.md"), "w").write("\n".join(L) + "\n")
+            index_rows.append({"lineage": lineage_id, "rungs": rungs_str, "stem": stem, "K": K, "region": r, "cells": int(m.sum()), "frames": int(rr.n_frames), "canton": cant[mc] if mc >= 0 else "?", "biogeoregion": bio.get(mb, "?"),
                                "elev": float(np.nanmean(lay.elev.to_numpy()[m])), "top_axes": "; ".join(f"{k}{zmean[k]:+.1f}" for k in order[:3]),
                                "top_atoms": ", ".join(f"a{int(powered[i])}" for i in top[:4]), "captioned_frames": n_in,
                                **{f"J_{k}": v for k, v in cross.items()}})
             log(f"K{K} r{r}: {int(m.sum()):,} cells, {n_in:,} captioned frames, {len(top)} enriched atoms ({time.time() - t0:.0f}s)")
     idx = pd.DataFrame(index_rows); idx.to_parquet(os.path.join(d, "index.parquet"), index=False)
     L = [f"# Region profiles — frame {FRAME} (s47, {time.strftime('%Y-%m-%d %H:%M')})", "",
-         "One file per valid region at the coarse rung (K = 12) and the working rung (K = 48): identity, axes with verbatim pole terms, enriched atoms with their two-channel term annotations, "
+         ("One file per persistent lineage (Amendment 2), represented at its finest admitted rung: identity, " if a.persistent else "One file per valid region at the coarse rung (K = 12) and the working rung (K = 48): identity, ") + "axes with verbatim pole terms, enriched atoms with their two-channel term annotations, "
          "caption-term profile with co-occurrence clusters, variety-field geometry, exemplar montage. Regions are numbered, never named.", "",
          "| K | region | cells | frames | canton | biogeoregion | elev | top axes | top atoms | captioned | " + " | ".join(f"J {k}" for k in others) + " |",
          "|" + "---|" * (10 + len(others))]
     for r in idx.itertuples():
-        L.append(f"| {r.K} | [r{r.region}](K{r.K}_r{r.region}.md) | {r.cells:,} | {r.frames:,} | {r.canton} | {r.biogeoregion} | {r.elev:.0f} | {r.top_axes} | {r.top_atoms} | {r.captioned_frames:,} | " +
+        L.append(f"| {r.K} | [{r.stem}]({r.stem}.md) | {r.cells:,} | {r.frames:,} | {r.canton} | {r.biogeoregion} | {r.elev:.0f} | {r.top_axes} | {r.top_atoms} | {r.captioned_frames:,} | " +
                  " | ".join(f"{getattr(r, 'J_' + k):.2f}" for k in others) + " |")
     open(os.path.join(d, "README.md"), "w").write("\n".join(L) + "\n")
     log(f"profiles written: {len(idx)} regions -> {d}")
