@@ -90,3 +90,25 @@ the variety zones** on the content field: criterion 2 from their own recorded in
 criterion 4 with the zone partition held fixed at each of its rungs (does the zone partition explain more content variance than a smooth
 field would at that rung, and where does the gain stop). The zones are not retired (user 2026-09-11); this puts both partitions under
 one rule. Outputs `content_regions/k_selection/`.
+
+## 7. Amendment 2 — regions by persistence, and the STL check (registered 2026-09-12 00:20, POST HOC after the Amendment-1 verdicts; user: "That just isn't fine enough … why wouldn't a significant and finer structure emerge here?" → "Do both")
+
+**Why (recorded as a change of rule after seeing results).** Amendment 1 scores partition reproducibility (ARI between whole
+partitions at one K) and a chain from the top; fine regions that are individually sharp and reproduced (24 of 48 at K 48, 28 of
+96 at K 96 in F3) were discarded because their partition-level ARI dipped and because a single dip breaks the chain. The deliverable
+is regions, not one partition.
+
+**Persistence admission (s49 `persist`).** A region at rung K is **admitted** when it is valid at K (the five s44 tests) AND is
+reproduced at the neighbouring rungs of its own tree (best Jaccard ≥ 0.5 against the previous and the next rung; only one side
+at the ends of the ladder). Admitted regions are linked across rungs by best Jaccard ≥ 0.5 into **lineages**; each lineage is
+reported once, represented by its finest admitted rung, with the rungs over which it persists. The persistent region set = the
+lineages; the map assigns each cell to the finest admitted region that contains it. Count, coverage and per-frame tables are the
+outputs; nothing is chosen for the reader beyond the two bars already registered (Jaccard 0.5, the s44 tests).
+
+**STL check (s49 `stl`).** The Swiss landscape typology (`stl_point_validation.parquet::TYP_NR`, per frame; cell = majority type of
+its drawn frames; types with ≥ 30 cells) against the same cell fields: (a) type predicted from the cell's axis position, held out
+by 5-km blocks (multinomial logistic + gradient boosting; F3 / FD / RAW fields; baselines: majority type, coordinates-only kNN);
+(b) AMI of the content regions with STL at every rung, beside zones, cantons, biogeoregions, altitude; (c) the known-boundary test
+on STL lines (as s45); (d) PERMANOVA of STL on the atom composition (as s45). If STL is recoverable from the field at high
+accuracy, the fine structure is in the field and the partitioner is at fault; if not, the photographs carry coarser structure than
+the terrain typology — a finding either way. Outputs `content_regions/persistence/<frame>/` and `content_regions/stl_check/`.
