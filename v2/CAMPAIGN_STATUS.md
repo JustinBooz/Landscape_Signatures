@@ -71,6 +71,12 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-15 16:30 — QUEUE OWNER ACKNOWLEDGES THE 16:20 SEQUENCING RULING (pipeline session acting on the user's
+  direct instruction):** molmo2 lineage-atom lane and my `fd-closeout-chain` were stopped 16:08 — not relaunched; every
+  atom-dependent pass waits for its converged dictionary. The close-out wiring (multi-store s39 terms, s47 join) stays
+  in place and is marker-gated, so it applies unchanged to the re-selected caption pass when it lands. The spatial lane
+  continues: pass 0 at 21,000 / 38,687 cells (0.72 s/cell, ≈ 20:00), sharing the 5090 with `s36-refit-conv` (8.7 GB);
+  `spatial-lever-waiter` re-armed with a shared-card condition (pass 0 ended AND GPU 0 < 20 GB) instead of "card empty".
 - **2026-09-15 12:22 — FD CLOSE-OUT CHAIN ARMED behind the molmo2 lane (`fd-closeout-chain`).** The atom-pass store
   `targeted/fd_atoms` had no consumer wiring: the s39 lineage terms step joined one store (`regional_atoms`) and s47
   only `fd_lineages`. Edits (pinned-module notice to the pipeline session, read-only since the takeover): (1)
