@@ -35,145 +35,54 @@ to language, to place, and to terrain.
 - **No prompts anywhere in the language stack.** Labels are measured terms, verbatim.
 - Heavy work enters through one memory-gated queue; the public website does not change until v2 concludes.
 
-## Where we are (2026-09-04)
+## Where we are (2026-09-15)
 
-**Established.**
-- **The corpus is rebuilt and correct.** 16,576,564 frames, crops fixed (the v1 corpus was ~77 % geometrically
-  distorted), a stable identity key, all three backbones re-extracted, an exact cross-backbone alignment.
-- **The landscape reads as a continuum, on every backbone and at every scale we can test.** Full-data
-  persistence and density both say one connected body (7B scene-level: 1 component, 100 %); the continuum is
-  folded (geodesic/ambient distortion ~3–4); intrinsic dimension ≈ 22 (7B), 16 (AIM), 12 (V-JEPA2); backbones
-  agree on the *fields* (variety, dimension) while their *partitions* are arbitrary cuts.
-- **Thirty shared axes** describe the continuum's directions (found by a registered cross-backbone stability
-  rule; K is published as a curve — 30 is a convention). Counted to the instrument's floor the stably *orderable*
-  spectrum ends at 35, but the *shared* subspace is far larger: held-out cross-backbone agreement stays ≥ 0.3 on
-  ~190 directions (≥ 0.5 on 120, ≥ 0.8 on 36) and decays smoothly — the count rule measures orderable axes, not
-  shared dimension, so both are reported as curves. **The DINO-specific frame (7B × ViT-L, done 09-05 05:22) orders far more:**
-  51 axes at the same bar (76 to the floor, agreement ≥ 0.87 to the stop), 73 of 76 with environment content, all national in
-  extent (median range 4.4 km), overlapping the three-backbone frame in only ~14–19 dimensions; its local axes are 209, all
-  shared across zones; it explains local variance far better (adequacy 0.43 alone, 0.50 with local axes, vs 0.19 / 0.26 for the
-  shared frame; reference 0.55). A third frame — the text-aligned DINO.txt head paired with 7B (done 09-06 04:04) — orders
-  45 axes at the bar (67 to the floor) with the same geometry as the DINO frame (45 of 45 principal cosines ≥ 0.8), 64 of 67
-  environment, all national. Naming now triangulates three channels — captions, region tokens, and the text direction of
-  the axis itself — and their agreement tracks how stable the axis is: 41 % of the most stable poles share a word across
-  all three, under 8 % of the weakest; the direction channel is the most specific (zermatt · furka, cornfield · rapeseed,
-  swiss plateau, black forest, electric train · tram). All names are measured terms awaiting your approval. (Caveat recorded 09-04: the instrument's block-permutation null
-  can move only ~25 % of rows at corpus scale, so it is near-vacuous; stability, not the null, was the binding rule — no
-  count changes.) They explain about a fifth of local variance: **roughly
-  half of what varies inside a 5-km cell is place-specific**. **Local axes (done 03:00):** searching inside each of
-  53 zones for directions the 30 miss finds many (20 / 130 / 179 at the three sample rungs), but almost all are
-  *shared* across zones rather than place-specific, they close only ~8 % of the adequacy gap, and half are
-  dominated by capture source. The precise statement (2026-09-05): the frame-level embedding has **no further linear,
-  cross-model-stable directions specific to those zones**. That test does not cover sparse, conjunctive or patch-level
-  regional features; those are the sparse-autoencoder atoms and their co-activations by place. **First pass of that
-  test (09-05 23:04):** of 13,564 sparse-autoencoder atoms, 414 atom–zone pairs are zone-specific under the registered
-  spatial null (median specificity 0.40, 3.9 log2 lift), altitude bands are the strongest place layer, and co-firing
-  motifs form 124 sets — so regional structure exists in the sparse features where linear axes found none. Read with
-  its caveats: per-zone counts follow frame counts, not area, and a few atoms are capture, not landscape. **Names (09-06
-  04:21):** 3,115 of 5,653 tested atoms are term-associated, but the zone-specific ones are mostly *unnamed by construction*
-  — the caption sample is spread evenly over 193 zones, so an atom concentrated in one zone meets only a handful of
-  captioned frames (median 4; 13 named, e.g. Ticino leaf · fall · canopy). Unnamed geographic members are a first-class
-  state in the Atlas; the routes to names are the patch-level arm (region atoms carry the DINO.txt term channel) or,
-  on your ruling, a targeted caption pass over those atoms' frames; exemplar montages need no names.
-- **Language is grounded in the photographs** (audit F16, 2026-09-04, resolved the same day): for ~40 % of the 56k
-  caption frames (Mapillary) the captioned image was a sibling processing version of the corpus member, not the member
-  itself. Resolved 09-04 21:48: the images were replaced by the corpus pixels and the bridge re-certified on them with the
-  same result (median AUC 0.771 → 0.775, all gates pass), so the captions stand and no re-captioning is needed. The cause can
-  no longer recur: every corpus read now goes through one resolver that verifies the tar's identity
-  against the extraction record, and a commit hook rejects any new tar glob. 168k prompt-free captions; sparse autoencoders on all three
-  backbones; all three cross-model atom matches done — 11 % of live 7B atoms have a significant AIM partner, 23 % a V-JEPA2 partner, and 38 % of AIM atoms a V-JEPA2 partner (the smaller vocabularies map back at 56 / 70 / 35 %);
-  a DINO.txt bridge certified on photograph content annotates all 30 axes and agrees with the caption channel in
-  direction (median rank correlation 0.25), not term-for-term.
-- **Clustering is confirmation, not discovery.** For 7B the full chain is complete: 324 communities above the
-  fragment floor, **0 candidate signatures**. Only 10 are recovered by the co-equal paradigms (36 → 6 across
-  settings) and every one of those ten is a capture-artifact community (camera type, crop version, source);
-  240 of the 324 are capture-confounded; none beats the spatial null. Modes within a gradient, not types —
-  and the sharpest modes are the camera, not the landscape. **AIM (done 22:02): 0 of 422**, no community
-  recovered by any co-equal paradigm at any setting, and **all 422 are capture-confounded** (crop version,
-  camera type, source) — the provider-sensitive backbone partitions capture, not place. **V-JEPA2 (done 00:32): 0 of
-  392**; its communities are often geographically coherent beyond chance (242 beat the spatial null), but 380 of 392
-  are capture-confounded and the single paradigm-recovered one is a camera-type community. **All three backbones
-  agree: no candidate landscape signature survives.** The clustering layer confirms the geometry.
-- **The spatial leg works at stage 0.** A frozen point-cloud encoder on one tile gives place embeddings that are
-  spatially coherent (ρ +0.46 vs 0 under shuffle) and partially predict the image leg (ρ +0.28); a national
-  pass would cost ~1,600 GPU-hours. A national best-density source register is built.
+**Established (accepted in RESULTS with provenance).**
+- **The corpus is rebuilt and correct.** 16,576,564 frames, crops fixed, one identity key, four backbones (DINOv3-7B, AIM-7B,
+  V-JEPA2, DINOv3 ViT-L) exactly aligned; every corpus read goes through one identity-verified resolver.
+- **The landscape reads as a continuum on every backbone**: one connected, folded body; intrinsic dimension 12–22; the fields agree
+  across models, the partitions do not. **The clustering confirm chain is complete on all four backbones: 0 candidate signatures**
+  (7B 0/324, AIM 0/422, V-JEPA2 0/392, ViT-L 0/297); the only communities the co-equal paradigms recover are camera communities.
+- **The continuum's directions are counted and named without prompts.** 30–35 shared cross-family axes, 51–76 in the DINO pair,
+  all national in extent and environmental; three naming channels (captions, region tokens, text direction) agree on the stable
+  axes; full term vectors for every pole. Regions have no directions of their own (0 zone- or lineage-specific local axes).
+- **Regions are the deliverable, and they exist (11–12 Sep).** Contiguity-constrained regions derived from the content axes on a
+  1-km field and tested one by one (sharper than a smooth field, reproduced by drive-disjoint halves and by another backbone, not
+  capture-made): a coarse layer of 12 regions on the shared axes (10 valid), a fine map of **41 persistent lineages on the
+  DINO-pair frame** (adopted 12 Sep; the 53 variety zones stay as comparison). The regions explain 28 % of atom-composition
+  variance (zones 19 %, cantons 13 %). Every lineage has a profile: axis position with verbatim terms, enriched atoms with two
+  language channels, caption-term clusters, geometry, exemplar montage; 1,060 lineage-specific atoms; caption floors of 1,000
+  per lineage met for 30 of 41 (the rest capped by what exists).
+- **Against the expert typology (STL):** the typology is recoverable from the cell field at 0.61 (single frames 0.43), subtypes
+  exist inside 26 types, the plateau's agricultural subtypes and town/settlement merge visually, altitude lines are the only sharp
+  lines in the country; 87 coherent patches look like a different type than their label.
+- **Elements:** the ViT-L patch stream (16.58 M frames × 64 regions, certified), region axes, region dictionaries reproducible
+  at 40 epochs, region terms; scene atoms with place structure (altitude the strongest layer) and capture badges.
+- **Spatial:** the one-tile pilot, the national tile register and 2-m DSM, the far-level national node grid (2,824 nodes), a certified
+  streaming builder; pass 0 at the widest window running.
 
-**Running now.** The corpus-wide patch stream is **complete and certified (19:54 on 2026-09-04**: all 16,576,564 frames, every
-gate passed); region axes, then patch sparse autoencoders and region terms, run automatically from here.
-The expansion identity screen resumes after the certification marker; the spatial max-extent GPU test runs once the cards
-free. Environment axes: family-general frame counted to the floor (stable spectrum ends at **K = 35**; shared subspace ~190 at
-the 0.3 agreement floor), attribution / extent / names running; the DINO-specific frame waits for the certified ViT-L stream.
+**Running now (2026-09-15; the local-axes session runs every lane since 13 Sep).** The last caption lane of the lineage-atom
+pass (molmo2, ≈ 02:00 on 16 Sep) → final terms, lineage-atom names, final profiles, RESULTS §10 closed. Spatial pass 0 (W4,
+38,687 cells, ≈ 19:40 today) → the seven-site lever test.
 
-**Built, waiting to run.** Element Atlas code (battery-certified; its registration is being rewritten for the
-four-leg scope); patch-stream certification and the 7B patch sample (after the sweep).
+**Built, waiting to run.** Spatial passes at the finer windows (need the cantonal / foreign fetch path); Element Atlas assembly
+on the adopted region set (registration now names the lineages as the primary frame).
 
-**Designed, not built.** Spatial stages 1–6 (encoder battery → multi-tile pilot → national build → instrument
-suite → concordance → interpretation); the bidirectional field model's v2 retrain; language naming after the
-match pairs; SLFM.
+**Designed, not built.** Spatial stages 4–6 (instrument suite, concordance, interpretation); the field model's v2 retrain; SLFM.
 
-## Roadmap to the Element Atlas and the distilled model (updated 2026-09-04 14:35)
+**Open for the user.** Names beyond verbatim terms; coarse-layer profiles on the enlarged captions; the 80-epoch region fit and a
+third caption family (held); DISK_1 mount. Week-by-week record: `v2/WEEKLY_PROGRESS_2026-07-14_to_2026-09-15.md`.
 
-Dates are plain estimates from measured rates on this machine; "gate" means a battery or user ruling that
-must pass first. Nothing below is a finding until it lands.
+## Roadmap (updated 2026-09-15)
 
-**Phase 0 — finish what is running (now → 2026-09-05)**
-| Lane | Left to do | Owner | Estimate |
-|---|---|---|---|
-| ViT-L patch stream | **sweep DONE 09-04 14:22** (2,028 shards, all rows); left: certification arms, the 7B fit-sample 8×8 pass (~3–4 h, GPU 0), arms A1/C8 → `PATCH_STREAM_CERTIFIED` | patch session | certified ≈ 09-04 night |
-| Environment axes (F3 / FD) | F3 count-to-the-floor DONE (stable spectrum ends at K = 35); running: post-processing, attribution (capture vs environment), extent (place / regional / national), verbatim names; FD frame waits for the certified ViT-L CLS sidecars | local-axes session | F3 report ≈ 09-04; FD ≈ 09-05 |
-| Spatial leg — max-extent test | 7 sites prepared, CPU dry runs clean; the ~1.5 h GPU run waits for the GPUs to free after the 7B fit-sample passes | spatial session | ≈ 02:00 on 09-05 |
-| Euler (CPU, no GPUs) | **Round 1 VERIFIED 17:50** — identity check Montreux 129/129 + Rorschach 109/109 windows, zero difference (compute nodes need the ETH proxy; fixed); per-tile sidecar array running; **round 2 submitted**: national 2 m surface blocks (597 regions) + Neuchâtel dense cloud (17 regions) | Euler-for-Spatial session | round-2 products ≈ 09-05 |
-| Expansion screener + missing pass | running on the 4090 (870 / 1,330 tars; ~10 min per tar there), then the relocation pass and report; ops only, gates nothing | pipeline session | ≈ 09-08 |
-| Language naming (§18) | all three atom-match pairs done; naming from measured terms not yet scheduled | pipeline session | 09-05 (CPU, alongside) |
-
-**Phase 1 — locate structure inside frames (2026-09-05 → 09-10)** · gate: patch stream certified
-1. Region axes (s35, registered) on the 8×8 stream — **derived 09-05**: 84 (raw) / 80 (centered) orderable axes at 4×4, 128 / 127
-   at 8×8 (the instrument's ceiling); the frame-level axes are contained in them (R² 0.75 forward, 0.41 reverse); cross-check
-   done; region SAEs done 09-06 11:35 (after a 10-hour stall on 09-05 — an out-of-memory kill that left no log line; a watchdog
-   now catches that); corpus scores written 16:14 (int8, 0.8 bar, 422 GB split across DISK_2 / DISK_1); region terms running.
-   The three "memory flips" the run caught were traced to a CUDA-process-only write pattern; a 32 GB userland RAM test was clean.
-2. Patch-level sparse autoencoders (needs the token path in `sae.py`; open Layer-B decision: raw-streaming
-   refit vs projected reference) → region atoms with certified region↔term scoring (DINO.txt, 64 regions).
-3. FD environment axes + ViT-L patch-term naming for every axis pole.
-4. **Completeness pass (your go 09-06 evening):** ViT-L becomes a fourth backbone through the same apparatus — its own sparse
-   dictionary and the 7B ↔ ViT-L atom match (the within-family control for the cross-family partner rates), its own variety field
-   and zone tree recorded as a fourth partner cut against the 7B zones (which stay the unit set) — and the DINO.txt atom pass on the
-   7B atoms (bridge annex 3), a fourth naming route for the 414 zone-specific atoms. Geometry battery + confirm chain on ViT-L later.
-   **Done 09-08:** the DINO family shares ~73 % of its atom vocabulary across scales (7B ↔ ViT-L) against 11–23 % across SSL
-   families, and ViT-L's zone tree reproduces the 7B zones at AMI 0.77 (AIM 0.63) — the 7B unit set is family-robust. Every one of
-   the 414 zone-specific atoms carries a DINO.txt reading.
-   **Concepts for the zones (09-09):** the direct route — each zone's own caption vocabulary against the rest of the corpus, with a
-   spatial null, clustered into words that co-occur — gives 200 clusters over the 53 zones, 115 of them zone-specific: Ticino reads
-   *leaf · canopy · forest floor · stone wall · mediterranean · boat · palm*, a ski zone *ski · lift · chairlift*, a plateau zone
-   *rural · field · crop · corn*. Where the atoms' DINO.txt and caption readings say the same words, the concept has emerged from
-   three independent channels; that agreement is reported per zone, never forced.
-   **ViT-L through the geometry battery (09-10):** continuum-leaning on every instrument, intrinsic dimension 15, folded geodesics —
-   the same reading as the three families, and its geometry agrees with its 7B teacher at CKA 0.9 while sharing only a third of its
-   neighbourhoods, the within-family baseline every cross-family number is now read against.
-
-**Phase 2 — spatial leg to a national record (2026-09-04 → ~09-25)** · your rulings at each step
-1. Max-extent GPU test → stage-1 encoder-level battery → 3–4-tile pilot across the acquisition strata.
-2. National build at the adopted speed levers (grid-shared levels, 300k-voxel budget, bf16 with one fp32
-   reference): ~6,900 4090-hours as first built ⇒ the levers must bring it under ~2 weeks on both cards;
-   this is the long pole and competes with SLFM for the GPUs.
-
-**Phase 3 — Element Atlas (2026-09-10 → ~09-20, CPU; runs LAST by your ruling)** · gate: registration
-1. Rewrite `config/element_atlas_registration.yaml` for four legs (CLS + patch atoms, DINO.txt patch terms,
-   spatial form channel as interface until stage 1 lands) → REGISTERED.
-2. Run ea00–ea06 (48 GB gate): elements × geography × language × cultural layers, graded membership,
-   uncertainty rendering; internal deliverable first, public rendering only when v2 concludes.
-
-**Phase 4 — distilled landscape model, SLFM (design session ~09-08; training ~09-15 → ~10-10)**
-1. Design session first (2–3 days, no training before it): the six open questions (scratch vs teacher-init,
-   patch-distillation source, ViT-B→L gate, caption tower, geometry targets, eval protocol).
-2. Student ViT-B/16 at 256 px, bf16, distilled from the three frozen teachers (student forwards only), staged
-   losses gated one by one; the certified apparatus is the evaluation — the continuum must reproduce.
-3. ~6 h/epoch at 800 img/s ⇒ 4–6 days per stage on both free GPUs; a certified checkpoint with its
-   evaluation report ≈ 4 weeks after the design session **if** the GPUs are free — the spatial national
-   build is the conflict to schedule around.
-
-**Critical path:** patch stream (09-05) → patch SAEs + region axes (09-10) → Atlas registration and run
-(09-20); SLFM design can start 09-08 in parallel; GPU time is the binding constraint from 09-05 on.
+1. **Close the region lane** (this week): final captions → lineage-atom terms → final profiles → RESULTS §10 closed; Drive copy.
+2. **Spatial record** (this week → early October): pass 0 at W4, lever decision, then the finer windows once the fetch path is
+   built; stage 4 instrument suite designed; concordance with the image regions after that.
+3. **Element Atlas assembly** (after 1; CPU): the lineages as the primary frame, zones as comparison, STL as an external layer;
+   internal deliverable first.
+4. **SLFM design session** (user-convened; nothing trains before it), then the distilled student on both cards when the spatial
+   build frees them.
+5. **Website** unchanged until v2 concludes.
 
 ## Where the detail lives (five documents; nothing else is live)
 

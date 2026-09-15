@@ -4,6 +4,18 @@ Qualifies: ideas that have been talked about, recorded or specced but NOT develo
 Supersedes the root `future_work.md` (v1-era index) and `v2/DEFERRED_BACKLOG.md` (the 2026-07-15 v1→v2 backlog); both are archived as records, neither is an input any more.
 Each item: what · why it matters · trigger/prerequisite · source. Ordering follows the user's priority stars as recorded in the sources.
 
+
+## 0. Held or open as of 2026-09-15 (one line each; nothing here is developed)
+- **Region names beyond verbatim terms** — user approval required (no-prompts rule); the profiles carry measured terms only.
+- **Coarse-layer (F3 K 12) profiles on the enlarged caption union** — cheap re-run, not requested.
+- **80-epoch region-dictionary fit** — held (user 2026-09-09); the 40-epoch curve is not exhausted.
+- **Third caption family (qwen35) on the targeted stores** — "if wanted"; two families run.
+- **Lineage linking inside STL subtypes; a scale-matched validation for the coherent failure patches** (RESULTS §11 caveats).
+- **Path-network extension of the spatial record** — parked 2026-09-10.
+- **Rung-selection rule** — Amendment 1's chain rule stands as registered-then-superseded by persistence (Amendment 2); a stability
+  criterion that is robust to single dips is an open design question.
+- **Spatial stages 4–6, the field model's v2 retrain, SLFM** — designed only (sections below).
+
 ## 1. ⭐⭐⭐ SLFM — Swiss Landscape Foundation Model (terminal goal; HELD)
 
 - **The design session itself.** Adversarial design pass + pre-registered evaluation protocol BEFORE any training; nothing (no dataloader, shard cache, smoke fit) may start until the user convenes it. Source: `v2/SLFM_SPEC.md` §5–7, memory `project_slfm`.
