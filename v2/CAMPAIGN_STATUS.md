@@ -73,6 +73,13 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-15 12:40 — SEVEN-SITE LEVER RE-TEST BUILT + QUEUED BEHIND PASS 0** (ruling 2026-09-05 (1): each lever
+  "measured on the seven-site test before it is adopted"). `v2/spatial/_run_lever_test_w1.sh`: W1 (R = 100 m, local
+  swissSURFACE3D clouds of the seven sites) × arms A (near-field voxel at the cloud spacing: budget 785k → 0.20 m vs
+  0.32 m) · B (window stride R/2 = 50 m vs 70.7 m; new `encode_windows --stride-div`, default unchanged) · AB, then
+  `field_analysis.py` per arm file and `lever_summary.py` → `LEVER_TEST_NOTES.md` (Δ coherence ρ and Δ image partial ρ
+  vs the existing baseline notes, per site and radius, + cost). ~3–4 GPU-h. `spatial-lever-waiter` starts it through
+  the gate once `spatial-record-w4` is inactive and the 5090 is below 2 GB (≈ 19:40). Log `v2_data/logs/spatial_lever_test.log`.
 - **2026-09-15 12:14 — PASS 0 (W4) RUNNING AT THE PRICED RATE: 0.69 s/cell, ETA 7.4 h (≈ 19:40).** Identity re-certified
   with the GPU pooler (same pooled numbers: median 0.9793 / p05 0.9571 vs band 0.9789 / 0.9563; seven tiles in 100 s).
   38,687 cells (one densest window each); first 100 cells → 6,594 viewpoint rows. Records: `EXTERNAL_3/v2_spatial/

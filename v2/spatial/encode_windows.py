@@ -21,9 +21,10 @@ sys.path.insert(0, str(ROOT))
 from scene_cloud import LEVELS, Rasters, scene_cloud, level_voxel, source_for, BUDGET
 CLASS_GROUPS = {'ground': (0,), 'vegetation': (1,), 'building_roof': (2,), 'facade': (6,)}     # groups from encode_scenes.CLASS_GROUPS
 
-def window_centres(xs, ys, R):
-    """centres on a square grid of stride R/√2 (any point <= R/2 from its nearest centre), only where scenes exist."""
-    stride = R / math.sqrt(2)
+def window_centres(xs, ys, R, stride_div=math.sqrt(2)):
+    """centres on a square grid of stride R/stride_div (default R/√2: any point <= R/2 from its nearest centre), only
+    where scenes exist. stride_div=2 is quality lever B (denser overlap; 2026-09-05 ruling 1, seven-site re-test)."""
+    stride = R / stride_div
     x0, y0 = xs.min() - stride, ys.min() - stride
     cx = np.floor((xs - x0) / stride).astype(np.int64); cy = np.floor((ys - y0) / stride).astype(np.int64)
     cells = np.unique(cx * 1_000_003 + cy)
@@ -44,6 +45,7 @@ def main():
     ap.add_argument('--amp', dest='amp', action='store_true', default=True); ap.add_argument('--no-amp', dest='amp', action='store_false')
     ap.add_argument('--limit', type=int, default=0, help='max windows (dry-run / smoke)'); ap.add_argument('--worker', type=int, default=0); ap.add_argument('--nworkers', type=int, default=1)
     ap.add_argument('--dry-run', action='store_true'); ap.add_argument('--tag', default='')
+    ap.add_argument('--stride-div', type=float, default=math.sqrt(2), help='window stride = R / stride-div (default √2; lever B = 2)')
     ap.add_argument('--export-centres', action='store_true', help='write field/windows_<tile>_W<k>.csv (window id, x, y, stride, R) for the Euler identity check')
     ap.add_argument('--asset', default=None, help='scene-asset root (<root>/<tx>-<ty>/*.copc.laz); default = the pilot site data')
     args = ap.parse_args()
@@ -51,7 +53,7 @@ def main():
     R = float(LEVELS[args.level]); voxel = level_voxel(R, budget=args.budget); src = source_for(voxel, R)
     pool_radii = [float(r) for r in args.pool_radii.split(',')]
     sc = pd.read_parquet(PILOT / f'scenes{sfx}.parquet'); xs, ys = sc.x.to_numpy(), sc.y.to_numpy()
-    centres, stride = window_centres(xs, ys, R); wid, wd = assign(xs, ys, centres)
+    centres, stride = window_centres(xs, ys, R, args.stride_div); wid, wd = assign(xs, ys, centres)
     order = np.arange(len(centres))
     if args.nworkers > 1: order = order[args.worker::args.nworkers]
     if args.limit: order = order[:args.limit]
