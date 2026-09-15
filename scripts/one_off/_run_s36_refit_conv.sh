@@ -22,7 +22,9 @@ for s in 0 1 2; do
 done
 say "=== battery ==="; CUDA_VISIBLE_DEVICES= $PY s36_region_sae.py battery >>"$LOG" 2>&1 || { say "ABORT: battery FAIL"; exit 2; }
 # --- increments: a seed whose summary.json is PRESENT is skipped by s36 fit (= converged); a seed to continue has it removed
-E=$((40 + STEP))
+# start from the last recorded curve point (restart-safe: a seed mid-increment resumes its checkpoint and trains to E)
+E0=40; for s in 0 1 2; do od=${base}_s${s}_conv; last=$(ls "$od"/summary_e*.json 2>/dev/null | sed -E 's/.*_e([0-9]+)\.json/\1/' | sort -n | tail -1); [ -n "$last" ] && [ "$last" -gt "$E0" ] && E0=$last; done
+E=$((E0 + STEP)); say "resuming the curve at epoch $E (last recorded point $E0)"
 while [ $E -le $CAP ]; do
   todo=0
   for s in 0 1 2; do
