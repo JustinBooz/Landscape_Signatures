@@ -279,6 +279,7 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
 - **2026-09-15 11:10** — "I told you I am not going to manually order anything" (user) → no manual data orders of any kind (Geodatenshop / on-request sources); Aargau stays partial as fetched by API, the national swisstopo cloud is the fallback everywhere else; the Aargau order is struck from the open items.
 
 ## 11. Superseded rulings (both states, dated)
+- **2026-09-15 14:59** — "I don't think we need a third caption family" (user) → the qwen35 pass on the targeted stores is struck; two families (molmo2 + gemma4) are the caption record for the lineage and lineage-atom stores. DISK_1 mounted by the user the same hour. The 80-epoch region-dictionary fit stays held pending the user's ruling on the 40-epoch summary given at 15:00.
 - **2026-09-10 18:35 → 2026-09-11 09:45** — "stop the spatial process" → "ViT-L confirm chain and then spatial build" (the
   build resumes after the chain, on the 02:20 design).
 - **2026-09-10 02:20 → 18:35** — "begin making the spatial dataset in the background" → "stop the spatial process; finish the

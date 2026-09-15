@@ -18,9 +18,9 @@ every lane; the pipeline session keeps the documents and a read-only watch.**
 | **Patch stream → region axes / SAEs / terms** | COMPLETE (40-epoch dictionaries, terms, fill-free agreement) | — | — | RESULTS §7–8c |
 | **Spatial leg** | pilot · national register · 2-m DSM · far-level node grid DONE; **streaming builder certified 09-15 12:03; pass 0 (W4) RUNNING** on GPU 0 | `spatial-record-w4` (20 G) → `spatial-lever-waiter` | pass 0 ≈ 19:40 → seven-site lever test → finer windows need the fetch path | RESULTS §6, `v2/spatial/` |
 | **Element Atlas** (capstone consumer) | code + battery PASS; registration names the FD lineages as the primary frame (09-12) | not launched | assemble after the region lane closes | `config/element_atlas_registration.yaml` |
-| **Ops** | rebooted 09-15 09:57; DISK_2/DISK_3 remounted; **DISK_1 (NTFS) needs the user's sudo mount**; root 97 % | — | — | — |
+| **Ops** | rebooted 09-15 09:57; DISK_2/DISK_3 remounted; DISK_1 mounted by the user 09-15 14:59; root 97 % | — | — | — |
 
-Volumes (avail, 09-15 10:00): root 124 G (97 %) · DISK_1 unmounted · DISK_2 105 G · DISK_3 94 G · EXTERNAL_3 353 G · EXTERNAL_4 80 G · Data_1 844 G · Data_2 0.
+Volumes (avail, 09-15 10:00): root 124 G (97 %) · DISK_1 276G (86%) · DISK_2 105 G · DISK_3 94 G · EXTERNAL_3 353 G · EXTERNAL_4 80 G · Data_1 844 G · Data_2 0.
 
 Dated state, one line each:
 - **2026-09-11 17:16 ViT-L arm on the 40-epoch dictionary DONE (rc 0) and NAMED — the finding is now reproduced across three
