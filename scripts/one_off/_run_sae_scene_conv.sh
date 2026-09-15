@@ -8,7 +8,7 @@
 set -u
 REPO=/home/jubooz/landscape_signatures; cd "$REPO/graph_pipeline" || exit 1
 PY=/home/jubooz/anaconda3/envs/baukultur_vpr/bin/python
-VARIANT=${VARIANT:-7b_v2}; GPU=${FIT_GPU:-0}; STEP=${STEP:-5}; CAP=${CAP:-60}; STOP_DELTA=0.0005; SEEDS=${SEEDS:-"0 1 2"}   # SEEDS: this unit's seeds (seeds split across cards, 2026-09-15 16:30)
+VARIANT=${VARIANT:-7b_v2}; GPU=${FIT_GPU:-0}; STEP=${STEP:-5}; CAP=${CAP:-1000}; STOP_DELTA=0.0005; SEEDS=${SEEDS:-"0 1 2"}   # SEEDS: this unit's seeds (seeds split across cards, 2026-09-15 16:30)
 export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 CUDA_DEVICE_ORDER=PCI_BUS_ID PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True LANDSCAPE_VARIANT=$VARIANT
 case $VARIANT in 7b_v2) NT=native4096; OD=outputs_v2_7b;; aim_v2) NT=native4096; OD=outputs_v2_aim;; vjepa2_v2) NT=native1664; OD=outputs_v2_vjepa2;; vitl_v2) NT=native1024; OD=outputs_v2_vitl;; *) echo "unknown variant"; exit 1;; esac
 TAG=${NT}conv; LOG=$REPO/v2_data/logs/sae_scene_conv_${VARIANT}.log

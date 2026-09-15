@@ -25,8 +25,9 @@ DINO.txt atom names and the region profiles — were never curved, and their see
   checkpoint under a new tag (`conv` for the region configs; `native4096conv` / `native1024conv` / `native1664conv`
   for the scene dictionaries); the registered fits stay on disk untouched until the converged chain completes.
 - **Increments and stop.** Region dictionary: 10-epoch increments (14,580 steps), stop when held-out FVU (5-km block
-  hold-out, unchanged) improved by less than **0.0005** over the last increment, cap 200 epochs. Scene dictionaries:
-  5-epoch increments (≈ 45,000 steps), the same 0.0005 rule, cap 60 epochs. Seeds 1 and 2 of the scene dictionaries first
+  hold-out, unchanged) improved by less than **0.0005** over the last increment. Scene dictionaries:
+  5-epoch increments (≈ 45,000 steps), the same 0.0005 rule. **No epoch cap** (user 2026-09-15 22:20: "I said until
+  convergence"; the drivers carry a safety ceiling of 1,000 epochs that is not expected to bind). Seeds 1 and 2 of the scene dictionaries first
   catch up to seed 0's budget under the same increments; their comparison with seed 0 is made only at matched budget.
   Every increment's summary is kept as a curve point (`summary_e{E}.json`).
 - **Reported at the converged point, never used to stop:** three-seed-stable atoms (certified matcher), co-firing

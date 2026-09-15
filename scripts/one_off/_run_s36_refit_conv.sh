@@ -8,7 +8,7 @@ cd /home/jubooz/landscape_signatures/graph_pipeline
 PY=/home/jubooz/anaconda3/envs/dinotxt/bin/python; LOG=../v2_data/logs/s36_region_sae_conv.log
 export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 CUDA_DEVICE_ORDER=PCI_BUS_ID PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True S36_TAG=conv
 export SAE_NULL_JOBS=${SAE_NULL_JOBS:-3}
-GPU=${FIT_GPU:-1}; STOP_DELTA=0.0005; STEP=10; CAP=200
+GPU=${FIT_GPU:-1}; STOP_DELTA=0.0005; STEP=10; CAP=${CAP:-1000}
 say(){ echo "[s36-conv $(date '+%m-%d %H:%M:%S')] $*" | tee -a "$LOG"; }
 base=outputs_v2_vitl/region_sae/lattice8_vitl_m32768_k64
 fvu(){ python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["eval_fvu_spatial_holdout"])' "$1"; }
