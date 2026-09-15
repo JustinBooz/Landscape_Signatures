@@ -8,7 +8,7 @@
 set -u
 REPO=/home/jubooz/landscape_signatures; cd "$REPO/graph_pipeline" || exit 1
 PY=/home/jubooz/anaconda3/envs/baukultur_vpr/bin/python
-VARIANT=${VARIANT:-7b_v2}; GPU=${FIT_GPU:-0}; STEP=${STEP:-5}; CAP=${CAP:-60}; STOP_DELTA=0.0005
+VARIANT=${VARIANT:-7b_v2}; GPU=${FIT_GPU:-0}; STEP=${STEP:-5}; CAP=${CAP:-60}; STOP_DELTA=0.0005; SEEDS=${SEEDS:-"0 1 2"}   # SEEDS: this unit's seeds (seeds split across cards, 2026-09-15 16:30)
 export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 CUDA_DEVICE_ORDER=PCI_BUS_ID PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True LANDSCAPE_VARIANT=$VARIANT
 case $VARIANT in 7b_v2) NT=native4096; OD=outputs_v2_7b;; aim_v2) NT=native4096; OD=outputs_v2_aim;; vjepa2_v2) NT=native1664; OD=outputs_v2_vjepa2;; vitl_v2) NT=native1024; OD=outputs_v2_vitl;; *) echo "unknown variant"; exit 1;; esac
 TAG=${NT}conv; LOG=$REPO/v2_data/logs/sae_scene_conv_${VARIANT}.log
@@ -24,8 +24,8 @@ for s in 0 1 2; do
     say "seed $s: resumes from the registered fit at epoch $e0"
   fi
 done
-say "=== fit to convergence: variant $VARIANT tag $TAG on GPU $GPU, step $STEP, cap $CAP, stop gain < $STOP_DELTA ==="
-for s in 0 1 2; do
+say "=== fit to convergence: variant $VARIANT tag $TAG seeds [$SEEDS] on GPU $GPU, step $STEP, cap $CAP, stop gain < $STOP_DELTA ==="
+for s in $SEEDS; do
   sfx=""; [ $s -ne 0 ] && sfx="_seed$s"
   last=$(ls "${dst}${sfx}"_summary_e*.json | sed -E 's/.*_e([0-9]+)\.json/\1/' | sort -n | tail -1)
   [ -f "${dst}${sfx}_CONVERGED" ] && { say "seed $s already converged at epoch $(cat "${dst}${sfx}_CONVERGED")"; continue; }
@@ -48,7 +48,8 @@ for s in 0 1 2; do
   done
   [ -f "${dst}${sfx}_CONVERGED" ] || { echo "$((E - STEP))" > "${dst}${sfx}_CONVERGED"; say "seed $s: cap reached — treated as converged at epoch $((E - STEP))"; }
 done
-say "=== all seeds converged: $(for s in 0 1 2; do sfx=""; [ $s -ne 0 ] && sfx="_seed$s"; echo -n "s$s@e$(cat "${dst}${sfx}_CONVERGED") "; done)==="
+say "=== seeds [$SEEDS] converged: $(for s in $SEEDS; do sfx=""; [ $s -ne 0 ] && sfx="_seed$s"; echo -n "s$s@e$(cat "${dst}${sfx}_CONVERGED") "; done)==="
+case " $SEEDS " in *" 0 "*) ;; *) say "=== DONE seeds [$SEEDS] (no encode: seed 0 belongs to another unit) ==="; exit 0;; esac
 say "=== corpus encode of the converged seed 0 (codes) ==="
 CUDA_VISIBLE_DEVICES=$GPU $PY -m interrogation.sae fit --variant $VARIANT --tag $TAG --dict-size 32768 --k 64 --epochs $(cat "${dst}_CONVERGED") --batch 1024 --lr 1e-3 --matryoshka --seed 0 --device cuda >>"$LOG" 2>&1 && say "codes written: ${dst}_codes.npz" || say "ABORT: corpus encode failed"
 say "=== DONE ($VARIANT) — downstream (cross-model matches, zone/lineage atoms, DINO.txt atom pass, caption selections) re-run on tag $TAG as dated amendments ==="
