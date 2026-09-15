@@ -20,7 +20,7 @@ every lane; the pipeline session keeps the documents and a read-only watch.**
 | **Patch stream → region axes / SAEs / terms** | COMPLETE (40-epoch dictionaries, terms, fill-free agreement) | — | — | RESULTS §7–8c |
 | **Spatial leg** | pilot · national register · 2-m DSM · far-level node grid DONE; **streaming builder certified 09-15 12:03; pass 0 (W4) STOPPED 20:35 at cell 21,000 / 38,687 (resumable per cell; was paused 16:27 at the user's word, then stopped to free 11.6 GB on GPU 0 after the 7B seed-1 fit ran out of memory on the shared 4090)** | `spatial-record-w4` (20 G) → `spatial-lever-waiter` | pass 0 ≈ 19:40 → seven-site lever test → finer windows need the fetch path | RESULTS §6, `v2/spatial/` |
 | **Element Atlas** (capstone consumer) | code + battery PASS; registration names the FD lineages as the primary frame (09-12) | not launched | assemble only after BOTH dictionaries have converged and the two-witness names exist (sequencing audit 09-15 16:20) | `config/element_atlas_registration.yaml` |
-| **Ops** | rebooted 09-15 09:57; DISK_2/DISK_3 remounted; DISK_1 mounted by the user 09-15 14:59; root 97 % | — | — | — |
+| **Ops** | rebooted 09-15 09:57; DISK_2/DISK_3 remounted; DISK_1 mounted by the user 09-15 14:59; region convergence dirs moved to DISK_1 22:25 (`/media/jubooz/DISK_1/v2_region_sae_conv`, symlinked; user: "store it where it fits"); the 7B scene convergence files stay in `outputs_v2_7b/interrogation/` (stem-named files, ≤ 25 GB; a per-file symlink would be replaced by the checkpoint writer); root 114 G free | — | — | — |
 
 Volumes (avail, 09-15 10:00): root 124 G (97 %) · DISK_1 276G (86%) · DISK_2 105 G · DISK_3 94 G · EXTERNAL_3 353 G · EXTERNAL_4 80 G · Data_1 844 G · Data_2 0.
 
