@@ -42,6 +42,20 @@ import s37_region_terms as S37            # noqa: E402  (OUT, SAE_OUT, AXES_OUT,
 import s44_content_regions as S44         # noqa: E402  (_parse_day — the capture-sequence key)
 
 OUT = S37.OUT
+
+
+def primary_cfg():
+    """The dictionary config: S36_TAG when set, else the newest budget tag whose corpus codes are complete (e40 before
+    e20), never the untagged 2-epoch fit (2026-09-15: an untagged call resolved to the 2-epoch dictionary silently)."""
+    import s36_region_sae as S36
+    if not os.environ.get("S36_TAG"):
+        for t in ("conv", "e80", "e40", "e20"):
+            d = os.path.join(S37.SAE_OUT, S36.cfg_name(8, "vitl", 32768, 64, 0).rstrip("_") + f"_{t}")
+            if os.path.exists(os.path.join(d, "fit_codes.npz")) and os.path.exists(os.path.join(d, "atoms.parquet")):
+                os.environ["S36_TAG"] = t; break
+        else:
+            raise SystemExit("[s37] REFUSE: no tagged dictionary with fit_codes + atoms found and S36_TAG unset")
+    return S37._primary_cfg()
 MIN_REGIONS, MIN_HALF, TOP_REGIONS, K, N_NULL, SEED = 50, 25, 2000, 10, 5, 20260915
 MARKER = os.path.join(OUT, "CHANNEL_B_VALIDATION_DONE.marker")
 BATTERY = os.path.join(OUT, "s37b_battery.json")
@@ -233,7 +247,7 @@ def cmd_run(a):
     Tp = Tp / Tp.norm(dim=1, keepdim=True).clamp_min(1e-6)
     Tc = Tp - torch.from_numpy(ref["mu_txt"]).to(dev); Tc = Tc / Tc.norm(dim=1, keepdim=True).clamp_min(1e-6); TcT = Tc.T.contiguous()
     mu_img = torch.from_numpy(ref["mu_img"]).to(dev); m_t = torch.from_numpy(ref["m_t"]).to(dev); s_t = torch.from_numpy(ref["s_t"]).to(dev)
-    cfg = os.path.join(S37.SAE_OUT, S37._primary_cfg())
+    cfg = os.path.join(S37.SAE_OUT, primary_cfg())
     Xf = np.load(os.path.join(S37.AXES_OUT, "gather", "fit8_aligned.npy"), mmap_mode="r")
     frames = pd.read_parquet(os.path.join(S37.AXES_OUT, "gather", "frames.parquet"), columns=["uid", "stem", "row", "source"])
     seq, hbit, n_dated, n_seq = sequence_halves(frames)

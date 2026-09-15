@@ -37,6 +37,20 @@ import s37_region_terms as S37                 # noqa: E402
 import s37b_channel_b_validation as S37B       # noqa: E402  (sequence_halves — the capture-sequence key)
 
 REPO = os.path.dirname(HERE)
+
+
+def primary_cfg():
+    """The dictionary config: S36_TAG when set, else the newest budget tag whose corpus codes are complete (e40 before
+    e20), never the untagged 2-epoch fit (2026-09-15: an untagged call resolved to the 2-epoch dictionary silently)."""
+    import s36_region_sae as S36
+    if not os.environ.get("S36_TAG"):
+        for t in ("conv", "e80", "e40", "e20"):
+            d = os.path.join(S37.SAE_OUT, S36.cfg_name(8, "vitl", 32768, 64, 0).rstrip("_") + f"_{t}")
+            if os.path.exists(os.path.join(d, "fit_codes.npz")) and os.path.exists(os.path.join(d, "atoms.parquet")):
+                os.environ["S36_TAG"] = t; break
+        else:
+            raise SystemExit("[s37] REFUSE: no tagged dictionary with fit_codes + atoms found and S36_TAG unset")
+    return S37._primary_cfg()
 STORE = os.environ.get("CAPTION_STORE", os.path.join(REPO, "v2_data", "caption_campaign", "targeted", "region_crops"))
 FULL = os.path.join(STORE, "frames_full")
 CROP, L = 518, 8
@@ -56,7 +70,7 @@ def cmd_select(a):
     out = os.path.join(STORE, "sample.parquet")
     if os.path.exists(out):
         log("select present — skip"); return 0
-    cfg = os.path.join(S37.SAE_OUT, S37._primary_cfg())
+    cfg = os.path.join(S37.SAE_OUT, primary_cfg())
     atoms = pd.read_parquet(os.path.join(cfg, "atoms.parquet")).set_index("atom")
     core = atoms.index[atoms.consensus_mutual_best.fillna(False).astype(bool) | atoms.seed_stable.fillna(False).astype(bool)].to_numpy()
     frames = pd.read_parquet(os.path.join(S37.AXES_OUT, "gather", "frames.parquet"),
