@@ -133,8 +133,12 @@ def stratum_of(n, edges):
 def sequence_halves(frames):
     """Per fit-sample frame: capture-sequence code and its hash half (0/1) — source | day | camera make|model;
     frames without a day (google month-only, NaT) carry their own key (frame-level split)."""
-    man = pd.read_parquet(S37.MANIFEST, columns=["image_uid", "capture_date", "camera_make", "camera_model"])
-    man = man.drop_duplicates("image_uid").set_index("image_uid").reindex(frames.uid)
+    # the gather's `uid` is the source uid, not the manifest image_uid: join on (embedding stem, row) as s35 does
+    man = pd.read_parquet(S37.MANIFEST, columns=["embedding_file", "row_index_in_file", "capture_date", "camera_make", "camera_model"])
+    man["stem"] = man.embedding_file.str.replace(r"\.pt$", "", regex=True)
+    man = man.set_index(["stem", "row_index_in_file"]).reindex(pd.MultiIndex.from_arrays([frames.stem, frames.row]))
+    if man.index.duplicated().any() or man.isna().all(axis=1).mean() > 0.01:
+        raise SystemExit(f"[s37b] REFUSE: manifest join failed ({man.isna().all(axis=1).mean():.1%} frames unmatched)")
     day = S44._parse_day(man.capture_date.fillna("").astype(str).reset_index(drop=True))
     has = day.notna() & (day.astype(str) != "None") & (day.astype(str) != "NaT")
     cam = man.camera_make.fillna("?").astype(str).to_numpy() + "|" + man.camera_model.fillna("?").astype(str).to_numpy()
@@ -231,7 +235,7 @@ def cmd_run(a):
     mu_img = torch.from_numpy(ref["mu_img"]).to(dev); m_t = torch.from_numpy(ref["m_t"]).to(dev); s_t = torch.from_numpy(ref["s_t"]).to(dev)
     cfg = os.path.join(S37.SAE_OUT, S37._primary_cfg())
     Xf = np.load(os.path.join(S37.AXES_OUT, "gather", "fit8_aligned.npy"), mmap_mode="r")
-    frames = pd.read_parquet(os.path.join(S37.AXES_OUT, "gather", "frames.parquet"), columns=["uid", "source"])
+    frames = pd.read_parquet(os.path.join(S37.AXES_OUT, "gather", "frames.parquet"), columns=["uid", "stem", "row", "source"])
     seq, hbit, n_dated, n_seq = sequence_halves(frames)
     log(f"fit sample: {len(frames):,} frames, {n_seq:,} capture sequences ({n_dated:,} dated frames); vocabulary {len(voc):,} terms; device {dev}")
     A = sparse.load_npz(os.path.join(cfg, "fit_codes.npz")).tocsc()
