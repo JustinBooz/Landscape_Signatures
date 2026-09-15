@@ -71,6 +71,10 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-15 22:42 — spatial lane: still queued; the fits it waits on are now open-ended** (user 22:20 "until
+  convergence": epoch caps removed on the 7B scene seeds and the region refit, both cards at ~100 %). Pass 0 (17,687
+  cells left, ~3.5 h) and the lever re-test resume through `spatial-resume-waiter` the moment those units end and the
+  5090 is free; no ETA until the curves stop.
 - **2026-09-15 20:45 — PASS 0 STOPPED BY THE PIPELINE SESSION 20:32 (user: free GPU 0 for the 7B seed that OOMed on
   the shared 4090); LEVER TEST WITHDRAWN BEFORE START; SPATIAL LANE RE-QUEUED BEHIND THE FITS.** Pass 0 rests at
   21,000 / 38,687 cells (1.80 M rows, 42,170 shard files, resumable per cell). My lever waiter had fired on the freed
