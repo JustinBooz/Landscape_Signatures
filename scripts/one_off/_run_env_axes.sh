@@ -73,7 +73,7 @@ for stage in "$@"; do
       say "FULL TERMS DONE for $fr — $GP/outputs_v2_7b/env_axes/term_sheets/${fr}_full.parquet" ;;
     channel-b-*)   # channel B + term sheets only (channel A full vectors already on disk)
       fr=${stage#channel-b-}
-      ( cd "$GP" && env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=${ENV_AXES_GPU:-0} OMP_NUM_THREADS=8 "$PY" s38b_channel_b.py run --frame "$fr" >> "$L" 2>&1 ) || { say "$fr channel B FAILED"; exit 21; }
+      ( cd "$GP" && env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=${ENV_AXES_GPU:-0} OMP_NUM_THREADS=${OMP_NUM_THREADS:-8} "$PY" s38b_channel_b.py run --frame "$fr" --device ${CHANNEL_B_DEVICE:-cuda} >> "$L" 2>&1 ) || { say "$fr channel B FAILED"; exit 21; }
       ( cd "$GP" && env OMP_NUM_THREADS=8 "$PY" ../scripts/one_off/env_axes_term_sheets.py >> "$L" 2>&1 ) || { say "term sheets FAILED"; exit 22; }
       say "CHANNEL B DONE for $fr" ;;
     fd)

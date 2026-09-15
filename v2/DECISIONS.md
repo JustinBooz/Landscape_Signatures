@@ -272,6 +272,12 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
 - **2026-07-16** — Secrets handling: provider tokens live in `.env` (gitignored, mode 600), never as script literals or exported-shell dependencies; no credential value is ever printed in logs or docs (agent decision, user-informed) — PA #10 (last paragraph).
 - **OPEN (needs user)** — Data_2 is 100 % full — CS L22, L97.
 
+- **2026-09-13 21:30** — "Can you take over all of the current tasks on this computer?" (user) → session local-axes runs and records every lane from now on; the 2026-09-04 one-lane-per-session rule is superseded for this session (peers report in-flight work and launch nothing new unless the user re-assigns).
+
+- **2026-09-15 11:05** — Spatial lane: "yes, let's get going" (user) → the takeover session builds the missing streaming builder (fetch region → best-density asset → encode_windows → per-viewpoint records → discard), Neuchâtel first (cloud already on Euler scratch, purge ≈ 09-19), then the national path; pass 0 at W4 runs as soon as the builder passes its battery. Quality levers, design-draft ownership and the Aargau order remain open rulings.
+
+- **2026-09-15 11:10** — "I told you I am not going to manually order anything" (user) → no manual data orders of any kind (Geodatenshop / on-request sources); Aargau stays partial as fetched by API, the national swisstopo cloud is the fallback everywhere else; the Aargau order is struck from the open items.
+
 ## 11. Superseded rulings (both states, dated)
 - **2026-09-10 18:35 → 2026-09-11 09:45** — "stop the spatial process" → "ViT-L confirm chain and then spatial build" (the
   build resumes after the chain, on the 02:20 design).
@@ -316,6 +322,10 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
 ### 2026-09-05 ~12:10 — region-SAE codes on DISK_1 (user, relayed by the pipeline session)
 - **Ruling (verbatim):** "Just use disk 1" — the corpus-wide region-SAE codes (~272 GB, full top-64) are written to `/media/jubooz/DISK_1/v2_patch_vitl` (NTFS via ntfs-3g), 40 G floor kept, no fallback root without asking. Recorded in the s36 score manifest.
 - **2026-09-05 11:05 → 12:10** — Region-axis score bar: 0.9 ("Option 2") chosen, then reverted to the registered 0.8 operating bar 65 minutes later once the int8 footprint was known to fit DISK_2 (user).
+
+### 2026-09-13 21:39 — freeze on the spatial lane until the usage credits reload (user)
+
+"Keep reporting and recording results but don't change anything until my usage credits reload tomorrow at 10pm." — the spatial session records and reports only; no code edits, no data changes, no launches until the reload (the user's "tomorrow 10 pm" = the day after the ruling, 22:00). The local-axes session holds all machine tasks meanwhile (user, 21:30).
 
 ### 2026-09-05 ~15:30 — spatial leg: six rulings on the national run (user)
 
