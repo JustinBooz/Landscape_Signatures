@@ -33,7 +33,7 @@ for s in 0 1 2; do
   while [ $E -le $CAP ]; do
     say "seed $s: fit to epoch $E"
     ok=0; for attempt in 1 2 3 4; do
-      CUDA_VISIBLE_DEVICES=$GPU $PY interrogation/sae.py fit --variant $VARIANT --tag $TAG --dict-size 32768 --k 64 --epochs $E --batch 1024 --lr 1e-3 --matryoshka --seed $s --device cuda --no-codes >>"$LOG" 2>&1 && { ok=1; break; }
+      CUDA_VISIBLE_DEVICES=$GPU $PY -m interrogation.sae fit --variant $VARIANT --tag $TAG --dict-size 32768 --k 64 --epochs $E --batch 1024 --lr 1e-3 --matryoshka --seed $s --device cuda --no-codes >>"$LOG" 2>&1 && { ok=1; break; }
       say "  rc!=0 (attempt $attempt) — retry in 120 s"; sleep 120
     done
     [ $ok -eq 1 ] || { say "ABORT: seed $s fit to epoch $E never completed"; exit 4; }
@@ -50,5 +50,5 @@ for s in 0 1 2; do
 done
 say "=== all seeds converged: $(for s in 0 1 2; do sfx=""; [ $s -ne 0 ] && sfx="_seed$s"; echo -n "s$s@e$(cat "${dst}${sfx}_CONVERGED") "; done)==="
 say "=== corpus encode of the converged seed 0 (codes) ==="
-CUDA_VISIBLE_DEVICES=$GPU $PY interrogation/sae.py fit --variant $VARIANT --tag $TAG --dict-size 32768 --k 64 --epochs $(cat "${dst}_CONVERGED") --batch 1024 --lr 1e-3 --matryoshka --seed 0 --device cuda >>"$LOG" 2>&1 && say "codes written: ${dst}_codes.npz" || say "ABORT: corpus encode failed"
+CUDA_VISIBLE_DEVICES=$GPU $PY -m interrogation.sae fit --variant $VARIANT --tag $TAG --dict-size 32768 --k 64 --epochs $(cat "${dst}_CONVERGED") --batch 1024 --lr 1e-3 --matryoshka --seed 0 --device cuda >>"$LOG" 2>&1 && say "codes written: ${dst}_codes.npz" || say "ABORT: corpus encode failed"
 say "=== DONE ($VARIANT) — downstream (cross-model matches, zone/lineage atoms, DINO.txt atom pass, caption selections) re-run on tag $TAG as dated amendments ==="
