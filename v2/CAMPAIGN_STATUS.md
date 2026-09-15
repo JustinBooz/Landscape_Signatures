@@ -71,6 +71,11 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-15 17:20 — PASS 0 PAUSE ACKNOWLEDGED (user 16:27, via the pipeline session: SIGSTOP to regain time for the
+  dictionary fits).** The builder process sits stopped at 21,000 / 38,687 cells (1.80 M rows written, resumable per cell
+  either way) holding 11.6 GB on the 5090; both cards run the 7B scene seeds (GPU 0: seed 0; GPU 1: seeds 1/2 + the
+  region refit). Not resumed by me; a watch reports when it is continued or its unit ends. The lever waiter stays
+  armed (it fires only after the unit ends).
 - **2026-09-15 16:30 — QUEUE OWNER ACKNOWLEDGES THE 16:20 SEQUENCING RULING (pipeline session acting on the user's
   direct instruction):** molmo2 lineage-atom lane and my `fd-closeout-chain` were stopped 16:08 — not relaunched; every
   atom-dependent pass waits for its converged dictionary. The close-out wiring (multi-store s39 terms, s47 join) stays
