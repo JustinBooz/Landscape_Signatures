@@ -75,6 +75,18 @@ underpowered and single-drive counts, the crop vocabulary size. Names are the me
 rewritten. RESULTS §8c gains a "source 3" block; the ViT-L regional naming (`s39h`) reads the two-witness set as its
 certified name list.
 
+## 5b. Sequencing against the converged dictionary (2026-09-15 16:05, user: "don't you need to wait for the converged sae to do this or make design decisions about it?")
+
+The crop store is keyed by REGION (frame × cell), not by atom, and the converged dictionary (region SAE Amendment 5)
+RESUMES from the 40-epoch checkpoints, so atom identities carry over and their top regions drift, not jump. Therefore:
+(1) the preparation on the 40-epoch core (selection, frame extraction, crops) runs now on CPU and is not wasted —
+every crop of a region the converged selection also draws is reused; (2) **the caption lanes run on the selection made
+from the CONVERGED core** (a second `select` pass on the converged dictionary adds only the regions not yet in the
+store; the control set is dictionary-independent and drawn once); (3) the statistic runs on the converged dictionary,
+and the 40-epoch selection is reported only as the preparatory draw. If the converged fit is not available within a
+week, the lanes run on the 40-epoch selection and the converged core gets an incremental top-up as a dated amendment.
+Source 2 (Amendment 3 validation) is CPU-cheap and simply re-runs on the converged codes.
+
 ## 6. Cost and storage
 
 ≈ 2,100 atoms × ≤ 100 crops + 5,000 control ≈ 210,000 crops (exact counts in `select_report.json`), two families;
