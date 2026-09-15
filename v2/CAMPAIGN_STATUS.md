@@ -73,6 +73,70 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-15 12:14 — PASS 0 (W4) RUNNING AT THE PRICED RATE: 0.69 s/cell, ETA 7.4 h (≈ 19:40).** Identity re-certified
+  with the GPU pooler (same pooled numbers: median 0.9793 / p05 0.9571 vs band 0.9789 / 0.9563; seven tiles in 100 s).
+  38,687 cells (one densest window each); first 100 cells → 6,594 viewpoint rows. Records: `EXTERNAL_3/v2_spatial/
+  records/level_W4/cell_<cell>.parquet` (+ `.reads.parquet` with n25/n50/n100 and the cell's window count/stride).
+- **2026-09-15 12:11 — PASS 0 RESTARTED WITH GPU POOLING (unit stopped 12:08 after 180 shards, shards removed).** First
+  pass-0 minutes ran at 3.3 s/cell (≈ 35 h), five times the priced 0.7 s/window: the certified `pool_grid.GridPool.discs`
+  is a dense float64 mask (scenes × ~240k grid cells) @ (cells × 1,224) on the CPU, and pass-0 windows are the densest
+  (hundreds of scenes) — 0.9–4.7 s per read batch. `record_stream.GridPoolGPU` does the same accumulate-once /
+  masked-cell-sum arithmetic on the card (float64 mask, fp32 sums): counts identical, features within 6e-8 (sd 1) of
+  the certified pooler, 0.03 s vs 2.8 s at 1,500 scenes. Also: skipped windows (n_points < 100 or CUDA OOM) are now
+  logged + listed in `records/skipped_W4.log` (they were silent), and the driver's log filter is line-buffered.
+  Identity arm re-runs first (the marker pins the builder's sha), then pass 0.
+- **2026-09-15 12:03 — STREAMING BUILDER CERTIFIED (identity PASS) → PASS 0 (W4) RUNNING on GPU 0.** Run 2 (per-tile
+  one-pair band): structure exact on all seven tiles (35/35 windows, 38,385/38,385 reads, 0 mismatches in n / offset /
+  clipped / assignment); per-tile stream-vs-ref cos median 0.971–0.988 vs ref-vs-ref2 0.968–0.987 — 3/7 tiles fell
+  0.001–0.011 outside a band that one reference pair cannot estimate at 0.005, so the gate pools every read.
+  Run 3 (pooled, 38,385 reads): stream-vs-refs median 0.9793 / p05 0.9571 vs ref-vs-ref2 0.9789 / 0.9563 → PASS;
+  marker `graph_pipeline/outputs_synthetic/spatial_record_battery/RECORD_STREAM_IDENTITY_CERTIFIED.marker` (pins
+  record_build code sha + record_stream sha; report `.report.json` beside it with per-tile numbers). Pass 0 started
+  12:03 in the same unit: 38,203 cells (densest window each), records to `EXTERNAL_3/v2_spatial/records/level_W4/`.
+- **2026-09-15 11:55 — IDENTITY ARM FAILED ON ITS 0.99 GATE → CAUSE FOUND, GATE REBASED, UNIT RELAUNCHED.** First run:
+  all seven tiles matched structurally (5/5 windows, every read present) but feature cosine vs the fresh encode_windows
+  references was median 0.967–0.982, 0.2–8.7 % of reads ≥ 0.99. Forensics on one W4 window: two unseeded
+  `encode_dense` calls on the SAME cloud give cos median 0.988 (min 0.979); seeded, they are identical to 1e-16 — the
+  Utonia default transform's GridSample runs in `mode='train'` (random pick per grid cell), so the certified
+  `encode_windows` (never seeded) is an unseeded instrument and every field/extent-test npz carries ~0.01–0.02 of
+  RNG noise. Builder now seeds every window from (level, cx, cy) → records are reproducible. Identity gate rebased:
+  structure exact (window count, assignment, n, offset, clipped) + stream-vs-reference median and 5th-percentile cosine
+  no worse than the reference's OWN run-to-run band (a second unseeded encode_windows run, tag `_natdsm2b`) − 0.005.
+  Raster-input effect (informational): stream vs the 09-04 site-0.5 m-raster files cos median 0.81–0.92 — the national
+  2 m DSM is a materially different input at W4, so the 09-04 extent-test W4 numbers are site-raster numbers.
+  Unit relaunched 11:52 (`spatial-record-w4`), same three steps.
+- **2026-09-15 11:34 — STREAMING BUILDER WRITTEN + W4 PASS 0 UNIT RUNNING on GPU 0** (`spatial-record-w4`, 20 G gate,
+  `v2/spatial/_run_record_stream_w4.sh` → `v2/spatial/record_stream.py`). The builder is the certified `encode_windows`
+  loop (window grid, `scene_cloud`, one Utonia forward, `GridPool.discs` at 25/50/100 m) driven per 1-km cell in the
+  `stratified_cells` order and written through `record_build.write_records`; the record feature is the r = 100 m read
+  (1,224-d fp16), `n25/n50/n100` counts beside it. **W4 is a raster level: R = 800 m ⇒ national 2 m DSM + GLO-30
+  (`NationalRasters`), no point clouds, no Euler, no fetch.** Three steps in one unit: (1) `encode_windows` re-run at W4
+  on the seven extent-test tiles, tag `_natdsm2` (the 09-04 references predate the national DSM — 20:55 vs 23:36 — and
+  sampled the per-site 0.5 m rasters); (2) identity arm: streaming reads vs those files, cos ≥ 0.99 on ≥ 99 % of reads,
+  same window count → marker (the 09-04 files are compared too, as the raster-input effect, informational); (3) pass 0
+  (densest window per cell, 38,203 windows, ~7.4 GPU-h) → `EXTERNAL_3/v2_spatial/records/level_W4/cell_*.parquet`,
+  resumable per cell. W1–W3 (point levels) stay refused until the asset side exists. Log
+  `v2_data/logs/spatial_record_build.log`; monitors armed (identity verdict, per-100-cell progress, molmo2 stall).
+- **2026-09-15 10:45 — PASS 0 REFUSED BY ITS OWN GATE: no real-run path exists yet.** `record_build.py` plans, prices and
+  writes the record format (battery-certified 09-11) but after the dry run it unconditionally raises "real runs are gated
+  … before --dry-run is dropped": the streaming builder (fetch region → best-density asset → encode_windows → write →
+  discard) was the Euler session's work in progress and died with that session. Pass 0 is therefore a BUILD task, not a
+  launch. GPU 0 idle; `spatial-record-w4` ended rc 1 (nothing written).
+- **2026-09-15 10:35 — SPATIAL PASS 0 (W4) LAUNCHED on GPU 0** (`spatial-record-w4`, 20 G gate; `v2/spatial/_run_record_build_pass0.sh`).
+  The 09-13 21:39 spatial freeze ("until tomorrow 10 pm") lifted 09-14 22:00; the launch executes the 09-11 ruling ("ViT-L
+  confirm chain and then spatial build"; chain landed 09-12). Dry run 10:05: W4 = 94,046 windows / 18 GPU-h; **pass 0 = 38,203
+  windows, 7.4 GPU-h, covering 9.25 M frames**; ~18 GB of records to `EXTERNAL_3/v2_spatial/records/level_W4/`, resumable
+  per cell; points fetched per region from the registry (national 2 m cloud fallback) and discarded. molmo2 resume is
+  captioning on GPU 1.
+- **2026-09-15 10:20 — POST-REBOOT STATE (local-axes, the takeover session).** The reboot cleared the EXTERNAL_3 exFAT wedge
+  (`ls` answers; 353 G free; the atom-pass images that were stranded there are readable again — the pass runs from the
+  EXTERNAL_4 copy regardless). molmo2 resume (`captions-fd-atoms-molmo2-r2`, pipeline session 10:01) is loading vLLM on
+  GPU 1; 91,600 frames left (~19 h) → then the terms cache rebuilds with both families and `TARGETED_CAPTIONS_DONE`.
+  The "Euler spatial build" that the reboot killed had written NOTHING beyond the 09-11 plan files
+  (`EXTERNAL_3/v2_spatial/records/`: cell_order, cost_plan, window orders; 19 MB) — pass 0 (154,131 windows, 83.6 GPU-h)
+  is a fresh launch, not a resume, and its point-cloud supply (Euler scratch → rsync) is Euler-session state I do not hold;
+  asked the pipeline session for the exact launch. GPU 0 idle meanwhile. DISK_1 (NTFS) unmounted: needs the user's
+  `sudo mount -t ntfs-3g`. Only one peer session survives the reboot (pipeline); spatial / Euler / patch sessions are gone.
 - **2026-09-15 10:10 — REBOOT at 09:57 (all user units + peer sessions died).** Atom caption pass: gemma4 COMPLETE (238,372 captions, 09-15 07:07, store terms cache written); molmo2 was at 147,825 / 238,372 when the machine rebooted → resumed as `captions-fd-atoms-molmo2-r2` on GPU 1 (~19 h). Mounts: DISK_2 + DISK_3 remounted via udisks; **DISK_1 (NTFS) needs `sudo mount -t ntfs-3g` (user)** — patch stream shards 1–410 + 4×4 region scores live there; no lane of mine needs it today. Euler's spatial build died with the reboot (session gone; GPU 0 free). Volumes avail: root 124 G (97 %) · DISK_2 ? · DISK_3 ? · EXTERNAL_3 353 G · EXTERNAL_4 80 G · Data_1 844 G · Data_2 0 · DISK_1 unmounted.
 - **2026-09-12 16:10 — lineage caption floor DONE (10,281 frames × molmo2 + gemma4; `targeted/fd_lineages/`); 41 lineage profiles regenerating on the enlarged union; atom pass (240,819 frames) relaunched with its image store on EXTERNAL_3** (root at 97 %); Euler session told the ViT-L chain landed → spatial build may take the 5090. Eight volumes (avail): root 131 G · DISK_1 276 G · DISK_2 105 G · DISK_3 94 G · EXTERNAL_3 406 G · EXTERNAL_4 119 G · Data_1 844 G · Data_2 0.
 - **2026-09-12 14:27 — ViT-L CONFIRM CHAIN DONE (user: "make sure it finishes"): 0 / 297 candidate signatures; 10 cross-paradigm passers, all capture-confounded; 7B ↔ ViT-L Leiden AMI 0.64** (RESULTS §5). Fixes on the way: k = 200 Leiden oomd-killed (arm missing, documented), alignment map re-stamped, criteria reference tag added. All four backbones: 0 signatures. Idle cards → spatial build is next per the 09-11 ruling once the caption passes free the 4090.
