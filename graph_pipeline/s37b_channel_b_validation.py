@@ -45,17 +45,24 @@ OUT = S37.OUT
 
 
 def primary_cfg():
-    """The dictionary config: S36_TAG when set, else the newest budget tag whose corpus codes are complete (e40 before
-    e20), never the untagged 2-epoch fit (2026-09-15: an untagged call resolved to the 2-epoch dictionary silently)."""
+    """The dictionary config: S36_TAG when set, else the newest budget tag whose fit codes and atom table exist (conv,
+    e80, e40, e20 in that order) — never the untagged 2-epoch fit (2026-09-15: an untagged call resolved to the
+    2-epoch dictionary silently). s36's TAG is read at import, so the name is built here explicitly."""
     import s36_region_sae as S36
-    if not os.environ.get("S36_TAG"):
+    tag = os.environ.get("S36_TAG", "")
+    if not tag:
         for t in ("conv", "e80", "e40", "e20"):
-            d = os.path.join(S37.SAE_OUT, S36.cfg_name(8, "vitl", 32768, 64, 0).rstrip("_") + f"_{t}")
+            d = os.path.join(S37.SAE_OUT, f"lattice8_vitl_m32768_k64_s0_{t}")
             if os.path.exists(os.path.join(d, "fit_codes.npz")) and os.path.exists(os.path.join(d, "atoms.parquet")):
-                os.environ["S36_TAG"] = t; break
-        else:
+                tag = t; break
+        if not tag:
             raise SystemExit("[s37] REFUSE: no tagged dictionary with fit_codes + atoms found and S36_TAG unset")
-    return S37._primary_cfg()
+        os.environ["S36_TAG"] = tag
+    S36.TAG = tag
+    name = f"lattice8_vitl_m32768_k64_s0_{tag}"
+    if not os.path.exists(os.path.join(S37.SAE_OUT, name, "fit_codes.npz")):
+        raise SystemExit(f"[s37] REFUSE: dictionary {name} has no fit_codes.npz")
+    return name
 MIN_REGIONS, MIN_HALF, TOP_REGIONS, K, N_NULL, SEED = 50, 25, 2000, 10, 5, 20260915
 MARKER = os.path.join(OUT, "CHANNEL_B_VALIDATION_DONE.marker")
 BATTERY = os.path.join(OUT, "s37b_battery.json")
