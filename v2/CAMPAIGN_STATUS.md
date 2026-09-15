@@ -71,6 +71,14 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-15 20:45 — PASS 0 STOPPED BY THE PIPELINE SESSION 20:32 (user: free GPU 0 for the 7B seed that OOMed on
+  the shared 4090); LEVER TEST WITHDRAWN BEFORE START; SPATIAL LANE RE-QUEUED BEHIND THE FITS.** Pass 0 rests at
+  21,000 / 38,687 cells (1.80 M rows, 42,170 shard files, resumable per cell). My lever waiter had fired on the freed
+  card at 20:33 (queued in the gate, never started) — stopped 20:38: it would have put 3–4 GPU-h of forwards beside the
+  seed fit the user just prioritised. New `spatial-resume-waiter` (`v2/spatial/_spatial_resume_waiter.sh`): when no
+  `sae-scene-conv-7b-*` / `s36-refit-conv` unit runs, no vLLM server is up and GPU 0 is below 8 GB, it resumes pass 0
+  (`spatial-record-w4-r2`, ~3.5 h) and then queues the seven-site lever re-test. Nothing of the spatial lane touches a
+  card until then.
 - **2026-09-15 17:20 — PASS 0 PAUSE ACKNOWLEDGED (user 16:27, via the pipeline session: SIGSTOP to regain time for the
   dictionary fits).** The builder process sits stopped at 21,000 / 38,687 cells (1.80 M rows written, resumable per cell
   either way) holding 11.6 GB on the 5090; both cards run the 7B scene seeds (GPU 0: seed 0; GPU 1: seeds 1/2 + the
