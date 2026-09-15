@@ -73,7 +73,7 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
-- **2026-09-15 12:40 — SEVEN-SITE LEVER RE-TEST BUILT + QUEUED BEHIND PASS 0** (ruling 2026-09-05 (1): each lever
+- **2026-09-15 12:18 — SEVEN-SITE LEVER RE-TEST BUILT + QUEUED BEHIND PASS 0** (ruling 2026-09-05 (1): each lever
   "measured on the seven-site test before it is adopted"). `v2/spatial/_run_lever_test_w1.sh`: W1 (R = 100 m, local
   swissSURFACE3D clouds of the seven sites) × arms A (near-field voxel at the cloud spacing: budget 785k → 0.20 m vs
   0.32 m) · B (window stride R/2 = 50 m vs 70.7 m; new `encode_windows --stride-div`, default unchanged) · AB, then
