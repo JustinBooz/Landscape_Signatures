@@ -790,7 +790,11 @@ def step_terms(variant, reg, out, force=False, n_perm=None, limit=None, max_atom
     fr_all = pd.read_parquet(os.path.join(REPO, "v2_data", "caption_campaign", "frames.parquet"))
     L = reg["families"]["language"]
     scope_extra = None
-    if extra_store:                                   # opt-in union with a targeted caption store (pipeline contract 2026-09-06)
+    # opt-in union with targeted caption stores (pipeline contract 2026-09-06; comma-separated list since 2026-09-15 so the
+    # lineage-atom pass store `targeted/fd_atoms` joins beside `targeted/regional_atoms`; frames already present — main
+    # campaign or an earlier store — are never double-counted)
+    scope_extra = [] if extra_store else None
+    for extra_store in ([x for x in extra_store.split(",") if x] if extra_store else []):
         marker = os.path.join(extra_store, "TARGETED_CAPTIONS_DONE.marker")
         if not os.path.exists(marker):
             raise SystemExit(f"[s39] REFUSED: {marker} missing — the targeted caption store is not complete")
@@ -808,7 +812,7 @@ def step_terms(variant, reg, out, force=False, n_perm=None, limit=None, max_atom
         cache_x = cache_x[cache_x.image_uid.astype(str).isin(set(fr_x.image_uid.astype(str)))]
         cache = pd.concat([cache, cache_x], ignore_index=True)
         fr_all = pd.concat([fr_all, fr_x[[c for c in fr_all.columns if c in fr_x.columns]]], ignore_index=True)
-        scope_extra = {"store": extra_store, "n_extra_frames": int(len(fr_x)), "n_extra_caption_rows": int(len(cache_x))}
+        scope_extra.append({"store": extra_store, "n_extra_frames": int(len(fr_x)), "n_extra_caption_rows": int(len(cache_x))})
         log(STEP, f"terms: targeted store joined — {len(fr_x):,} extra frames ({os.path.basename(extra_store)})")
     fr = fr_all.drop_duplicates("image_uid").set_index("image_uid").reindex(uids)
     strata_cols = [fr[c].astype(str).to_numpy() for c in L["match_strata"]]

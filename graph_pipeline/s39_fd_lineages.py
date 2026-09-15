@@ -53,11 +53,18 @@ def build():
 def run():
     import s39_regional_atoms as S
     S.LAYERS_CLASS = [LAYER]
-    targeted = os.path.join(os.path.dirname(_HERE), "v2_data", "caption_campaign", "targeted", "regional_atoms")
+    tdir = os.path.join(os.path.dirname(_HERE), "v2_data", "caption_campaign", "targeted")
+    stores = [os.path.join(tdir, "regional_atoms")]
+    fd_atoms = os.path.join(tdir, "fd_atoms")                      # the lineage-atom caption pass (09-13 → 09-15)
+    if os.path.exists(os.path.join(fd_atoms, "TARGETED_CAPTIONS_DONE.marker")):
+        stores.append(fd_atoms)
+    force_terms = os.environ.get("S39_FD_FORCE_TERMS") == "1"      # re-run terms + report on the enlarged caption union
     for step in ("membership", "classify", "motifs", "terms", "report"):
         argv = [step, "--out-dir", OUT]
         if step == "terms":
-            argv += ["--extra-caption-store", targeted]
+            argv += ["--extra-caption-store", ",".join(stores)]
+        if step in ("terms", "report") and force_terms:
+            argv += ["--force"]
         sys.argv = ["s39_regional_atoms.py"] + argv
         rc = S.main()
         if rc:

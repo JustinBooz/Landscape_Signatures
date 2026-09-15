@@ -73,6 +73,16 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-15 12:22 — FD CLOSE-OUT CHAIN ARMED behind the molmo2 lane (`fd-closeout-chain`).** The atom-pass store
+  `targeted/fd_atoms` had no consumer wiring: the s39 lineage terms step joined one store (`regional_atoms`) and s47
+  only `fd_lineages`. Edits (pinned-module notice to the pipeline session, read-only since the takeover): (1)
+  `s39_regional_atoms.step_terms --extra-caption-store` takes a comma-separated list (frames never double-counted across
+  stores) → battery re-run 12:21 PASS 8/8, marker re-pinned (sha 63db0de6…); (2) `s39_fd_lineages.run` joins
+  `fd_atoms` when its marker exists and forces terms + report under `S39_FD_FORCE_TERMS=1`; (3) `s47_region_profiles`
+  joins `fd_atoms` beside `fd_lineages`. The chain waits for molmo2's DONE.json AND the store's terms cache + marker
+  rebuilt after it (the caption driver does that), then gated `s39-fd-terms` (30 G; terms/report/montages) →
+  `s47-profiles-fd4` (20 G; `--frame FD --persistent`). Log `v2_data/logs/fd_closeout_chain.log`. molmo2 at 12,000 /
+  92,994 remaining (1.65 f/s, ≈ 13.6 h → chain ≈ 02:30 09-16).
 - **2026-09-15 12:18 — SEVEN-SITE LEVER RE-TEST BUILT + QUEUED BEHIND PASS 0** (ruling 2026-09-05 (1): each lever
   "measured on the seven-site test before it is adopted"). `v2/spatial/_run_lever_test_w1.sh`: W1 (R = 100 m, local
   swissSURFACE3D clouds of the seven sites) × arms A (near-field voxel at the cloud spacing: budget 785k → 0.20 m vs

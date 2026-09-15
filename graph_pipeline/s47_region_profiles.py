@@ -136,6 +136,9 @@ def main():
     fdl = os.path.join(S43.MAIN, "targeted", "fd_lineages")
     if os.path.exists(os.path.join(fdl, "TARGETED_CAPTIONS_DONE.marker")):
         S43.EXTRA_STORES[:] = [fdl]; log("union caption set: + targeted/fd_lineages (Amendment 3 floor pass)")
+    fda = os.path.join(S43.MAIN, "targeted", "fd_atoms")
+    if os.path.exists(os.path.join(fda, "TARGETED_CAPTIONS_DONE.marker")):
+        S43.EXTRA_STORES[:] = S43.EXTRA_STORES + [fda]; log("union caption set: + targeted/fd_atoms (lineage-atom caption pass)")
     frames, xy, families, P, captioned, terms, n_fr = S43.load_union()
     cgx, cgy = cell_coords(xy, 1000.0); ccell = cell_key(cgx, cgy)
     cpos = pd.Series(np.arange(len(cells)), index=cells.cell).reindex(ccell).to_numpy()
