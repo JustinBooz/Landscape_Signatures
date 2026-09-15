@@ -138,7 +138,8 @@ def sequence_halves(frames):
     day = S44._parse_day(man.capture_date.fillna("").astype(str).reset_index(drop=True))
     has = day.notna() & (day.astype(str) != "None") & (day.astype(str) != "NaT")
     cam = man.camera_make.fillna("?").astype(str).to_numpy() + "|" + man.camera_model.fillna("?").astype(str).to_numpy()
-    key = np.where(has.to_numpy(), frames.source.astype(str).to_numpy() + "|" + day.astype(str).to_numpy() + "|" + cam,
+    src = frames.source.fillna("?").astype(str).to_numpy(); dstr = day.fillna("?").astype(str).to_numpy()   # fillna BEFORE astype (pandas keeps NaN as float)
+    key = np.where(has.to_numpy(), src + "|" + dstr + "|" + cam,
                    "row|" + pd.Series(np.arange(len(frames))).astype(str).to_numpy())
     codes, uniq = pd.factorize(pd.Series(key))
     h = np.asarray([int(hashlib.sha1(u.encode()).hexdigest()[:8], 16) & 1 for u in uniq], np.int8)
