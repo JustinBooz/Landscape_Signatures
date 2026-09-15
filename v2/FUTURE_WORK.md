@@ -8,7 +8,6 @@ Each item: what · why it matters · trigger/prerequisite · source. Ordering fo
 ## 0. Held or open as of 2026-09-15 (one line each; nothing here is developed)
 - **Region names beyond verbatim terms** — user approval required (no-prompts rule); the profiles carry measured terms only.
 - **Coarse-layer (F3 K 12) profiles on the enlarged caption union** — cheap re-run, not requested.
-- **80-epoch region-dictionary fit** — held (user 2026-09-09); the 40-epoch curve is not exhausted.
 - **Lineage linking inside STL subtypes; a scale-matched validation for the coherent failure patches** (RESULTS §11 caveats).
 - **Path-network extension of the spatial record** — parked 2026-09-10.
 - **Rung-selection rule** — Amendment 1's chain rule stands as registered-then-superseded by persistence (Amendment 2); a stability

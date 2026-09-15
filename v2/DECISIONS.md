@@ -280,6 +280,7 @@ Source keys: **CS** = `v2/CAMPAIGN_STATUS.md` (line numbers as of 2026-09-02 15:
 
 ## 11. Superseded rulings (both states, dated)
 - **2026-09-15 14:59** — "I don't think we need a third caption family" (user) → the qwen35 pass on the targeted stores is struck; two families (molmo2 + gemma4) are the caption record for the lineage and lineage-atom stores. DISK_1 mounted by the user the same hour. The 80-epoch region-dictionary fit stays held pending the user's ruling on the 40-epoch summary given at 15:00.
+- **2026-09-15 15:13** — Region-dictionary fit budget: "for me gaining a few hundred elements and refining existing ones is actually worth the trouble and will continue to be until improvement actually more or less ceases" (user, reversing the pipeline session's 15:00 recommendation to stop at 40) → **Amendment 5 of `v2/region_sae_prereg.md`**: 80 epochs × 3 seeds, full chain re-run on the seed-0 fit, and a registered continuation rule (next doubling while three-seed-stable atoms grow ≥ 10 % and FVU does not rise). Queued with the local-axes session behind the molmo2 lane. Also: "we need a way to name and validate the elements" — a region-level naming instrument is to be designed (answer and proposal given 15:15; not yet registered).
 - **2026-09-10 18:35 → 2026-09-11 09:45** — "stop the spatial process" → "ViT-L confirm chain and then spatial build" (the
   build resumes after the chain, on the 02:20 design).
 - **2026-09-10 02:20 → 18:35** — "begin making the spatial dataset in the background" → "stop the spatial process; finish the
