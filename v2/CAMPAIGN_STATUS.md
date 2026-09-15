@@ -34,6 +34,46 @@ Dated state, one line each:
   (1,418 rows over 903 atoms, 284 capture-suspect badged) on the re-scored vocabulary (125,936 frames / 13,460 terms, provenance in the
   report): *glacial · proglacial · glacial retreat* and *cairn · rock formation* in the top altitude band, *young crop · vegetable ·
   active agriculture* in a biogeoregion, with channel A agreeing on content in different words (*ice · glacier*; *flower · wildflower*).
+- **2026-09-14 09:30 — FULL TERM VECTORS DONE FOR ALL THREE FRAMES; ENVIRONMENT-AXES LANE CLOSED.** FD channel A re-run
+  (full vectors) + channel B on CPU (GPU 0 is gemma4's); whole-vocabulary captions–regions agreement FD 0.24 (F3 0.26,
+  FDt 0.22; FDt captions–direction 0.19, regions–direction 0.50). Note: the vocabulary was re-scored by the patch
+  session (11,571 → 13,460 terms, 125,936 caption frames) between the F3/FDt runs and the FD run; every sheet records
+  its own vocabulary sha, and the builder no longer assumes the current `vocabulary.parquet` (a length-mismatch failure
+  at 09:16 was that). `env_axes/term_sheets/` is the deliverable; RESULTS §3f.
+- **2026-09-14 03:30 — ATOM CAPTION PASS RUNNING ON BOTH CARDS.** Re-extraction to EXTERNAL_4 done 03:18 (238,372/240,819;
+  2,447 missing = the unresolved expansion tar, as before); identity PASS (median 0.998, min 0.973, identical to the
+  original store); molmo2 lane captioning on GPU 1 (1.33 frames/s ⇒ ~50 h) with a stall alarm; **gemma4 lane launched in
+  parallel on GPU 0** (`captions-fd-atoms5-gemma4`, idle card) so the two families finish together (~2 days instead of 4).
+  Store `targeted/fd_atoms/`; then the terms cache and the s39 lineage-atom naming re-run.
+- **2026-09-13 23:03 — NATIONAL FAR-LEVEL NODE GRID DONE (rc 0, 72 min on GPU 0):** 2,824 nodes × L5–L13 (R 12.8 → 409.6 km),
+  Utonia, cycle 2024, bf16, 300k-voxel budget; nine per-level files `v2/spatial/embed/utonia_national_c2024_L{5..13}_r*_national_nodes_amp.npz`
+  (~27.5 MB each; L13 voxel 1,325 m, ~300k voxels/node, 0.14 s/node). This is the complete coarse spatial record at the far
+  levels for every inhabited 4-km cell — the first national spatial artifact. Caption pass: strict re-extraction of
+  240,819 images to EXTERNAL_4 in progress; FD full terms running.
+- **2026-09-13 21:46 — MOVING (user: "we just need to get moving"; cannot replug EXTERNAL_3).** (1) Atom caption pass
+  unblocked without the drive: stuck vLLM + client killed (client left as a zombie on the hung exFAT threads), image store
+  repointed to `/media/jubooz/EXTERNAL_4/caption_targeted_fd_atoms_images` (ext4), extract / identity artifacts renamed
+  `*_EXTERNAL3_hung_2026-09-13.*`, pass relaunched as `captions-fd-atoms5` (40 G; extract → identity → molmo2 on GPU 1 →
+  gemma4 on GPU 0 → terms). (2) The approved national far-level node grid launched on GPU 0 (`spatial-node-grid`, 20 G;
+  `v2/spatial/_run_national_node_grid.sh`: 2,824 nodes, L5–L13, Utonia, ~1.5 GPU-h, per-level npz resumable). (3) FD full
+  term vectors queued (`env-axes-full-terms4`). EXTERNAL_3 stays hung until a replug; nothing else reads it.
+- **2026-09-13 22:10 — SPATIAL LANE HANDED OVER (spatial session → local-axes): nothing in flight**, nothing on EXTERNAL_3
+  (rasters on DISK_2, extent-test outputs under `v2/spatial/{field,embed}`). Three items wait on the user: (1) the 1.5 GPU-h
+  far-level node grid (`encode_ladder.py --nodes euler/national_nodes_4km.csv --levels 5,…,13`, 2,824 nodes) on an idle card;
+  (2) the two quality levers for the 5-GPU-day budget (near-field voxel at cloud spacing; stride R/2) → a seven-site re-test
+  (~2 GPU-h) before adoption; (3) design-draft ownership (DECISIONS §8 vs the edit instruction). Euler: NE complete on
+  scratch (purge ≈ 09-19), AG partial + a Geodatenshop order for the user to place.
+- **2026-09-13 21:50 — TAKEOVER (user: "take over all of the current tasks on this computer") + EXTERNAL_3 HUNG.** Session
+  local-axes now runs and records every lane; peer sessions asked to report in-flight work and launch nothing (messages to
+  patch / Euler did not deliver at 21:45 — retry pending). Inventory at 21:32: one active unit, `captions-fd-atoms4` (the
+  lineage ATOM caption pass, 240,819 frames, molmo2 via vLLM on GPU 1), **stalled since 09-12 22:07** — 0 requests to vLLM
+  since, 0 captions written; its client threads sit in `exfat_lookup` / `folio_wait_bit_common`: **EXTERNAL_3 (exFAT USB SSD,
+  the pass's image store) is a hung mount** (`ls` times out; mount still listed). Failed units on record: s36-refit-e20/e40,
+  s47-profiles-fd, s51-stl-probe (all superseded by later successful runs per the dated lines), captions-fd-atoms3 (rc 1 →
+  atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
+  45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
+  re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-15 10:10 — REBOOT at 09:57 (all user units + peer sessions died).** Atom caption pass: gemma4 COMPLETE (238,372 captions, 09-15 07:07, store terms cache written); molmo2 was at 147,825 / 238,372 when the machine rebooted → resumed as `captions-fd-atoms-molmo2-r2` on GPU 1 (~19 h). Mounts: DISK_2 + DISK_3 remounted via udisks; **DISK_1 (NTFS) needs `sudo mount -t ntfs-3g` (user)** — patch stream shards 1–410 + 4×4 region scores live there; no lane of mine needs it today. Euler's spatial build died with the reboot (session gone; GPU 0 free). Volumes avail: root 124 G (97 %) · DISK_2 ? · DISK_3 ? · EXTERNAL_3 353 G · EXTERNAL_4 80 G · Data_1 844 G · Data_2 0 · DISK_1 unmounted.
 - **2026-09-12 16:10 — lineage caption floor DONE (10,281 frames × molmo2 + gemma4; `targeted/fd_lineages/`); 41 lineage profiles regenerating on the enlarged union; atom pass (240,819 frames) relaunched with its image store on EXTERNAL_3** (root at 97 %); Euler session told the ViT-L chain landed → spatial build may take the 5090. Eight volumes (avail): root 131 G · DISK_1 276 G · DISK_2 105 G · DISK_3 94 G · EXTERNAL_3 406 G · EXTERNAL_4 119 G · Data_1 844 G · Data_2 0.
 - **2026-09-12 14:27 — ViT-L CONFIRM CHAIN DONE (user: "make sure it finishes"): 0 / 297 candidate signatures; 10 cross-paradigm passers, all capture-confounded; 7B ↔ ViT-L Leiden AMI 0.64** (RESULTS §5). Fixes on the way: k = 200 Leiden oomd-killed (arm missing, documented), alignment map re-stamped, criteria reference tag added. All four backbones: 0 signatures. Idle cards → spatial build is next per the 09-11 ruling once the caption passes free the 4090.
 - **2026-09-12 13:15 — Backfill on lineages DONE (items 1, 4, 5):** 1,060 lineage-specific atoms (27 lineages); extent 35/35 + 76/76 national; local axes 210 / 152 axes, 0 lineage-specific (RESULTS §10). Running: lineage caption pass (molmo2 serving), atom pass queued (240,819 frames), ViT-L chain (s11b). Profiles re-run on the lineages after the caption floors land.
@@ -848,6 +888,7 @@ Dated state, one line each:
   ≥80 % of zones — structure the K=30 frame did not reach), essentially none zone-specific; B14 closure median 0.084 (local axes close
   ~8 % of the adequacy gap); **140/281 axes nuisance-suspect, capture source dominating (η²_source medians A 0.422, B 0.137, C 0.087).**
   Characterized, not gated. `RESULTS.md` §3.
+- **2026-09-13 21:39 spatial leg — FROZEN by user ruling (record + report only) until the usage credits reload ("tomorrow at 10pm").** Nothing in flight; hand-over sent to the local-axes session (holds all machine tasks from 21:30). Open for the user after the reload: far-level node grid on a card (1.5 GPU-h) · the two quality levers → seven-site re-test (~2 GPU-h) · design-draft ownership · Euler: NE scratch purge ≈ 09-19 (drive or re-fetch), AG Geodatenshop order.
 - **2026-09-05 16:02 spatial leg — Neuchâtel 2022 cloud complete on Euler** (859/859 corpus tiles, 3,436 COPC parts, 929 GB lossless, provenance + sha1 per part; Aargau following). Agreed with the Euler session: the cantonal OVERLAY pass (ruling 5) streams per region from Euler scratch (rsync → encode → delete), no local staging; open point = scratch retention vs the 2–3 week wait behind the patch lane + national run (touch-sweep or a user-chosen drive). Register: canton refilled by frame majority (NE 1,063 / AG 2,037 / GE 800 tiles) with an in_ch flag being added so out-of-CH tiles (nearest-canton artefact) are nulled — use canton only where in_ch.
 - **2026-09-05 15:40 spatial leg — national rasters moved to DISK_2** (ruling 6): `glo30_national` 9.4 GB + `dsm2_national` 77.1 GB copied byte-exact to `/media/jubooz/DISK_2/landscape_signatures/spatial/` (rsync 1.04 GB/s, 77 s), `pilot/data/{glo30,dsm2}_national` are now symlinks; root copies removed after the reader check. `encode_ladder.py --nodes` built + CPU dry-run PASS (fill 1.00 at L5–L13); CH-wide far-level node set `euler/national_nodes_4km.csv` = 2,824 nodes (4 km cells containing an in-CH scene tile per the final `in_ch` flag; 33,595 such tiles / 15.50 M frames) → 25,416 forwards ≈ 1.5 GPU-h; analysis `national_ladder_analysis.py` written (decay curve, feature-kNN geography, level CKA). Register note: the canton column is null throughout (Euler asked for a refill).
 - **2026-09-05 15:36 spatial leg — six user rulings recorded (DECISIONS 2026-09-05 ~15:30):** 5 GPU-days on both cards for quality · Utonia only nationally · national far-level node grid approved · run after the patch lane · cantonal clouds as an overlay pass · DSM/GLO-30 to DISK_2. In motion: DSM + GLO-30 copy to DISK_2; `encode_ladder.py --nodes` (CH-wide node grid) being built; quality-lever proposal for the extra budget goes to the user before any re-test.
