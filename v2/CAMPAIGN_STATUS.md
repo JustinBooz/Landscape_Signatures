@@ -71,6 +71,11 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-16 13:10 — ATLAS C1 (capture composition per partition cell) DELIVERED + site layers.** `build_capture_layer.py`
+  (6 s over the manifest): frames per source, dominant source + share, source entropy, image-type mix per cell
+  (`layers/capture_cells.parquet`; no capture-month column found in the manifest under the usual names — month coverage
+  pending). Figure `C1_capture.png` (internal: sources named; public build drops it); site gains four capture layers
+  (dominant source categorical, share, entropy, number of sources).
 - **2026-09-16 13:06 — ATLAS T1 (vocabulary map) + A2 (region map, comparison layer) DELIVERED.** T1: s38c term
   coordinates of FDt (8,252 legible of 11,571 terms) laid out by UMAP (viewing only), colour = the 8 s38c term clusters,
   hollow = capture-nuisance terms, labels = each cluster's most legible terms verbatim (`T1_FDt_terms.png`). A2: the F3
