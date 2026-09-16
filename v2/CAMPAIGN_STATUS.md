@@ -71,6 +71,11 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-16 13:55 — REGIONS CHAIN RESTARTED: GRF null lattice fixed at 150 m.** The null draws had run 36 min without
+  reaching 25/200: the units module keyed the simulation lattice on the SMALLEST fitted range and one axis sat at the
+  100 m floor → a 50 m national lattice (132 M-point FFT per axis per draw, ~30 h). Now a fixed 150 m lattice (finer
+  than the median 256 m cell; correlation distortion ≤ 8 % below the lattice at the median 1.9 km range; nugget per
+  cell) — battery re-PASS (planted 4 km range refit 3.6 km). Fields kept; regions F3 restart (~2 h), then FD.
 - **2026-09-16 13:40 — ATLAS S1 (spatial leg on the partition) DELIVERED; image ↔ 3-D agreement measured.** The W4 pass-0
   record (3.71 M viewpoints) aggregated per partition cell in 28 min → 33,402 cells with ≥ 5 reads; PC1–3 explain
   0.237 / 0.125 / 0.080; RGB map + viewpoint counts + the image-axis agreement table: axis 2: ρ(PC1,2,3) = -0.09 / -0.17 / +0.60; axis 4: ρ(PC1,2,3) = -0.30 / +0.46 / -0.06; axis 1: ρ(PC1,2,3) = -0.39 / +0.19 / -0.04; axis 7: ρ(PC1,2,3) = -0.20 / +0.38 / -0.24; axis 6: ρ(PC1,2,3) = +0.37 / -0.29 / +0.04; axis 24: ρ(PC1,2,3) = -0.31 / +0.06 / +0.06. Registered in RESULTS §6.
