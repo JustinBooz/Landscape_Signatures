@@ -1,6 +1,11 @@
 # v2 Atlas — visualization strategy (design note, 2026-09-16)
 
-**Status: BUILD STARTED 2026-09-16 12:15 — partition registered (step 0); consumers and atlas scaffold next.** User ruling 2026-09-16 (~11:50): audience now = the user
+**Status (2026-09-16 19:45): BUILT AND LIVE INTERNALLY.** Delivered: P1 partition · D1 process graph (from the code
+inventories, 336 nodes) · A1 axis maps (F3 35, FD 76) · A2 region maps (partition F3 K 12/16 + the 1-km comparison
+layer) · T1 vocabulary map · C1 capture composition · S1 spatial layer (+ the first image ↔ 3-D agreement) · F1 cell
+pages; interactive site (`site/`, served at 127.0.0.1:8765) with cell size / counts / every axis / capture / spatial /
+region layers and per-cell sample frames (161,875 thumbnails). Step 0 re-runs: F3 regions done on the partition, FD
+running, s45 running, s49 ported; s46 (GPU) and s47 + regional atoms (dictionaries) pending by the 16:20 rule. User ruling 2026-09-16 (~11:50): audience now = the user
 (see, understand, assess the v2 results); later the same material replaces the website content and feeds
 publications. Image sources are canonical — they are the data — and appear in full; **sources are never attributed
 publicly** (a `public` build strips source, licence and attribution fields). The spatial leg enters as it produces
