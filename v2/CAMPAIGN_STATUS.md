@@ -71,6 +71,15 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-16 11:45 — W4 PASS 0 DONE (rc 0) → LEVER RE-TEST RUNNING ON GPU 1.** The first national stage-1 spatial
+  record at the far field level: **38,687 1-km cells (one densest window each), 3,705,191 viewpoint rows, 1,224-d fp16
+  + provenance, 41 GB in `EXTERNAL_3/v2_spatial/records/level_W4/cell_<cell>.parquet`** (+ `.reads.parquet` sidecars
+  with n25/n50/n100 and the cell's window count; median 3,044 voxels per 100 m read, 5 windows per cell), 0 skipped
+  windows, 0 empty reads in a 1-in-200 sample. Two halves: 5090 09-15 12:13–16:27 (21,000 cells, 0.72 s/cell) and 4090
+  09-16 06:55–11:39 (17,602 cells, 0.96 s/cell beside the region scorer), both in env spatial3d_cu128, both identity-
+  certified; the `code_sha1` column differs between halves (0362… / 4a98…) only because `encode_windows.py` gained the
+  optional `--stride-div` flag between them — same instrument. Registered in RESULTS §6. Lever re-test launched 11:44
+  on the idle 4090 (`spatial-lever-w1`, env cu128, arms base/A/B/AB × 7 sites, ~4 GPU-h) — GPU 0 stays with the seeds.
 - **2026-09-16 06:56 — THE SPATIAL ENV IS THE INSTRUMENT, NOT THE CARD: `spatial3d` (torch 2.5 cu124) FAILS IDENTITY,
   `spatial3d_cu128` PASSES ON BOTH CARDS.** First resume on the 4090 used the card's env `spatial3d`: structure differed
   on 38,330 / 38,385 reads (voxel counts), pooled cos vs the cu128 references 0.8417 / p05 0.7152 — while matching the
