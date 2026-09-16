@@ -1,0 +1,43 @@
+{
+ "adjacency": {
+  "n_cells": 418,
+  "symmetric": true,
+  "rook_subset_of_queen": true,
+  "min_rook_degree_interior": 4,
+  "brute_force_mismatches": 0,
+  "pass_": true
+ },
+ "owner": {
+  "centroid_self": 1.0,
+  "random_points_inside": 1.0,
+  "pass_": true
+ },
+ "grf_range": {
+  "a_true_m": 4000.0,
+  "a_fit_m": 3609.9182832722277,
+  "nugget_share_fit": 1.0794941855693353e-44,
+  "pass_": true
+ },
+ "shift": {
+  "identity": 1.0,
+  "coverage": 1.0,
+  "roundtrip": 0.24641148325358853,
+  "pass_": true
+ },
+ "band": {
+  "symmetric": true,
+  "diag": 1.0,
+  "pass_": true
+ },
+ "registered_partition": {
+  "n_cells": 40594,
+  "n_squares": 94233,
+  "components": 1,
+  "largest_component_frac": 1.0,
+  "degree_median": 7.0,
+  "isolated": 0,
+  "pass_": true
+ },
+ "verdict": "PASS",
+ "seconds": 13.5
+}

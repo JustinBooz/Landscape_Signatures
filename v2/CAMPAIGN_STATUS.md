@@ -71,6 +71,19 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-16 12:45 — PARTITION GEOMETRY PRIMITIVES CERTIFIED (`v2/partition/units.py`, battery PASS) + 1-km USAGE SURVEY.**
+  Survey (all of s38/s39/s44–s49/s34/legc): the whole s44→s49 chain binds frames to cells ONCE (`s39.build_units`,
+  cell_m from `element_atlas_registration.yaml`; one literal 1000.0 in s47), then every spatial primitive assumes the
+  integer 1-km lattice — Chebyshev contiguity (s44 DILATE 3), variogram lags in cells, GRF null by circulant embedding
+  on the lattice, torus shifts of class maps (ea_common.TorusNull), uniform-window Gi* hotspots (s39 win 5), 5/10-km
+  blocks by index division (s46, s49, s47 shift_cells). s38 and s34 use their own 100 m / 500 m / 2 km lattices, not
+  1 km. `PartitionUnits` replaces them on the partition: exact shared-edge / shared-corner adjacency between squares
+  of any size (quadtree ancestor lookup; brute-force check 0 mismatches), (A+I)^k contiguity, metre-based variograms
+  on centroids, GRF null simulated on a 50–250 m lattice and sampled at centroids (planted 4 km range refit 3.6 km),
+  torus shifts by re-binning, distance-band Gi* weights, centroid blocks; `LatticeUnits` keeps the 1-km behaviour
+  behind the same interface. Registered partition: one connected component, median degree 7, 94,233 squares.
+  NEXT: port s39 build_units → s44 → s45/s46/s47/s49 behind a `--units partition` switch writing to `*_P` output
+  roots (1-km roots untouched = comparison layer); atlas axis maps proceed on the partition from frame-level scores.
 - **2026-09-16 12:15 — ADAPTIVE PLACE PARTITION BUILT + REGISTERED (`v2/partition/`, battery PASS)** per the 12:05 / 12:30
   rulings (no 1-km convention anywhere; 1-km products kept on disk as the comparison layer). Quadtree over LV95, minimum
   200 frames, split at 400, floor 12.5 m (leaf 16 m), children below the minimum merged into their densest sibling (a
