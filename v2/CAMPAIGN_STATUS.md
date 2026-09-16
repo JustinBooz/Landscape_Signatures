@@ -72,6 +72,9 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-16 19:40 — CELL SAMPLE THUMBNAILS DONE (6.6 h, 2,023 tars header-scanned): 161,875 / 162,376 thumbnails
+  (501 members unresolved), every one of the 40,594 cells has its source-stratified 4-frame sample; site re-exported —
+  the cell panel now shows the frames (`site/data/cells/<id>.json`, thumbs 320 px, gitignored bulk).**
 - **2026-09-16 19:10 — s45 PORTED + LAUNCHED ON THE PARTITION (`s45-partition`, CPU, F3: boundaries → long/short-range
   subspaces → place types), FD regions at 25/200 nulls (71 s each → ~22:30).** s45's four lattice calls (contiguity,
   variograms, GRF null, first-order adjacency) now go through the units interface via `S44.make_units`; practical
