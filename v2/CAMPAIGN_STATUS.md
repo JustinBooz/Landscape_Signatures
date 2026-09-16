@@ -72,6 +72,11 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-16 23:05 — s45 ON THE PARTITION DONE (F3, rc 0) + s49 persist DONE; STL check running; RAW frame running.**
+  Boundaries: altitude lines visible (z 69), s44 region lines (z 167), canton / zone / biogeoregion lines below the
+  null — identical reading to 1 km; boundary axes led by snow/ski vs canopy (0.20). Subspaces: long-range (18 axes,
+  rung 32) carry the regions, short-range (17, rung 6) do not. Persistent lineages: F3 32 (23 over ≥ 2 rungs, coverage
+  0.98), FD 32 (25, coverage 0.95) vs 41 FD lineages on 1 km. RESULTS §5c updated.
 - **2026-09-16 22:35 — FD CONTENT REGIONS ON THE PARTITION DONE (chain END rc 0); s49 starts.** Working rung 32 (64 on
   1 km); split-half ARI 0.67–0.75 at K 6–16 (1 km: 0.61–0.72), ViT-L agreement 0.82 at K 16 (0.53); fewer regions pass
   sharper-than-smooth at K ≤ 12 (5/12 vs 9/12). RESULTS §5c updated; A2 FD K 12 / K 32 rendered; site re-exported
