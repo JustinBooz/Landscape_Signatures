@@ -138,10 +138,12 @@ class PartitionUnits:
         h = np.sqrt(ix[:, None] ** 2 + iy[None, :] ** 2) * sp
         gi = np.clip(((self.cx - x0) / sp).astype(int), 0, W - 1); gj = np.clip(((self.cy - y0) / sp).astype(int), 0, H - 1)
         out = np.empty((self.n, len(pars)), np.float32)
+        from scipy import fft as sfft                       # multi-threaded, same transform as np.fft (2026-09-16: the
+        wk = max(1, min(8, os.cpu_count() or 1))            # single-threaded numpy FFT made a draw cost ~85 s at 35 axes)
         for k, (a, c0, c1) in enumerate(pars):
-            lam = np.fft.fft2(c1 * np.exp(-h / a)).real; lam[lam < 0] = 0
+            lam = sfft.fft2(c1 * np.exp(-h / a), workers=wk).real; lam[lam < 0] = 0
             z = rng.standard_normal((P, Q)) + 1j * rng.standard_normal((P, Q))
-            f = np.fft.fft2(np.sqrt(lam) * z).real / np.sqrt(P * Q)
+            f = sfft.fft2(np.sqrt(lam) * z, workers=wk).real / np.sqrt(P * Q)
             out[:, k] = f[gi, gj] + rng.standard_normal(self.n) * np.sqrt(c0)
         return out
 
