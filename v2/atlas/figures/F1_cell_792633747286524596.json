@@ -1,0 +1,14 @@
+{
+ "figure": "F1_cell_792633747286524596.png",
+ "made": "2026-09-16T19:39:03",
+ "cell_id": 792633747286524596,
+ "region": {
+  "K": 16,
+  "r": 15,
+  "valid": false,
+  "n_cells": 1076,
+  "terms": "axis 2 \u22121.7 (residential \u00b7 architecture \u00b7 street \u00b7 building \u00b7 roof)"
+ },
+ "public": false,
+ "seconds": 0.4
+}
