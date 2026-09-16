@@ -71,6 +71,15 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-16 12:52 — CONTENT REGIONS ON THE PARTITION LAUNCHED (`regions-partition`, 40 G gate) + ATLAS AXIS LAYER
+  STREAMING.** Port: `PLACE_UNITS=partition` makes `s39.build_units` bind frames to the registered partition cells
+  (gx/gy = centroid metres, centroid blocks; root `regional_atoms_P`) and `s44` run its unchanged algorithm through the
+  units interface (`units.contiguity(3)` / `(1)`, `units.variograms` in metres, `units.grf_draw` on a 50–250 m lattice
+  sampled at centroids; `LatticeUnits` = the old behaviour; root `content_regions_P`). s39 battery re-PASS (marker
+  re-pinned); the driver re-runs the s44 battery first, then units → fields → regions for F3 and FD. 1-km roots
+  untouched. Atlas: `build_axis_layers.py` streams all 16.6 M frames through the F3 (35) and FD (76) axes and
+  aggregates per partition cell (`v2/atlas/layers/axis_cells_<frame>.parquet`, ~10 min); `atlas_axes.py` renders A1
+  (one map per axis, channel-A pole terms verbatim as titles, s38 badges + extent as a strip) next.
 - **2026-09-16 12:42 — ATLAS D1 PROCESS GRAPH REGENERATED FROM THE CODE (user: the hand-drawn version "missing all of
   the models and most of the processes and tests").** Two code surveys → `v2/atlas/inventory/steps.md` (230 step modules
   incl. ingestion, extraction, s01–s52, interrogation, element atlas, gates/dedup, and the spatial + partition modules
