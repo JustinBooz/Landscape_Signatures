@@ -95,12 +95,13 @@ def serve_rows(name, X):
 
 
 def fit_rows(X, dict_size, k, seed, train_idx, eval_idx, device, epochs=2, batch=8192,
-             ckpt_path=None, max_steps=None, verbose=True):
-    """The certified streaming fit on memmap rows (Matryoshka on, checkpoints/resume)."""
+             ckpt_path=None, max_steps=None, verbose=True, lr=1e-3):
+    """The certified streaming fit on memmap rows (Matryoshka on, checkpoints/resume). `lr` is the trainer's
+    constant post-warm-up rate (default unchanged); the convergence amendment lowers it for the cooldown phases."""
     with serve_rows("__region__", X):
         return FP.fit_streaming("__region__", train_idx, eval_idx, dict_size, k, epochs=epochs,
                                 batch=batch, seed=seed, device=device, matryoshka=True,
-                                ckpt_path=ckpt_path, max_steps=max_steps, verbose=verbose)
+                                ckpt_path=ckpt_path, max_steps=max_steps, verbose=verbose, lr=lr)
 
 
 def encode_rows(p, X, batch=8192):
@@ -403,7 +404,7 @@ def cmd_fit(a):
         tr, ev = split_rows(fr, cells)
         t0 = time.time()
         p, rep = fit_rows(X, m, k, sd, tr, ev, a.device, epochs=a.epochs, batch=a.batch,
-                          ckpt_path=os.path.join(od, "ckpt.pt"), max_steps=a.max_steps, verbose=True)
+                          ckpt_path=os.path.join(od, "ckpt.pt"), max_steps=a.max_steps, verbose=True, lr=a.lr)
         W = p["W_dec"].detach().cpu().numpy()
         np.save(os.path.join(od, "atoms.npy"), W.astype(np.float16))
         torch.save({kk: (v.detach().cpu() if hasattr(v, "detach") else v) for kk, v in p.items()},
@@ -412,7 +413,7 @@ def cmd_fit(a):
         sparse.save_npz(os.path.join(od, "fit_codes.npz"), codes)
         rep.update({"config": name, "lattice": lat, "view": view, "dict": m, "k": k, "seed": sd,
                     "n_rows": int(len(X)), "cells": cells, "fit_codes_nnz": int(codes.nnz),
-                    "mean_l0": float(codes.nnz / len(X)), "seconds": time.time() - t0,
+                    "mean_l0": float(codes.nnz / len(X)), "seconds": time.time() - t0, "lr": a.lr,
                     "partial": PARTIAL, "module_sha1": module_sha(), "at": time.strftime("%Y-%m-%dT%H:%M:%S")})
         json.dump(rep, open(os.path.join(od, "summary.json"), "w"), indent=1, default=float)
         log(f"fit {name}: fvu {rep.get('eval_fvu_spatial_holdout'):.4f}, dead {rep.get('dead_frac_eval'):.3f}, "
@@ -718,6 +719,7 @@ def main():
     p = sub.add_parser("fit")
     p.add_argument("--device", default="cuda"); p.add_argument("--epochs", type=int, default=2)
     p.add_argument("--batch", type=int, default=8192); p.add_argument("--max-steps", type=int, default=None)
+    p.add_argument("--lr", type=float, default=1e-3, help="post-warm-up learning rate (cooldown phases pass a lower one)")
     p.add_argument("--only", nargs="*", default=None); p.add_argument("--primary-only", action="store_true")
     p = sub.add_parser("score")
     p.add_argument("--device", default="cuda"); p.add_argument("--batch", type=int, default=8192)

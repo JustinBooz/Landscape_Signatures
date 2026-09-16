@@ -51,3 +51,18 @@ profiles' enriched atoms; the cross-model matches once each partner dictionary h
 Region: ≈ 1.75 GPU h per 10-epoch increment per seed, then the chain (≈ 6 h re-score + 6 h link + 2 h reg. 3 + 10 h
 CPU regional arm). Scene 7B: per-epoch cost measured at the first increment and recorded in RESULTS §8; seeds 1 and 2
 need 15 epochs to reach seed 0's budget before their curve starts.
+
+## Amendment 1 — patience and a learning-rate cooldown (2026-09-16 17:10, user "Sounds good. Do that.")
+
+The first stopping rule fired on a single sub-threshold increment. Under a constant learning rate the held-out FVU
+jitters at a floor set by the rate (7B seed 0 gains per 5 epochs: 0.0021, 0.0018, 0.0018, 0.0007, 0.0011, 0.0012,
+0.0004), so one small gain is as likely a fluctuation as a floor. Amended rule, both dictionaries, all seeds:
+(1) **patience 2** — a seed is converged when two consecutive increments each gain less than 0.0005; (2) **cooldown** —
+after convergence, one increment (region 10 epochs, scene 5) at a third of the rate (3.33 × 10⁻⁴) and one at a tenth
+(10⁻⁴); the cooled endpoint is the dictionary. The trainer re-reads the rate on resume, so the certified module is
+untouched; `s36_region_sae.py fit` gained a `--lr` pass-through (recorded in each summary). Every seed that had stopped
+under the first rule resumes from its checkpoint: region seeds 0/1 (single sub-threshold gain at e70) and 2 (at e80),
+7B seed 0 (at e55). Superseded and deleted before the relaunch: the region conv corpus codes and chain outputs
+scored at the constant-rate endpoint (267 GB), the 7B seed-0 codes encoded at e55. Every reported number of a converged
+dictionary is measured at the cooled endpoint; the constant-rate curve points stay as the curve.
+
