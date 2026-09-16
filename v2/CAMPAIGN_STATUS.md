@@ -71,6 +71,13 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-16 13:05 — INTERACTIVE ATLAS SCAFFOLD UP (`v2/atlas/site/`, served locally at http://127.0.0.1:8765 by the
+  `atlas-site` unit).** Plain JS + static data (`export_site_data.py`: cells.json, squares.i32, axis_{F3,FD}.f32/json,
+  per-cell JSON with thumbnails when extracted): canvas map of the partition with pan/zoom, layer switcher (cell
+  size, frames per cell, every F3 / FD axis with its verbatim pole terms and s38 badges in the legend), click a cell →
+  panel with its strongest axis means and its source-stratified sample frames. Cell samples: 162,376 frames (4 per
+  cell) being extracted from 2,023 tars through `corpus_tars.open_tar` (`atlas-cell-samples`, thumbnails 320 px under
+  `site/data/thumbs/`, gitignored). Region layers join when the partition regions chain lands.
 - **2026-09-16 13:00 — ATLAS A1 DELIVERED: every environment axis as a map on the partition.** Layer built in 9.5 min
   (all 16,576,564 frames projected on F3 35 + FD 76 axes, aggregated per partition cell: `v2/atlas/layers/
   axis_cells_{F3,FD}.parquet` with mean, sd, n per cell). Figures `A1_F3_axes.png` (35 panels), `A1_FD_axes.png` (76),

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>v2 atlas</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#111;--fg:#ddd;--panel:#1b1b1b;--line:#333}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Helvetica,Arial,sans-serif;font-size:13px;overflow:hidden}
+#bar{position:fixed;top:0;left:0;right:0;height:38px;background:#222;display:flex;align-items:center;gap:10px;padding:0 12px;z-index:3}
+#bar select,#bar input{background:#333;color:#eee;border:1px solid #555;padding:3px 6px}
+#map{position:absolute;top:38px;left:0;right:360px;bottom:0;cursor:grab;background:var(--bg)}
+#map canvas{position:absolute;top:0;left:0}
+#side{position:absolute;top:38px;right:0;width:360px;bottom:0;background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:10px 12px;box-sizing:border-box}
+#side h2{font-size:14px;margin:6px 0}
+#side .thumbs{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#side .thumbs img{width:100%;display:block;border:1px solid #333}
+#side .tag{display:inline-block;background:#333;border-radius:3px;padding:1px 5px;margin:1px 2px 1px 0;font-size:11px}
+#side .bar{display:flex;align-items:center;gap:6px;font-size:11px;margin:1px 0}
+#side .bar .b{height:8px;background:#c33}
+#side .bar .b.neg{background:#36c}
+#legend{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.6);padding:6px 8px;font-size:11px;border-radius:4px}
+#status{color:#999;font-size:11px;margin-left:auto}
+.muted{color:#999}
+</style></head>
+<body>
+<div id="bar"><b>v2 atlas</b>
+<label>layer <select id="layer"></select></label>
+<label>axis <select id="axis"></select></label>
+<label class="muted">go to <input id="goto" placeholder="E,N (LV95) or cell id" size="22"></label>
+<span id="status"></span></div>
+<div id="map"><canvas id="cv"></canvas></div>
+<div id="side"><div class="muted">Click a cell. Drag to pan, wheel to zoom. Colour = the selected layer; cells with fewer than 50 frames are blank for axis layers. Axis titles are measured pole terms verbatim (channel A); badges are s38's attribution and extent.</div></div>
+<div id="legend"></div>
+<script src="app.js"></script>
+</body></html>
