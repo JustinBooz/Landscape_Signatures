@@ -1,0 +1,33 @@
+{
+ "figure": "D1_process",
+ "made": "2026-09-16T12:20:10",
+ "lane_map_date": "2026-09-16 12:30",
+ "inputs": [
+  "v2/CAMPAIGN_STATUS.md lane map",
+  "v2/README.md"
+ ],
+ "n_nodes": 20,
+ "n_edges": 40,
+ "states": {
+  "corpus": "done",
+  "emb": "done",
+  "vitl": "done",
+  "captions": "partial",
+  "partition": "done",
+  "geometry": "done",
+  "cluster": "done",
+  "axes": "done",
+  "regsae": "done",
+  "scenesae": "running",
+  "terms": "done",
+  "axnames": "done",
+  "regions": "rerun",
+  "ratoms": "rerun",
+  "anames": "running",
+  "spatial": "running",
+  "profiles": "rerun",
+  "atlas": "building",
+  "eatlas": "designed",
+  "slfm": "held"
+ }
+}
