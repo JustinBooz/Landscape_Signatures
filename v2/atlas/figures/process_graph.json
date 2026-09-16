@@ -1,0 +1,6817 @@
+{
+ "nodes": [
+  {
+   "id": "mapillary_expansion",
+   "type": "data",
+   "section": "Image corpora",
+   "what": "6,646,667 frames, new CH Mapillary thinned ~10 m, native fov",
+   "enters": "scrape \u2192 corrected/expansion tars \u2192 build_corrected_manifest.py"
+  },
+  {
+   "id": "mapillary_pano_ch",
+   "type": "data",
+   "section": "Image corpora",
+   "what": "3,540,664 frames, 360\u00b0 reprojected at fov90",
+   "enters": "crop-fix lane"
+  },
+  {
+   "id": "google",
+   "type": "data",
+   "section": "Image corpora",
+   "what": "3,083,084 frames, Street View panoramas re-downloaded, correct FOV",
+   "enters": "crop-fix lane (v1 vortex fixed)"
+  },
+  {
+   "id": "apple",
+   "type": "data",
+   "section": "Image corpora",
+   "what": "1,939,784 frames, Look-Around faces reprojected in place",
+   "enters": "crop-fix lane"
+  },
+  {
+   "id": "mapillary_sequence",
+   "type": "data",
+   "section": "Image corpora",
+   "what": "915,782 native camera frames (4.99 % fisheye gated)",
+   "enters": "native lane"
+  },
+  {
+   "id": "flickr",
+   "type": "data",
+   "section": "Image corpora",
+   "what": "240,825 scene rows, geotagged CH photos",
+   "enters": "flickr_harvest \u2192 even_sample \u2192 fetch_pack \u2192 corrected-flickr tars"
+  },
+  {
+   "id": "commons",
+   "type": "data",
+   "section": "Image corpora",
+   "what": "59,104 scene rows, Wikimedia Commons",
+   "enters": "harvest_wikimedia.py"
+  },
+  {
+   "id": "bing",
+   "type": "data",
+   "section": "Image corpora",
+   "what": "DROPPED in v2 (wrong cube layout)",
+   "enters": "excluded at manifest build"
+  },
+  {
+   "id": "GBIF",
+   "type": "data",
+   "section": "Image corpora",
+   "what": "340,611 CH Plantae field photos, 3,679 species",
+   "enters": "gbif_flora_harvest.py \u2192 teacher labels only"
+  },
+  {
+   "id": "swissSURFACE3D (swisstopo)",
+   "type": "data",
+   "section": "Terrain / point clouds",
+   "what": "national LiDAR floor; gen-1 ~15\u201320 pts/m\u00b2, gen-2 25\u201340 incl. fa\u00e7ade class",
+   "enters": "scene_cloud.py / encode_scenes.PointBlock \u2192 3-D encoders"
+  },
+  {
+   "id": "swissSURFACE3D Raster 0.5 m DSM + national 2 m DSM + swissALTI3D 2 m",
+   "type": "data",
+   "section": "Terrain / point clouds",
+   "what": "raster rungs of the resolution ladder",
+   "enters": "record_stream.NationalRasters, scene_cloud.Rasters (R > 400 m \u21d2 2 m DSM)"
+  },
+  {
+   "id": "Copernicus GLO-30",
+   "type": "data",
+   "section": "Terrain / point clouds",
+   "what": "30 m DSM, far field / cross-border skyline",
+   "enters": "far rung beyond the national DSM"
+  },
+  {
+   "id": "cantonal LiDAR (AG 85, GE \u2265100, NE ~120 pts/m\u00b2; LU/SO/BL/JU 12\u201316)",
+   "type": "data",
+   "section": "Terrain / point clouds",
+   "what": "denser near field (best-density rule)",
+   "enters": "sources_registry.json, _pull_cantonal.sh, class maps"
+  },
+  {
+   "id": "swissTLM3D + SWISSBUILDINGS3D",
+   "type": "data",
+   "section": "Terrain / point clouds",
+   "what": "roads / tracks / tunnels / buildings",
+   "enters": "geodata/, tunnel ground truth, road-density covariates"
+  },
+  {
+   "id": "swissALTI3D tile CSV, dem_cache",
+   "type": "data",
+   "section": "Terrain / point clouds",
+   "what": "DEM point sampling",
+   "enters": "geodata_enrich sidecars"
+  },
+  {
+   "id": "LABES / BAFU",
+   "type": "data",
+   "section": "Indicators, typologies, administrative layers",
+   "what": "36 landscape indicators (municipality / biogeoregion / raster)",
+   "enters": "labes_joins.py \u2192 labes_enriched.parquet; validation target only"
+  },
+  {
+   "id": "STL \u2014 Landschaftstypologie Schweiz",
+   "type": "data",
+   "section": "Indicators, typologies, administrative layers",
+   "what": "39 landscape types",
+   "enters": "geodata/STL \u2192 s20 concordance, s49, s51/s52; Element Atlas external layer"
+  },
+  {
+   "id": "biogeoregions (6) \u00b7 cantons (26) \u00b7 altitude bands (8)",
+   "type": "data",
+   "section": "Indicators, typologies, administrative layers",
+   "what": "place-class layers",
+   "enters": "geodata_enriched.parquet \u2192 s39, s44/s45"
+  },
+  {
+   "id": "BLN (162), ISOS, SchweizMobil / TLM Wanderwege",
+   "type": "data",
+   "section": "Indicators, typologies, administrative layers",
+   "what": "federal inventories + revealed-behaviour routes",
+   "enters": "GROUNDING_SOURCES.md (grounding proxies)"
+  },
+  {
+   "id": "YFCC100M, ScenicOrNot, Place Pulse 2.0",
+   "type": "data",
+   "section": "Indicators, typologies, administrative layers",
+   "what": "external human-grounding proxies (transfer only)",
+   "enters": "GROUNDING_SOURCES.md; not ingested"
+  },
+  {
+   "id": "capture metadata (source, camera make/model, capture day, month)",
+   "type": "data",
+   "section": "Indicators, typologies, administrative layers",
+   "what": "the nuisance design matrix",
+   "enters": "ea_common.cell_fields within-cell residualisation before every probe / field"
+  },
+  {
+   "id": "dinov3_vit7b16 (7b_v2)",
+   "type": "model",
+   "section": "Frame embedding backbones",
+   "family": "DINOv3 ViT-7B/16, self-distillation SSL",
+   "source": "torch.hub facebookresearch/dinov3; models/weights/dinov3_vit7b16_pretrain_lvd1689m",
+   "role": "primary frame CLS embedding, interpretive anchor",
+   "consumers": "extract_7b_embeddings.py \u2192 s02\u2026s14, s32/s38, SAE, s39/s42/s44/s46/s51",
+   "params": "518 crop \u2192 CLS 4096-D L2 (tag native4096)",
+   "env": "baukultur_vpr, GPU, bf16"
+  },
+  {
+   "id": "apple/aim-7B (aim_v2)",
+   "type": "model",
+   "section": "Frame embedding backbones",
+   "family": "AIM-7B autoregressive pixel SSL, causal ViT-14, no CLS",
+   "source": "tools/ml_aim/aim-v1; aim_7b_5bimgs_attnprobe_backbone.pth",
+   "role": "third-paradigm backbone (replaces ViT-H/16+, D17)",
+   "consumers": "extract_aim_embeddings.py \u2192 same chain; cross-backbone axes + SAE match",
+   "params": "224 native \u2192 patch-token mean 4096-D L2",
+   "env": "baukultur_vpr, GPU"
+  },
+  {
+   "id": "vjepa2_1_vitG_384 (vjepa2_v2)",
+   "type": "model",
+   "section": "Frame embedding backbones",
+   "family": "V-JEPA 2.1 ViT-G/16 @384, masked-latent prediction",
+   "source": "tools/vjepa2_repo; vjepa2_1_vitG_384_encoder.pt",
+   "role": "second-paradigm backbone",
+   "consumers": "extract_vjepa2_embeddings.py \u2192 same chain",
+   "params": "438\u2192384 crop \u2192 mean tokens 1664-D L2 (native1664)",
+   "env": "baukultur_vpr, GPU"
+  },
+  {
+   "id": "dinov3_vitl16 (vitl_v2)",
+   "type": "model",
+   "section": "Frame embedding backbones",
+   "family": "DINOv3 ViT-L/16, DINO.txt-aligned distilled model",
+   "source": "HF PIA-SPACE-LAB/dinov3_vitl16_dinotxt_vision_head_and_text_encoder",
+   "role": "fourth backbone = DINO-pair partner; source of the patch stream",
+   "consumers": "extract_vitl_patch_stream.py, build_vitl_variant.py, s35/s36/s38(FD)/s41",
+   "params": "518 \u2192 raw CLS 1024-D; aligned global 2048-D",
+   "env": "dinotxt env, GPU 1"
+  },
+  {
+   "id": "dinov3_vith16plus (vith16plus)",
+   "type": "model",
+   "section": "Frame embedding backbones",
+   "family": "DINOv3 ViT-H/16+ \u2014 v1 legacy only",
+   "source": "facebookresearch/dinov3",
+   "role": "v1 scale control, superseded by AIM-7B",
+   "consumers": "v1 outputs only",
+   "params": "518 \u2192 1280-D",
+   "env": "frozen v1 record"
+  },
+  {
+   "id": "synthetic",
+   "type": "model",
+   "section": "Frame embedding backbones",
+   "family": "known-answer validation variant (synthetic_validation.py)",
+   "source": "\u2014",
+   "role": "certifies instruments on planted truth",
+   "consumers": "every battery step",
+   "params": "SYNTH_DIM 64",
+   "env": "CPU"
+  },
+  {
+   "id": "vitl patch8x8",
+   "type": "model",
+   "section": "Patch / region stream",
+   "family": "ViT-L/16 text-aligned head tokens on an 8\u00d78 lattice; contract vitl-patch8x8-int8-maxabs-v1",
+   "source": "same ViT-L",
+   "role": "corpus-wide element substrate (16.58 M frames \u00d7 64 regions, certified)",
+   "consumers": "extract_vitl_patch_stream.py \u2192 s35 region axes, s36 region SAE, s37 region terms, Element Atlas",
+   "params": "518\u2192528 \u2192 33\u00d733 patches \u2192 area-pool 8\u00d78 \u2192 int8 + fp16 scale (N,64,1024)",
+   "env": "dinotxt env, GPU 1; 267 GB codes"
+  },
+  {
+   "id": "Layer-A sidecars (7b / aim / vjepa2)",
+   "type": "model",
+   "section": "Patch / region stream",
+   "family": "per-backbone patch-token sidecars 4\u00d74 pooled, sparse-projected",
+   "source": "patch_token_layers.py in each extractor",
+   "role": "three-backbone cross-check arm",
+   "consumers": "s35 4\u00d74 four-view MCCA, s36 4\u00d74 check arm",
+   "params": "4\u00d74, 256-D",
+   "env": "baukultur_vpr"
+  },
+  {
+   "id": "dinov3_vitl16_dinotxt (tet1280d20h24l)",
+   "type": "model",
+   "section": "Text bridge",
+   "family": "DINO.txt: ViT-L vision head + CLIP-style text tower",
+   "source": "HF PIA-SPACE-LAB/\u2026 + bpe vocab; tools/dinov3",
+   "role": "comparator language channel (never source of truth): axis-pole terms, per-atom top-5 terms, region terms",
+   "consumers": "dinotxt_bridge.py, s42_dinotxt_atom_pass.py, s37b, s38c_direction_naming.py",
+   "params": "frame global 2048-D; text = 80 templates averaged; vocabulary 11,571 \u2192 13,460 terms",
+   "env": "dinotxt env; DINOTXT_BRIDGE_CERTIFIED.marker"
+  },
+  {
+   "id": "interrogation/textbridge.py",
+   "type": "model",
+   "section": "Text bridge",
+   "family": "Talk2DINO-style MLP into a CLIP/SigLIP text space",
+   "source": "in-repo",
+   "role": "Tier-2 query scoring / TextSpan (not the delivered channel)",
+   "consumers": "INTERROGATION_METHODS.md #7",
+   "params": "frozen embedding \u2192 text space",
+   "env": "baukultur_vpr"
+  },
+  {
+   "id": "sae_<tag>_m{16384,32768,131072}_k{32,64}[_seed]",
+   "type": "model",
+   "section": "Sparse autoencoders",
+   "family": "TopK / BatchTopK Matryoshka SAE, unit-norm decoder, dead-feature resampling, Hungarian cross-seed stability",
+   "source": "interrogation/sae.py, sae_fitpath.py, sae_match.py",
+   "role": "scene/CLS concept dictionary \u2014 the atom vocabulary of the language leg",
+   "consumers": "s39 regional atoms, s42, s43, s45 composition, cross-model match",
+   "params": "D 4096/4096/1664/1024 \u2192 TopK k\u2208{32,64} over m; 20 epochs (\u2192 convergence 09-15), n_train 9.25 M, 5-km-block holdout; primary m32768/k64 FVU 0.180 / 0.087 / 0.032 / 0.115",
+   "env": "dinotxt / baukultur_vpr, GPU"
+  },
+  {
+   "id": "lattice8_vitl_m32768_k64 (e2/e20/e40 \u2192 converged e70/e80)",
+   "type": "model",
+   "section": "Sparse autoencoders",
+   "family": "region-level TopK SAE over 8\u00d78 ViT-L tokens",
+   "source": "s36_region_sae.py (+ refit / epoch-curve / consensus drivers)",
+   "role": "the element (region) atom inventory",
+   "consumers": "s37_region_terms.py, s39h_vitl_naming.py, s45 cross-backbone view, Element Atlas",
+   "params": "grid {16384, 32768} \u00d7 k {32, 64} \u00d7 seeds 0/1/2; fit 200 k frames \u00d7 64 cells; scored on all 1.06 B regions (267 GB); seed-stable atoms 74 \u2192 717 \u2192 1,114 (e2/e20/e40)",
+   "env": "dinotxt env, GPU; REGION_SAE_BATTERY_CERTIFIED + PATCH_STREAM_CERTIFIED markers"
+  },
+  {
+   "id": "4\u00d74 check-arm SAEs",
+   "type": "model",
+   "section": "Sparse autoencoders",
+   "family": "same trainer on ViT-L-pooled + Layer-A 7B/AIM/V-JEPA2 4\u00d74 views",
+   "source": "s36_region_sae.py GRID4",
+   "role": "three-backbone element cross-check",
+   "consumers": "s36 link stage",
+   "params": "16384 / k 32, 3 seeds",
+   "env": "dinotxt env"
+  },
+  {
+   "id": "sae_match",
+   "type": "model",
+   "section": "Sparse autoencoders",
+   "family": "pooled-standardised permutation matcher (BH q 0.01, GPD tail, LAP/OT diagnostics)",
+   "source": "interrogation/sae_match.py",
+   "role": "cross-model atom correspondence (7B\u00d7AIM, 7B\u00d7V-JEPA2, AIM\u00d7V-JEPA2, 7B\u00d7ViT-L)",
+   "consumers": "_run_s35_crosscheck.sh, s36 link",
+   "params": "S 1 M rows, n_perm 500",
+   "env": "marker pins sae_match + sae + rigor"
+  },
+  {
+   "id": "s46 location probe",
+   "type": "model",
+   "section": "Probes and clustering paradigms",
+   "family": "linear softmax on the capture-residualised frame embedding",
+   "source": "s46_location_probe.py",
+   "role": "discriminability regions (how identifiable a place is from one frame)",
+   "consumers": "s44 F3 frame draw \u2192 Ward regions of the confusion profile",
+   "params": "C = 10-km blocks \u2265 300 frames; 4 epochs; 20 % held out by whole cells + drive-disjoint",
+   "env": "GPU"
+  },
+  {
+   "id": "s51 STL probe",
+   "type": "model",
+   "section": "Probes and clustering paradigms",
+   "family": "linear probe + MLP-512 ceiling + coordinates-kNN baseline",
+   "source": "s51_stl_probe.py",
+   "role": "recover the 39-type Swiss landscape typology from a frame",
+   "consumers": "s52 novel-class discovery",
+   "params": "1.89 M labelled frames, 5 folds by 5-km block; 7B linear 0.368 / MLP 0.433 / kNN 0.719; ViT-L 0.320",
+   "env": "GPU"
+  },
+  {
+   "id": "s49 STL cell probe",
+   "type": "model",
+   "section": "Probes and clustering paradigms",
+   "family": "multinomial logistic + gradient boosting + coordinates-kNN",
+   "source": "s49_persistence_stl.py",
+   "role": "typology from the cell field (0.61 raw / 0.60 DINO pair / 0.44 F3)",
+   "consumers": "content-regions Amendment 2",
+   "params": "cell axis position \u2192 39 types, 5-km folds",
+   "env": "CPU"
+  },
+  {
+   "id": "s06 Leiden",
+   "type": "model",
+   "section": "Probes and clustering paradigms",
+   "family": "graph community detection (snn_jaccard k 100, res 1.0)",
+   "source": "s06_leiden.py",
+   "role": "the reported ANCHOR partition \u2014 never a test",
+   "consumers": "s07*, s13, s14",
+   "params": "7B K 324 (AIM 422, V-JEPA2 392, ViT-L 297)",
+   "env": "baukultur_vpr"
+  },
+  {
+   "id": "s09 HDBSCAN",
+   "type": "model",
+   "section": "Probes and clustering paradigms",
+   "family": "density paradigm over a GPU spanning tree (s09_gpu_mst.py)",
+   "source": "s09_hdbscan_aux.py",
+   "role": "co-equal density clustering",
+   "consumers": "s07e consensus, s07h gate",
+   "params": "full data, EOM/leaf",
+   "env": "GPU"
+  },
+  {
+   "id": "s07h spherical k-means",
+   "type": "model",
+   "section": "Probes and clustering paradigms",
+   "family": "centroid paradigm (MiniBatchKMeans)",
+   "source": "s07h_cross_paradigm.py",
+   "role": "cross-paradigm support gate",
+   "consumers": "confirm chain",
+   "params": "ARI vs matched-Gaussian null",
+   "env": "baukultur_vpr"
+  },
+  {
+   "id": "s09c soft mixture",
+   "type": "model",
+   "section": "Probes and clustering paradigms",
+   "family": "vMF mixture + diagonal GMM on the sphere",
+   "source": "s09c_soft_mixture.py",
+   "role": "the only paradigm with membership probabilities (transitions, ambiguity)",
+   "consumers": "s07e consensus",
+   "params": "K \u2208 {K_ref, \u00bd K_ref, 2 K_ref}",
+   "env": "baukultur_vpr"
+  },
+  {
+   "id": "s09b FINCH",
+   "type": "model",
+   "section": "Probes and clustering paradigms",
+   "family": "parameter-free hierarchical comparator",
+   "source": "s09b_aux_comparators.py",
+   "role": "secondary comparator (tolerated failure)",
+   "consumers": "run_pipeline",
+   "params": "\u2014",
+   "env": "baukultur_vpr"
+  },
+  {
+   "id": "s44 / s45 / s49 contiguity-constrained Ward",
+   "type": "model",
+   "section": "Probes and clustering paradigms",
+   "family": "spatial regionalisation on place cells",
+   "source": "s44_content_regions.py, s45_geo_structure.py, s49_persistence_stl.py",
+   "role": "the REGION deliverable (12 coarse F3 regions, 41 FD lineages; 53 variety zones as comparison)",
+   "consumers": "Element Atlas registration, s47 profiles",
+   "params": "K ladder + 4 validity tests (smooth-field null, split-half, cross-backbone, capture)",
+   "env": "CPU; CONTENT_REGIONS_CERTIFIED.marker"
+  },
+  {
+   "id": "s32 / s35 / s38 axis discovery",
+   "type": "model",
+   "section": "Probes and clustering paradigms",
+   "family": "MAXVAR multiset CCA on PCA-whitened views + stepwise-deflated spatial-block permutation null (Winkler 2020)",
+   "source": "s32_axis_discovery.py, s35_region_axes.py, s38_environment_axes.py",
+   "role": "the shared cross-family axes (F3 30\u201335) and DINO-pair axes (FD 51\u201376)",
+   "consumers": "s34 local axes, s43/s44/s45, naming",
+   "params": "K as a curve, 0.8 convention, max_k 128",
+   "env": "AXIS_BATTERY / REGION_AXIS_BATTERY markers"
+  },
+  {
+   "id": "bidirectional_model (JointModel)",
+   "type": "model",
+   "section": "Probes and clustering paradigms",
+   "family": "dual-encoder image \u2194 spatial-context field model (ClusterSoftmax, vMF mixture, MDN, OrderedLatent heads)",
+   "source": "bidirectional_model/model.py, train.py; v1 model of record phase6_structured",
+   "role": "p(location",
+   "consumers": "image) field",
+   "params": "V2_RETRAIN_PLAN.md \u2014 designed, NOT run in v2",
+   "env": "4096\u2192\u2026\u2192256 shared sphere, InfoNCE"
+  },
+  {
+   "id": "facebook/mask2former-swin-large-mapillary-vistas-semantic",
+   "type": "model",
+   "section": "Probes and clustering paradigms",
+   "family": "Mask2Former Swin-L semantic segmenter",
+   "source": "HF",
+   "role": "building / vegetation pixels for v_arch, v_texture channels (v1 bidirectional model)",
+   "consumers": "extract_varch.py, extract_vtexture.py",
+   "params": "crop \u2192 DINOv3-7B re-embed 4096-D",
+   "env": "GPU"
+  },
+  {
+   "id": "DINOv3-7B flora/texture teacher",
+   "type": "model",
+   "section": "Probes and clustering paradigms",
+   "family": "frozen 7B prototype space over GBIF photos",
+   "source": "same weights",
+   "role": "texture-channel teacher (species \u2192 genus prototypes)",
+   "consumers": "texture_encoder.py",
+   "params": "(T, 4096) prototypes",
+   "env": "GPU"
+  },
+  {
+   "id": "facebook/sam3",
+   "type": "model",
+   "section": "Probes and clustering paradigms",
+   "family": "SAM 3 open-vocabulary segmenter",
+   "source": "HF",
+   "role": "causal-ablation battery: localise a concept, ablate, re-embed",
+   "consumers": "ws3d_causal_ablation.py, _run_ws3d_v2.sh",
+   "params": "518 crop; score 0.4 / mask 0.5",
+   "env": "vlm_gemma4 env"
+  },
+  {
+   "id": "mapillary_census",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/mapillary_census.py",
+   "purpose": "Off-major-road Mapillary census via vector tiles, metadata only",
+   "inputs": "mly1_public z14 tiles, swissTLM3D roads, existing manifest",
+   "outputs": "census parquet/candidate id lists",
+   "tests": "anti-join vs existing ids; no statistical null",
+   "marker": "\u2014"
+  },
+  {
+   "id": "mapillary_expansion_scrape",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/mapillary_expansion_scrape.py",
+   "purpose": "Download WS-C expansion frames into WebDataset tars",
+   "inputs": "WSC_SCRAPE_SPEC worklist, Mapillary API",
+   "outputs": "v2_data expansion tars (crop_version {0,2})",
+   "tests": "D7 scrape contract, D11 seeded global random order",
+   "marker": "EXP_CORRECTION_DONE.marker (lane)"
+  },
+  {
+   "id": "reshard_sequence_v2",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/reshard_sequence_v2.py",
+   "purpose": "Byte-copy clean mapillary_sequence crops into v2 shards",
+   "inputs": "v1 dataset-unified tars, seq_camera_lookup parquet",
+   "outputs": "corrected-mapillary_sequence-NNNNNN.tar",
+   "tests": "refuses to start without camera lookup; crash-safe resume",
+   "marker": "SEQ_CORRECTION_DONE / SEQ_USB_DONE.marker"
+  },
+  {
+   "id": "seq_camera_lookup",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/seq_camera_lookup.py",
+   "purpose": "Resolve camera_type/make/model per sequence identity",
+   "inputs": "Mapillary Graph API, v1 sequence ids",
+   "outputs": "camera lookup parquet (cached, resumable)",
+   "tests": "prerequisite gate for reshard",
+   "marker": "\u2014"
+  },
+  {
+   "id": "seq_lens_backfill",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/seq_lens_backfill.py",
+   "purpose": "Fetch OpenSfM camera params, resolve lens_status per id",
+   "inputs": "mapillary_sequence tars, Graph API",
+   "outputs": "seq_lens_params.parquet",
+   "tests": "per-sequence nearest-in-time imputation, lens_status audit",
+   "marker": "\u2014"
+  },
+  {
+   "id": "exp_lens_backfill",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/exp_lens_backfill.py",
+   "purpose": "Backfill camera_parameters for pre-patch expansion frames",
+   "inputs": "expansion meta, Graph API",
+   "outputs": "exp_lens_params.parquet",
+   "tests": "429-aware binary-split fetch",
+   "marker": "\u2014"
+  },
+  {
+   "id": "undistort_seq",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/undistort_seq.py",
+   "purpose": "Undistort mapillary_sequence tars, release from staging",
+   "inputs": "seq_lens_backfill parquet, _hold_native tars",
+   "outputs": "native/ undistorted tars (M1 gate corpus)",
+   "tests": "per-image intrinsics check (img1\u2260img2)",
+   "marker": "\u2014"
+  },
+  {
+   "id": "undistort_expansion",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/undistort_expansion.py",
+   "purpose": "Apply Disto24 undistortion to expansion tars",
+   "inputs": "exp_lens_params, expansion tars",
+   "outputs": "undistorted expansion tars",
+   "tests": "uniform-correction rule (avoid camera-type confound)",
+   "marker": "\u2014"
+  },
+  {
+   "id": "undistort_lens",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/undistort_lens.py",
+   "purpose": "Remove barrel/pincushion using OpenSfM camera model",
+   "inputs": "camera_parameters [focal,k1,k2]",
+   "outputs": "undistorted frames",
+   "tests": "geometry-artifact removal contract",
+   "marker": "\u2014"
+  },
+  {
+   "id": "reproject_fix",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/reproject_fix.py",
+   "purpose": "Geometrically-correct rectilinear crops (crop_version=2)",
+   "inputs": "distorted pano-derived corpus images, pano refetch",
+   "outputs": "corrected 518 crops / tars",
+   "tests": "write-time QC, fsync, retry/requeue (AUDIT V2-03\u202627)",
+   "marker": "\u2014"
+  },
+  {
+   "id": "_gen_corrected_crops",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/_gen_corrected_crops.py",
+   "purpose": "Emit 518 corrected crops from validated reprojection prototypes",
+   "inputs": "Apple tars + lookaround meta, Google pano",
+   "outputs": "crop_audit/corrected/*.jpg + manifest CSV",
+   "tests": "visual before/after validation",
+   "marker": "\u2014"
+  },
+  {
+   "id": "_proto_apple",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/_proto_*.py",
+   "purpose": "Prototype reprojection validation per provider",
+   "inputs": "stored faces/panos",
+   "outputs": "before/after montages",
+   "tests": "sample-level visual validation only",
+   "marker": "\u2014"
+  },
+  {
+   "id": "crop_qc",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/crop_qc.py",
+   "purpose": "Calibrated crop-distortion QC gate for corrected crops",
+   "inputs": "corrected + legacy distorted crops",
+   "outputs": "QC scores / gate decisions",
+   "tests": "calibrated detector battery (vortex, barrel), precision bar",
+   "marker": "\u2014"
+  },
+  {
+   "id": "build_corrected_manifest",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/build_corrected_manifest.py",
+   "purpose": "Build v2 manifest with image_uid/crop_version provenance",
+   "inputs": "extractor .pt shards + meta, crop tars",
+   "outputs": "manifest.parquet (v2)",
+   "tests": "crop_version {0,2} audit, alignment attestation",
+   "marker": "writes/checks V2_ALIGNMENT_ATTESTED.marker, META_ALIGNMENT_REPAIRED.marker"
+  },
+  {
+   "id": "extend_manifest",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/extend_manifest.py",
+   "purpose": "Append new .pt entries to existing manifest",
+   "inputs": "new .pt shards, manifest.parquet",
+   "outputs": "extended manifest.parquet",
+   "tests": "\u2014",
+   "marker": "\u2014"
+  },
+  {
+   "id": "extend_geodata",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/extend_geodata.py",
+   "purpose": "Incremental geodata enrichment of new manifest rows",
+   "inputs": "manifest.parquet, geodata layers",
+   "outputs": "geodata_enriched.parquet (appended)",
+   "tests": "domain checkpoints",
+   "marker": "\u2014"
+  },
+  {
+   "id": "v2_reconcile",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/v2_reconcile.py",
+   "purpose": "Prove v2 dataset completeness worklist\u2192tars\u2192.pt",
+   "inputs": "worklist/manifest, tars, .pt shards",
+   "outputs": "reconciliation report (read-only)",
+   "tests": "three-count reconciliation per source, loud failure",
+   "marker": "EXPANSION_RECONCILED.marker"
+  },
+  {
+   "id": "subset_repack",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/subset_repack.py",
+   "purpose": "Repack registered core-subset rows into core tars",
+   "inputs": "core_subset_ids_final.parquet, pool tars",
+   "outputs": "core tars (flickr/commons)",
+   "tests": "id-list conformance",
+   "marker": "\u2014"
+  },
+  {
+   "id": "reconstruct_missing_shards",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/reconstruct_missing_shards.py",
+   "purpose": "Reconstruct 18 deleted WebDataset shards from manifest",
+   "inputs": "manifest.parquet, provider APIs",
+   "outputs": "rebuilt tars 004354-004371",
+   "tests": "resumable, rate-limited",
+   "marker": "\u2014"
+  },
+  {
+   "id": "scrape_missing",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/scrape_missing.py",
+   "purpose": "Scrape 433 missing Swiss boundary H3 cells",
+   "inputs": "H3 cell list, multi-source APIs",
+   "outputs": "new tars",
+   "tests": "\u2014",
+   "marker": "\u2014"
+  },
+  {
+   "id": "flickr_harvest",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/flickr_harvest.py",
+   "purpose": "Maximal-recall metadata harvest of geotagged Swiss Flickr",
+   "inputs": "Flickr API, CH bbox",
+   "outputs": "v2_data/flickr/photos.parquet",
+   "tests": "harvest/fetch split; recall accounting",
+   "marker": "\u2014"
+  },
+  {
+   "id": "flickr_even_sample",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/flickr_even_sample.py",
+   "purpose": "Even, off-road-weighted, quality-gated Flickr subset id-list",
+   "inputs": "flickr photos.parquet, road distances",
+   "outputs": "core_subset_ids_final.parquet (flickr)",
+   "tests": "deterministic seeded even-sampling vs aesthetic bias",
+   "marker": "\u2014"
+  },
+  {
+   "id": "flickr_fetch_pack",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/flickr_fetch_pack.py",
+   "purpose": "Download, QC-gate, EXIF-orient and pack Flickr crops",
+   "inputs": "flickr photos.parquet",
+   "outputs": "corrected-flickr-NNNNNN.tar",
+   "tests": "ShardWriter/QC/meta contract + selftest",
+   "marker": "\u2014"
+  },
+  {
+   "id": "commons_harvest",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/commons_harvest.py",
+   "purpose": "Maximal-recall Wikimedia Commons CH metadata harvest",
+   "inputs": "Commons geosearch/imageinfo API",
+   "outputs": "v2_data/commons/photos.parquet",
+   "tests": "bbox-quadtree recall, crash-safe resume",
+   "marker": "\u2014"
+  },
+  {
+   "id": "commons_fetch_pack",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/commons_fetch_pack.py",
+   "purpose": "Turn Commons catalogue into v2-native crop shards",
+   "inputs": "commons photos.parquet, switzerland.geojson",
+   "outputs": "corrected-commons-*.tar",
+   "tests": "inside-CH filter, same QC/selftest as flickr",
+   "marker": "\u2014"
+  },
+  {
+   "id": "commons_geo_count",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/commons_geo_count.py",
+   "purpose": "Count geotagged Commons items per cell (no docstring)",
+   "inputs": "Commons API",
+   "outputs": "counts",
+   "tests": "\u2014",
+   "marker": "\u2014"
+  },
+  {
+   "id": "harvest_wikimedia",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/corpus_expansion/harvest_wikimedia.py",
+   "purpose": "Wikimedia Commons harvest for non-road corpus expansion",
+   "inputs": "geosearch + imageinfo APIs",
+   "outputs": "candidate manifest parquet (\u00a73 schema)",
+   "tests": "\u2014",
+   "marker": "\u2014"
+  },
+  {
+   "id": "category_filter",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/corpus_expansion/category_filter.py",
+   "purpose": "Cheap category/title pre-filter of Wikimedia candidates",
+   "inputs": "candidate manifest",
+   "outputs": "filtered candidates",
+   "tests": "outdoor-place-view vs non-scene rule, drop-only-on-clear-signal",
+   "marker": "\u2014"
+  },
+  {
+   "id": "gbif_flora_harvest",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/gbif_flora_harvest.py",
+   "purpose": "Harvest geotagged Swiss GBIF plant observations as teacher labels",
+   "inputs": "GBIF API (CH, Plantae, StillImage)",
+   "outputs": "flora observation parquet (never manifest rows)",
+   "tests": "basisOfRecord/kingdom filters",
+   "marker": "\u2014"
+  },
+  {
+   "id": "download_flora_teacher",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/download_flora_teacher_images.py",
+   "purpose": "Download GBIF plant TEACHER photos for flora grounding",
+   "inputs": "GBIF multimedia.txt profile",
+   "outputs": "teacher image store",
+   "tests": "citizen-science host whitelist",
+   "marker": "\u2014"
+  },
+  {
+   "id": "acquire_proxies",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/acquire_proxies.py",
+   "purpose": "Group-A proxy-data acquisition for Rodewald indicator framework",
+   "inputs": "config/proxy_acquisition_manifest.yaml",
+   "outputs": "proxy_data/<dataset_id>/, v2/proxy_acquisition_report.md",
+   "tests": "tier-1/2/3 acquisition accounting",
+   "marker": "\u2014"
+  },
+  {
+   "id": "archive_transcode_jxl",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "scripts/archive_ingestion/archive_transcode_jxl.py",
+   "purpose": "Lossless JPEG-XL archival transcode of v2 tars",
+   "inputs": "v2 image tars",
+   "outputs": ".jxl tars",
+   "tests": "bit-exact reversibility check (djxl)",
+   "marker": "post-WS-F-gate tool"
+  },
+  {
+   "id": "s_content_gate",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "s_content_gate.py",
+   "purpose": "Analysis-corpus membership gate for ~21M v2 rows",
+   "inputs": "manifest.parquet, embeddings_normed.mmap, patch .pt",
+   "outputs": "content_gate.parquet, gate_model.npz, gate_thresholds.json, calibration_report.md",
+   "tests": "exclusion-burden hybrid prereg, curation sheet, tampered-sheet control, holdout calibration",
+   "marker": "CONTENT_GATE_CERTIFIED.marker"
+  },
+  {
+   "id": "s01",
+   "type": "step",
+   "section": "Ingestion & corpus",
+   "file": "s01_manifest.py",
+   "purpose": "Build one-row-per-embedding manifest with ids and coords",
+   "inputs": ".pt shards",
+   "outputs": "manifest.parquet",
+   "tests": "v2-stem hard-fail guard (`_check_v2_stems`)",
+   "marker": "\u2014 (run_pipeline step 1; forbidden on *_v2)"
+  },
+  {
+   "id": "extract_7b",
+   "type": "step",
+   "section": "Embeddings & alignment",
+   "file": "scripts/archive_ingestion/extract_7b_embeddings.py",
+   "purpose": "DINOv3 ViT-7B16 4096-D extraction from WebDataset shards",
+   "inputs": "corrected crop tars",
+   "outputs": "training_data_v2_7b/<stem>.pt",
+   "tests": "checkpoint-safe shard accounting; CLS-equivalence sanity",
+   "marker": "PHASE1_DONE.marker (lane)"
+  },
+  {
+   "id": "extract_vith16plus",
+   "type": "step",
+   "section": "Embeddings & alignment",
+   "file": "scripts/archive_ingestion/extract_vith16plus_embeddings.py",
+   "purpose": "DINOv3 ViT-H+/16 1280-D extraction, max throughput",
+   "inputs": "crop tars",
+   "outputs": "vith16plus .pt shards",
+   "tests": "throughput profiling; shard contract",
+   "marker": "\u2014"
+  },
+  {
+   "id": "extract_vith16plus_parallel",
+   "type": "step",
+   "section": "Embeddings & alignment",
+   "file": "scripts/archive_ingestion/extract_vith16plus_parallel.py",
+   "purpose": "Parallel worker variant with explicit shard lists",
+   "inputs": "explicit tar list",
+   "outputs": ".pt shards",
+   "tests": "zero-overlap worklist invariant",
+   "marker": "\u2014"
+  },
+  {
+   "id": "extract_aim",
+   "type": "step",
+   "section": "Embeddings & alignment",
+   "file": "scripts/archive_ingestion/extract_aim_embeddings.py",
+   "purpose": "AIM-7B autoregressive third-backbone extraction",
+   "inputs": "v2 tars",
+   "outputs": "aim .pt shards",
+   "tests": "v2/D16 contract; offline unit test `_test_extract_aim_v2.py`",
+   "marker": "\u2014"
+  },
+  {
+   "id": "extract_vjepa2",
+   "type": "step",
+   "section": "Embeddings & alignment",
+   "file": "scripts/archive_ingestion/extract_vjepa2_embeddings.py",
+   "purpose": "V-JEPA 2.1 ViT-G/16 @384 1664-D extraction",
+   "inputs": "v2 tars",
+   "outputs": "vjepa2 .pt shards",
+   "tests": "cross-family contrast; D16 schema",
+   "marker": "VJEPA2_CHAIN_DONE.marker (lane)"
+  },
+  {
+   "id": "extract_fused_v2",
+   "type": "step",
+   "section": "Embeddings & alignment",
+   "file": "scripts/archive_ingestion/extract_fused_v2.py",
+   "purpose": "Experimental decode-once feed-3-backbones extractor (NOT WIRED)",
+   "inputs": "v2 tars",
+   "outputs": "\u2014",
+   "tests": "requires --bench VRAM report before use",
+   "marker": "design skeleton only"
+  },
+  {
+   "id": "extract_vitl_patch_stream",
+   "type": "step",
+   "section": "Embeddings & alignment",
+   "file": "scripts/archive_ingestion/extract_vitl_patch_stream.py",
+   "purpose": "Corpus-wide 8x8 ViT-L dino.txt-aligned region-token stream",
+   "inputs": "7B CLS shards (stem-driven), crop tars",
+   "outputs": "per-shard int8 patch shards + sample8x8 sidecars, patch_stream_index.json",
+   "tests": "prereg v2/patch_stream_prereg.md contract",
+   "marker": "PATCH_STREAM_CERTIFIED.marker"
+  },
+  {
+   "id": "extract_7b_patch_sample",
+   "type": "step",
+   "section": "Embeddings & alignment",
+   "file": "scripts/archive_ingestion/extract_7b_patch_sample.py",
+   "purpose": "7B 8x8 patch pass on the fit sample only",
+   "inputs": "ViT-L sample sidecars (raw tar bytes)",
+   "outputs": "<stem>.7b.sample8x8_fp16.pt",
+   "tests": "feeds certification arms A(i), C-8x8",
+   "marker": "PATCH_STREAM_CERTIFIED.marker"
+  },
+  {
+   "id": "certify_patch_stream",
+   "type": "step",
+   "section": "Embeddings & alignment",
+   "file": "scripts/archive_ingestion/certify_patch_stream.py",
+   "purpose": "Certify ViT-L int8 patch stream, arms A\u2013F",
+   "inputs": "patch stream shards, 7B sample patches",
+   "outputs": "certification report + marker",
+   "tests": "gating arms A(i),A(ii),B,D,F; C/E characterize; permutation/holdout checks",
+   "marker": "writes PATCH_STREAM_CERTIFIED.marker (sha-pinned)"
+  },
+  {
+   "id": "patch_token_layers",
+   "type": "step",
+   "section": "Embeddings & alignment",
+   "file": "scripts/archive_ingestion/patch_token_layers.py",
+   "purpose": "Layered patch-token persistence for v2 extraction contract",
+   "inputs": "extractor forward pass",
+   "outputs": ".patch16x256.pt / .patchfull256.pt sidecars",
+   "tests": "WS-E layer spec (PATCH_TOKENS.md)",
+   "marker": "\u2014"
+  },
+  {
+   "id": "make_patch_sample_list",
+   "type": "step",
+   "section": "Embeddings & alignment",
+   "file": "scripts/archive_ingestion/make_patch_sample_list.py",
+   "purpose": "Stratified uid list for full-grid patch persistence",
+   "inputs": "v2 manifest",
+   "outputs": "PATCH_FULL_SAMPLE uid list",
+   "tests": "seeded stratification source \u00d7 5 km spatial block",
+   "marker": "requires V2_ALIGNMENT_ATTESTED.marker"
+  },
+  {
+   "id": "_sanity_patch_cls",
+   "type": "step",
+   "section": "Embeddings & alignment",
+   "file": "scripts/archive_ingestion/_sanity_patch_cls.py",
+   "purpose": "Live CLS-equivalence sanity for patched 7B extraction",
+   "inputs": "newest post-restart shard, model",
+   "outputs": "sanity report",
+   "tests": "cosine(plain, forward_features) equivalence check",
+   "marker": "\u2014"
+  },
+  {
+   "id": "_test_expansion_mode",
+   "type": "step",
+   "section": "Embeddings & alignment",
+   "file": "scripts/archive_ingestion/_test_*.py",
+   "purpose": "Offline CPU tests of extractor helper code paths",
+   "inputs": "synthetic mini-tars, stub embed fn",
+   "outputs": "test verdicts",
+   "tests": "duplication-drift test across all extractors",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s02",
+   "type": "step",
+   "section": "Embeddings & alignment",
+   "file": "s02_normalize.py",
+   "purpose": "L2-normalize embeddings into float16 memmap",
+   "inputs": ".pt shards (s01/extractors)",
+   "outputs": "embeddings_normed.mmap + _shape.json, normalize_row_counts.json",
+   "tests": "row-count reconciliation; s02 data contract",
+   "marker": "\u2014 (run_pipeline step 2)"
+  },
+  {
+   "id": "alignment (row map)",
+   "type": "step",
+   "section": "Embeddings & alignment",
+   "file": "scripts/one_off/build_cross_variant_rowmap_v2.py (+ interp_common.py, interrogation/io.py)",
+   "purpose": "Exact-coords cross-variant row map, hub = ViT-H",
+   "inputs": "per-variant manifests",
+   "outputs": "cross_variant_alignment.parquet",
+   "tests": "`confident` rows only; positional ids never a cross-variant key",
+   "marker": "V2_ALIGNMENT_ATTESTED.marker, META_ALIGNMENT_REPAIRED.marker (gate all sidecar/cross-variant use)"
+  },
+  {
+   "id": "s03",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s03_pca.py",
+   "purpose": "IncrementalPCA 128/256/512 + neighbor-preservation dimension selection",
+   "inputs": "s02 mmap",
+   "outputs": "pca_{128,256,512}.mmap, pca_neighbor_preservation.csv, pca_selected_dim.txt",
+   "tests": "kNN neighbor-preservation diagnostic; diagnostic baseline only",
+   "marker": "\u2014 (step 3)"
+  },
+  {
+   "id": "s03b",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s03b_nonlinear_dr.py",
+   "purpose": "UMAP/PaCMAP non-linear DR comparison branch",
+   "inputs": "s02 mmap",
+   "outputs": "reduced_{umap,pacmap}*.mmap, dr_neighbor_preservation.csv",
+   "tests": "same neighbor-preservation rule; never canonical",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s03c",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s03c_pca_extra.py",
+   "purpose": "Extra PCA dimension(s) (default 1024) reusing s03 fit",
+   "inputs": "s02 mmap, s03 IPCA fit",
+   "outputs": "pca_1024.mmap + shape json",
+   "tests": "does not touch pca_selected_dim.txt",
+   "marker": "VJEPA2_PCA1024_REBUILD_DONE.marker (lane)"
+  },
+  {
+   "id": "s04",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s04_faiss_knn.py",
+   "purpose": "GPU FAISS IVFFlat kNN at k=50/100/200",
+   "inputs": "s02/s03 embeddings",
+   "outputs": "neighbors_k{k}_{tag}.npy, distances_k{k}_{tag}.npy, knn_meta_{tag}.json",
+   "tests": "in-step recall diagnostic on 100k sample (sharded GPU passes)",
+   "marker": "\u2014 (step 4)"
+  },
+  {
+   "id": "s04r",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s04_production_recall.py",
+   "purpose": "Recall of production index vs exact brute-force kNN",
+   "inputs": "s04 saved neighbors, s02 mmap",
+   "outputs": "production recall report",
+   "tests": "exact-kNN ground-truth audit (what s04's in-step diagnostic does not measure)",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s05",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s05_graph.py",
+   "purpose": "Build symmetric/mutual/SNN-Jaccard kNN graphs",
+   "inputs": "s04 neighbors",
+   "outputs": "graph_{type}_k{k}_{tag}.npz + .inputs.json",
+   "tests": "streaming symmetrization (WSF_READINESS B4); input fingerprinting",
+   "marker": "\u2014 (step 5)"
+  },
+  {
+   "id": "s06",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s06_leiden.py",
+   "purpose": "Leiden over 13-run resolution grid \u00d7 seeds",
+   "inputs": "s05 graphs",
+   "outputs": "leiden_{tag}_k{k}_{graph}_res{r}_seed{s}.npy, cluster_labels_leiden*.parquet/_metadata.csv",
+   "tests": "seed/resolution grid; GPU cuGraph",
+   "marker": "\u2014 (step 6)"
+  },
+  {
+   "id": "s07",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s07_stability.py",
+   "purpose": "ARI/NMI across seed, k, graph, resolution perturbations",
+   "inputs": "s06 label runs",
+   "outputs": "stability_summary.parquet/.md",
+   "tests": "ARI/NMI vs reference config, four perturbation axes",
+   "marker": "\u2014 (step 7)"
+  },
+  {
+   "id": "s07b",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s07b_cluster_confidence.py",
+   "purpose": "Per-cluster best-match Jaccard confidence across runs",
+   "inputs": "s06 label runs",
+   "outputs": "cluster_confidence.parquet",
+   "tests": "per-cluster Jaccard stability (seed/k/graph/res)",
+   "marker": "\u2014 (step 7.5)"
+  },
+  {
+   "id": "s07c",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s07c_dr_comparison.py",
+   "purpose": "Clustering comparison across PCA/UMAP/PaCMAP reductions",
+   "inputs": "s06 labels per DR tag",
+   "outputs": "DR comparison table",
+   "tests": "ARI/NMI between reductions at reference config",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s07e",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s07e_cross_method_consensus.py",
+   "purpose": "Co-association consensus across backbones, tags, paradigms",
+   "inputs": "s06 Leiden, s09 HDBSCAN, s09c soft mixture, manifest",
+   "outputs": "consensus parquet, *_methods.parquet",
+   "tests": "co-association matrix; paradigms co-equal; battery-referenced",
+   "marker": "S07E_RESTALE_DONE.marker (lane)"
+  },
+  {
+   "id": "s07f",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s07f_config_benchmark.py",
+   "purpose": "Quality scoreboard ranking backbone \u00d7 DR \u00d7 scale configs",
+   "inputs": "s06 labels, neighbor-preservation csvs, stl_point_validation",
+   "outputs": "config benchmark scoreboard",
+   "tests": "quality pillars; support result, no DR crowned; seed stability",
+   "marker": "DINOV3_S07F_DONE.marker (lane)"
+  },
+  {
+   "id": "s07g",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s07g_clusterability.py",
+   "purpose": "Is the embedding lumpy or a smooth continuum?",
+   "inputs": "s02 mmap, s04 kNN, s09 HDBSCAN noise",
+   "outputs": "clusterability_report{,_vmfnull,_manifoldnull}.json + .md",
+   "tests": "dip statistic, TwoNN, V2 density-mode persistence vs flattening null, vMF/manifold nulls, HDBSCAN noise",
+   "marker": "gated by GAP_BATTERY_CERTIFIED.marker"
+  },
+  {
+   "id": "s07h",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s07h_cross_paradigm.py",
+   "purpose": "REQUIRED cross-paradigm candidate gate into s14",
+   "inputs": "s09 HDBSCAN, s09c soft mixture, s06 labels",
+   "outputs": "cross_paradigm_support.parquet, *_sensitivity.json",
+   "tests": "density recovery + soft modal separation; k-means-vs-null tessellation diagnostic",
+   "marker": "\u2014 (certified by synthetic battery)"
+  },
+  {
+   "id": "s07i",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s07i_persistent_homology.py",
+   "purpose": "H0 persistence: how many truly separate components?",
+   "inputs": "s04 k=200 kNN, s09 MST",
+   "outputs": "persistent_homology_{tag}.json + .md, hdbscan_mst_*.npy",
+   "tests": "bridge-edge correction, gap-ratio; full data, no subsample",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s07j",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s07j_id_crosscheck.py",
+   "purpose": "Intrinsic-dimension cross-check from existing artifacts",
+   "inputs": "s04 distances",
+   "outputs": "intrinsic_dim_crosscheck_{tag}.json + .md",
+   "tests": "Levina-Bickel MLE (gated) + TwoNN upper indication",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s07k",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s07k_sensitivity.py",
+   "purpose": "Parameter-sensitivity sweep of the continuum verdict",
+   "inputs": "s07g reports, s09 labels, s06 metadata",
+   "outputs": "tooling_sensitivity_{tag}.json + .md",
+   "tests": "546 setting combos; EOM/leaf per regime; zero archipelago outcomes",
+   "marker": "S07K_GAP_AXIS_DONE.marker (lane)"
+  },
+  {
+   "id": "s07l",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s07l_geometry_concordance.py",
+   "purpose": "Cross-representation geometry concordance vs nulls",
+   "inputs": "cross_variant_alignment.parquet, s02 mmaps, s04 kNN, s06 labels",
+   "outputs": "geometry_concordance_{name}.json/.md/_deciles.csv/_knn_jaccard.npy",
+   "tests": "debiased CKA, SVCCA, Procrustes, 20M-pair Spearman, kNN-overlap, permutation nulls + within-model ceilings",
+   "marker": "S07L_RETRY_DONE.marker; requires META_ALIGNMENT_REPAIRED"
+  },
+  {
+   "id": "s07m",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s07m_id_extra.py",
+   "purpose": "Bias-robust intrinsic dimension: DANCo, FisherS, PH-dim",
+   "inputs": "s02 mmap, s07j json",
+   "outputs": "id_extra_{tag}.json + .md",
+   "tests": "three estimator families vs Eckmann-Ruelle ceiling; battery-checked",
+   "marker": "S07M_DONE.marker"
+  },
+  {
+   "id": "s07n",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s07n_geodesics.py",
+   "purpose": "Geodesic structure: folds and wormholes on the manifold",
+   "inputs": "s02 mmap, s04 kNN, manifest, alignment",
+   "outputs": "geo_landmark_matrix.npy, pair_distortion/fold_pairs/wormhole_pairs.parquet, point_distortion_field.* , report.md",
+   "tests": "landmark Dijkstra, distortion nulls, permutation controls",
+   "marker": "GEODESIC_BATTERY_CERTIFIED.marker"
+  },
+  {
+   "id": "s07o",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s07o_curvature.py",
+   "purpose": "Local extrinsic curvature at stratified sampled points",
+   "inputs": "s02 mmap, s04 kNN, manifest",
+   "outputs": "curvature_points/field/regions/report_{tag}.*, curvature_sample_{tag}.npz",
+   "tests": "certification battery (curvature_certification.json), seed stability",
+   "marker": "CURVATURE_BATTERY_CERTIFIED.marker"
+  },
+  {
+   "id": "s08",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s08_medoids.py",
+   "purpose": "Medoid, nearest, random and spatial representatives per cluster",
+   "inputs": "s06 labels, s02 mmap, manifest",
+   "outputs": "cluster_medoids_res{res}.parquet",
+   "tests": "\u2014",
+   "marker": "\u2014 (step 8)"
+  },
+  {
+   "id": "s09",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s09_hdbscan_aux.py",
+   "purpose": "Full-data HDBSCAN on the s04 kNN graph",
+   "inputs": "s04 neighbors/distances, s09 GPU MST",
+   "outputs": "hdbscan_full_{tag}_*_labels.npy, hdbscan_mst/sl_*.npy, hdbscan_input_fingerprint_*.json, hdbscan_noise_summary.csv",
+   "tests": "EOM vs leaf regimes; noise fraction; input fingerprint",
+   "marker": "\u2014 (step 9)"
+  },
+  {
+   "id": "s09mst",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s09_gpu_mst.py",
+   "purpose": "GPU mutual-reachability MST for full-data HDBSCAN",
+   "inputs": "s04 kNN graph",
+   "outputs": "sorted MST .npy + .meta.json",
+   "tests": "drop-in GPU/CPU parity",
+   "marker": "VJEPA2_MST_REPAIR_DONE.marker (lane)"
+  },
+  {
+   "id": "s09b",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s09b_aux_comparators.py",
+   "purpose": "FINCH parameter-free hierarchical comparator, full data",
+   "inputs": "s04 kNN, s06 reference labels",
+   "outputs": "finch_vs_leiden.csv, .inputs.json",
+   "tests": "comparator agreement; tolerated-failure lane in run_pipeline",
+   "marker": "\u2014 (step 9.5)"
+  },
+  {
+   "id": "s09c",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s09c_soft_mixture.py",
+   "purpose": "Full-data vMF + Gaussian mixture membership probabilities",
+   "inputs": "s02 mmap",
+   "outputs": "softmix_{base}_{tag}_params.npz/_assign.npz, softmix_pointwise_{tag}.parquet",
+   "tests": "calibrated-ambiguity semantics (one-directional, battery-established)",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s10",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s10_umap_viz.py",
+   "purpose": "UMAP layouts for stratified samples, visualization only",
+   "inputs": "s02/s03 embeddings, s06 labels",
+   "outputs": "umap_sample_250k/500k.parquet",
+   "tests": "never re-clustered; excluded from canonical finish",
+   "marker": "\u2014 (step 10)"
+  },
+  {
+   "id": "s11",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s11_spatial.py",
+   "purpose": "Per-cluster spatial coherence, extent and geodata distributions",
+   "inputs": "s06 labels, manifest, geodata_enriched.parquet",
+   "outputs": "spatial validation parquet",
+   "tests": "sampled \u22641000 pts (no all-pairs); VALIDATING checkpoint",
+   "marker": "\u2014 (step 11)"
+  },
+  {
+   "id": "s11b",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s11b_nuisance_control.py",
+   "purpose": "Quantify per-cluster capture-nuisance explanation; gate input",
+   "inputs": "s06 labels, manifest nuisance cols",
+   "outputs": "nuisance flags parquet",
+   "tests": "BH/FDR over nuisance associations; gate into s14",
+   "marker": "\u2014 (gate 2 of s14)"
+  },
+  {
+   "id": "s11c",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s11c_location_weighted.py",
+   "purpose": "Frame- vs location-weighted size/coherence/purity robustness",
+   "inputs": "s06 labels, manifest coords, stl_point_validation",
+   "outputs": "location_weighted_report.md",
+   "tests": "reweighting robustness comparison",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s12",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s12_external.py",
+   "purpose": "Chunked spatial join against Swiss Landschaftstypologie",
+   "inputs": "manifest coords, STL + overlay layers",
+   "outputs": "stl_point_validation.parquet",
+   "tests": "purity + Shannon entropy",
+   "marker": "\u2014 (step 12)"
+  },
+  {
+   "id": "s12b",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s12b_stl_enrichment.py",
+   "purpose": "Chance-aware STL enrichment vs coverage marginal + AMI",
+   "inputs": "stl_point_validation.parquet, s06 labels",
+   "outputs": "enrichment parquet",
+   "tests": "coverage-marginal baseline, BH/FDR, AMI",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s13",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s13_negative_controls.py",
+   "purpose": "100 label permutations \u2192 empirical p, calibrates thresholds",
+   "inputs": "s06 labels, s11 spatial, geodata_enriched",
+   "outputs": "negative_control_null_distributions.parquet",
+   "tests": "label-permutation null, empirical p, FDR q; VALIDATING checkpoint",
+   "marker": "\u2014 (gate 1 of s14; step 13)"
+  },
+  {
+   "id": "s14",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s14_final_assembly.py",
+   "purpose": "Merge gate columns \u2192 per-image parquet + candidate flag",
+   "inputs": "s08, s11, s11b, s12, s13, s07h",
+   "outputs": "master parquet, cluster_signatures_summary.parquet, candidate_signature_criteria(_v2).yaml",
+   "tests": "three gates: FDR q (s13), nuisance exclusion (s11b), cross-paradigm (s07h); 1:1 uid join validation",
+   "marker": "\u2014 (step 14)"
+  },
+  {
+   "id": "synthetic_validation",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "synthetic_validation.py",
+   "purpose": "Known-answer synthetic battery through the real step modules",
+   "inputs": "synthetic datasets (blobs, continuum, known-ID, overlap dose, bridged)",
+   "outputs": "synthetic_validation_report{sfx}.json/.md, truth.json, steps_done.json",
+   "tests": "runs s04\u2192s05\u2192s06\u2192s09\u2192s09c\u2192s07i\u2192s07g\u2192s07j; instrument disqualification rule; drowned-archipelago + axes32 families",
+   "marker": "certifies GAP_BATTERY_CERTIFIED.marker"
+  },
+  {
+   "id": "s_control_c",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s_control_c_islands.py",
+   "purpose": "In-corpus island check on tunnel/gallery interiors",
+   "inputs": "manifest, leiden reference labels, swissTLM3D kunstbaute",
+   "outputs": "community_enrichment.parquet, in_tunnel_mask.npy, control_c_report.json",
+   "tests": "permutation enrichment + BH/FDR; image-level control spec",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s_local_neighbors",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "s_local_neighbors.py",
+   "purpose": "Nearest visual neighbors per place from raw kNN",
+   "inputs": "s04 neighbors_k{K}_native4096.npy, manifest, s14 summary",
+   "outputs": "local_neighbors.json",
+   "tests": "descriptive; no null",
+   "marker": "\u2014"
+  },
+  {
+   "id": "rigor",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "rigor.py",
+   "purpose": "Shared unit-tested statistical primitives for validation stages",
+   "inputs": "(pure functions, no IO)",
+   "outputs": "\u2014",
+   "tests": "permutation p, BH/FDR, block bootstrap, holdout helpers; unit-tested",
+   "marker": "\u2014"
+  },
+  {
+   "id": "run_pipeline",
+   "type": "step",
+   "section": "Geometry & clustering",
+   "file": "run_pipeline.py",
+   "purpose": "Master runner, resumable checkpoint-driven step table",
+   "inputs": "config.VARIANT",
+   "outputs": "per-step artifacts",
+   "tests": "STEPS 1,2,3,4,5,6,7,7.5,8,9,9.5,10,11,12,13,14; TOLERATED_FAILURE_STEPS={9.5}; refuses step 1 on *_v2",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s15",
+   "type": "step",
+   "section": "WS1/WS2 structure probes",
+   "file": "s15_localizability.py",
+   "purpose": "Per-image localizability = inverse geographic dispersion of appearance kNN",
+   "inputs": "s04 raw-tag kNN, manifest coords",
+   "outputs": "localizability_per_image/grid/by_structure{sfx}.parquet, localizability_report.json",
+   "tests": "coverage-matched spatial null, BH/FDR, block structure",
+   "marker": "requires V2_ALIGNMENT_ATTESTED.marker"
+  },
+  {
+   "id": "s16",
+   "type": "step",
+   "section": "WS1/WS2 structure probes",
+   "file": "s16_gradient_field.py",
+   "purpose": "Local appearance change per unit geographic distance",
+   "inputs": "s02 tiles (tile+halo), manifest coords",
+   "outputs": "gradient_per_image/gradient_field_grid{sfx}.parquet, gradient_report.json",
+   "tests": "nugget-corrected variogram, permutation null, BH/FDR, spatial blocking",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s16b",
+   "type": "step",
+   "section": "WS1/WS2 structure probes",
+   "file": "s16b_gradient_scene_weighted.py",
+   "purpose": "Scene/capture-matched cell aggregation of gradient field (defect D4)",
+   "inputs": "s16 grids + per-image, manifest, ws1_unit_geometry",
+   "outputs": "gradient_field_grid_scene*.parquet/_excluded_cells/_report.json/.md",
+   "tests": "capture-matched reweighting sweep; battery-referenced",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s17",
+   "type": "step",
+   "section": "WS1/WS2 structure probes",
+   "file": "s17_admin_units.py",
+   "purpose": "Per-image spatial-unit membership for WS1 probes",
+   "inputs": "geodata_enriched.parquet (canton/municipality), manifest",
+   "outputs": "ws1_units.parquet, ws1_units_report.json",
+   "tests": "absent levels reported absent, never imputed",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s18",
+   "type": "step",
+   "section": "WS1/WS2 structure probes",
+   "file": "s18_global_frame.py",
+   "purpose": "Rank-r global PCA ruler on spatially-uniform sample",
+   "inputs": "s02 mmap, ws1_units.parquet",
+   "outputs": "ws1_global_frame_{tag}.npz, ws1_global_frame_report.json",
+   "tests": "permutation-checked rank selection; ruler-not-representation contract",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s19",
+   "type": "step",
+   "section": "WS1/WS2 structure probes",
+   "file": "s19_unit_geometry.py",
+   "purpose": "Per-unit geometry, rarefaction and subspace nesting",
+   "inputs": "s18 frame, s17 units, s02 mmap",
+   "outputs": "ws1_unit_geometry{sfx}.parquet, ws1_nesting{sfx}.parquet, ws1_grassmann_*.npz, ws1_report.json",
+   "tests": "matched-n rarefaction, torus-shift + permutation nulls, BH/FDR, prereg ws1_preregistration.yaml",
+   "marker": "WS12_TIER1_DONE.marker (lane)"
+  },
+  {
+   "id": "s19gpu",
+   "type": "step",
+   "section": "WS1/WS2 structure probes",
+   "file": "s19_gpu.py",
+   "purpose": "GPU mirrors of s19 CPU helpers (identical fp64 math)",
+   "inputs": "same as s19",
+   "outputs": "\u2014",
+   "tests": "CPU path is the validation reference (validate_s19_gpu.py); null loops on GPU",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s19c",
+   "type": "step",
+   "section": "WS1/WS2 structure probes",
+   "file": "s19c_capture_stratified.py",
+   "purpose": "Capture-stratified local-dimension field + bias diagnostic",
+   "inputs": "manifest, ws1_units, ws1_unit_geometry",
+   "outputs": "ws1_capture_census_*/bias_diagnostic/bias_draws/excluded{sfx}.parquet + report.json/.md",
+   "tests": "capture-stratified vs uniform-frame draw, permutation bias diagnostic",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s19x",
+   "type": "step",
+   "section": "WS1/WS2 structure probes",
+   "file": "s19x_h3r7.py",
+   "purpose": "Exploratory h3-r7 finer local-dimension surface",
+   "inputs": "ws1_units, ws1_unit_geometry",
+   "outputs": "ws1_unit_geometry_r7.parquet, ws1_s19x_r7_report.json",
+   "tests": "explicit non-registered flag; eligibility floor n\u22654000",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s20",
+   "type": "step",
+   "section": "WS1/WS2 structure probes",
+   "file": "s20_stl_concordance.py",
+   "purpose": "STL concordance across representation scales",
+   "inputs": "s06 labels all tags, stl_point_validation, ws1_global_frame, s16 grid, s15 per-image",
+   "outputs": "stl_partition_sweep.parquet, stl_geometry_spectrum/components_{tag}.parquet, stl_knn_purity_*.parquet, stl_edges_vs_boundaries.parquet, stl_concordance_report.json",
+   "tests": "chance-aware AMI, cell-mosaic spatial null, torus shift, BH/FDR",
+   "marker": "S20_REDO_DONE.marker (lane)"
+  },
+  {
+   "id": "s21",
+   "type": "step",
+   "section": "WS1/WS2 structure probes",
+   "file": "s21_equivalence_mde.py",
+   "purpose": "Equivalence / minimum-detectable-effect bound for continuum claim",
+   "inputs": "synthetic battery overlap sweep (truth.json), clusterability_report, tooling_sensitivity",
+   "outputs": "mde_equivalence.json + .md",
+   "tests": "detection-floor calibration from certified battery; prereg stats_extension_preregistration.yaml",
+   "marker": "STATS_EXTENSION_DONE.marker"
+  },
+  {
+   "id": "s21rd",
+   "type": "step",
+   "section": "WS1/WS2 structure probes",
+   "file": "s21_region_discovery.py",
+   "purpose": "Regions from spatial fields via measured transition zones",
+   "inputs": "ws1_unit_geometry_r7.parquet, gradient_field_grid.parquet",
+   "outputs": "cells/assignment_cells/summary/boundaries/refinement.parquet, fields/transitions/null/segment/agreement/report.json+md",
+   "tests": "torus-shift + smooth-field nulls, bootstrap, BH/FDR, planted-synthetic battery (synth_dim/synth_grad)",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s22",
+   "type": "step",
+   "section": "WS1/WS2 structure probes",
+   "file": "s22_bootstrap_ci.py",
+   "purpose": "Spatial block-bootstrap CIs on headline scalars",
+   "inputs": "cross_variant_alignment, manifest, stl_point_validation",
+   "outputs": "bootstrap_ci_within_{tag}.json, bootstrap_ci_pair_{a}_{b}.json + .md",
+   "tests": "10 km LV95 cell resampling with replacement",
+   "marker": "STATS_EXTENSION_DONE.marker"
+  },
+  {
+   "id": "s23",
+   "type": "step",
+   "section": "WS1/WS2 structure probes",
+   "file": "s23_neff_audit.py",
+   "purpose": "Effective sample size under spatial autocorrelation",
+   "inputs": "ws1_global_frame_{tag}.npz, localizability_per_image",
+   "outputs": "neff_audit_{tag}.json + .md",
+   "tests": "variogram/permutation-based n_eff; anti-conservativity audit",
+   "marker": "STATS_EXTENSION_DONE.marker"
+  },
+  {
+   "id": "s24",
+   "type": "step",
+   "section": "WS1/WS2 structure probes",
+   "file": "s24_permanova.py",
+   "purpose": "PERMANOVA: geography vs capture nuisance variance",
+   "inputs": "s02 mmap, manifest nuisance cols",
+   "outputs": "permanova_{tag}.json + .md",
+   "tests": "one-way pseudo-F with permutation null per factor",
+   "marker": "STATS_EXTENSION_DONE.marker"
+  },
+  {
+   "id": "s25",
+   "type": "step",
+   "section": "WS1/WS2 structure probes",
+   "file": "s25_multi_extremity.py",
+   "purpose": "Places at the extreme of the most registered axes",
+   "inputs": "axis_scores(.parquet/_resid), ws1_units, manifest",
+   "outputs": "multi_extremity_places/images/combos/samples_native16.parquet, *_score.npz, report.json",
+   "tests": "permutation null, BH/FDR, certification battery (multiext_certification.json)",
+   "marker": "MULTIEXT_BATTERY_CERTIFIED.marker"
+  },
+  {
+   "id": "s26",
+   "type": "step",
+   "section": "WS1/WS2 structure probes",
+   "file": "s26_local_spectrum.py",
+   "purpose": "Local dimensionality as a continuous eigenvalue-profile field",
+   "inputs": "s02 mmap, manifest, ws1_units, ws1_global_frame, stl_point_validation, geodata",
+   "outputs": "local_spectrum_profiles/embedding/schemes/novelty_{tag}.parquet, _knn.npz, _concordance/report.json",
+   "tests": "torus-shift + block nulls, permutation, BH/FDR, certification json",
+   "marker": "LOCAL_SPECTRUM_BATTERY_CERTIFIED.marker"
+  },
+  {
+   "id": "s27dim",
+   "type": "step",
+   "section": "WS1/WS2 structure probes",
+   "file": "s27_dimension_regions.py",
+   "purpose": "Per-place variety field on a metric LV95 lattice",
+   "inputs": "s02 mmap + shape, geodata_enriched",
+   "outputs": "variety_field_sites/appearance/rotation/splithalf/transitions.parquet, *_fp16.npy, *_report.json",
+   "tests": "split-half re-measurement, BH/FDR over transitions, certification battery",
+   "marker": "DIMREGION_TRANSITIONS_CERTIFIED.marker"
+  },
+  {
+   "id": "s27seg",
+   "type": "step",
+   "section": "WS1/WS2 structure probes",
+   "file": "s27_segment.py",
+   "purpose": "Region discovery from the certified transition fields",
+   "inputs": "variety_field_{sites,transitions,splithalf,appearance}, site means",
+   "outputs": "dimregions_assignment.parquet, dimzones_assignment.parquet, dimregions/dimzones_report.json",
+   "tests": "prereg s27_region_discovery_preregistration.yaml, split-half CV, measured-noise null, two batteries",
+   "marker": "DIMREGION_SEGMENT_CERTIFIED.marker, DIMREGION_ZONES_CERTIFIED.marker"
+  },
+  {
+   "id": "s27sweep",
+   "type": "step",
+   "section": "WS1/WS2 structure probes",
+   "file": "s27_zones_sweep.py",
+   "purpose": "Zones parameter sweep tuned only on planted ground truth",
+   "inputs": "planted synthetic fields",
+   "outputs": "dimzones_sweep_report.json",
+   "tests": "winning cell frozen into certification battery; never tuned on real data",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s27k",
+   "type": "step",
+   "section": "WS1/WS2 structure probes",
+   "file": "s27_k_sweep_report.py",
+   "purpose": "K=2..48 zone sweep with validation and attribution",
+   "inputs": "variety_field_sites/appearance, site means, manifest",
+   "outputs": "zones_fullk.parquet, zones_k_curves.parquet, dimzones_report.json",
+   "tests": "scored vs STL-39, Naturraum-5, road quartiles, capture metadata",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s27dk",
+   "type": "step",
+   "section": "WS1/WS2 structure probes",
+   "file": "s27_distinguished_k.py",
+   "purpose": "Distinguished-K battery in visual space, rules pre-stated",
+   "inputs": "variety_field_*, zones_fullk",
+   "outputs": "distinguished_k_curves.parquet, distinguished_k_verdict.json",
+   "tests": "C1 cross-backbone AMI invariance, split-half, pre-stated detection rules; \"no K\" legitimate",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s27kt",
+   "type": "step",
+   "section": "WS1/WS2 structure probes",
+   "file": "s27_kstar_terminal.py",
+   "purpose": "Run certified zones acceptance walk to k_max=512",
+   "inputs": "certified zones tree",
+   "outputs": "kstar_terminal.json",
+   "tests": "measured-noise null acceptance rule (same certified instrument)",
+   "marker": "DIMREGION_ZONES_CERTIFIED.marker"
+  },
+  {
+   "id": "s31",
+   "type": "step",
+   "section": "Axes",
+   "file": "s31_dimension_discovery.py",
+   "purpose": "Discover site- and frame-level reference dimensionalities",
+   "inputs": "variety_field_sites/appearance/site means, s02 mmap, manifest",
+   "outputs": "dimension_discovery_curves{sfx}.parquet, dimension_discovery{sfx}.json",
+   "tests": "noise-dim replicates, split-half subspace containment, permutation",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s32",
+   "type": "step",
+   "section": "Axes",
+   "file": "s32_axis_discovery.py",
+   "purpose": "Shared cross-backbone axes with a DISCOVERED count",
+   "inputs": "PCA-whitened per-backbone views, sample_rows_anchor",
+   "outputs": "axes_{v}.npy, discovery_report.json/.md",
+   "tests": "stepwise-DEFLATED spatial-block permutation null, half-vs-full containment, in-sample + held-out pairwise-agreement floors; battery_report.json",
+   "marker": "AXIS_BATTERY_CERTIFIED.marker"
+  },
+  {
+   "id": "s33",
+   "type": "step",
+   "section": "Axes",
+   "file": "s33_b14_frame_adequacy.py",
+   "purpose": "B14: is the global axis frame locally adequate everywhere?",
+   "inputs": "axes_7b_v2.npy, discovery_report.json, sample rows",
+   "outputs": "b14_adequacy.parquet, b14_report.json",
+   "tests": "matched-n split-half adequacy skill vs local and RANDOM frames; chart-transition composition; battery",
+   "marker": "B14_BATTERY_CERTIFIED.marker"
+  },
+  {
+   "id": "s34",
+   "type": "step",
+   "section": "Axes",
+   "file": "s34_local_axes.py",
+   "purpose": "Local cross-backbone axes not described by global axes",
+   "inputs": "s27 zones (dimzones_assignment, zones_fullk), axes_{v}.npy, discovery_report",
+   "outputs": "zones_ranked.parquet, axis_classes.parquet, local_axes_summary.parquet, adequacy_closure.parquet, local_axes_report.json/.md, nuisance_badges.parquet",
+   "tests": "residualize on global-30 then UNCHANGED s32 instrument (deflated null + containment + pairwise floors); split-half",
+   "marker": "LOCAL_AXIS_BATTERY_CERTIFIED.marker"
+  },
+  {
+   "id": "s38",
+   "type": "step",
+   "section": "Axes",
+   "file": "s38_environment_axes.py",
+   "purpose": "Legible environment axes in F3 and FD frames",
+   "inputs": "ViT-L CLS gather (cls_raw_by_7b_row.f16.mmap, global_by_7b_row), alignment, s34 summary",
+   "outputs": "axes_{v}.npy, mu_{v}.npy, score_sd_7b.npy, family_tags.parquet, s34_subsumption.parquet, discovery_report.json/.md, vocabulary.parquet",
+   "tests": "s32 instrument unchanged to floor max_k 128; identity gate components 1\u201330 must reproduce registered axes; bootstrap, holdout",
+   "marker": "ENV_AXES_BATTERY_CERTIFIED.marker; requires PATCH_STREAM_CERTIFIED.marker"
+  },
+  {
+   "id": "s38b",
+   "type": "step",
+   "section": "Axes",
+   "file": "s38b_channel_b.py",
+   "purpose": "ViT-L patch-level term evidence for frame-level axes",
+   "inputs": "fit8_aligned.npy, frames.parquet, text_patch_matrix.npy, vocabulary.parquet",
+   "outputs": "channel_b.parquet, channel_b_full.npz, cell_heat.npz, pole_terms_b.json, channel_b_report.md",
+   "tests": "pole decile contrast, permutation null over regions, spatial blocks; battery_report.json",
+   "marker": "CHANNEL_B_CERTIFIED.marker"
+  },
+  {
+   "id": "s38c",
+   "type": "step",
+   "section": "Axes",
+   "file": "s38c_direction_naming.py",
+   "purpose": "Name axis DIRECTION in shared DINO.txt image\u2013text space",
+   "inputs": "text_full/patch_matrix.npy, vocabulary, axes_/mu_ per view, pole_terms.json, channel_b.parquet",
+   "outputs": "triangulation_{frame}.parquet/.md, term_coordinates.parquet, direction_terms.json, cell_heat_direction.npz, localization_direction.parquet",
+   "tests": "permutation nulls, cross-channel triangulation; battery",
+   "marker": "DIRECTION_NAMING_CERTIFIED.marker"
+  },
+  {
+   "id": "s_axes_extra",
+   "type": "step",
+   "section": "Axes",
+   "file": "s_axes_extra.py",
+   "purpose": "Finer model-specific 7B axes via FastICA beyond shared axes",
+   "inputs": "embeddings_normed.mmap, manifest",
+   "outputs": "axes_extra.npz, axes_extra_meta.json, axes_extra_scores_full.npy",
+   "tests": "permutation checks; no identifiability guarantee (documented)",
+   "marker": "AXIS_ATLAS_DONE.marker (lane)"
+  },
+  {
+   "id": "s_archetypes",
+   "type": "step",
+   "section": "Axes",
+   "file": "s_archetypes.py",
+   "purpose": "Archetypal analysis: K convex-hull pure types on native4096",
+   "inputs": "embeddings_normed.mmap, manifest",
+   "outputs": "archetypes.npz, archetype_mixture_sample.parquet, archetype_mixture_full.npy, archetype_meta.json",
+   "tests": "K=48 stated as convention; permutation/holdout checks",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s_archetypes_ksweep",
+   "type": "step",
+   "section": "Axes",
+   "file": "s_archetypes_ksweep.py",
+   "purpose": "K-sweep: is K=48 discovery or convention?",
+   "inputs": "archetypes.npz fit_index",
+   "outputs": "report.json, varexp_curve.png",
+   "tests": "pre-stated kneedle rule on HELD-OUT varexp(K); verdict: no natural K",
+   "marker": "\u2014"
+  },
+  {
+   "id": "stage_b_patch",
+   "type": "step",
+   "section": "Axes",
+   "file": "stage_b_patch.py",
+   "purpose": "Cross-backbone patch-level grounding of archetype images",
+   "inputs": "archetype_samples.parquet, axis_projectors.npz, backbone weights",
+   "outputs": "per-gid token .npz/.json, region_captions_{m}.json, region_parts_summary.json",
+   "tests": "representation-general check across backbones; permutation controls",
+   "marker": "STAGE_B_DONE.marker"
+  },
+  {
+   "id": "s30sample",
+   "type": "step",
+   "section": "Language",
+   "file": "s30_caption_sample.py",
+   "purpose": "Draw campaign caption sample under frozen criteria",
+   "inputs": "variety_field_sites.parquet, subset_content_gate.parquet",
+   "outputs": "caption_sample.parquet, caption_sample_report.json",
+   "tests": "frozen caption_allocation_criteria.yaml; two-stage seeded stratification (K=193 zones)",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s30extract",
+   "type": "step",
+   "section": "Language",
+   "file": "s30_extract_images.py",
+   "purpose": "Extract campaign JPEGs from corrected tars by proven convention",
+   "inputs": "caption_sample.parquet, corrected tars",
+   "outputs": "images/<image_uid>.jpg, images_manifest.parquet, extract_report.json",
+   "tests": "member-stem resolution rule (never row index); missing members reported",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s30id",
+   "type": "step",
+   "section": "Language",
+   "file": "s30_identity_check.py",
+   "purpose": "Re-embed 200 campaign images, compare cosine vs stored",
+   "inputs": "images_manifest.parquet, embeddings_normed.mmap",
+   "outputs": "identity_check.json",
+   "tests": "pre-stated PASS bar median \u22650.98 AND min \u22650.90; caption lanes refuse without PASS",
+   "marker": "identity_check.json PASS (gate)"
+  },
+  {
+   "id": "s30serve",
+   "type": "step",
+   "section": "Language",
+   "file": "s30_serve_lane.py",
+   "purpose": "Campaign caption lane over a vLLM bf16 server",
+   "inputs": "images, pinned model revisions",
+   "outputs": "<model>.jsonl caption records, .DONE.json, engine_probe_*.json",
+   "tests": "per-request seed reproducibility; \u00d8 elicitation; registered decode configs",
+   "marker": "VLM_V2_DONE / VLM_CHARACTERIZATION_DONE.marker (lanes)"
+  },
+  {
+   "id": "s30refuse",
+   "type": "step",
+   "section": "Language",
+   "file": "s30_refusal_readout.py",
+   "purpose": "Registered per-(zone,model) refusal-gate readout",
+   "inputs": "caption jsonl, frames.parquet",
+   "outputs": "refusal_readout.json + quarantine list",
+   "tests": "1% refusal bar per zone-model cell; degenerate-output semantics",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s30retry",
+   "type": "step",
+   "section": "Language",
+   "file": "s30_refusal_retry.py",
+   "purpose": "One re-roll per refused frame at seed+1,000,000",
+   "inputs": "refusal readout, caption jsonl",
+   "outputs": "appended retry records (never overwrite)",
+   "tests": "amendment_2026_08_15_refusal_reroll; supersession by last record",
+   "marker": "\u2014"
+  },
+  {
+   "id": "legc_corpus_extract",
+   "type": "step",
+   "section": "Language",
+   "file": "legc_corpus_extract.py",
+   "purpose": "One-time corpus term-extraction cache via certified A5 extractor",
+   "inputs": "all campaign caption jsonl",
+   "outputs": "caption_terms_cache.parquet (+ .provenance.json)",
+   "tests": "marker-gated extractor; retry-record supersession honored",
+   "marker": "gated by CAPTION_CONCEPT_BATTERY_CERTIFIED.marker"
+  },
+  {
+   "id": "legc_caption_concept",
+   "type": "step",
+   "section": "Language",
+   "file": "legc_caption_concept.py",
+   "purpose": "A5 extractor + A4 certification battery + A8 Stouffer consensus",
+   "inputs": "per-family caption jsonl",
+   "outputs": "battery_report.json, consensus weights",
+   "tests": "semi-synthetic planted-term battery per family; FW salience; weighted Stouffer",
+   "marker": "writes CAPTION_CONCEPT_BATTERY_CERTIFIED.marker"
+  },
+  {
+   "id": "legc_axis_concepts",
+   "type": "step",
+   "section": "Language",
+   "file": "legc_axis_concepts.py",
+   "purpose": "Per-axis pole CONCEPT lists for the 30 discovered axes",
+   "inputs": "caption_terms_cache, discovery_report.json, axes_7b_v2.npy",
+   "outputs": "axis_concepts.json/.md",
+   "tests": "decile contrast sets, FW salience, lineage-tiered weighted Stouffer, T1/T2 tiers; B14 adequacy contract",
+   "marker": "gated by CAPTION_CONCEPT_BATTERY_CERTIFIED.marker"
+  },
+  {
+   "id": "legc_indicator_probes",
+   "type": "step",
+   "section": "Language",
+   "file": "legc_indicator_probes.py",
+   "purpose": "Linear probes embedding \u2192 31 Rodewald indicators",
+   "inputs": "embeddings_normed.mmap, labes_enriched.parquet, geodata_enriched, muni_key, dedup population npy",
+   "outputs": "probe_results.json, weights_{name}.npz",
+   "tests": "registry-approved targets; permutation controls; supervision-side only",
+   "marker": "\u2014"
+  },
+  {
+   "id": "legc_vocab_probes",
+   "type": "step",
+   "section": "Language",
+   "file": "legc_vocab_probes.py",
+   "purpose": "Vocabulary probes on PATCH embeddings, VLM/CLIP-independent",
+   "inputs": "curated positives/negatives, <stem>.{PATCH_TAG}.pt",
+   "outputs": "legc_term_activations_{TAG}.parquet + meta, probe_quality.csv, probe_report.md, montages",
+   "tests": "held-out probe quality, permutation nulls, synthetic term battery",
+   "marker": "LEGC_PROBE_BATTERY_CERTIFIED.marker; requires META_ALIGNMENT_REPAIRED"
+  },
+  {
+   "id": "dinotxt_bridge",
+   "type": "step",
+   "section": "Language",
+   "file": "dinotxt_bridge.py",
+   "purpose": "CLIP-style text-alignment COMPARATOR for element language",
+   "inputs": "caption_terms_cache, manifest, discovery_report, axes_7b_v2",
+   "outputs": "axis_term_scores.parquet, axis_patch_terms/index, axis_cross_channel.json, certification.json",
+   "tests": "permutation nulls; comparator never source of truth; per-element badge",
+   "marker": "writes/checks DINOTXT_BRIDGE_CERTIFIED.marker"
+  },
+  {
+   "id": "s42",
+   "type": "step",
+   "section": "Language",
+   "file": "s42_dinotxt_atom_pass.py",
+   "purpose": "DINO.txt ATOM PASS on the certified 7B CLS dictionary",
+   "inputs": "sae_native4096_m32768_k64_codes.npz, global_by_7b_row mmap, vocabulary.parquet, text_full_matrix.npy, atom_layer_class",
+   "outputs": "atom_terms.parquet, atom_summary.parquet, pass_stats.npz, agreement_null.json, report.md",
+   "tests": "top-N ON-set contrast, agreement null, permutation; fixed dictionary never refit",
+   "marker": "DINOTXT_ATOM_PASS_CERTIFIED.marker; requires DINOTXT_BRIDGE_CERTIFIED"
+  },
+  {
+   "id": "s43",
+   "type": "step",
+   "section": "Language",
+   "file": "s43_zone_concept_profiles.py",
+   "purpose": "Concepts for the 53 joint zones from photographs' own language",
+   "inputs": "dimzones_assignment, caption_terms_cache, frames.parquet, atom_terms",
+   "outputs": "zone_terms.parquet, zone_clusters.parquet, zone_concepts.md, meta.json",
+   "tests": "certified legc FW z (asserted equal to reference), torus null; characterise-never-gate",
+   "marker": "ZONE_CONCEPTS_CERTIFIED.marker; gated by CAPTION_CONCEPT_BATTERY_CERTIFIED"
+  },
+  {
+   "id": "int_io",
+   "type": "step",
+   "section": "Interrogation & SAEs",
+   "file": "interrogation/io.py",
+   "purpose": "Shared read-only loaders for all interrogation methods",
+   "inputs": "manifest, embeddings mmap, geodata, labes, s04 kNN, s05 graphs",
+   "outputs": "tag matrices under outputs/interrogation/",
+   "tests": "positional-alignment contract; hardened per audit V2-24",
+   "marker": "requires V2_ALIGNMENT_ATTESTED + META_ALIGNMENT_REPAIRED markers"
+  },
+  {
+   "id": "int_cav",
+   "type": "step",
+   "section": "Interrogation & SAEs",
+   "file": "interrogation/cav.py",
+   "purpose": "Supervised concept-direction (CAV) probing with proper nulls",
+   "inputs": "embeddings, archetype_mixture_full.npy, axes_extra.npz, concept labels",
+   "outputs": "concept_cavs.parquet, concept_cav_vectors.npz, meta json",
+   "tests": "spatial TORUS-SHIFT null (not i.i.d.), block structure",
+   "marker": "\u2014"
+  },
+  {
+   "id": "int_leace",
+   "type": "step",
+   "section": "Interrogation & SAEs",
+   "file": "interrogation/leace.py",
+   "purpose": "Closed-form LEACE concept erasure + amenability spectrum",
+   "inputs": "embeddings, reduced_{tag}.mmap",
+   "outputs": "erasure report json, erased mmaps",
+   "tests": "guarantee no linear probe recovers concept; post-erasure probe check",
+   "marker": "\u2014"
+  },
+  {
+   "id": "int_curvature",
+   "type": "step",
+   "section": "Interrogation & SAEs",
+   "file": "interrogation/curvature.py",
+   "purpose": "Forman / Ollivier-Ricci edge curvature on existing graphs",
+   "inputs": "s04 kNN, s05 snn_jaccard graphs",
+   "outputs": "forman_node_field_{tag}_k{k}.npy, curvature_{tag}_k{k}.json",
+   "tests": "permutation comparison; boundary-sharpness field vs s16 edges",
+   "marker": "\u2014"
+  },
+  {
+   "id": "int_hubness",
+   "type": "step",
+   "section": "Interrogation & SAEs",
+   "file": "interrogation/hubness.py",
+   "purpose": "Hubness audit: is the continuum reading an artifact?",
+   "inputs": "s04 kNN arrays",
+   "outputs": "hubness_{tag}_k{k}.json, nk_{tag}_k{k}.npy",
+   "tests": "N_k skewness, hub/antihub counts, Gini (full-data streamed)",
+   "marker": "\u2014"
+  },
+  {
+   "id": "int_sae",
+   "type": "step",
+   "section": "Interrogation & SAEs",
+   "file": "interrogation/sae.py",
+   "purpose": "TopK sparse-autoencoder concept dictionary on frozen embeddings",
+   "inputs": "embeddings_normed.mmap (via io)",
+   "outputs": "{stem}_codes.npz, {stem}_atoms/ckpt.pt, _feature_stats.parquet, _stability.json, sae_crossmodel_match_*.json",
+   "tests": "seed stability, permutation/holdout checks, block-aware selector",
+   "marker": "SAE_BATTERY_CERTIFIED.marker"
+  },
+  {
+   "id": "int_sae_fitpath",
+   "type": "step",
+   "section": "Interrogation & SAEs",
+   "file": "interrogation/sae_fitpath.py",
+   "purpose": "Hardened real-data fit path: train selector + streaming fit",
+   "inputs": "manifest, v2_dedup selector primitives, exclusion parquets",
+   "outputs": "sae_train_selector.npy, selector_report.json, corpuswide_content_gate.parquet",
+   "tests": "dedup-collapsed + exclusion-listed keep mask; holdout/block discipline",
+   "marker": "\u2014"
+  },
+  {
+   "id": "int_sae_match",
+   "type": "step",
+   "section": "Interrogation & SAEs",
+   "file": "interrogation/sae_match.py",
+   "purpose": "Cross-backbone activation-space matcher + synthetic battery",
+   "inputs": "per-variant SAE codes",
+   "outputs": "match json, battery_report.json",
+   "tests": "standardized correlations, mutual-best + top-64 LAP, spatial-block-shuffle null with BH-FDR, seed stability",
+   "marker": "SAE_BATTERY_CERTIFIED.marker"
+  },
+  {
+   "id": "int_ivica",
+   "type": "step",
+   "section": "Interrogation & SAEs",
+   "file": "interrogation/ivica.py",
+   "purpose": "Auxiliary-variable identifiable nonlinear ICA (GCL/TCL)",
+   "inputs": "embeddings + auxiliary variable",
+   "outputs": "{stem}_model.pt, {stem}_summary.json",
+   "tests": "u-permuted contrastive null, held-out evaluation",
+   "marker": "\u2014"
+  },
+  {
+   "id": "int_textbridge",
+   "type": "step",
+   "section": "Interrogation & SAEs",
+   "file": "interrogation/textbridge.py",
+   "purpose": "Frozen-embedding \u2192 CLIP/SigLIP text-space bridge",
+   "inputs": "embeddings, v2 caption cache",
+   "outputs": "{stem}_model.pt, _summary.json, _queries.json",
+   "tests": "held-out query scoring, permutation",
+   "marker": "\u2014"
+  },
+  {
+   "id": "int_topology",
+   "type": "step",
+   "section": "Interrogation & SAEs",
+   "file": "interrogation/topology.py",
+   "purpose": "Higher persistent homology H1/H2 + Mapper on landmarks",
+   "inputs": "embeddings (maxmin landmark subsample)",
+   "outputs": "{stem}_persistence_images.npz, _summary.json, topology_{tag}_mapper.json",
+   "tests": "landmark subsampling declared; complements full-data s07i H0",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s35",
+   "type": "step",
+   "section": "Interrogation & SAEs",
+   "file": "s35_region_axes.py",
+   "purpose": "Region-level interpretive frame over two lattices (4x4, 8x8)",
+   "inputs": "ViT-L aligned patch stream, 7B/AIM/V-JEPA2 sidecars, axes_7b_v2, manifest",
+   "outputs": "fit8_aligned.npy, fit4_*.npy, axes_{nm}.npy, projector_vitl8.npz, fit_scores.npy, derive_report.json, crosscheck_7b_report.json",
+   "tests": "imported s32 dimension rule (never re-implemented), held-out + block nulls, 200k fit sample is the ONLY subsample",
+   "marker": "REGION_AXIS_BATTERY_CERTIFIED / REGION_AXES_DONE / REGION_AXES_DERIVED.marker; requires PATCH_STREAM_CERTIFIED"
+  },
+  {
+   "id": "s36",
+   "type": "step",
+   "section": "Interrogation & SAEs",
+   "file": "s36_region_sae.py",
+   "purpose": "Region-level atom inventory: TopK SAEs over ViT-L 8x8 tokens",
+   "inputs": "fit8_aligned.npy, region memmap via iio.load_rows, manifest",
+   "outputs": "atoms.parquet, fit_codes.npz, per-shard .codes.npz/.norms/.global_index, panel_summary.json, link_report.json",
+   "tests": "certified trainer verbatim (sae_fitpath.fit_streaming); grid dict{16384,32768}\u00d7k{32,64}\u00d7seeds{0,1,2}; seed stability, BH/FDR, holdout",
+   "marker": "REGION_SAE_BATTERY_CERTIFIED.marker, REGION_SAE_DONE.marker"
+  },
+  {
+   "id": "s37",
+   "type": "step",
+   "section": "Interrogation & SAEs",
+   "file": "s37_region_terms.py",
+   "purpose": "Region \u2194 term scoring, channels A and B",
+   "inputs": "caption_terms_cache, fit_codes.npz, fit8_aligned, text_patch_matrix, vocabulary",
+   "outputs": "vocabulary.parquet, atom_terms_channel_a/b.parquet, axis_pole_terms_channel_a/b.parquet, atom_terms_agreement.parquet, term_localization_channel_a.json",
+   "tests": "Fightin'-Words z, permutation nulls, BH/FDR; \u00d8 prompts, terms verbatim; battery_report.json",
+   "marker": "REGION_TERMS_BATTERY_CERTIFIED / REGION_TERMS_DONE.marker; requires REGION_SAE_DONE, REGION_AXES_DONE, PATCH_STREAM_CERTIFIED, DINOTXT_BRIDGE_CERTIFIED"
+  },
+  {
+   "id": "s37b",
+   "type": "step",
+   "section": "Interrogation & SAEs",
+   "file": "s37b_channel_b_validation.py",
+   "purpose": "Channel-B name validation by split-half under shuffled-atom null",
+   "inputs": "fit_codes.npz, atoms.parquet, vocabulary, text_patch_matrix, channel_b_reference.npz",
+   "outputs": "atom_terms_channel_b_validation.parquet, channel_b_term_hub_rate.parquet, validation report/meta",
+   "tests": "split-half reproducibility vs SHUFFLED-ATOM null (voids Amendment-2 bar); hub correction; s37b_battery.json",
+   "marker": "CHANNEL_B_VALIDATION_DONE.marker"
+  },
+  {
+   "id": "s37c_sel",
+   "type": "step",
+   "section": "Interrogation & SAEs",
+   "file": "s37c_region_crop_select.py",
+   "purpose": "Source 3: select target atoms and crop regions for captioning",
+   "inputs": "atoms.parquet, fit_codes.npz",
+   "outputs": "atoms_selected.parquet, sample.parquet, images_manifest.parquet, crop_check.json, select_report.json",
+   "tests": "reproducible-core atom filter (consensus_mutual_best / seed_stable), SEQ_CAP, identity check",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s37c_terms",
+   "type": "step",
+   "section": "Interrogation & SAEs",
+   "file": "s37c_region_crop_terms.py",
+   "purpose": "Source 3 statistic: element names from region-crop captions",
+   "inputs": "crop caption store, caption_terms_cache, vocabulary, channel-B validation",
+   "outputs": "atom_terms_region_crops.parquet, region_crop_terms_report.md, meta",
+   "tests": "ON vs CONTROL (uniform random regions), FW log-odds z, split-half, block nulls, s37c_battery.json",
+   "marker": "REGION_CROP_TERMS_DONE.marker; requires TARGETED_CAPTIONS_DONE"
+  },
+  {
+   "id": "s39",
+   "type": "step",
+   "section": "Regional atoms & regions",
+   "file": "s39_regional_atoms.py",
+   "purpose": "Regional features on sparse atoms over place cells",
+   "inputs": "SAE codes (selector rows), manifest, zones, caption store",
+   "outputs": "cells/frame_units/cell_units.parquet, fields/field_mean_raw",
+   "tests": "resid",
+   "marker": "incidence.npy, atoms/elements/membership/atom_layer_class/motifs/terms.parquet"
+  },
+  {
+   "id": "s39fd",
+   "type": "step",
+   "section": "Regional atoms & regions",
+   "file": "s39_fd_lineages.py",
+   "purpose": "s39 instrument re-run with FD persistent lineages as class layer",
+   "inputs": "regional_atoms/ tables, cells_persistent.parquet (s49)",
+   "outputs": "regional_atoms_fd/ (cells, elements, units, membership, terms)",
+   "tests": "own BH family per unit set; unchanged code + intact battery marker",
+   "marker": "REGIONAL_ATOMS_BATTERY_CERTIFIED + TARGETED_CAPTIONS_DONE.marker"
+  },
+  {
+   "id": "s39b",
+   "type": "step",
+   "section": "Regional atoms & regions",
+   "file": "s39b_region_codes_pool.py",
+   "purpose": "Frame-level pooling of corpus-wide ViT-L region-SAE codes",
+   "inputs": "s36 per-shard compact CSR codes",
+   "outputs": "fields/codes_frame_max{K}.npz + meta",
+   "tests": "top-K per frame truncation documented (motivates s39c)",
+   "marker": "requires REGION_SAE_DONE.marker"
+  },
+  {
+   "id": "s39c",
+   "type": "step",
+   "section": "Regional atoms & regions",
+   "file": "s39c_region_fields_stream.py",
+   "purpose": "Untruncated cell fields by streaming region-SAE shard codes",
+   "inputs": "s36 shard codes, frame_units, cells, atoms",
+   "outputs": "field_mean_raw/incidence/resid.npy, capture_beta.npy, r2_within.npy, fields_meta.json",
+   "tests": "replaces s39 `fields` for ViT-L arm; within-cell capture residualization",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s39d",
+   "type": "step",
+   "section": "Regional atoms & regions",
+   "file": "s39d_regional_atom_montages.py",
+   "purpose": "Exemplar montages for zone-specific atoms (visual reading)",
+   "inputs": "atom_layer_class, membership, frame_units, codes_selector.npz",
+   "outputs": "tiles.parquet, montages/index.md, montages_meta.json",
+   "tests": "in-zone vs outside-zone exemplars; no names assigned",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s39e",
+   "type": "step",
+   "section": "Regional atoms & regions",
+   "file": "s39e_regional_atom_annex.py",
+   "purpose": "Annotation annex per (atom, zone) with all measured evidence",
+   "inputs": "atom_layer_class, membership, capture check, ea05 terms, s42 atom_terms, s41 partner table",
+   "outputs": "zone_specific_atoms_annotated.parquet, regional_atoms_annex.md, index.md",
+   "tests": "registered statistics + capture badge + DINO.txt top-5 by z (rank, not sig flag)",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s39f",
+   "type": "step",
+   "section": "Regional atoms & regions",
+   "file": "s39f_multiscale_reading.py",
+   "purpose": "Gaussian multi-scale reading of regional atoms (\u03c3=1,2,5 km)",
+   "inputs": "fields/field_mean_resid.npy, cells.parquet, elements.parquet",
+   "outputs": "atom_scale_profile.parquet, atom_scale_summary.parquet, multiscale_meta.json",
+   "tests": "Nadaraya-Watson smoothing, occupancy mask, permutation null, BH/FDR",
+   "marker": "MULTISCALE_BATTERY_CERTIFIED.marker"
+  },
+  {
+   "id": "s39g",
+   "type": "step",
+   "section": "Regional atoms & regions",
+   "file": "s39g_consensus_reading.py",
+   "purpose": "Regional test read on the consensus atom sets",
+   "inputs": "atoms.parquet badges, membership, elements",
+   "outputs": "membership_{name}.parquet, atom_layer_class_{name}.parquet, consensus_comparison.parquet/.md",
+   "tests": "seed_stable / consensus_mutual_best / consensus_transitive sets; permutation, BH/FDR",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s39h",
+   "type": "step",
+   "section": "Regional atoms & regions",
+   "file": "s39h_vitl_naming.py",
+   "purpose": "Naming join attaching measured terms to ViT-L arm members",
+   "inputs": "membership, elements, channel-A terms/language, channel-B atom_terms",
+   "outputs": "membership_named.parquet, naming_report.md, registration.json",
+   "tests": "two enforced patch-lane rules (validated channel-B only); seed badges carried",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s40cap",
+   "type": "step",
+   "section": "Regional atoms & regions",
+   "file": "s40_fd_capture_check.py",
+   "purpose": "Capture-sequence badge for FD-lineage-specific atoms",
+   "inputs": "atom_layer_class, frame_units, codes_selector.npz",
+   "outputs": "regional_atoms_fd/zone_specific_capture_check.parquet",
+   "tests": "top capture day\u00d7camera share >0.5 or <5 days \u21d2 sequence_concentrated",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s40sel",
+   "type": "step",
+   "section": "Regional atoms & regions",
+   "file": "s40_targeted_caption_select.py",
+   "purpose": "Draw targeted caption pass over zone-specific atoms' firing frames",
+   "inputs": "atom_layer_class, membership, variety_field_sites, subset_content_gate, capture check",
+   "outputs": "sample.parquet, select_report.json",
+   "tests": "prereg v2/targeted_caption_pass_prereg.md; seq caps; content gate",
+   "marker": "TARGETED_CAPTIONS_DONE.marker (lane output)"
+  },
+  {
+   "id": "s41",
+   "type": "step",
+   "section": "Regional atoms & regions",
+   "file": "s41_zone_partner_vitl.py",
+   "purpose": "Record partner backbone zone trees against the 7B zones",
+   "inputs": "zones_fullk.parquet, dimzones_assignment (per variant)",
+   "outputs": "zone_partner_vs_7b.parquet/.json",
+   "tests": "zone-stability badge extension to fourth partner; all cuts K=2..48",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s44",
+   "type": "step",
+   "section": "Regional atoms & regions",
+   "file": "s44_content_regions.py",
+   "purpose": "Content regionalization: valid regions from shared content axes",
+   "inputs": "axes_{v}.npy, mu_{v}.npy, score_sd, frame_units, frame draw",
+   "outputs": "fields.npz, cell_layers.parquet, frame_draw.parquet, regions.parquet, ladder.parquet, cells.parquet, null_bc.npz, report.md",
+   "tests": "smooth-field null (variogram-matched), split-half + cross-backbone ARI, capture residualization, battery.json",
+   "marker": "CONTENT_REGIONS_CERTIFIED.marker"
+  },
+  {
+   "id": "s44maps",
+   "type": "step",
+   "section": "Regional atoms & regions",
+   "file": "s44_maps.py",
+   "purpose": "Region maps (PNG) for the content-regions lane",
+   "inputs": "s44 cells/regions, s45 types/boundaries, s46 probe regions",
+   "outputs": "{frame}_types_k{K}.png, probe_regions_k{K}.png, *_boundary_strength.png, *_enclosed.png",
+   "tests": "valid filled / failing hatched rendering convention",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s45",
+   "type": "step",
+   "section": "Regional atoms & regions",
+   "file": "s45_geo_structure.py",
+   "purpose": "Other routes to geographic structure on the s44 cell field",
+   "inputs": "fields.npz, cell_layers, cells, elements, field_mean_*.npy",
+   "outputs": "edges.parquet, enclosed.parquet, layers.parquet, pairs.parquet, permanova.parquet, report.md",
+   "tests": "WOMBLING vs variogram-matched smooth-field null with BH q\u22640.01, known-boundary tests, PERMANOVA, split-half, battery.json",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s46",
+   "type": "step",
+   "section": "Regional atoms & regions",
+   "file": "s46_location_probe.py",
+   "purpose": "Discriminability regions: location probe from frame embedding",
+   "inputs": "frame_draw.parquet, cell_layers.parquet",
+   "outputs": "probe_regions, identifiability.parquet, blocks.parquet, confusions.npz, report.md",
+   "tests": "held out by WHOLE 1-km cells (20%) + no shared capture sequence; capture residualized before probe; permutation",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s47",
+   "type": "step",
+   "section": "Regional atoms & regions",
+   "file": "s47_region_profiles.py",
+   "purpose": "One profile per surviving content region (K=12 and K=48)",
+   "inputs": "s44 cells/regions/fields, cell_layers, blocks, elements, atom_terms, capture check, variety_field_sites",
+   "outputs": "per-region {stem}.md, index.parquet, lineages.parquet, README.md",
+   "tests": "torus-shift null for atom enrichment, block structure, cross-frame Jaccard standing",
+   "marker": "requires TARGETED_CAPTIONS_DONE.marker"
+  },
+  {
+   "id": "s48",
+   "type": "step",
+   "section": "Regional atoms & regions",
+   "file": "s48_k_selection.py",
+   "purpose": "Choose the rung across the s44 K ladder",
+   "inputs": "cells, regions, ladder, fields.npz, dimzones_assignment, distinguished_k_curves",
+   "outputs": "zones_criteria.parquet, ladder_criteria.parquet, report.md",
+   "tests": "four criteria: null-bounded, split-half+cross-backbone stability, cross-frame ARI, gap vs smooth-field null",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s49",
+   "type": "step",
+   "section": "Regional atoms & regions",
+   "file": "s49_persistence_stl.py",
+   "purpose": "Persistence-admitted regions + STL prediction from cell fields",
+   "inputs": "s44 cells/regions/cell_layers, stl_point_validation, frame_draw, elements",
+   "outputs": "regions_admitted.parquet, lineages.parquet, cells_persistent.parquet, per_type_recall.parquet, ami_stl.parquet, stl_boundary_pairs.parquet, summary.json, PNGs",
+   "tests": "neighbouring-rung Jaccard \u22650.5 admission; 5-km block held-out multinomial + GBM vs majority/coords baselines",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s50",
+   "type": "step",
+   "section": "Regional atoms & regions",
+   "file": "s50_lineage_caption_select.py",
+   "purpose": "Caption power floor for FD persistent lineages",
+   "inputs": "frame_units, frames.parquet, selector frames, caption stores",
+   "outputs": "sample.parquet, select_report.json",
+   "tests": "N_FLOOR captioned frames per lineage; one frame per exact scene; SEQ_CAP per capture day\u00d7camera",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s51",
+   "type": "step",
+   "section": "Regional atoms & regions",
+   "file": "s51_stl_probe.py",
+   "purpose": "STL-supervised probe from capture-residualised 7B embedding",
+   "inputs": "frame_draw, cell_layers, stl_point_validation",
+   "outputs": "predictions.parquet, per_type recall/precision, confusion_7b_linear.npy, block_recall.parquet, linear_directions_7b.npy, probe.json, report.md",
+   "tests": "held out by 5-km block AND capture drive, five folds; linear (reported) + MLP ceiling; majority and coords-kNN baselines",
+   "marker": "\u2014"
+  },
+  {
+   "id": "s52",
+   "type": "step",
+   "section": "Regional atoms & regions",
+   "file": "s52_stl_discovery.py",
+   "purpose": "Novel-class discovery around the STL probe",
+   "inputs": "s51 predictions/probe/directions, cells_persistent, regions_admitted, elements, atom_terms",
+   "outputs": "subtypes.parquet, merges.parquet, variants.parquet, novel_failure_regions.parquet, cells_failures.parquet, report.md",
+   "tests": "code-path battery (A planted subtype, B smooth field \u226410%, C planted failure blob); held-out confusion \u22650.25; binomial + BH q\u22640.05; torus null",
+   "marker": "STL_DISCOVERY_CERTIFIED.marker"
+  },
+  {
+   "id": "ea00",
+   "type": "step",
+   "section": "Element atlas",
+   "file": "element_atlas/ea00_registry.py",
+   "purpose": "Resolve the registration against disk; vintages, counts, sha",
+   "inputs": "SAE codes/atoms/feature_stats, alignment, variety_field_sites, leiden labels, cross_paradigm_support, caption cache, LABES",
+   "outputs": "<atlas>/registration.json",
+   "tests": "never fabricates a layer; idempotent",
+   "marker": "gated by ELEMENT_ATLAS_BATTERY_CERTIFIED.marker (ea_common.require_battery)"
+  },
+  {
+   "id": "ea01",
+   "type": "step",
+   "section": "Element atlas",
+   "file": "element_atlas/ea01_elements.py",
+   "purpose": "Element table of the anchor backbone, one row per atom",
+   "inputs": "{stem}_feature_stats.parquet, sae_crossmodel_match_*.json/_atoms_a/_evidence.npz",
+   "outputs": "elements.parquet",
+   "tests": "tier rule (T1 needs 7B\u2194V-JEPA2; AIM never upgrades), pooled p/q per landed pair, `powered` flag, seed badges",
+   "marker": "ELEMENT_ATLAS_BATTERY_CERTIFIED.marker"
+  },
+  {
+   "id": "ea02",
+   "type": "step",
+   "section": "Element atlas",
+   "file": "element_atlas/ea02_fields.py",
+   "purpose": "1-km cell fields per element, capture-residualized",
+   "inputs": "{stem}_codes.npz, frame_units.parquet, frames, caption codes",
+   "outputs": "field_mean_raw/incidence/resid.npy, cells.parquet, capture_beta.npy, r2_within.npy, fields_meta.json, composition_*.npy",
+   "tests": "within-cell fixed-effects OLS residualization (Plate-I idiom)",
+   "marker": "ELEMENT_ATLAS_BATTERY_CERTIFIED.marker"
+  },
+  {
+   "id": "ea03",
+   "type": "step",
+   "section": "Element atlas",
+   "file": "element_atlas/ea03_units.py",
+   "purpose": "Unit tables: signature-frame + external-layer classes per frame",
+   "inputs": "stl_point_validation, muni_key, geodata_enriched, certified joint zones",
+   "outputs": "frame_units.parquet, cells.parquet, cell_units.parquet, units_meta.json, selector_rows.npy",
+   "tests": "absent registered layers REPORTED absent, never imputed; runs BEFORE ea02",
+   "marker": "ELEMENT_ATLAS_BATTERY_CERTIFIED.marker"
+  },
+  {
+   "id": "ea04",
+   "type": "step",
+   "section": "Element atlas",
+   "file": "element_atlas/ea04_membership.py",
+   "purpose": "Element \u2192 unit membership: the ONE geographic BH family",
+   "inputs": "elements, cells, cell_units, units_meta, field_mean_resid/raw/incidence, composition_*.npy",
+   "outputs": "membership.parquet, composition.parquet, membership_meta.json",
+   "tests": "2-D TORUS-SHIFT null (pooled standardised permutation, two-sided), BH over powered elements \u00d7 powered classes; composition is descriptive-only",
+   "marker": "ELEMENT_ATLAS_BATTERY_CERTIFIED.marker; registration-gated"
+  },
+  {
+   "id": "ea05",
+   "type": "step",
+   "section": "Element atlas",
+   "file": "element_atlas/ea05_language.py",
+   "purpose": "Element \u2192 measured caption terms, contrastive salience",
+   "inputs": "caption_codes.npz, caption_uids.npy, caption_terms_cache, frames, elements",
+   "outputs": "language.parquet, terms.parquet, language_meta.json",
+   "tests": "Fightin'-Words z per model, consensus = min z, 3\u00d7 strata-matched (zone_k39 \u00d7 source) non-firing controls, 200-redraw null, BH family",
+   "marker": "ELEMENT_ATLAS_BATTERY_CERTIFIED.marker"
+  },
+  {
+   "id": "ea06",
+   "type": "step",
+   "section": "Element atlas",
+   "file": "element_atlas/ea06_synthesis.py",
+   "purpose": "Synthesis: one row per element, sheets, plates, report",
+   "inputs": "elements, membership, language, terms, composition, cells, field_mean_resid",
+   "outputs": "element_atlas.parquet, layer_contrast.parquet, unnamed_structure.parquet, per-element .md + .png, atlas_report.json/.md",
+   "tests": "NO tests here \u2014 every verdict fixed upstream in ONE family each",
+   "marker": "ELEMENT_ATLAS_BATTERY_CERTIFIED.marker"
+  },
+  {
+   "id": "ea_battery",
+   "type": "step",
+   "section": "Element atlas",
+   "file": "element_atlas/ea_battery.py",
+   "purpose": "Known-answer battery on planted corpus through real step code",
+   "inputs": "planted synthetic corpus (outputs_synthetic/element_atlas_battery/)",
+   "outputs": "battery_report.json",
+   "tests": "arms: FDR calibration (null elements \u22642% member pairs, p\u2248uniform), planted recovery, torus-null behaviour, seed stability \u2014 ALL must PASS",
+   "marker": "writes ELEMENT_ATLAS_BATTERY_CERTIFIED.marker (sha-pinned)"
+  },
+  {
+   "id": "ea_common",
+   "type": "step",
+   "section": "Element atlas",
+   "file": "element_atlas/ea_common.py",
+   "purpose": "Shared path-free primitives (cell_fields, torus null, BH)",
+   "inputs": "element_atlas_registration.yaml",
+   "outputs": "\u2014",
+   "tests": "same code drives battery and real data; require_battery() enforces marker",
+   "marker": "checks ELEMENT_ATLAS_BATTERY_CERTIFIED.marker"
+  },
+  {
+   "id": "ea_run",
+   "type": "step",
+   "section": "Element atlas",
+   "file": "element_atlas/run_atlas.py",
+   "purpose": "Driver ea00\u2192ea01\u2192ea03\u2192ea02\u2192ea04\u2192ea05\u2192ea06",
+   "inputs": "registration.yaml, all ea artifacts",
+   "outputs": "full atlas tree",
+   "tests": "checkpoint-driven, registration-gated (refuses on status: DRAFT without --allow-draft), refuses without battery PASS",
+   "marker": "requires ELEMENT_ATLAS_BATTERY_CERTIFIED.marker"
+  },
+  {
+   "id": "v2gates_init",
+   "type": "step",
+   "section": "Gates & dedup",
+   "file": "v2_gates/__init__.py",
+   "purpose": "Shared constants for the G1\u2013G5 gate scorer package",
+   "inputs": "\u2014",
+   "outputs": "\u2014",
+   "tests": "package contract: holdout / transfer / score / decision split",
+   "marker": "\u2014"
+  },
+  {
+   "id": "v2g_holdout",
+   "type": "step",
+   "section": "Gates & dedup",
+   "file": "v2_gates/holdout.py",
+   "purpose": "Dev/holdout/buffer masks from the committed confirmatory holdout",
+   "inputs": "confirmatory_holdout_r6.json (committed 2026-07-15, seed 0)",
+   "outputs": "boolean masks",
+   "tests": "reproduces membership rule exactly (H3 r6 holdout, r7 buffer); h3 uint64-vs-str safe",
+   "marker": "PREREGISTRATION.md \u00a75 artifact"
+  },
+  {
+   "id": "v2g_transfer",
+   "type": "step",
+   "section": "Gates & dedup",
+   "file": "v2_gates/transfer_axes.py",
+   "purpose": "G2 transfer route: per-axis ridge scorers refit on v1",
+   "inputs": "axis_scores.parquet, axes_extra_scores_full.npy, v1 embeddings mmap",
+   "outputs": "transfer_axis_scorers.npz/.json, transfer_axis_scores_{fam}.npy + meta",
+   "tests": "HARD GATE: per-axis corr \u2265 0.999 reproducing registered v1 scores (raises on failure)",
+   "marker": "\u2014"
+  },
+  {
+   "id": "v2g_score",
+   "type": "step",
+   "section": "Gates & dedup",
+   "file": "v2_gates/score_gates.py",
+   "purpose": "Score registered provider-locking gates G1\u2013G5 on v2",
+   "inputs": "v2 manifest, leiden labels, axis scores, archetype mixtures, transfer scores, holdout masks",
+   "outputs": "gates_report_{milestone}_{holdout}.json + .md, o2_source_purity_table.csv, o2b_spatial_null.json, v1_recomputed_m1_footprint.csv",
+   "tests": "v1 baselines RECOMPUTED at M1 footprint (like-for-like), spatial null (o2b), every sub-clause published (multiplicity rule), holdout-aware",
+   "marker": "\u2014"
+  },
+  {
+   "id": "v2g_decision",
+   "type": "step",
+   "section": "Gates & dedup",
+   "file": "v2_gates/decision_table.py",
+   "purpose": "Registered D15 decision layer over the gate outcomes",
+   "inputs": "gates_report.json",
+   "outputs": "decision_table.json/.md, WSF_HALT.json",
+   "tests": "HALT machine-enforced: any of G1/G4/G5 fail or unscorable \u21d2 WSF_HALT + exit 3",
+   "marker": "WSF_HALT.json"
+  },
+  {
+   "id": "dedup_init",
+   "type": "step",
+   "section": "Gates & dedup",
+   "file": "v2_dedup/__init__.py",
+   "purpose": "v2 scene-dedup machinery, three standalone CLI stages",
+   "inputs": "\u2014",
+   "outputs": "\u2014",
+   "tests": "WSF_READINESS B8/M3; gate G6 / D5",
+   "marker": "\u2014"
+  },
+  {
+   "id": "dedup_phash",
+   "type": "step",
+   "section": "Gates & dedup",
+   "file": "v2_dedup/phash.py",
+   "purpose": "Streaming 64-bit perceptual-hash pass over v2 crop tars",
+   "inputs": "v2 crop tars (~13.8M jpgs)",
+   "outputs": "phash_sidecar.parquet (+ per-tar .meta.json checkpoints)",
+   "tests": "PINNED recipe (a sidecar is only comparable to itself); resumable",
+   "marker": "\u2014"
+  },
+  {
+   "id": "dedup_selector",
+   "type": "step",
+   "section": "Gates & dedup",
+   "file": "v2_dedup/selector.py",
+   "purpose": "Deterministic scene-level dedup + G6 population rowsets",
+   "inputs": "v2 manifest, phash_sidecar.parquet, content_gate.parquet, exclusion parquets",
+   "outputs": "population_{name}_{partition}_{full,deduped}.npy, selector_report.json, wins/gate_*/excl_bad.parquet",
+   "tests": "deterministic order-independent recipe (10 m cell + phash, keep lowest image_uid); NEVER edits the manifest; holdout-aware",
+   "marker": "requires V2_ALIGNMENT_ATTESTED.marker"
+  },
+  {
+   "id": "dedup_export",
+   "type": "step",
+   "section": "Gates & dedup",
+   "file": "v2_dedup/export_subsets.py",
+   "purpose": "Materialize a rowset as an isolated s02-contract dataset",
+   "inputs": "selector population .npy (or --indices), manifest, embeddings mmap",
+   "outputs": "subset dir with embeddings_normed.mmap/_shape.json, subset_global_index.npy, subset_meta.json",
+   "tests": "battery-certified SYNTH_OUT injection route so REAL steps run unmodified",
+   "marker": "requires V2_ALIGNMENT_ATTESTED.marker"
+  },
+  {
+   "id": "sp_fetch_pilot",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/pilot/fetch_pilot_data.py",
+   "purpose": "Stage-0 pilot: download inputs around one km tile",
+   "inputs": "swissSURFACE3D, swissALTI3D, swissSURFACE3D Raster 0.5 m",
+   "outputs": "pilot/data/<tile>",
+   "tests": "\u2014",
+   "marker": "\u2014"
+  },
+  {
+   "id": "sp_build_viewpoints",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/pilot/build_viewpoints.py",
+   "purpose": "Scene (viewpoint) + frame tables for a tile from the frozen manifest",
+   "inputs": "build_corrected_manifest",
+   "outputs": "pilot/out/scenes_<tile>.parquet",
+   "tests": "\u2014",
+   "marker": "\u2014"
+  },
+  {
+   "id": "sp_prep_rasters",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/pilot/prep_rasters.py",
+   "purpose": "LV95 raster ladder mosaics for the pilot sites",
+   "inputs": "sp_fetch_pilot, swissSURFACE3D Raster 0.5 m, swissALTI3D",
+   "outputs": "pilot/out/rasters_<tile>",
+   "tests": "\u2014",
+   "marker": "\u2014"
+  },
+  {
+   "id": "sp_render_pano",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/pilot/render_pano.py",
+   "purpose": "Stage-0 distribution panorama record per scene",
+   "inputs": "sp_prep_rasters, sp_build_viewpoints",
+   "outputs": "pano record chunks",
+   "tests": "\u2014",
+   "marker": "\u2014"
+  },
+  {
+   "id": "sp_verify_meaning",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/pilot/verify_meaning.py",
+   "purpose": "Is the geometry record spatially meaningful or noise",
+   "inputs": "sp_render_pano",
+   "outputs": "verdict",
+   "tests": "shuffle null vs distance",
+   "marker": "\u2014"
+  },
+  {
+   "id": "sp_verify_resolution",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/pilot/verify_resolution.py",
+   "purpose": "Does the near field use resolution finer than 0.5 m",
+   "inputs": "sp_render_pano",
+   "outputs": "verdict",
+   "tests": "resolution ablation",
+   "marker": "\u2014"
+  },
+  {
+   "id": "sp_assemble_study",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/pilot/assemble_study.py",
+   "purpose": "Compact study record + STUDY_NOTES + figures",
+   "inputs": "sp_render_pano, sp_verify_meaning, sp_verify_resolution",
+   "outputs": "STUDY_NOTES.md",
+   "tests": "\u2014",
+   "marker": "\u2014"
+  },
+  {
+   "id": "sp_fetch_dsm2_national",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/pilot/fetch_dsm2_national.py",
+   "purpose": "The one national 2 m DSM (assembled from Euler blocks)",
+   "inputs": "eu_build_dsm2, swissSURFACE3D Raster 0.5 m",
+   "outputs": "dsm2_national (mean + max bands)",
+   "tests": "round trip vs the pilot mosaic (",
+   "marker": "diff"
+  },
+  {
+   "id": "sp_fetch_glo30",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/pilot/fetch_glo30_national.py",
+   "purpose": "Copernicus GLO-30 for CH + 410 km buffer",
+   "inputs": "Copernicus GLO-30",
+   "outputs": "glo30_national",
+   "tests": "\u2014",
+   "marker": "\u2014"
+  },
+  {
+   "id": "sp_scene_cloud",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/scene_cloud.py",
+   "purpose": "Point supply for any radius + the voxel budget (returns \u2264 400 m, DSM2 \u2264 30 m voxel, GLO-30 beyond)",
+   "inputs": "sp_fetch_dsm2_national, sp_fetch_glo30, swissSURFACE3D, cantonal LiDAR",
+   "outputs": "cloud per window",
+   "tests": "budget cap; source hand-over by radius",
+   "marker": "\u2014"
+  },
+  {
+   "id": "sp_encode_scenes",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/encode_scenes.py",
+   "purpose": "Frozen 3-D encoder \u2192 one embedding per scene (Utonia / Sonata / Concerto)",
+   "inputs": "sp_scene_cloud, utonia, sonata, concerto",
+   "outputs": "embed/<encoder>_c<cycle>_r<R>.npz",
+   "tests": "stage-0 spike arms",
+   "marker": "\u2014"
+  },
+  {
+   "id": "sp_spike_analysis",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/spike_analysis.py",
+   "purpose": "Stage-0 measurands: structure, coherence, image relation, cross-encoder/cycle agreement, cost",
+   "inputs": "sp_encode_scenes, extract_7b",
+   "outputs": "SPIKE_NOTES.md",
+   "tests": "shuffle nulls; kNN@10 / CKA; partial Spearman given geography",
+   "marker": "\u2014"
+  },
+  {
+   "id": "sp_encode_ladder",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/encode_ladder.py",
+   "purpose": "Radius ladder per scene per level; national far-level node grid",
+   "inputs": "sp_scene_cloud, utonia",
+   "outputs": "embed/*_L<k>_*.npz",
+   "tests": "\u2014",
+   "marker": "\u2014"
+  },
+  {
+   "id": "sp_ladder_analysis",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/ladder_analysis.py",
+   "purpose": "Per-level instruments for the radius ladder",
+   "inputs": "sp_encode_ladder",
+   "outputs": "LADDER_NOTES",
+   "tests": "\u2014",
+   "marker": "\u2014"
+  },
+  {
+   "id": "sp_extent_analysis",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/extent_analysis.py",
+   "purpose": "Maximum-extent test on seven sites",
+   "inputs": "sp_encode_ladder",
+   "outputs": "EXTENT_NOTES_utonia_c2024.md",
+   "tests": "between/within, \u03c1(site dist, geo dist)",
+   "marker": "\u2014"
+  },
+  {
+   "id": "sp_national_ladder_analysis",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/national_ladder_analysis.py",
+   "purpose": "Far levels on the CH-wide node grid: decay curve, kNN geography, level CKA",
+   "inputs": "sp_encode_ladder",
+   "outputs": "notes",
+   "tests": "\u2014",
+   "marker": "\u2014"
+  },
+  {
+   "id": "sp_pool_grid",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/pool_grid.py",
+   "purpose": "Fast pooling of per-voxel features from a 2 m grid accumulator",
+   "inputs": "sp_encode_scenes",
+   "outputs": "pooled reads",
+   "tests": "selftest vs exact voxel pools",
+   "marker": "\u2014"
+  },
+  {
+   "id": "sp_encode_windows",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/encode_windows.py",
+   "purpose": "The spatial FIELD: windows encoded once, scene reads at 25/50/100 m",
+   "inputs": "sp_scene_cloud, sp_pool_grid, utonia, sp_build_viewpoints",
+   "outputs": "field/<encoder>_<tile>_W<k>.npz",
+   "tests": "\u2014",
+   "marker": "\u2014"
+  },
+  {
+   "id": "sp_field_analysis",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/field_analysis.py",
+   "purpose": "Measurements on the field: window-vs-disc, coherence, image relation, class pools",
+   "inputs": "sp_encode_windows, extract_7b",
+   "outputs": "FIELD_NOTES_*.md",
+   "tests": "shuffle null; partial Spearman",
+   "marker": "\u2014"
+  },
+  {
+   "id": "sp_measure_grid_sharing",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/measure_grid_sharing.py",
+   "purpose": "Loss of assigning each scene its grid-node embedding (adopted lever)",
+   "inputs": "sp_encode_windows",
+   "outputs": "GRID_SHARING_NOTES.md",
+   "tests": "\u2014",
+   "marker": "\u2014"
+  },
+  {
+   "id": "sp_record_build",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/record_build.py",
+   "purpose": "Stage-1 record: plan, cost, cell order, format, writer",
+   "inputs": "sp_encode_windows, build_corrected_manifest",
+   "outputs": "cost_plan.csv, cell_order.parquet",
+   "tests": "dry run",
+   "marker": "\u2014"
+  },
+  {
+   "id": "sp_record_battery",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/record_battery.py",
+   "purpose": "Stage-1 record FORMAT certification",
+   "inputs": "sp_record_build",
+   "outputs": "battery report",
+   "tests": "format arms",
+   "marker": "SPATIAL_RECORD_BATTERY_CERTIFIED.marker"
+  },
+  {
+   "id": "sp_record_stream",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/record_stream.py",
+   "purpose": "Streaming builder of the per-viewpoint record (W4 pass 0: 3.71 M viewpoints)",
+   "inputs": "sp_record_build, sp_scene_cloud, sp_pool_grid, sp_fetch_dsm2_national, utonia",
+   "outputs": "records/level_W4/cell_*.parquet",
+   "tests": "identity arm vs encode_windows (structure exact, features within the run-to-run band); per-window seed",
+   "marker": "RECORD_STREAM_IDENTITY_CERTIFIED.marker"
+  },
+  {
+   "id": "sp_lever_summary",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/lever_summary.py",
+   "purpose": "Seven-site lever re-test collation (voxel at cloud spacing, stride R/2)",
+   "inputs": "sp_field_analysis",
+   "outputs": "LEVER_TEST_NOTES.md",
+   "tests": "\u0394 coherence \u03c1, \u0394 image partial \u03c1 vs the cu128 baseline",
+   "marker": "\u2014"
+  },
+  {
+   "id": "eu_regions",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/euler/regions.py",
+   "purpose": "Region grid for the Euler jobs and the local streaming pass",
+   "inputs": "build_corrected_manifest",
+   "outputs": "tiles.parquet",
+   "tests": "\u2014",
+   "marker": "\u2014"
+  },
+  {
+   "id": "eu_sidecars",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/euler/sidecars.py",
+   "purpose": "Per-tile provenance / density sidecars",
+   "inputs": "eu_regions, swissSURFACE3D",
+   "outputs": "sidecars",
+   "tests": "\u2014",
+   "marker": "\u2014"
+  },
+  {
+   "id": "eu_fill_in_ch",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/euler/_fill_in_ch.py",
+   "purpose": "Mark tiles inside Switzerland via the swissALTI3D STAC",
+   "inputs": "eu_regions",
+   "outputs": "in_ch flag",
+   "tests": "\u2014",
+   "marker": "\u2014"
+  },
+  {
+   "id": "eu_fetch_ne",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/euler/fetch_ne.py",
+   "purpose": "Neuch\u00e2tel SITN LiDAR 2022 (120\u2013135 pts/m\u00b2) fetch on Euler",
+   "inputs": "cantonal LiDAR",
+   "outputs": "NE cloud on scratch",
+   "tests": "\u2014",
+   "marker": "\u2014"
+  },
+  {
+   "id": "eu_fetch_ag",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/euler/fetch_ag.py",
+   "purpose": "Aargau AGIS LiDAR 2024 (85 pts/m\u00b2) fetch on Euler",
+   "inputs": "cantonal LiDAR",
+   "outputs": "AG cloud (partial)",
+   "tests": "\u2014",
+   "marker": "\u2014"
+  },
+  {
+   "id": "eu_build_dsm2",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/euler/build_dsm2_region.py",
+   "purpose": "National 2 m DSM block builder (597 regions)",
+   "inputs": "swissSURFACE3D Raster 0.5 m, eu_regions",
+   "outputs": "dsm2 blocks",
+   "tests": "Montreux round trip",
+   "marker": "\u2014"
+  },
+  {
+   "id": "eu_identity_check",
+   "type": "step",
+   "section": "Spatial leg",
+   "file": "v2/spatial/euler/identity_check.py",
+   "purpose": "Two-tile identity: Euler inputs reproduce the local pilot",
+   "inputs": "eu_sidecars, sp_encode_scenes",
+   "outputs": "verdict",
+   "tests": "identity arm",
+   "marker": "\u2014"
+  },
+  {
+   "id": "pt_build_partition",
+   "type": "step",
+   "section": "Partition & atlas",
+   "file": "v2/partition/build_partition.py",
+   "purpose": "The adaptive equal-count place partition (quadtree, min 200, floor 12.5 m, sparse-sibling merge)",
+   "inputs": "build_corrected_manifest",
+   "outputs": "cells.parquet, frame_cell.npy",
+   "tests": "assignment, counts, sizes, half-sample stability",
+   "marker": "PARTITION_REGISTERED.marker"
+  },
+  {
+   "id": "pt_partition",
+   "type": "step",
+   "section": "Partition & atlas",
+   "file": "v2/partition/partition.py",
+   "purpose": "Read access + point lookup for the registered partition",
+   "inputs": "pt_build_partition",
+   "outputs": "\u2014",
+   "tests": "marker/sha check",
+   "marker": "\u2014"
+  },
+  {
+   "id": "pt_units",
+   "type": "step",
+   "section": "Partition & atlas",
+   "file": "v2/partition/units.py",
+   "purpose": "Place-unit geometry on the partition: adjacency, contiguity, variograms, GRF null, shifts, band weights, blocks",
+   "inputs": "pt_partition",
+   "outputs": "\u2014",
+   "tests": "brute-force adjacency, GRF range recovery, owner lookup, shifts",
+   "marker": "UNITS_BATTERY_CERTIFIED.marker"
+  },
+  {
+   "id": "at_partition",
+   "type": "step",
+   "section": "Partition & atlas",
+   "file": "v2/atlas/atlas_partition.py",
+   "purpose": "Figure P1: the partition map with insets",
+   "inputs": "pt_partition",
+   "outputs": "figures/P1_partition.png",
+   "tests": "\u2014",
+   "marker": "\u2014"
+  },
+  {
+   "id": "at_process",
+   "type": "step",
+   "section": "Partition & atlas",
+   "file": "v2/atlas/atlas_process.py",
+   "purpose": "Figure D1: the process graph from the code inventories",
+   "inputs": "inventory/steps.md, inventory/models.md",
+   "outputs": "figures/D1_process.html/.png",
+   "tests": "\u2014",
+   "marker": "\u2014"
+  },
+  {
+   "id": "EXP_CORRECTION_DONE.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "mapillary_expansion_scrape"
+   ]
+  },
+  {
+   "id": "SEQ_USB_DONE.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "reshard_sequence_v2"
+   ]
+  },
+  {
+   "id": "V2_ALIGNMENT_ATTESTED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "alignment (row map)",
+    "build_corrected_manifest",
+    "dedup_export",
+    "dedup_selector",
+    "make_patch_sample_list",
+    "s15"
+   ]
+  },
+  {
+   "id": "META_ALIGNMENT_REPAIRED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "alignment (row map)",
+    "build_corrected_manifest"
+   ]
+  },
+  {
+   "id": "EXPANSION_RECONCILED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "v2_reconcile"
+   ]
+  },
+  {
+   "id": "CONTENT_GATE_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s_content_gate"
+   ]
+  },
+  {
+   "id": "PHASE1_DONE.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "extract_7b"
+   ]
+  },
+  {
+   "id": "VJEPA2_CHAIN_DONE.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "extract_vjepa2"
+   ]
+  },
+  {
+   "id": "PATCH_STREAM_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "certify_patch_stream",
+    "extract_7b_patch_sample",
+    "extract_vitl_patch_stream",
+    "s38"
+   ]
+  },
+  {
+   "id": "VJEPA2_PCA1024_REBUILD_DONE.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s03c"
+   ]
+  },
+  {
+   "id": "S07E_RESTALE_DONE.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s07e"
+   ]
+  },
+  {
+   "id": "DINOV3_S07F_DONE.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s07f"
+   ]
+  },
+  {
+   "id": "GAP_BATTERY_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s07g",
+    "synthetic_validation"
+   ]
+  },
+  {
+   "id": "S07K_GAP_AXIS_DONE.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s07k"
+   ]
+  },
+  {
+   "id": "S07L_RETRY_DONE.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s07l"
+   ]
+  },
+  {
+   "id": "S07M_DONE.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s07m"
+   ]
+  },
+  {
+   "id": "GEODESIC_BATTERY_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s07n"
+   ]
+  },
+  {
+   "id": "CURVATURE_BATTERY_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s07o"
+   ]
+  },
+  {
+   "id": "VJEPA2_MST_REPAIR_DONE.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s09mst"
+   ]
+  },
+  {
+   "id": "WS12_TIER1_DONE.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s19"
+   ]
+  },
+  {
+   "id": "S20_REDO_DONE.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s20"
+   ]
+  },
+  {
+   "id": "STATS_EXTENSION_DONE.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s21",
+    "s22",
+    "s23",
+    "s24"
+   ]
+  },
+  {
+   "id": "MULTIEXT_BATTERY_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s25"
+   ]
+  },
+  {
+   "id": "LOCAL_SPECTRUM_BATTERY_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s26"
+   ]
+  },
+  {
+   "id": "DIMREGION_TRANSITIONS_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s27dim"
+   ]
+  },
+  {
+   "id": "DIMREGION_SEGMENT_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s27seg"
+   ]
+  },
+  {
+   "id": "DIMREGION_ZONES_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s27kt",
+    "s27seg"
+   ]
+  },
+  {
+   "id": "AXIS_BATTERY_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s32"
+   ]
+  },
+  {
+   "id": "B14_BATTERY_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s33"
+   ]
+  },
+  {
+   "id": "LOCAL_AXIS_BATTERY_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s34"
+   ]
+  },
+  {
+   "id": "ENV_AXES_BATTERY_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s38"
+   ]
+  },
+  {
+   "id": "CHANNEL_B_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s38b"
+   ]
+  },
+  {
+   "id": "DIRECTION_NAMING_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s38c"
+   ]
+  },
+  {
+   "id": "AXIS_ATLAS_DONE.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s_axes_extra"
+   ]
+  },
+  {
+   "id": "STAGE_B_DONE.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "stage_b_patch"
+   ]
+  },
+  {
+   "id": "VLM_CHARACTERIZATION_DONE.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s30serve"
+   ]
+  },
+  {
+   "id": "CAPTION_CONCEPT_BATTERY_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "legc_axis_concepts",
+    "legc_caption_concept",
+    "legc_corpus_extract"
+   ]
+  },
+  {
+   "id": "LEGC_PROBE_BATTERY_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "legc_vocab_probes"
+   ]
+  },
+  {
+   "id": "DINOTXT_BRIDGE_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "dinotxt_bridge"
+   ]
+  },
+  {
+   "id": "DINOTXT_ATOM_PASS_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s42"
+   ]
+  },
+  {
+   "id": "ZONE_CONCEPTS_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s43"
+   ]
+  },
+  {
+   "id": "SAE_BATTERY_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "int_sae",
+    "int_sae_match"
+   ]
+  },
+  {
+   "id": "REGION_AXES_DERIVED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s35"
+   ]
+  },
+  {
+   "id": "REGION_SAE_BATTERY_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s36"
+   ]
+  },
+  {
+   "id": "REGION_SAE_DONE.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s36",
+    "s39b"
+   ]
+  },
+  {
+   "id": "REGION_TERMS_DONE.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s37"
+   ]
+  },
+  {
+   "id": "CHANNEL_B_VALIDATION_DONE.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s37b"
+   ]
+  },
+  {
+   "id": "REGION_CROP_TERMS_DONE.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s37c_terms"
+   ]
+  },
+  {
+   "id": "TARGETED_CAPTIONS_DONE.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s39fd",
+    "s40sel",
+    "s47"
+   ]
+  },
+  {
+   "id": "MULTISCALE_BATTERY_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s39f"
+   ]
+  },
+  {
+   "id": "CONTENT_REGIONS_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s44"
+   ]
+  },
+  {
+   "id": "STL_DISCOVERY_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "s52"
+   ]
+  },
+  {
+   "id": "ELEMENT_ATLAS_BATTERY_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "ea00",
+    "ea01",
+    "ea02",
+    "ea03",
+    "ea04",
+    "ea05",
+    "ea06",
+    "ea_battery",
+    "ea_common",
+    "ea_run"
+   ]
+  },
+  {
+   "id": "SPATIAL_RECORD_BATTERY_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "sp_record_battery"
+   ]
+  },
+  {
+   "id": "RECORD_STREAM_IDENTITY_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "sp_record_stream"
+   ]
+  },
+  {
+   "id": "PARTITION_REGISTERED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "pt_build_partition"
+   ]
+  },
+  {
+   "id": "UNITS_BATTERY_CERTIFIED.marker",
+   "type": "battery",
+   "section": "Certification markers",
+   "checkers": [
+    "pt_units"
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "4\u00d74 check-arm SAEs",
+   "s36"
+  ],
+  [
+   "AXIS_ATLAS_DONE.marker",
+   "s_axes_extra"
+  ],
+  [
+   "AXIS_BATTERY_CERTIFIED.marker",
+   "s32"
+  ],
+  [
+   "B14_BATTERY_CERTIFIED.marker",
+   "s33"
+  ],
+  [
+   "CAPTION_CONCEPT_BATTERY_CERTIFIED.marker",
+   "legc_axis_concepts"
+  ],
+  [
+   "CAPTION_CONCEPT_BATTERY_CERTIFIED.marker",
+   "legc_caption_concept"
+  ],
+  [
+   "CAPTION_CONCEPT_BATTERY_CERTIFIED.marker",
+   "legc_corpus_extract"
+  ],
+  [
+   "CHANNEL_B_CERTIFIED.marker",
+   "s38b"
+  ],
+  [
+   "CHANNEL_B_VALIDATION_DONE.marker",
+   "s37b"
+  ],
+  [
+   "CONTENT_GATE_CERTIFIED.marker",
+   "s_content_gate"
+  ],
+  [
+   "CONTENT_REGIONS_CERTIFIED.marker",
+   "s44"
+  ],
+  [
+   "CURVATURE_BATTERY_CERTIFIED.marker",
+   "s07o"
+  ],
+  [
+   "DIMREGION_SEGMENT_CERTIFIED.marker",
+   "s27seg"
+  ],
+  [
+   "DIMREGION_TRANSITIONS_CERTIFIED.marker",
+   "s27dim"
+  ],
+  [
+   "DIMREGION_ZONES_CERTIFIED.marker",
+   "s27kt"
+  ],
+  [
+   "DIMREGION_ZONES_CERTIFIED.marker",
+   "s27seg"
+  ],
+  [
+   "DINOTXT_ATOM_PASS_CERTIFIED.marker",
+   "s42"
+  ],
+  [
+   "DINOTXT_BRIDGE_CERTIFIED.marker",
+   "dinotxt_bridge"
+  ],
+  [
+   "DINOV3_S07F_DONE.marker",
+   "s07f"
+  ],
+  [
+   "DIRECTION_NAMING_CERTIFIED.marker",
+   "s38c"
+  ],
+  [
+   "ELEMENT_ATLAS_BATTERY_CERTIFIED.marker",
+   "ea00"
+  ],
+  [
+   "ELEMENT_ATLAS_BATTERY_CERTIFIED.marker",
+   "ea01"
+  ],
+  [
+   "ELEMENT_ATLAS_BATTERY_CERTIFIED.marker",
+   "ea02"
+  ],
+  [
+   "ELEMENT_ATLAS_BATTERY_CERTIFIED.marker",
+   "ea03"
+  ],
+  [
+   "ELEMENT_ATLAS_BATTERY_CERTIFIED.marker",
+   "ea04"
+  ],
+  [
+   "ELEMENT_ATLAS_BATTERY_CERTIFIED.marker",
+   "ea05"
+  ],
+  [
+   "ELEMENT_ATLAS_BATTERY_CERTIFIED.marker",
+   "ea06"
+  ],
+  [
+   "ELEMENT_ATLAS_BATTERY_CERTIFIED.marker",
+   "ea_battery"
+  ],
+  [
+   "ELEMENT_ATLAS_BATTERY_CERTIFIED.marker",
+   "ea_common"
+  ],
+  [
+   "ELEMENT_ATLAS_BATTERY_CERTIFIED.marker",
+   "ea_run"
+  ],
+  [
+   "ENV_AXES_BATTERY_CERTIFIED.marker",
+   "s38"
+  ],
+  [
+   "EXPANSION_RECONCILED.marker",
+   "v2_reconcile"
+  ],
+  [
+   "EXP_CORRECTION_DONE.marker",
+   "mapillary_expansion_scrape"
+  ],
+  [
+   "GAP_BATTERY_CERTIFIED.marker",
+   "s07g"
+  ],
+  [
+   "GAP_BATTERY_CERTIFIED.marker",
+   "synthetic_validation"
+  ],
+  [
+   "GBIF",
+   "gbif_flora_harvest"
+  ],
+  [
+   "GEODESIC_BATTERY_CERTIFIED.marker",
+   "s07n"
+  ],
+  [
+   "LABES / BAFU",
+   "extend_geodata"
+  ],
+  [
+   "LEGC_PROBE_BATTERY_CERTIFIED.marker",
+   "legc_vocab_probes"
+  ],
+  [
+   "LOCAL_AXIS_BATTERY_CERTIFIED.marker",
+   "s34"
+  ],
+  [
+   "LOCAL_SPECTRUM_BATTERY_CERTIFIED.marker",
+   "s26"
+  ],
+  [
+   "Layer-A sidecars (7b / aim / vjepa2)",
+   "s35"
+  ],
+  [
+   "Layer-A sidecars (7b / aim / vjepa2)",
+   "s36"
+  ],
+  [
+   "META_ALIGNMENT_REPAIRED.marker",
+   "alignment (row map)"
+  ],
+  [
+   "META_ALIGNMENT_REPAIRED.marker",
+   "build_corrected_manifest"
+  ],
+  [
+   "MULTIEXT_BATTERY_CERTIFIED.marker",
+   "s25"
+  ],
+  [
+   "MULTISCALE_BATTERY_CERTIFIED.marker",
+   "s39f"
+  ],
+  [
+   "PARTITION_REGISTERED.marker",
+   "pt_build_partition"
+  ],
+  [
+   "PATCH_STREAM_CERTIFIED.marker",
+   "certify_patch_stream"
+  ],
+  [
+   "PATCH_STREAM_CERTIFIED.marker",
+   "extract_7b_patch_sample"
+  ],
+  [
+   "PATCH_STREAM_CERTIFIED.marker",
+   "extract_vitl_patch_stream"
+  ],
+  [
+   "PATCH_STREAM_CERTIFIED.marker",
+   "s38"
+  ],
+  [
+   "PHASE1_DONE.marker",
+   "extract_7b"
+  ],
+  [
+   "RECORD_STREAM_IDENTITY_CERTIFIED.marker",
+   "sp_record_stream"
+  ],
+  [
+   "REGION_AXES_DERIVED.marker",
+   "s35"
+  ],
+  [
+   "REGION_CROP_TERMS_DONE.marker",
+   "s37c_terms"
+  ],
+  [
+   "REGION_SAE_BATTERY_CERTIFIED.marker",
+   "s36"
+  ],
+  [
+   "REGION_SAE_DONE.marker",
+   "s36"
+  ],
+  [
+   "REGION_SAE_DONE.marker",
+   "s39b"
+  ],
+  [
+   "REGION_TERMS_DONE.marker",
+   "s37"
+  ],
+  [
+   "S07E_RESTALE_DONE.marker",
+   "s07e"
+  ],
+  [
+   "S07K_GAP_AXIS_DONE.marker",
+   "s07k"
+  ],
+  [
+   "S07L_RETRY_DONE.marker",
+   "s07l"
+  ],
+  [
+   "S07M_DONE.marker",
+   "s07m"
+  ],
+  [
+   "S20_REDO_DONE.marker",
+   "s20"
+  ],
+  [
+   "SAE_BATTERY_CERTIFIED.marker",
+   "int_sae"
+  ],
+  [
+   "SAE_BATTERY_CERTIFIED.marker",
+   "int_sae_match"
+  ],
+  [
+   "SEQ_USB_DONE.marker",
+   "reshard_sequence_v2"
+  ],
+  [
+   "SPATIAL_RECORD_BATTERY_CERTIFIED.marker",
+   "sp_record_battery"
+  ],
+  [
+   "STAGE_B_DONE.marker",
+   "stage_b_patch"
+  ],
+  [
+   "STATS_EXTENSION_DONE.marker",
+   "s21"
+  ],
+  [
+   "STATS_EXTENSION_DONE.marker",
+   "s22"
+  ],
+  [
+   "STATS_EXTENSION_DONE.marker",
+   "s23"
+  ],
+  [
+   "STATS_EXTENSION_DONE.marker",
+   "s24"
+  ],
+  [
+   "STL \u2014 Landschaftstypologie Schweiz",
+   "s20"
+  ],
+  [
+   "STL \u2014 Landschaftstypologie Schweiz",
+   "s49"
+  ],
+  [
+   "STL \u2014 Landschaftstypologie Schweiz",
+   "s52"
+  ],
+  [
+   "STL_DISCOVERY_CERTIFIED.marker",
+   "s52"
+  ],
+  [
+   "TARGETED_CAPTIONS_DONE.marker",
+   "s39fd"
+  ],
+  [
+   "TARGETED_CAPTIONS_DONE.marker",
+   "s40sel"
+  ],
+  [
+   "TARGETED_CAPTIONS_DONE.marker",
+   "s47"
+  ],
+  [
+   "UNITS_BATTERY_CERTIFIED.marker",
+   "pt_units"
+  ],
+  [
+   "V2_ALIGNMENT_ATTESTED.marker",
+   "alignment (row map)"
+  ],
+  [
+   "V2_ALIGNMENT_ATTESTED.marker",
+   "build_corrected_manifest"
+  ],
+  [
+   "V2_ALIGNMENT_ATTESTED.marker",
+   "dedup_export"
+  ],
+  [
+   "V2_ALIGNMENT_ATTESTED.marker",
+   "dedup_selector"
+  ],
+  [
+   "V2_ALIGNMENT_ATTESTED.marker",
+   "make_patch_sample_list"
+  ],
+  [
+   "V2_ALIGNMENT_ATTESTED.marker",
+   "s15"
+  ],
+  [
+   "VJEPA2_CHAIN_DONE.marker",
+   "extract_vjepa2"
+  ],
+  [
+   "VJEPA2_MST_REPAIR_DONE.marker",
+   "s09mst"
+  ],
+  [
+   "VJEPA2_PCA1024_REBUILD_DONE.marker",
+   "s03c"
+  ],
+  [
+   "VLM_CHARACTERIZATION_DONE.marker",
+   "s30serve"
+  ],
+  [
+   "WS12_TIER1_DONE.marker",
+   "s19"
+  ],
+  [
+   "ZONE_CONCEPTS_CERTIFIED.marker",
+   "s43"
+  ],
+  [
+   "alignment (row map)",
+   "s07l"
+  ],
+  [
+   "alignment (row map)",
+   "s22"
+  ],
+  [
+   "apple",
+   "reproject_fix"
+  ],
+  [
+   "apple/aim-7B (aim_v2)",
+   "extract_aim"
+  ],
+  [
+   "apple/aim-7B (aim_v2)",
+   "s32"
+  ],
+  [
+   "bing",
+   "build_corrected_manifest"
+  ],
+  [
+   "biogeoregions (6) \u00b7 cantons (26) \u00b7 altitude bands (8)",
+   "extend_geodata"
+  ],
+  [
+   "biogeoregions (6) \u00b7 cantons (26) \u00b7 altitude bands (8)",
+   "s39"
+  ],
+  [
+   "biogeoregions (6) \u00b7 cantons (26) \u00b7 altitude bands (8)",
+   "s45"
+  ],
+  [
+   "build_corrected_manifest",
+   "_gen_corrected_crops"
+  ],
+  [
+   "build_corrected_manifest",
+   "_test_expansion_mode"
+  ],
+  [
+   "build_corrected_manifest",
+   "acquire_proxies"
+  ],
+  [
+   "build_corrected_manifest",
+   "alignment (row map)"
+  ],
+  [
+   "build_corrected_manifest",
+   "archive_transcode_jxl"
+  ],
+  [
+   "build_corrected_manifest",
+   "category_filter"
+  ],
+  [
+   "build_corrected_manifest",
+   "dedup_export"
+  ],
+  [
+   "build_corrected_manifest",
+   "dedup_phash"
+  ],
+  [
+   "build_corrected_manifest",
+   "dedup_selector"
+  ],
+  [
+   "build_corrected_manifest",
+   "dinotxt_bridge"
+  ],
+  [
+   "build_corrected_manifest",
+   "eu_regions"
+  ],
+  [
+   "build_corrected_manifest",
+   "extend_geodata"
+  ],
+  [
+   "build_corrected_manifest",
+   "extend_manifest"
+  ],
+  [
+   "build_corrected_manifest",
+   "extract_7b"
+  ],
+  [
+   "build_corrected_manifest",
+   "extract_aim"
+  ],
+  [
+   "build_corrected_manifest",
+   "extract_fused_v2"
+  ],
+  [
+   "build_corrected_manifest",
+   "extract_vith16plus"
+  ],
+  [
+   "build_corrected_manifest",
+   "extract_vitl_patch_stream"
+  ],
+  [
+   "build_corrected_manifest",
+   "extract_vjepa2"
+  ],
+  [
+   "build_corrected_manifest",
+   "int_io"
+  ],
+  [
+   "build_corrected_manifest",
+   "int_sae_fitpath"
+  ],
+  [
+   "build_corrected_manifest",
+   "make_patch_sample_list"
+  ],
+  [
+   "build_corrected_manifest",
+   "mapillary_census"
+  ],
+  [
+   "build_corrected_manifest",
+   "pt_build_partition"
+  ],
+  [
+   "build_corrected_manifest",
+   "reconstruct_missing_shards"
+  ],
+  [
+   "build_corrected_manifest",
+   "reshard_sequence_v2"
+  ],
+  [
+   "build_corrected_manifest",
+   "s07e"
+  ],
+  [
+   "build_corrected_manifest",
+   "s07n"
+  ],
+  [
+   "build_corrected_manifest",
+   "s07o"
+  ],
+  [
+   "build_corrected_manifest",
+   "s08"
+  ],
+  [
+   "build_corrected_manifest",
+   "s11"
+  ],
+  [
+   "build_corrected_manifest",
+   "s11b"
+  ],
+  [
+   "build_corrected_manifest",
+   "s11c"
+  ],
+  [
+   "build_corrected_manifest",
+   "s12"
+  ],
+  [
+   "build_corrected_manifest",
+   "s15"
+  ],
+  [
+   "build_corrected_manifest",
+   "s16"
+  ],
+  [
+   "build_corrected_manifest",
+   "s16b"
+  ],
+  [
+   "build_corrected_manifest",
+   "s17"
+  ],
+  [
+   "build_corrected_manifest",
+   "s19c"
+  ],
+  [
+   "build_corrected_manifest",
+   "s22"
+  ],
+  [
+   "build_corrected_manifest",
+   "s24"
+  ],
+  [
+   "build_corrected_manifest",
+   "s25"
+  ],
+  [
+   "build_corrected_manifest",
+   "s26"
+  ],
+  [
+   "build_corrected_manifest",
+   "s27k"
+  ],
+  [
+   "build_corrected_manifest",
+   "s30extract"
+  ],
+  [
+   "build_corrected_manifest",
+   "s30id"
+  ],
+  [
+   "build_corrected_manifest",
+   "s31"
+  ],
+  [
+   "build_corrected_manifest",
+   "s35"
+  ],
+  [
+   "build_corrected_manifest",
+   "s36"
+  ],
+  [
+   "build_corrected_manifest",
+   "s39"
+  ],
+  [
+   "build_corrected_manifest",
+   "s_archetypes"
+  ],
+  [
+   "build_corrected_manifest",
+   "s_axes_extra"
+  ],
+  [
+   "build_corrected_manifest",
+   "s_content_gate"
+  ],
+  [
+   "build_corrected_manifest",
+   "s_control_c"
+  ],
+  [
+   "build_corrected_manifest",
+   "s_local_neighbors"
+  ],
+  [
+   "build_corrected_manifest",
+   "seq_lens_backfill"
+  ],
+  [
+   "build_corrected_manifest",
+   "sp_build_viewpoints"
+  ],
+  [
+   "build_corrected_manifest",
+   "sp_record_build"
+  ],
+  [
+   "build_corrected_manifest",
+   "subset_repack"
+  ],
+  [
+   "build_corrected_manifest",
+   "undistort_expansion"
+  ],
+  [
+   "build_corrected_manifest",
+   "undistort_seq"
+  ],
+  [
+   "build_corrected_manifest",
+   "v2_reconcile"
+  ],
+  [
+   "build_corrected_manifest",
+   "v2g_score"
+  ],
+  [
+   "cantonal LiDAR (AG 85, GE \u2265100, NE ~120 pts/m\u00b2; LU/SO/BL/JU 12\u201316)",
+   "eu_fetch_ne"
+  ],
+  [
+   "cantonal LiDAR (AG 85, GE \u2265100, NE ~120 pts/m\u00b2; LU/SO/BL/JU 12\u201316)",
+   "sp_scene_cloud"
+  ],
+  [
+   "capture metadata (source, camera make/model, capture day, month)",
+   "ea_common"
+  ],
+  [
+   "commons",
+   "harvest_wikimedia"
+  ],
+  [
+   "commons_harvest",
+   "commons_fetch_pack"
+  ],
+  [
+   "dedup_phash",
+   "dedup_selector"
+  ],
+  [
+   "dinotxt_bridge",
+   "s37"
+  ],
+  [
+   "dinotxt_bridge",
+   "s37b"
+  ],
+  [
+   "dinotxt_bridge",
+   "s38b"
+  ],
+  [
+   "dinov3_vit7b16 (7b_v2)",
+   "extract_7b"
+  ],
+  [
+   "dinov3_vit7b16 (7b_v2)",
+   "s02"
+  ],
+  [
+   "dinov3_vit7b16 (7b_v2)",
+   "s14"
+  ],
+  [
+   "dinov3_vit7b16 (7b_v2)",
+   "s38"
+  ],
+  [
+   "dinov3_vit7b16 (7b_v2)",
+   "s51"
+  ],
+  [
+   "dinov3_vitl16 (vitl_v2)",
+   "extract_vitl_patch_stream"
+  ],
+  [
+   "dinov3_vitl16 (vitl_v2)",
+   "s38"
+  ],
+  [
+   "dinov3_vitl16 (vitl_v2)",
+   "s41"
+  ],
+  [
+   "dinov3_vitl16_dinotxt (tet1280d20h24l)",
+   "dinotxt_bridge"
+  ],
+  [
+   "dinov3_vitl16_dinotxt (tet1280d20h24l)",
+   "s37b"
+  ],
+  [
+   "ea02",
+   "ea04"
+  ],
+  [
+   "ea03",
+   "ea02"
+  ],
+  [
+   "ea03",
+   "ea04"
+  ],
+  [
+   "ea03",
+   "s39c"
+  ],
+  [
+   "ea03",
+   "s39d"
+  ],
+  [
+   "ea03",
+   "s40cap"
+  ],
+  [
+   "ea03",
+   "s44"
+  ],
+  [
+   "ea03",
+   "s50"
+  ],
+  [
+   "ea05",
+   "s39e"
+  ],
+  [
+   "eu_build_dsm2",
+   "sp_fetch_dsm2_national"
+  ],
+  [
+   "eu_regions",
+   "eu_build_dsm2"
+  ],
+  [
+   "eu_regions",
+   "eu_fill_in_ch"
+  ],
+  [
+   "eu_regions",
+   "eu_sidecars"
+  ],
+  [
+   "eu_sidecars",
+   "eu_identity_check"
+  ],
+  [
+   "exp_lens_backfill",
+   "undistort_expansion"
+  ],
+  [
+   "extend_geodata",
+   "ea00"
+  ],
+  [
+   "extend_geodata",
+   "ea03"
+  ],
+  [
+   "extend_geodata",
+   "int_io"
+  ],
+  [
+   "extend_geodata",
+   "legc_indicator_probes"
+  ],
+  [
+   "extend_geodata",
+   "s11"
+  ],
+  [
+   "extend_geodata",
+   "s13"
+  ],
+  [
+   "extend_geodata",
+   "s17"
+  ],
+  [
+   "extend_geodata",
+   "s27dim"
+  ],
+  [
+   "extract_7b",
+   "sp_field_analysis"
+  ],
+  [
+   "extract_7b",
+   "sp_spike_analysis"
+  ],
+  [
+   "extract_vitl_patch_stream",
+   "s36"
+  ],
+  [
+   "extract_vitl_patch_stream",
+   "s37"
+  ],
+  [
+   "extract_vitl_patch_stream",
+   "s38b"
+  ],
+  [
+   "extract_vitl_patch_stream",
+   "s39b"
+  ],
+  [
+   "flickr",
+   "build_corrected_manifest"
+  ],
+  [
+   "flickr",
+   "flickr_harvest"
+  ],
+  [
+   "flickr_even_sample",
+   "subset_repack"
+  ],
+  [
+   "flickr_harvest",
+   "commons_fetch_pack"
+  ],
+  [
+   "flickr_harvest",
+   "flickr_even_sample"
+  ],
+  [
+   "flickr_harvest",
+   "flickr_fetch_pack"
+  ],
+  [
+   "google",
+   "reproject_fix"
+  ],
+  [
+   "int_sae",
+   "ea01"
+  ],
+  [
+   "int_sae",
+   "ea02"
+  ],
+  [
+   "lattice8_vitl_m32768_k64 (e2/e20/e40 \u2192 converged e70/e80)",
+   "s45"
+  ],
+  [
+   "legc_corpus_extract",
+   "dinotxt_bridge"
+  ],
+  [
+   "legc_corpus_extract",
+   "ea05"
+  ],
+  [
+   "legc_corpus_extract",
+   "legc_axis_concepts"
+  ],
+  [
+   "legc_corpus_extract",
+   "s37"
+  ],
+  [
+   "legc_corpus_extract",
+   "s37b"
+  ],
+  [
+   "legc_corpus_extract",
+   "s37c_terms"
+  ],
+  [
+   "legc_corpus_extract",
+   "s38b"
+  ],
+  [
+   "legc_corpus_extract",
+   "s38c"
+  ],
+  [
+   "legc_corpus_extract",
+   "s42"
+  ],
+  [
+   "legc_corpus_extract",
+   "s43"
+  ],
+  [
+   "mapillary_expansion",
+   "build_corrected_manifest"
+  ],
+  [
+   "mapillary_expansion",
+   "mapillary_expansion_scrape"
+  ],
+  [
+   "mapillary_pano_ch",
+   "reproject_fix"
+  ],
+  [
+   "mapillary_sequence",
+   "reshard_sequence_v2"
+  ],
+  [
+   "pt_build_partition",
+   "pt_partition"
+  ],
+  [
+   "pt_partition",
+   "at_partition"
+  ],
+  [
+   "pt_partition",
+   "pt_units"
+  ],
+  [
+   "s01",
+   "s02"
+  ],
+  [
+   "s02",
+   "dedup_export"
+  ],
+  [
+   "s02",
+   "int_io"
+  ],
+  [
+   "s02",
+   "int_leace"
+  ],
+  [
+   "s02",
+   "int_sae"
+  ],
+  [
+   "s02",
+   "legc_indicator_probes"
+  ],
+  [
+   "s02",
+   "s03"
+  ],
+  [
+   "s02",
+   "s03b"
+  ],
+  [
+   "s02",
+   "s03c"
+  ],
+  [
+   "s02",
+   "s04"
+  ],
+  [
+   "s02",
+   "s04r"
+  ],
+  [
+   "s02",
+   "s07g"
+  ],
+  [
+   "s02",
+   "s07l"
+  ],
+  [
+   "s02",
+   "s07m"
+  ],
+  [
+   "s02",
+   "s07n"
+  ],
+  [
+   "s02",
+   "s07o"
+  ],
+  [
+   "s02",
+   "s08"
+  ],
+  [
+   "s02",
+   "s09c"
+  ],
+  [
+   "s02",
+   "s16"
+  ],
+  [
+   "s02",
+   "s18"
+  ],
+  [
+   "s02",
+   "s19"
+  ],
+  [
+   "s02",
+   "s24"
+  ],
+  [
+   "s02",
+   "s26"
+  ],
+  [
+   "s02",
+   "s27dim"
+  ],
+  [
+   "s02",
+   "s30id"
+  ],
+  [
+   "s02",
+   "s31"
+  ],
+  [
+   "s02",
+   "s36"
+  ],
+  [
+   "s02",
+   "s38"
+  ],
+  [
+   "s02",
+   "s42"
+  ],
+  [
+   "s02",
+   "s_archetypes"
+  ],
+  [
+   "s02",
+   "s_axes_extra"
+  ],
+  [
+   "s02",
+   "s_content_gate"
+  ],
+  [
+   "s02",
+   "v2g_transfer"
+  ],
+  [
+   "s03",
+   "s03c"
+  ],
+  [
+   "s03",
+   "s04"
+  ],
+  [
+   "s03",
+   "s10"
+  ],
+  [
+   "s03b",
+   "int_leace"
+  ],
+  [
+   "s04",
+   "int_curvature"
+  ],
+  [
+   "s04",
+   "int_hubness"
+  ],
+  [
+   "s04",
+   "int_io"
+  ],
+  [
+   "s04",
+   "s04r"
+  ],
+  [
+   "s04",
+   "s05"
+  ],
+  [
+   "s04",
+   "s07g"
+  ],
+  [
+   "s04",
+   "s07i"
+  ],
+  [
+   "s04",
+   "s07j"
+  ],
+  [
+   "s04",
+   "s07l"
+  ],
+  [
+   "s04",
+   "s07n"
+  ],
+  [
+   "s04",
+   "s07o"
+  ],
+  [
+   "s04",
+   "s09"
+  ],
+  [
+   "s04",
+   "s09b"
+  ],
+  [
+   "s04",
+   "s09mst"
+  ],
+  [
+   "s04",
+   "s15"
+  ],
+  [
+   "s04",
+   "s_local_neighbors"
+  ],
+  [
+   "s05",
+   "int_curvature"
+  ],
+  [
+   "s05",
+   "int_io"
+  ],
+  [
+   "s05",
+   "s06"
+  ],
+  [
+   "s06",
+   "s07"
+  ],
+  [
+   "s06",
+   "s07b"
+  ],
+  [
+   "s06",
+   "s07c"
+  ],
+  [
+   "s06",
+   "s07e"
+  ],
+  [
+   "s06",
+   "s07f"
+  ],
+  [
+   "s06",
+   "s07h"
+  ],
+  [
+   "s06",
+   "s07k"
+  ],
+  [
+   "s06",
+   "s07l"
+  ],
+  [
+   "s06",
+   "s08"
+  ],
+  [
+   "s06",
+   "s09b"
+  ],
+  [
+   "s06",
+   "s10"
+  ],
+  [
+   "s06",
+   "s11"
+  ],
+  [
+   "s06",
+   "s11b"
+  ],
+  [
+   "s06",
+   "s11c"
+  ],
+  [
+   "s06",
+   "s12"
+  ],
+  [
+   "s06",
+   "s12b"
+  ],
+  [
+   "s06",
+   "s13"
+  ],
+  [
+   "s06",
+   "s20"
+  ],
+  [
+   "s06 Leiden",
+   "s07"
+  ],
+  [
+   "s06 Leiden",
+   "s13"
+  ],
+  [
+   "s06 Leiden",
+   "s14"
+  ],
+  [
+   "s07g",
+   "s07k"
+  ],
+  [
+   "s07g",
+   "s21"
+  ],
+  [
+   "s07h",
+   "ea00"
+  ],
+  [
+   "s07h",
+   "s14"
+  ],
+  [
+   "s07i",
+   "s07g"
+  ],
+  [
+   "s07j",
+   "s07m"
+  ],
+  [
+   "s08",
+   "s14"
+  ],
+  [
+   "s09",
+   "s07e"
+  ],
+  [
+   "s09",
+   "s07g"
+  ],
+  [
+   "s09",
+   "s07h"
+  ],
+  [
+   "s09",
+   "s07i"
+  ],
+  [
+   "s09",
+   "s07k"
+  ],
+  [
+   "s09 HDBSCAN",
+   "s07e"
+  ],
+  [
+   "s09 HDBSCAN",
+   "s07h"
+  ],
+  [
+   "s09b FINCH",
+   "run_pipeline"
+  ],
+  [
+   "s09c",
+   "s07e"
+  ],
+  [
+   "s09c",
+   "s07h"
+  ],
+  [
+   "s09c soft mixture",
+   "s07e"
+  ],
+  [
+   "s11",
+   "s13"
+  ],
+  [
+   "s11",
+   "s14"
+  ],
+  [
+   "s11b",
+   "s14"
+  ],
+  [
+   "s12",
+   "ea03"
+  ],
+  [
+   "s12",
+   "s07f"
+  ],
+  [
+   "s12",
+   "s11c"
+  ],
+  [
+   "s12",
+   "s12b"
+  ],
+  [
+   "s12",
+   "s14"
+  ],
+  [
+   "s12",
+   "s20"
+  ],
+  [
+   "s12",
+   "s22"
+  ],
+  [
+   "s12",
+   "s26"
+  ],
+  [
+   "s12",
+   "s49"
+  ],
+  [
+   "s12",
+   "s51"
+  ],
+  [
+   "s13",
+   "s14"
+  ],
+  [
+   "s14",
+   "s_local_neighbors"
+  ],
+  [
+   "s15",
+   "s20"
+  ],
+  [
+   "s16",
+   "s16b"
+  ],
+  [
+   "s16",
+   "s20"
+  ],
+  [
+   "s17",
+   "s18"
+  ],
+  [
+   "s17",
+   "s19"
+  ],
+  [
+   "s17",
+   "s19c"
+  ],
+  [
+   "s17",
+   "s19x"
+  ],
+  [
+   "s17",
+   "s25"
+  ],
+  [
+   "s17",
+   "s26"
+  ],
+  [
+   "s18",
+   "s19"
+  ],
+  [
+   "s18",
+   "s23"
+  ],
+  [
+   "s19",
+   "s16b"
+  ],
+  [
+   "s19",
+   "s19c"
+  ],
+  [
+   "s19",
+   "s19gpu"
+  ],
+  [
+   "s19",
+   "s19x"
+  ],
+  [
+   "s19x",
+   "s21rd"
+  ],
+  [
+   "s27dim",
+   "ea00"
+  ],
+  [
+   "s27dim",
+   "s27dk"
+  ],
+  [
+   "s27dim",
+   "s27k"
+  ],
+  [
+   "s27dim",
+   "s27seg"
+  ],
+  [
+   "s27dim",
+   "s30sample"
+  ],
+  [
+   "s27dim",
+   "s31"
+  ],
+  [
+   "s27dim",
+   "s34"
+  ],
+  [
+   "s27dim",
+   "s40sel"
+  ],
+  [
+   "s27dim",
+   "s41"
+  ],
+  [
+   "s27dim",
+   "s47"
+  ],
+  [
+   "s27dk",
+   "s48"
+  ],
+  [
+   "s27k",
+   "s27dk"
+  ],
+  [
+   "s27k",
+   "s34"
+  ],
+  [
+   "s27k",
+   "s41"
+  ],
+  [
+   "s27seg",
+   "s34"
+  ],
+  [
+   "s27seg",
+   "s41"
+  ],
+  [
+   "s27seg",
+   "s43"
+  ],
+  [
+   "s27seg",
+   "s48"
+  ],
+  [
+   "s30extract",
+   "s30id"
+  ],
+  [
+   "s30sample",
+   "s30extract"
+  ],
+  [
+   "s30serve",
+   "legc_caption_concept"
+  ],
+  [
+   "s30serve",
+   "legc_corpus_extract"
+  ],
+  [
+   "s30serve",
+   "s30refuse"
+  ],
+  [
+   "s30serve",
+   "s30retry"
+  ],
+  [
+   "s32",
+   "dinotxt_bridge"
+  ],
+  [
+   "s32",
+   "int_cav"
+  ],
+  [
+   "s32",
+   "legc_axis_concepts"
+  ],
+  [
+   "s32",
+   "s33"
+  ],
+  [
+   "s32",
+   "s34"
+  ],
+  [
+   "s32",
+   "s35"
+  ],
+  [
+   "s32",
+   "s38c"
+  ],
+  [
+   "s32",
+   "s44"
+  ],
+  [
+   "s32",
+   "v2g_transfer"
+  ],
+  [
+   "s32 / s35 / s38 axis discovery",
+   "s32"
+  ],
+  [
+   "s32 / s35 / s38 axis discovery",
+   "s34"
+  ],
+  [
+   "s32 / s35 / s38 axis discovery",
+   "s45"
+  ],
+  [
+   "s34",
+   "s38"
+  ],
+  [
+   "s35",
+   "s36"
+  ],
+  [
+   "s35",
+   "s37"
+  ],
+  [
+   "s35",
+   "s38b"
+  ],
+  [
+   "s36",
+   "s37"
+  ],
+  [
+   "s36",
+   "s37b"
+  ],
+  [
+   "s36",
+   "s37c_sel"
+  ],
+  [
+   "s36",
+   "s39b"
+  ],
+  [
+   "s36",
+   "s39c"
+  ],
+  [
+   "s37c_sel",
+   "s30id"
+  ],
+  [
+   "s38b",
+   "s38c"
+  ],
+  [
+   "s39",
+   "ea02"
+  ],
+  [
+   "s39",
+   "s39c"
+  ],
+  [
+   "s39",
+   "s39d"
+  ],
+  [
+   "s39",
+   "s39fd"
+  ],
+  [
+   "s39",
+   "s40cap"
+  ],
+  [
+   "s39",
+   "s44"
+  ],
+  [
+   "s39",
+   "s50"
+  ],
+  [
+   "s41",
+   "s39e"
+  ],
+  [
+   "s42",
+   "s39e"
+  ],
+  [
+   "s42",
+   "s39h"
+  ],
+  [
+   "s42",
+   "s43"
+  ],
+  [
+   "s42",
+   "s47"
+  ],
+  [
+   "s42",
+   "s52"
+  ],
+  [
+   "s44",
+   "s44maps"
+  ],
+  [
+   "s44",
+   "s45"
+  ],
+  [
+   "s44",
+   "s46"
+  ],
+  [
+   "s44",
+   "s47"
+  ],
+  [
+   "s44",
+   "s49"
+  ],
+  [
+   "s44",
+   "s51"
+  ],
+  [
+   "s44 / s45 / s49 contiguity-constrained Ward",
+   "s47"
+  ],
+  [
+   "s45",
+   "s44maps"
+  ],
+  [
+   "s46",
+   "s44maps"
+  ],
+  [
+   "s46 location probe",
+   "s44"
+  ],
+  [
+   "s49",
+   "s39fd"
+  ],
+  [
+   "s49",
+   "s52"
+  ],
+  [
+   "s51",
+   "s52"
+  ],
+  [
+   "s51 STL probe",
+   "s52"
+  ],
+  [
+   "s_archetypes",
+   "int_cav"
+  ],
+  [
+   "s_axes_extra",
+   "int_cav"
+  ],
+  [
+   "s_axes_extra",
+   "v2g_transfer"
+  ],
+  [
+   "s_content_gate",
+   "dedup_selector"
+  ],
+  [
+   "sae_<tag>_m{16384,32768,131072}_k{32,64}[_seed]",
+   "s39"
+  ],
+  [
+   "sae_<tag>_m{16384,32768,131072}_k{32,64}[_seed]",
+   "s42"
+  ],
+  [
+   "sae_<tag>_m{16384,32768,131072}_k{32,64}[_seed]",
+   "s43"
+  ],
+  [
+   "sae_<tag>_m{16384,32768,131072}_k{32,64}[_seed]",
+   "s45"
+  ],
+  [
+   "sae_match",
+   "s36"
+  ],
+  [
+   "seq_camera_lookup",
+   "reshard_sequence_v2"
+  ],
+  [
+   "seq_lens_backfill",
+   "undistort_seq"
+  ],
+  [
+   "sp_build_viewpoints",
+   "sp_encode_windows"
+  ],
+  [
+   "sp_build_viewpoints",
+   "sp_render_pano"
+  ],
+  [
+   "sp_encode_ladder",
+   "sp_extent_analysis"
+  ],
+  [
+   "sp_encode_ladder",
+   "sp_ladder_analysis"
+  ],
+  [
+   "sp_encode_ladder",
+   "sp_national_ladder_analysis"
+  ],
+  [
+   "sp_encode_scenes",
+   "eu_identity_check"
+  ],
+  [
+   "sp_encode_scenes",
+   "sp_pool_grid"
+  ],
+  [
+   "sp_encode_scenes",
+   "sp_spike_analysis"
+  ],
+  [
+   "sp_encode_windows",
+   "sp_field_analysis"
+  ],
+  [
+   "sp_encode_windows",
+   "sp_measure_grid_sharing"
+  ],
+  [
+   "sp_encode_windows",
+   "sp_record_build"
+  ],
+  [
+   "sp_fetch_dsm2_national",
+   "sp_record_stream"
+  ],
+  [
+   "sp_fetch_dsm2_national",
+   "sp_scene_cloud"
+  ],
+  [
+   "sp_fetch_glo30",
+   "sp_scene_cloud"
+  ],
+  [
+   "sp_fetch_pilot",
+   "sp_prep_rasters"
+  ],
+  [
+   "sp_field_analysis",
+   "sp_lever_summary"
+  ],
+  [
+   "sp_pool_grid",
+   "sp_encode_windows"
+  ],
+  [
+   "sp_pool_grid",
+   "sp_record_stream"
+  ],
+  [
+   "sp_prep_rasters",
+   "sp_render_pano"
+  ],
+  [
+   "sp_record_build",
+   "sp_record_battery"
+  ],
+  [
+   "sp_record_build",
+   "sp_record_stream"
+  ],
+  [
+   "sp_render_pano",
+   "sp_assemble_study"
+  ],
+  [
+   "sp_render_pano",
+   "sp_verify_meaning"
+  ],
+  [
+   "sp_render_pano",
+   "sp_verify_resolution"
+  ],
+  [
+   "sp_scene_cloud",
+   "sp_encode_ladder"
+  ],
+  [
+   "sp_scene_cloud",
+   "sp_encode_scenes"
+  ],
+  [
+   "sp_scene_cloud",
+   "sp_encode_windows"
+  ],
+  [
+   "sp_scene_cloud",
+   "sp_record_stream"
+  ],
+  [
+   "sp_verify_meaning",
+   "sp_assemble_study"
+  ],
+  [
+   "sp_verify_resolution",
+   "sp_assemble_study"
+  ],
+  [
+   "swissALTI3D tile CSV, dem_cache",
+   "extend_geodata"
+  ],
+  [
+   "swissSURFACE3D (swisstopo)",
+   "sp_encode_scenes"
+  ],
+  [
+   "swissSURFACE3D (swisstopo)",
+   "sp_scene_cloud"
+  ],
+  [
+   "swissSURFACE3D Raster 0.5 m DSM + national 2 m DSM + swissALTI3D 2 m",
+   "sp_record_stream"
+  ],
+  [
+   "swissSURFACE3D Raster 0.5 m DSM + national 2 m DSM + swissALTI3D 2 m",
+   "sp_scene_cloud"
+  ],
+  [
+   "vitl patch8x8",
+   "extract_vitl_patch_stream"
+  ],
+  [
+   "vitl patch8x8",
+   "s32"
+  ],
+  [
+   "vitl patch8x8",
+   "s35"
+  ],
+  [
+   "vitl patch8x8",
+   "s36"
+  ],
+  [
+   "vitl patch8x8",
+   "s37"
+  ],
+  [
+   "vjepa2_1_vitG_384 (vjepa2_v2)",
+   "extract_vjepa2"
+  ]
+ ],
+ "positions": {
+  "GBIF": [
+   0,
+   0
+  ],
+  "apple": [
+   0,
+   1
+  ],
+  "bing": [
+   0,
+   2
+  ],
+  "commons": [
+   0,
+   3
+  ],
+  "flickr": [
+   0,
+   4
+  ],
+  "google": [
+   0,
+   5
+  ],
+  "mapillary_expansion": [
+   0,
+   6
+  ],
+  "mapillary_pano_ch": [
+   0,
+   7
+  ],
+  "mapillary_sequence": [
+   0,
+   8
+  ],
+  "Copernicus GLO-30": [
+   1,
+   0
+  ],
+  "cantonal LiDAR (AG 85, GE \u2265100, NE ~120 pts/m\u00b2; LU/SO/BL/JU 12\u201316)": [
+   1,
+   1
+  ],
+  "swissALTI3D tile CSV, dem_cache": [
+   1,
+   2
+  ],
+  "swissSURFACE3D (swisstopo)": [
+   1,
+   3
+  ],
+  "swissSURFACE3D Raster 0.5 m DSM + national 2 m DSM + swissALTI3D 2 m": [
+   1,
+   4
+  ],
+  "swissTLM3D + SWISSBUILDINGS3D": [
+   1,
+   5
+  ],
+  "BLN (162), ISOS, SchweizMobil / TLM Wanderwege": [
+   2,
+   0
+  ],
+  "LABES / BAFU": [
+   2,
+   1
+  ],
+  "STL \u2014 Landschaftstypologie Schweiz": [
+   2,
+   2
+  ],
+  "YFCC100M, ScenicOrNot, Place Pulse 2.0": [
+   2,
+   3
+  ],
+  "biogeoregions (6) \u00b7 cantons (26) \u00b7 altitude bands (8)": [
+   2,
+   4
+  ],
+  "capture metadata (source, camera make/model, capture day, month)": [
+   2,
+   5
+  ],
+  "apple/aim-7B (aim_v2)": [
+   3,
+   0
+  ],
+  "dinov3_vit7b16 (7b_v2)": [
+   3,
+   1
+  ],
+  "dinov3_vith16plus (vith16plus)": [
+   3,
+   2
+  ],
+  "dinov3_vitl16 (vitl_v2)": [
+   3,
+   3
+  ],
+  "synthetic": [
+   3,
+   4
+  ],
+  "vjepa2_1_vitG_384 (vjepa2_v2)": [
+   3,
+   5
+  ],
+  "Layer-A sidecars (7b / aim / vjepa2)": [
+   4,
+   0
+  ],
+  "vitl patch8x8": [
+   4,
+   1
+  ],
+  "dinov3_vitl16_dinotxt (tet1280d20h24l)": [
+   5,
+   0
+  ],
+  "interrogation/textbridge.py": [
+   5,
+   1
+  ],
+  "4\u00d74 check-arm SAEs": [
+   6,
+   0
+  ],
+  "lattice8_vitl_m32768_k64 (e2/e20/e40 \u2192 converged e70/e80)": [
+   6,
+   1
+  ],
+  "sae_<tag>_m{16384,32768,131072}_k{32,64}[_seed]": [
+   6,
+   2
+  ],
+  "sae_match": [
+   6,
+   3
+  ],
+  "DINOv3-7B flora/texture teacher": [
+   7,
+   0
+  ],
+  "bidirectional_model (JointModel)": [
+   7,
+   1
+  ],
+  "facebook/mask2former-swin-large-mapillary-vistas-semantic": [
+   7,
+   2
+  ],
+  "facebook/sam3": [
+   7,
+   3
+  ],
+  "s06 Leiden": [
+   7,
+   4
+  ],
+  "s07h spherical k-means": [
+   7,
+   5
+  ],
+  "s09 HDBSCAN": [
+   7,
+   6
+  ],
+  "s09b FINCH": [
+   7,
+   7
+  ],
+  "s09c soft mixture": [
+   7,
+   8
+  ],
+  "s32 / s35 / s38 axis discovery": [
+   7,
+   9
+  ],
+  "s44 / s45 / s49 contiguity-constrained Ward": [
+   7,
+   10
+  ],
+  "s46 location probe": [
+   7,
+   11
+  ],
+  "s49 STL cell probe": [
+   7,
+   12
+  ],
+  "s51 STL probe": [
+   7,
+   13
+  ],
+  "_gen_corrected_crops": [
+   8,
+   0
+  ],
+  "_proto_apple": [
+   8,
+   1
+  ],
+  "acquire_proxies": [
+   8,
+   2
+  ],
+  "archive_transcode_jxl": [
+   8,
+   3
+  ],
+  "build_corrected_manifest": [
+   8,
+   4
+  ],
+  "category_filter": [
+   8,
+   5
+  ],
+  "commons_fetch_pack": [
+   8,
+   6
+  ],
+  "commons_geo_count": [
+   8,
+   7
+  ],
+  "commons_harvest": [
+   8,
+   8
+  ],
+  "crop_qc": [
+   8,
+   9
+  ],
+  "download_flora_teacher": [
+   8,
+   10
+  ],
+  "exp_lens_backfill": [
+   8,
+   11
+  ],
+  "extend_geodata": [
+   8,
+   12
+  ],
+  "extend_manifest": [
+   8,
+   13
+  ],
+  "flickr_even_sample": [
+   8,
+   14
+  ],
+  "flickr_fetch_pack": [
+   8,
+   15
+  ],
+  "flickr_harvest": [
+   8,
+   16
+  ],
+  "gbif_flora_harvest": [
+   8,
+   17
+  ],
+  "harvest_wikimedia": [
+   8,
+   18
+  ],
+  "mapillary_census": [
+   8,
+   19
+  ],
+  "mapillary_expansion_scrape": [
+   8,
+   20
+  ],
+  "reconstruct_missing_shards": [
+   8,
+   21
+  ],
+  "reproject_fix": [
+   8,
+   22
+  ],
+  "reshard_sequence_v2": [
+   8,
+   23
+  ],
+  "s01": [
+   8,
+   24
+  ],
+  "s_content_gate": [
+   8,
+   25
+  ],
+  "scrape_missing": [
+   8,
+   26
+  ],
+  "seq_camera_lookup": [
+   8,
+   27
+  ],
+  "seq_lens_backfill": [
+   8,
+   28
+  ],
+  "subset_repack": [
+   8,
+   29
+  ],
+  "undistort_expansion": [
+   8,
+   30
+  ],
+  "undistort_lens": [
+   8,
+   31
+  ],
+  "undistort_seq": [
+   8,
+   32
+  ],
+  "v2_reconcile": [
+   8,
+   33
+  ],
+  "_sanity_patch_cls": [
+   9,
+   0
+  ],
+  "_test_expansion_mode": [
+   9,
+   1
+  ],
+  "alignment (row map)": [
+   9,
+   2
+  ],
+  "certify_patch_stream": [
+   9,
+   3
+  ],
+  "extract_7b": [
+   9,
+   4
+  ],
+  "extract_7b_patch_sample": [
+   9,
+   5
+  ],
+  "extract_aim": [
+   9,
+   6
+  ],
+  "extract_fused_v2": [
+   9,
+   7
+  ],
+  "extract_vith16plus": [
+   9,
+   8
+  ],
+  "extract_vith16plus_parallel": [
+   9,
+   9
+  ],
+  "extract_vitl_patch_stream": [
+   9,
+   10
+  ],
+  "extract_vjepa2": [
+   9,
+   11
+  ],
+  "make_patch_sample_list": [
+   9,
+   12
+  ],
+  "patch_token_layers": [
+   9,
+   13
+  ],
+  "s02": [
+   9,
+   14
+  ],
+  "rigor": [
+   10,
+   0
+  ],
+  "run_pipeline": [
+   10,
+   1
+  ],
+  "s03": [
+   10,
+   2
+  ],
+  "s03b": [
+   10,
+   3
+  ],
+  "s03c": [
+   10,
+   4
+  ],
+  "s04": [
+   10,
+   5
+  ],
+  "s04r": [
+   10,
+   6
+  ],
+  "s05": [
+   10,
+   7
+  ],
+  "s06": [
+   10,
+   8
+  ],
+  "s07": [
+   10,
+   9
+  ],
+  "s07b": [
+   10,
+   10
+  ],
+  "s07c": [
+   10,
+   11
+  ],
+  "s07e": [
+   10,
+   12
+  ],
+  "s07f": [
+   10,
+   13
+  ],
+  "s07g": [
+   10,
+   14
+  ],
+  "s07h": [
+   10,
+   15
+  ],
+  "s07i": [
+   10,
+   16
+  ],
+  "s07j": [
+   10,
+   17
+  ],
+  "s07k": [
+   10,
+   18
+  ],
+  "s07l": [
+   10,
+   19
+  ],
+  "s07m": [
+   10,
+   20
+  ],
+  "s07n": [
+   10,
+   21
+  ],
+  "s07o": [
+   10,
+   22
+  ],
+  "s08": [
+   10,
+   23
+  ],
+  "s09": [
+   10,
+   24
+  ],
+  "s09b": [
+   10,
+   25
+  ],
+  "s09c": [
+   10,
+   26
+  ],
+  "s09mst": [
+   10,
+   27
+  ],
+  "s10": [
+   10,
+   28
+  ],
+  "s11": [
+   10,
+   29
+  ],
+  "s11b": [
+   10,
+   30
+  ],
+  "s11c": [
+   10,
+   31
+  ],
+  "s12": [
+   10,
+   32
+  ],
+  "s12b": [
+   10,
+   33
+  ],
+  "s13": [
+   10,
+   34
+  ],
+  "s14": [
+   10,
+   35
+  ],
+  "s_control_c": [
+   10,
+   36
+  ],
+  "s_local_neighbors": [
+   10,
+   37
+  ],
+  "synthetic_validation": [
+   10,
+   38
+  ],
+  "s15": [
+   11,
+   0
+  ],
+  "s16": [
+   11,
+   1
+  ],
+  "s16b": [
+   11,
+   2
+  ],
+  "s17": [
+   11,
+   3
+  ],
+  "s18": [
+   11,
+   4
+  ],
+  "s19": [
+   11,
+   5
+  ],
+  "s19c": [
+   11,
+   6
+  ],
+  "s19gpu": [
+   11,
+   7
+  ],
+  "s19x": [
+   11,
+   8
+  ],
+  "s20": [
+   11,
+   9
+  ],
+  "s21": [
+   11,
+   10
+  ],
+  "s21rd": [
+   11,
+   11
+  ],
+  "s22": [
+   11,
+   12
+  ],
+  "s23": [
+   11,
+   13
+  ],
+  "s24": [
+   11,
+   14
+  ],
+  "s25": [
+   11,
+   15
+  ],
+  "s26": [
+   11,
+   16
+  ],
+  "s27dim": [
+   11,
+   17
+  ],
+  "s27dk": [
+   11,
+   18
+  ],
+  "s27k": [
+   11,
+   19
+  ],
+  "s27kt": [
+   11,
+   20
+  ],
+  "s27seg": [
+   11,
+   21
+  ],
+  "s27sweep": [
+   11,
+   22
+  ],
+  "s31": [
+   12,
+   0
+  ],
+  "s32": [
+   12,
+   1
+  ],
+  "s33": [
+   12,
+   2
+  ],
+  "s34": [
+   12,
+   3
+  ],
+  "s38": [
+   12,
+   4
+  ],
+  "s38b": [
+   12,
+   5
+  ],
+  "s38c": [
+   12,
+   6
+  ],
+  "s_archetypes": [
+   12,
+   7
+  ],
+  "s_archetypes_ksweep": [
+   12,
+   8
+  ],
+  "s_axes_extra": [
+   12,
+   9
+  ],
+  "stage_b_patch": [
+   12,
+   10
+  ],
+  "dinotxt_bridge": [
+   13,
+   0
+  ],
+  "legc_axis_concepts": [
+   13,
+   1
+  ],
+  "legc_caption_concept": [
+   13,
+   2
+  ],
+  "legc_corpus_extract": [
+   13,
+   3
+  ],
+  "legc_indicator_probes": [
+   13,
+   4
+  ],
+  "legc_vocab_probes": [
+   13,
+   5
+  ],
+  "s30extract": [
+   13,
+   6
+  ],
+  "s30id": [
+   13,
+   7
+  ],
+  "s30refuse": [
+   13,
+   8
+  ],
+  "s30retry": [
+   13,
+   9
+  ],
+  "s30sample": [
+   13,
+   10
+  ],
+  "s30serve": [
+   13,
+   11
+  ],
+  "s42": [
+   13,
+   12
+  ],
+  "s43": [
+   13,
+   13
+  ],
+  "int_cav": [
+   14,
+   0
+  ],
+  "int_curvature": [
+   14,
+   1
+  ],
+  "int_hubness": [
+   14,
+   2
+  ],
+  "int_io": [
+   14,
+   3
+  ],
+  "int_ivica": [
+   14,
+   4
+  ],
+  "int_leace": [
+   14,
+   5
+  ],
+  "int_sae": [
+   14,
+   6
+  ],
+  "int_sae_fitpath": [
+   14,
+   7
+  ],
+  "int_sae_match": [
+   14,
+   8
+  ],
+  "int_textbridge": [
+   14,
+   9
+  ],
+  "int_topology": [
+   14,
+   10
+  ],
+  "s35": [
+   14,
+   11
+  ],
+  "s36": [
+   14,
+   12
+  ],
+  "s37": [
+   14,
+   13
+  ],
+  "s37b": [
+   14,
+   14
+  ],
+  "s37c_sel": [
+   14,
+   15
+  ],
+  "s37c_terms": [
+   14,
+   16
+  ],
+  "s39": [
+   15,
+   0
+  ],
+  "s39b": [
+   15,
+   1
+  ],
+  "s39c": [
+   15,
+   2
+  ],
+  "s39d": [
+   15,
+   3
+  ],
+  "s39e": [
+   15,
+   4
+  ],
+  "s39f": [
+   15,
+   5
+  ],
+  "s39fd": [
+   15,
+   6
+  ],
+  "s39g": [
+   15,
+   7
+  ],
+  "s39h": [
+   15,
+   8
+  ],
+  "s40cap": [
+   15,
+   9
+  ],
+  "s40sel": [
+   15,
+   10
+  ],
+  "s41": [
+   15,
+   11
+  ],
+  "s44": [
+   15,
+   12
+  ],
+  "s44maps": [
+   15,
+   13
+  ],
+  "s45": [
+   15,
+   14
+  ],
+  "s46": [
+   15,
+   15
+  ],
+  "s47": [
+   15,
+   16
+  ],
+  "s48": [
+   15,
+   17
+  ],
+  "s49": [
+   15,
+   18
+  ],
+  "s50": [
+   15,
+   19
+  ],
+  "s51": [
+   15,
+   20
+  ],
+  "s52": [
+   15,
+   21
+  ],
+  "ea00": [
+   16,
+   0
+  ],
+  "ea01": [
+   16,
+   1
+  ],
+  "ea02": [
+   16,
+   2
+  ],
+  "ea03": [
+   16,
+   3
+  ],
+  "ea04": [
+   16,
+   4
+  ],
+  "ea05": [
+   16,
+   5
+  ],
+  "ea06": [
+   16,
+   6
+  ],
+  "ea_battery": [
+   16,
+   7
+  ],
+  "ea_common": [
+   16,
+   8
+  ],
+  "ea_run": [
+   16,
+   9
+  ],
+  "dedup_export": [
+   17,
+   0
+  ],
+  "dedup_init": [
+   17,
+   1
+  ],
+  "dedup_phash": [
+   17,
+   2
+  ],
+  "dedup_selector": [
+   17,
+   3
+  ],
+  "v2g_decision": [
+   17,
+   4
+  ],
+  "v2g_holdout": [
+   17,
+   5
+  ],
+  "v2g_score": [
+   17,
+   6
+  ],
+  "v2g_transfer": [
+   17,
+   7
+  ],
+  "v2gates_init": [
+   17,
+   8
+  ],
+  "eu_build_dsm2": [
+   18,
+   0
+  ],
+  "eu_fetch_ag": [
+   18,
+   1
+  ],
+  "eu_fetch_ne": [
+   18,
+   2
+  ],
+  "eu_fill_in_ch": [
+   18,
+   3
+  ],
+  "eu_identity_check": [
+   18,
+   4
+  ],
+  "eu_regions": [
+   18,
+   5
+  ],
+  "eu_sidecars": [
+   18,
+   6
+  ],
+  "sp_assemble_study": [
+   18,
+   7
+  ],
+  "sp_build_viewpoints": [
+   18,
+   8
+  ],
+  "sp_encode_ladder": [
+   18,
+   9
+  ],
+  "sp_encode_scenes": [
+   18,
+   10
+  ],
+  "sp_encode_windows": [
+   18,
+   11
+  ],
+  "sp_extent_analysis": [
+   18,
+   12
+  ],
+  "sp_fetch_dsm2_national": [
+   18,
+   13
+  ],
+  "sp_fetch_glo30": [
+   18,
+   14
+  ],
+  "sp_fetch_pilot": [
+   18,
+   15
+  ],
+  "sp_field_analysis": [
+   18,
+   16
+  ],
+  "sp_ladder_analysis": [
+   18,
+   17
+  ],
+  "sp_lever_summary": [
+   18,
+   18
+  ],
+  "sp_measure_grid_sharing": [
+   18,
+   19
+  ],
+  "sp_national_ladder_analysis": [
+   18,
+   20
+  ],
+  "sp_pool_grid": [
+   18,
+   21
+  ],
+  "sp_prep_rasters": [
+   18,
+   22
+  ],
+  "sp_record_battery": [
+   18,
+   23
+  ],
+  "sp_record_build": [
+   18,
+   24
+  ],
+  "sp_record_stream": [
+   18,
+   25
+  ],
+  "sp_render_pano": [
+   18,
+   26
+  ],
+  "sp_scene_cloud": [
+   18,
+   27
+  ],
+  "sp_spike_analysis": [
+   18,
+   28
+  ],
+  "sp_verify_meaning": [
+   18,
+   29
+  ],
+  "sp_verify_resolution": [
+   18,
+   30
+  ],
+  "at_partition": [
+   19,
+   0
+  ],
+  "at_process": [
+   19,
+   1
+  ],
+  "pt_build_partition": [
+   19,
+   2
+  ],
+  "pt_partition": [
+   19,
+   3
+  ],
+  "pt_units": [
+   19,
+   4
+  ],
+  "AXIS_ATLAS_DONE.marker": [
+   20,
+   0
+  ],
+  "AXIS_BATTERY_CERTIFIED.marker": [
+   20,
+   1
+  ],
+  "B14_BATTERY_CERTIFIED.marker": [
+   20,
+   2
+  ],
+  "CAPTION_CONCEPT_BATTERY_CERTIFIED.marker": [
+   20,
+   3
+  ],
+  "CHANNEL_B_CERTIFIED.marker": [
+   20,
+   4
+  ],
+  "CHANNEL_B_VALIDATION_DONE.marker": [
+   20,
+   5
+  ],
+  "CONTENT_GATE_CERTIFIED.marker": [
+   20,
+   6
+  ],
+  "CONTENT_REGIONS_CERTIFIED.marker": [
+   20,
+   7
+  ],
+  "CURVATURE_BATTERY_CERTIFIED.marker": [
+   20,
+   8
+  ],
+  "DIMREGION_SEGMENT_CERTIFIED.marker": [
+   20,
+   9
+  ],
+  "DIMREGION_TRANSITIONS_CERTIFIED.marker": [
+   20,
+   10
+  ],
+  "DIMREGION_ZONES_CERTIFIED.marker": [
+   20,
+   11
+  ],
+  "DINOTXT_ATOM_PASS_CERTIFIED.marker": [
+   20,
+   12
+  ],
+  "DINOTXT_BRIDGE_CERTIFIED.marker": [
+   20,
+   13
+  ],
+  "DINOV3_S07F_DONE.marker": [
+   20,
+   14
+  ],
+  "DIRECTION_NAMING_CERTIFIED.marker": [
+   20,
+   15
+  ],
+  "ELEMENT_ATLAS_BATTERY_CERTIFIED.marker": [
+   20,
+   16
+  ],
+  "ENV_AXES_BATTERY_CERTIFIED.marker": [
+   20,
+   17
+  ],
+  "EXPANSION_RECONCILED.marker": [
+   20,
+   18
+  ],
+  "EXP_CORRECTION_DONE.marker": [
+   20,
+   19
+  ],
+  "GAP_BATTERY_CERTIFIED.marker": [
+   20,
+   20
+  ],
+  "GEODESIC_BATTERY_CERTIFIED.marker": [
+   20,
+   21
+  ],
+  "LEGC_PROBE_BATTERY_CERTIFIED.marker": [
+   20,
+   22
+  ],
+  "LOCAL_AXIS_BATTERY_CERTIFIED.marker": [
+   20,
+   23
+  ],
+  "LOCAL_SPECTRUM_BATTERY_CERTIFIED.marker": [
+   20,
+   24
+  ],
+  "META_ALIGNMENT_REPAIRED.marker": [
+   20,
+   25
+  ],
+  "MULTIEXT_BATTERY_CERTIFIED.marker": [
+   20,
+   26
+  ],
+  "MULTISCALE_BATTERY_CERTIFIED.marker": [
+   20,
+   27
+  ],
+  "PARTITION_REGISTERED.marker": [
+   20,
+   28
+  ],
+  "PATCH_STREAM_CERTIFIED.marker": [
+   20,
+   29
+  ],
+  "PHASE1_DONE.marker": [
+   20,
+   30
+  ],
+  "RECORD_STREAM_IDENTITY_CERTIFIED.marker": [
+   20,
+   31
+  ],
+  "REGION_AXES_DERIVED.marker": [
+   20,
+   32
+  ],
+  "REGION_CROP_TERMS_DONE.marker": [
+   20,
+   33
+  ],
+  "REGION_SAE_BATTERY_CERTIFIED.marker": [
+   20,
+   34
+  ],
+  "REGION_SAE_DONE.marker": [
+   20,
+   35
+  ],
+  "REGION_TERMS_DONE.marker": [
+   20,
+   36
+  ],
+  "S07E_RESTALE_DONE.marker": [
+   20,
+   37
+  ],
+  "S07K_GAP_AXIS_DONE.marker": [
+   20,
+   38
+  ],
+  "S07L_RETRY_DONE.marker": [
+   20,
+   39
+  ],
+  "S07M_DONE.marker": [
+   20,
+   40
+  ],
+  "S20_REDO_DONE.marker": [
+   20,
+   41
+  ],
+  "SAE_BATTERY_CERTIFIED.marker": [
+   20,
+   42
+  ],
+  "SEQ_USB_DONE.marker": [
+   20,
+   43
+  ],
+  "SPATIAL_RECORD_BATTERY_CERTIFIED.marker": [
+   20,
+   44
+  ],
+  "STAGE_B_DONE.marker": [
+   20,
+   45
+  ],
+  "STATS_EXTENSION_DONE.marker": [
+   20,
+   46
+  ],
+  "STL_DISCOVERY_CERTIFIED.marker": [
+   20,
+   47
+  ],
+  "TARGETED_CAPTIONS_DONE.marker": [
+   20,
+   48
+  ],
+  "UNITS_BATTERY_CERTIFIED.marker": [
+   20,
+   49
+  ],
+  "V2_ALIGNMENT_ATTESTED.marker": [
+   20,
+   50
+  ],
+  "VJEPA2_CHAIN_DONE.marker": [
+   20,
+   51
+  ],
+  "VJEPA2_MST_REPAIR_DONE.marker": [
+   20,
+   52
+  ],
+  "VJEPA2_PCA1024_REBUILD_DONE.marker": [
+   20,
+   53
+  ],
+  "VLM_CHARACTERIZATION_DONE.marker": [
+   20,
+   54
+  ],
+  "WS12_TIER1_DONE.marker": [
+   20,
+   55
+  ],
+  "ZONE_CONCEPTS_CERTIFIED.marker": [
+   20,
+   56
+  ]
+ },
+ "columns": {
+  "Image corpora": 0,
+  "Terrain / point clouds": 1,
+  "Indicators, typologies, administrative layers": 2,
+  "Frame embedding backbones": 3,
+  "Patch / region stream": 4,
+  "Text bridge": 5,
+  "Sparse autoencoders": 6,
+  "Probes and clustering paradigms": 7,
+  "Ingestion & corpus": 8,
+  "Embeddings & alignment": 9,
+  "Geometry & clustering": 10,
+  "WS1/WS2 structure probes": 11,
+  "Axes": 12,
+  "Language": 13,
+  "Interrogation & SAEs": 14,
+  "Regional atoms & regions": 15,
+  "Element atlas": 16,
+  "Gates & dedup": 17,
+  "Spatial leg": 18,
+  "Partition & atlas": 19,
+  "Certification markers": 20
+ }
+}

@@ -71,6 +71,16 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-16 13:40 — ATLAS D1 PROCESS GRAPH REGENERATED FROM THE CODE (user: the hand-drawn version "missing all of
+  the models and most of the processes and tests").** Two code surveys → `v2/atlas/inventory/steps.md` (230 step modules
+  incl. ingestion, extraction, s01–s52, interrogation, element atlas, gates/dedup, and the spatial + partition modules
+  added from their docstrings; each with purpose / inputs / outputs / tests / marker) and `inventory/models.md` (28
+  models in 8 groups + 21 data sources). `atlas_process.py` builds the graph from them (edges = declared inputs naming
+  a step or one of its artifacts, model consumers, the PIPELINE_FLOW edges, marker checkers): **336 nodes, 493
+  edges**; outputs `figures/D1_process.html` (standalone pan/zoom SVG, hover = full record, click = edges), a print
+  overview and 13 per-section pages, `process_graph.json`. Known gaps: 22 helper/test scripts have no resolvable
+  edge (listed by the builder); models without a v2 consumer are v1-only or registry-only (correct). Inventories are
+  drafts from the code, for the user's check.
 - **2026-09-16 12:45 — PARTITION GEOMETRY PRIMITIVES CERTIFIED (`v2/partition/units.py`, battery PASS) + 1-km USAGE SURVEY.**
   Survey (all of s38/s39/s44–s49/s34/legc): the whole s44→s49 chain binds frames to cells ONCE (`s39.build_units`,
   cell_m from `element_atlas_registration.yaml`; one literal 1000.0 in s47), then every spatial primitive assumes the
