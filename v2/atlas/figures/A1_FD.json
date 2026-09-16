@@ -1,0 +1,26 @@
+{
+ "figure": "A1_FD",
+ "made": "2026-09-16T12:56:52",
+ "inputs": [
+  "layers/axis_cells_FD.parquet",
+  "env_axes/<frame>/env_axes_table.parquet",
+  "v2/partition"
+ ],
+ "layer_meta": {
+  "frame": "FD",
+  "K": 76,
+  "variant": "7b_v2",
+  "n_frames": 16576564,
+  "n_cells": 40594,
+  "partition_coords_sha1": "f75436b3d54281527de62872a61c1aa539163d13",
+  "partition_code_sha1": "ab7cee18da46c71876a2e4897afbb52b8842ad72",
+  "axes_dir": "env_axes/FD",
+  "built": "2026-09-16T12:56:06",
+  "seconds": 560.4
+ },
+ "K": 76,
+ "raster_res_m": 400.0,
+ "singles": [],
+ "rule": "titles are channel-A pole terms verbatim; badges from s38 attribution/extent; no names invented",
+ "seconds": 3.7
+}

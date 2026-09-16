@@ -1,0 +1,12 @@
+{
+ "frame": "FD",
+ "K": 76,
+ "variant": "7b_v2",
+ "n_frames": 16576564,
+ "n_cells": 40594,
+ "partition_coords_sha1": "f75436b3d54281527de62872a61c1aa539163d13",
+ "partition_code_sha1": "ab7cee18da46c71876a2e4897afbb52b8842ad72",
+ "axes_dir": "env_axes/FD",
+ "built": "2026-09-16T12:56:06",
+ "seconds": 560.4
+}
