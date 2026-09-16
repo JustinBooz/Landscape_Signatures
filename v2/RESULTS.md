@@ -283,6 +283,21 @@ Variant `vitl_v2` = the raw ViT-L CLS (1024-d, L2) of the certified patch stream
 
 The place unit of v2 from 2026-09-16 on (user: "get rid of the 1 km convention entirely"): a quadtree over LV95 (root 524,288 m at 2,480,000 / 1,070,000) split while a cell holds ≥ 400 frames down to a 12.5 m floor (leaf 16 m), children below 200 frames merged into their densest sibling (frames to that sibling's nearest leaf; a split whose densest child is below 200 is undone). Grid-aligned unions of squares with stable ids (anchor square). On the 16,576,564-frame corpus (coords sha f75436b3d542): **40,594 cells, frames per cell median 376 (p10 229, p90 632, max 9,442 in one 16 m cell), 0 under the minimum**; sizes — 16 m: 2,595 cells / 7.5 %; 32 m: 2,845 cells / 7.2 %; 64 m: 4,999 cells / 12.3 %; 128 m: 6,096 cells / 15.1 %; 256 m: 6,312 cells / 15.7 %; 512 m: 7,597 cells / 18.8 %; 1024 m: 8,650 cells / 20.3 %; 2048 m: 1,263 cells / 2.8 %; 4096 m: 205 cells / 0.4 %; 8192 m: 28 cells / 0.1 %; 16384 m: 4 cells / 0.0 %. Stability under a 50 % frame subsample: adjusted Rand 0.653 vs the full partition (ids change where a leaf changes depth). Battery PASS (assignment, counts, sizes, stability); marker pins the code and coordinate shas. Every 1-km product remains on disk as the comparison layer until its partition re-run is compared against it.
 
+## 5c. Content regions on the adaptive partition — F3 (2026-09-16 18:22; `outputs_v2_7b/content_regions_P/F3`; the 1-km run stays on disk as the comparison layer)
+
+Same instrument (s44: contiguity-constrained Ward on the capture-residualised F3 cell field, K ladder, four validity tests: sharper-than-smooth against 200 Gaussian-field nulls, split-half, cross-backbone AIM / V-JEPA2, capture), geometry through the partition primitives (queen adjacency to order 3, metre variograms, GRF null on a 150 m lattice). 40,594 cells (all in one component), 4,550,470 drawn frames (cap 120 per cell), split-half reliability of the cell field r median 0.699 (0.50–0.92), practical variogram range median 5.8 km, nugget share 0.26. Validity ladder, partition vs 1-km comparison layer (n_valid / n_regions, share of cells in valid regions, split-half ARI, ARI AIM, ARI V-JEPA2):
+
+| K | partition | 1-km layer |
+|---|---|---|
+| 6 | 4/6 · 0.95 · 0.66 · 0.71 · 0.71 | 4/6 · 0.73 · 0.42 · 0.60 · 0.58 |
+| 8 | 5/8 · 0.92 · 0.69 · 0.82 · 0.79 | 6/8 · 0.73 · 0.54 · 0.49 · 0.59 |
+| 12 | 7/12 · 0.83 · 0.43 · 0.77 · 0.77 | 10/12 · 0.73 · 0.42 · 0.69 · 0.58 |
+| 16 | 9/16 · 0.69 · 0.40 · 0.69 · 0.48 | 13/16 · 0.88 · 0.31 · 0.52 · 0.34 |
+| 24 | 11/24 · 0.55 · 0.37 · 0.64 · 0.45 | 15/24 · 0.77 · 0.34 · 0.60 · 0.43 |
+| 48 | 19/48 · 0.36 · 0.38 · 0.50 · 0.40 | 24/48 · 0.50 · 0.37 · 0.62 · 0.46 |
+
+Working rung 16 on the partition (48 on the 1-km layer). Reading: on equal-count cells the coarse regionalisation is markedly more reproducible — at K 6–12 the split-half and cross-backbone agreement rise by 0.1–0.3 and the valid regions cover 83–95 % of cells — while fewer regions pass at K ≥ 12 (7/12 vs 10/12), i.e. the 1-km lattice had been counting regions carved from sparse alpine cells that the equal-count partition merges. Alignment with the external layers is unchanged in kind (AMI zone_k48 0.44 vs 0.40 at K 12; biogeoregion 0.43 vs 0.46). FD on the partition follows; the per-region profiles, atoms and the remaining chain (s45–s49) are re-run on the partition before any of this replaces the §10 numbers. Figure `v2/atlas/figures/A2_F3_K12_partition.png` (+ K16).
+
 ## 6. Spatial leg (frozen 3-D encoders, design v0.4 §2A; measurements only — no findings about Switzerland)
 
 **Stage-0 pilot, tile 2559-1142 Montreux, delivered 2026-08-26 15:22** (`v2/spatial/pilot/out/STUDY_NOTES.md`, `record_compact.npz`, `figures/`):

@@ -1,0 +1,12 @@
+{
+ "figure": "A2_F3_K12_partition.png",
+ "made": "2026-09-16T18:23:05",
+ "root": "content_regions_P",
+ "frame": "F3",
+ "K": 12,
+ "n_valid": 7,
+ "n_cells": 40594,
+ "meta_code_sha": "55ff34fb638c",
+ "rule": "region ids are indices; terms = s44 extreme-axis pole terms verbatim; desaturated = failed validity",
+ "seconds": 0.3
+}

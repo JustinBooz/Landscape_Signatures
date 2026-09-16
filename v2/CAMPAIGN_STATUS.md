@@ -72,6 +72,11 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-16 18:30 — F3 CONTENT REGIONS ON THE PARTITION DONE (4.4 h of nulls); FD running.** 40,594 cells, working
+  rung 16. Against the 1-km comparison layer the coarse regionalisation is more reproducible (K 6: split-half ARI 0.66
+  vs 0.42, cross-backbone 0.71/0.71 vs 0.60/0.58, 95 % vs 73 % of cells in valid regions; K 12: 7/12 valid covering
+  83 % vs 10/12 covering 73 %, cross-backbone 0.77/0.77 vs 0.69/0.58). RESULTS §5c holds the ladder; A2 rendered on
+  the partition at K 12 and 16 and sent. FD regions next (~2 h with the threaded FFT).
 - **2026-09-16 17:30 — SPATIAL PAUSED AT THE USER'S WORD (17:25 "Pause spatial and proceed on gpu1", via the pipeline
   session): `spatial-lever-w1` stopped mid site 7 (arm B of 2623-1096; 6 sites + arm A of the 7th on disk, resumable per
   arm file); GPU 1 → `s36-refit-conv` (~10 h), GPU 0 → the 7B scene seeds. No GPU work from this session until those
