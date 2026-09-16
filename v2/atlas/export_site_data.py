@@ -52,6 +52,22 @@ def main():
         json.dump(dict(rgb=[[round(float(v), 3) for v in r] if np.isfinite(r).all() else None for r in rgbz], n=[int(v) for v in sp.n.fillna(0)], meta=json.load(open(psp.replace(".parquet", ".json")))),
                   open(os.path.join(SITE, "spatial_W4.json"), "w"), separators=(",", ":"))
         manifest["layers"].append("spatial_W4")
+    for frame in ("F3", "FD"):
+        d = os.path.join(REPO, "graph_pipeline", "outputs_v2_7b", "content_regions_P", frame)
+        if not os.path.exists(os.path.join(d, "regions.parquet")):
+            continue
+        cl = pd.read_parquet(os.path.join(d, "cells.parquet")).set_index("cell"); regs = pd.read_parquet(os.path.join(d, "regions.parquet")); lad = pd.read_parquet(os.path.join(d, "ladder.parquet"))
+        out = {"frame": frame, "rungs": {}, "ladder": lad[["K", "n_regions", "n_valid", "cells_valid_frac"]].round(3).to_dict("records")}
+        pos = cl.reindex(c.cell_id)
+        for K in (6, 8, 12, 16, 24, 32):
+            col = f"region_k{K}"
+            if col not in cl.columns:
+                continue
+            R = regs[regs.K == K].set_index("region")
+            out["rungs"][str(K)] = dict(label=[int(v) if pd.notna(v) else -1 for v in pos[col]],
+                                        regions=[dict(r=int(r), valid=bool(R.loc[r, "valid"]) if r in R.index else False, n_cells=int(R.loc[r, "n_cells"]) if r in R.index else 0,
+                                                      terms=str(R.loc[r, "extreme_axes_terms"])[:160] if r in R.index else "") for r in range(K)])
+        json.dump(out, open(os.path.join(SITE, f"regions_{frame}.json"), "w"), separators=(",", ":")); manifest["layers"].append(f"regions_{frame}")
     ps = os.path.join(LAY, "cell_samples.parquet")
     if os.path.exists(ps):
         s = pd.read_parquet(ps); s = s[s.has_thumb]

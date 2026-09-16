@@ -32,6 +32,14 @@
     layers.spatial_rgb = { name: 'spatial W4: form PC1–3 as RGB (unnamed)', rgb: sp.rgb };
     layers.spatial_n = { name: 'spatial W4: viewpoints per cell', get: i => Math.max(sp.n[i], 1), log: true, cmap: 'viridis' };
   }
+  for (const f of ['F3', 'FD']) {
+    if (!man.layers.includes('regions_' + f)) continue;
+    const rg = await (await fetch(`data/regions_${f}.json`)).json();
+    for (const K in rg.rungs) {
+      const r = rg.rungs[K]; const names = r.regions.map(x => `region ${x.r}${x.valid ? '' : ' (fails a validity test)'}: ${x.n_cells} cells${x.terms ? ' · ' + x.terms.slice(0, 80) : ''}`);
+      layers[`regions_${f}_${K}`] = { name: `${f} content regions on the partition, K ${K} (${r.regions.filter(x => x.valid).length}/${K} valid)`, cat: names, get: i => r.label[i] < 0 ? NaN : r.label[i], validMask: r.regions.map(x => x.valid) };
+    }
+  }
   const layerSel = $('layer'), axisSel = $('axis');
   for (const k in layers) { const o = document.createElement('option'); o.value = k; o.textContent = layers[k].name; layerSel.appendChild(o); }
   function fillAxes() {
@@ -58,7 +66,7 @@
       mode = 'rgb'; $('legend').innerHTML = `<b>${L.name}</b><br>colour = the cell's first three principal components of the 1,224-d Utonia read (same colour = similar 3-D form); black = no W4 read`;
     } else if (L.cat) {
       mode = 'cat'; for (let i = 0; i < cells.length; i++) value[i] = L.get(i);
-      $('legend').innerHTML = `<b>${L.name}</b><br>` + L.cat.map((n, j) => `<span style="color:${rgb(tab20(j))}">■</span> ${n}`).join('<br>');
+      $('legend').innerHTML = `<b>${L.name}</b><br>` + L.cat.map((n, j) => `<span style="color:${rgb(tab20(j))}">■</span> ${n}`).join('<br>'); $('legend').style.maxWidth = '520px';
     } else {
       mode = 'seq'; const vals = []; for (let i = 0; i < cells.length; i++) { value[i] = L.log ? Math.log10(L.get(i)) : L.get(i); vals.push(value[i]); }
       vals.sort((a, b) => a - b); vmin = vals[0]; vmax = vals[vals.length - 1];
@@ -68,7 +76,7 @@
   function colorOf(i) {
     if (mode === 'rgb') { const c = layers[layerSel.value].rgb[i]; return c ? rgb(c.map(x => x * 255)) : '#000'; }
     const v = value[i]; if (!isFinite(v)) return '#000';
-    if (mode === 'cat') return rgb(tab20(v));
+    if (mode === 'cat') { const L = layers[layerSel.value]; const c = tab20(v); return (L.validMask && !L.validMask[v]) ? rgb(c.map(x => 0.35 * x + 0.65 * 60)) : rgb(c); }
     return mode === 'div' ? rgb(rdbu(v / vmax)) : rgb(viridis((v - vmin) / (vmax - vmin || 1)));
   }
   // view + drawing
