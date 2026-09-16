@@ -1,0 +1,19 @@
+{
+ "figure": "C1_capture",
+ "made": "2026-09-16T13:07:51",
+ "inputs": [
+  "layers/capture_cells.parquet"
+ ],
+ "sources": [
+  "apple",
+  "commons",
+  "flickr",
+  "google",
+  "mapillary_expansion",
+  "mapillary_pano",
+  "mapillary_pano_ch",
+  "mapillary_sequence"
+ ],
+ "public": false,
+ "seconds": 0.4
+}

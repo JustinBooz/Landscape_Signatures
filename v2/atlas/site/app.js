@@ -20,6 +20,13 @@
     axisData[f] = { meta, arr };
     layers['axis_' + f] = { name: `${f} axes (${meta.K})`, axes: meta.axes, frame: f };
   }
+  if (man.layers.includes('capture')) {
+    const cap = await (await fetch('data/capture.json')).json();
+    layers.capture_dominant = { name: 'capture: dominant source', cat: cap.sources, get: i => cap.dominant[i] };
+    layers.capture_share = { name: 'capture: dominant-source share', get: i => cap.share[i], cmap: 'viridis' };
+    layers.capture_entropy = { name: 'capture: source entropy (nats)', get: i => cap.entropy[i], cmap: 'viridis' };
+    layers.capture_nsrc = { name: 'capture: number of sources', get: i => cap.n_sources[i], cmap: 'viridis' };
+  }
   const layerSel = $('layer'), axisSel = $('axis');
   for (const k in layers) { const o = document.createElement('option'); o.value = k; o.textContent = layers[k].name; layerSel.appendChild(o); }
   function fillAxes() {
@@ -32,6 +39,8 @@
   const viridis = t => { const c = [[68, 1, 84], [59, 82, 139], [33, 145, 140], [94, 201, 98], [253, 231, 37]]; const x = Math.min(Math.max(t, 0), 1) * 4, i = Math.min(Math.floor(x), 3), u = x - i; return c[i].map((v, k) => v + (c[i + 1][k] - v) * u); };
   const rdbu = t => { const u = Math.min(Math.max(t, -1), 1), w = [245, 245, 245], b = [33, 102, 172], r = [178, 24, 43], c = u < 0 ? b : r, a = Math.abs(u); return w.map((v, k) => v + (c[k] - v) * a); };
   const rgb = a => `rgb(${a.map(v => v | 0).join(',')})`;
+  const TAB20 = [[31,119,180],[255,127,14],[44,160,44],[214,39,40],[148,103,189],[140,86,75],[227,119,194],[127,127,127],[188,189,34],[23,190,207],[174,199,232],[255,187,120],[152,223,138],[255,152,150],[197,176,213],[196,156,148],[247,182,210],[199,199,199],[219,219,141],[158,218,229]];
+  const tab20 = j => TAB20[j % 20];
   let value = new Float32Array(cells.length), vmax = 1, vmin = 0, mode = 'seq';
   function computeLayer() {
     const L = layers[layerSel.value];
@@ -40,6 +49,9 @@
       const vals = []; for (let i = 0; i < cells.length; i++) { value[i] = arr[i * K + k]; if (isFinite(value[i])) vals.push(Math.abs(value[i])); }
       vals.sort((a, b) => a - b); vmax = vals[Math.floor(vals.length * 0.98)] || 1; vmin = -vmax;
       const a = L.axes[k]; $('legend').innerHTML = `<b>${L.frame} axis ${a.k}</b><br>+ ${a.pos}<br>− ${a.neg}<br>${a.extent} · range ${a.range_km} km${a.capture_suspect ? ' · capture-suspect' : ''}${a.seasonal ? ' · seasonal' : ''}${a.source_bound ? ' · source-bound' : ''}${a.capture_content ? ' · capture-content' : ''}<br>colour ±${vmax.toFixed(2)} sd`;
+    } else if (L.cat) {
+      mode = 'cat'; for (let i = 0; i < cells.length; i++) value[i] = L.get(i);
+      $('legend').innerHTML = `<b>${L.name}</b><br>` + L.cat.map((n, j) => `<span style="color:${rgb(tab20(j))}">■</span> ${n}`).join('<br>');
     } else {
       mode = 'seq'; const vals = []; for (let i = 0; i < cells.length; i++) { value[i] = L.log ? Math.log10(L.get(i)) : L.get(i); vals.push(value[i]); }
       vals.sort((a, b) => a - b); vmin = vals[0]; vmax = vals[vals.length - 1];
@@ -48,6 +60,7 @@
   }
   function colorOf(i) {
     const v = value[i]; if (!isFinite(v)) return '#000';
+    if (mode === 'cat') return rgb(tab20(v));
     return mode === 'div' ? rgb(rdbu(v / vmax)) : rgb(viridis((v - vmin) / (vmax - vmin || 1)));
   }
   // view + drawing

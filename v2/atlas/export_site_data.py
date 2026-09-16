@@ -39,6 +39,12 @@ def main():
                      capture_suspect=bool(r.capture_suspect), seasonal=bool(r.seasonal), source_bound=bool(r.source_bound), capture_content=bool(r.capture_content), family=str(r.family_tag)) for r in tab.itertuples() if int(r.axis) < K]
         json.dump(dict(frame=f, K=K, axes=axes, n_frames=meta["n_frames"]), open(os.path.join(SITE, f"axis_{f}.json"), "w"), separators=(",", ":"))
         manifest["layers"].append(f"axis_{f}")
+    pc = os.path.join(LAY, "capture_cells.parquet")
+    if os.path.exists(pc):
+        cap = pd.read_parquet(pc).set_index("cell_id").reindex(c.cell_id); srcs = sorted(cap.dominant_source.astype(str).unique().tolist())
+        json.dump(dict(sources=srcs, dominant=[srcs.index(str(v)) for v in cap.dominant_source], share=[round(float(v), 3) for v in cap.dominant_share], entropy=[round(float(v), 3) for v in cap.source_entropy],
+                       n_sources=[int(v) for v in cap.n_sources]), open(os.path.join(SITE, "capture.json"), "w"), separators=(",", ":"))
+        manifest["layers"].append("capture")
     ps = os.path.join(LAY, "cell_samples.parquet")
     if os.path.exists(ps):
         s = pd.read_parquet(ps); s = s[s.has_thumb]

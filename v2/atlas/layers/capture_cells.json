@@ -1,0 +1,22 @@
+{
+ "n_cells": 40594,
+ "sources": [
+  "apple",
+  "commons",
+  "flickr",
+  "google",
+  "mapillary_expansion",
+  "mapillary_pano",
+  "mapillary_pano_ch",
+  "mapillary_sequence"
+ ],
+ "image_types": [
+  "img",
+  "img1",
+  "img2"
+ ],
+ "month_column": false,
+ "partition_coords_sha1": "f75436b3d54281527de62872a61c1aa539163d13",
+ "built": "2026-09-16T13:06:53",
+ "seconds": 5.8
+}
