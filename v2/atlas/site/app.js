@@ -27,6 +27,11 @@
     layers.capture_entropy = { name: 'capture: source entropy (nats)', get: i => cap.entropy[i], cmap: 'viridis' };
     layers.capture_nsrc = { name: 'capture: number of sources', get: i => cap.n_sources[i], cmap: 'viridis' };
   }
+  if (man.layers.includes('spatial_W4')) {
+    const sp = await (await fetch('data/spatial_W4.json')).json();
+    layers.spatial_rgb = { name: 'spatial W4: form PC1–3 as RGB (unnamed)', rgb: sp.rgb };
+    layers.spatial_n = { name: 'spatial W4: viewpoints per cell', get: i => Math.max(sp.n[i], 1), log: true, cmap: 'viridis' };
+  }
   const layerSel = $('layer'), axisSel = $('axis');
   for (const k in layers) { const o = document.createElement('option'); o.value = k; o.textContent = layers[k].name; layerSel.appendChild(o); }
   function fillAxes() {
@@ -49,6 +54,8 @@
       const vals = []; for (let i = 0; i < cells.length; i++) { value[i] = arr[i * K + k]; if (isFinite(value[i])) vals.push(Math.abs(value[i])); }
       vals.sort((a, b) => a - b); vmax = vals[Math.floor(vals.length * 0.98)] || 1; vmin = -vmax;
       const a = L.axes[k]; $('legend').innerHTML = `<b>${L.frame} axis ${a.k}</b><br>+ ${a.pos}<br>− ${a.neg}<br>${a.extent} · range ${a.range_km} km${a.capture_suspect ? ' · capture-suspect' : ''}${a.seasonal ? ' · seasonal' : ''}${a.source_bound ? ' · source-bound' : ''}${a.capture_content ? ' · capture-content' : ''}<br>colour ±${vmax.toFixed(2)} sd`;
+    } else if (L.rgb) {
+      mode = 'rgb'; $('legend').innerHTML = `<b>${L.name}</b><br>colour = the cell's first three principal components of the 1,224-d Utonia read (same colour = similar 3-D form); black = no W4 read`;
     } else if (L.cat) {
       mode = 'cat'; for (let i = 0; i < cells.length; i++) value[i] = L.get(i);
       $('legend').innerHTML = `<b>${L.name}</b><br>` + L.cat.map((n, j) => `<span style="color:${rgb(tab20(j))}">■</span> ${n}`).join('<br>');
@@ -59,6 +66,7 @@
     }
   }
   function colorOf(i) {
+    if (mode === 'rgb') { const c = layers[layerSel.value].rgb[i]; return c ? rgb(c.map(x => x * 255)) : '#000'; }
     const v = value[i]; if (!isFinite(v)) return '#000';
     if (mode === 'cat') return rgb(tab20(v));
     return mode === 'div' ? rgb(rdbu(v / vmax)) : rgb(viridis((v - vmin) / (vmax - vmin || 1)));

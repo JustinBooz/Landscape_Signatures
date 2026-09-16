@@ -45,6 +45,13 @@ def main():
         json.dump(dict(sources=srcs, dominant=[srcs.index(str(v)) for v in cap.dominant_source], share=[round(float(v), 3) for v in cap.dominant_share], entropy=[round(float(v), 3) for v in cap.source_entropy],
                        n_sources=[int(v) for v in cap.n_sources]), open(os.path.join(SITE, "capture.json"), "w"), separators=(",", ":"))
         manifest["layers"].append("capture")
+    psp = os.path.join(LAY, "spatial_cells_W4.parquet")
+    if os.path.exists(psp):
+        sp = pd.read_parquet(psp).set_index("cell_id").reindex(c.cell_id); Z = sp[["pc1", "pc2", "pc3"]].to_numpy(np.float32); good = np.isfinite(Z).all(1)
+        lo, hi = np.nanpercentile(Z[good], 2, axis=0), np.nanpercentile(Z[good], 98, axis=0); rgbz = np.where(good[:, None], np.clip((Z - lo) / (hi - lo), 0, 1), np.nan)
+        json.dump(dict(rgb=[[round(float(v), 3) for v in r] if np.isfinite(r).all() else None for r in rgbz], n=[int(v) for v in sp.n.fillna(0)], meta=json.load(open(psp.replace(".parquet", ".json")))),
+                  open(os.path.join(SITE, "spatial_W4.json"), "w"), separators=(",", ":"))
+        manifest["layers"].append("spatial_W4")
     ps = os.path.join(LAY, "cell_samples.parquet")
     if os.path.exists(ps):
         s = pd.read_parquet(ps); s = s[s.has_thumb]
