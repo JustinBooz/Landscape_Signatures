@@ -72,6 +72,11 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-16 19:10 — s45 PORTED + LAUNCHED ON THE PARTITION (`s45-partition`, CPU, F3: boundaries → long/short-range
+  subspaces → place types), FD regions at 25/200 nulls (71 s each → ~22:30).** s45's four lattice calls (contiguity,
+  variograms, GRF null, first-order adjacency) now go through the units interface via `S44.make_units`; practical
+  ranges reported in km. s49 (lineages + STL cell probe) follows once FD regions land; s46 (probe, GPU) and s47
+  (profiles, atoms) wait for the cards and the converged dictionaries.
 - **2026-09-16 18:30 — F3 CONTENT REGIONS ON THE PARTITION DONE (4.4 h of nulls); FD running.** 40,594 cells, working
   rung 16. Against the 1-km comparison layer the coarse regionalisation is more reproducible (K 6: split-half ARI 0.66
   vs 0.42, cross-backbone 0.71/0.71 vs 0.60/0.58, 95 % vs 73 % of cells in valid regions; K 12: 7/12 valid covering
