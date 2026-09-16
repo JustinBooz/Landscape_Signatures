@@ -122,11 +122,16 @@ class PartitionUnits:
             pars.append((a, c0, max(var - c0, 1e-9)))
         return np.asarray(pars), (h, g, cnt)
 
+    GRF_SPACING_M = 150.0      # simulation lattice: finer than the median cell (256 m); at the median fitted range
+                               # (~1.9 km) cells closer than 150 m share the smooth component — correlation 1 vs
+                               # exp(-150/1900) = 0.92, a <= 8 % distortion — while the nugget stays per cell.
+                               # (2026-09-16: keying the spacing on the SMALLEST fitted range put a 50 m national
+                               # lattice — a 132 M-point FFT per axis per draw, ~30 h for 200 draws — on the real run.)
+
     def grf_draw(self, pars, rng, spacing=None):
         """exponential-covariance GRF per column, simulated by circulant embedding on a regular lattice of `spacing`
-        metres (default min(range/4, 250 m), floor 50 m) over the bounding box, sampled at the centroids + nugget."""
-        a_min = float(np.min([p[0] for p in pars]))
-        sp = spacing or float(np.clip(a_min / 4.0, 50.0, 250.0))
+        metres (default GRF_SPACING_M) over the bounding box, sampled at the centroids + per-cell nugget."""
+        sp = float(spacing or self.GRF_SPACING_M)
         x0, x1, y0, y1 = self.bbox; W = int((x1 - x0) / sp) + 2; H = int((y1 - y0) / sp) + 2
         P, Q = 2 * W, 2 * H
         ix = np.minimum(np.arange(P), P - np.arange(P)); iy = np.minimum(np.arange(Q), Q - np.arange(Q))
