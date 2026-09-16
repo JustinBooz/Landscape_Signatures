@@ -1,0 +1,12 @@
+{
+ "figure": "A2_F3_K12_lattice1km.png",
+ "made": "2026-09-16T13:03:33",
+ "root": "content_regions",
+ "frame": "F3",
+ "K": 12,
+ "n_valid": 10,
+ "n_cells": 30463,
+ "meta_code_sha": "103910c89308",
+ "rule": "region ids are indices; terms = s44 extreme-axis pole terms verbatim; desaturated = failed validity",
+ "seconds": 0.3
+}
