@@ -1,0 +1,92 @@
+{
+ "assigned_once": {
+  "finite_frames": 16576564,
+  "assigned": 16576564,
+  "pass": true
+ },
+ "counts": {
+  "min_n": 200,
+  "cells_under_min": 0,
+  "of_which_root_unsplit": 0,
+  "n_frames_median": 376,
+  "p10": 229,
+  "p90": 632,
+  "max": 9442,
+  "pass": true
+ },
+ "sizes": [
+  {
+   "size_m": 16.0,
+   "cells": 2595,
+   "frames": 1246350,
+   "frames_pct": 7.52
+  },
+  {
+   "size_m": 32.0,
+   "cells": 2845,
+   "frames": 1185442,
+   "frames_pct": 7.15
+  },
+  {
+   "size_m": 64.0,
+   "cells": 4999,
+   "frames": 2035773,
+   "frames_pct": 12.28
+  },
+  {
+   "size_m": 128.0,
+   "cells": 6096,
+   "frames": 2500363,
+   "frames_pct": 15.08
+  },
+  {
+   "size_m": 256.0,
+   "cells": 6312,
+   "frames": 2596628,
+   "frames_pct": 15.66
+  },
+  {
+   "size_m": 512.0,
+   "cells": 7597,
+   "frames": 3116464,
+   "frames_pct": 18.8
+  },
+  {
+   "size_m": 1024.0,
+   "cells": 8650,
+   "frames": 3363112,
+   "frames_pct": 20.29
+  },
+  {
+   "size_m": 2048.0,
+   "cells": 1263,
+   "frames": 457766,
+   "frames_pct": 2.76
+  },
+  {
+   "size_m": 4096.0,
+   "cells": 205,
+   "frames": 65362,
+   "frames_pct": 0.39
+  },
+  {
+   "size_m": 8192.0,
+   "cells": 28,
+   "frames": 8108,
+   "frames_pct": 0.05
+  },
+  {
+   "size_m": 16384.0,
+   "cells": 4,
+   "frames": 1196,
+   "frames_pct": 0.01
+  }
+ ],
+ "stability_half": {
+  "ari_vs_full": 0.6530899527701316,
+  "frac_same_cell_id": 0.14931117085579537,
+  "n_cells_half": 20027,
+  "note": "a 50 % subsample coarsens dense cells by one level \u2014 identical ids only where the leaf did not change depth"
+ },
+ "verdict": "PASS"
+}

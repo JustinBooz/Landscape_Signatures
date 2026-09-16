@@ -1,6 +1,6 @@
 # v2 Atlas — visualization strategy (design note, 2026-09-16)
 
-**Status: STRATEGY AGREED IN DISCUSSION, BUILD NOT STARTED.** User ruling 2026-09-16 (~11:50): audience now = the user
+**Status: BUILD STARTED 2026-09-16 12:15 — partition registered (step 0); consumers and atlas scaffold next.** User ruling 2026-09-16 (~11:50): audience now = the user
 (see, understand, assess the v2 results); later the same material replaces the website content and feeds
 publications. Image sources are canonical — they are the data — and appear in full; **sources are never attributed
 publicly** (a `public` build strips source, licence and attribution fields). The spatial leg enters as it produces

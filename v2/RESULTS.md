@@ -279,6 +279,10 @@ Variant `vitl_v2` = the raw ViT-L CLS (1024-d, L2) of the certified patch stream
 - Gated family statistic: only s13 q is re-run over the effective family in s14; `binom_q` in s11b/s12b reported over the raw family and NOT gated (CS 2026-09-02 09:35).
 - FINCH: DROPPED by user (2026-07-31); code fix only, no run.
 
+## 5b. Adaptive place partition (registered instrument, 2026-09-16 12:15; `v2/partition/`)
+
+The place unit of v2 from 2026-09-16 on (user: "get rid of the 1 km convention entirely"): a quadtree over LV95 (root 524,288 m at 2,480,000 / 1,070,000) split while a cell holds ≥ 400 frames down to a 12.5 m floor (leaf 16 m), children below 200 frames merged into their densest sibling (frames to that sibling's nearest leaf; a split whose densest child is below 200 is undone). Grid-aligned unions of squares with stable ids (anchor square). On the 16,576,564-frame corpus (coords sha f75436b3d542): **40,594 cells, frames per cell median 376 (p10 229, p90 632, max 9,442 in one 16 m cell), 0 under the minimum**; sizes — 16 m: 2,595 cells / 7.5 %; 32 m: 2,845 cells / 7.2 %; 64 m: 4,999 cells / 12.3 %; 128 m: 6,096 cells / 15.1 %; 256 m: 6,312 cells / 15.7 %; 512 m: 7,597 cells / 18.8 %; 1024 m: 8,650 cells / 20.3 %; 2048 m: 1,263 cells / 2.8 %; 4096 m: 205 cells / 0.4 %; 8192 m: 28 cells / 0.1 %; 16384 m: 4 cells / 0.0 %. Stability under a 50 % frame subsample: adjusted Rand 0.653 vs the full partition (ids change where a leaf changes depth). Battery PASS (assignment, counts, sizes, stability); marker pins the code and coordinate shas. Every 1-km product remains on disk as the comparison layer until its partition re-run is compared against it.
+
 ## 6. Spatial leg (frozen 3-D encoders, design v0.4 §2A; measurements only — no findings about Switzerland)
 
 **Stage-0 pilot, tile 2559-1142 Montreux, delivered 2026-08-26 15:22** (`v2/spatial/pilot/out/STUDY_NOTES.md`, `record_compact.npz`, `figures/`):

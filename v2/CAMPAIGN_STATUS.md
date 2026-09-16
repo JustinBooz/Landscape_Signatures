@@ -71,6 +71,16 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-16 12:15 — ADAPTIVE PLACE PARTITION BUILT + REGISTERED (`v2/partition/`, battery PASS)** per the 12:05 / 12:30
+  rulings (no 1-km convention anywhere; 1-km products kept on disk as the comparison layer). Quadtree over LV95, minimum
+  200 frames, split at 400, floor 12.5 m (leaf 16 m), children below the minimum merged into their densest sibling (a
+  split whose densest child is below the minimum is undone): **40,594 cells over all 16,576,564 frames; frames per
+  cell median 376 (p10 229, p90 632, max 9,442 in one 16 m hotspot), 0 cells under the minimum.**
+  Sizes: 16 m: 2,595 cells / 7.5 %; 32 m: 2,845 cells / 7.2 %; 64 m: 4,999 cells / 12.3 %; 128 m: 6,096 cells / 15.1 %; 256 m: 6,312 cells / 15.7 %; 512 m: 7,597 cells / 18.8 %; 1024 m: 8,650 cells / 20.3 %; 2048 m: 1,263 cells / 2.8 %; 4096 m: 205 cells / 0.4 %; 8192 m: 28 cells / 0.1 %; 16384 m: 4 cells / 0.0 %. Stability: rebuilt on a 50 % frame subsample the partition agrees with the full one at adjusted
+  Rand 0.653 (ids change where a leaf changes depth). Outputs: `cells.parquet` (id, level, size, count, members, bbox,
+  centroid, area), `frame_cell.npy` (cell per canonical frame row), `meta.json`, `battery.json`, marker. First run had
+  an operator-precedence bug in the parent key (siblings grouped wrongly → half the cells under the minimum); fixed.
+  NEXT: consumers (s44–s46 regions + PERMANOVA, s39 regional atoms, s38 extent) take the partition; atlas scaffold.
 - **2026-09-16 11:45 — W4 PASS 0 DONE (rc 0) → LEVER RE-TEST RUNNING ON GPU 1.** The first national stage-1 spatial
   record at the far field level: **38,687 1-km cells (one densest window each), 3,705,191 viewpoint rows, 1,224-d fp16
   + provenance, 41 GB in `EXTERNAL_3/v2_spatial/records/level_W4/cell_<cell>.parquet`** (+ `.reads.parquet` sidecars
