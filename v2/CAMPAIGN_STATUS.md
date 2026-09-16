@@ -71,6 +71,11 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-16 13:20 — ATLAS T1 (vocabulary map) + A2 (region map, comparison layer) DELIVERED.** T1: s38c term
+  coordinates of FDt (8,252 legible of 11,571 terms) laid out by UMAP (viewing only), colour = the 8 s38c term clusters,
+  hollow = capture-nuisance terms, labels = each cluster's most legible terms verbatim (`T1_FDt_terms.png`). A2: the F3
+  K 12 regions on the 1-km comparison layer (10/12 valid, failed tests named, extreme-axis terms verbatim, validity
+  ladder) — `atlas_regions.py --root content_regions_P` renders the partition version when the chain lands.
 - **2026-09-16 13:05 — INTERACTIVE ATLAS SCAFFOLD UP (`v2/atlas/site/`, served locally at http://127.0.0.1:8765 by the
   `atlas-site` unit).** Plain JS + static data (`export_site_data.py`: cells.json, squares.i32, axis_{F3,FD}.f32/json,
   per-cell JSON with thumbnails when extracted): canvas map of the partition with pan/zoom, layer switcher (cell
