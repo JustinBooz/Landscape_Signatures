@@ -268,8 +268,11 @@ def cmd_stl(a):
           "| type a | type b | edges | jump | null | z |", "|---|---|---|---|---|---|"]
     for r_ in pd.concat([pairs.sort_values("z", ascending=False).head(12), pairs.sort_values("z").head(5)]).itertuples():
         L.append(f"| {r_.name_a} | {r_.name_b} | {r_.n_edges} | {r_.mean_jump:.2f} | {r_.null_mean:.2f} | {r_.z:.1f} |")
-    L += ["", f"## (d) PERMANOVA of STL on the atom composition: pseudo-F {perm['pseudo_F']:.1f}, R² {perm['R2']:.3f}, p {perm['p']:.3f} (n {perm['n']}, {perm['n_groups']} groups) — "
-          "compare the s45 table: F3 regions K48 0.278, composition K32 0.227, zones 0.193, altitude 0.157, cantons 0.130, biogeoregions 0.097."]
+    if "pseudo_F" in perm:
+        L += ["", f"## (d) PERMANOVA of STL on the atom composition: pseudo-F {perm['pseudo_F']:.1f}, R² {perm['R2']:.3f}, p {perm['p']:.3f} (n {perm['n']}, {perm['n_groups']} groups) — "
+              "compare the s45 table: F3 regions K48 0.278, composition K32 0.227, zones 0.193, altitude 0.157, cantons 0.130, biogeoregions 0.097."]
+    else:
+        L += ["", f"## (d) PERMANOVA of STL on the atom composition: DEFERRED — {perm['deferred']}"]
     open(os.path.join(out, "report.md"), "w").write("\n".join(L) + "\n")
     log(f"written -> {out}")
 
