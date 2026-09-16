@@ -235,14 +235,19 @@ def cmd_stl(a):
     pairs = pairs[pairs.n_edges >= 20]; pairs["name_a"] = pairs.type_a.map(names); pairs["name_b"] = pairs.type_b.map(names)
     pairs.to_parquet(os.path.join(out, "stl_boundary_pairs.parquet"), index=False)
     log(f"STL lines: contrast {obs_c:.3f} vs null {null_c.mean():.3f} ± {null_c.std():.3f} (z {lines['z']:.1f}); pairs z > 3: {int((pairs.z > 3).sum())}/{len(pairs)}, z < −3: {int((pairs.z < -3).sum())}")
-    # (d) PERMANOVA on the atom composition
-    ra = os.path.join(iio.out_dir("7b_v2"), "regional_atoms")
-    ra_cells = pd.read_parquet(os.path.join(ra, "cells.parquet")).cell.to_numpy(); rpos = pd.Series(np.arange(len(ra_cells)), index=ra_cells).reindex(cells[ok]).to_numpy(np.int64)
-    el = pd.read_parquet(os.path.join(ra, "elements.parquet")); powered = np.flatnonzero(el.powered.to_numpy())
-    Mres = np.load(os.path.join(ra, "fields", "field_mean_resid.npy"), mmap_mode="r"); o = np.argsort(rpos); X = np.asarray(Mres[rpos[o]][:, powered])[np.argsort(o)]
-    H = np.sqrt(np.maximum(X, 0) / np.maximum(np.maximum(X, 0).sum(1, keepdims=True), 1e-12))
-    perm = S45.bray_curtis_permanova(H, y, rng); perm["partition"] = "stl_typology"
-    log(f"PERMANOVA STL on composition: pseudo-F {perm['pseudo_F']:.1f} R² {perm['R2']:.3f} p {perm['p']:.3f} (n {perm['n']}, groups {perm['n_groups']})")
+    # (d) PERMANOVA on the atom composition — needs the regional-atom fields of the SAME place units (s39 `fields`);
+    # on the partition those are atom-dependent and wait for the converged dictionary (ruling 2026-09-15 16:20)
+    ra = os.path.join(iio.out_dir("7b_v2"), "regional_atoms" + S44.UNITS_SUFFIX)
+    if os.path.exists(os.path.join(ra, "fields", "field_mean_resid.npy")):
+        ra_cells = pd.read_parquet(os.path.join(ra, "cells.parquet")).cell.to_numpy(); rpos = pd.Series(np.arange(len(ra_cells)), index=ra_cells).reindex(cells[ok]).to_numpy(np.int64)
+        el = pd.read_parquet(os.path.join(ra, "elements.parquet")); powered = np.flatnonzero(el.powered.to_numpy())
+        Mres = np.load(os.path.join(ra, "fields", "field_mean_resid.npy"), mmap_mode="r"); o = np.argsort(rpos); X = np.asarray(Mres[rpos[o]][:, powered])[np.argsort(o)]
+        H = np.sqrt(np.maximum(X, 0) / np.maximum(np.maximum(X, 0).sum(1, keepdims=True), 1e-12))
+        perm = S45.bray_curtis_permanova(H, y, rng); perm["partition"] = "stl_typology"
+        log(f"PERMANOVA STL on composition: pseudo-F {perm['pseudo_F']:.1f} R² {perm['R2']:.3f} p {perm['p']:.3f} (n {perm['n']}, groups {perm['n_groups']})")
+    else:
+        perm = {"partition": "stl_typology", "deferred": f"regional-atom fields absent under {ra} (partition atoms wait for the converged dictionary)"}
+        log(f"PERMANOVA STL on composition: DEFERRED — {perm['deferred']}")
     res.update({"lines": lines, "permanova": perm, "ami": ami_rows, "code_sha": S44.code_sha()})
     json.dump(res, open(os.path.join(out, "stl_check.json"), "w"), indent=2, default=float)
     # report
