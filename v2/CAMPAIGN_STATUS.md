@@ -71,6 +71,15 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-16 06:56 — THE SPATIAL ENV IS THE INSTRUMENT, NOT THE CARD: `spatial3d` (torch 2.5 cu124) FAILS IDENTITY,
+  `spatial3d_cu128` PASSES ON BOTH CARDS.** First resume on the 4090 used the card's env `spatial3d`: structure differed
+  on 38,330 / 38,385 reads (voxel counts), pooled cos vs the cu128 references 0.8417 / p05 0.7152 — while matching the
+  2026-09-04 files (made in spatial3d) at 0.93–0.97. Relaunched in `spatial3d_cu128` on the same 4090: pooled 0.9793 /
+  0.9572, identical to the 5090 run → PASS 06:54; pass 0 continues on GPU 1 in cu128. Consequences: (1) every spatial
+  driver now pins `ENV=${ENV:-spatial3d_cu128}` for both cards; (2) the 09-04 extent tests, the seven W1 FIELD_NOTES
+  and the stage-0 spike files are spatial3d-era measurements — the lever re-test re-encodes its baseline in cu128
+  (arm `base`, tag `_lvbase`) and compares arms against that, not the 09-04 files; (3) the national node grid
+  (09-13, cu128) and pass 0 are one instrument.
 - **2026-09-16 06:50 — PASS 0 RESUMED ON GPU 1** (`spatial-record-w4-r2`, 20 G gate, `GPU=1` → env spatial3d). The
   region dictionary converged 06:29 and the 4090 dropped to the region scorer (4 GB, 44 %); the 7B seeds keep the 5090.
   Pass 0 (17,687 cells left, ~3.5 h at the 5090 rate; the 4090 shared with the scorer will be slower) resumes per cell;

@@ -8,7 +8,7 @@
 # GPU 0 (5090) -> env spatial3d_cu128. Launch ONLY via _gated_run.sh under systemd-run (ManagedOOMPreference=avoid).
 export PYTHONPATH=/home/jubooz/landscape_signatures/tools/sonata:/home/jubooz/landscape_signatures/tools/Concerto:/home/jubooz/landscape_signatures/tools/Utonia
 export CUDA_DEVICE_ORDER=PCI_BUS_ID
-GPU=${GPU:-0}; ENV=spatial3d; [ "$GPU" = "0" ] && ENV=spatial3d_cu128
+GPU=${GPU:-0}; ENV=${ENV:-spatial3d_cu128}   # one env for every card (2026-09-16: the spatial3d env is a different instrument — identity FAIL on the 4090)
 PY=/home/jubooz/anaconda3/envs/$ENV/bin/python
 cd /home/jubooz/landscape_signatures/v2/spatial || exit 1
 echo "=== $(date '+%F %T') record stream W4 start (GPU $GPU, env $ENV)"

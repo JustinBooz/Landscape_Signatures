@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 ROOT = Path(__file__).resolve().parent
 TILES = ["2559-1142", "2500-1117", "2611-1266", "2757-1260", "2817-1186", "2719-1081", "2623-1096"]
-ARMS = {"base": "", "A": "_lvA", "B": "_lvB", "AB": "_lvAB"}
+ARMS = {"base": "_lvbase", "A": "_lvA", "B": "_lvB", "AB": "_lvAB"}   # base re-encoded in the run env (2026-09-16)
 
 def parse(p):
     t = p.read_text(); out = {}
