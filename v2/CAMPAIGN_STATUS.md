@@ -71,6 +71,12 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-16 06:50 — PASS 0 RESUMED ON GPU 1** (`spatial-record-w4-r2`, 20 G gate, `GPU=1` → env spatial3d). The
+  region dictionary converged 06:29 and the 4090 dropped to the region scorer (4 GB, 44 %); the 7B seeds keep the 5090.
+  Pass 0 (17,687 cells left, ~3.5 h at the 5090 rate; the 4090 shared with the scorer will be slower) resumes per cell;
+  the identity arm re-runs first on the 4090 (marker pins the code). The lever re-test stays queued behind the fits
+  (`spatial-lever-waiter`: no pass-0 unit, no fit unit, no vLLM, GPU 0 < 8 GB). If the pipeline session needs the 4090
+  for the user's chain, SIGSTOP/stop the unit as before — it resumes per cell.
 - **2026-09-15 22:42 — spatial lane: still queued; the fits it waits on are now open-ended** (user 22:20 "until
   convergence": epoch caps removed on the 7B scene seeds and the region refit, both cards at ~100 %). Pass 0 (17,687
   cells left, ~3.5 h) and the lever re-test resume through `spatial-resume-waiter` the moment those units end and the
