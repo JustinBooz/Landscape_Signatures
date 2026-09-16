@@ -71,6 +71,9 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-16 13:40 — ATLAS S1 (spatial leg on the partition) DELIVERED; image ↔ 3-D agreement measured.** The W4 pass-0
+  record (3.71 M viewpoints) aggregated per partition cell in 28 min → 33,402 cells with ≥ 5 reads; PC1–3 explain
+  0.237 / 0.125 / 0.080; RGB map + viewpoint counts + the image-axis agreement table: axis 2: ρ(PC1,2,3) = -0.09 / -0.17 / +0.60; axis 4: ρ(PC1,2,3) = -0.30 / +0.46 / -0.06; axis 1: ρ(PC1,2,3) = -0.39 / +0.19 / -0.04; axis 7: ρ(PC1,2,3) = -0.20 / +0.38 / -0.24; axis 6: ρ(PC1,2,3) = +0.37 / -0.29 / +0.04; axis 24: ρ(PC1,2,3) = -0.31 / +0.06 / +0.06. Registered in RESULTS §6.
 - **2026-09-16 13:10 — ATLAS C1 (capture composition per partition cell) DELIVERED + site layers.** `build_capture_layer.py`
   (6 s over the manifest): frames per source, dominant source + share, source entropy, image-type mix per cell
   (`layers/capture_cells.parquet`; no capture-month column found in the manifest under the usual names — month coverage

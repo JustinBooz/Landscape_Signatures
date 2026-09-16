@@ -1,0 +1,18 @@
+{
+ "level": "W4",
+ "n_shards": 38687,
+ "n_viewpoints": 3705098,
+ "n_cells_with_reads": 33402,
+ "pca_explained": [
+  0.2366686520939818,
+  0.12451473019343762,
+  0.0800983795790685
+ ],
+ "record_code_shas": [
+  "036205569bdf84f9e06c9e872a01dc0e4f08a3c2",
+  "4a980d8a8a86738c9c9af23e34414b61a8f2ae74"
+ ],
+ "partition_coords_sha1": "f75436b3d54281527de62872a61c1aa539163d13",
+ "built": "2026-09-16T13:38:28",
+ "seconds": 1680.4
+}
