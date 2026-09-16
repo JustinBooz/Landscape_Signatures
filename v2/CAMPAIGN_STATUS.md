@@ -72,6 +72,10 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-16 22:35 — FD CONTENT REGIONS ON THE PARTITION DONE (chain END rc 0); s49 starts.** Working rung 32 (64 on
+  1 km); split-half ARI 0.67–0.75 at K 6–16 (1 km: 0.61–0.72), ViT-L agreement 0.82 at K 16 (0.53); fewer regions pass
+  sharper-than-smooth at K ≤ 12 (5/12 vs 9/12). RESULTS §5c updated; A2 FD K 12 / K 32 rendered; site re-exported
+  with the FD region layers. s45 short-range subspace + types still running; s49 persist + stl launched by its waiter.
 - **2026-09-16 19:40 — CELL SAMPLE THUMBNAILS DONE (6.6 h, 2,023 tars header-scanned): 161,875 / 162,376 thumbnails
   (501 members unresolved), every one of the 40,594 cells has its source-stratified 4-frame sample; site re-exported —
   the cell panel now shows the frames (`site/data/cells/<id>.json`, thumbs 320 px, gitignored bulk).**
