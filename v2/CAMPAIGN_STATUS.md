@@ -72,6 +72,9 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-17 00:50 — s49 ON THE PARTITION DONE (rc 0): STL check reproduces the 1-km reading** (cell probe FD 0.60 /
+  RAW 0.60 / F3 0.48 vs 0.60 / 0.61 / 0.44; typology lines z 25.5 vs 28.1); PERMANOVA on the atom composition deferred
+  until the partition regional atoms exist (converged dictionary). RAW regions at 75/200 nulls (~02:50). RESULTS §5c.
 - **2026-09-16 23:05 — s45 ON THE PARTITION DONE (F3, rc 0) + s49 persist DONE; STL check running; RAW frame running.**
   Boundaries: altitude lines visible (z 69), s44 region lines (z 167), canton / zone / biogeoregion lines below the
   null — identical reading to 1 km; boundary axes led by snow/ski vs canopy (0.20). Subspaces: long-range (18 axes,
