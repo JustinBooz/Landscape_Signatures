@@ -1,0 +1,48 @@
+{
+ "figure": "P1_partition",
+ "made": "2026-09-16T12:17:40",
+ "inputs": [
+  "v2/partition/cells.parquet",
+  "v2/partition/PARTITION_REGISTERED.marker"
+ ],
+ "partition_meta": {
+  "rule": {
+   "min_n": 200,
+   "split_at": 400,
+   "floor_m": 12.5,
+   "root": [
+    2480000.0,
+    1070000.0,
+    524288.0
+   ],
+   "merge": "child < min_n -> densest sibling (frames to its nearest leaf)"
+  },
+  "coords_sha1": "f75436b3d54281527de62872a61c1aa539163d13",
+  "n_cells": 40594,
+  "n_finite": 16576564,
+  "code_sha1": "ab7cee18da46c71876a2e4897afbb52b8842ad72",
+  "built": "2026-09-16T12:15:26"
+ },
+ "insets": {
+  "Z\u00fcrich": [
+   2679000,
+   2687000,
+   1244000,
+   1251000
+  ],
+  "Gen\u00e8ve": [
+   2496000,
+   2504000,
+   1114000,
+   1121000
+  ],
+  "Lauterbrunnen valley": [
+   2630000,
+   2638000,
+   1154000,
+   1161000
+  ]
+ },
+ "seconds": 6.7,
+ "rule": "labels are counts and sizes only; no names"
+}
