@@ -22,7 +22,7 @@ every lane; the pipeline session keeps the documents and a read-only watch.**
 | **Element Atlas** (capstone consumer) | code + battery PASS; registration names the FD lineages as the primary frame (09-12) | not launched | assemble only after BOTH dictionaries have converged and the two-witness names exist (sequencing audit 09-15 16:20) | `config/element_atlas_registration.yaml` |
 | **Ops** | rebooted 09-15 09:57; DISK_2/DISK_3 remounted; DISK_1 mounted by the user 09-15 14:59; region convergence dirs moved to DISK_1 22:25 (`/media/jubooz/DISK_1/v2_region_sae_conv`, symlinked; user: "store it where it fits"); the 7B scene convergence files stay in `outputs_v2_7b/interrogation/` (stem-named files, ≤ 25 GB; a per-file symlink would be replaced by the checkpoint writer); root 114 G free | — | — | — |
 
-Volumes (avail, 09-15 10:00): root 124 G (97 %) · DISK_1 276G (86%) · DISK_2 105 G · DISK_3 94 G · EXTERNAL_3 353 G · EXTERNAL_4 80 G · Data_1 844 G · Data_2 0.
+Volumes (avail, 09-16 11:40, after the tier-1/2 deletions): root 269 G · DISK_1 510G · DISK_2 105G · DISK_3 94G · EXTERNAL_3 691G · EXTERNAL_4 92G · Data_1 844G · Data_2 0.
 
 Dated state, one line each:
 - **2026-09-11 17:16 ViT-L arm on the 40-epoch dictionary DONE (rc 0) and NAMED — the finding is now reproduced across three
