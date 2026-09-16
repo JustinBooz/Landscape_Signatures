@@ -66,7 +66,8 @@ def load_field(frame):
     cells = z[f"{S44.ANCHOR}__cells"]
     L = lay.reindex(cells)
     gx, gy = L.gx.to_numpy(np.int64), L.gy.to_numpy(np.int64)
-    A, _, _ = S44.contiguity(gx, gy)
+    units = S44.make_units(cells, gx, gy)                      # 1-km lattice or the adaptive partition (PLACE_UNITS)
+    A, _, _ = units.contiguity(S44.DILATE)
     keep, _ = S44.largest_component(A)
     idx = np.flatnonzero(keep)
     pos = pd.Series(np.arange(len(cells)), index=cells)
@@ -81,7 +82,8 @@ def load_field(frame):
            "F": z[f"{S44.ANCHOR}__resid"][idx], "F_raw": z[f"{S44.ANCHOR}__raw"][idx],
            "halves": {h: on_index(z[f"half{h}__cells"], z[f"half{h}__resid"]) for h in ("A", "B")},
            "views": {v: on_index(z[f"{v}__cells"], z[f"{v}__resid"]) for v in S44.FRAMES[frame] if v != S44.ANCHOR},
-           "layers": {k: L[k].fillna(-1).to_numpy(np.int64)[idx] for k in ("zone_k48", "canton", "biogeoregion", "alt_band")}}
+           "layers": {k: L[k].fillna(-1).to_numpy(np.int64)[idx] for k in ("zone_k48", "canton", "biogeoregion", "alt_band")},
+           "units": units.subset(idx)}
     cp = os.path.join(d, "cells.parquet"); mp = os.path.join(d, "meta.json")
     if os.path.exists(cp) and os.path.exists(mp):
         W = json.load(open(mp)).get("working_rung")
@@ -114,15 +116,15 @@ def cmd_boundaries(a):
     d = out_dir("boundaries", a.frame)
     if os.path.exists(os.path.join(d, "report.md")) and not a.force:
         log("boundaries: exists — skip"); return
-    gx, gy, F, n = fld["gx"], fld["gy"], fld["F"], fld["n"]
-    A, qi, qj = S44.contiguity(gx, gy)
-    A1, _, _ = S44.contiguity(gx, gy, radius=1)
+    gx, gy, F, n = fld["gx"], fld["gy"], fld["F"], fld["n"]; U = fld["units"]
+    A, qi, qj = U.contiguity(S44.DILATE)
+    A1, _, _ = U.contiguity(1)
     Fs = S44.smooth_field(F, A1, n)
     rng = np.random.default_rng(a.seed)
     dF = Fs[qi] - Fs[qj]
     jump = (dF ** 2).sum(1)
     log(f"boundaries {a.frame}: {len(qi):,} queen edges over {len(gx):,} cells; jump median {np.median(jump):.3f}")
-    pars, _ = S44.fit_variograms(gx, gy, F, rng)
+    pars, _ = U.variograms(F, rng)
     # layers and their crossing-edge sets
     layers = dict(fld["layers"])
     cross = {}
@@ -143,7 +145,7 @@ def cmd_boundaries(a):
     pooled = []
     t0 = time.time()
     for it in range(a.n_null):
-        G = S44.grf_draw(gx, gy, pars, rng)
+        G = U.grf_draw(pars, rng)
         G = (G - G.mean(0)) / np.maximum(G.std(0), 1e-9) * F.std(0)
         Gs = S44.smooth_field(G, A1, n)
         gj = ((Gs[qi] - Gs[qj]) ** 2).sum(1)
@@ -285,11 +287,11 @@ def S44_bh(p):
 def cmd_subspace(a):
     fld = load_field(a.frame)
     rng = np.random.default_rng(a.seed)
-    pars, _ = S44.fit_variograms(fld["gx"], fld["gy"], fld["F"], rng)
-    rngs = pars[:, 0] * 3.0
+    pars, _ = fld["units"].variograms(fld["F"], rng)
+    rngs = pars[:, 0] * 3.0 / 1000.0                          # practical range in km (units returns metres)
     thr = float(np.median(rngs))               # split at the MEDIAN practical range (a fixed 5-km cut left "short" empty:
     sets = {"long": np.flatnonzero(rngs >= thr), "short": np.flatnonzero(rngs < thr)}   # every axis exceeds 5 km at cell level, 16:03)
-    log(f"subspace {a.frame}: practical ranges (cells) {np.round(rngs, 1).tolist()}; split at median {thr:.1f}; long {sets['long'].tolist()} short {sets['short'].tolist()}")
+    log(f"subspace {a.frame}: practical ranges (km) {np.round(rngs, 1).tolist()}; split at median {thr:.1f}; long {sets['long'].tolist()} short {sets['short'].tolist()}")
     for name, ax in sets.items():
         d = out_dir(name, a.frame)
         if os.path.exists(os.path.join(d, "regions.parquet")) and not a.force:
@@ -298,7 +300,7 @@ def cmd_subspace(a):
             log(f"subspace {name}: {len(ax)} axes — skipped"); continue
         inp = {"gx": fld["gx"], "gy": fld["gy"], "n_cell": fld["n"], "F": fld["F"][:, ax], "F_raw": fld["F_raw"][:, ax],
                "halves": {h: (m, Fv[:, ax]) for h, (m, Fv) in fld["halves"].items()},
-               "views": {v: (m, Fv[:, ax]) for v, (m, Fv) in fld["views"].items()}, "layers": fld["layers"]}
+               "views": {v: (m, Fv[:, ax]) for v, (m, Fv) in fld["views"].items()}, "layers": fld["layers"], "units": fld["units"]}
         regions, ladder, cells, null_bc, meta, idx = S44.analyse(inp, Ks=S44.KS, n_null=a.n_null, seed=a.seed)
         remap = {int(i): int(k) for i, k in enumerate(ax)}
         regions["extreme_axes"] = regions.extreme_axes.map(lambda s: json.dumps([[remap[k], v] for k, v in json.loads(s)]))
@@ -348,7 +350,7 @@ def cmd_types(a):
     if os.path.exists(os.path.join(d, "types.parquet")) and not a.force:
         log("types: exists — skip"); return
     gx, gy, F, F_raw, n = fld["gx"], fld["gy"], fld["F"], fld["F_raw"], fld["n"]
-    A1, _, _ = S44.contiguity(gx, gy, radius=1)
+    A1, _, _ = fld["units"].contiguity(1)
     t0 = time.time()
     labs = kmeans_labels(F, KS_TYPES, a.seed)
     labs_raw = kmeans_labels(F_raw, KS_TYPES, a.seed)
