@@ -71,6 +71,12 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-16 13:00 — ATLAS A1 DELIVERED: every environment axis as a map on the partition.** Layer built in 9.5 min
+  (all 16,576,564 frames projected on F3 35 + FD 76 axes, aggregated per partition cell: `v2/atlas/layers/
+  axis_cells_{F3,FD}.parquet` with mean, sd, n per cell). Figures `A1_F3_axes.png` (35 panels), `A1_FD_axes.png` (76),
+  single-axis pages with Zürich / Genève insets at 10 m (`A1_F3_axis{0,1,2}.png`); titles = channel-A pole terms
+  verbatim, badge strip = extent badge + range + capture / seasonal / source-bound flags from s38; cells under 50
+  frames blank. Rendering = one raster lookup per pixel via the partition (cached). Sent to the user.
 - **2026-09-16 12:52 — CONTENT REGIONS ON THE PARTITION LAUNCHED (`regions-partition`, 40 G gate) + ATLAS AXIS LAYER
   STREAMING.** Port: `PLACE_UNITS=partition` makes `s39.build_units` bind frames to the registered partition cells
   (gx/gy = centroid metres, centroid blocks; root `regional_atoms_P`) and `s44` run its unchanged algorithm through the
