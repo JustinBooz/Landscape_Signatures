@@ -150,12 +150,28 @@ def registration(reg=None):
 # ----------------------------------------------------------------------------
 # units
 # ----------------------------------------------------------------------------
-def build_units(xy, rows, layer_cols, elev, out, cell_m=1000.0, meta_extra=None):
-    """Frame -> cell/blocks/classes; cells; majority class per cell. Pure function of arrays."""
+PLACE_UNITS = os.environ.get("PLACE_UNITS", "lattice")     # "lattice" (1-km comparison layer) | "partition" (ruling 2026-09-16)
+
+
+def build_units(xy, rows, layer_cols, elev, out, cell_m=1000.0, meta_extra=None, place_units=None):
+    """Frame -> cell/blocks/classes; cells; majority class per cell. Pure function of arrays.
+    place_units="partition": the cell is the registered adaptive partition cell of the frame (v2/partition), gx/gy are
+    the cell centroid in metres (no lattice), blocks are centroid blocks."""
     udir = os.path.join(out, "units"); os.makedirs(udir, exist_ok=True)
-    gx, gy = cell_coords(xy, cell_m)
-    cid = cell_key(gx, gy)
-    b5 = block_key(xy, 5000.0); b10 = block_key(xy, 10000.0)
+    place_units = place_units or PLACE_UNITS
+    if place_units == "partition":
+        sys.path.insert(0, os.path.join(REPO, "v2", "partition"))
+        from partition import Partition
+        P = Partition.load(); cid = np.asarray(P.frame_cell)[rows]
+        assert (cid >= 0).all(), "frames without a partition cell"
+        cpos = pd.Series(np.arange(len(P.cells)), index=P.cells.cell_id).reindex(cid).to_numpy(np.int64)
+        gx = P.cells.cx.to_numpy()[cpos].astype(np.int64); gy = P.cells.cy.to_numpy()[cpos].astype(np.int64)
+        b5 = ((gx // 5000) << 20) + (gy // 5000); b10 = ((gx // 10000) << 20) + (gy // 10000)
+        cell_m = float("nan")
+    else:
+        gx, gy = cell_coords(xy, cell_m)
+        cid = cell_key(gx, gy)
+        b5 = block_key(xy, 5000.0); b10 = block_key(xy, 10000.0)
     alt = np.full(len(xy), -1, np.int64)
     ok = np.isfinite(elev)
     alt[ok] = np.digitize(elev[ok], ALT_EDGES)
@@ -168,8 +184,8 @@ def build_units(xy, rows, layer_cols, elev, out, cell_m=1000.0, meta_extra=None)
     first = np.zeros(len(cells), np.int64); first[inv[::-1]] = np.arange(len(cid))[::-1]
     cdf = pd.DataFrame({"cell": cells, "gx": gx[first], "gy": gy[first], "n": n.astype(np.int64),
                         "powered": n >= 4,
-                        "block5": (gx[first] * cell_m // 5000).astype(np.int64) * (1 << 20) + (gy[first] * cell_m // 5000).astype(np.int64),
-                        "block10": (gx[first] * cell_m // 10000).astype(np.int64) * (1 << 20) + (gy[first] * cell_m // 10000).astype(np.int64)})
+                        "block5": b5[first].astype(np.int64) if place_units == "partition" else (gx[first] * cell_m // 5000).astype(np.int64) * (1 << 20) + (gy[first] * cell_m // 5000).astype(np.int64),
+                        "block10": b10[first].astype(np.int64) if place_units == "partition" else (gx[first] * cell_m // 10000).astype(np.int64) * (1 << 20) + (gy[first] * cell_m // 10000).astype(np.int64)})
     cu = pd.DataFrame({"cell": cells, "gx": cdf.gx, "gy": cdf.gy, "block": cdf.block5,
                        "block5": cdf.block5, "block10": cdf.block10})
     for k in list(layer_cols) + ["alt_band"]:
@@ -178,6 +194,7 @@ def build_units(xy, rows, layer_cols, elev, out, cell_m=1000.0, meta_extra=None)
     cdf.to_parquet(os.path.join(out, "cells.parquet"), index=False)
     cu.to_parquet(os.path.join(udir, "cell_units.parquet"), index=False)
     meta = {"n_frames": int(len(fu)), "n_cells": int(len(cells)), "n_cells_powered": int((n >= 4).sum()),
+            "place_units": place_units, "cell_m": cell_m,
             "class_columns": LAYERS_CLASS + LAYERS_BLOCK, "alt_edges_m": ALT_EDGES,
             "alt_assigned_frac": float(ok.mean()), **(meta_extra or {})}
     with open(os.path.join(udir, "units_meta.json"), "w") as f:

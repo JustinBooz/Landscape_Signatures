@@ -61,11 +61,27 @@ def code_sha():
     return hashlib.sha1(open(os.path.abspath(__file__), "rb").read()).hexdigest()[:12]
 
 
+PLACE_UNITS = os.environ.get("PLACE_UNITS", "lattice")     # "lattice" (1-km comparison layer) | "partition" (ruling 2026-09-16)
+UNITS_SUFFIX = "" if PLACE_UNITS == "lattice" else "_P"
+
+
 def out_root():
     from interrogation import io as iio
-    d = os.path.join(iio.out_dir(ANCHOR), "content_regions")
+    d = os.path.join(iio.out_dir(ANCHOR), "content_regions" + UNITS_SUFFIX)
     os.makedirs(d, exist_ok=True)
     return d
+
+
+def make_units(cells_ids, gx, gy):
+    """the place-unit geometry for the given cells: the 1-km lattice (gx, gy integer) or the adaptive partition."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "v2", "partition"))
+    from units import LatticeUnits, PartitionUnits
+    if PLACE_UNITS == "lattice":
+        return LatticeUnits(gx, gy)
+    from partition import Partition
+    P = Partition.load(); pos = pd.Series(np.arange(len(P.cells)), index=P.cells.cell_id).reindex(np.asarray(cells_ids)).to_numpy()
+    assert np.isfinite(pos).all(), "cells not in the registered partition"
+    return PartitionUnits(P.cells.iloc[pos.astype(np.int64)].reset_index(drop=True))
 
 
 def frame_dir(frame):
@@ -267,15 +283,21 @@ def analyse(inp, Ks=KS, n_null=N_NULL, seed=0, log_every=25):
        Returns regions (DataFrame), ladder (DataFrame), cells (DataFrame), null_bc dict, meta."""
     rng = np.random.default_rng(seed)
     gx, gy, F, F_raw = inp["gx"], inp["gy"], inp["F"], inp["F_raw"]
-    A, qi, qj = contiguity(gx, gy)
+    units = inp.get("units")
+    if units is None:                                   # battery / legacy callers: the integer lattice
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "v2", "partition"))
+        from units import LatticeUnits
+        units = LatticeUnits(gx, gy)
+    A, qi, qj = units.contiguity(DILATE)
     keep, n_comp = largest_component(A)
     if not keep.all():
-        log(f"lattice: {n_comp} components; keeping the largest ({keep.sum():,} of {len(keep):,} cells)")
+        log(f"units: {n_comp} components; keeping the largest ({keep.sum():,} of {len(keep):,} cells)")
     idx = np.flatnonzero(keep)
     remap = -np.ones(len(keep), np.int64); remap[idx] = np.arange(len(idx))
     gx, gy, F, F_raw = gx[idx], gy[idx], F[idx], F_raw[idx]
-    A, qi, qj = contiguity(gx, gy)
-    A1, _, _ = contiguity(gx, gy, radius=1)
+    units = units.subset(idx)
+    A, qi, qj = units.contiguity(DILATE)
+    A1, _, _ = units.contiguity(1)
     n_cell = inp["n_cell"][idx]
     Fs, Fs_raw = smooth_field(F, A1, n_cell), smooth_field(F_raw, A1, n_cell)
     t0 = time.time()
@@ -289,11 +311,11 @@ def analyse(inp, Ks=KS, n_null=N_NULL, seed=0, log_every=25):
         if m.sum() < 50:
             log(f"view {name}: only {m.sum()} cells — skipped"); continue
         sidx = np.flatnonzero(m)
-        Av, _, _ = contiguity(gx[sidx], gy[sidx])
+        uv = units.subset(sidx); Av, _, _ = uv.contiguity(DILATE)
         kv, _ = largest_component(Av)
         sidx = sidx[kv]
-        Av, _, _ = contiguity(gx[sidx], gy[sidx])
-        Av1, _, _ = contiguity(gx[sidx], gy[sidx], radius=1)
+        uv = units.subset(sidx); Av, _, _ = uv.contiguity(DILATE)
+        Av1, _, _ = uv.contiguity(1)
         lv = ward_labels(smooth_field(Fv[idx][sidx], Av1, n_cell[sidx]), Av, Ks, Av1)
         full = {}
         for K, l in lv.items():
@@ -301,13 +323,13 @@ def analyse(inp, Ks=KS, n_null=N_NULL, seed=0, log_every=25):
         sub[name] = full
         log(f"view {name}: regionalised on {len(sidx):,} cells")
     # ---- smooth-field null ----
-    pars, vg = fit_variograms(gx, gy, F, rng)
-    log(f"variograms: range (cells) median {np.median(pars[:, 0] * 3):.1f}, nugget share median "
+    pars, vg = units.variograms(F, rng)                 # (a [m], nugget, partial sill) per axis
+    log(f"variograms: practical range median {np.median(pars[:, 0] * 3) / 1000:.1f} km, nugget share median "
         f"{np.median(pars[:, 1] / (pars[:, 1] + pars[:, 2])):.2f}")
     null_bc = {K: [] for K in Ks}      # list of (bc, size) arrays
     t0 = time.time()
     for d in range(n_null):
-        G = grf_draw(gx, gy, pars, rng)
+        G = units.grf_draw(pars, rng)
         G = (G - G.mean(0)) / np.maximum(G.std(0), 1e-9) * F.std(0)
         Gs = smooth_field(G, A1, n_cell)
         ln = ward_labels(Gs, A, Ks, A1)
@@ -567,7 +589,7 @@ def _sequence_key(rows):
 def _draw_rows(seed=20260911):
     """Capped, seeded draw of selector rows per cell (frame_units of s39)."""
     from interrogation import io as iio
-    fu = pd.read_parquet(os.path.join(iio.out_dir(ANCHOR), "regional_atoms", "units", "frame_units.parquet"),
+    fu = pd.read_parquet(os.path.join(iio.out_dir(ANCHOR), "regional_atoms" + UNITS_SUFFIX, "units", "frame_units.parquet"),
                          columns=["row", "cell", "gx", "gy", "block5", "elevation_m", "zone_k48", "canton", "biogeoregion", "alt_band"])
     rng = np.random.default_rng(seed)
     u = rng.random(len(fu))
@@ -735,7 +757,8 @@ def cmd_regions(a):
     halves = {h: on_index(z[f"half{h}__cells"], z[f"half{h}__resid"]) for h in ("A", "B")}
     views = {v: on_index(z[f"{v}__cells"], z[f"{v}__resid"]) for v in FRAMES[frame] if v != ANCHOR}
     layers = {k: L[k].fillna(-1).to_numpy(np.int64) for k in ("zone_k48", "canton", "biogeoregion", "alt_band")}
-    inp = {"gx": gx, "gy": gy, "n_cell": n_cell, "F": F, "F_raw": F_raw, "halves": halves, "views": views, "layers": layers}
+    inp = {"gx": gx, "gy": gy, "n_cell": n_cell, "F": F, "F_raw": F_raw, "halves": halves, "views": views, "layers": layers,
+           "units": make_units(cells, gx, gy)}
     regions, ladder, cdf, null_bc, meta, idx = analyse(inp, Ks=KS, n_null=a.n_null, seed=a.seed)
     cdf["cell"] = cells[idx]; cdf["elev"] = L.elev.to_numpy()[idx]
     # frame-level capture extras: top capture-sequence share and source entropy per region

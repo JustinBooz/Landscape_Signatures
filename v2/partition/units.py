@@ -53,6 +53,10 @@ class PartitionUnits:
         self.levels = sorted(self._lv)
         self.bbox = (self.cx.min(), self.cx.max(), self.cy.min(), self.cy.max())
 
+    def subset(self, idx):
+        """a PartitionUnits over the cells at positions `idx` (same order as idx)."""
+        idx = np.asarray(idx); return PartitionUnits(self.cells.iloc[idx].reset_index(drop=True))
+
     # ---------------------------------------------------------------- lookups
     def _owner_of_keys(self, level, ix, iy):
         """owner cell index of the square (level, ix, iy) or of the member square containing it (an ancestor); -1."""
@@ -159,6 +163,9 @@ class LatticeUnits:
     def __init__(self, gx, gy, cell_m=1000.0):
         self.gx = np.asarray(gx, np.int64); self.gy = np.asarray(gy, np.int64); self.cell_m = float(cell_m); self.n = len(gx)
         self.cx = (self.gx + 0.5) * cell_m; self.cy = (self.gy + 0.5) * cell_m
+
+    def subset(self, idx):
+        idx = np.asarray(idx); return LatticeUnits(self.gx[idx], self.gy[idx], self.cell_m)
 
     def contiguity(self, order=3, queen=True):
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "graph_pipeline"))
