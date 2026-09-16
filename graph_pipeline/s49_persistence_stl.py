@@ -134,6 +134,8 @@ def cmd_persist(a):
         try:
             import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
             import s44_maps as M
+            if S44.PLACE_UNITS != "lattice":
+                raise RuntimeError("partition run: maps are drawn by the atlas (v2/atlas/atlas_regions.py), not the 1-km lattice drawer")
             fig, ax = plt.subplots(figsize=(11, 7.5)); m = assign >= 0
             u, inv = np.unique(assign[m], return_inverse=True)
             M.draw(ax, cells.gx.to_numpy()[m], cells.gy.to_numpy()[m], inv.astype(np.int32), None, f"{fr} persistent regions: {len(u)} lineages, finest admitted rung per cell ({100 * cov:.0f} % coverage)")
@@ -168,7 +170,7 @@ def cmd_stl(a):
     y_all = maj.reindex(cells).fillna(-1).to_numpy(np.int64)
     vc = pd.Series(y_all[y_all >= 0]).value_counts(); keep = set(vc[vc >= MIN_CELLS_TYPE].index)
     ok = np.isin(y_all, list(keep)); log(f"STL: {int(ok.sum()):,}/{len(cells):,} cells typed; {len(keep)} types with ≥ {MIN_CELLS_TYPE} cells")
-    y = y_all[ok]; groups = (gx[ok] // 5) * 100000 + (gy[ok] // 5)
+    y = y_all[ok]; groups = fld["units"].blocks(5000.0)[ok]                 # 5-km blocks (lattice or partition centroids)
     fields = {"F3": fld["F"][ok]}
     for fr in ("FD", "RAW"):
         try:
@@ -192,7 +194,7 @@ def cmd_stl(a):
         log(f"  {name}: accuracy {acc:.3f}, balanced {bal:.3f}, top-3 {top3.mean():.3f}")
         return pred
     log("STL classifiers (held out by 5-km blocks):")
-    XY = np.stack([gx[ok], gy[ok]], 1).astype(np.float64)
+    XY = np.stack([fld["units"].cx[ok], fld["units"].cy[ok]], 1).astype(np.float64) / 1000.0   # centroids in km
     evaluate("coordinates_knn15", lambda: KNeighborsClassifier(15), XY)
     for fr, X in fields.items():
         Xs = StandardScaler().fit_transform(X)
@@ -213,15 +215,15 @@ def cmd_stl(a):
         ami_rows.append({"partition": name, "ami_stl": S44.ari_ami(v[m], y[m])[1], "ari_stl": S44.ari_ami(v[m], y[m])[0]})
     ami = pd.DataFrame(ami_rows); ami.to_parquet(os.path.join(out, "ami_stl.parquet"), index=False)
     # (c) known-boundary test on STL lines (F3 field, smooth null)
-    A, qi, qj = S44.contiguity(gx, gy); A1, _, _ = S44.contiguity(gx, gy, radius=1)
+    A, qi, qj = fld["units"].contiguity(S44.DILATE); A1, _, _ = fld["units"].contiguity(1)
     Fs = S44.smooth_field(fld["F"], A1, fld["n"]); jump = ((Fs[qi] - Fs[qj]) ** 2).sum(1)
     t_all = y_all; both = (t_all[qi] >= 0) & (t_all[qj] >= 0); crossing = both & (t_all[qi] != t_all[qj])
-    pars, _ = S44.fit_variograms(gx, gy, fld["F"], rng)
+    pars, _ = fld["units"].variograms(fld["F"], rng)
     pa, pb = np.minimum(t_all[qi][crossing], t_all[qj][crossing]), np.maximum(t_all[qi][crossing], t_all[qj][crossing])
     key = pa * 1000 + pb; u, inv, cnt = np.unique(key, return_inverse=True, return_counts=True); eidx = np.flatnonzero(crossing)
     obs_c = jump[crossing].mean() / jump[both & ~crossing].mean(); null_c = []; null_pair = np.zeros((N_NULL_LINES, len(u)))
     for it in range(N_NULL_LINES):
-        G = S44.grf_draw(gx, gy, pars, rng); G = (G - G.mean(0)) / np.maximum(G.std(0), 1e-9) * fld["F"].std(0)
+        G = fld["units"].grf_draw(pars, rng); G = (G - G.mean(0)) / np.maximum(G.std(0), 1e-9) * fld["F"].std(0)
         Gs = S44.smooth_field(G, A1, fld["n"]); gj = ((Gs[qi] - Gs[qj]) ** 2).sum(1)
         null_c.append(gj[crossing].mean() / gj[both & ~crossing].mean()); null_pair[it] = np.bincount(inv, weights=gj[eidx], minlength=len(u)) / cnt
     null_c = np.asarray(null_c)
