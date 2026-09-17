@@ -42,7 +42,9 @@ consumer (a native dictionary encode, if ever ruled) joins the same sweep — ne
 2. **Firing set** of a frame: F = {(r, a): z_a(r) > 0 in the codes of record}. No atom fires at native resolution
    that does not fire in the stored 8×8 code.
 3. **Atom bar:** τ_a = median of z_a over its firings in the cooled seed-0 fit codes (§3 of the parent registration).
-   Meaningful regions M_a = {r : z_a(r) ≥ τ_a}. Measured on the seed-1 cooled codes: τ median 0.0272, p10 0.0262,
+   **Support S_a = the firing regions {r : z_a(r) > 0}** (pre-first-use amendment 2026-09-17 14:30: the battery showed that a
+   region-level bar cuts objects at lattice lines where the pooled coefficient is diluted — arms 2–4 failed under it and
+   pass under the token-level bar; the bar τ_a applies to tokens, step 6). Measured on the seed-1 cooled codes: τ median 0.0272, p10 0.0262,
    p90 0.0378; SAE threshold 0.0237; the median atom's bar sits ≈ 15 % above the threshold.
 4. **Home region** of token p: r*(p) = argmax_r P[r, p] (33 and 8 are coprime; no ties).
 5. **Contribution** (the identity): the certified encoder is affine before its nonlinearity and the region token is the
@@ -52,7 +54,7 @@ consumer (a native dictionary encode, if ever ruled) joins the same sweep — ne
    pre-activation exactly under the region's own norm. **Straddling tokens** (P puts mass in two regions) are stored
    under each region's own norm (exact) and seeded on the home value; the deviation is reported (gate G3). This
    fallback applies automatically; it is not a choice made after seeing the deviation.
-6. **Meaningful tokens:** T_a = {p : r*(p) ∈ M_a and c_a(p) ≥ τ_a} — the same bar at both resolutions.
+6. **Meaningful tokens:** T_a = {p : r*(p) ∈ S_a and c_a(p) ≥ τ_a} — the atom's own bar, applied at token level.
 7. **Components:** 8-connected components of T_a on the 33×33 grid (`scipy.ndimage.label`, structure ones(3,3));
    components may cross lattice lines. **Every component of ≥ 2 tokens is a seed** (singletons are counted per atom as
    `n_single`, not seeded); the min-size sensitivity {1, 2, 4, 9} is reported. Every qualifying component is seeded,
@@ -118,6 +120,14 @@ could later be fitted as a registered sensitivity without a second forward. It i
 gate it.
 
 ## 6. Battery (synthetic known-answer arms, before first real-data use) and real-data gates
+
+**Status 2026-09-17 14:28: `s40_native_seeds.py battery` PASS** (identity max relative error 1.3e-8; int8 round trip cos ≥ 0.99995;
+planted objects: component recall 1.00, false components 0.0 per frame, token IoU median 1.00, centroid error 0.18 token,
+bbox IoU 1.00, all K seeds on 100 % of multi-object frames; straddling blobs → one component 100 %; sub-region blobs
+bbox ≤ 2× 100 %; label map top-1 on blob 98.3 %, on background 1.3 %; diffuse atom seeded and rejected 24/24; single-drive
+badge; coordinates). The synthetic world uses a BatchTopK-style global threshold (mean 8 of 400 atoms per region); the
+home-norm deviation on uncorrelated random tokens is CHARACTERISED (share ≤ 1e-2: 6.9 %) — its gate is G3 on real frames.
+The SAM 3 interface arm (8) runs when a card is free; the store-contract arm (9) is in `s40c`.
 
 1. **Decomposition identity:** random token grids + random SAE parameters → operator → pre-activations; the
    region-normalised contribution map area-pooled per region equals the pre-activation to relative error ≤ 1e-5
