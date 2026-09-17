@@ -72,6 +72,10 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-17 03:15 — s49 ALL-ROUTES RUN DONE (rc 0): persistent lineages F3 32 · FD 32 · RAW 37 on the partition; STL
+  check unchanged; PERMANOVA on atoms deferred.** The partition re-run of the region chain is complete except the
+  atom-dependent parts (s39 regional atoms, s47 profiles, the STL PERMANOVA) and s46 (GPU), which wait for the
+  converged dictionaries and the cards. Nothing of this session is on a GPU; the lever remainder waits for an empty 4090.
 - **2026-09-17 02:40 — RAW ROUTE ON THE PARTITION DONE (rc 0): all three content-region routes now exist on the partition**
   (RAW working rung 32; split-half ARI 0.63–0.71 at K 8–16 vs 0.46–0.54 on 1 km). A2 RAW rendered; site re-exported
   with the RAW region layers; the all-frames s49 (lineages over F3 + FD + RAW, STL check) runs now.
