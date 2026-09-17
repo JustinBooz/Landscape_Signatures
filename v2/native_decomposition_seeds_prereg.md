@@ -24,10 +24,14 @@ trigger in §7 and decided later, never assumed.
 
 ## 2. Sequencing (binding)
 
-Stage 1 (fit sample, naming) runs only after (i) both dictionaries carry their COOLED markers under
-`v2/sae_fit_to_convergence_prereg.md` Amendment 1 with the F18-fixed trainer, (ii) the converged region dictionary's
-corpus codes are re-scored, and (iii) the registered square-crop caption lanes have closed with their statistic
-(`v2/region_crop_captions_prereg.md`) — the square crops stay the baseline the segment captions are compared to.
+Stage 1 splits in two (clarified 2026-09-17 14:40, user: "don't the caption backfills on the converged dictionaries
+need to finish first?"): the CHEAP certification stages 0–3 (batteries, τ, the one-hour fit-sample native pass, gates
+G1–G4) run as soon as the REGION dictionary carries its three COOLED markers (`v2/sae_fit_to_convergence_prereg.md`
+Amendment 1, F18-fixed trainer); the GPU-heavy SAM stages 4–6 and the segment caption lanes run only after the
+square-crop caption lanes on the CONVERGED core have closed with their statistic (`v2/region_crop_captions_prereg.md`;
+re-selected on the converged core, marker `conv_selection.marker`) — the caption backfill keeps the cards, and the
+square crops stay the baseline the segment captions are compared to. The scene (7B) dictionary and its own caption
+backfill are not inputs of this lane.
 Stage 2 (the corpus pass) is registered now and **launched only on the user's word** after the fit-sample
 certification, the SAM 3 pilot report and the §7 trigger are on file. **The corpus native pass happens once**: its
 per-shard product list (§5) is frozen before launch and extensible only by a dated amendment, so that any later

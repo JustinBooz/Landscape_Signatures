@@ -26,6 +26,11 @@ if [ ! -f "$NS/NATIVE_SEEDS_FIT_CERTIFIED.marker" ]; then
   G=$(wait_gpu 14000); say "=== fit-sample native pass on GPU $G ==="; CUDA_VISIBLE_DEVICES=$G $PYD s40_native_seeds.py fit-sample >>"$LOG" 2>&1 || die "fit-sample pass"
   say "=== certify ==="; CUDA_VISIBLE_DEVICES= $PYD s40_native_seeds.py certify >>"$LOG" 2>&1 || die "certification FAIL (G1–G4) — nothing SAM or corpus runs"
 fi
+# ---- caption backfill first (user 2026-09-17 14:35 "don't the caption backfills on the converged dictionaries need to finish first?"):
+# the SAM stages (GPU-heavy) wait for the square-crop caption lanes on the CONVERGED core to close — the registered baseline —
+# so the caption backfill keeps the cards; stages 0–3 above are cheap (≈ 1 GPU h) and only certify the seeds.
+SQ=$REPO/v2_data/caption_campaign/targeted/region_crops
+until [ -f "$SQ/TARGETED_CAPTIONS_DONE.marker" ] && [ -f "$SQ/terms/REGION_CROP_TERMS_DONE.marker" ] && [ -f "$SQ/conv_selection.marker" ]; do say "waiting for the square-crop caption lanes on the converged core (baseline)"; sleep 900; done
 # [4] SAM 3 pilot
 [ -f "$NS/pilot_report.json" ] || { G=$(wait_gpu 12000); say "=== SAM 3 pilot on GPU $G ==="; CUDA_VISIBLE_DEVICES=$G $PYV s40b_sam3_masks.py pilot --device cuda --n 2000 >>"$LOG" 2>&1 || die "pilot"; say "pilot: $(cat $NS/pilot_report.json | tr -d '\n ')"; }
 # [5] stage A
