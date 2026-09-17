@@ -27,8 +27,21 @@ sys.path.insert(0, os.path.join(REPO, "graph_pipeline"))
 from interrogation import io as iio  # noqa: E402
 import s39d_regional_atom_montages as D  # noqa: E402
 
-CLOSEUP_TERMS = ["close-up", "closeup", "close up", "macro", "close-up shot", "close-up view", "extreme close-up"]
-INTERIOR_TERMS = ["indoor", "indoors", "interior", "inside", "room", "ceiling", "living room", "kitchen", "hallway", "indoor setting", "interior space"]
+# word-level rules over the extracted caption terms (the captioners describe the SUBJECT of a close-up far more often
+# than the framing: "close-up" as a word occurs in 0.2 % of frames, "mushroom"/"insect"/"petal" in many more)
+CLOSEUP_WORDS = {"close-up", "closeup", "macro"}                                   # framing words
+CLOSEUP_SUBJECT_WORDS = {"mushroom", "mushrooms", "fungus", "fungi", "insect", "insects", "beetle", "butterfly", "moth", "spider", "petal", "petals", "caterpillar", "snail", "lichen"}
+INTERIOR_WORDS = {"indoor", "indoors", "room", "kitchen", "hallway", "corridor", "bedroom", "museum", "hall"}
+INTERIOR_EXCLUDE = {"vehicle", "car", "tunnel", "cockpit", "dashboard", "bus", "train", "tram", "cabin"}   # 'interior' of these is street-level
+def _flags(term_set):
+    cu = subj = inter = False
+    for t in term_set:
+        w = set(t.replace("’", "'").split())
+        if w & CLOSEUP_WORDS: cu = True
+        if w & CLOSEUP_SUBJECT_WORDS: subj = True
+        if w & INTERIOR_WORDS: inter = True
+        if "interior" in w and not (w & INTERIOR_EXCLUDE): inter = True
+    return cu, subj, inter
 UGC = ("flickr", "commons")
 STREET = ("google", "apple", "mapillary_expansion", "mapillary_sequence", "mapillary_pano", "mapillary_pano_ch")
 O7 = iio.out_dir("7b_v2")
@@ -55,19 +68,18 @@ def main():
         if os.path.exists(c):
             d = pd.read_parquet(c, columns=["image_uid", "model", "terms"]); d["store"] = os.path.basename(os.path.dirname(c)); parts.append(d)
     cap = pd.concat(parts, ignore_index=True)
-    cu = set(CLOSEUP_TERMS); iu = set(INTERIOR_TERMS)
     flags = {}
     for u, t in zip(cap.image_uid, cap.terms):
-        s = set(str(x) for x in t); f = flags.setdefault(u, [False, False])
-        if s & cu: f[0] = True
-        if s & iu: f[1] = True
-    fl = pd.DataFrame([(u, a, b) for u, (a, b) in flags.items()], columns=["image_uid", "closeup", "interior"])
+        a, b, c = _flags(set(str(x) for x in t)); f = flags.setdefault(u, [False, False, False])
+        f[0] |= a; f[1] |= b; f[2] |= c
+    fl = pd.DataFrame([(u, a, b, c) for u, (a, b, c) in flags.items()], columns=["image_uid", "closeup", "closeup_subject", "interior"])
     fr = fl.merge(man, on="image_uid", how="inner")
     fr["ugc"] = fr.source.isin(UGC)
-    log(f"captioned frames with a manifest row: {len(fr):,} ({int(fr.ugc.sum()):,} from {UGC}); close-up {fr.closeup.mean():.2%}, interior {fr.interior.mean():.2%} overall")
-    by_src = fr.groupby("source").agg(n=("image_uid", "size"), closeup=("closeup", "mean"), interior=("interior", "mean")).sort_values("n", ascending=False)
+    log(f"captioned frames with a manifest row: {len(fr):,} ({int(fr.ugc.sum()):,} from {UGC}); close-up framing {fr.closeup.mean():.2%}, close-up subject {fr.closeup_subject.mean():.2%}, interior {fr.interior.mean():.2%} overall")
+    by_src = fr.groupby("source").agg(n=("image_uid", "size"), closeup=("closeup", "mean"), closeup_subject=("closeup_subject", "mean"), interior=("interior", "mean")).sort_values("n", ascending=False)
     inl = fr[fr.lineage >= 0]
-    by_lin = inl.groupby("lineage").agg(n_captioned=("image_uid", "size"), closeup=("closeup", "mean"), interior=("interior", "mean"), ugc_share=("ugc", "mean"))
+    by_lin = inl.groupby("lineage").agg(n_captioned=("image_uid", "size"), closeup=("closeup", "mean"), closeup_subject=("closeup_subject", "mean"), interior=("interior", "mean"), ugc_share=("ugc", "mean"))
+    by_lin["closeup_subject_streetlevel_only"] = inl[~inl.ugc].groupby("lineage").closeup_subject.mean()
     by_lin["closeup_streetlevel_only"] = inl[~inl.ugc].groupby("lineage").closeup.mean()
     by_lin["interior_streetlevel_only"] = inl[~inl.ugc].groupby("lineage").interior.mean()
     # all-frame UGC share per lineage (not only captioned)
@@ -75,13 +87,14 @@ def main():
     by_lin.reset_index().to_parquet(os.path.join(PROF, "ugc_share.parquet"), index=False)
     by_src.reset_index().to_parquet(os.path.join(PROF, "ugc_share_by_source.parquet"), index=False)
     lines = [f"# Close-ups and interiors in the lineage photographs (measured from captions; {time.strftime('%F %H:%M')})", "",
-             f"Close-up = any caption family uses one of: {', '.join(CLOSEUP_TERMS)}. Interior = any family uses one of: {', '.join(INTERIOR_TERMS)}. "
+             f"Close-up framing = a caption term carries one of the words {sorted(CLOSEUP_WORDS)}; close-up subject = one of {sorted(CLOSEUP_SUBJECT_WORDS)}; "
+             f"interior = one of {sorted(INTERIOR_WORDS)}, or 'interior' not qualified by {sorted(INTERIOR_EXCLUDE)}. Any caption family counts. "
              f"{len(fr):,} captioned frames with a location; rates are shares of captioned frames (the caption stores over-sample zone- and atom-selected frames, so read them as relative).", "",
-             "## By source (corpus-wide, captioned frames)", "", "| source | captioned frames | close-up | interior |", "|---|---|---|---|"]
-    lines += [f"| {s} | {int(r.n):,} | {r.closeup:.1%} | {r.interior:.1%} |" for s, r in by_src.iterrows()]
-    lines += ["", "## By lineage", "", "| lineage | captioned | close-up | interior | close-up, street-level sources only | interior, street-level only | Flickr+Commons share (all frames) |", "|---|---|---|---|---|---|---|"]
-    lines += [f"| {int(L)} | {int(r.n_captioned):,} | {r.closeup:.1%} | {r.interior:.1%} | {r.closeup_streetlevel_only:.1%} | {r.interior_streetlevel_only:.1%} | {r.ugc_share_all_frames:.1%} |"
-              for L, r in by_lin.sort_values("closeup", ascending=False).iterrows()]
+             "## By source (corpus-wide, captioned frames)", "", "| source | captioned frames | close-up framing | close-up subject | interior |", "|---|---|---|---|---|"]
+    lines += [f"| {s} | {int(r.n):,} | {r.closeup:.1%} | {r.closeup_subject:.1%} | {r.interior:.1%} |" for s, r in by_src.iterrows()]
+    lines += ["", "## By lineage", "", "| lineage | captioned | close-up framing | close-up subject | interior | close-up subject, street-level only | interior, street-level only | Flickr+Commons share (all frames) |", "|---|---|---|---|---|---|---|---|"]
+    lines += [f"| {int(L)} | {int(r.n_captioned):,} | {r.closeup:.1%} | {r.closeup_subject:.1%} | {r.interior:.1%} | {r.closeup_subject_streetlevel_only:.1%} | {r.interior_streetlevel_only:.1%} | {r.ugc_share_all_frames:.1%} |"
+              for L, r in by_lin.sort_values("closeup_subject", ascending=False).iterrows()]
     open(os.path.join(PROF, "ugc_share.md"), "w").write("\n".join(lines) + "\n")
     log(f"shares written ({(time.time() - t0) / 60:.1f} min); montages next")
     # --- street-level montages: 16 frames per lineage from the street-level sources
@@ -92,7 +105,7 @@ def main():
     src_all = iio.manifest_cols(["source"], "7b_v2").source.to_numpy()
     fu = fu[np.isin(src_all[fu.row.to_numpy()], STREET)]
     rng = np.random.default_rng(20260917)
-    picks = fu.groupby("lineage", group_keys=False).apply(lambda g: g.sample(min(16, len(g)), random_state=int(rng.integers(1 << 31))))
+    picks = pd.concat([g.sample(min(16, len(g)), random_state=int(rng.integers(1 << 31))) for _, g in fu.groupby("lineage")])
     tiles = D.resolve(picks[["row", "lineage"]].rename(columns={"lineage": "zone"}).assign(atom=0))
     cache = os.path.join(PROF, "_streetlevel_tiles"); miss, status = D.extract_images(tiles, cache)
     for L, g in tiles.groupby("zone"):
@@ -101,7 +114,7 @@ def main():
         W = Image.new("RGB", (320 * 4, 240 * ((len(ims) + 3) // 4)), "white")
         for i, im in enumerate(ims): W.paste(im, ((i % 4) * 320, (i // 4) * 240))
         W.save(os.path.join(PROF, f"L{int(L):02d}_streetlevel.jpg"), quality=82)
-    json.dump({"closeup_terms": CLOSEUP_TERMS, "interior_terms": INTERIOR_TERMS, "street_sources": STREET, "n_captioned": int(len(fr)),
+    json.dump({"closeup_words": sorted(CLOSEUP_WORDS), "closeup_subject_words": sorted(CLOSEUP_SUBJECT_WORDS), "interior_words": sorted(INTERIOR_WORDS), "interior_exclude": sorted(INTERIOR_EXCLUDE), "street_sources": STREET, "n_captioned": int(len(fr)),
                "montage_frames": int(len(tiles)), "unresolved_tiles": int(miss), "when": time.strftime("%F %H:%M")}, open(os.path.join(PROF, "ugc_share_meta.json"), "w"), indent=2)
     log(f"DONE: {tiles.zone.nunique()} street-level montages ({miss} unresolved tiles); {(time.time() - t0) / 60:.1f} min")
     return 0
