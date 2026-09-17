@@ -36,8 +36,7 @@ def main():
             cp = os.path.join(out_root, "persistence", fr, "cells_persistent.parquet")
             if not os.path.exists(cp):
                 continue
-            c = pd.read_parquet(cp); sizes = c.groupby("lineage").size()
-            n_cells_total = len(pd.read_parquet(os.path.join(ROOT0, fr, "cells.parquet")))
+            c = pd.read_parquet(cp); n_cells_total = len(c); c = c[c.lineage >= 0]; sizes = c.groupby("lineage").size()   # -1 = cell in no admitted lineage
             rows.append({"bar": b, "frame": fr, "lineages": int(c.lineage.nunique()), "coverage": float(len(c) / n_cells_total),
                          "median_cells": float(sizes.median()), "min_cells": int(sizes.min())})
             print(f"bar {b} {fr}: {c.lineage.nunique()} lineages, coverage {len(c) / n_cells_total:.3f}, median {sizes.median():.0f} cells", flush=True)
