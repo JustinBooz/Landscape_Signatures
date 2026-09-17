@@ -567,7 +567,10 @@ def _parse_day(cd):
         out[is_ms.to_numpy()] = pd.to_datetime(cd[is_ms].astype(np.int64), unit="ms", errors="coerce").dt.strftime("%Y-%m-%d").to_numpy()
     iso = (~is_ms) & (cd.str.len() >= 10)
     if iso.any():
-        out[iso.to_numpy()] = pd.to_datetime(cd[iso].str.slice(0, 19), errors="coerce", utc=True).dt.strftime("%Y-%m-%d").to_numpy()
+        # F19 (2026-09-17): pandas infers ONE format from the first element of a mixed series, so whichever ISO style came
+        # second ('2019-08-09 13:15:39' Flickr/Commons vs '2020-09-01T09:45:31…' Apple) was coerced to NaT and those frames
+        # were split at FRAME level. format="mixed" parses each element on its own.
+        out[iso.to_numpy()] = pd.to_datetime(cd[iso].str.slice(0, 19), format="mixed", errors="coerce", utc=True).dt.strftime("%Y-%m-%d").to_numpy()
     return pd.Series(out, index=cd.index)
 
 
