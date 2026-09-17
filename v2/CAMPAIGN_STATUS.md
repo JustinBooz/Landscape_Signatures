@@ -73,6 +73,10 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-17 11:05 — ATLAS A3 (persistent lineages on the partition, F3 · FD · RAW) DELIVERED + site lineage layers.**
+  FD: 32 lineages, 95 % of cells assigned (plateau, Jura, pre-Alps, Ticino, Graubünden / Engadin, Bernese Oberland, the
+  Zürich / Aargau urban lineages); legend = rungs spanned, finest rung, cells, elevation, majority canton / biogeoregion.
+  Fits still hold both cards; the lever remainder waits.
 - **2026-09-17 03:15 — s49 ALL-ROUTES RUN DONE (rc 0): persistent lineages F3 32 · FD 32 · RAW 37 on the partition; STL
   check unchanged; PERMANOVA on atoms deferred.** The partition re-run of the region chain is complete except the
   atom-dependent parts (s39 regional atoms, s47 profiles, the STL PERMANOVA) and s46 (GPU), which wait for the
