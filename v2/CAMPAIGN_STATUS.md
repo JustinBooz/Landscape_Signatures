@@ -72,6 +72,9 @@ Dated state, one line each:
   atoms4), env-axes-full-terms3 (oom-kill 09-09 during FD's channel-A recompute → relaunched 21:40 as env-axes-full-terms4,
   45 G). GPUs idle apart from the idle vLLM engine (20.7 GB on GPU 1). User pushed: physical replug of EXTERNAL_3, or OK to
   re-extract the atom image store to DISK_3 (94 G free).
+- **2026-09-17 02:40 — RAW ROUTE ON THE PARTITION DONE (rc 0): all three content-region routes now exist on the partition**
+  (RAW working rung 32; split-half ARI 0.63–0.71 at K 8–16 vs 0.46–0.54 on 1 km). A2 RAW rendered; site re-exported
+  with the RAW region layers; the all-frames s49 (lineages over F3 + FD + RAW, STL check) runs now.
 - **2026-09-17 00:50 — s49 ON THE PARTITION DONE (rc 0): STL check reproduces the 1-km reading** (cell probe FD 0.60 /
   RAW 0.60 / F3 0.48 vs 0.60 / 0.61 / 0.44; typology lines z 25.5 vs 28.1); PERMANOVA on the atom composition deferred
   until the partition regional atoms exist (converged dictionary). RAW regions at 75/200 nulls (~02:50). RESULTS §5c.

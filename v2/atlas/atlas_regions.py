@@ -61,7 +61,7 @@ def main():
         if r not in R.index:
             continue
         row = R.loc[r]; fails = [n for n, ok in (("sharper", row.sharper_than_smooth), ("split-half", row.split_half_ok), ("cross-backbone", row.cross_backbone_ok), ("capture", not row.capture_sensitive)) if not ok]
-        terms = str(row.extreme_axes_terms)[:110] if str(row.extreme_axes_terms) not in ("", "nan", "None") else "(no extreme axis)"
+        ext = getattr(row, "extreme_axes_terms", ""); terms = str(ext)[:110] if str(ext) not in ("", "nan", "None") else "(no extreme axis / unnamed PCA axes)"
         axL.add_patch(plt.Rectangle((0.0, y - 0.05), 0.04, 0.045, color=cols[r] if valid[r] else 0.5 * cols[r], transform=axL.transAxes))
         axL.text(0.06, y - 0.028, f"region {r}: {int(row.n_cells):,} cells · {int(row.n_frames):,} frames" + ("" if valid[r] else f" · FAILS {', '.join(fails)}"), color="w" if valid[r] else "#bbb", fontsize=8.5, transform=axL.transAxes, va="center", fontweight="bold" if valid[r] else "normal")
         axL.text(0.06, y - 0.056, terms, color="#ccc", fontsize=6.8, transform=axL.transAxes, va="center")

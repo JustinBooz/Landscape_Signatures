@@ -1,0 +1,12 @@
+{
+ "figure": "A2_RAW_K32_partition.png",
+ "made": "2026-09-17T02:33:24",
+ "root": "content_regions_P",
+ "frame": "RAW",
+ "K": 32,
+ "n_valid": 16,
+ "n_cells": 40594,
+ "meta_code_sha": "55ff34fb638c",
+ "rule": "region ids are indices; terms = s44 extreme-axis pole terms verbatim; desaturated = failed validity",
+ "seconds": 0.4
+}
