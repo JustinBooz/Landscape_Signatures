@@ -64,7 +64,8 @@ def primary_cfg():
         raise SystemExit(f"[s37] REFUSE: dictionary {name} has no fit_codes.npz")
     return name
 MIN_REGIONS, MIN_HALF, TOP_REGIONS, K, N_NULL, SEED = 50, 25, 2000, 10, 5, 20260915
-MARKER = os.path.join(OUT, "CHANNEL_B_VALIDATION_DONE.marker")
+SFX = os.environ.get("S37B_OUT_SUFFIX", "")                          # e.g. "_random" for the random-dictionary baseline run
+MARKER = os.path.join(OUT, f"CHANNEL_B_VALIDATION_DONE{SFX}.marker")
 BATTERY = os.path.join(OUT, "s37b_battery.json")
 
 
@@ -213,7 +214,9 @@ def run_battery(device="cpu"):
     pl = df[df.kind == "planted"]; nl = df[df.kind == "null"]
     hub_term = int(np.argmax(lam[:, 0]))
     hub_rate = float(np.mean([hub_term in set(r["A"][0][:K].tolist()) for r in ranks] + [hub_term in set(r["B"][0][:K].tolist()) for r in ranks]))
+    lead_first = [(ranks[i]["full"][0][0] == r["term"]) for i, r in enumerate(recs) if r["kind"] == "planted"]   # the leader of the full ranking is the planted term
     res = {"planted_validated": float(pl.validated.mean()), "planted_top1_recovered": float((pl.top1_full == pl.term).mean()),
+           "planted_leader_is_rank1": float(np.mean(lead_first)),
            "null_validated": float(nl.validated.mean()), "null_bar_median": float(np.median(bars)),
            "planted_stat_median": float(pl.stat.median()), "null_stat_median": float(nl.stat.median()),
            "planted_overlap_median": float(pl.overlap.median()), "null_overlap_median": float(nl.overlap.median()),
@@ -306,8 +309,10 @@ def cmd_run(a):
     edges, bars = strata_bars(powered.n_min.to_numpy(), null_pairs)
     df["bar"] = [bars[stratum_of(n, edges)] if not u else np.nan for n, u in zip(df.n_min, df.underpowered)]
     df["validated"] = (~df.underpowered) & (df.stat < a.k) & (df.stat < df.bar.fillna(-1))
-    df["validated_term_ids"] = [sorted(set(ranks[at]["A"][0][:a.k].tolist()) & set(ranks[at]["B"][0][:a.k].tolist())) if v else []
-                                for at, v in zip(df.atom, df.validated)]
+    def _in_rank_order(at):                                                  # decision 3b: validated terms in FULL-ranking order (t[0] = the top-ranked validated name)
+        both = set(ranks[at]["A"][0][:a.k].tolist()) & set(ranks[at]["B"][0][:a.k].tolist())
+        return [int(t) for t in ranks[at]["full"][0] if int(t) in both]
+    df["validated_term_ids"] = [_in_rank_order(at) if v else [] for at, v in zip(df.atom, df.validated)]
     # hub rate per term over all powered halves (badge)
     cnt = np.zeros(len(voc), np.int64); n_halves = 0
     for at in pa:
@@ -348,8 +353,8 @@ def cmd_run(a):
         seed_res[f"seed{s}"] = {"n_with_partner": int(len(have)), "bar": bar_s, "n_reproduced": int(df[f"seed{s}_reproduced"].sum()),
                                 "stat_median": float(np.median(ov[have])) if len(have) else np.nan}
         log(f"seed {s}: {len(have):,} atoms with a partner, leader stat median {seed_res[f'seed{s}']['stat_median']}, bar {bar_s}, reproduced {seed_res[f'seed{s}']['n_reproduced']:,}")
-    df.to_parquet(os.path.join(OUT, "atom_terms_channel_b_validation.parquet"), index=False)
-    pd.DataFrame({"term_id": np.arange(len(voc)), "term": voc.term, "hub_rate_top_k": hub_rate}).to_parquet(os.path.join(OUT, "channel_b_term_hub_rate.parquet"), index=False)
+    df.to_parquet(os.path.join(OUT, f"atom_terms_channel_b_validation{SFX}.parquet"), index=False)
+    pd.DataFrame({"term_id": np.arange(len(voc)), "term": voc.term, "hub_rate_top_k": hub_rate}).to_parquet(os.path.join(OUT, f"channel_b_term_hub_rate{SFX}.parquet"), index=False)
     # report
     nv = int(df.validated.sum()); npow = int((~df.underpowered).sum())
     core = df[df.atom.isin(atoms_tab.index[atoms_tab.consensus_mutual_best.fillna(False).astype(bool)])] if "consensus_mutual_best" in atoms_tab.columns else df.iloc[0:0]
@@ -377,13 +382,13 @@ def cmd_run(a):
     for r in show.itertuples():
         lines.append(f"- atom a{r.atom} (n {r.n_regions}, seq {r.n_sequences}, stat {r.stat}, overlap {r.overlap}/{a.k}): " +
                      " · ".join(f"{t} [{h:.0%}]" for t, h in zip(r.validated_terms, r.validated_terms_hub_rate)))
-    open(os.path.join(OUT, "channel_b_validation_report.md"), "w").write("\n".join(lines) + "\n")
+    open(os.path.join(OUT, f"channel_b_validation_report{SFX}.md"), "w").write("\n".join(lines) + "\n")
     meta = {"code_sha": code_sha(), "config": os.path.basename(cfg), "fit_codes_sha": file_sha(os.path.join(cfg, "fit_codes.npz")),
             "vocab_sha1": vs, "reference_sha": file_sha(os.path.join(OUT, "channel_b_reference.npz")), "k": a.k, "top_regions": a.top_regions,
             "min_regions": a.min_regions, "min_half": MIN_HALF, "n_null": N_NULL, "n_live": int(len(live)), "n_powered": npow, "n_validated": nv,
             "bars": bars.tolist(), "strata_edges_log_nmin": edges.tolist(), "seed_check": seed_res, "n_sequences": n_seq, "n_dated_frames": n_dated,
             "when": time.strftime("%F %H:%M"), "battery": json.load(open(BATTERY))}
-    json.dump(meta, open(os.path.join(OUT, "channel_b_validation_meta.json"), "w"), indent=2)
+    json.dump(meta, open(os.path.join(OUT, f"channel_b_validation_meta{SFX}.json"), "w"), indent=2)
     open(MARKER, "w").write(json.dumps({"when": meta["when"], "code_sha": meta["code_sha"], "config": meta["config"]}))
     log(f"DONE: {nv:,} validated of {npow:,} powered ({len(df):,} live); report {os.path.join(OUT, 'channel_b_validation_report.md')}")
     return 0

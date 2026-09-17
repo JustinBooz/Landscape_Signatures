@@ -43,17 +43,7 @@ def code_sha():
     return hashlib.sha1(open(__file__, "rb").read()).hexdigest()[:12]
 
 
-def contains(term_set, t):
-    """Word-level containment: t matches u when t == u or the words of the shorter are a subset of the words of the
-    longer (`wall` matches `concrete wall`; `road` does NOT match `railroad`)."""
-    if t in term_set:
-        return True
-    tw = set(t.split())
-    for u in term_set:
-        uw = set(u.split())
-        if tw <= uw or uw <= tw:
-            return True
-    return False
+from name_match import contains  # noqa: E402  (the ONE containment rule, shared with s37c)
 
 
 def precision_table(crop_terms, atom_crops, control_crops, names):
@@ -95,10 +85,10 @@ def run_battery():
             if rng.random() < 0.5: s.add(true)
             if rng.random() < 0.30: s.add(hub)
             crop_terms[c] = s
-        atom_crops[a] = ids; names[a] = [true, hub, f"t{(a + 200) % 400}"]
+        atom_crops[a] = ids; names[a] = [true, hub, f"t{(a + 200) % 400}", true + "x"]      # `t7x` is a substring decoy of nothing; `t7` must NOT match `t7x` (word-level rule)
     df = precision_table(crop_terms, atom_crops, ctrl, names)
     pl = df[df.term.str.match(r"t\d+$") & (df.term == df.atom.map(lambda a: f"t{a}"))]
-    hb = df[df.term == hub]; rnd = df[(df.term != hub) & ~df.index.isin(pl.index)]
+    hb = df[df.term == hub]; rnd = df[(df.term != hub) & ~df.index.isin(pl.index)]     # includes the substring decoys
     res = {"planted_precise": float(pl.precise.mean()), "planted_precision_median": float(pl.precision.median()),
            "hub_precise": float(hb.precise.mean()), "hub_precision_median": float(hb.precision.median()),
            "random_name_precise": float(rnd.precise.mean())}
@@ -135,7 +125,7 @@ def cmd_run():
             atom_crops.setdefault(int(a), []).append(cid)
     val = pd.read_parquet(os.path.join(S37.OUT, "atom_terms_channel_b_validation.parquet"))
     names2 = {int(r.atom): [str(t) for t in r.validated_terms][:10] for r in val.itertuples() if r.validated and int(r.atom) in atom_crops}
-    lead2 = {a: t[0] for a, t in names2.items() if t}
+    lead2 = {a: t[0] for a, t in names2.items() if t}          # s37b writes validated_terms in FULL-RANKING order (decision 3b): t[0] = the top-ranked validated name
     names3 = {}
     p3 = os.path.join(OUT, "atom_terms_region_crops.parquet")
     if os.path.exists(p3):

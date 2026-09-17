@@ -14,6 +14,20 @@ Each item: what · why it matters · trigger/prerequisite · source. Ordering fo
   criterion that is robust to single dips is an open design question.
 - **Spatial stages 4–6, the field model's v2 retrain, SLFM** — designed only (sections below).
 
+## 0b. Parked from the research-standards review of 2026-09-17 (user 13:00: "everything else: parked")
+
+Material: `v2/review_2026-09-17/research_review_material.md` (167 verified citations; every gap with evidence, standard, recommendation, cost). None of this is needed for the seeds, the masks or the names. Costs are CPU unless stated; all CPU items can run beside the GPU work.
+
+| area | proposed | why | cost |
+|---|---|---|---|
+| Regions (41 lineages) | GRF null drawn in the axes' PCA basis (cross-axis covariance); persistence bar swept {0.3…0.7} and the admission rule certified on the synthetic battery; word profiles source-stratified; a pseudo-drive key for undated Google frames; expected-false count per rung | the region tests are slightly easier to pass than registered; the 41 count is unswept | 6–10 h |
+| Cross-model matches | partnered fractions normalised by the within-backbone seed ceiling at matched budget; the registered within-5-km partial correlation implemented; reporting by firing-frequency decile; the T1/T2/T3 tier table; Matryoshka-prefix (split/merge) reads; the s07l geometry battery on the cross-family pairs | the "11 % / 23 % / 73 %" fractions lack a ceiling and a co-location control | 1–2 CPU-days after the scene dictionaries cool; s07l ≈ 1 CPU-day per pair |
+| Capture keys | contributor-identity badge (one Mapillary account ≈ 20 % of the corpus) with a leave-top-creator-out arm; one drive proxy across sources (Google: chained pano ids; Mapillary: provider sequence id) | confounds badged at drive level, not contributor level | 2–8 h per frame of regions |
+| Dictionaries | a downstream metric (lineage recoverability from codes) beside FVU at the stopping point; subspace-level seed reproducibility reported; the 4×4 Layer-A comparison arms refit to convergence; nesting level per atom; threshold sensitivity of "seed-stable"; the random-dictionary baseline pushed through s39 and the seed matcher | reporting, plus one budget mismatch in a comparison arm | mostly CPU hours; 4×4 refit 15–25 GPU h |
+| Naming | channel A re-run with a0 = n_ON (the s37c convention) and a small-ON battery arm; a name-recall (absorption) measure beside precision | the "captions cannot ground patch atoms" verdict is instrument-confounded | 1–2 GPU h + minutes |
+| Typology check | a distance-buffered spatial hold-out (5 / 10 km) beside the block hold-out | autocorrelation share of the recovery | 1 h per width |
+| Seeds lane (from the design panel) | native-resolution dictionary — only if the §7 trigger of `v2/native_decomposition_seeds_prereg.md` fires; mask-level object dictionary on the stored mask-pooled vectors; the SAM 3 text-verifier arm (pending the user's ruling on measured terms as queries); an AIMv2 LiT patch source as a second text-aligned witness | second inventories and a text route, each needing its own registration | 1–2 GPU-days each |
+
 ## 1. ⭐⭐⭐ SLFM — Swiss Landscape Foundation Model (terminal goal; HELD)
 
 - **The design session itself.** Adversarial design pass + pre-registered evaluation protocol BEFORE any training; nothing (no dataloader, shard cache, smoke fit) may start until the user convenes it. Source: `v2/SLFM_SPEC.md` §5–7, memory `project_slfm`.
