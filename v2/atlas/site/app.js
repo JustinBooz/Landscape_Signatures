@@ -40,6 +40,13 @@
       layers[`regions_${f}_${K}`] = { name: `${f} content regions on the partition, K ${K} (${r.regions.filter(x => x.valid).length}/${K} valid)`, cat: names, get: i => r.label[i] < 0 ? NaN : r.label[i], validMask: r.regions.map(x => x.valid) };
     }
   }
+  for (const f of ['F3', 'FD', 'RAW']) {
+    try {
+      const lg = await (await fetch(`data/lineages_${f}.json`)).json();
+      const names = lg.lineages.sort((p, q) => p.l - q.l).map(x => `lineage ${x.l}: ${x.n_cells} cells · rungs ${x.rungs} · ${x.elev} m · ${x.canton} · ${x.biogeo}`);
+      layers[`lineages_${f}`] = { name: `${f} persistent lineages on the partition (${lg.lineages.length})`, cat: names, get: i => lg.label[i] < 0 ? NaN : lg.label[i] };
+    } catch (e) { /* not exported yet */ }
+  }
   const layerSel = $('layer'), axisSel = $('axis');
   for (const k in layers) { const o = document.createElement('option'); o.value = k; o.textContent = layers[k].name; layerSel.appendChild(o); }
   function fillAxes() {
