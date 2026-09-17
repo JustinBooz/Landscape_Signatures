@@ -26,6 +26,7 @@ every lane; the pipeline session keeps the documents and a read-only watch.**
 Volumes (avail, 09-16 11:40, after the tier-1/2 deletions): root 269 G · DISK_1 510G · DISK_2 105G · DISK_3 94G · EXTERNAL_3 691G · EXTERNAL_4 92G · Data_1 844G · Data_2 0.
 
 Dated state, one line each:
+- **2026-09-17 10:30 UGC robustness + close-up shares DONE (user: "run all three measurements"):** regions without Flickr/Commons reproduce 33/41 lineages (94.8 % of lineage cells); the 8 failures are the roadless high-alpine lineages whose draw is 65–94 % UGC. Close-up subjects: 6 % of Flickr/Commons captions vs ≤ 1.4 % street-level. Name-precision instrument (s37d) battery PASS, runs when the crop captions land. RESULTS §10.
 - **2026-09-11 17:16 ViT-L arm on the 40-epoch dictionary DONE (rc 0) and NAMED — the finding is now reproduced across three
   dictionaries (RESULTS §3f).** seed_stable 74 → 717 → 1,114 across e2/e20/e40, and zone-specific region atoms on the joint zones stay
   4 → 7 → 4 of 32,768 against 414 for the 7B scene atoms; element-level specificity is **biogeographic (557 atoms)** far more than

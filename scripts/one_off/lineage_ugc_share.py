@@ -31,8 +31,11 @@ import s39d_regional_atom_montages as D  # noqa: E402
 # than the framing: "close-up" as a word occurs in 0.2 % of frames, "mushroom"/"insect"/"petal" in many more)
 CLOSEUP_WORDS = {"close-up", "closeup", "macro"}                                   # framing words
 CLOSEUP_SUBJECT_WORDS = {"mushroom", "mushrooms", "fungus", "fungi", "insect", "insects", "beetle", "butterfly", "moth", "spider", "petal", "petals", "caterpillar", "snail", "lichen"}
-INTERIOR_WORDS = {"indoor", "indoors", "room", "kitchen", "hallway", "corridor", "bedroom", "museum", "hall"}
-INTERIOR_EXCLUDE = {"vehicle", "car", "tunnel", "cockpit", "dashboard", "bus", "train", "tram", "cabin"}   # 'interior' of these is street-level
+INTERIOR_WORDS = {"indoors", "kitchen", "hallway", "bedroom", "museum", "living-room", "bathroom", "classroom", "office"}   # unambiguous building-interior words
+INTERIOR_QUAL = {"indoor", "interior", "room"}                                                       # count only when NOT qualified by a street-level context
+INTERIOR_EXCLUDE = {"vehicle", "car", "tunnel", "cockpit", "dashboard", "bus", "train", "tram", "cabin", "parking", "garage", "little", "less", "extra", "enough", "more", "no"}
+# dropped after the first pass (2026-09-17 10:30): 'corridor' (natural / transit corridor = landscape), 'hall' (town hall = a facade),
+# bare 'room' as quantity ("little room"), 'interior' / 'indoor' of parking garages, tunnels and vehicles (street-level captures)
 def _flags(term_set):
     cu = subj = inter = False
     for t in term_set:
@@ -40,7 +43,7 @@ def _flags(term_set):
         if w & CLOSEUP_WORDS: cu = True
         if w & CLOSEUP_SUBJECT_WORDS: subj = True
         if w & INTERIOR_WORDS: inter = True
-        if "interior" in w and not (w & INTERIOR_EXCLUDE): inter = True
+        if (w & INTERIOR_QUAL) and not (w & INTERIOR_EXCLUDE): inter = True
     return cu, subj, inter
 UGC = ("flickr", "commons")
 STREET = ("google", "apple", "mapillary_expansion", "mapillary_sequence", "mapillary_pano", "mapillary_pano_ch")
@@ -88,7 +91,7 @@ def main():
     by_src.reset_index().to_parquet(os.path.join(PROF, "ugc_share_by_source.parquet"), index=False)
     lines = [f"# Close-ups and interiors in the lineage photographs (measured from captions; {time.strftime('%F %H:%M')})", "",
              f"Close-up framing = a caption term carries one of the words {sorted(CLOSEUP_WORDS)}; close-up subject = one of {sorted(CLOSEUP_SUBJECT_WORDS)}; "
-             f"interior = one of {sorted(INTERIOR_WORDS)}, or 'interior' not qualified by {sorted(INTERIOR_EXCLUDE)}. Any caption family counts. "
+             f"interior = one of {sorted(INTERIOR_WORDS)}, or one of {sorted(INTERIOR_QUAL)} not qualified by {sorted(INTERIOR_EXCLUDE)}. Any caption family counts. "
              f"{len(fr):,} captioned frames with a location; rates are shares of captioned frames (the caption stores over-sample zone- and atom-selected frames, so read them as relative).", "",
              "## By source (corpus-wide, captioned frames)", "", "| source | captioned frames | close-up framing | close-up subject | interior |", "|---|---|---|---|---|"]
     lines += [f"| {s} | {int(r.n):,} | {r.closeup:.1%} | {r.closeup_subject:.1%} | {r.interior:.1%} |" for s, r in by_src.iterrows()]
@@ -114,7 +117,7 @@ def main():
         W = Image.new("RGB", (320 * 4, 240 * ((len(ims) + 3) // 4)), "white")
         for i, im in enumerate(ims): W.paste(im, ((i % 4) * 320, (i // 4) * 240))
         W.save(os.path.join(PROF, f"L{int(L):02d}_streetlevel.jpg"), quality=82)
-    json.dump({"closeup_words": sorted(CLOSEUP_WORDS), "closeup_subject_words": sorted(CLOSEUP_SUBJECT_WORDS), "interior_words": sorted(INTERIOR_WORDS), "interior_exclude": sorted(INTERIOR_EXCLUDE), "street_sources": STREET, "n_captioned": int(len(fr)),
+    json.dump({"closeup_words": sorted(CLOSEUP_WORDS), "closeup_subject_words": sorted(CLOSEUP_SUBJECT_WORDS), "interior_words": sorted(INTERIOR_WORDS), "interior_qualified": sorted(INTERIOR_QUAL), "interior_exclude": sorted(INTERIOR_EXCLUDE), "street_sources": STREET, "n_captioned": int(len(fr)),
                "montage_frames": int(len(tiles)), "unresolved_tiles": int(miss), "when": time.strftime("%F %H:%M")}, open(os.path.join(PROF, "ugc_share_meta.json"), "w"), indent=2)
     log(f"DONE: {tiles.zone.nunique()} street-level montages ({miss} unresolved tiles); {(time.time() - t0) / 60:.1f} min")
     return 0

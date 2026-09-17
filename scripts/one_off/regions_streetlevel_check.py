@@ -74,8 +74,9 @@ def main():
     # per adopted lineage: best Jaccard at any rung of the street-level ladder
     st = street.set_index("cell")
     lab_ref = adopted.set_index("cell").lineage.reindex(st.index).fillna(-1).astype(int).to_numpy()
-    tree = {k: st[f"region_k{k}"].to_numpy() for k in ks}
-    best = S44.best_jaccard_any_rung(lab_ref, tree)
+    m = lab_ref >= 0                                   # cells inside an adopted lineage (the reference has no -1 class)
+    tree = {k: st[f"region_k{k}"].to_numpy()[m] for k in ks}
+    best = S44.best_jaccard_any_rung(lab_ref[m], tree)
     lin = pd.DataFrame({"lineage": np.arange(len(best)), "best_jaccard_streetlevel": best})
     lin["reproduced"] = lin.best_jaccard_streetlevel >= S44.JACCARD_BAR
     sizes = adopted.groupby("lineage").size(); lin["n_cells"] = lin.lineage.map(sizes).fillna(0).astype(int)
