@@ -16,6 +16,7 @@ TAG=${NT}conv; LOG=$REPO/v2_data/logs/sae_scene_conv_${VARIANT}.log
 say(){ echo "[sae-conv $VARIANT $(date '+%m-%d %H:%M:%S')] $*" | tee -a "$LOG"; }
 fvu(){ python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["eval_fvu_spatial_holdout"])' "$1"; }
 ep(){ python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["epochs_done"])' "$1"; }
+ckpt_ep(){ $PY -c 'import torch,sys;print(torch.load(sys.argv[1],map_location="cpu",weights_only=False)["epoch"])' "$1"; }   # F18: cooldown starts from where the checkpoint actually is
 lt(){ python3 -c "import sys;sys.exit(0 if float(sys.argv[1]) < float(sys.argv[2]) else 1)" "$1" "$2"; }
 sub(){ python3 -c "import sys;print(f'{float(sys.argv[1]) - float(sys.argv[2]):.5f}')" "$1" "$2"; }
 lastE(){ ls "$1"_summary_e*[0-9].json 2>/dev/null | sed -E 's/.*_e([0-9]+)\.json/\1/' | sort -n | tail -1; }
@@ -47,7 +48,7 @@ for s in $SEEDS; do
     say "seed $s: epoch $E FVU $cur (gain $d; previous gain ${dprev:-n/a})"
     if lt "$d" "$STOP_DELTA" && [ -n "$dprev" ] && lt "$dprev" "$STOP_DELTA"; then echo "$E" > "${st}_CONVERGED"; say "seed $s: CONVERGED at epoch $E (two consecutive gains < $STOP_DELTA)"; fi
   done
-  Ec=$(cat "${st}_CONVERGED")
+  Ec=$(cat "${st}_CONVERGED"); Ek=$(ckpt_ep "${st}_ckpt.pt"); [ "$Ek" -gt "$Ec" ] && Ec=$Ek
   if [ ! -f "${st}_COOLED" ]; then
     if [ ! -f "${st}_summary_e$((Ec + STEP))_cool1.json" ]; then
       say "seed $s: cooldown 1 — epochs $Ec → $((Ec + STEP)) at lr $LR1"

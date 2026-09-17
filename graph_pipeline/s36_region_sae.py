@@ -235,6 +235,31 @@ def fit_small(X, dict_size, k, device):
                        matryoshka=True, verbose=False)
 
 
+def resume_lr_arm(tmp):
+    """F18 arm (2026-09-17): a fit checkpointed past warm-up and resumed with a NEW learning rate must train at that
+    rate (optimizer param_groups) and must keep its BatchTopK threshold EMA across the resume. Synthetic rows, CPU."""
+    import torch
+    rng = np.random.default_rng(7)
+    X = rng.standard_normal((6000, 64)).astype(np.float32)
+    tr, ev = np.arange(5000), np.arange(5000, 6000)
+    ck = os.path.join(tmp, "resume_arm.ckpt.pt")
+    with serve_rows("__resume_arm__", X):
+        p1, r1 = FP.fit_streaming("__resume_arm__", tr, ev, 256, 8, epochs=1, batch=8, lr=1e-3, seed=0, device="cpu",
+                                  matryoshka=True, ckpt_path=ck, ckpt_every=100, verbose=False)      # 625 steps > 400 warm-up
+        c1 = torch.load(ck, map_location="cpu", weights_only=False)
+        p2, r2 = FP.fit_streaming("__resume_arm__", tr, ev, 256, 8, epochs=2, batch=8, lr=1e-4, seed=0, device="cpu",
+                                  matryoshka=True, ckpt_path=ck, ckpt_every=100, verbose=False)      # resume at lr/10
+    c2 = torch.load(ck, map_location="cpu", weights_only=False)
+    lr_after = float(c2["opt"]["param_groups"][0]["lr"])
+    out = {"steps_before": int(c1["step"]), "lr_in_ckpt_before": float(c1["opt"]["param_groups"][0]["lr"]),
+           "lr_effective_after_resume": lr_after, "lr_reported": float(r2.get("lr_effective", -1)),
+           "thresh_before": None if c1.get("thresh_ema") is None else float(c1["thresh_ema"]),
+           "thresh_after": None if c2.get("thresh_ema") is None else float(c2["thresh_ema"])}
+    out["pass"] = bool(c1["step"] > 400 and abs(lr_after - 1e-4) < 1e-9 and abs(out["lr_reported"] - 1e-4) < 1e-9
+                       and out["thresh_before"] is not None and out["thresh_after"] is not None)
+    return out
+
+
 def run_battery(device="cpu"):
     os.makedirs(BATTERY_DIR, exist_ok=True)
     if not SM.marker_valid():
@@ -315,6 +340,11 @@ def run_battery(device="cpu"):
     log(f"battery verdict: {res['verdict']}")
     json.dump(res, open(os.path.join(BATTERY_DIR, "battery_report.json"), "w"), indent=1, default=float)
     if res["verdict"] == "PASS":
+        import tempfile
+        _arm = resume_lr_arm(tempfile.mkdtemp(prefix="s36_resume_arm_"))
+        log(f"battery F18 resume-lr arm: {_arm}")
+        if not _arm["pass"]:
+            raise SystemExit("[s36] battery FAIL: resume does not apply the new learning rate / keep thresh_ema (F18)")
         json.dump({"verdict": "PASS", "module_sha1": module_sha(), "sae_match_marker": json.load(open(SM.MARKER)),
                    "at": time.strftime("%Y-%m-%dT%H:%M:%S")}, open(MARKER, "w"))
         log(f"marker written: {MARKER}")

@@ -215,10 +215,17 @@ def fit_streaming(variant: str, train_idx, eval_idx, dict_size: int, k: int,
                 p[kk].copy_(ck["params"][kk])
         opt.load_state_dict(ck["opt"])
         step0, ep0 = ck["step"], ck["epoch"]
-        thresh_ema = ck.get("thresh_ema")
-        _log(f"resumed from {ckpt_path} at step {step0} (epoch {ep0})")
+        resumed_thresh = ck.get("thresh_ema")
+        # F18 (2026-09-17, research-standards review): the optimizer state carries the learning rate of the run that
+        # wrote the checkpoint, and the warm-up branch below only sets param_group["lr"] while step < 400 — so on any
+        # resume past warm-up the caller's `lr` was silently ignored (the registered cooldown at lr/3, lr/10 trained at
+        # the checkpoint's rate). Past warm-up the caller's rate is applied here, once, at resume.
+        if step0 >= 400:
+            for gp in opt.param_groups:
+                gp["lr"] = lr
+        _log(f"resumed from {ckpt_path} at step {step0} (epoch {ep0}); lr set to {opt.param_groups[0]['lr']:.6g}")
     rng = np.random.default_rng(seed)
-    thresh_ema = None
+    thresh_ema = resumed_thresh if ckpt_path and os.path.exists(ckpt_path) else None   # F18b: the restored EMA was overwritten one line later
     act_counts = torch.zeros(dict_size, device=device)
     prefixes = (_sae._matryoshka_prefixes(dict_size) if matryoshka
                 else [dict_size])
@@ -330,7 +337,7 @@ def fit_streaming(variant: str, train_idx, eval_idx, dict_size: int, k: int,
     p["_meta"]["thresh_ema"] = thresh_ema
     report = {"variant": variant, "dict_size": dict_size, "k": k,
               "selector": "batchtopk", "thresh_ema": thresh_ema,
-              "epochs_done": epochs, "steps": step,
+              "lr": lr, "lr_effective": float(opt.param_groups[0]["lr"]), "epochs_done": epochs, "steps": step,
               "n_train": int(len(train_idx)), "n_eval": int(len(ev)),
               "eval_fvu_spatial_holdout": errs / max(tot, 1e-12),
               "dead_frac_eval": float((counts == 0).float().mean()),
