@@ -53,6 +53,7 @@ def main():
     fu = pd.read_parquet(os.path.join(iio.out_dir(S44.ANCHOR), "regional_atoms", "units", "frame_units.parquet"), columns=["row", "cell"])
     gshare = pd.Series(src[fu.row.to_numpy()] == "google").groupby(fu.cell.to_numpy()).mean()
     rows = []
+    adopted = adopted[adopted.lineage >= 0]                                             # -1 = cell in no admitted lineage (K_assigned 0)
     rep = adopted.groupby("lineage").K_assigned.agg(lambda s: int(s.mode().iloc[0]))
     st1 = c1.set_index("cell"); st0 = c0.set_index("cell")
     for L, K in rep.items():

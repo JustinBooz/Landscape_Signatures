@@ -5,8 +5,7 @@ s49 `stl` holds out contiguous 5-km blocks; neighbouring training blocks touch t
 recovery measures spatial autocorrelation. This re-runs the UNCHANGED s49 `stl` with a buffered GroupKFold: for
 each fold every training block whose centroid lies within B km of any test block's centroid is dropped
 (B ∈ {5, 10}), into separate roots (`content_regions/stl_check_buffer{B}km/`), and reports accuracy vs buffer width
-beside the unbuffered number (the sensitivity curve). The block id encoding (5-km units: id = gx_blk × 100000 +
-gy_blk, the s36 convention) is verified on the fly: decoded centroids must fall inside the LV95 extent of
+beside the unbuffered number (the sensitivity curve). The block id encoding (units.blocks: id = (floor(cx/5000) << 20) + floor(cy/5000)) is verified on the fly: decoded centroids must fall inside the LV95 extent of
 Switzerland, otherwise the run refuses.
 """
 import os, sys, json, time, types
@@ -32,7 +31,7 @@ class BufferedGroupKFold:
 
     def split(self, X, y=None, groups=None):
         g = np.asarray(groups)
-        bx = (g // 100000).astype(np.float64) * 5.0 + 2.5; by = (g % 100000).astype(np.float64) * 5.0 + 2.5   # block centroids, km (LV95 / 1000)
+        bx = (g >> 20).astype(np.float64) * 5.0 + 2.5; by = (g & ((1 << 20) - 1)).astype(np.float64) * 5.0 + 2.5   # units.blocks(5000): (floor(cx/5000) << 20) + floor(cy/5000); centroids in km
         if not ((bx.min() > 2400) and (bx.max() < 2900) and (by.min() > 1000) and (by.max() < 1350)):
             raise SystemExit(f"[stl-buffer] REFUSE: block ids do not decode to Swiss LV95 centroids (E {bx.min():.0f}–{bx.max():.0f}, N {by.min():.0f}–{by.max():.0f})")
         ub, inv = np.unique(g, return_inverse=True); cb = np.stack([np.zeros(len(ub)), np.zeros(len(ub))], 1)
