@@ -4,6 +4,7 @@
 # Each entry needs a reason. PRODUCERS write the tars and define provenance; LEGACY/GRANDFATHERED
 # is pre-2026-09-04 code that must be migrated before any reuse. New files are NOT exempt.
 allow:
+  scripts/one_off/cpu_queue/contributor_concentration.py: "reads the expansion scrape WORKLIST parquet (creator_id / sequence_id per Mapillary image id) under v2_data/expansion_crops/_wsc_work — a metadata table, not a tar; no corpus frame is opened (2026-09-17, pipeline session)"
   graph_pipeline/_run_wsf_v2.sh: driver (passes roots to extraction)
   graph_pipeline/corpus_tars.py: the resolver itself
   graph_pipeline/dinotxt_bridge.py: "PERMANENT: _tar_index glob is a fallback never reached on the certified path (caption frames are read from caption_campaign/images); the module's sha1 is recorded as `model_shas` in all\
