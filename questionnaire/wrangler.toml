@@ -1,0 +1,23 @@
+name = "qualiscapes-questionnaire"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# Primary response database. Replace database_id after `wrangler d1 create` (see README).
+[[d1_databases]]
+binding = "DB"
+database_name = "qualiscapes-responses"
+database_id = "REPLACE_WITH_PRIMARY_DATABASE_ID"
+
+# Independent second database that receives a full copy of every save.
+[[d1_databases]]
+binding = "DB_BACKUP"
+database_name = "qualiscapes-responses-backup"
+database_id = "REPLACE_WITH_BACKUP_DATABASE_ID"
+
+# Secrets (set with `wrangler secret put`, never commit them):
+#   STUDY_KEY    access code typed once per tablet/computer by the researcher
+#   ADMIN_TOKEN  token for the admin page, the export API and the local mirror script

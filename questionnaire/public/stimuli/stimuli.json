@@ -1,0 +1,19 @@
+{
+  "_readme": "Replace the placeholder images with the study panoramas and keep the ids. 'location' groups views of the same place; the two before/after locations carry time = before / after. 'audio' is optional (file path relative to the site root) and adds a 'Play sound' button in Part 3.",
+  "settings": {
+    "similarityRandomRounds": 1,
+    "familiarityView": "after"
+  },
+  "scenes": [
+    { "id": "S01", "location": "L1", "image": "stimuli/S01.svg", "audio": null },
+    { "id": "S02", "location": "L2", "image": "stimuli/S02.svg", "audio": null },
+    { "id": "S03", "location": "L3", "image": "stimuli/S03.svg", "audio": null },
+    { "id": "S04", "location": "L4", "image": "stimuli/S04.svg", "audio": null },
+    { "id": "S05", "location": "L5", "image": "stimuli/S05.svg", "audio": null },
+    { "id": "S06", "location": "L6", "image": "stimuli/S06.svg", "audio": null },
+    { "id": "S07", "location": "L7", "time": "before", "image": "stimuli/S07.svg", "audio": null },
+    { "id": "S08", "location": "L7", "time": "after", "image": "stimuli/S08.svg", "audio": null },
+    { "id": "S09", "location": "L8", "time": "before", "image": "stimuli/S09.svg", "audio": null },
+    { "id": "S10", "location": "L8", "time": "after", "image": "stimuli/S10.svg", "audio": null }
+  ]
+}
