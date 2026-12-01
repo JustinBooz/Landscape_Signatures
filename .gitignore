@@ -23,3 +23,6 @@ __pycache__/
 # Virtual Environments
 venv/
 .env/
+
+# Packaged copies of the questionnaire
+qualiscapes-questionnaire.zip
