@@ -1,0 +1,19 @@
+{
+  "name": "qualiscapes-questionnaire",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Post-equipment questionnaire for the QUALISCAPES laboratory study (Cloudflare Worker + D1)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "db:local": "wrangler d1 execute DB --local --file db/schema.sql && wrangler d1 execute DB_BACKUP --local --file db/schema_backup.sql",
+    "db:remote": "wrangler d1 execute DB --remote --file db/schema.sql && wrangler d1 execute DB_BACKUP --remote --file db/schema_backup.sql",
+    "deploy": "wrangler deploy",
+    "sync": "node tools/sync_local.mjs",
+    "placeholders": "node tools/make_placeholders.mjs",
+    "test": "node tools/e2e_test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.170.0"
+  }
+}

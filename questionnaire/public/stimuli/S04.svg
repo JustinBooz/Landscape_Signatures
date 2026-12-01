@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 800" width="2400" height="800">
+<rect width="2400" height="800" fill="hsl(32,30%,84%)"/>
+<path d="M0 800 L0 494 L120 533 L240 535 L360 530 L480 501 L600 513 L720 455 L840 530 L960 439 L1080 469 L1200 526 L1320 508 L1440 538 L1560 455 L1680 425 L1800 447 L1920 431 L2040 380 L2160 466 L2280 503 L2400 506 L2400 800 Z" fill="hsl(92,22%,58%)"/>
+<rect x="2232" y="403" width="73" height="217" fill="hsl(32,12%,67%)"/><rect x="1839" y="394" width="191" height="226" fill="hsl(32,12%,52%)"/><rect x="1226" y="479" width="191" height="141" fill="hsl(32,12%,65%)"/><rect x="1040" y="343" width="172" height="277" fill="hsl(32,12%,46%)"/><rect x="3" y="490" width="118" height="130" fill="hsl(32,12%,54%)"/><rect x="106" y="387" width="168" height="233" fill="hsl(32,12%,47%)"/>
+<rect y="620" width="2400" height="180" fill="hsl(92,18%,42%)"/>
+<text x="1200" y="130" font-family="sans-serif" font-size="64" text-anchor="middle" fill="#222" opacity=".75">Placeholder S04 — replace with panorama</text>
+</svg>

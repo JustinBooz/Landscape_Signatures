@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 800" width="2400" height="800">
+<rect width="2400" height="800" fill="hsl(118,30%,84%)"/>
+<path d="M0 800 L0 522 L120 424 L240 414 L360 434 L480 410 L600 453 L720 401 L840 507 L960 488 L1080 382 L1200 391 L1320 449 L1440 384 L1560 466 L1680 435 L1800 454 L1920 394 L2040 403 L2160 392 L2280 403 L2400 458 L2400 800 Z" fill="hsl(178,22%,58%)"/>
+<rect x="629" y="364" width="106" height="256" fill="hsl(118,12%,44%)"/><rect x="1052" y="519" width="107" height="101" fill="hsl(118,12%,42%)"/><rect x="28" y="412" width="171" height="208" fill="hsl(118,12%,40%)"/><rect x="1224" y="554" width="121" height="66" fill="hsl(118,12%,48%)"/><rect x="321" y="541" width="124" height="79" fill="hsl(118,12%,40%)"/><rect x="1282" y="453" width="81" height="167" fill="hsl(118,12%,40%)"/><rect x="2155" y="535" width="86" height="85" fill="hsl(118,12%,60%)"/><rect x="901" y="397" width="121" height="223" fill="hsl(118,12%,46%)"/><rect x="2039" y="554" width="108" height="66" fill="hsl(118,12%,41%)"/><rect x="930" y="347" width="148" height="273" fill="hsl(118,12%,52%)"/><rect x="1396" y="540" width="69" height="80" fill="hsl(118,12%,58%)"/>
+<rect y="620" width="2400" height="180" fill="hsl(178,18%,42%)"/>
+<text x="1200" y="130" font-family="sans-serif" font-size="64" text-anchor="middle" fill="#222" opacity=".75">Placeholder S05 — replace with panorama</text>
+</svg>
