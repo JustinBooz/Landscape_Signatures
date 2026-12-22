@@ -77,3 +77,22 @@ v2/spatial/euler/out/euler_identity/
 v2/atlas/site/data/thumbs/
 v2/atlas/layers/*.parquet
 v2/atlas/layers/*.npy
+tools/pydeps_ftfy_20261010/
+
+# Workstation outputs, caches and private administration (2026-12-22 sync)
+/outputs/
+/tmp/
+/Ethics Application/
+.wrangler/
+node_modules/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+/tools/efficientloftr_reference/
+/graph_pipeline/attention_lane/env_smoke/out/
+*.parquet
+
+# Mounted datasets may be symlinks, which trailing-slash rules do not match.
+/graph_pipeline/outputs
+/graph_pipeline/outputs_*
+/training_data_*

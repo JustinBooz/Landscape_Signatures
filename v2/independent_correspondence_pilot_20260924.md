@@ -1,0 +1,9 @@
+# Independent correspondence feasibility pilot — 2026-09-24
+
+ORB produced 0–5 reciprocal same-place matches in the first two fully extracted rectangles (16/17), despite visible partial scenery overlap. Test EfficientLoFTR as an independent image-correspondence instrument: it does not consume this study's DINO atoms, captions or geographic labels. This is an exploratory method comparison selected after those failures, not held-out validation or a landscape classifier.
+
+Use the official zju-community/efficientloftr model, pinned revision face1a79050ffa3e9da28720d1cf93aaf2e8f421, through installed Transformers 5.3.0; source https://github.com/zju3dv/EfficientLoFTR and https://huggingface.co/zju-community/efficientloftr. Preserve model/config hashes and library versions. Use its default pinned processor and matcher configuration, float32 eval/inference, GPU1 through the memory gate; no model training or remote-code execution. Local canonical crops are inputs; postprocess coordinates back to their 518-pixel grid with no additional confidence threshold. Record the model's own filtering config.
+
+First test a real-image self match, a known 11/7-pixel translation and a blank image pair. Self/translation must yield at least 20 matches with median geometric error under 1/2 pixels respectively; blank must yield none. Preserve failures and refuse to interpret real comparisons if these implementation probes fail. These checks do not certify semantic accuracy.
+
+Evaluate all six roles in rectangles 16 and 17 without selecting only successful pairs. Preserve every match/confidence, homogeneous/fundamental geometric diagnostics, spatial support and image hashes. Reuse the existing 3px/2px RANSAC settings. No automatic scenery, apparatus or independence labels follow, and original ORB jobs remain unchanged. A successful feasibility result motivates a separately recorded full-panel comparison, not an immediate corpus filter.

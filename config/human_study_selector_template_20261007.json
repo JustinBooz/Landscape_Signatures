@@ -1,0 +1,48 @@
+{
+  "mode": "qualified_release",
+  "design_unit": "physical_location_bundle",
+  "image_budget": 18,
+  "temporal_pair_count": 3,
+  "temporal_pair_count_options": [
+    2,
+    3,
+    4
+  ],
+  "single_image_count": 12,
+  "physical_location_count": 15,
+  "production_ready": false,
+  "k": null,
+  "qualified_frozen_release_attested": false,
+  "candidate_ids": null,
+  "candidate_xy": null,
+  "candidate_visual": null,
+  "reference_visual": null,
+  "reference_weights": null,
+  "axis_scales": null,
+  "models": [
+    {
+      "name": null,
+      "matrix": null,
+      "ids": null
+    }
+  ],
+  "minimum_separation_m": null,
+  "minimum_relative_efficiency": null,
+  "starts": null,
+  "iterations": null,
+  "proposals_per_iteration": null,
+  "seed": null,
+  "relaxation_iterations": null,
+  "relaxation_gap": null,
+  "population_receipt": null,
+  "eligibility_receipt": null,
+  "release_receipt": null,
+  "candidate_visual_ids": null,
+  "candidate_xy_ids": null,
+  "reference_ids": null,
+  "reference_weight_ids": null,
+  "reference_id_column": null,
+  "axis_ids": null,
+  "release_axis_ids": null,
+  "all_replacements": false
+}

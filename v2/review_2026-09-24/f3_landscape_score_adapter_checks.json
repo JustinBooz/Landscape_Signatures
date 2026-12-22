@@ -1,0 +1,10 @@
+{
+  "permuted_peer_rows": "pass",
+  "per_view_mean_and_basis": "pass",
+  "missing_peer_nan": "pass",
+  "zero_vector_nan": "pass",
+  "joint_coverage_and_discovery_overlap": "pass",
+  "conflicting_anchor_row_refusal": "pass",
+  "producer_sha256": "96b987143eacfdbbc886992a32cac388bd10cda47d087901609137f916b5bd17",
+  "test_sha256": "382456c0fd5d8fd4e44e71b06ba2e68cf1da7b75706ce65841b60c36026e750c"
+}

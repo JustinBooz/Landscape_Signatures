@@ -1,0 +1,40 @@
+body{margin:0;background:#000;color:#f1f1f1;font-family:Areal,Arial,sans-serif}
+.discoveries{max-width:1400px;margin:auto;padding:clamp(22px,4vw,64px);line-height:1.55}
+.discoveries a{color:inherit;text-underline-offset:4px}
+.discovery-nav{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:1px solid #343434;padding:0 0 18px;font-size:14px}
+.discovery-nav div{display:flex;gap:16px;flex-wrap:wrap}.discovery-nav a{text-decoration:none;color:#ccc}.discovery-nav a:hover{text-decoration:underline}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#aaa;margin:0 0 12px}
+.discovery-intro{padding:clamp(32px,5vw,70px) 0 40px;max-width:1050px}
+.discovery-intro h1{font-size:clamp(38px,5.3vw,74px);line-height:1.06;font-weight:500;letter-spacing:-.045em;margin:0 0 24px}
+.discovery-intro p{font-size:clamp(17px,1.7vw,22px);max-width:860px;line-height:1.5;color:#ddd}
+.finding{border-top:1px solid #343434;padding:clamp(35px,5vw,75px) 0;scroll-margin-top:22px}
+.finding-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);gap:clamp(22px,5vw,80px);align-items:end;margin-bottom:30px}
+.finding h2{font-size:clamp(31px,3.6vw,53px);line-height:1.1;font-weight:500;letter-spacing:-.035em;margin:0;max-width:740px}
+.finding-head>p{max-width:580px;margin:0;color:#c8c8c8;font-size:17px;line-height:1.6}
+.photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.photo-pair figure{margin:0;background:#101010;border:1px solid #333;min-width:0}
+.photo-pair img{width:100%;height:clamp(280px,36vw,540px);object-fit:cover;display:block}
+.photo-pair figcaption{padding:14px 17px;font-size:14px;color:#ddd}
+.pole{display:block;color:#fff;font-weight:600;font-size:15px;margin-bottom:3px}
+.score{font-variant-numeric:tabular-nums;color:#aaa}
+.evidence-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.65fr);gap:clamp(20px,3vw,45px);align-items:start;margin-top:22px}
+.evidence-row figure,.single-figure{margin:0;background:#0b0b0b;border:1px solid #303030}
+.evidence-row img,.single-figure img{width:100%;height:auto;display:block}
+.evidence-row figcaption,.single-figure figcaption{padding:13px 16px;font-size:13px;color:#bbb;line-height:1.55}
+.reading-note{padding:21px 24px;border-top:2px solid #aaa;background:#111;font-size:15px;line-height:1.65;color:#ddd}
+.reading-note p:first-child{margin-top:0}.reading-note p:last-child{margin-bottom:0}.reading-note b{color:#fff}.reading-note a{display:inline-block;margin-top:12px}
+.finding-links{display:flex;flex-wrap:wrap;gap:14px 26px;margin-top:22px;font-size:14px}
+.figure-block{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr);gap:clamp(20px,3vw,45px);align-items:start}
+.figure-block .reading-note{margin:0}
+.qualifier{border-top:1px solid #343434;padding:34px 0 50px;color:#c6c6c6;max-width:980px;font-size:15px}
+.qualifier h2{font-size:23px;font-weight:500;color:white}.qualifier a{color:white}
+@media(max-width:850px){.finding-head,.evidence-row,.figure-block{grid-template-columns:1fr}.discovery-intro{padding-top:30px}}
+@media(max-width:600px){.photo-pair{grid-template-columns:1fr}.photo-pair img{height:auto;aspect-ratio:1.35;object-fit:cover}.discovery-nav div{gap:9px 15px}}
+/* Put the first measured photographs in the opening viewport. */
+.discovery-intro{padding:28px 0 22px}
+.discovery-intro h1{font-size:clamp(36px,4.4vw,60px);margin-bottom:13px}
+.discovery-intro p{font-size:17px;line-height:1.5;margin:0;max-width:960px}
+.finding{padding:38px 0 58px}
+.finding-head{margin-bottom:20px;align-items:center}
+.finding h2{font-size:clamp(30px,3vw,43px)}
+.finding-head>p{font-size:16px;line-height:1.5}

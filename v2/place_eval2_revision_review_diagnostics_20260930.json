@@ -1,0 +1,138 @@
+{
+  "generated_utc": "2026-09-30T15:55:36.526259+00:00",
+  "scope": "Independent CPU diagnostics, eight synthetic scenes; no training, downloads or upstream writes.",
+  "source_sha256": {
+    "graph_pipeline/attention_lane/place_model/eval2/__init__.py": "f7da012385e18352dc7d802220d1a85b2f06fa7fca50e6862863d782c0b17bca",
+    "graph_pipeline/attention_lane/place_model/eval2/boot.py": "2a96f247d1500b968e25806cc7fe4410a57a4cf9fe0d55aa9a43175913225888",
+    "graph_pipeline/attention_lane/place_model/eval2/depth.py": "9980702e23a1ba33708aa009c11f74aeaf9958061d742fcabe49fe6e6d26e211",
+    "graph_pipeline/attention_lane/place_model/eval2/dictionary.py": "2e9794f80f064ff03ccb66a8bf83c38d9011b2db695ea2c5958a774c14685b54",
+    "graph_pipeline/attention_lane/place_model/eval2/model2.py": "bd04bd0eb19c689ea7a53934f8008a774241accac07eb8fe33e1579af7963b4c",
+    "graph_pipeline/attention_lane/place_model/eval2/persistence.py": "a1d1a107ef75dc43f28bb19aa1411db7b15ad48d542860134c19770d34c0171c",
+    "graph_pipeline/attention_lane/place_model/eval2/probes.py": "2ec76ca704ff1dbeea6f60668f544a530853082e5918a868ce542fa94102e5c0",
+    "graph_pipeline/attention_lane/place_model/eval2/refit.py": "257bfe83c71e4771a1c6ba93a4b3bb10808cb3845e486bc16d3f2b683929fa65",
+    "graph_pipeline/attention_lane/place_model/eval2/relations.py": "7c69331fc506cfec73f68ca603282b496e79a3a49ed6217a0ffd3d8dfa5dcbe2",
+    "graph_pipeline/attention_lane/place_model/eval2/run_experiment2.py": "a440a71892d555d50908db3c00316310f7d57c8c4dbaf3c1aad15f8beb638dbf",
+    "graph_pipeline/attention_lane/place_model/eval2/sensitivity.py": "55b5588c1832f2d1dad6dec0e47777f2f29e7c6edb2fad3063d560441630db0f",
+    "graph_pipeline/attention_lane/place_model/eval2/splits.py": "03679b3a603b59b33027e770a52f622b6916becbeaa963bfbdb75bb0fa2de543",
+    "graph_pipeline/attention_lane/place_model/eval2/tests_eval2.py": "3f4c4ca8afe81cac2f9c7ebfa493d651a50891feb9b75f2985463b0d2449f3ba",
+    "graph_pipeline/attention_lane/place_model/eval2/train2.py": "b466800e479e309f005a34e2331fc95ccd0b3a02ab979ffa3afbf5cf5152f5e5",
+    "scripts/corpus_expansion/biel_acquisition/ledger.py": "0b1b861eb4094e5ff9dcbed2aafede64c35d02dcd912f0c932a78981958124d1",
+    "v2/biel_fullres_contract_20260930.md": "97573f0c7e5c7f87dcfe81fd63e8189cb3f1844bd412ec5afda0403b8f3ba5c6",
+    "v2/biel_retrieval_evaluation_contract_20260930.md": "2206aa19af919d4bf32322c4db11513b18651e0cb1e77d65aabecedea5f1c4cf"
+  },
+  "token_record_reordering": {
+    "current_canonical_test_passes": true,
+    "centroid_max_abs_change": 0.7857142686843872,
+    "pair_geometry_max_abs_change": 1.3095238208770752,
+    "correct_invariance_requirement_passes": false
+  },
+  "withheld_depth_scoring": {
+    "withheld_cells_per_image": 19,
+    "current_scored_cells_per_image": [
+      64,
+      64,
+      64,
+      64
+    ],
+    "current_mae_visible_correct": 0.296875,
+    "current_mae_visible_perturbed": 3.109375,
+    "actual_withheld_mae_a": 1.0,
+    "actual_withheld_mae_b": 1.0,
+    "visible_predictions_leave_withheld_score_unchanged": false
+  },
+  "directed_relation_known_answer_passes": true,
+  "acquisition_identity": {
+    "held_identity": [
+      "mapillary",
+      "123"
+    ],
+    "candidate_identity": [
+      "flickr",
+      "123"
+    ],
+    "observed_candidate_status": "held",
+    "provider_namespace_preserved": false
+  },
+  "inherited_relation_fixture_support": {
+    "rel_depth": 0,
+    "rel_occl": 0,
+    "rel_touch": 0
+  },
+  "real_partition_audit_path": "graph_pipeline/outputs_v2_vitl/attention_lane/place_model/exp2_biel_U8E8_20260930/main/partition_audit.json",
+  "real_partition_audit_sha256": "ce7e6efbea4dca1c418c17eed59a32e55e64ee444b16460f3c0110b14fa27ffe",
+  "real_partition_audit": {
+    "test_vs_fit": {
+      "rows": [
+        7565,
+        30259
+      ],
+      "shared_global_index": 0,
+      "shared_pixel_sha256": 0,
+      "sequences_on_both_sides": 80,
+      "frames_within_15m_of_other_side": 33,
+      "panoramas_split_across_sides": 0,
+      "providers": {
+        "test": {
+          "apple": 2776,
+          "google": 1768,
+          "mapillary_expansion": 1685,
+          "mapillary_sequence": 1022,
+          "flickr": 187,
+          "mapillary_pano_ch": 84,
+          "commons": 39,
+          "mapillary_pano": 4
+        },
+        "fit": {
+          "apple": 12007,
+          "google": 7652,
+          "mapillary_expansion": 6305,
+          "mapillary_sequence": 3282,
+          "flickr": 666,
+          "commons": 188,
+          "mapillary_pano_ch": 119,
+          "mapillary_pano": 40
+        }
+      }
+    },
+    "train_vs_val": {
+      "rows": [
+        24207,
+        6052
+      ],
+      "shared_global_index": 0,
+      "shared_pixel_sha256": 2,
+      "sequences_on_both_sides": 75,
+      "frames_within_15m_of_other_side": 49,
+      "panoramas_split_across_sides": 0,
+      "providers": {
+        "train": {
+          "apple": 9697,
+          "google": 6181,
+          "mapillary_expansion": 4879,
+          "mapillary_sequence": 2611,
+          "flickr": 528,
+          "commons": 160,
+          "mapillary_pano_ch": 111,
+          "mapillary_pano": 40
+        },
+        "val": {
+          "apple": 2310,
+          "google": 1471,
+          "mapillary_expansion": 1426,
+          "mapillary_sequence": 671,
+          "flickr": 138,
+          "commons": 28,
+          "mapillary_pano_ch": 8
+        }
+      }
+    },
+    "test_buffered_rows": 33,
+    "test_rows_scored": 7532,
+    "blocks": {
+      "train": 436,
+      "val": 107,
+      "test": 134
+    }
+  },
+  "note": "False requirements are reproduced defects, not validation of the real model. Mask scoring can be corrected separately from training; a changed split requires fresh fitting."
+}

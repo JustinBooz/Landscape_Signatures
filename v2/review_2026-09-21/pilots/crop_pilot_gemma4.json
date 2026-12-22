@@ -1,0 +1,46 @@
+{
+ "family": "gemma4",
+ "summary": {
+  "n": {
+   "random_crops": 100,
+   "random_direction": 300,
+   "real_nonspecific": 150,
+   "real_specific": 150
+  },
+  "named_vs_control": {
+   "random_crops": 0.0,
+   "random_direction": 0.0033333333,
+   "real_nonspecific": 0.1,
+   "real_specific": 0.32
+  },
+  "named_strict": {
+   "random_crops": 0.0,
+   "random_direction": 0.0033333333,
+   "real_nonspecific": 0.1,
+   "real_specific": 0.2933333333
+  },
+  "strict_terms_median": {
+   "random_crops": 0.0,
+   "random_direction": 0.0,
+   "real_nonspecific": 0.0,
+   "real_specific": 0.0
+  },
+  "best_prec_median": {
+   "random_crops": null,
+   "random_direction": 0.5199999809,
+   "real_nonspecific": 0.7599999905,
+   "real_specific": 0.6999999881
+  },
+  "best_base_median": {
+   "random_crops": null,
+   "random_direction": 0.0062336619,
+   "real_nonspecific": 0.0299617946,
+   "real_specific": 0.0214156443
+  }
+ },
+ "n_vocab": 47439,
+ "n_ctrl": 4973,
+ "n_target": 314903,
+ "n_perm": 100,
+ "seed": 20260921
+}

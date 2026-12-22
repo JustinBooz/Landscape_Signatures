@@ -24,5 +24,8 @@ say "running the registered square-crop driver (extract → crop → identity �
 S36_TAG=conv /usr/bin/bash scripts/one_off/_run_region_crop_captions.sh || { say "ABORT: square-crop driver"; exit 1; }
 say "name precision + source-2 validation on the converged codes"
 ( cd graph_pipeline && env CAPTION_STORE=$STORE S36_TAG=conv CUDA_VISIBLE_DEVICES= "$PY" s37d_name_precision.py run ) >> "$LOG" 2>&1 || say "s37d rc!=0"
-( cd graph_pipeline && env S36_TAG=conv CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=8 "$PY" s37b_channel_b_validation.py run --device cpu --threads 8 ) >> "$LOG" 2>&1 || say "s37b rc!=0"
+# DISABLED 2026-09-21 (audit F26): s37b validates names against the split-half bar that F20 withdrew; a run writes a
+# fresh CHANNEL_B_VALIDATION_DONE marker and a "validated" count that downstream code can mistake for naming evidence.
+# It stays off until the contrastive replacement is registered and battery-certified.
+say "s37b skipped: its bar was withdrawn by F20 (F26)"
 say "=== CAPTION BACKFILL ON THE CONVERGED REGION DICTIONARY DONE ==="

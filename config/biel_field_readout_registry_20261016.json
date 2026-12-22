@@ -1,0 +1,272 @@
+{
+ "registry": "biel_field_readout_registry_20261016",
+ "status": "engineering defaults recorded 2026-10-16: a small registered set of read-out heads for the later comparison; every value is an engineering choice, not a user-adopted constant; the incumbent is kept unchanged; r3 2026-10-16: decoded_k16 batch 64 (RTX 4090 memory bound, measured)",
+ "shared_defaults": {
+  "hidden": 256,
+  "layers": 2,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "batch": 256,
+  "epochs": 200,
+  "patience": 8,
+  "min_delta": 0.0001,
+  "seed": 20261016,
+  "samples_per_component": 4,
+  "target": "image"
+ },
+ "heads": [
+  {
+   "name": "incumbent_k8_ambient",
+   "kind": "conditional",
+   "K": 8,
+   "sigma_min": 0.05,
+   "sigma_max": 2.0,
+   "scales_m": [
+    15000.0,
+    5000.0,
+    2000.0,
+    1000.0,
+    500.0,
+    250.0
+   ],
+   "objective": "ambient_nll",
+   "role": "the campaign's head refitted standalone with its own stopping (incumbent law and bounds)"
+  },
+  {
+   "name": "decoded_k8",
+   "kind": "conditional",
+   "K": 8,
+   "sigma_min": 0.05,
+   "sigma_max": 2.0,
+   "scales_m": [
+    15000.0,
+    5000.0,
+    2000.0,
+    1000.0,
+    500.0,
+    250.0
+   ],
+   "objective": "decoded_energy",
+   "role": "the same architecture trained by the proper score of the actual projected / decoded predictive"
+  },
+  {
+   "name": "decoded_k1",
+   "kind": "conditional",
+   "K": 1,
+   "sigma_min": 0.05,
+   "sigma_max": 2.0,
+   "scales_m": [
+    15000.0,
+    5000.0,
+    2000.0,
+    1000.0,
+    500.0,
+    250.0
+   ],
+   "objective": "decoded_energy",
+   "role": "mixture size 1"
+  },
+  {
+   "name": "decoded_k4",
+   "kind": "conditional",
+   "K": 4,
+   "sigma_min": 0.05,
+   "sigma_max": 2.0,
+   "scales_m": [
+    15000.0,
+    5000.0,
+    2000.0,
+    1000.0,
+    500.0,
+    250.0
+   ],
+   "objective": "decoded_energy",
+   "role": "mixture size 4"
+  },
+  {
+   "name": "decoded_k16",
+   "kind": "conditional",
+   "K": 16,
+   "sigma_min": 0.05,
+   "sigma_max": 2.0,
+   "scales_m": [
+    15000.0,
+    5000.0,
+    2000.0,
+    1000.0,
+    500.0,
+    250.0
+   ],
+   "objective": "decoded_energy",
+   "role": "mixture size 16; batch 64: at batch 256 the K = 16 x S_k = 4 decode (65,536 cell decodes per row-batch) exceeds the RTX 4090 memory (measured OOM 2026-10-16 16:48 at 16,384 rows); the batch is an engineering choice recorded here",
+   "batch": 64
+  },
+  {
+   "name": "decoded_k8_sigma_tight",
+   "kind": "conditional",
+   "K": 8,
+   "sigma_min": 0.05,
+   "sigma_max": 0.5,
+   "scales_m": [
+    15000.0,
+    5000.0,
+    2000.0,
+    1000.0,
+    500.0,
+    250.0
+   ],
+   "objective": "decoded_energy",
+   "role": "variance bounds [0.05, 0.5]"
+  },
+  {
+   "name": "decoded_k8_sigma_wide",
+   "kind": "conditional",
+   "K": 8,
+   "sigma_min": 0.2,
+   "sigma_max": 4.0,
+   "scales_m": [
+    15000.0,
+    5000.0,
+    2000.0,
+    1000.0,
+    500.0,
+    250.0
+   ],
+   "objective": "decoded_energy",
+   "role": "variance bounds [0.2, 4.0]"
+  },
+  {
+   "name": "decoded_k8_coarse",
+   "kind": "conditional",
+   "K": 8,
+   "sigma_min": 0.05,
+   "sigma_max": 2.0,
+   "scales_m": [
+    15000.0,
+    5000.0,
+    2000.0
+   ],
+   "objective": "decoded_energy",
+   "role": "coarse spatial scales only (15 km, 5 km, 2 km)"
+  },
+  {
+   "name": "decoded_k8_fine",
+   "kind": "conditional",
+   "K": 8,
+   "sigma_min": 0.05,
+   "sigma_max": 2.0,
+   "scales_m": [
+    1000.0,
+    500.0,
+    250.0
+   ],
+   "objective": "decoded_energy",
+   "role": "fine spatial scales only (1 km, 500 m, 250 m)"
+  },
+  {
+   "name": "decoded_k8_bands",
+   "kind": "conditional",
+   "K": 8,
+   "sigma_min": 0.05,
+   "sigma_max": 2.0,
+   "scales_m": [
+    15000.0,
+    5000.0,
+    2000.0,
+    1000.0,
+    500.0,
+    250.0
+   ],
+   "objective": "decoded_energy",
+   "target": "bands",
+   "role": "trained on the position-sensitive band target (configuration)"
+  },
+  {
+   "name": "unconditional_k8_decoded",
+   "kind": "unconditional",
+   "K": 8,
+   "sigma_min": 0.05,
+   "sigma_max": 2.0,
+   "scales_m": [
+    15000.0,
+    5000.0,
+    2000.0,
+    1000.0,
+    500.0,
+    250.0
+   ],
+   "objective": "decoded_energy",
+   "role": "unconditional reference, decoded objective"
+  },
+  {
+   "name": "unconditional_k8_ambient",
+   "kind": "unconditional",
+   "K": 8,
+   "sigma_min": 0.05,
+   "sigma_max": 2.0,
+   "scales_m": [
+    15000.0,
+    5000.0,
+    2000.0,
+    1000.0,
+    500.0,
+    250.0
+   ],
+   "objective": "ambient_nll",
+   "role": "unconditional reference, incumbent law"
+  },
+  {
+   "name": "single_decoded",
+   "kind": "single",
+   "K": 1,
+   "sigma_min": 0.05,
+   "sigma_max": 2.0,
+   "scales_m": [
+    15000.0,
+    5000.0,
+    2000.0,
+    1000.0,
+    500.0,
+    250.0
+   ],
+   "objective": "decoded_energy",
+   "role": "single-Gaussian reference, decoded objective"
+  },
+  {
+   "name": "single_ambient",
+   "kind": "single",
+   "K": 1,
+   "sigma_min": 0.05,
+   "sigma_max": 2.0,
+   "scales_m": [
+    15000.0,
+    5000.0,
+    2000.0,
+    1000.0,
+    500.0,
+    250.0
+   ],
+   "objective": "ambient_nll",
+   "role": "single-Gaussian reference, incumbent law"
+  }
+ ],
+ "comparison": {
+  "caches": [
+   "prod_geo_detached",
+   "prod_frozen_v3_heads"
+  ],
+  "protocols": [
+   "readout_only",
+   "capture_fold:0",
+   "territory_fold:0",
+   "region_fold:3"
+  ],
+  "references": [
+   "own_code_point",
+   "nearest_captures_decoded",
+   "nearest_captures_teacher"
+  ],
+  "primary": "es_image (lower is better) with the paired difference to nearest_captures_teacher and the full calibration histogram; es_bands and contrast for configuration",
+  "driver": "scripts/biel_field/_readout_compare_driver_20261016.sh (NOT executed by this engineering generation)"
+ }
+}

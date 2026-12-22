@@ -47,9 +47,9 @@ const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const fmt = {
-  int: (n) => (n == null ? "—" : Number(n).toLocaleString("en-US")),
-  f: (n, d = 3) => (n == null || Number.isNaN(+n) ? "—" : Number(n).toFixed(d)),
-  pct: (n, d = 1) => (n == null || Number.isNaN(+n) ? "—" : (n * 100).toFixed(d) + "%"),
+  int: (n) => (n == null ? "n/a" : Number(n).toLocaleString("en-US")),
+  f: (n, d = 3) => (n == null || Number.isNaN(+n) ? "n/a" : Number(n).toFixed(d)),
+  pct: (n, d = 1) => (n == null || Number.isNaN(+n) ? "n/a" : (n * 100).toFixed(d) + "%"),
 };
 const _json = new Map();
 function J(url, dflt) {
@@ -172,12 +172,13 @@ function showRenderError(canvas, err) {
   const wrap = canvas.closest(".plate"); if (!wrap || $(".render-error", wrap)) return;
   const msg = String(err?.message || err || "unknown");
   wrap.appendChild(el(`<div class="render-error"><b>Could not render this plate</b>
-    ${/webgl|context/i.test(msg) ? `<div>The browser refused a WebGL context — enable hardware acceleration (chrome://settings/system) and reload.</div>` : ""}
+    ${/webgl|context/i.test(msg) ? `<div>The browser refused a WebGL context; enable hardware acceleration (chrome://settings/system) and reload.</div>` : ""}
     <pre>${esc(msg)}</pre></div>`));
 }
 function cartoTiles(id) {
   return new deck.TileLayer({
-    id, data: "https://a.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}.png",
+    // CARTO basemaps require a key (unkeyed tiles are watermarked); the key is public by design
+    id, data: "https://basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}.png?key=cb1_3oke_1_c75a074257d351051c0064e2",
     minZoom: 0, maxZoom: 19, tileSize: 256,
     renderSubLayers: (props) => {
       const t = props.tile; let b;
@@ -519,7 +520,7 @@ function triInit() {
       <line x1="180" y1="140" x2="362" y2="326" stroke="rgba(255,255,255,0.32)" stroke-width="1.2"/>
       <line x1="600" y1="140" x2="418" y2="326" stroke="rgba(255,255,255,0.32)" stroke-width="1.2"/>
       <text x="390" y="52" text-anchor="middle" fill="#fff" font-weight="bold">CKA 0.899 · partition AMI 0.684</text>
-      <text x="390" y="68" text-anchor="middle">same family — 76% of the seed ceiling</text>
+      <text x="390" y="68" text-anchor="middle">same family, 76% of the seed ceiling</text>
       <text x="222" y="242" text-anchor="middle" transform="rotate(46 222 242)">SVCCA@32 ≈ 0.90 · AMI 0.529</text>
       <text x="558" y="242" text-anchor="middle" transform="rotate(-46 558 242)">CKA ≈ 0.47 · cuts diverge</text>
       <g text-anchor="middle">
@@ -535,7 +536,7 @@ function triInit() {
         <text x="390" y="384" fill="#fff" font-size="11" opacity="0.82">a different model family</text>
       </g>
       <text x="390" y="408" text-anchor="middle" fill="#fff">V-JEPA 2.1 corroborates the continuum’s shape but is dominated by capture</text>
-      <text x="390" y="424" text-anchor="middle" fill="#fff">source (PERMANOVA 0/5) — a caveat carried, not hidden.</text>
+      <text x="390" y="424" text-anchor="middle" fill="#fff">source (PERMANOVA 0/5), a caveat carried, not hidden.</text>
     </g>
   </svg>`;
 }
@@ -553,31 +554,31 @@ const M2D_ICON = "conic-gradient(#7ac36a,#2fb2a7,#4a8fdf,#c05de8,#e86aa6,#f2803a
 
 const FIELD_LAYERS = [
   { id: "manifold2d", name: "The Swiss Manifold (2D)", sub: "155k observed blocks · PaCMAP → perceptual color", manifold: true,
-    tag: "The Swiss Manifold — flat (the 3D view's 2D twin)",
-    method: "The flat version of the Swiss Manifold: every observed ~300 m block of street-level capture is drawn at its location and colored by a 3-component PaCMAP embedding of its full 32-axis visual signature — the identical computation and palette behind the interactive 3D point volume on the landing page. PaCMAP arranges blocks with similar overall signatures near each other in a 3-dimensional space that is then read directly as perceptual color, so similar color means similar overall visual character across all 32 axes at once. Unlike the kriged signature-field plate, nothing here is interpolated: only observed blocks are drawn, and the color of each comes from the same per-block record that powers the 3D view. Open the landing page's manifold for the volumetric version, where column height carries the local intrinsic dimension." },
+    tag: "The Swiss Manifold: flat (the 3D view's 2D twin)",
+    method: "The flat version of the Swiss Manifold: every observed ~300 m block of street-level capture is drawn at its location and colored by a 3-component PaCMAP embedding of its full 32-axis visual signature, the identical computation and palette behind the interactive 3D point volume on the landing page. PaCMAP arranges blocks with similar overall signatures near each other in a 3-dimensional space that is then read directly as perceptual color, so similar color means similar overall visual character across all 32 axes at once. Unlike the kriged signature-field plate, nothing here is interpolated: only observed blocks are drawn, and the color of each comes from the same per-block record that powers the 3D view. Open the landing page's manifold for the volumetric version, where column height carries the local intrinsic dimension." },
   { id: "sampling", name: "Sampling locations", sub: "5,932,938 frames \u00b7 every observed point", points: "sampling",
-    tag: "The sampling \u2014 every frame location",
-    method: "Every geolocated street-level frame inside Switzerland, drawn as a single white point at its exact position \u2014 5,932,938 points, no aggregation, no interpolation. This is the observation footprint of the whole atlas: the road, rail and trail network along which the imagery was captured. Where this layer is dark, nothing was observed \u2014 and every other layer is either empty there or interpolating." },
+    tag: "The sampling: every frame location",
+    method: "Every geolocated street-level frame inside Switzerland, drawn as a single white point at its exact position: 5,932,938 points, no aggregation, no interpolation. This is the observation footprint of the whole atlas: the road, rail and trail network along which the imagery was captured. Where this layer is dark, nothing was observed, and every other layer is either empty there or interpolating." },
   { id: "localizability", name: "Localizability", sub: "per-frame measurement · every Swiss frame", points: "loc", ramp: "viridis", poles: ["generic", "distinctive"],
-    tag: "Plate II — localizability, per frame",
-    method: "For each of the 7,215,142 images we find its k=100 most visually similar images anywhere in Switzerland — exact cosine kNN in the raw embedding space, with self, near-duplicates, same-panorama and same-burst neighbours masked — and measure the geographic spread of where those look-alikes actually are (standard distance of their coordinates). Localizability = −log(spread), density-corrected: scores are residualized on local sampling density, so heavily-photographed places do not read as distinctive merely because coverage is dense (verified against a coordinate-permutation null). High = the visual character of a scene pins down where it is; low = the scene could be almost anywhere. Every geolocated frame is drawn at its own location, colored by its own score (quantile-scaled) — the measurement itself, per point, with no interpolation." },
+    tag: "Plate II: localizability, per frame",
+    method: "For each of the 7,215,142 images we find its k=100 most visually similar images anywhere in Switzerland (exact cosine kNN in the raw embedding space, with self, near-duplicates, same-panorama and same-burst neighbours masked) and measure the geographic spread of where those look-alikes actually are (standard distance of their coordinates). Localizability = −log(spread), density-corrected: scores are residualized on local sampling density, so heavily-photographed places do not read as distinctive merely because coverage is dense (verified against a coordinate-permutation null). High = the visual character of a scene pins down where it is; low = the scene could be almost anywhere. Every geolocated frame is drawn at its own location, colored by its own score (quantile-scaled): the measurement itself, per point, with no interpolation." },
   { id: "edges", name: "Rate of change", sub: "perceptual edges · observed", ramp: "inferno", poles: ["homogeneous", "steep transition"],
-    tag: "Plate III — perceptual-edge field",
-    method: "The local rate of visual change: around each image, embedding distance is regressed against geographic distance (a local variogram), and the capture-noise floor — the ‘nugget’ measured from co-located image pairs — is subtracted, so camera and session artifacts don’t masquerade as landscape change. High values are perceptual edges: zones where the visual character changes fastest; they align with official Landschaftstypologie boundaries at 2.4× chance. Shown as observed: binned and lightly smoothed, with alpha fading where street-level coverage is sparse — no interpolation into unobserved terrain." },
-  { id: "ws1_localid", name: "Local dimension", sub: "intrinsic dimension (WS1) · h3 hexes, kriged", ramp: "magma", poles: ["low — simple", "high — visually rich"],
-    tag: "Plate IV — local intrinsic dimension (WS1)",
-    method: "The intrinsic dimensionality of the local visual-embedding cloud: within each hexagonal unit, the spectrum of the local embedding covariance counts how many independent visual directions the area’s images actually span — at a matched sample size per unit, so densely photographed places do not read as extra-dimensional merely from having more frames. High = visually rich — many independent ways scenes vary; low = visually simple or repetitive. Unlike the other plates this field is estimated per areal unit, not per image: hex estimates are interpolated to a continuous surface by ordinary kriging." },
+    tag: "Plate III: perceptual-edge field",
+    method: "The local rate of visual change: around each image, embedding distance is regressed against geographic distance (a local variogram), and the capture-noise floor (the ‘nugget’ measured from co-located image pairs) is subtracted, so camera and session artifacts don’t masquerade as landscape change. High values are perceptual edges: zones where the visual character changes fastest; they align with official Landschaftstypologie boundaries at 2.4× chance. Shown as observed: binned and lightly smoothed, with alpha fading where street-level coverage is sparse, no interpolation into unobserved terrain." },
+  { id: "ws1_localid", name: "Local dimension", sub: "intrinsic dimension (WS1) · h3 hexes, kriged", ramp: "magma", poles: ["low (simple)", "high (visually rich)"],
+    tag: "Plate IV: local intrinsic dimension (WS1)",
+    method: "The intrinsic dimensionality of the local visual-embedding cloud: within each hexagonal unit, the spectrum of the local embedding covariance counts how many independent visual directions the area’s images actually span, at a matched sample size per unit, so densely photographed places do not read as extra-dimensional merely from having more frames. High = visually rich: many independent ways scenes vary; low = visually simple or repetitive. Unlike the other plates this field is estimated per areal unit, not per image: hex estimates are interpolated to a continuous surface by ordinary kriging." },
 ];
 const STRUCT_LAYERS = [
-  { id: "cluster_distinct", name: "Community mosaic", sub: "116 communities · majority per cell", tag: "Plate V — Leiden communities (mosaic)" },
-  { id: "cluster_grad", name: "Communities by gradient", sub: "each colored by its mean axis-1", ramp: "coolwarm", tag: "Plate VI — communities as cuts through the gradient" },
-  { id: "dom_archetype", name: "Archetype mosaic", sub: "48 archetypes · dominant per cell", tag: "Plate VII — dominant archetype" },
+  { id: "cluster_distinct", name: "Community mosaic", sub: "116 communities · majority per cell", tag: "Plate V: Leiden communities (mosaic)" },
+  { id: "cluster_grad", name: "Communities by gradient", sub: "each colored by its mean axis-1", ramp: "coolwarm", tag: "Plate VI: communities as cuts through the gradient" },
+  { id: "dom_archetype", name: "Archetype mosaic", sub: "48 archetypes · dominant per cell", tag: "Plate VII: dominant archetype" },
   { id: "arch_style", name: "Architectural style", sub: "arch subspace ⊥ vegetation · 12 clusters, dominant per cell",
-    tag: "Plate VIII — architectural-style field",
-    method: "The architecture-specific subspace of the raw image embedding (the directions that track building appearance, orthogonalized against vegetation so terrain/greenery do not leak in), clustered into 12 style groups and shown as the dominant group per cell. Descriptive, not a partition of record: over all 7.2M frames this axis is dominated by built-content presence/type and, in places, capture source — but genuine regional building character is present (e.g. a coherent Italian-south / Ticino group). Read it as where building appearance is similar, not as administrative regions." },
+    tag: "Plate VIII: architectural-style field",
+    method: "The architecture-specific subspace of the raw image embedding (the directions that track building appearance, orthogonalized against vegetation so terrain/greenery do not leak in), clustered into 12 style groups and shown as the dominant group per cell. Descriptive, not a partition of record: over all 7.2M frames this axis is dominated by built-content presence/type and, in places, capture source; but genuine regional building character is present (e.g. a coherent Italian-south / Ticino group). Read it as where building appearance is similar, not as administrative regions." },
   { id: "vegetation", name: "Vegetation field", sub: "vegetation subspace · 8 clusters, dominant per cell",
-    tag: "Plate IX — vegetation subspace field",
-    method: "The vegetation-specific subspace of the raw image embedding (directions tracking vegetation appearance), clustered into 8 groups, dominant per cell. Strongly elevation/biome-banded — the alpine, plateau, Jura and southern-valley vegetation zones read as coherent bands, the expected continuous geographic structure of Swiss vegetation." },
+    tag: "Plate IX: vegetation subspace field",
+    method: "The vegetation-specific subspace of the raw image embedding (directions tracking vegetation appearance), clustered into 8 groups, dominant per cell. Strongly elevation/biome-banded: the alpine, plateau, Jura and southern-valley vegetation zones read as coherent bands, the expected continuous geographic structure of Swiss vegetation." },
 ];
 
 /* layer keys: "field:gradient" · "struct:cluster_distinct" · "axis:5" · "ica:12" · "pts:comm" · "pts:arch" */
@@ -819,7 +820,7 @@ function atlasTooltip(info) {
       const g = (S.axesExtra?.[String(ax.axis)]?.[o.z >= 0 ? "+" : "-"] || [])[0];
       return `<div style="display:flex;align-items:center;gap:7px;margin-top:3px">${g ? `<img src="data/axis_thumbs/${g}.jpg" style="width:36px;height:24px;object-fit:cover;border-radius:2px" alt=""/>` : ""}<span>axis ${ax.axis} <b style="color:#fff">${o.z >= 0 ? "+" : "−"}${Math.abs(o.z).toFixed(1)}σ</b></span></div>`;
     }).join("");
-    return { html: `<b style="color:#fff">strongest axes here — pole examples</b>${rows}<div style="color:#fff;font-size:10px;margin-top:3px">of all 32 · click for the full profile</div>`,
+    return { html: `<b style="color:#fff">strongest axes here: pole examples</b>${rows}<div style="color:#fff;font-size:10px;margin-top:3px">of all 32 · click for the full profile</div>`,
       style: { background: "rgba(5,6,8,0.94)", border: "1px solid #2a2d33", borderRadius: "4px", padding: "7px 10px", fontSize: "12px", fontFamily: "Helvetica Neue, Helvetica, Arial, sans-serif" } };
   }
   if (!layer || !layer.id.startsWith("atlas-pts-") || index == null || index < 0) return null;
@@ -834,7 +835,7 @@ function atlasTooltip(info) {
     head = archName(ak);
     sub2 = `archetype ${ak + 1} · in ${esc(commName(cid))}`;
   } else if (which === "loc") {
-    head = lq ? `localizability p${Math.round(((lq - 1) / 254) * 100)}` : "localizability — no estimate";
+    head = lq ? `localizability p${Math.round(((lq - 1) / 254) * 100)}` : "localizability: no estimate";
     sub2 = `${lq ? "quantile of the per-frame distinctiveness score · " : ""}${esc(commName(cid))}`;
   } else {
     sub2 = `community ${cid}${c ? ` · ${fmt.int(c.cluster_size)} images` : ""}${ak != null ? ` · archetype ${ak + 1}` : ""}`;
@@ -971,8 +972,8 @@ function drawAtlasLegend() {
   const ramp = (name, lo, hi) => `<span class="legend-ramp"><span class="pole">${esc(lo)}</span>
     <span class="ramp" style="background:${cssRamp(name)}"></span><span class="pole">${esc(hi)}</span></span>`;
   if (!act.length) {
-    tag.textContent = "Atlas — nothing selected";
-    lg.innerHTML = `<span class="legend-note">check any combination of layers in the rail — fields, communities, archetypes, axes, ICA components</span>`;
+    tag.textContent = "Atlas: nothing selected";
+    lg.innerHTML = `<span class="legend-note">check any combination of layers in the rail: fields, communities, archetypes, axes, ICA components</span>`;
     return;
   }
   const parts = [];
@@ -981,7 +982,7 @@ function drawAtlasLegend() {
     if (kind === "field") {
       const L = FIELD_LAYERS.find((x) => x.id === id);
       if (L.manifold) {
-        parts.push(`<span class="legend-name">color = 3-component PaCMAP of the full 32-axis signature — similar color, similar signature · ${
+        parts.push(`<span class="legend-name">color = 3-component PaCMAP of the full 32-axis signature: similar color, similar signature · ${
           S.manifold2d ? fmt.int(S.manifold2d.n) + " observed blocks" : "loading blocks…"} · <a href="field3d.html">open the 3D manifold</a></span>`);
       } else if (L.id === "sampling") {
         parts.push(`<span class="legend-sw"><i style="background:#fff"></i>every frame location · ${S.points ? fmt.int(S.points.n) + " points" : "loading…"} · white = observed</span>`);
@@ -1011,10 +1012,10 @@ function drawAtlasLegend() {
     const L = one.kind === "field" ? FIELD_LAYERS.find((x) => x.id === one.id)
       : one.kind === "struct" ? STRUCT_LAYERS.find((x) => x.id === one.id) : null;
     tag.textContent = L ? L.tag
-      : one.kind === "axis" ? `Axis ${one.id} — ${S.axes.axes[one.id - 1].name}`
-      : one.kind === "ica" ? `ICA ${one.id} — ${S.ica?.axes?.[one.id - 1]?.name || ""}`
-      : one.id === "comm" ? "Plate 0 — the 116 communities, frame by frame" : "Plate 0 — the 48 archetypes, frame by frame";
-  } else tag.textContent = `Atlas — ${act.length} layers`;
+      : one.kind === "axis" ? `Axis ${one.id}: ${S.axes.axes[one.id - 1].name}`
+      : one.kind === "ica" ? `ICA ${one.id}: ${S.ica?.axes?.[one.id - 1]?.name || ""}`
+      : one.id === "comm" ? "Plate 0: the 116 communities, frame by frame" : "Plate 0: the 48 archetypes, frame by frame";
+  } else tag.textContent = `Atlas: ${act.length} layers`;
   lg.innerHTML = parts.join("") +
     `<span class="legend-note">${act.some((k) => k.startsWith("pts:")) ? "hover points to identify · " : ""}click the map to trace a place through every layer</span>`;
 }
@@ -1029,7 +1030,7 @@ function renderDetail() {
     const L = FIELD_LAYERS.find((x) => x.id === id);
     const lidNote = id === "ws1_localid" && S.rasterMeta.localid
       ? ` <span class="mono" style="color:var(--ink-3)">current support: ${esc(S.rasterMeta.localid.support)}</span>` : "";
-    host.innerHTML = L?.method ? `<div class="axis-detail-card"><div class="ad-head"><h3>${esc(L.name)} — how it is computed</h3></div>
+    host.innerHTML = L?.method ? `<div class="axis-detail-card"><div class="ad-head"><h3>${esc(L.name)}: how it is computed</h3></div>
       <p class="fine">${esc(L.method)}${lidNote}</p></div>` : "";
     return;
   }
@@ -1037,13 +1038,13 @@ function renderDetail() {
     const ia = S.ica?.axes?.[id - 1];
     if (ia && ia.vlm_name) {
       const per = Object.entries(ia.vlm_by_model || {}).map(([m, v]) =>
-        `<span class="chip">${esc(m)}: ${esc(v.name || "—")}${v.confidence ? ` · ${esc(v.confidence)}` : ""}</span>`).join(" ");
-      host.innerHTML = `<div class="axis-detail-card"><div class="ad-head"><h3>ICA ${id} — ${esc(ia.name)}</h3>
+        `<span class="chip">${esc(m)}: ${esc(v.name || "n/a")}${v.confidence ? ` · ${esc(v.confidence)}` : ""}</span>`).join(" ");
+      host.innerHTML = `<div class="axis-detail-card"><div class="ad-head"><h3>ICA ${id}: ${esc(ia.name)}</h3>
         <span class="chip">7B model-specific</span>${ia.nuisance_flag ? '<span class="chip red">capture-artifact band</span>' : ""}</div>
-        <p class="fine">One of 32 maximally-independent directions of the raw native-4096 embedding — a finer, model-specific lens beside the shared cross-model atlas. Named from open-vocabulary pole captions by two independent VLMs. ${per}${ia.nuisance_flag ? " The extreme band of this direction is dominated by capture artifacts; the name reflects the clean remainder." : ""}</p></div>`;
+        <p class="fine">One of 32 maximally-independent directions of the raw native-4096 embedding: a finer, model-specific lens beside the shared cross-model atlas. Named from open-vocabulary pole captions by two independent VLMs. ${per}${ia.nuisance_flag ? " The extreme band of this direction is dominated by capture artifacts; the name reflects the clean remainder." : ""}</p></div>`;
     } else {
       host.innerHTML = `<div class="axis-detail-card"><div class="ad-head"><h3>ICA component ${id}</h3><span class="chip">7B model-specific</span></div>
-        <p class="fine">One of 32 maximally-independent directions of the raw native-4096 embedding. Finer and less generic than the shared axes, but without a cross-model anchor or a VLM name yet — diagnostic texture, not a headline instrument.</p></div>`;
+        <p class="fine">One of 32 maximally-independent directions of the raw native-4096 embedding. Finer and less generic than the shared axes, but without a cross-model anchor or a VLM name yet: diagnostic texture, not a headline instrument.</p></div>`;
     }
     return;
   }
@@ -1065,9 +1066,9 @@ function renderDetail() {
   const chips = (arr) => (arr || []).slice(0, 6).map(([cid]) =>
     `<button class="comm-chip" data-comm="${cid}"><i style="background:${commColor(cid)}"></i>${esc(commName(cid))}</button>`).join("");
   const byModel = Object.entries(a.vlm_by_model || {}).map(([m, v]) =>
-    `<span class="chip">${esc(m)}: ${esc(v.name || "—")}${v.confidence ? ` · ${esc(v.confidence)}` : ""}</span>`).join(" ");
+    `<span class="chip">${esc(m)}: ${esc(v.name || "n/a")}${v.confidence ? ` · ${esc(v.confidence)}` : ""}</span>`).join(" ");
   host.innerHTML = `<div class="axis-detail-card">
-    <div class="ad-head"><h3>Axis ${a.axis} — ${esc(a.name)}</h3>
+    <div class="ad-head"><h3>Axis ${a.axis}: ${esc(a.name)}</h3>
       <span class="chip red">agreement ${fmt.f(a.agreement, 2)}</span>
       ${a.vlm_confidence ? `<span class="chip">VLM confidence ${esc(a.vlm_confidence)}</span>` : ""}
       ${a.nuisance_flag ? `<span class="chip red">capture-artifact band</span>` : ""}</div>
@@ -1079,8 +1080,8 @@ function renderDetail() {
         <div class="pole-strip">${lo.map(img).join("")}</div><div class="pole-syn">${esc(syn("-").slice(0, 300))}${syn("-").length > 300 ? "…" : ""}</div></div>
     </div>
     <div class="ad-cols">
-      <div class="ad-corr"><h5>External grounding — strongest correlates</h5>${corr ||
-        `<p class="fine">ρ ≤ 0.13 with every tested covariate — visual structure the indicators don’t yet name.</p>`}</div>
+      <div class="ad-corr"><h5>External grounding: strongest correlates</h5>${corr ||
+        `<p class="fine">ρ ≤ 0.13 with every tested covariate: visual structure the indicators don’t yet name.</p>`}</div>
       <div class="ad-comms"><h5>Communities at the poles</h5>
         <div style="margin-bottom:6px">${chips(a.communities_high)}</div><div>${chips(a.communities_low)}</div></div>
     </div></div>`;
@@ -1136,12 +1137,12 @@ async function openTrace(lng, lat) {
     <div class="tc-sub">community ${cell.cluster} · ${fmt.int(c.cluster_size)} images · ${cell.count} in this cell · ${lat.toFixed(4)}°N ${lng.toFixed(4)}°E</div>
     ${thumbs.length ? `<img class="tc-photo" src="data/community_thumbs/${thumbs[0]}.jpg" alt=""/>` : ""}
     <div class="trace-kv">
-      <div class="cell"><div class="v">${cell.axis1 == null ? "—" : (cell.axis1 > 0 ? "+" : "") + cell.axis1.toFixed(2)}</div><div class="k">axis 1 score</div></div>
-      <div class="cell"><div class="v">${cell.loc == null ? "—" : cell.loc.toFixed(2)}</div><div class="k">localizability</div></div>
-      <div class="cell"><div class="v">${cell.grad == null ? "—" : cell.grad.toFixed(2)}</div><div class="k">rate of change</div></div>
+      <div class="cell"><div class="v">${cell.axis1 == null ? "n/a" : (cell.axis1 > 0 ? "+" : "") + cell.axis1.toFixed(2)}</div><div class="k">axis 1 score</div></div>
+      <div class="cell"><div class="v">${cell.loc == null ? "n/a" : cell.loc.toFixed(2)}</div><div class="k">localizability</div></div>
+      <div class="cell"><div class="v">${cell.grad == null ? "n/a" : cell.grad.toFixed(2)}</div><div class="k">rate of change</div></div>
       <div class="cell"><div class="v">${cell.edge ? "yes" : "no"}</div><div class="k">perceptual edge</div></div>
     </div>
-    <div class="trace-axes"><div class="tc-sub" style="margin:2px 0 4px">the full ${ranked.length}-axis profile here — strongest first · each photo is an example of the pole this place leans toward</div><div class="trace-ax-scroll">${axRows}</div></div>
+    <div class="trace-axes"><div class="tc-sub" style="margin:2px 0 4px">the full ${ranked.length}-axis profile here, strongest first · each photo is an example of the pole this place leans toward</div><div class="trace-ax-scroll">${axRows}</div></div>
     <a class="tc-link" href="#/communities?c=${cell.cluster}">open community ${cell.cluster} →</a>`;
   wireTraceClose(card);
 }
@@ -1175,7 +1176,7 @@ function renderCommList() {
     <button class="comm-row ${S.comm.sel === c.cluster_id ? "active" : ""}" data-cid="${c.cluster_id}">
       <span class="dot" style="background:${commColor(c.cluster_id)}"></span>
       <span class="cid">${String(c.cluster_id).padStart(3, "0")}</span>
-      <span class="nm">${esc(c.display_name || "—")}<small>${esc(c.stl_type || "")}</small></span>
+      <span class="nm">${esc(c.display_name || "n/a")}<small>${esc(c.stl_type || "")}</small></span>
       <span class="sz"><b>${compact(c.cluster_size)}</b><span class="szbar"><i style="width:${(c.cluster_size / maxSz * 100).toFixed(1)}%"></i></span></span>
     </button>`).join("");
   $$("#comm-list .comm-row").forEach((b) => b.addEventListener("click", () => selectCommunity(+b.dataset.cid)));
@@ -1205,11 +1206,11 @@ function selectCommunity(cid) {
   $("#comm-detail").innerHTML = `
     <div class="cd-head"><span class="dot" style="background:${commColor(cid)}"></span>
       <div><h3>${esc(c.display_name || `Community ${cid}`)}${c.artifact_community ? ' <span class="chip red">capture artifact</span>' : c.artifact_suspect ? ' <span class="chip">artifact-suspect</span>' : ""}</h3>
-      <div class="cd-sub">community ${String(cid).padStart(3, "0")} · ${fmt.int(c.cluster_size)} images · ${c.artifact_community ? `a capture-artifact community (${Math.round((c.artifact_frac || 0) * 100)}% flagged frames — e.g. tunnel interiors), reported honestly, not a landscape signature` : "a region of the gradient, not a discrete type"}</div></div></div>
+      <div class="cd-sub">community ${String(cid).padStart(3, "0")} · ${fmt.int(c.cluster_size)} images · ${c.artifact_community ? `a capture-artifact community (${Math.round((c.artifact_frac || 0) * 100)}% flagged frames, e.g. tunnel interiors), reported honestly, not a landscape signature` : "a region of the gradient, not a discrete type"}</div></div></div>
     ${thumbs.length
       ? `<div class="cd-gallery">${thumbs.map((g) => `<img src="data/community_thumbs/${g}.jpg" loading="lazy" data-zoom="data/community_thumbs/${g}.jpg" data-cap="${esc(c.display_name || "")} · image ${g}" alt=""/>`).join("")}</div>
          <div class="fine">${ex.medoid_cached ? "first image = the community medoid · " : ""}cached members, ranked by similarity to the medoid</div>`
-      : `<div class="cd-nophoto">no member photographs in the local cache for this community — imagery was cached for the 36 VLM-characterized communities and the axis poles</div>`}
+      : `<div class="cd-nophoto">no member photographs in the local cache for this community: imagery was cached for the 36 VLM-characterized communities and the axis poles</div>`}
     ${syn ? `<div class="cd-syn">“${esc(syn.slice(0, 460))}${syn.length > 460 ? "…" : ""}”<span class="src">VLM synthesis · ${esc(Object.keys(c.vlm_synthesis)[0])} · 150 member images</span></div>` : ""}
     <div class="cd-sec"><h5>Verdict gates</h5><div class="gate-chips">
       ${gates.map((g) => `<span class="chip ${g.ok ? "ok" : ""}">${g.t}</span>`).join("")}
@@ -1217,15 +1218,15 @@ function selectCommunity(cid) {
     <div class="cd-sec"><h5>Key numbers</h5><div class="metric-grid">
       <div class="metric"><div class="v">${fmt.f(c.overall_cluster_confidence, 2)}</div><div class="k">overall stability</div></div>
       <div class="metric"><div class="v">${fmt.pct(c.typology_purity, 0)}</div><div class="k">STL purity</div></div>
-      <div class="metric"><div class="v">${c.negative_control_qvalue != null ? (c.negative_control_qvalue < 0.001 ? "<0.001" : fmt.f(c.negative_control_qvalue, 3)) : "—"}</div><div class="k">spatial-null q</div></div>
+      <div class="metric"><div class="v">${c.negative_control_qvalue != null ? (c.negative_control_qvalue < 0.001 ? "<0.001" : fmt.f(c.negative_control_qvalue, 3)) : "n/a"}</div><div class="k">spatial-null q</div></div>
       <div class="metric"><div class="v">${fmt.f(c.consensus_co_association, 2)}</div><div class="k">consensus co-assoc.</div></div>
     </div></div>
-    <div class="cd-sec"><h5>Where it sits on the shared axes</h5><div class="axisbars">${axbars || '<p class="fine">—</p>'}</div></div>
+    <div class="cd-sec"><h5>Where it sits on the shared axes</h5><div class="axisbars">${axbars || '<p class="fine">n/a</p>'}</div></div>
     <div class="cd-sec"><h5>Stability under perturbation</h5>
       ${hBars(stab.map(([label, v]) => ({ label, v: v ?? 0 })), { max: 1, w: 520, labelW: 128, valFmt: (v) => fmt.f(v, 2) })}
       <p class="fine">fraction of this community’s images keeping their assignment when the pipeline re-runs with that parameter perturbed</p></div>
     <div class="cd-sec"><h5>External grounding</h5>
-      <p class="fine">dominant Swiss Landschaftstypologie: <b>${esc(c.stl_type || "—")}</b> (purity ${fmt.pct(c.typology_purity, 1)}, log₂ enrichment ${fmt.f(c.log2_enrichment, 2)}) · medoid image ${m.medoid_image_id ? `<span class="mono">${esc(String(m.medoid_image_id))}</span>` : "—"} · intra-cluster cosine p50 ${fmt.f(m.intra_p50_sim, 3)}</p></div>
+      <p class="fine">dominant Swiss Landschaftstypologie: <b>${esc(c.stl_type || "n/a")}</b> (purity ${fmt.pct(c.typology_purity, 1)}, log₂ enrichment ${fmt.f(c.log2_enrichment, 2)}) · medoid image ${m.medoid_image_id ? `<span class="mono">${esc(String(m.medoid_image_id))}</span>` : "n/a"} · intra-cluster cosine p50 ${fmt.f(m.intra_p50_sim, 3)}</p></div>
     <div class="cd-sec"><a class="btn btn-ink" href="#/atlas?layer=cluster_distinct">see the mosaic in the atlas →</a></div>`;
   $("#comm-detail").scrollTop = 0;
 }
@@ -1239,28 +1240,28 @@ async function initEvidence() {
   const m = S.meta;
 
   $("#verdict-band").innerHTML = `
-    <div class="vb-cell"><b>Continuum</b><span>verdict on all three backbones — 0 archipelago readings in 546 setting combinations</span></div>
+    <div class="vb-cell"><b>Continuum</b><span>verdict on all three backbones: 0 archipelago readings in 546 setting combinations</span></div>
     <div class="vb-cell"><b class="red">0</b><span>persistent density modes · certified V2 gap −12.5 / −14.3 / −15.6</span></div>
     <div class="vb-cell"><b>99.993%</b><span>of 7.2 M points in one connected H0 piece · gap-ratio 0.032</span></div>
-    <div class="vb-cell"><b>~${m.intrinsic_dim_corrected ? Math.round(m.intrinsic_dim_corrected) : 25}</b><span>intrinsic dimensions — a low-dimensional continuum (bias-robust, certified)</span></div>`;
+    <div class="vb-cell"><b>~${m.intrinsic_dim_corrected ? Math.round(m.intrinsic_dim_corrected) : 25}</b><span>intrinsic dimensions: a low-dimensional continuum (bias-robust, certified)</span></div>`;
 
   // instruments table — the full battery ran at k=100; the certified V2 gap was
   // additionally swept at k=50 / 200 (that is all those reports contain)
   const K = cl.k100 || {};
   const g = (o, path) => path.split(".").reduce((x, p) => (x == null ? x : x[p]), o);
-  const range = (a) => Array.isArray(a) ? `${(+a[0]).toFixed(0)}–${(+a[1]).toFixed(0)}%` : "—";
+  const range = (a) => Array.isArray(a) ? `${(+a[0]).toFixed(0)}–${(+a[1]).toFixed(0)}%` : "n/a";
   const gap = (k) => fmt.f(g(cl[k], "gap_statistic.gap") ?? cl[k]?.gap_statistic, 2);
   const rows = [
     ["Dip statistic (kNN distance)", fmt.f(g(K, "dip_nn_distance.dip") ?? K.dip_nn_distance, 4), "≪ 0.01 ⇒ unimodal"],
     ["Density-mode gap (V2, certified)", `${gap("k50")} <span style="color:${CHART.mut}">(k50)</span> · <b>${gap("k100")}</b> <span style="color:${CHART.mut}">(k100)</span> · ${gap("k200")} <span style="color:${CHART.mut}">(k200)</span>`, "negative at every scale ⇒ 0 persistent modes"],
     ["H0 persistence gap-ratio", fmt.f(K.h0_gap_ratio, 3), "≪ 1 ⇒ no separated pieces"],
     ["H0 largest component", fmt.pct(K.h0_largest_component_fraction, 3), "one piece holds ~everything"],
-    ["HDBSCAN noise — EOM", range(K.hdbscan_noise_pct_eom_range), "collapses into mega-blobs"],
-    ["HDBSCAN noise — leaf", range(K.hdbscan_noise_pct_leaf_range), "no density valleys"],
+    ["HDBSCAN noise (EOM)", range(K.hdbscan_noise_pct_eom_range), "collapses into mega-blobs"],
+    ["HDBSCAN noise (leaf)", range(K.hdbscan_noise_pct_leaf_range), "no density valleys"],
     ["Neighbor-MLE dimension (saturated)", fmt.f(K.intrinsic_dim_full, 1), "resolution-pinned under-read"],
   ];
   $("#ev-instruments").innerHTML = `<table class="data"><thead><tr><th>instrument</th><th>full-data reading (7,215,142 points)</th><th>interpretation</th></tr></thead><tbody>
-    <tr><th>Verdict</th><td class="good">${esc((K.verdict || "").split("—")[0].trim() || "—")}</td><td class="num">all instruments, all scales</td></tr>
+    <tr><th>Verdict</th><td class="good">${esc((K.verdict || "").split(/\s+\u2014\s+|:\s/)[0].trim() || "n/a")}</td><td class="num">all instruments, all scales</td></tr>
     ${rows.map(([lbl, v, note]) => `<tr><th>${lbl}</th><td class="num">${v}</td><td class="num">${note}</td></tr>`).join("")}
   </tbody></table>
   <p class="fine">The simplest estimator saturates at a resolution ceiling near ~14; a bias-robust cross-check corrects it to ~${m.intrinsic_dim_corrected ? Math.round(m.intrinsic_dim_corrected) : 25}, which <i>strengthens</i> the continuum reading.</p>`;
@@ -1300,17 +1301,17 @@ async function initEvidence() {
       <table class="data"><thead><tr><th>representation</th><th>AMI</th><th>null q95</th><th>K</th></tr></thead><tbody>
       ${sweep.map(([tag, v]) => `<tr${tag.startsWith("native") ? ' style="background:rgba(200,51,43,0.06)"' : ""}>
         <th>${esc(tag)}${tag.startsWith("native") ? " · canonical" : ""}</th>
-        <td class="num">${fmt.f(v.ami, 3)}</td><td class="num">${fmt.f(v.ami_null_q95, 3)}</td><td class="num">${v.n_clusters ?? "—"}</td></tr>`).join("")}
+        <td class="num">${fmt.f(v.ami, 3)}</td><td class="num">${fmt.f(v.ami_null_q95, 3)}</td><td class="num">${v.n_clusters ?? "n/a"}</td></tr>`).join("")}
       </tbody></table>
       <p class="fine">${stl.n_types} official STL types over ${fmt.int(stl.n_typed)} typed images. AMI ≈ 3–4× the spatial null on every representation:
-      the visual partition tracks the expert typology far above chance — and the typology reads as a <i>projection of the gradient</i>
+      the visual partition tracks the expert typology far above chance, and the typology reads as a <i>projection of the gradient</i>
       (η² peaks at rank 2–4: ${fmt.f(stl.geometry_spectrum?.r2?.eta2, 2)}–${fmt.f(stl.geometry_spectrum?.r4?.eta2, 2)} vs null ≈ ${fmt.f(stl.geometry_spectrum?.r4?.null_q95, 2)}).
       Perceptual edges hit STL boundaries at ${fmt.f(stl.edges_vs_boundaries?.lift, 2)}× chance.</p>`;
   }
 
   $("#ev-provenance").innerHTML = [
-    ["Known-answer certification", "Every verdict instrument ran the synthetic battery first — true blobs, true continua, known-dimension manifolds, overlap sweeps, bridged datasets — through the real pipeline steps. Blobs read archipelago; continua read continuum; the V2 gap fires on genuine 2-hump data and stays quiet on ramps."],
-    ["Retired instruments stay retired", "The V1 gap measured concentration, not multimodality — retired and rebuilt as the certified V2. The early “archipelago” H0 was a bridge-edge bug (21.76 → 0.032 after the fix). The “0% soft ambiguity” was a high-D saturation artifact (calibrated: 89–98% transition zones)."],
+    ["Known-answer certification", "Every verdict instrument ran the synthetic battery first (true blobs, true continua, known-dimension manifolds, overlap sweeps, bridged datasets) through the real pipeline steps. Blobs read archipelago; continua read continuum; the V2 gap fires on genuine 2-hump data and stays quiet on ramps."],
+    ["Retired instruments stay retired", "The V1 gap measured concentration, not multimodality: retired and rebuilt as the certified V2. The early “archipelago” H0 was a bridge-edge bug (21.76 → 0.032 after the fix). The “0% soft ambiguity” was a high-D saturation artifact (calibrated: 89–98% transition zones)."],
     ["A complete audit trail (F1–F9)", "Most consequentially F8: positional image_id was never a cross-variant key; the verified repair moved cross-backbone AMI from 0.05 to 0.68 and withdrew the “model-specific clusters” claim. All completions are artifact-verified, never marker-trusted."],
     ["Pre-registration where it bites", "Candidate criteria, WS1 hypotheses, the STL-concordance null and the entire statistical-bounds extension were registered before their runs. No representation is crowned: canonical = raw embeddings, zero dimensionality reduction."],
   ].map(([t, p]) => `<div class="prov-card"><b>${t}</b><p>${p}</p></div>`).join("");
@@ -1349,7 +1350,7 @@ async function predictFile(f) {
     const r = await fetch(`${API}/predict?top_k=8`, { method: "POST", body: fd });
     if (!r.ok) throw new Error(`HTTP ${r.status}: ${(await r.text()).slice(0, 160)}`);
     res = await r.json();
-  } catch (e) { $("#pred-note").textContent = `prediction failed — ${e.message}`; return; }
+  } catch (e) { $("#pred-note").textContent = `prediction failed: ${e.message}`; return; }
   $("#pred-note").textContent = `predicted in ${res.latency_ms} ms`;
   S.pred.last = res;
   S.pred.modes = res.modes || null;
@@ -1362,7 +1363,7 @@ function renderModes(res) {
   if (!modes || !modes.length) {
     panel.hidden = false;
     $("#pred-modes-sub").textContent = "";
-    $("#pred-modes").innerHTML = `<p class="fine">This checkpoint exposes no location-density head — the server
+    $("#pred-modes").innerHTML = `<p class="fine">This checkpoint exposes no location-density head: the server
       is running without the trained MDN. Predictions by location are unavailable.</p>`;
     return;
   }
@@ -1407,7 +1408,7 @@ function drawPredict() {
     }));
     const m0 = modes[0];
     $("#pred-map-info").textContent =
-      `most likely location: ${m0.lat.toFixed(3)}°N ${m0.lon.toFixed(3)}°E · weight ${(m0.weight * 100).toFixed(1)}% · ±${m0.sigma_km} km — median modal error ~20 km`;
+      `most likely location: ${m0.lat.toFixed(3)}°N ${m0.lon.toFixed(3)}°E · weight ${(m0.weight * 100).toFixed(1)}% · ±${m0.sigma_km} km (median modal error ~20 km)`;
     if (S.pred.fitted !== S.pred.last) {           // fly to the predicted modes once per result
       S.pred.fitted = S.pred.last;
       const big = modes.filter((m) => m.weight >= 0.02);

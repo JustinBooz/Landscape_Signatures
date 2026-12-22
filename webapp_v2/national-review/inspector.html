@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>National photographic review · Landscape Signatures</title>
+  <link rel="stylesheet" href="/review.css">
+  <script defer src="/review.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to comparisons</a>
+  <header class="masthead">
+    <a class="wordmark" href="/" aria-label="National photographic review home"><span class="brand-symbol" aria-hidden="true">LS</span><span>Landscape Signatures<small>National photographic review</small></span></a>
+    <div class="header-actions"><span class="local-tag">Local research instrument</span><button id="methods-toggle" class="quiet-button" aria-expanded="false" aria-controls="methods">Methods & evidence <span aria-hidden="true">↗</span></button></div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">Read the similarities</p><h1 id="page-title">What does the model<br>recognize as similar?</h1></div>
+      <p class="intro-copy">Compare photographs through the frozen national representation. Look for recurring visible relationships, changes in arrangement, and the examples that challenge an interpretation.</p>
+    </section>
+
+    <section id="methods" class="methods-panel" hidden aria-labelledby="methods-title">
+      <div class="section-heading"><h2 id="methods-title">What this instrument measures</h2><button id="methods-close" class="quiet-button">Close</button></div>
+      <div class="method-grid">
+        <div><h3>A reference-bank comparison</h3><p>Searches compare a query with a fixed bank of <strong id="method-bank">262,144</strong> national capture profiles. This is a bounded reference search, not an all-pairs comparison of the national corpus.</p><p>In the earlier 279-query check, two capture-hash halves of this bank agreed at Spearman 0.785 for geographic dispersion. This measures reference-thinning sensitivity, not neighbour recall or independent acquisition replication.</p></div>
+        <div><h3>Two coordinate blocks</h3><p>Content and configuration distances use their original, unrotated coordinate blocks. Raw distances have different scales. A close content match with a distant configuration profile nominates a comparison; it does not prove that visible content is held constant.</p></div>
+        <div><h3>One model-wide control</h3><p id="control-description">The position-shuffle comparison evaluates the configuration component overall. It is not a photographic intervention or a validation of an individual comparison.</p></div>
+        <div><h3>Record the difficult examples</h3><p>Source, supported views and support masks accompany every photograph. Missing photographs stay visible. Reviews are your observations; the instrument does not preassign landscape meaning or label a signature.</p></div>
+      </div>
+      <details><summary>Release provenance and unfinished local tests</summary><p class="small-note">Local reconstruction tests are development evidence. They do not establish recurrence, and an ineligible or unfinished test is not evidence of absence.</p><pre id="release-provenance">Loading release metadata…</pre></details>
+    </section>
+
+    <section class="workspace-controls" aria-labelledby="search-title">
+      <div class="control-heading"><h2 id="search-title">Choose a photograph</h2><div class="mode-picker" role="group" aria-label="Review mode"><button id="mode-panel" class="mode-button active" aria-pressed="true">Registered panel</button><button id="mode-explore" class="mode-button" aria-pressed="false">Explore</button></div></div>
+      <p id="mode-explanation" class="small-note">A fixed review panel with locked primary search settings. All comparisons and unavailable photographs remain in the record.</p>
+      <form id="search-form">
+        <div class="query-controls">
+          <label id="panel-label" class="field query-field">Panel query<select id="panel-query" disabled><option>Loading panel…</option></select></label>
+          <label id="capture-label" class="field query-field" hidden>Capture ID<input id="capture-id" name="capture_id" inputmode="numeric" pattern="[0-9]+" autocomplete="off" placeholder="Enter a national capture ID"></label>
+          <label class="field">Source comparison<select id="source-filter" disabled><option value="all">All sources</option><option value="same">Same source</option><option value="different">Different source</option></select></label>
+          <label class="field">Capture format<select id="view-filter" disabled><option value="same">Same supported-view count</option><option value="all">All supported-view counts</option></select></label>
+          <label class="field compact-field">Minimum separation<select id="min-km" disabled><option value="0">No distance minimum</option><option value="1">1 km</option><option value="10">10 km</option><option value="50">50 km</option><option value="100">100 km</option></select></label>
+          <label class="field compact-field">Contrast near-set<select id="near-fraction" disabled><option value="0.005">Nearest 0.5%</option><option value="0.01" selected>Nearest 1%</option><option value="0.02">Nearest 2%</option></select></label>
+          <button id="search-button" class="primary-button" type="submit" disabled>Compare <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+      <div class="tool-row"><span id="panel-description" class="small-note">Loading the fixed panel…</span><div><button id="export-results" class="text-button" disabled>Export measured result</button><button id="export-notes" class="text-button">Export review notes <span id="note-count">(0)</span></button></div></div>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite">Opening the local reference instrument…</div>
+    <div id="error" class="error-panel" role="alert" hidden></div>
+
+    <section id="results" tabindex="-1" aria-label="Photographic comparisons" hidden>
+      <section class="query-overview" aria-label="Query and search diagnostics">
+        <article id="query-card" class="query-card"></article>
+        <div class="diagnostic-overview"><p class="eyebrow">This comparison</p><h2 id="query-title">Reference-bank search</h2><div id="diagnostic-stats" class="diagnostic-stats"></div><p id="parameter-summary" class="small-note"></p><div id="locator" class="locator"></div><details class="result-details"><summary>Source, support and sensitivity</summary><div id="diagnostic-details"></div></details></div>
+      </section>
+      <div class="results-toolbar"><p>Read photographs first. Coordinate differences are prompts for investigation.</p><span id="run-timing"></span></div>
+      <nav id="lane-navigation" class="lane-navigation" aria-label="Comparison groups"></nav>
+      <div id="lanes"></div>
+      <details class="result-provenance"><summary>Exact query settings and result provenance</summary><pre id="result-provenance"></pre></details>
+    </section>
+    <section id="empty-state" class="empty-state" hidden><span aria-hidden="true">↖</span><p>Choose a query to begin. Each search returns photographs, separate coordinate distances and the evidence needed to review the comparison.</p></section>
+  </main>
+  <dialog id="parts-dialog" class="parts-dialog" aria-labelledby="parts-title">
+    <div class="section-heading"><div><p class="eyebrow">Selected pair · fixed national model</p><h2 id="parts-title">Image-part contributions</h2></div><button id="parts-close" class="quiet-button" aria-label="Close image-part explanation">Close ×</button></div>
+    <div id="parts-body" aria-live="polite"></div>
+  </dialog>
+  <dialog id="export-dialog" class="export-dialog" aria-labelledby="export-title" aria-describedby="export-help">
+    <div class="section-heading"><div><p class="eyebrow">Keep a reviewable record</p><h2 id="export-title">Export JSON</h2></div><button id="export-close" class="quiet-button" aria-label="Close JSON export">Close ×</button></div>
+    <p id="export-help" class="small-note">Copy the complete record, or download it as a JSON file. If this browser does not save downloads, the selectable text below contains the same record.</p>
+    <label for="export-json" class="export-filename" id="export-filename">JSON record</label>
+    <textarea id="export-json" readonly spellcheck="false" wrap="off" aria-label="Complete export JSON" aria-describedby="export-help"></textarea>
+    <div class="export-actions"><button id="export-copy" type="button" class="primary-button">Copy JSON</button><button id="export-download" type="button" class="secondary-button">Download JSON ↓</button><button id="export-select" type="button" class="text-button">Select all text</button></div>
+    <p id="export-status" class="small-note" role="status" aria-live="polite"></p>
+  </dialog>
+  <footer><span>Landscape Signatures · National research workbench</span><span>Candidate patterns remain subject to review.</span></footer>
+</body>
+</html>

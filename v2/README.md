@@ -1,155 +1,227 @@
-# Swiss Landscape Signatures — what we are doing, and what we are working towards
+# Swiss Landscape Signatures: the v2 programme
 
-*One page. Plain language. Current as of 2026-09-06 16:20. Detail lives in the five documents linked at the end.*
+**Zug WSL experiment (2026-11-02):** the frozen-cutoff comparison is complete over the supplied Zug study footprint. It compares the existing 50 m Zug regionalization and leading national visual directions with WSL’s overlapping types, then tests how frozen photograph features rank those mapped types on held-out cameras against a nearby-label estimate. The preliminary WSL source files remain internal; an unlisted [research page](https://landscape-signatures.com/WSL_Experiment/) presents the maps, axis photographs and completed direct test. [CAMPAIGN_STATUS](CAMPAIGN_STATUS.md) records the actual running/completed stages; [the registration](zug_wsl_experiment_20261102.md) defines the experiment.
+
+**Panorama orientation (2026-11-02):** the first batch of a local, resumable orientation pilot has run in the existing 15 km Biel study frame. Whole-panorama image registration and known camera displacement provide provisional geographic headings with coarse photographic/LiDAR agreement. Roofline matching alone proved unreliable. The initial cached photographs are concentrated on one route; citywide recovery and absolute orientation accuracy remain unvalidated. The earlier predictive-landscape acquisition/review workflow is stopped. Its records, accepted engineering and original Apple-2021 data remain preserved. [CAMPAIGN_STATUS](CAMPAIGN_STATUS.md) records the pilot's actual outputs and failures; [the local inspection report](../v2_data/biel_orientation_pilot_20261102/r2/report.html) shows the photographs and orientation evidence. No new representation training has run.
+
+**Biel visual-relationship tool (2026-10-22):** the completed Biel model and reviewed graph backend now extend the public Landscape Index. The “local analysis of Biel/Bienne” button analyzes the selected photograph, reveals measured spatial/visual relationships and inherited DINO.txt word associations, and finds comparable photographed conditions within the 15 km Biel frame. Six equal panels follow the national dashboard; photographic examples exclude Flickr and other sources needing on-card attribution. Every supplied top-word ranking is shown for a selected region, including phrases that may be irrelevant; these are measured associations, not verified object names. Both Biel maps can zoom and pan within the same 15 km frame, display Swiss LV95 coordinates for selected places, and distinguish model node centres from recorded camera positions. An A4 report exports the current comparison. The scene graph, controls, region IDs and scores have plain-language explanations. Areas and directed links now have measured attention ranks, while a selected photographic match shows each leading graph pair’s share of its position score; neither measure is causal importance for the geographic field. Observed matches and the model’s geographic estimates remain distinct. New image inference uses the workstation: the Biel teacher runs on the RTX 4090 when a job is queued, while the project machine also hosts search and data behind the same school-email access gate. This is not a semantic scene parser or upload-origin locator. [CAMPAIGN_STATUS](CAMPAIGN_STATUS.md) records deployment checks, operating cost and limitations; [engineering contract](biel_visual_graph_tool_engineering_plan_20261022.md).
+
+**Swiss geographic accuracy improvement (2026-10-21):** six nationwide fits and their matched longer-training checks completed over 10.07 million eligible training photographs. The registered development selection, separate calibration, one frozen final comparison and production export are complete. The public Landscape Index uses the calibrated national production bundle to show a distribution of similar visual contexts, never a guess of where an uploaded photograph was taken. [RESULTS](RESULTS.md) holds the accepted comparisons and limits; [CAMPAIGN_STATUS](CAMPAIGN_STATUS.md) records the deployed bundle and service; [the plan](swiss_national_geographic_improvement_plan_20261021.md) defines the finite campaign.
+
+**Swiss geographic flow (2026-10-21):** the local training, frozen evaluation and isolated upload/export checks are complete. Existing DINO embeddings and national content/configuration measurements support a tractable geographic candidate, but accuracy depends strongly on photographic source and represented geography; transfer into excluded territory is poor. Adding landscape measurements did not clearly improve the primary represented-place comparison over raw DINO. The current app remains unchanged. [RESULTS](RESULTS.md) holds the accepted comparisons and uncertainty limits; [CAMPAIGN_STATUS](CAMPAIGN_STATUS.md) records delivery. The predictor does not replace the landscape representation or establish landscape meaning.
+
+**Landscape Index and Pattern Atlas (updated 2026-10-22):** the [public website tab](https://landscape-signatures.com/#/landscape-index) accepts a photograph and shows measured region-atom activations and signed visual directions across its retained 8 × 8 image cells. Its persistent six-panel dashboard is blank before selection and offers a downloadable one-page landscape A4 PNG in the same arrangement. It reports measured pattern memberships and associated environmental or architectural words, retrieves similar recorded photographs, and displays the separate national modelled distribution of similar visual contexts. New uploads extract the bound ViT-L features on the workstation CPU and the original DINOv3-7B descriptor on its RTX 5090; the local analysis service scores atoms, patterns, similar views and the calibrated national model. The map is not an origin prediction or a measure of atom prevalence, and image-feature words are associations rather than verified object labels. The public site remains visible, while photograph analysis requires Cloudflare Access sign-in with a `usi.ch` or `ethz.ch` mailbox; the user confirmed a signed-in photo upload works. The analysis service remains hosted on the project machine. [CAMPAIGN_STATUS](CAMPAIGN_STATUS.md) has the deployment evidence and operating limits.
+
+The Landscape Index keeps a visible “Sign in / renew access” link for school-email sessions that expire while the page is open. National and Biel analysis errors point back to that link; a photograph may need to be selected again after renewal.
+
+**Whole-population photographic pattern discovery (2026-10-14):** complete. The national model now supports a search for recurring pairs of visual directions across every stored supported photograph, with exact image memberships and constituent-only contrasts ready for the human studies. The searchable report includes new combinations beyond the earlier reference-bank inventory, source and geographic checks, and photographic counterexamples. These are exploratory combinations, not certified landscape types. [RESULTS](RESULTS.md) holds the measured findings and limits; [CAMPAIGN_STATUS](CAMPAIGN_STATUS.md) links the report and completed handoff. No new visual model was trained.
+
+**Automated national structure synthesis (2026-10-13):** complete. The frozen national representation now has a computed inventory of recurring two-direction combinations, constituent-only comparisons, geographic/source/support checks, measured caption terms and exact photographic examples. All candidate memberships are exported for the human studies; no manual query construction or new model fit is required. [RESULTS](RESULTS.md) records what the combinations add beyond individual axes and where they fail; [CAMPAIGN_STATUS](CAMPAIGN_STATUS.md) links the completed report and study handoff. This exploratory reference-bank analysis does not certify landscape-signature meaning.
+
+**National joint-profile workbench (2026-10-13):** set aside after the user rejected its research value. Development has ended and the local viewer is stopped. Code and engineering evidence remain preserved; this is not an adopted research instrument. CAMPAIGN_STATUS and RESULTS retain its status and measured checks.
+
+**Mapped homogeneity heuristic (2026-10-13):** the national direct-analogue map is
+complete and published in the Atlas and 3D field following the user's request for a useful map. It compares complete
+observed profiles within capture formats and measures the geographic spread of
+their closest analogues, with separate support and sensitivity diagnostics. No
+new geographic model is fitted. Operating choices are in
+[the registration](visual_analogue_dispersion_registration_20261013.md); execution
+and publication status are in CAMPAIGN_STATUS.
+
+**Direct recurrence (2026-10-13):** direct comparison in the existing landscape
+representation is now implemented, with no additional model training. A fixed
+query panel has been searched against the complete supported Swiss reference;
+independent numerical checks pass. Capture format and retained image support
+remain associated with the comparisons, so raw distance is not accepted as a
+universal homogeneity score. Photographs and geographic coverage curves have been
+reviewed locally, with successful and weak matches shown together. [RESULTS](RESULTS.md) holds the measured evidence;
+[CAMPAIGN_STATUS](CAMPAIGN_STATUS.md) holds execution and publication status.
+
+**Geographic separation (2026-10-13):** the earlier geographic-predictor calculation is complete and independently checked. It measures how widely predicted alternative locations are separated, retaining distant alternatives that entropy alone can understate. Its measurement is preserved as a comparator; the direct-analogue heuristic above is the replacement for mapped homogeneity. The failed affinity experiment is privately archived and removed from the public site. Accepted measurements are in [RESULTS](RESULTS.md).
+
+**Human-study sites (updated 2026-12-02):** the user adopted **G2 as the final selection**: six single sites plus the Martigny and Sant’Antonino temporal pairs. The dedicated [page at `/tool`](https://landscape-signatures.com/tool) presents the exact sites, panoramas and selection algorithm. All ten images have now been measured together in a separate postselection audit; the original selection calculation covered the six singles. Geometry sensitivity and provider/time confounding remain, and standardized stimuli and human validation are separate. [DECISIONS](DECISIONS.md) records the adoption, [CAMPAIGN_STATUS](CAMPAIGN_STATUS.md) the delivery and [RESULTS](RESULTS.md) the measured checks and limits.
+
+**8 October 2026: the national before/after search is complete.** The [recent-building / Apple inquiry](human_study_apple_2021_2026_20261008.md) enumerates buildings registered as built in 2022–2025 and nearby Apple captures from 2021 and 2026, including repeat positions and inspected photographic contrasts. The local review and coverage map preserve the full inventory, useful examples and rejected views. These are supplementary candidates; trained-model review alternatives and stitched comparisons are ready (CAMPAIGN_STATUS). Accepted results and qualifications are recorded in RESULTS.
+
+
+> **Standing goal (user, 2026-09-25 20:34; verbatim in [DECISIONS.md](DECISIONS.md)):** a reproducible, interpretable account of visual landscape variation across the entire corpus from all admitted exterior image parts, with whole-image structure and patch/atom structure connected throughout. Five deliverables: corpus-wide geometry with support-aware uncertainty · named, characterized axes with measured coverage and stability · integrated interpretation at every scale over the whole corpus and its geography · geographic regionalization across a dense range of scales with continuous support/stability/capture measures · additional local explanation without double counting. Success = what varies, where, which image parts produce it, and how much has a defensible interpretation, with unresolved variation reported. Added 20:57: the evidence determines the structure and resolution of the answer; implementation choices (axis counts, spatial scales, region sizes, sample sizes, source weights, reporting limits, thresholds) are never silently turned into scientific boundaries, each is stated with its purpose, what it loses and its consequences, computational limits are distinguished from empirical findings, and proportionate sensitivity checks are run where a choice could change a conclusion.
+
+
+*Record reconciled 2026-09-22. Operational state and release checklist: [CAMPAIGN_STATUS.md](CAMPAIGN_STATUS.md).*
 
 ## The question
 
-**What is the visual structure of the Swiss landscape?** Not "which types exist" — whether types exist at all,
-and if the landscape is instead a continuum, what its shape, its axes and its elements are, and how those bind
-to language, to place, and to terrain.
+**What is the visual structure of the Swiss landscape?** We test whether discrete types exist and,
+where the evidence instead supports a continuum, describe its directions, geographic regions and visible elements.
 
-## What we are building (the end state)
+## What we are building
 
-1. **A rigorous account of the landscape's visual structure** from ~16.6 million street-level photographs, read
-   through three frozen vision backbones (DINOv3-7B, AIM-7B, V-JEPA2 — three different self-supervised
-   paradigms, so nothing depends on one model).
-2. **Four equal legs of representation** for every place: **image** (the backbone embeddings), **language**
-   (only what the photographs themselves contain — caption terms, DINO.txt, sparse-autoencoder atoms; no
-   prompts, no invented names), **patch elements** (an 8×8 lattice of region embeddings over the whole corpus,
-   so structure can be located inside the frame), and **spatial form** (a frozen 3-D encoder over the LiDAR
-   point cloud around each place — an equal leg, decided 2026-09-02). Two reference frames for the axes, neither
-   promoted (your ruling 2026-09-03): the **family-general** frame (what all three backbones share) and a
-   **DINO-specific** frame (7B × ViT-L), read against the same 7B zones.
-3. **The Element Atlas** — the consumer at the end: a per-element record binding image elements to geography,
-   to measured language, and to terrain, with graded (never categorical) membership in cultural geographies.
-4. **Toward an own Swiss Landscape Foundation Model (SLFM)** — the terminal goal, held for its own design
-   session; every instrument above is built to become its supervision and its evaluation.
+An account of that structure from the corrected national image corpus. The current
+rebuild uses the frozen exterior-part mask and **retained ViT-L region tokens**:
+each token keeps its complete sparse atom activations and original 8×8 location.
+A smooth positional token-field kernel defines image comparison. Axes are fitted
+and measured in the full sparse atom space, with location preserved for image
+interpretation; their number follows coverage, stability and photographs.
+Intact images are simply 64 observed cells. The earlier pooled and 127-dimensional
+projected fits are comparison diagnostics, not the masked-corpus result.
+AIM-7B and V-JEPA2 remain cross-backbone characterization checks, and the
+existing F3 axes remain a useful interpretive comparison. Neither substitutes
+for the region-token geometry. The main website migration to the available v2 explorers is authorized (user 2026-10-08), with the complete v1 site preserved in an archive.
 
-## How we work (the rules that make results trustworthy)
+The immediate deliverable, due this week, is **a set of robust, named and characterized landscape axes**:
+measured bipolar names, photographs, stability evidence, geographic behavior and cross-model characterization.
+Reconstruction coverage is reported alongside that interpretation. The next integration milestone is
+**one consistent internal region-and-element release**: a region map, profiles,
+element tables and measured terms that all identify their input generation and uncertainty. The Element Atlas
+consumes these products. A reproducible region can summarize part of a continuum without being a discrete
+landscape type, and a reproducible atom is not automatically an object with a validated name.
 
-- Every instrument is **pre-registered** and **certified on synthetic data with a known answer** before it
-  touches real data; a marker pins the code it was certified with.
-- Instruments **characterize, never gate** on invented metrics; verdicts are reported with their sensitivity.
-- **Full data, no dimensionality reduction, no subsampling** in any defensible path; the three backbones are a
-  comparison axis, never separate pipelines; partitions are conventions, geometry is the finding.
-- **No prompts anywhere in the language stack.** Labels are measured terms, verbatim.
-- Heavy work enters through one memory-gated queue; the public website does not change until v2 concludes.
+The explanatory goal extends beyond one national frame: measure what additional axes explain
+within visual contexts, whether those differences organize geographically, and how much of the
+total variation can acquire stable photographic meanings. A small global linear frame's limited
+coverage does not settle the potential of such a conditional description.
+The illustrated review also exposes capture effects, weather and enclosed-road images in the
+current axes. Their reconstruction coverage describes the selected image corpus; landscape
+interpretation additionally requires visible landscape, coherent meanings and evidence that
+the contrast survives capture differences. Weather and season are reported as appearance.
 
-## Where we are (2026-09-15)
+Attention graphs and image-derived depth are a developing description of structure inside each photograph.
+The independent LiDAR leg is set aside; it is not a prerequisite for this release. SLFM and the field-model
+retrain remain later work with their existing design and launch conditions.
 
-**Established (accepted in RESULTS with provenance).**
-- **The corpus is rebuilt and correct.** 16,576,564 frames, crops fixed, one identity key, four backbones (DINOv3-7B, AIM-7B,
-  V-JEPA2, DINOv3 ViT-L) exactly aligned; every corpus read goes through one identity-verified resolver.
-- **The landscape reads as a continuum on every backbone**: one connected, folded body; intrinsic dimension 12–22; the fields agree
-  across models, the partitions do not. **The clustering confirm chain is complete on all four backbones: 0 candidate signatures**
-  (7B 0/324, AIM 0/422, V-JEPA2 0/392, ViT-L 0/297); the only communities the co-equal paradigms recover are camera communities.
-- **The continuum's directions are counted and named without prompts.** 30–35 shared cross-family axes, 51–76 in the DINO pair,
-  all national in extent and environmental; three naming channels (captions, region tokens, text direction) agree on the stable
-  axes; full term vectors for every pole. Regions have no directions of their own (0 zone- or lineage-specific local axes).
-- **Regions are the deliverable, and they exist (11–12 Sep).** Contiguity-constrained regions derived from the content axes on a
-  1-km field and tested one by one (sharper than a smooth field, reproduced by drive-disjoint halves and by another backbone, not
-  capture-made): a coarse layer of 12 regions on the shared axes (10 valid), a fine map of **41 persistent lineages on the
-  DINO-pair frame** (adopted 12 Sep; the 53 variety zones stay as comparison). The regions explain 28 % of atom-composition
-  variance (zones 19 %, cantons 13 %). Every lineage has a profile: axis position with verbatim terms, enriched atoms with two
-  language channels, caption-term clusters, geometry, exemplar montage; 1,060 lineage-specific atoms; caption floors of 1,000
-  per lineage met for 30 of 41 (the rest capped by what exists).
-- **Against the expert typology (STL):** the typology is recoverable from the cell field at 0.61 (single frames 0.43), subtypes
-  exist inside 26 types, the plateau's agricultural subtypes and town/settlement merge visually, altitude lines are the only sharp
-  lines in the country; 87 coherent patches look like a different type than their label.
-- **Elements:** the ViT-L patch stream (16.58 M frames × 64 regions, certified), region axes, region dictionaries reproducible
-  at 40 epochs, region terms; scene atoms with place structure (altitude the strongest layer) and capture badges.
-- **Spatial:** the one-tile pilot, the national tile register and 2-m DSM, the far-level national node grid (2,824 nodes), a certified
-  streaming builder; pass 0 at the widest window running.
+## How we work
 
-**Running now (2026-09-15; the local-axes session runs every lane since 13 Sep).** The last caption lane of the lineage-atom
-pass (molmo2, ≈ 02:00 on 16 Sep) → final terms, lineage-atom names, final profiles, RESULTS §10 closed. Spatial pass 0 (W4,
-38,687 cells, ≈ 19:40 today) → the seven-site lever test.
+- Instruments require their registered specification and applicable known-answer certification before production
+  use. Exploratory pilots are labelled separately; a battery pass does not by itself validate an interpretation.
+- H0 topology and clusterability use full-data native embeddings. Other instruments explicitly report their
+  registered selectors, fit samples, capped cell draws and diagnostics; DR never becomes the preferred geometry.
+- Backbones and clustering paradigms are comparisons within one apparatus. Their disagreements are findings.
+- Captions use the registered prompt-free route; reported labels are measured terms, verbatim. Word rankings,
+  descriptive associations and validated names have distinct standing. The attention word stage's limited
+  open-vocabulary exception is recorded in [DECISIONS.md](DECISIONS.md).
+- The adaptive partition is the intended place unit. Existing 1-km products remain comparison records during
+  migration. A change of place unit, capture key or dictionary requires its dependent products to be checked.
+- Heavy jobs use the memory-gated queue. The public website uses `webapp_v2/` for the authorized v2 migration; the complete v1 site and its scientific record remain preserved.
 
-**Built, waiting to run.** Spatial passes at the finer windows (need the cantonal / foreign fetch path); Element Atlas assembly
-on the adopted region set (registration now names the lineages as the primary frame).
+## Where we are
 
-**Designed, not built.** Spatial stages 4–6 (instrument suite, concordance, interpretation); the field model's v2 retrain; SLFM.
+**2026-10-02 multilevel axes — fitting is running.** The amended model now has preserved preparation, completed content controls, a converged configuration trial under evaluation, and automatic continuations through visual/geographic fitting and the frozen-instrument release stages. Adequate capacity is measured from the full sparse atom space; no fixed count of named axes is claimed. The new downstream implementations have focused checks, with production execution and some components still outstanding. Current service IDs and exact readiness are in [CAMPAIGN_STATUS](CAMPAIGN_STATUS.md); [the repair checklist](multilevel_repair_checklist_20261002.md) distinguishes implemented code from unfinished work, and RESULTS holds accepted measurements. No final model or human-study shortlist is yet certified.
 
-**Open for the user.** Names beyond verbatim terms; coarse-layer profiles on the enlarged captions; the 80-epoch region fit and a
-third caption family (held); DISK_1 mount. Week-by-week record: `v2/WEEKLY_PROGRESS_2026-07-14_to_2026-09-15.md`.
+**2026-10-01 joint axes — DESIGN COMPLETE; IMPLEMENTATION NEXT:** The bounded atom/content/configuration pilot is complete. Its stronger content model supplies a warm start, not a final dimension count. The [finished specification](multilevel_axis_model_design_20261001.md) now connects full sparse patches, original-cell scene configuration and geographic recurrence under equal weight per recorded capture. It defines the exact fitting/scoring rules, evidence-based model comparisons, empirical uncertainty, mixed scene axes, local explanations and naming procedure. [Claude's handoff](multilevel_axis_build_handoff_20261001.md) implements those choices. That design turn launched no jobs or new accepted national outputs; the subsequent implementation and fitting are recorded above. See [pilot contract](content_configuration_pilot_20261001.md) and RESULTS for measured evidence.
 
-## Roadmap (updated 2026-09-15)
+**2026-10-01.** The corrected evaluation of the place representation has run on Biel/Bienne (Goal 13, DECISIONS
+2026-09-30 23:35). On the 8 × 8 substrate it shows that most withheld-depth retention is geometry reconstruction and
+content-borne position (the content vectors reveal a cell's position at 0.91 against chance 0.02); a model that sees
+content and arrangement together retains about 0.04–0.06 more than a geometry-only or a content-only model, with tight
+intervals; reassigning the relational or attention structure during training changes nothing on those scores, which
+says the depth scores do not draw on it, not that relations are useless. A recurring-pattern layer over the model's
+directed pair latents reproduces on held-out 500 m blocks (FVU 0.263 held-out against 0.264 inner), about half of its
+256 overlapping patterns depend jointly on content and arrangement, and two independent fits agree far above chance;
+its profiles are closer along a capture sequence than across sequences of the same block, which the data cannot yet
+separate from scene continuity. The native 33 × 33 path exists: 30,000 of the 37,824 Biel photographs have native
+tokens with pixel-verified geometry reuse, one Biel dictionary (the 8 × 8 recipe on native patches) is fitting to
+convergence, and the matched comparison of resolution, dictionary and architecture on identical held-out observations
+is queued behind it. An internal inspection page shows retrieval evidence per query. Human relevance is untested.
+Acquisition of the expanded Biel collection continues under the corpus's own scripts (Apple 2021 only).
 
-1. **Close the region lane** (this week): final captions → lineage-atom terms → final profiles → RESULTS §10 closed; Drive copy.
-2. **Spatial record** (this week → early October): pass 0 at W4, lever decision, then the finer windows once the fetch path is
-   built; stage 4 instrument suite designed; concordance with the image regions after that.
-3. **Element Atlas assembly** (after 1; CPU): the lineages as the primary frame, zones as comparison, STL as an external layer;
-   internal deliverable first.
-4. **SLFM design session** (user-convened; nothing trains before it), then the distilled student on both cards when the spatial
-   build frees them.
-5. **Website** unchanged until v2 concludes.
+**2026-09-30.** The place representation (content and spatial arrangement, Goal 10) had its first bounded experiment on
+the two city substrates, Biel/Bienne (37,824 photographs) and Zürich (205,693): a small set encoder over a photograph's
+cells reacts to rearranging a scene's own content (0.45 of the distance between scenes; the content-only control gives
+0.00, so the registered majority rule was not met), token order does not matter, and the controls behave. An
+independent review the same afternoon found that the evaluation measured the wrong things in four places (the
+"recurrence" score never consumed the model; the relational descriptor was undirected and content-free; checkpoints
+were chosen on the scored rows; the depth score rewarded a fixed camera layout), so the recurrence, retention, transfer
+and persistence readings are withdrawn or qualified (F42). A corrected evaluation generation is registered and built
+(`place_representation_experiment2_registration_20260930.md`) and runs on the same Biel inputs; in parallel the Biel
+15 km collection is being inventoried across every reachable source for the full-resolution (33 × 33) Biel pilot, which
+is the tool the programme now builds. Human relevance is untested.
 
-## Where the detail lives (five documents; nothing else is live)
+**2026-09-27.** The masked atom-token generation has a finished release: exact directions from the full atom space,
+measured caption terms per direction, regions read from the spatial fields at every scale down to city windows,
+local explanatory axes, and a linked atlas (`release_20260927/index.html`). Eleven independent landscape references
+and the LABES 2020 survey were tested against it as convergent evidence (`external_evidence/index.html`), and a
+concept atlas (`concept_atlas/index.html`) now holds every measured phrase per direction pole, region and atom by
+evidence type — captions, DINO.txt, residents' responses, typology legends, indicator names — with languages kept,
+translation equivalence measured rather than asserted, photographs as the check, and naming status as a column.
+What remains resumable is listed in the lane map and in FUTURE_WORK.
 
-| | |
+**2026-09-28.** The attention scene-graph campaign (landscape atoms × ViT-L parts × MoGe-3 geometry × DINO.txt terms)
+has its measured eligibility audit over every corpus row, a 1,000-photograph paired input pilot (original + exterior
+filter kept as the production treatment; covered input measured and not promoted), the MoGe-3 refine-1 certification
+and pin, and a readiness record with the resumable command sequence and the open launch gates
+(`v2/attention_campaign_readiness_20260927.md`). The eligibility cutoff is a recorded tradeoff between two candidates,
+not a selected threshold. The scene-graph measurement/schema repair has CPU and explicitly scoped GPU validation;
+the original production smoke is withdrawn (audit F40). The complete corrected schema still needs a revised
+storage/runtime projection, placement and the existing source/camera and launch gates before production.
+
+
+For the pre-mask generations, the corpus rebuild, geometry battery and clustering confirmation
+are complete in the accepted record. The direct masked atom-token generation is now running:
+its lossless code archive, exact self energies and full atom-space variance baseline are complete;
+its direct neighbor graph, clusters, geographic regions, sufficient axis spectrum and names are
+not yet accepted. The live lane map gives the current receipts and dependencies.
+The full-data result is a folded, geographically coherent continuum. Across clusterings, the large-scale
+organization agrees moderately to strongly while individual community boundaries align unevenly; a small
+tail of communities behaves more like distinct modes, and the strongest conjunctive passers are
+capture-confounded. The full-corpus graded profile now shows that exact cross-provider membership is strongest
+inside the DINO family and substantially weaker across representation families; positive within-versus-cross
+capture gaps show that provider, camera and field of view sharpen many boundaries. The provisional terminal gate returns zero at its strict operating point. That count is retained
+as a diagnostic, not read as evidence that recurring landscape structure is absent. Existing axes provide
+shared and family-specific descriptions. The complete 7B community map now keeps all 324 effective
+communities and places cross-family evidence beside them rather than using it to redraw or reject them.
+Most adaptive cells are mixtures, and V-JEPA2 recovery varies continuously with a substantial capture-source
+gap, which supports reading the communities as uneven modes within the continuum. The new variance-first DINO instrument is implemented
+under [its registered contract](dino_explanatory_axes_prereg.md); certification and execution state
+are tracked in the lane map. It measures the rank needed to explain DINO variation and rotates
+selected spans toward readable caption terms without sacrificing their reconstruction power.
+The initial axes can use existing captions while regional discovery and language backfills continue.
+
+The adopted region map uses the corrected capture key on the 1-km comparison layer. The corrected
+adaptive rebuild finished in a separate output generation; its 32/34/41 F3/FD/RAW lineages
+require map comparison and consumer migration before adoption. Independent native ViT-L discovery
+is complete (31 persistent lineages; peer agreement assessed after admission); the native 7B arm
+is now paused at a resumable boundary for STL-guided work. These are comparison maps, not yet adopted release regions. Current profiles also
+lag the adopted map. [RESULTS §5d](RESULTS.md#5d-independent-vit-l-native-region-discovery-2026-09-23) and [§10](RESULTS.md#10-content-regions-and-their-dependent-products)
+records these generations explicitly.
+
+The DINO scene dictionaries and primary region dictionary have cooled, and their downstream work has
+advanced. Cross-family atom matching is incomplete: AIM needs a refit and the V-JEPA2 result is provisional.
+The scene caption backfill was paused again on 09-24 at 03:50 for the ViT-L reconstruction and analysis priority; its checkpoints remain resumable. Element naming remains open; withdrawn
+ranking-reproducibility claims are not naming evidence.
+
+The Element Atlas code implements an older grid and membership contract. It needs adaptation and
+re-certification, not just assembly. The attention measurements are CPU-certified, and the active
+all-corpus landscape-centered scene-graph population is registered; its identity/graph assembler,
+real-GPU parity, MoGe-3 refine-1 pin, storage placement and launch approval remain open.
+
+## Next milestone
+
+The matched full-resolution comparison on identical Biel observations: the 8 × 8 reference (arm A), the 11 × 11 pooled
+cells with the existing dictionary (B), the same cells with the new Biel dictionary (C) and the native tokens with the
+same encoder (D), so that each contrast changes one thing. Alongside it, the recurrence tests on the native path (held-out
+blocks, verified independent captures, similar content arranged differently and similar arrangements through different
+content), a first reading of local particularity as pattern distributions per context with explicit support, and the
+inspection tool linking patterns to photographs, patches, atoms and relationships. Human correspondence and retrieval
+usefulness are prepared as separate pilots and stay `not_run` until real judgments exist. The evidence and measured costs
+decide whether extraction and training extend to the whole expanded collection. Live state: [CAMPAIGN_STATUS](CAMPAIGN_STATUS.md);
+rulings: [DECISIONS](DECISIONS.md); accepted numbers: [RESULTS](RESULTS.md); plan page: [goal13_plan_20260930.md](goal13_plan_20260930.md).
+
+The masked atom-token generation, the explanatory spectrum over sparse atom tokens, the attention campaign and the
+Element Atlas remain separate lanes with their own registrations; their state is in the lane map.
+
+## The five live programme documents
+
+| Document | Purpose |
 |---|---|
-| [`CAMPAIGN_STATUS.md`](CAMPAIGN_STATUS.md) | the lane map (state · unit · next · paths) and the last 7 days of dated log |
-| [`RESULTS.md`](RESULTS.md) | every accepted number with its source file; voided results listed |
-| [`DECISIONS.md`](DECISIONS.md) | every dated user ruling, by theme; reversed rulings kept with both dates |
-| [`FUTURE_WORK.md`](FUTURE_WORK.md) | what has been talked about but not developed |
-| this page | the high-level picture |
+| [CAMPAIGN_STATUS.md](CAMPAIGN_STATUS.md) | Lane state, release dependencies and dated execution log |
+| [RESULTS.md](RESULTS.md) | Accepted measurements, input generations, qualifications and voids |
+| [DECISIONS.md](DECISIONS.md) | User rulings; superseded rulings retain both dates |
+| [FUTURE_WORK.md](FUTURE_WORK.md) | Deferred ideas and work outside the current release |
+| This page | Question, scope and high-level direction |
 
-Registered instruments (pre-registrations and design documents that running code cites) sit beside these in
-`v2/`; superseded plans and logs are in `v2/archive/`; the frozen v1 record is in `../v1/`;
-`../results_1_audit.md` is the forensic trail. Below: why v2 exists and what it did to the corpus (unchanged).
+Registered instruments live beside these documents. Superseded records are in `archive/`; the rebuild
+rationale is preserved in [the reconciliation archive](archive/RECORD_RECONCILIATION_2026-09-22.md).
+The frozen v1 record is in [../v1/](../v1/); defect forensics remain in [../results_1_audit.md](../results_1_audit.md).
 
----
 
-## 1. Why v2 exists (the motivation)
-
-The project (see repo `CLAUDE.md`) derives a data-driven visual typology of Switzerland from 7,215,142
-street-level images: DINOv3/V-JEPA embeddings → clustering → landscape "signatures."
-
-**The problem we found:** ~**77% of those 7.2M images are geometrically distorted** by the scrape-time
-crop logic, and the distortion is **source-specific**:
-- **Google (45%)** panoramas were reprojected with an over-wide `fov=90°` square on a down-sampled
-  equirect → ground-heavy views become a radial "vortex" smear.
-- **Apple (27%)** stored *raw Look-Around faces* — barrel/tunnel curvature, never made rectilinear.
-- **Bing (1.6%)** used a wrong cube layout → catastrophic seam-split garbage.
-- Only **mapillary_sequence (21%)** is free of *panorama-crop* damage — they are native camera
-  frames, so no crop logic was ever applied. **They are not, however, "clean": 4.99% is
-  `camera_type=fisheye`** (~76k frames — 67% the size of the whole bing source v2 drops as
-  unfixable), +2.23% unverified `null`, measured from provider metadata on 20k random rows at 100%
-  resolution (`qc/seq_and_expansion_geometry.md` §1). Per the user decision of 2026-07-15 these
-  frames **must be corrected or filtered — never ingested silently as "clean native"** (amendment
-  #6; gate contract in `WSC_SCRAPE_SPEC.md`).
-
-**Why this is serious, not cosmetic:** the distortion is baked into `embeddings_normed.mmap`, so the
-clustering, the 32 axes, the archetypes, and the VLM names are partly measuring *crop artifacts, not
-landscape*. The clearest proof: the axis-01 "rural wilderness" pole a user flagged is **398/400 Google
-vortex crops on one end and 400/400 raw Apple faces on the other** — a whole axis of the "finding" is
-a crop-logic artifact. **You cannot fix this by filtering; the pixels must be re-cropped and every
-affected embedding re-extracted.**
-
-**Why it grew into a full rebuild (the opportunity):** re-cropping forces a fresh corpus on a new row
-space anyway (the old alignment breaks — see below). Rather than three separate rebuilds, v2 does all
-of it *once*: **correct the crops + fix the manifest + grow the dataset + complete deferred v1 work.**
-
----
-
-## 2. What v2 does (the tasks) — and why each
-
-| # | Task | Why |
-|---|---|---|
-| **A** | **Correct the crops** — Apple reprojected in place; Google/mapillary_pano re-downloaded & reprojected at a correct FOV; Bing dropped | Remove the geometric distortion at the source, so embeddings measure landscape, not crop artifacts |
-| **B** | **Fix the manifest to industry standards** — a stable `image_uid` join key; provenance + license; real dedup; a datasheet; reproducible splits | The current corpus joins tables *by row position* (geodata/LABES have no key) — this already caused a silent misalignment that understated a result 13× (the "F8" bug). `image_uid` makes that class of error **impossible**. And a first-class dataset needs provenance/license/versioning. |
-| **C** | **Expand — take ALL new Mapillary, thinned, minus 360° panos (≈ 6.84M)** | Scale-up: "as many as we can get." The census found 7.18M new CH Mapillary at ~10 m thinning; ~336k `is_pano` frames are excluded (D7 — panos may only enter via the mapillary_pano reprojection lane; exact recount owed by the WS-C scrape spec). Off-road + urban density are prioritization orderings, not caps (D11). Clean native flat frames, CC-BY-SA. **→ v2 ≈ 13.8M pre-attrition.** |
-| **E** | **Re-extract all embeddings (3 backbones)** | Every re-cropped image needs a fresh embedding; the corrupted ones must not survive. **Everything re-extracts — the clean mapillary_sequence rows too (reuse dropped, D6)** — one extraction generation, no source-aligned split. Three backbones spanning **three distinct SSL paradigms** — **DINOv3-7B** (self-distillation), **AIM-7B** (autoregressive pure-pixel, at its native 224px), **V-JEPA2** (masked-latent, at its native 384px) — so the finding is representation-general *across objectives*, not just across model sizes (D17: AIM-7B **replaces** DINOv3 ViT-H/16+). Framing is identical everywhere (the same corrected 518 crop); only each model's input resize differs. |
-| **F** | **Rebuild the entire downstream + re-derive interpretation** | Clustering, axes, archetypes, VLM names, the bidirectional model, the webapp all sit on the embeddings — they must rebuild on the corrected corpus. Interpretation is re-derived *from scratch* (never ported forward), and this is the moment to also run the deferred v1 probes (see `DEFERRED_BACKLOG.md`). |
-
----
-
----
-
-## Changelog (consolidation)
-
-- **2026-09-02** — Records consolidated under the user's rule (keep accepted results; itemize finished /
-  queued / developed / designed; talked-about-only → future work). Root v1 docs frozen into `v1/`; 25
-  superseded v2 docs + the 07-14→08-25 log archived; `DECISIONS.md`, `RESULTS.md`, `FUTURE_WORK.md` created;
-  `CLAUDE.md` reduced to repo guidance. Earlier changelog entries (07-14 → 07-17) are in
-  `archive/CAMPAIGN_LOG_2026-07-14_to_2026-08-25.md` and `DECISIONS.md`.
+**2026-09-27 release (one linked atlas):** `graph_pipeline/outputs_v2_vitl_sparse_atom_gram_20260925/release_20260927/index.html` — global directions with measured caption terms, regions from national to city scales with sensitivities by family, local axes with held-out accounting, and the weaknesses table; registration `v2/release_20260927_registration.md`, lane map in `v2/CAMPAIGN_STATUS.md`, numbers in `v2/RESULTS.md`.

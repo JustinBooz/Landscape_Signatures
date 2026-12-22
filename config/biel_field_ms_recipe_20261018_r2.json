@@ -1,0 +1,441 @@
+{
+ "recipe": "biel_field_ms_20261018_r2",
+ "registered_in": "v2/biel_field_multiscale_recipe_20261018_r2.md",
+ "status": "engineering recipe (repair generation r2 after review 2026-10-18 r2, findings F1-F6); numeric settings are engineering defaults confirmed by bounded checks, not scientific boundaries",
+ "inputs": {
+  "cache": "prod_geo_detached",
+  "measurement_space": "fixed teacher targets of the campaign-2 cache: y_bands (2 x 2 band means of unit DINO.txt-aligned cell vectors, 4 x 1024) and y_img (1024); presence bitset over 32,767 atoms; identical across the production caches (audit); relation profiles (42-d) from the cached relation labels (depth order / occlusion / touch per part pair) and part geometry (relations.py)"
+ },
+ "protocol": {
+  "seed": 20261016,
+  "stop_share": 0.1,
+  "all": [
+   "capture_fold:0",
+   "capture_fold:1",
+   "capture_fold:2",
+   "capture_fold:3",
+   "capture_fold:4",
+   "campaign_fold:0",
+   "campaign_fold:1",
+   "campaign_fold:2",
+   "campaign_fold:3",
+   "campaign_fold:4",
+   "region_fold:3",
+   "descriptive"
+  ],
+  "roles": {
+   "capture_fold:k": "persistence across complete held-out capture groups inside seen territory (primary held-out test)",
+   "region_fold:3": "whole-district stress test (separate; never the sole gate)",
+   "descriptive": "all frozen training rows describe the observed field (in-sample)",
+   "campaign_fold:k": "campaign-disjoint transfer: whole provider x capture-day campaigns (Google: provider x month) held out, fit / stop / scored disjoint at that unit (review F1); a proxy, not proven independence"
+  }
+ },
+ "ladder": {
+  "metric_radii_m": [
+   12.5,
+   25.0,
+   50.0,
+   100.0,
+   200.0,
+   400.0,
+   800.0,
+   1600.0,
+   3200.0,
+   6400.0
+  ],
+  "support_k": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64,
+   128,
+   256,
+   512,
+   1024
+  ],
+  "support_queries": 8000,
+  "max_nodes": 1500,
+  "cap": 32,
+  "seed": 20261018
+ },
+ "atoms": {
+  "M": 4096,
+  "seed": 20261018,
+  "space": "bands",
+  "z_geometry_caches": [
+   "prod_geo_detached",
+   "prod_frozen_v3_heads"
+  ]
+ },
+ "field": {
+  "cell_sizes_m": [
+   3750.0,
+   1875.0,
+   937.5,
+   468.75,
+   234.375,
+   117.1875,
+   58.59375,
+   29.296875
+  ],
+  "features_per_level": 4,
+  "hidden": 256,
+  "fourier_scales_m": [
+   15000.0,
+   5000.0,
+   2000.0,
+   1000.0,
+   500.0,
+   250.0
+  ],
+  "lam": 1.0,
+  "nbr_radii_m": [
+   25.0,
+   50.0,
+   100.0,
+   200.0,
+   400.0,
+   800.0,
+   1600.0,
+   3200.0
+  ],
+  "nodes_per_rung": 16,
+  "members_per_node": 16,
+  "epochs": 60,
+  "batch": 1024,
+  "lr_grid": 0.01,
+  "lr_mlp": 0.001,
+  "weight_decay": 0.0001,
+  "patience": 8,
+  "min_delta": 0.0001,
+  "seed": 20261018,
+  "checkpoint_seconds": 300,
+  "mask_own_capture": true
+ },
+ "evaluation": {
+  "reference_radii_m": [
+   12.5,
+   25.0,
+   50.0,
+   100.0,
+   200.0,
+   400.0,
+   800.0,
+   1600.0,
+   3200.0,
+   6400.0
+  ],
+  "reference_k": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64,
+   128,
+   256,
+   512,
+   1024
+  ],
+  "restricted_k": [
+   4,
+   16,
+   64
+  ],
+  "reference_cap": 32,
+  "rank_samples": 32,
+  "bootstrap": 400,
+  "seed": 20261018,
+  "marginal_captures": 512,
+  "pairs": 256,
+  "pair_min_count": 20,
+  "existing_head_caches": [
+   "prod_geo_detached",
+   "prod_frozen_v3_heads"
+  ],
+  "existing_heads": [
+   "decoded_k8",
+   "unconditional_k8_decoded",
+   "incumbent_k8_ambient",
+   "single_decoded"
+  ],
+  "area_radii_m": [
+   50.0,
+   100.0,
+   200.0,
+   400.0,
+   800.0,
+   1600.0
+  ],
+  "area_cap": 32,
+  "area_max_nodes": 2000,
+  "area_max_pairs": 4000,
+  "area_member_draws": 12,
+  "matched_radii_m": [
+   50.0,
+   100.0,
+   200.0
+  ],
+  "matched_distance_edges_m": [
+   12.5,
+   25.0,
+   50.0,
+   100.0,
+   200.0,
+   400.0
+  ],
+  "matched_comparisons": [
+   [
+    "field_neighbour",
+    "field_blind"
+   ],
+   [
+    "field_neighbour",
+    "ref_k16"
+   ],
+   [
+    "field_neighbour",
+    "ref_k32"
+   ],
+   [
+    "ref_k16",
+    "field_blind"
+   ],
+   [
+    "field_neighbour",
+    "field_neighbour_reassigned"
+   ],
+   [
+    "field_neighbour_nbr",
+    "field_neighbour"
+   ],
+   [
+    "field_multires",
+    "field_blind"
+   ]
+  ],
+  "interval_certification": "v2_data/biel_field_multiscale_20261018_r2/certify/f3_interval_certification.json"
+ },
+ "examples": {
+  "seed": 20261018
+ },
+ "neighbour": {
+  "K": 32,
+  "batch_captures": 64,
+  "key_dim": 16,
+  "hidden": 64,
+  "scale_m": 100.0,
+  "note": "K nearest fit captures (all their views); the field starts as the k = K capture-weighted empirical law",
+  "lam_nbr": 1.0,
+  "nodes_per_rung": 4,
+  "members_per_node": 8,
+  "nbr_radii_m": [
+   50.0,
+   100.0,
+   200.0,
+   400.0,
+   800.0
+  ],
+  "note_nbr": "neighbour_nbr (ablation, review F5): pointwise capture ES + lam_nbr x the masked node energy distance (member captures removed from every member neighbourhood)"
+ },
+ "variants": {
+  "primary": [
+   "neighbour"
+  ],
+  "comparators": [
+   "multires",
+   "blind",
+   "fourier"
+  ],
+  "controls": [
+   "neighbour_reassigned"
+  ],
+  "ablations": [
+   "neighbour_nbr"
+  ],
+  "diagnostics": [
+   "multires_obs",
+   "multires_reassigned",
+   "multires_zgeom_detached",
+   "multires_zgeom_control"
+  ],
+  "note": "the neighbour field is primary (no quantisation floor); the atom field is the global vocabulary and a comparator; blind and within-provider reassignment are the location controls"
+ },
+ "plan": {
+  "note": "required stages must all complete and verify before a lane is DONE; optional stages (ablation / diagnostics) are attempted and reported, never silently counted; compare + receipt run once both lanes verify; lanes balanced on the measured r2 costs (region_fold:3 on lane B); atoms and fits take the lane card, evaluation-type stages run on CPU (measured: as fast as on a card)",
+  "lanes": {
+   "A": {
+    "card": "4090",
+    "setup": [
+     "inputs",
+     "ladder"
+    ],
+    "protocols": [
+     {
+      "protocol": "capture_fold:0",
+      "required_fits": [
+       "neighbour",
+       "multires",
+       "blind",
+       "fourier",
+       "neighbour_reassigned"
+      ],
+      "optional_fits": [
+       "neighbour_nbr",
+       "multires_obs",
+       "multires_reassigned",
+       "multires_zgeom_detached",
+       "multires_zgeom_control"
+      ]
+     },
+     {
+      "protocol": "campaign_fold:0",
+      "required_fits": [
+       "neighbour",
+       "multires",
+       "blind",
+       "neighbour_reassigned"
+      ],
+      "optional_fits": [
+       "neighbour_nbr"
+      ]
+     },
+     {
+      "protocol": "campaign_fold:1",
+      "required_fits": [
+       "neighbour",
+       "multires",
+       "blind"
+      ],
+      "optional_fits": []
+     },
+     {
+      "protocol": "campaign_fold:2",
+      "required_fits": [
+       "neighbour",
+       "multires",
+       "blind"
+      ],
+      "optional_fits": []
+     }
+    ],
+    "post": []
+   },
+   "B": {
+    "card": "5090",
+    "setup": [],
+    "protocols": [
+     {
+      "protocol": "capture_fold:1",
+      "required_fits": [
+       "neighbour",
+       "multires",
+       "blind",
+       "fourier"
+      ],
+      "optional_fits": []
+     },
+     {
+      "protocol": "capture_fold:2",
+      "required_fits": [
+       "neighbour",
+       "multires",
+       "blind",
+       "fourier"
+      ],
+      "optional_fits": []
+     },
+     {
+      "protocol": "capture_fold:3",
+      "required_fits": [
+       "neighbour",
+       "multires",
+       "blind",
+       "fourier"
+      ],
+      "optional_fits": []
+     },
+     {
+      "protocol": "capture_fold:4",
+      "required_fits": [
+       "neighbour",
+       "multires",
+       "blind",
+       "fourier"
+      ],
+      "optional_fits": []
+     },
+     {
+      "protocol": "region_fold:3",
+      "required_fits": [
+       "neighbour",
+       "multires",
+       "blind",
+       "fourier",
+       "neighbour_reassigned"
+      ],
+      "optional_fits": [
+       "neighbour_nbr",
+       "multires_obs",
+       "multires_reassigned",
+       "multires_zgeom_detached",
+       "multires_zgeom_control"
+      ]
+     },
+     {
+      "protocol": "campaign_fold:3",
+      "required_fits": [
+       "neighbour",
+       "multires",
+       "blind"
+      ],
+      "optional_fits": []
+     },
+     {
+      "protocol": "campaign_fold:4",
+      "required_fits": [
+       "neighbour",
+       "multires",
+       "blind"
+      ],
+      "optional_fits": []
+     },
+     {
+      "protocol": "descriptive",
+      "required_fits": [
+       "neighbour",
+       "multires",
+       "blind",
+       "fourier"
+      ],
+      "optional_fits": []
+     }
+    ],
+    "post": [
+     [
+      "export",
+      "descriptive",
+      "multires",
+      "descriptive__multires"
+     ],
+     [
+      "examples",
+      "descriptive__multires"
+     ]
+    ]
+   }
+  },
+  "final": {
+   "compare": [
+    [
+     "capture_fold",
+     "campaign_fold"
+    ]
+   ]
+  }
+ }
+}

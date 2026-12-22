@@ -1,0 +1,74 @@
+--- a/graph_pipeline/s40d_segment_vs_square.py	2026-09-21 18:46:38.003736932 +0200
++++ b/graph_pipeline/s40d_segment_vs_square.py	2026-09-21 18:46:38.015793122 +0200
+@@ -1,8 +1,10 @@
+ #!/usr/bin/env python
+-"""s40d_segment_vs_square — the registered comparison of element names on masked (segment) crops vs square crops
++"""s40d_segment_vs_square — the registered comparison of crop terms on masked (segment) crops vs square crops
+ (`v2/native_decomposition_seeds_prereg.md` §4 stage 7, §7). Reads the two stores' s37c / s37d outputs UNCHANGED and
+-reports per atom: validated / strict / reproduced names on each crop set, name precision of the leading source-2 name
+-on each, and the two-witness outcome on whichever set yields it. Nothing is recomputed.
++reports per atom: distinctive / distinctive-vs-other-atoms / reproduced terms on each crop set, the precision of the
++channel-B ranked terms on each, and agreement with the channel-B ranking on whichever set yields it. Nothing is
++recomputed. Requires s37c marker schema 3 (the 2026-09-21 s37c fix: sequence units, channel-B ranking, discard
++approval) and NAME_PRECISION_DONE.marker in both stores. The union agreement is descriptive only (s37c).
+ Usage: python s40d_segment_vs_square.py
+ """
+ import os, sys, json, time
+@@ -13,30 +15,44 @@
+ OUT = os.path.join(REPO, "graph_pipeline", "outputs_v2_vitl", "native_seeds")
+ 
+ 
++S37C_SCHEMA = 3
++COLS = ["n_crops", "underpowered", "union_n_distinctive", "union_n_distinctive_vs_other_atoms",
++        "union_n_reproduced_across_capture_halves", "union_agrees_with_channel_b_ranking", "union_agrees_with_channel_b_ranking_terms",
++        "agrees_in_both_families"]
++
++
+ def load(d, tag):
++    mk = json.load(open(os.path.join(d, "REGION_CROP_TERMS_DONE.marker")))
++    if mk.get("schema") != S37C_SCHEMA:
++        raise SystemExit(f"[s40d] REFUSE: {d} s37c marker schema {mk.get('schema')} != {S37C_SCHEMA}")
+     t = pd.read_parquet(os.path.join(d, "atom_terms_region_crops.parquet")); p = pd.read_parquet(os.path.join(d, "name_precision.parquet"))
+-    p = p[(p.family == "union") & (p.source == "source2")].groupby("atom").agg(prec_best=("precision", "max"), n_precise=("precise", "sum"))
+-    t = t.set_index("atom")[["n_crops", "underpowered", "union_n_validated", "union_n_validated_strict", "union_reproduced", "two_witness", "two_witness_terms"]].rename(columns=lambda c: f"{c}_{tag}")
++    p = p[(p.family == "union") & (p.source == "channel_b_ranking")]
++    if p.empty:
++        raise SystemExit(f"[s40d] REFUSE: {d} name_precision has no union channel_b_ranking rows")
++    p = p.groupby("atom").agg(prec_best=("precision", "max"), n_precise=("precise", "sum"))
++    t = t.set_index("atom")[COLS].rename(columns=lambda c: f"{c}_{tag}")
+     return t.join(p.rename(columns=lambda c: f"{c}_{tag}"))
+ 
+ 
+ def main():
+     for d in (SQ, SG):
+-        if not os.path.exists(os.path.join(d, "REGION_CROP_TERMS_DONE.marker")) or not os.path.exists(os.path.join(d, "name_precision.parquet")):
+-            raise SystemExit(f"[s40d] REFUSE: {d} lacks the terms marker or the precision table")
++        if not all(os.path.exists(os.path.join(d, f)) for f in ("REGION_CROP_TERMS_DONE.marker", "NAME_PRECISION_DONE.marker", "name_precision.parquet")):
++            raise SystemExit(f"[s40d] REFUSE: {d} lacks the terms marker, the precision marker or the precision table")
+     a = load(SQ, "square"); b = load(SG, "segment"); df = a.join(b, how="outer"); os.makedirs(OUT, exist_ok=True)
+-    df["two_witness_any"] = df.two_witness_square.fillna(False) | df.two_witness_segment.fillna(False)
++    df["agrees_any"] = (df.union_agrees_with_channel_b_ranking_square.fillna(False) | df.union_agrees_with_channel_b_ranking_segment.fillna(False))
+     df.reset_index().to_parquet(os.path.join(OUT, "segment_vs_square.parquet"), index=False)
+     pw = df[~df.underpowered_square.fillna(True) & ~df.underpowered_segment.fillna(True)]
+-    lines = [f"# Element names: segment crops vs square crops ({time.strftime('%F %H:%M')}; {len(pw):,} atoms powered on both)", "",
++    lines = [f"# Crop terms: segment crops vs square crops ({time.strftime('%F %H:%M')}; {len(pw):,} atoms powered on both)", "",
++             "Exploratory and descriptive (s37c: terms describing each atom's crop set, read against the random-dictionary band; "
++             "the union family is descriptive only).", "",
+              "| measure | square | segment |", "|---|---|---|",
+-             f"| atoms with ≥ 1 validated name | {int((pw.union_n_validated_square > 0).sum()):,} | {int((pw.union_n_validated_segment > 0).sum()):,} |",
+-             f"| atoms with ≥ 1 STRICT name (vs random and other-atom crops) | {int((pw.union_n_validated_strict_square > 0).sum()):,} | {int((pw.union_n_validated_strict_segment > 0).sum()):,} |",
+-             f"| atoms with a split-half-reproduced name | {int(pw.union_reproduced_square.map(lambda r: any(r) if len(r) else False).sum()):,} | {int(pw.union_reproduced_segment.map(lambda r: any(r) if len(r) else False).sum()):,} |",
+-             f"| median best precision of a source-2 name | {pw.prec_best_square.median():.2f} | {pw.prec_best_segment.median():.2f} |",
+-             f"| atoms with a precise source-2 name | {int((pw.n_precise_square > 0).sum()):,} | {int((pw.n_precise_segment > 0).sum()):,} |",
+-             f"| two-witness names | {int(pw.two_witness_square.sum()):,} | {int(pw.two_witness_segment.sum()):,} |",
+-             f"| two-witness on either set | {int(pw.two_witness_any.sum()):,} | |", ""]
++             f"| atoms with ≥ 1 distinctive term | {int((pw.union_n_distinctive_square > 0).sum()):,} | {int((pw.union_n_distinctive_segment > 0).sum()):,} |",
++             f"| atoms with ≥ 1 term distinctive vs random AND other-atom crops | {int((pw.union_n_distinctive_vs_other_atoms_square > 0).sum()):,} | {int((pw.union_n_distinctive_vs_other_atoms_segment > 0).sum()):,} |",
++             f"| atoms with a term reproduced across capture halves | {int((pw.union_n_reproduced_across_capture_halves_square > 0).sum()):,} | {int((pw.union_n_reproduced_across_capture_halves_segment > 0).sum()):,} |",
++             f"| median best precision of a channel-B ranked term | {pw.prec_best_square.median():.2f} | {pw.prec_best_segment.median():.2f} |",
++             f"| atoms with a precise channel-B ranked term | {int((pw.n_precise_square > 0).sum()):,} | {int((pw.n_precise_segment > 0).sum()):,} |",
++             f"| atoms agreeing with the channel-B ranking (union) | {int(pw.union_agrees_with_channel_b_ranking_square.sum()):,} | {int(pw.union_agrees_with_channel_b_ranking_segment.sum()):,} |",
++             f"| agreeing on either set | {int(pw.agrees_any.sum()):,} | |", ""]
+     open(os.path.join(OUT, "segment_vs_square.md"), "w").write("\n".join(lines) + "\n"); print("\n".join(lines))
+     return 0
+ 

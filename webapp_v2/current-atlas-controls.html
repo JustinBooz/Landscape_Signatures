@@ -1,0 +1,75 @@
+<div id="current-map-controls">
+  <div class="atlas-layer" data-layer="current-profile">
+    <label class="layer-switch"><input id="layer-current-profile" type="checkbox" checked> Visual character</label>
+    <p class="layer-intro">See how photographed places resemble one another. Colour changes reveal differences in their visual profiles.</p>
+    <div class="layer-controls">
+      <label class="opacity-label" for="opacity-current-profile">Opacity</label><input id="opacity-current-profile" type="range" min="0" max="100" value="75">
+      <details><summary>How to read the colours</summary><p class="fine">The colour field starts from photographs at their actual locations. Nearby colours blend only for display; gaps remain where photographs are absent. City views refit the colours to variation in that view. A hue is not a named landscape type, and three colour dimensions cannot preserve every difference in the full visual profile.</p></details>
+    </div>
+  </div>
+
+  <div class="atlas-layer" data-layer="current-regions">
+    <label class="layer-switch"><input id="layer-current-regions" type="checkbox"> Geographic regions</label>
+    <p class="layer-intro">Group nearby places by their visual character, from broad patterns to finer divisions.</p>
+    <div class="layer-controls">
+      <div id="current-region-scope" class="setting-context" role="status">Loading available regionalizations…</div>
+      <div id="current-region-rule-control"><label for="current-region-rule">Neighbourhood rule</label><select id="current-region-rule"><option value="gaussian">Fixed distance</option><option value="adaptive">Capture count</option></select></div>
+      <label for="current-region-scale"><span id="current-region-scale-label">Scale of geographic pattern</span><output id="current-region-scale-value"></output></label>
+      <input id="current-region-scale" type="range" min="0" max="0" step="1" value="0" disabled>
+      <p id="current-region-scale-help" class="fine"></p>
+      <label for="current-cut">Number of regions <output id="current-cut-value">20</output></label>
+      <input id="current-cut" type="range" min="2" max="200" step="1" value="20">
+      <div class="slider-poles"><span>Broader divisions</span><span>Finer divisions</span></div>
+      <p class="fine">City views open at the finest saved 500-region cut. Move the slider toward broader divisions; there is no single “correct” number.</p>
+      <label class="opacity-label" for="opacity-current-regions">Opacity</label><input id="opacity-current-regions" type="range" min="0" max="100" value="95">
+      <details><summary>Colours, locations and limits</summary><p class="fine">Colours emphasise differences between regions’ average visual profiles. Related hues indicate related appearances in the displayed dimensions; they do not name landscape types. The same contrast rule is used across region counts and neighbourhood scales.</p><label class="national-colour-choice"><input type="checkbox" id="current-region-national-colour"> Use the national colour scale</label><p class="fine">City views use a fixed local colour reference. Use the national scale to compare hues across places. Contrast is enhanced for readability; colour differences are not a numerical distance scale.</p><p id="current-region-method" class="fine">City views interpolate the saved regional memberships for display. The analysis uses all 2,112 model coordinates; the colour display uses three.</p></details>
+      <details><summary>What has been checked?</summary><p id="current-region-diagnostics" class="fine"></p><p class="fine">Changing the national analysis grid from 500 m to 1 km materially changes region membership. A finer display does not establish more accurate landscape boundaries.</p><p class="fine"><a id="current-region-evidence" href="/atlas/region-evidence/" target="_blank" rel="noopener">See the measured sensitivity results ↗</a></p></details>
+    </div>
+  </div>
+
+  <div class="atlas-layer" data-layer="current-axis">
+    <label class="layer-switch"><input id="layer-current-axis" type="checkbox"> Visual directions</label>
+    <p class="layer-intro">Explore the contrasts explaining the most visual variation in this part of Switzerland.</p>
+    <div class="layer-controls">
+      <label for="current-axis">Leading directions in this view</label><select id="current-axis"><option value="1">Loading directions…</option></select>
+      <div id="current-axis-ranking" class="fine" role="status">Measuring directions in this view…</div>
+      <details><summary>Open any of the 2,112 directions</summary><label for="current-axis-number">Direction number</label><input id="current-axis-number" type="number" min="1" max="2112" step="1" value="1" required><button id="current-axis-open" type="button">Show direction</button><p class="fine">The list above highlights leading contrasts. Every released direction remains available by its original number.</p></details>
+      <div class="segmented" role="group" aria-label="Direction map evidence">
+        <button type="button" data-axis-mode="observed" aria-pressed="true">From photographs</button>
+        <button type="button" data-axis-mode="predicted" aria-pressed="false">Geographic prediction</button>
+      </div>
+      <input id="current-axis-mode" type="hidden" value="observed">
+      <p id="current-axis-mode-help" class="fine"></p>
+      <div id="current-axis-legend" class="current-direction-gradient" role="img" aria-label="Low scores in blue, zero, high scores in red"></div>
+      <div class="slider-poles"><span>Low scores</span><span>High scores</span></div>
+      <label class="opacity-label" for="opacity-current-axis">Opacity</label><input id="opacity-current-axis" type="range" min="0" max="100" value="75">
+      <div id="current-axis-examples" class="axis-current-examples"></div>
+      <details><summary>How directions and examples are selected</summary><p class="fine">Close views rank the frozen model directions by variation of their measured scores in the visible area. Wider views retain the national ranking, identified above the list. Moving or zooming within a close view updates its ranking; it does not fit a new model. Ranking still compares averages within photographed 500 m areas.</p><p class="fine">The map uses finer 50 m averages of the actual direction scores, giving each recorded capture equal weight. Close views draw these averages at photograph locations; broad views combine locations only when 50 m is smaller than a screen pixel. Empty areas remain empty. The dots share their area’s average, rather than an individual photograph’s score; finer drawing does not establish 50 m prediction accuracy. Neither pole is better.</p><p class="fine">Panoramas are selected by measured scores from the available stitched captures. Words are observed caption associations, not validated names for a direction. Full profiles explain their selection and show the evidence.</p><p id="current-axis-range" class="fine"></p><p class="fine">Photographs retain their actual exterior masks. Geographic predictions use a common complete-image reference. Their difference is not a calibrated prediction error.</p></details>
+    </div>
+  </div>
+
+  <div class="atlas-layer" data-layer="current-resemblance">
+    <label class="layer-switch"><input id="layer-current-resemblance" type="checkbox"> Uniqueness &amp; homogeneity</label>
+    <p class="layer-intro">Are photographic look-alikes concentrated in one area, or repeated in distant places?</p>
+    <div class="layer-controls">
+      <div class="segmented" role="group" aria-label="Visual analogue measure"><button type="button" data-separation-mode="homogeneity" aria-pressed="true">Homogeneity</button><button type="button" data-separation-mode="uniqueness" aria-pressed="false">Uniqueness</button></div>
+      <input id="current-separation-mode" type="hidden" value="homogeneity">
+      <label for="current-separation-radius">Distance between look-alikes <output id="current-separation-radius-value">20 km</output></label>
+      <input id="current-separation-radius" type="range" min="0" max="4" step="1" value="2" aria-describedby="current-separation-help">
+      <div class="slider-poles"><span>1 km</span><span>100 km</span></div>
+      <p id="current-separation-help" class="fine">Compare dispersion beyond 1, 5, 20, 50 or 100 km. These are comparison scales, not landscape boundaries.</p>
+      <div id="current-separation-legend" class="homogeneity-gradient" role="img" aria-label="Low index in purple, increasing through orange to pale cream"></div>
+      <div class="slider-poles"><span id="current-separation-colour-low">Loading</span><span id="current-separation-colour-high">range</span></div>
+      <p class="fine">Colour endpoints are the national 2nd and 98th percentile values at this distance. The outer tails share the end colours. The same scale applies everywhere and at every zoom; raw scores stay unchanged.</p>
+      <p id="current-resemblance-description" class="fine"></p>
+      <label class="opacity-label" for="opacity-current-resemblance">Opacity</label><input id="opacity-current-resemblance" type="range" min="0" max="100" value="80">
+      <details><summary>How it is calculated</summary>
+        <ol class="method-steps"><li>Use all 2,112 coordinates of each capture's existing visual profile.</li><li>Find its 32 closest reference photographs with the same number of supported views.</li><li>Balance acquisition-group weights, then measure the share of analogue pairs farther apart than the selected distance.</li></ol>
+        <p class="fine">Homogeneity rises when the closest look-alikes are geographically dispersed. Uniqueness is its complement. Neither is a probability of sameness. No extra geographic model is trained.</p>
+        <p class="fine">Click for match strength, retained image support, group counts and sensitivity to using 16 or 64 analogues. Read these alongside the index: geographically scattered poor matches are weak evidence.</p>
+        <p class="fine">Points keep their recorded positions. Area popups average individual scores. Lower retained image support makes points more transparent; the score itself is unchanged. Missing scores remain blank. Photographic sources, seasons and coverage still matter; historical homogenization and human-perceived equivalence are not established.</p>
+        <p class="fine"><a href="/atlas/visual_analogue_dispersion/DISPERSION.json" target="_blank">Calculation record ↗</a> · <a href="/atlas/visual_analogue_dispersion/evidence/" target="_blank">How it is calculated ↗</a> · <a href="/atlas/visual_analogue_dispersion/examples/" target="_blank">Inspect photographed examples ↗</a></p>
+      </details>
+    </div>
+  </div>
+</div>

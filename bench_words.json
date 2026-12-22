@@ -1,0 +1,16 @@
+{
+ "family_forms": [
+  "measured.bare",
+  "measured.templated",
+  "open.bare"
+ ],
+ "terms_total": 141485,
+ "null_dict_total": 30000,
+ "load_text_matrices_and_null_dicts_s": 2.6,
+ "reference_key_stats_s (448 ref nodes, 1000 null nodes)": 1.0,
+ "score_s_per_1000_nodes_cpu_6_threads": 0.753,
+ "corpus_nodes (24 per frame + 32 per fit-sample frame)": 404237536,
+ "corpus_days_cpu_6_threads": 3.5,
+ "flop_per_node": 351201280,
+ "corpus_pflop": 142.0
+}

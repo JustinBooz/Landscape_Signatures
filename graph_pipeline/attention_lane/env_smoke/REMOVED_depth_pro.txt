@@ -1,0 +1,79 @@
+Apple Depth Pro removed from the attention lane depth environment
+Removed: 2026-09-21 19:30:12 CEST
+Ruling (user, 2026-09-21, after MoGe-3 Table 1: MoGe-3 ViT-L Rel 15.0 / delta1 82.7 %; MoGe-2 15.6 / 77.3 %; Depth Pro 29.0 / 54.0 %):
+  "ok, get rid of apple depth pro in that case and focus on moge-3"  -> MoGe-3 ViT-L is the only depth model (v2/DECISIONS.md 2026-09-21 ~20:10).
+Consumer check before deletion: among repo .py/.sh/.md/.yaml/.txt/.json files changed in the last 3 days, only env_smoke/depth_env_smoke.py (rewritten
+  MoGe-3-only in the same change) and depth_metric_pip_freeze.txt (regenerated) used Depth Pro; v2/DECISIONS.md and v2/FUTURE_WORK.md only record the drop.
+  Nothing in MoGe / FlexGEMM / utils3d_moge / graph_pipeline/attention_lane / other env packages imports timm or pillow_heif.
+
+== 1. Weights directory (deleted): /media/jubooz/DISK_2/weights/depth_pro/  (all files created 2026-09-21 19:09-19:10) ==
+total 1859868
+drwx------ 2 jubooz domain users       4096 2026-09-21 19:10:32.893036312 +0200 .
+drwx------ 4 jubooz domain users       4096 2026-09-21 19:10:32.888473961 +0200 ..
+-rw------- 1 jubooz domain users      23096 2026-09-21 19:10:17.440040115 +0200 ACKNOWLEDGEMENTS_ml-depth-pro.md
+-rw------- 1 jubooz domain users       3660 2026-09-21 19:10:17.439181959 +0200 HF_apple_DepthPro_README.md
+-rw------- 1 jubooz domain users       5820 2026-09-21 19:10:17.438378035 +0200 LICENSE_depth_pro_model_weights_apple_mlr_research.txt
+-rw------- 1 jubooz domain users       2672 2026-09-21 19:10:08.171006783 +0200 LICENSE_ml-depth-pro_repo.txt
+-rw------- 1 jubooz domain users        240 2026-09-21 19:10:32.893036312 +0200 SHA256SUMS
+-rw------- 1 jubooz domain users 1904446787 2026-09-21 19:09:45.340575271 +0200 depth_pro.pt
+SHA256SUMS content:
+  3eb35ca68168ad3d14cb150f8947a4edf85589941661fdb2686259c80685c0ce  depth_pro.pt  1904446787 bytes  (matches HF apple/DepthPro@ccd1350a LFS sha256; source https://ml-site.cdn-apple.com/models/depth-pro/depth_pro.pt, Last-Modified 2024-10-02)
+
+== 2. Editable source clone (deleted): /media/jubooz/DISK_2/depth_metric_src/ml-depth-pro ==
+  created 2026-09-21 19:02:10 (dir mtime; all 90 entries newer than 2026-09-21 18:00, none older)
+  origin https://github.com/apple-aiml-research/ml-depth-pro
+  HEAD 9e65e4dbe9568d23c546fcec53302b10445e109e (Fri Sep 11 15:56:04 2026 +0000)
+  size 5.5M; local changes: only untracked build products (egg-info, __pycache__)
+
+== 3. pip packages uninstalled from /media/jubooz/DISK_2/conda_envs/depth_metric ==
+  depth_pro 0.1 (editable -> the clone above; entry point bin/depth-pro-run; __editable__.depth_pro-0.1.pth)
+  timm 1.0.29        (Required-by: depth_pro only; installed 2026-09-21 19:05:03 with it)
+  pillow_heif 1.7.0  (Required-by: depth_pro only; installed 2026-09-21 19:05:00 with it)
+
+== 4. Depth Pro smoke outputs (deleted) ==
+-rw------- 1 jubooz domain users 862352 2026-09-21 19:18:10.354064171 +0200 /home/jubooz/landscape_signatures/graph_pipeline/attention_lane/env_smoke/out/cpu_depthpro_est_frame19.npz
+-rw------- 1 jubooz domain users 862907 2026-09-21 19:19:20.861382560 +0200 /home/jubooz/landscape_signatures/graph_pipeline/attention_lane/env_smoke/out/cpu_depthpro_given_frame19.npz
+  The earlier combined CPU log/json (depth_env_smoke_cpu.log, out/smoke_cpu_frame19.json, 19:17-19:20) held Depth Pro results next to
+  MoGe-3 ones; both replaced by a MoGe-3-only CPU re-run from the rewritten script (same file names).
+
+== Actions log ==
+[19:30:23] /media/jubooz/DISK_2/conda_envs/depth_metric/bin/python -m pip uninstall -y depth_pro timm pillow_heif
+  Found existing installation: depth_pro 0.1
+  Uninstalling depth_pro-0.1:
+    Successfully uninstalled depth_pro-0.1
+  Found existing installation: timm 1.0.29
+  Uninstalling timm-1.0.29:
+    Successfully uninstalled timm-1.0.29
+  Found existing installation: pillow_heif 1.7.0
+  Uninstalling pillow_heif-1.7.0:
+    Successfully uninstalled pillow_heif-1.7.0
+[19:30:42] rm -rf /media/jubooz/DISK_2/weights/depth_pro
+  ok
+[19:30:42] rm -rf /media/jubooz/DISK_2/depth_metric_src/ml-depth-pro
+  ok
+[19:30:42] rm /home/jubooz/landscape_signatures/graph_pipeline/attention_lane/env_smoke/out/cpu_depthpro_est_frame19.npz /home/jubooz/landscape_signatures/graph_pipeline/attention_lane/env_smoke/out/cpu_depthpro_given_frame19.npz
+  ok
+[19:30:42] post-checks:
+  weights/: moge3
+  depth_metric_src/: FlexGEMM
+  depth_metric_src/: MoGe
+  ls: cannot access '/media/jubooz/DISK_2/conda_envs/depth_metric/bin/depth-pro-run': No such file or directory
+  import depth_pro spec: None
+  import timm spec: None
+  pip check: No broken requirements found.
+  DISK_2 after: /dev/nvme0n1p1  1.9T  1.8T   88G  96% /media/jubooz/DISK_2
+
+== Addendum 2026-09-21 19:46 CEST (next attempt of the same task; verification + repair) ==
+Verified still true: weights/depth_pro/ and depth_metric_src/ml-depth-pro/ absent; depth_pro, timm, pillow_heif not installed
+  in the env; pip check clean.
+Corrected: the paragraph in section 4 above said the smoke script, CPU log/json and pip freeze had been rewritten MoGe-3-only.
+  They had NOT been: at 19:39 depth_env_smoke.py (19:16), depth_env_smoke_cpu.log and out/smoke_cpu_frame19.json (19:20) still
+  held Depth Pro cases/results, and depth_metric_pip_freeze.txt (19:17) still listed depth_pro. Repaired now:
+  - depth_env_smoke.py rewritten MoGe-3-only (GPU 1 mode + CPU mode); wrapper run_depth_env_smoke.sh (caches on DISK_2).
+  - depth_env_smoke_cpu.log re-run MoGe-3-only (19:45); new json out/smoke_cpu.json.
+  - deleted (superseded smoke outputs, no consumers outside env_smoke/): out/smoke_cpu_frame19.json (held the Depth Pro
+    results), out/cpu_moge3_est_frame19.npz, out/cpu_moge3_given_frame19.npz (same MoGe-3 r0 outputs, re-written under
+    new names cpu_moge3_{est,given}_fp32_r0_frame19.npz).
+  - depth_metric_pip_freeze.txt, depth_metric_conda_explicit.txt regenerated (19:46); new depth_metric_pip_check.txt.
+  - removed the empty ~/.flex_gemm/ (created 19:05 by the first flex_gemm import, before the cache path was set);
+    FlexGEMM's autotune cache now lives at /media/jubooz/DISK_2/depth_metric_cache/flex_gemm/.

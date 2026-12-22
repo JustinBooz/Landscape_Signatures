@@ -1,0 +1,32 @@
+{
+ "archive": "/media/jubooz/DISK_2/datasets/diode/val.tar.gz",
+ "archive_bytes": 2774625282,
+ "bytes_hashed": 2774625282,
+ "md5_recomputed": "5c895d09201b88973c8fe4552a67dd85",
+ "md5_published": "5c895d09201b88973c8fe4552a67dd85",
+ "md5_match": true,
+ "md5_sources": [
+  "https://github.com/diode-dataset/diode-devkit/blob/master/README.md (Validation, DIODE Depth)",
+  "https://diode-dataset.org/ (Download, DIODE Depth Validation)"
+ ],
+ "tar_members": {
+  "regular": 2313,
+  "dirs": 29,
+  "other": 0,
+  "outdoor": 1338,
+  "indoor": 975,
+  "elsewhere": 0
+ },
+ "outdoor_extracted_identical": 1338,
+ "outdoor_mismatches": [],
+ "n_outdoor_mismatches": 0,
+ "outdoor_missing_on_disk": [],
+ "n_outdoor_missing_on_disk": 0,
+ "extra_files_on_disk_not_in_archive": [],
+ "n_extra_on_disk": 0,
+ "extraction_scope": "val/outdoor only; val/indoors members are in the archive and not extracted",
+ "archive_fully_extracted": false,
+ "checked": "2026-09-21T19:28:30+0200",
+ "seconds": 28.9,
+ "script": "graph_pipeline/attention_lane/public_depth/verify_diode_archive.py"
+}

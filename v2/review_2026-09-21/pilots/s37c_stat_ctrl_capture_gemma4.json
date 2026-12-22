@@ -1,0 +1,261 @@
+{
+ "family": "gemma4",
+ "n_control": 4973,
+ "n_terms_ge20": 1673,
+ "perm_bar95_phi2": 0.013174956291913975,
+ "n_sig_fwer": 31,
+ "n_flag_phi2_ge_0.10_and_sig": 0,
+ "known_answer_terms": {
+  "dashboard": {
+   "phi2": 0.0054,
+   "p_fwer": 0.995,
+   "ctrl_rate": 0.0076,
+   "rate_by_source": {
+    "apple": 0.0,
+    "commons": 0.0,
+    "flickr": 0.0,
+    "google": 0.0023,
+    "mapillary_expansion": 0.0145,
+    "mapillary_pano": 0.0,
+    "mapillary_pano_ch": 0.0027,
+    "mapillary_sequence": 0.0144
+   }
+  },
+  "windshield": {
+   "phi2": 0.0041,
+   "p_fwer": 1.0,
+   "ctrl_rate": 0.0068,
+   "rate_by_source": {
+    "apple": 0.0017,
+    "commons": 0.0,
+    "flickr": 0.0,
+    "google": 0.0012,
+    "mapillary_expansion": 0.013,
+    "mapillary_pano": 0.0,
+    "mapillary_pano_ch": 0.0036,
+    "mapillary_sequence": 0.0072
+   }
+  },
+  "wiper": "absent (< 20 control crops)",
+  "blur": {
+   "phi2": 0.0167,
+   "p_fwer": 0.0249,
+   "ctrl_rate": 0.0219,
+   "rate_by_source": {
+    "apple": 0.0017,
+    "commons": 0.0,
+    "flickr": 0.0,
+    "google": 0.0618,
+    "mapillary_expansion": 0.0165,
+    "mapillary_pano": 0.0217,
+    "mapillary_pano_ch": 0.0163,
+    "mapillary_sequence": 0.0108
+   }
+  },
+  "motion blur": {
+   "phi2": 0.0177,
+   "p_fwer": 0.01,
+   "ctrl_rate": 0.0189,
+   "rate_by_source": {
+    "apple": 0.0,
+    "commons": 0.0,
+    "flickr": 0.0,
+    "google": 0.0572,
+    "mapillary_expansion": 0.0145,
+    "mapillary_pano": 0.0217,
+    "mapillary_pano_ch": 0.0118,
+    "mapillary_sequence": 0.0072
+   }
+  },
+  "google": "absent (< 20 control crops)",
+  "google street": "absent (< 20 control crops)",
+  "watermark": "absent (< 20 control crops)",
+  "blurry": {
+   "phi2": 0.032,
+   "p_fwer": 0.005,
+   "ctrl_rate": 0.1719,
+   "rate_by_source": {
+    "apple": 0.0761,
+    "commons": 0.0192,
+    "flickr": 0.0441,
+    "google": 0.1039,
+    "mapillary_expansion": 0.2392,
+    "mapillary_pano": 0.2174,
+    "mapillary_pano_ch": 0.149,
+    "mapillary_sequence": 0.2419
+   }
+  },
+  "image": {
+   "phi2": 0.0119,
+   "p_fwer": 0.0995,
+   "ctrl_rate": 0.8464,
+   "rate_by_source": {
+    "apple": 0.8235,
+    "commons": 0.7115,
+    "flickr": 0.7647,
+    "google": 0.8028,
+    "mapillary_expansion": 0.8821,
+    "mapillary_pano": 0.7174,
+    "mapillary_pano_ch": 0.8311,
+    "mapillary_sequence": 0.8989
+   }
+  }
+ },
+ "phi2_quantiles_50_90_99": [
+  0.0021,
+  0.006,
+  0.0179
+ ],
+ "top25_by_phi2": [
+  [
+   "green",
+   0.054,
+   0.005,
+   0.198
+  ],
+  [
+   "blurry",
+   0.032,
+   0.005,
+   0.172
+  ],
+  [
+   "lush",
+   0.031,
+   0.005,
+   0.045
+  ],
+  [
+   "dense",
+   0.03,
+   0.005,
+   0.119
+  ],
+  [
+   "identify",
+   0.028,
+   0.005,
+   0.246
+  ],
+  [
+   "grass",
+   0.027,
+   0.005,
+   0.074
+  ],
+  [
+   "leaves",
+   0.026,
+   0.005,
+   0.088
+  ],
+  [
+   "field",
+   0.024,
+   0.005,
+   0.057
+  ],
+  [
+   "growth",
+   0.022,
+   0.005,
+   0.042
+  ],
+  [
+   "motion",
+   0.022,
+   0.005,
+   0.024
+  ],
+  [
+   "specific",
+   0.021,
+   0.005,
+   0.328
+  ],
+  [
+   "lush green",
+   0.021,
+   0.005,
+   0.025
+  ],
+  [
+   "grassy",
+   0.019,
+   0.005,
+   0.051
+  ],
+  [
+   "rock",
+   0.019,
+   0.01,
+   0.013
+  ],
+  [
+   "rugged",
+   0.019,
+   0.01,
+   0.01
+  ],
+  [
+   "species",
+   0.018,
+   0.01,
+   0.043
+  ],
+  [
+   "plants",
+   0.018,
+   0.01,
+   0.032
+  ],
+  [
+   "motion blur",
+   0.018,
+   0.01,
+   0.019
+  ],
+  [
+   "peaceful",
+   0.017,
+   0.015,
+   0.05
+  ],
+  [
+   "highway",
+   0.017,
+   0.015,
+   0.033
+  ],
+  [
+   "mountain",
+   0.017,
+   0.015,
+   0.046
+  ],
+  [
+   "blur",
+   0.017,
+   0.025,
+   0.022
+  ],
+  [
+   "forest",
+   0.017,
+   0.025,
+   0.064
+  ],
+  [
+   "canopy",
+   0.016,
+   0.025,
+   0.022
+  ],
+  [
+   "tree",
+   0.016,
+   0.025,
+   0.093
+  ]
+ ]
+}

@@ -1,0 +1,117 @@
+"""Freeze the immutable a6 generation (v2_data/predictive_landscape_acquisition_20261028/generations/a6): the released image pilot, executed from the
+submitted a5 source. Derived from submit_a5.py (a5 is preserved unchanged). Stages: provider_screen and the plan-only exact_refresh (a3), the executed
+exact_refresh (a5_refresh), pilot_scope (a5) and the EXECUTED pilot_fetch (execution recipe). The crops and sidecars are copied (outputs/pilot_fetch/crops);
+the raw assets stay on the bulk disk, bound by their content digests (external_dependencies.raw_assets), each re-hashed at freeze.
+
+  submit_a6.py --report REPORT.md --extras DIR
+Copies, for each a6 stage (labelled; earlier outputs untouched):
+  * every module of its registered code identity, plus the a2 scripts (source/);
+  * its recipe and the pilot fetch recipe, the a2 dispatch / acknowledgement, the teacher parity plan and the a1 review it answers (config/);
+  * its stage record and registered outputs, after checking each against its receipt and the current code (outputs/<stage>/).
+Also copies:
+  * the raw source-record store, the request and image ledgers, the authorization bindings, the exposure history and its external anchor (records/);
+  * the executed-code archives, the a2 superseded drafts and logs;
+  * the report, test logs and extras.
+Inherited dependencies stay external and hash-bound in the manifest: the a1 generation, m4 producer reference, pinned streetlevel tree, m6 / d3, and the
+attention_pass runtime named by the teacher plan. Refuses to overwrite a generation, an output that differs from its receipt, source that differs from the
+code a receipt binds, a failed test battery, or a changed accepted artifact (a1, m1-m6, d3, the m2 ledger). sha256 per file; files read-only."""
+import argparse, importlib, os, re, shutil, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'graph_pipeline/attention_lane'))
+from acquisition import common as CO, providers as P, screen_budget as SB
+
+REPO = CO.SOURCE_ROOT; DATA = CO.WORK.parents[1]; W = CO.WORK; B = CO.BULK
+MREC = DATA / 'v2_data/predictive_landscape_metadata_recovery_20261027'
+ACCEPTED = dict(m1='df5b7d1e27fe0654d0d48bff6630836055c962a470580ce4e66ea20119d0686b', m2='edbff834fa4fb572b4a8fbc6df1f3a28d904657c0244db94b46800977cea2e9e', m3='96bfd1a2db8ad814b46e33179b0552704c4130a5419d4436762768fcf67d07ab',
+                m4='dd50c586c1a69f5581ac2ea07849211cf96ede21c378a2ecb5037adaac3caeea', m5='c85d045a0b1a00b2add8127bc2235b7a1523c49872d4e4f0b06b71cee0bc44cf', m6='51611345d9d6878bb4b13f5e04c92b38f2469fd57917a300bc61aa131345cabb')
+A1 = (W / 'generations/a1', '3909eb8469dd730febc82817651bc2c40a9413f8720c1964222c20bff6d02f8d')
+A2 = (W / 'generations/a2', '23ebacc2cc1a03a54dd1810044d05f6f49bdcd5991e3b6627def5d997ff74bd5')
+A2_DRAFT = (W / 'generations/a2_unsubmitted_freeze_1', '1b930f0c3b392b89efe3c7aa0b6ce9c7f7b6a9d9202d7fdeb7953badc2f33b76')
+A3 = (W / 'generations/a3', '027050dda8fdf142d7dba1fe5fdf6dd67c32395664e82d20e588a14d86c85ce3')
+A4 = (W / 'generations/a4', '2a5afa85b9340a928dd256ffcdeb90f7942645a2482a5c45f1ce627443590634')
+A5 = (W / 'generations/a5', 'df942dd7ee3b34a11405fc1203e68587cacbe2d6eb1979783e2bd55961b4390f')
+D3 = (DATA / 'v2_data/predictive_landscape_data_20261026/generations/d3', '5b52112ff3e8cd6b6f138dccd30405ee58d2d5847aa098789f9a09ebd0696953')
+M2_LEDGER = (Path('/media/jubooz/EXTERNAL_2/predictive_landscape_metadata_recovery_20261027/m2/request_ledger.jsonl'), 'ccbc997e92bb73226b4e8c9309f6b03da592950e97a766470a180841295b8350')
+STAGES = [('provider_screen', 'provider_screen', B / 'a3', W / 'acquisition_recipe_a3_screen.json', 'provider_screen'), ('exact_refresh', 'exact_refresh', B / 'a3', W / 'acquisition_recipe_a3_refresh.json', 'exact_refresh_plan_only'),
+          ('exact_refresh', 'exact_refresh', B / 'a5_refresh', W / 'acquisition_recipe_a5_refresh_execution.json', 'exact_refresh_executed'), ('image_pilot', 'pilot_scope', B / 'a5_image_pilot', W / 'acquisition_recipe_a5_pilot_scope.json', 'pilot_scope'),
+          ('image_pilot', 'pilot_fetch', B / 'a5_image_pilot', W / 'acquisition_recipe_a6_pilot_fetch_execution.json', 'pilot_fetch')]
+
+
+def generation_intact(G, expected):
+    man = CO.load_json(G / 'source_manifest.json'); bad = [r for r, h in man['files'].items() if CO.sha(G / r) != h]
+    return dict(source_manifest_sha256=CO.sha(G / 'source_manifest.json'), expected=expected, files=len(man['files']), mismatched=bad, intact=CO.sha(G / 'source_manifest.json') == expected and not bad)
+
+
+def preservation():
+    out = {g: generation_intact(MREC / 'generations' / g, s) for g, s in ACCEPTED.items()}
+    out['d3'] = generation_intact(*D3); out['a1'] = generation_intact(*A1); out['a2'] = generation_intact(*A2); out['a2_unsubmitted_freeze_1'] = generation_intact(*A2_DRAFT); out['a3'] = generation_intact(*A3); out['a4'] = generation_intact(*A4); out['a5'] = generation_intact(*A5)
+    out['m2_request_ledger'] = dict(path=str(M2_LEDGER[0]), sha256=CO.sha(M2_LEDGER[0]), expected=M2_LEDGER[1], intact=CO.sha(M2_LEDGER[0]) == M2_LEDGER[1])
+    if not all(v['intact'] for v in out.values()): raise SystemExit(f'refused: an accepted / preserved artifact changed: {out}')
+    with SB.ledger_for(CO.load_json(W / 'acquisition_recipe_a3_screen.json')) as L: out['a1_authorization_ledger'] = dict(path=str(L.path), sha256=CO.sha(L.path), **L.state(), total=L.summary()['total'])
+    from acquisition import image_pilot as IP
+    with SB.ledger_for(IP._ledger_recipe(CO.load_json(W / 'acquisition_recipe_a6_pilot_fetch_execution.json')['image_pilot'])) as L: out['a2_image_ledger'] = dict(path=str(L.path), sha256=CO.sha(L.path), **L.state(), total=L.summary()['total'], statement='the image authorization ledger after the a6 pilot execution')
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('--report', required=True); ap.add_argument('--extras', required=True); a = ap.parse_args()
+    G = W / 'generations' / 'a6'
+    if G.exists(): sys.exit(f'refused: {G} exists (generations are immutable)')
+    tmp = G.with_name(G.name + '.tmp'); shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(parents=True); files = {}; stages = {}
+    def put(src, rel):
+        if rel in files: return
+        d = tmp / rel; d.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(src, d); files[rel] = CO.sha(d)
+    for modname, name, root, recipe, label in STAGES:
+        mod = importlib.import_module(f'acquisition.{modname}'); sd = root / name; r = CO.load_json(sd / f'{name}.json')['receipt']
+        if r['code'] != CO.code_hashes(mod.CODE): sys.exit(f'refused: {name} source differs from the code its receipt binds')
+        if r['recipe_sha256'] != CO.sha(recipe): sys.exit(f'refused: {name} recipe differs from its receipt')
+        for k, p in mod.CODE.items(): put(p, f'source/{Path(p).resolve().relative_to(REPO)}')
+        put(recipe, f'config/{recipe.name}'); put(sd / f'{name}.json', f'outputs/{label}/{name}.json')
+        for k, e in r['outputs'].items():
+            if CO.sha(sd / e['path']) != e['sha256']: sys.exit(f'refused: {name} output {k} differs from its receipt')
+            put(sd / e['path'], f'outputs/{label}/{e["path"]}')
+        stages[label] = dict(stage=name, bulk_dir=str(sd), recipe=dict(path=str(recipe), sha256=CO.sha(recipe)), stage_record_sha256=CO.sha(sd / f'{name}.json'), outputs={k: e['sha256'] for k, e in r['outputs'].items()})
+    inherited = {}
+    a1files = CO.load_json(A1[0] / 'source_manifest.json')['files']
+    for modname in ('native_panel', 'native_camera', 'settings_plan'):   # a1 stage code the inherited a1 tests import: byte-identical to the a1 frozen copies, so the staged suites run
+        for k, p in importlib.import_module(f'acquisition.{modname}').CODE.items():
+            rel = f'source/{Path(p).resolve().relative_to(REPO)}'
+            if a1files.get(rel) != CO.sha(p): sys.exit(f'refused: inherited {rel} differs from its a1 frozen copy')
+            put(p, rel); inherited[rel] = CO.sha(p)
+    for p in sorted((REPO / 'scripts/acquisition').glob('*.py')): put(p, f'source/{p.relative_to(REPO)}')
+    put(CO.HERE / 'legacy_lookup.py', f'source/{(CO.HERE / "legacy_lookup.py").resolve().relative_to(REPO)}')   # the guarded lookup route (not a stage)
+    for p in [W / 'handoff_ack_a6.json', W / 'a6_pilot_execution_record.json', W / 'a6_pilot_crop_qc.json', W / 'a5_refresh_execution_record.json', W / 'a6_qualification_parity_plan.md', W / 'acquisition_recipe_a5_pilot_scope.json', W / 'a2_teacher_parity_plan.md', W / 'reviews/a5/review.md', W / 'protected_read_incident_20261028.json', W / 'generations/a5/config/acquisition_recipe_a5_pilot_fetch.json']: put(p, f'config/{p.name}' if 'generations' not in p.parts else f'config/base_{p.name}')
+    fcfg = CO.load_json(W / 'acquisition_recipe_a6_pilot_fetch_execution.json')['image_pilot']; croot = Path(fcfg['storage']['crop_root']); rroot = Path(fcfg['storage']['raw_root'])
+    for p in sorted(croot.iterdir()): put(p, f'outputs/pilot_fetch/crops/{p.name}')   # the promoted crops and their canonical sidecars
+    raw_assets = {}
+    for p in sorted(x for x in rroot.rglob('*') if x.is_file()):
+        if '.tmp' in p.name or CO.sha(p) != p.name: sys.exit(f'refused: raw asset {p} is partial or does not match its content address')
+        raw_assets[p.name] = p.stat().st_size
+    for d in ('raw_source_records', 'provider_ledger', 'image_ledger', 'provider_authorizations', 'exposure_history', 'code_archive'):
+        for p in sorted((W / d).rglob('*')):
+            if p.is_file() and not p.name.endswith('.lock') and '__pycache__' not in p.parts: put(p, f'records/{d}/{p.relative_to(W / d)}')
+    put(B / 'exposure_history_anchor.json', 'records/exposure_history_external_anchor.json')
+    for root in [r for r in (B / 'a3/superseded_drafts', B / 'a5_refresh/superseded_drafts', B / 'a5_image_pilot/superseded_drafts') if r.exists()]:
+        for p in sorted(root.rglob('*')):
+            if p.is_file(): put(p, f'records/superseded_drafts/{root.parent.name}/{p.relative_to(root)}')
+    for p in sorted((W / 'logs').glob('a3_*')) + sorted((W / 'logs').glob('a5_*')) + sorted((W / 'logs').glob('a6_*')): put(p, f'logs/{p.name}')
+    put(a.report, 'data_report.md')
+    for p in sorted(Path(a.extras).rglob('*')):
+        if p.is_file(): put(p, f'extras/{p.relative_to(a.extras)}')
+    pres = preservation(); CO.save_json(tmp / 'preservation.json', pres); files['preservation.json'] = CO.sha(tmp / 'preservation.json')
+    tests = {}
+    for f in sorted(Path(a.extras).glob('pytest_*.txt')):
+        txt = f.read_text(); m = re.search(r'(\d+) passed', txt); x = re.search(r'(\d+) failed', txt); tests[f.name] = dict(passed=int(m.group(1)) if m else None, failed=int(x.group(1)) if x else 0)
+    if len(tests) != 4 or any(v['failed'] or not v['passed'] for v in tests.values()): sys.exit(f'refused: a test battery did not pass: {tests}')
+    pilot = CO.load_json(W / 'acquisition_recipe_a6_pilot_fetch_execution.json')['image_pilot']
+    external = dict(a1_generation=dict(path=str(A1[0]), source_manifest_sha256=A1[1]), a2_generation=dict(path=str(A2[0]), source_manifest_sha256=A2[1]), a3_generation=dict(path=str(A3[0]), source_manifest_sha256=A3[1]), a4_generation=dict(path=str(A4[0]), source_manifest_sha256=A4[1], role='the exact-id refresh was executed from generations/a4/source'), a5_generation_executing_source=dict(path=str(A5[0]), source_manifest_sha256=A5[1], role='the image pilot was executed from generations/a5/source'),
+                    raw_assets=dict(root=str(rroot), layout='content-addressed bytes/<2>/<sha256>', files=raw_assets, n=len(raw_assets), bytes=int(sum(raw_assets.values()))), m6=ACCEPTED['m6'], d3=D3[1], m4_producer_reference={k: v for k, v in pilot['producer'].items()}, streetlevel_pinned_tree=dict(path=str(P.PIN), files=P.pinned_digests(), auth_sha256=pilot['apple']['auth_sha256']),
+                    teacher_runtime='/media/jubooz/DISK_2/conda_envs/attention_pass/bin/python (plan only; bound by the accepted d3 teacher route)', orchestration_runtime='baukultur_vpr', bulk_root=str(B))
+    man = dict(revision='a6', frozen=CO.now(), stages=stages, tests=tests, external_dependencies=external, inherited_from_a1=dict(files=inherited, statement='a1 stage modules, byte-identical to generations/a1, included so the staged test suites import from this tree'),
+               protected_read_incident=dict(path=str(W / 'protected_read_incident_20261028.json'), sha256=CO.sha(W / 'protected_read_incident_20261028.json')), network_requests_in_a6=dict(image_assets_ledger=str(fcfg['ledger']['path']), statement='the released image pilot only (48 frozen assets); see a6_pilot_execution_record.json for attempts and outcomes'), files=files, n_files=len(files))
+    CO.save_json(tmp / 'source_manifest.json', man); os.replace(tmp, G)
+    for p in G.rglob('*'): p.chmod(0o444 if p.is_file() else 0o555)
+    print(G, len(files), 'files; manifest', CO.sha(G / 'source_manifest.json'))
+
+
+if __name__ == '__main__': main()

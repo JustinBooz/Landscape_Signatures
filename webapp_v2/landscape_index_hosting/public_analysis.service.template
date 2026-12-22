@@ -1,0 +1,31 @@
+# Fill and independently review every @...@ value after the final national
+# bundle and stable serving source have been exported. Never point at :8771.
+[Unit]
+Description=Landscape Index public analysis process
+After=network-online.target
+RequiresMountsFor=/media/jubooz/EXTERNAL_2
+
+[Service]
+Slice=geography.slice
+Environment=CUDA_VISIBLE_DEVICES=
+Type=simple
+WorkingDirectory=/home/jubooz/landscape_signatures
+Environment=GP_CAMPAIGN=improvement_20261021
+Environment=GP_MODAL_UPLOADS=0
+Environment=OMP_NUM_THREADS=2
+Environment=OPENBLAS_NUM_THREADS=2
+Environment=MKL_NUM_THREADS=2
+ExecStartPre=/usr/bin/bash /home/jubooz/landscape_signatures/webapp_v2/landscape_index_hosting/ensure_model_mount.sh
+ExecStartPre=/usr/bin/test -r @FINAL_GENERATION@/NATIONAL_GENERATION.json
+ExecStartPre=/usr/bin/test -r /media/jubooz/EXTERNAL_2/geographic_predictor_20261021/public_upload_cache/PUBLIC_UPLOAD_CACHE.json
+ExecStart=/home/jubooz/anaconda3/envs/baukultur_vpr/bin/python -u @REVIEWED_STABLE_CANDIDATE_SERVICE@ --port 8773 --cache /media/jubooz/EXTERNAL_2/geographic_predictor_20261021/public_upload_cache --national-generation @FINAL_GENERATION@ --default-predictor national --native7b-device cuda --native7b-card 5090
+Restart=on-failure
+RestartSec=15
+TimeoutStopSec=180
+KillMode=control-group
+MemoryMax=@MEASURED_MEMORY_LIMIT@
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target

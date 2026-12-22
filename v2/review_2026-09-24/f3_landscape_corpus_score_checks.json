@@ -1,0 +1,9 @@
+{
+  "two_block_coverage": "pass",
+  "exact_scores_and_zero_missingness": "pass",
+  "unchanged_resume": "pass",
+  "corrupt_block_refusal": "pass",
+  "missing_array_with_receipts_refusal": "pass",
+  "producer_sha256": "27c722920f7481dd617ed47255bcbca1373cecd979a272b938bea3df7f741c10",
+  "test_sha256": "45bb7cbee98181689deb8a23fe01b5bf62c336eeb2a32e7068a1c6e1509e948e"
+}

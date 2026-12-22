@@ -1,3 +1,7 @@
+# RECORD REVIEW 2026-09-22: legacy executable contract, NOT ready for the current release.
+# ea03 does not yet consume primary_source; fields/nulls below still use a regular grid;
+# dictionary.tag is pre-convergence. Adaptation + registration + re-certification are
+# tracked in v2/CAMPAIGN_STATUS.md R5. No executable setting is changed by this review.
 # Element Atlas — machine registration (v0.1-DRAFT, 2026-09-02).
 # STATUS: DRAFT — awaits user approval (v2/ELEMENT_ATLAS_WORKFLOW.md §R1/§R2). No real-data
 # verdict table may be produced while `status: DRAFT`.
@@ -8,7 +12,7 @@ registered_utc: null          # set when approved
 
 anchor_variant: 7b_v2          # elements are 7B atoms; partners badge, never define
 partner_variants: [vjepa2_v2, aim_v2]
-dictionary: {tag: native4096, dict_size: 32768, k: 64}   # the production dictionary
+dictionary: {tag: native4096, dict_size: 32768, k: 64}   # legacy dictionary; converged tag not wired into this consumer yet
 corpus_selector: sae_train_selector.npy                   # dedup + content gate (9,525,693 rows)
 
 lattice:
@@ -70,7 +74,7 @@ layers:                        # R1 — the cultural-geography layer set (absent
 
 signature_frame:               # R2 — what "signature" means for element -> signature
   # 2026-09-12 RULING (DECISIONS): the PRIMARY signature frame is the CONTENT-REGION set — the FD persistent lineages
-  # (content_regionalization Amendment 2; `content_regions/persistence/FD/cells_persistent.parquet`, 41 lineages, finest
+  # (content_regionalization Amendment 2; `content_regions/persistence/FD/cells_persistent.parquet`, now 45 fixed-key lineages (09-17), finest
   # admitted region per 1-km cell; regional atoms on it in `regional_atoms_fd/`, layer fd_region) with the F3 K = 12 regions as
   # the coarse model-independent layer. The variety zones below stay as the COMPARISON partition and field overlay (not retired).
   primary_frame: content_regions_fd_persistent

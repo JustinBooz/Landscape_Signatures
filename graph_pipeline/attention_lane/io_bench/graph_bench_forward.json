@@ -1,0 +1,94 @@
+{
+ "stem": "native_corrected__expansion-mapillary_expansion-000617",
+ "tar_path": "/media/jubooz/Data_1/v2_expansion_corrected/native_corrected/expansion-mapillary_expansion-000617.tar",
+ "weights": "dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth",
+ "threads": 8,
+ "layers_0idx": [
+  5,
+  11,
+  17,
+  23
+ ],
+ "model_load_s": 3.1,
+ "loadavg_start": [
+  4.81,
+  7.16,
+  9.09
+ ],
+ "photos": [
+  {
+   "n": 0,
+   "member": "1000082235649909.img.jpg",
+   "forward_s": 1.693,
+   "attn_rel_err": {
+    "L6": 1.0479725135465896e-06,
+    "L12": 9.032359894951145e-07,
+    "L18": 1.0294515093119493e-06,
+    "L24": 1.3984829429279259e-06
+   }
+  },
+  {
+   "n": 1,
+   "member": "1000237678514085.img.jpg",
+   "forward_s": 1.697,
+   "attn_rel_err": {
+    "L6": 6.975039728806489e-07,
+    "L12": 9.85167623861764e-07,
+    "L18": 8.141683834608538e-07,
+    "L24": 1.1408978717615605e-06
+   }
+  },
+  {
+   "n": 2,
+   "member": "1000879068629647.img.jpg",
+   "forward_s": 1.753,
+   "attn_rel_err": {
+    "L6": 6.968874218243001e-07,
+    "L12": 1.1364243314832434e-06,
+    "L18": 7.586539655578306e-07,
+    "L24": 9.150919153167456e-07
+   }
+  },
+  {
+   "n": 3,
+   "member": "1000974777102787.img.jpg",
+   "forward_s": 1.727,
+   "attn_rel_err": {
+    "L6": 1.0392852803813867e-06,
+    "L12": 6.320006835986389e-07,
+    "L18": 8.810276745277114e-07,
+    "L24": 9.017453924553885e-07
+   }
+  },
+  {
+   "n": 4,
+   "member": "1001768802160396.img.jpg",
+   "forward_s": 1.849,
+   "attn_rel_err": {
+    "L6": 9.666642215667812e-07,
+    "L12": 1.0548833660597974e-06,
+    "L18": 8.421114270483682e-07,
+    "L24": 9.282200904562899e-07
+   }
+  }
+ ],
+ "forward_s": {
+  "n": 4,
+  "mean": 1.7565,
+  "median": 1.74,
+  "min": 1.697,
+  "max": 1.849
+ },
+ "max_rss_GB": 2.98,
+ "bytes_per_layer": {
+  "attention_fp32_full": 76597504,
+  "attention_fp16_full": 38298752,
+  "attention_fp16_headmean_patch_block": 2371842,
+  "tokens_fp16": 2240512
+ },
+ "loadavg_end": [
+  6.04,
+  7.28,
+  9.09
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "cores": [
+  16
+ ],
+ "loadavg_start": [
+  7.83,
+  8.35,
+  9.75
+ ],
+ "groups": {
+  "corrected-apple": {
+   "stem": "fov_capped__corrected-apple-000048",
+   "n": 40,
+   "jpeg_kB_mean": 89.8,
+   "ms_per_image": {
+    "n": 40,
+    "mean": 2.004,
+    "p10": 1.854,
+    "median": 1.97,
+    "p90": 2.199,
+    "max": 2.302
+   },
+   "images_per_s_one_worker": 499.0,
+   "megapixels_median": 0.268,
+   "sizes_top": [
+    [
+     "518x518",
+     40
+    ]
+   ]
+  },
+  "corrected-commonscore": {
+   "stem": "native__corrected-commonscore-000007",
+   "n": 40,
+   "jpeg_kB_mean": 205.4,
+   "ms_per_image": {
+    "n": 40,
+    "mean": 8.237,
+    "p10": 7.757,
+    "median": 8.191,
+    "p90": 8.725,
+    "max": 9.166
+   },
+   "images_per_s_one_worker": 121.4,
+   "megapixels_median": 0.614,
+   "sizes_top": [
+    [
+     "960x640",
+     40
+    ]
+   ]
+  },
+  "corrected-flickrcore": {
+   "stem": "native__corrected-flickrcore-000060",
+   "n": 40,
+   "jpeg_kB_mean": 343.1,
+   "ms_per_image": {
+    "n": 40,
+    "mean": 10.067,
+    "p10": 9.579,
+    "median": 10.087,
+    "p90": 10.94,
+    "max": 11.092
+   },
+   "images_per_s_one_worker": 99.3,
+   "megapixels_median": 0.786,
+   "sizes_top": [
+    [
+     "768x1024",
+     21
+    ],
+    [
+     "1024x768",
+     19
+    ]
+   ]
+  },
+  "corrected-google": {
+   "stem": "fov90__corrected-google-000114",
+   "n": 40,
+   "jpeg_kB_mean": 83.3,
+   "ms_per_image": {
+    "n": 40,
+    "mean": 1.393,
+    "p10": 1.213,
+    "median": 1.378,
+    "p90": 1.582,
+    "max": 1.733
+   },
+   "images_per_s_one_worker": 717.8,
+   "megapixels_median": 0.268,
+   "sizes_top": [
+    [
+     "518x518",
+     40
+    ]
+   ]
+  },
+  "corrected-mapillary_pano": {
+   "stem": "fov90__corrected-mapillary_pano-000005",
+   "n": 40,
+   "jpeg_kB_mean": 90.0,
+   "ms_per_image": {
+    "n": 40,
+    "mean": 1.613,
+    "p10": 1.419,
+    "median": 1.633,
+    "p90": 1.799,
+    "max": 1.853
+   },
+   "images_per_s_one_worker": 619.9,
+   "megapixels_median": 0.268,
+   "sizes_top": [
+    [
+     "518x518",
+     40
+    ]
+   ]
+  },
+  "corrected-mapillary_pano_ch": {
+   "stem": "fov90__corrected-mapillary_pano_ch-000089",
+   "n": 40,
+   "jpeg_kB_mean": 69.2,
+   "ms_per_image": {
+    "n": 40,
+    "mean": 1.292,
+    "p10": 1.193,
+    "median": 1.281,
+    "p90": 1.413,
+    "max": 1.518
+   },
+   "images_per_s_one_worker": 774.0,
+   "megapixels_median": 0.268,
+   "sizes_top": [
+    [
+     "518x518",
+     40
+    ]
+   ]
+  },
+  "corrected-mapillary_sequence": {
+   "stem": "native__corrected-mapillary_sequence-001009",
+   "n": 40,
+   "jpeg_kB_mean": 231.4,
+   "ms_per_image": {
+    "n": 40,
+    "mean": 8.559,
+    "p10": 7.612,
+    "median": 8.646,
+    "p90": 9.368,
+    "max": 9.898
+   },
+   "images_per_s_one_worker": 116.8,
+   "megapixels_median": 0.786,
+   "sizes_top": [
+    [
+     "1024x768",
+     22
+    ],
+    [
+     "1024x576",
+     10
+    ],
+    [
+     "1023x856",
+     4
+    ]
+   ]
+  },
+  "expansion-mapillary_expansion": {
+   "stem": "native_corrected__expansion-mapillary_expansion-000664",
+   "n": 40,
+   "jpeg_kB_mean": 163.6,
+   "ms_per_image": {
+    "n": 40,
+    "mean": 8.525,
+    "p10": 7.224,
+    "median": 8.404,
+    "p90": 9.695,
+    "max": 11.973
+   },
+   "images_per_s_one_worker": 117.3,
+   "megapixels_median": 0.59,
+   "sizes_top": [
+    [
+     "1024x576",
+     23
+    ],
+    [
+     "1024x768",
+     15
+    ],
+    [
+     "1024x766",
+     1
+    ]
+   ]
+  }
+ },
+ "note": "SIDE SAMPLE: first 40 wanted members of each group's median shard; not the one-shard measurement",
+ "loadavg_end": [
+  7.6,
+  8.29,
+  9.73
+ ]
+}

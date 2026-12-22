@@ -1,0 +1,25 @@
+<div class="atlas-layer" data-layer="current-recurrence">
+  <label class="layer-switch"><input id="layer-current-recurrence" type="checkbox"> Mean similarity · withdrawn experiment</label>
+  <p class="layer-intro">This experiment did not recover broad landscape homogeneity. Retained here only to inspect why it failed.</p>
+  <div class="layer-controls">
+    <label for="recurrence-tolerance">Visual tolerance <output id="recurrence-tolerance-value">Loading…</output></label>
+    <input id="recurrence-tolerance" type="range" min="0" max="6" step="1" value="4" aria-describedby="recurrence-tolerance-help">
+    <div class="slider-poles"><span>Stricter comparison</span><span>More permissive</span></div>
+    <p id="recurrence-tolerance-help" class="fine">Allow more differences between complete visual profiles. Broader settings can also weight visibly different environments. The steps are measured visual distances, not named landscape types.</p>
+    <label for="recurrence-distance">Compare places at least <output id="recurrence-distance-value">50 km</output> away</label>
+    <input id="recurrence-distance" type="range" min="0" max="2" step="1" value="1" aria-describedby="recurrence-distance-help">
+    <div class="slider-poles"><span>20 km</span><span>100 km</span></div>
+    <p id="recurrence-distance-help" class="fine">Nearby views are left out so the score measures resemblance across separate places.</p>
+    <div class="homogeneity-gradient" style="background:linear-gradient(90deg,rgb(91,74,135),rgb(147,126,153),rgb(196,177,172),rgb(233,207,141),rgb(250,210,96))" role="img" aria-label="Lower visual resemblance in mauve, higher visual resemblance in gold"></div>
+    <div class="slider-poles"><span>Less resemblance · 0</span><span>More resemblance · 1</span></div>
+    <p id="recurrence-description" class="fine">This diagnostic averages similarity to all eligible distant reference photographs. The fixed colour scale shows the average similarity, not a percentage of identical landscape.</p>
+    <label class="opacity-label" for="opacity-current-recurrence">Opacity</label><input id="opacity-current-recurrence" type="range" min="0" max="100" value="80">
+    <details><summary>What the calculation means</summary>
+      <p class="fine">Every photograph is compared using its complete measured visual profile. Similarity decreases smoothly as profiles differ. The tolerance sets how quickly it decreases; the same setting and colour scale apply everywhere.</p>
+      <p class="fine">Scores average similarity to reference photographs beyond the chosen distance. The reference represents photographed Switzerland, so uneven coverage and capture sources still matter. Broad tolerance gives visibly different photographs substantial weight; tight tolerance drives most scores near zero.</p>
+      <p class="fine">Dots use original capture locations. Only dots sharing screen pixels are blended. Click to inspect individual scores and photographic comparisons; the popup averages captures within its selected footprint.</p>
+      <p class="fine">A more permissive setting is not a demonstrated higher semantic level. Geographic localizability is available as a separate layer: it asks how precisely the model can locate a photograph, including its finer identifying details. Neither measure establishes historical change or human judgments of sameness.</p>
+      <p class="fine"><a href="/atlas/visual_recurrence/RECURRENCE.json" target="_blank" rel="noopener">Calculation and reference record ↗</a></p>
+    </details>
+  </div>
+</div>

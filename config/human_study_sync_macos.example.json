@@ -1,0 +1,123 @@
+{
+  "schema_version": "study-sync-design-1",
+  "status": "design_only_not_executable",
+  "design": "v2/human_study_sync_macos_design_20261203.md",
+  "host": {
+    "platform": "macOS",
+    "chip": null,
+    "macos_version": null,
+    "recording_root": "~/Documents/QUALISCAPES/recordings"
+  },
+  "identity": {
+    "participant_code": null,
+    "run_id": "GENERATE_UNIQUE_ID_PER_RUN",
+    "segment_id": "GENERATE_UNIQUE_ID_PER_CONTINUOUS_SEGMENT"
+  },
+  "master_clock": {
+    "api": "pylsl.local_clock",
+    "unit": "seconds",
+    "session_origin_event": "session_start",
+    "utc_role": "administrative_metadata_only",
+    "anchor_period_seconds": 0.5,
+    "anchor_period_status": "initial_engineering_setting_not_accuracy_claim",
+    "anchor_lsl_timestamp": "exact_explicit_push_sample_timestamp_retained_in_payload",
+    "psychopy_flip_clock": "record_clock_origin_and_independent_bracketed_mapping_to_lsl",
+    "visual_onset_semantics": "software_flip_estimate_not_measured_photon_onset"
+  },
+  "software": {
+    "psychopy": { "version": null, "audio_backend": "PTB" },
+    "psychtoolbox": { "version": null, "architecture": null },
+    "pylsl": { "version": null, "liblsl_version": null },
+    "labrecorder": { "reviewed_candidate": "1.18.2", "qualified_version": null },
+    "dsi2lsl": { "reviewed_candidate": "v1.0 mac x86_64", "qualified_binary_sha256": null },
+    "pyxdf": { "version": null },
+    "projectaria_tools": { "version": null }
+  },
+  "dsi": {
+    "model": "DSI-24",
+    "serial": null,
+    "firmware": null,
+    "connection": null,
+    "serial_port": null,
+    "stream_name_template": "DSI24_{run_id}",
+    "resolved_stream_identity": null,
+    "sampling_rate_hz": null,
+    "channel_order": null,
+    "reference": null,
+    "reviewed_timestamp_semantics": "host_push_time_device_offset_ignored",
+    "absolute_acquisition_delay_seconds": null,
+    "delay_status": "uncalibrated"
+  },
+  "ltc": {
+    "generator": "existing_ltc_tools_ltcgen",
+    "fps_numerator": 30,
+    "fps_denominator": 1,
+    "drop_frame": false,
+    "sample_rate_hz": 48000,
+    "start_label": "01:00:00:00",
+    "wav_path": null,
+    "wav_sha256": null,
+    "decoded_frame_offsets_path": null,
+    "actual_sample_count": null,
+    "loop": false,
+    "output_device_uid": null,
+    "output_channel_indices": null,
+    "level_verified_with_bridge": false,
+    "sample_to_ptb_fields": ["ElapsedOutSamples", "CurrentStreamTime"],
+    "additional_status_fields": ["StartTime", "RequestedStartTime", "SampleRate", "Active", "XRuns"]
+  },
+  "aria_bridge": {
+    "firmware_commit": null,
+    "configuration_serial_port": null,
+    "channel": null,
+    "broadcaster_id": null,
+    "actual_air_delay_microseconds": null,
+    "configuration_receipt_path": null,
+    "receiver_mode": "SubGHz",
+    "calibration_status": "not_calibrated_for_target_setup",
+    "vrs_recording_id": null
+  },
+  "presentation": {
+    "runtime": "PsychoPy",
+    "room_interface": null,
+    "display_configuration": null,
+    "room_calibration_id": null,
+    "participant_audio_device_uid": null,
+    "participant_audio_channels": null,
+    "ltc_isolated_from_participant_outputs": false,
+    "protocol_path": null,
+    "protocol_sha256": null,
+    "catalogue_path": "questionnaire/public/stimuli/stimuli.json",
+    "private_provenance_path": "questionnaire/stimuli_sources.json",
+    "frozen_stimulus_manifest_sha256": null,
+    "trial_plan_path": null,
+    "trial_plan_sha256": null,
+    "null_audio_meaning": "unconfigured_not_assumed_silent"
+  },
+  "recording": {
+    "format": "XDF",
+    "initial_control": "LabRecorder_GUI_with_operator_confirmation",
+    "required_streams": ["DSI24_{run_id}", "StudyEvents_{run_id}", "StudyClock_{run_id}"],
+    "local_event_mirror": "raw/events.jsonl",
+    "local_clock_mirror": "raw/clock_anchors.jsonl",
+    "tcp_ok_means_recording_success": false,
+    "postclose_content_check_required": true
+  },
+  "quality_policy": {
+    "mapping_extrapolation_allowed": false,
+    "clock_restart_creates_new_segment": true,
+    "missing_calibration_is_zero": false,
+    "max_eeg_staleness_seconds": null,
+    "max_clock_anchor_gap_seconds": null,
+    "allowed_dropped_frame_policy": null,
+    "analysis_timing_requirement_seconds": null,
+    "threshold_status": "resolve_from_target_setup_and_analysis_before_collection"
+  },
+  "questionnaire_link": {
+    "participant_code": null,
+    "acquisition_run_id": null,
+    "questionnaire_session_id": null,
+    "stimulus_manifest_sha256": null,
+    "precision_timing_role": "none_post_equipment"
+  }
+}

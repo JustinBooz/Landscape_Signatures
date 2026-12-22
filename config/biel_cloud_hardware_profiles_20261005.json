@@ -1,0 +1,137 @@
+{
+  "status": "registered_search_space_not_benchmarked",
+  "generation": "biel-cloud-hardware-profiles-20261005-v1",
+  "workload": {
+    "input_renditions": 445563,
+    "mixture_benchmark_images": 768,
+    "balanced_stress_images": 256,
+    "reference_batch_images": 32,
+    "layers": [
+      6,
+      12,
+      18,
+      24
+    ],
+    "resolution": [
+      33,
+      33
+    ],
+    "depth_variant": "t1369_r1",
+    "moge_batch": 1,
+    "attention_query_chunk": 1094,
+    "maximum_gpu_memory_fraction": 0.8,
+    "max_uncheckpointed_images": 256
+  },
+  "profiles": [
+    {
+      "id": "h100_sxm_1",
+      "cards": 1,
+      "gpu_label": "H100 SXM",
+      "per_card_vram_gb": 80,
+      "observed_gpu_usd_per_hour": 3.49,
+      "gpu_price_provenance": "Runpod signed-in EU-FR-1 console 2026-10-05",
+      "host_min_vcpu": 16,
+      "host_min_ram_gb": 96,
+      "vit_batch_candidates_per_card": [
+        16,
+        32,
+        64
+      ],
+      "verified_starting_point": {
+        "vit_batch": 16,
+        "cpu_threads": 4,
+        "natural_images_per_second_range": [
+          9.954,
+          10.2
+        ]
+      },
+      "deployment_note": "Use existing EU-FR-1 verified 100 GB volume for inputs; enlarge or attach output capacity only for full extraction.",
+      "cpu_worker_candidates_per_card": [
+        4,
+        8,
+        12
+      ],
+      "cpu_worker_modes": [
+        "threads",
+        "batched_processes_after_local_parity_and_speed_check"
+      ]
+    },
+    {
+      "id": "rtx5090_3",
+      "cards": 3,
+      "gpu_label": "RTX 5090",
+      "per_card_vram_gb": 32,
+      "observed_gpu_usd_per_hour_per_card": 0.99,
+      "gpu_price_provenance": "Runpod signed-in console 2026-10-05; three-card instance showed unavailable",
+      "host_min_vcpu_total": 36,
+      "host_min_ram_gb_total": 128,
+      "vit_batch_candidates_per_card": [
+        16,
+        24,
+        32
+      ],
+      "deployment_note": "Prefer one three-card node and one shared staged input. If separate nodes, include three asset transfers and independent host/storage costs.",
+      "cpu_worker_candidates_per_card": [
+        4,
+        6,
+        8
+      ],
+      "cpu_worker_modes": [
+        "threads",
+        "batched_processes_after_local_parity_and_speed_check"
+      ]
+    },
+    {
+      "id": "rtxpro6000_2",
+      "cards": 2,
+      "gpu_label": "RTX PRO 6000 Blackwell Server Edition",
+      "per_card_vram_gb": 96,
+      "planning_gpu_usd_per_hour_per_card": 2.09,
+      "gpu_price_provenance": "Biel cloud execution plan price observation 2026-10-05; recheck live offer",
+      "host_min_vcpu_total": 32,
+      "host_min_ram_gb_total": 160,
+      "vit_batch_candidates_per_card": [
+        16,
+        32,
+        64
+      ],
+      "deployment_note": "Use both cards for independent shards. Larger VRAM is useful only if the real pipeline can keep both cards fed.",
+      "cpu_worker_candidates_per_card": [
+        6,
+        10,
+        14
+      ],
+      "cpu_worker_modes": [
+        "threads",
+        "batched_processes_after_local_parity_and_speed_check"
+      ]
+    },
+    {
+      "id": "b300_1",
+      "cards": 1,
+      "gpu_label": "B300",
+      "per_card_vram_gb": 288,
+      "planning_gpu_usd_per_hour": 7.89,
+      "gpu_price_provenance": "Biel cloud execution plan price observation 2026-10-05; recheck live offer",
+      "host_min_vcpu": 32,
+      "host_min_ram_gb": 192,
+      "vit_batch_candidates_per_card": [
+        32,
+        64,
+        128
+      ],
+      "deployment_note": "Require a separately checked compatible teacher runtime before allocation; the pinned H100 runtime is not certified on B300. Large VRAM alone does not accelerate serial CPU cuts.",
+      "cpu_worker_candidates_per_card": [
+        8,
+        16,
+        24
+      ],
+      "cpu_worker_modes": [
+        "threads",
+        "batched_processes_after_local_parity_and_speed_check"
+      ]
+    }
+  ],
+  "search_rule": "Select highest parity-passing throughput/dollar and fastest-time Pareto settings from tested batch and CPU-worker ladders; threads are the measured starting mode. Batched processes require a separate local equivalence/speed proof. Keep peak GPU allocation <=80%, bounded host RAM and no OOM; candidate upper bounds are not certified maxima.",
+  "execution_state": "no paid hardware test authorized by this profile"
+}

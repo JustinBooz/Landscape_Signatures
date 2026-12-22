@@ -186,9 +186,13 @@ def verify_identity(tar_path, stem=None):
     return status
 
 
-def open_tar(embedding_file=None, tar_basename=None, allow_equivalent=True):
+def open_tar(embedding_file=None, tar_basename=None, allow_equivalent=True, stream=False):
     """THE sanctioned way to read corpus frames: resolve (never glob), verify identity
-    at open time, return (tarfile.TarFile, tar_path, status). Caller closes it."""
+    at open time, return (tarfile.TarFile, tar_path, status). Caller closes it.
+    stream=True opens the tar in sequential stream mode ('r|', 8 MiB buffer): a full pass over
+    a tar on a spinning drive then reads it front to back instead of one seek per member
+    (2026-09-26: the seek pattern capped a USB spinner at ~40 MB/s); members must be consumed
+    in order and the archive cannot be indexed or re-read."""
     import tarfile
     if embedding_file is not None:
         tp, status = resolve(embedding_file, allow_equivalent)
@@ -197,7 +201,7 @@ def open_tar(embedding_file=None, tar_basename=None, allow_equivalent=True):
         tp, status = resolve_basename(tar_basename, allow_equivalent)
         stem = None
     verify_identity(tp, stem)
-    return tarfile.open(tp), tp, status
+    return (tarfile.open(tp, 'r|', bufsize=8 * 1024 * 1024) if stream else tarfile.open(tp)), tp, status
 
 
 def member_name(row):

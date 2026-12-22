@@ -1,0 +1,5907 @@
+{
+ "arms": {
+  "A25": {
+   "rows": {
+    "train": 18890,
+    "val": 4736,
+    "test": 5919
+   },
+   "grid_head_scores_per_grid_not_contrasted": {
+    "full_refit_withheld_depth": 0.9718913557931195,
+    "full_withheld_position_acc": 0.9980584939381303
+   },
+   "refit_margin": {
+    "prior": {
+     "estimate": 0.057744416712126934,
+     "ci95": [
+      0.0530033800831824,
+      0.0625920831651621
+     ]
+    },
+    "geometry_only": {
+     "estimate": 0.03538783469895612,
+     "ci95": [
+      0.033021534953227676,
+      0.03811820258278943
+     ]
+    },
+    "content_scrambled": {
+     "estimate": 0.035427249146956497,
+     "ci95": [
+      0.03302253853946004,
+      0.03799016565448981
+     ]
+    },
+    "relations_reassigned": {
+     "estimate": 0.0011995066345708016,
+     "ci95": [
+      0.000582905484411031,
+      0.0019624864481594087
+     ]
+    },
+    "attention_reassigned": {
+     "estimate": -0.0003759350257807048,
+     "ci95": [
+      -0.0007749759769504566,
+      2.5767856471936466e-05
+     ]
+    }
+   },
+   "code_margin": {
+    "prior": {
+     "estimate": 0.03963415200853215,
+     "ci95": [
+      0.03383922106520148,
+      0.04548456688921542
+     ]
+    },
+    "geometry_only": {
+     "estimate": -0.030187315687439265,
+     "ci95": [
+      -0.03544203808175426,
+      -0.024953301112829493
+     ]
+    },
+    "content_scrambled": {
+     "estimate": -0.02127251598969271,
+     "ci95": [
+      -0.027546970388308355,
+      -0.015041203963338808
+     ]
+    }
+   },
+   "image_code_depth_full": 0.7631106387303718,
+   "sensitivity": {
+    "arrangement": 0.39401355385780334,
+    "content": 0.7910577058792114,
+    "geometry": 0.5309145450592041
+   },
+   "relations_full": {
+    "depth": 0.8882728296972499,
+    "occlusion": 0.74432891790099,
+    "touch": 0.8723741919418642
+   },
+   "patterns": {
+    "fvu_val": 0.22128641605377197,
+    "fvu_test": 0.2175741195678711,
+    "depend_on_both": 0.49609375,
+    "arrangement_only": 0.22265625,
+    "content_only": 0.140625,
+    "stability": 0.62923663854599,
+    "stability_null_max": 0.16575527496260986,
+    "within_seq": 0.7487298227487447,
+    "across_seq": 0.6450860128845975
+   },
+   "run": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl/attention_lane/place_model/exp2_biel_armA_rows30000_20261001"
+  },
+  "B25": {
+   "rows": {
+    "train": 18890,
+    "val": 4736,
+    "test": 5919
+   },
+   "grid_head_scores_per_grid_not_contrasted": {
+    "full_refit_withheld_depth": 0.9707317922550152,
+    "full_withheld_position_acc": 0.9948335509381598
+   },
+   "refit_margin": {
+    "prior": {
+     "estimate": 0.06948507568768303,
+     "ci95": [
+      0.06377015941252275,
+      0.07530683309589396
+     ]
+    },
+    "geometry_only": {
+     "estimate": 0.022202313136511664,
+     "ci95": [
+      0.02067168045511016,
+      0.023775435740810646
+     ]
+    },
+    "content_scrambled": {
+     "estimate": 0.02349055828141222,
+     "ci95": [
+      0.021711578644426344,
+      0.025408714221992618
+     ]
+    },
+    "relations_reassigned": {
+     "estimate": -0.001673425137786455,
+     "ci95": [
+      -0.0023723113175951383,
+      -0.000985052577458781
+     ]
+    },
+    "attention_reassigned": {
+     "estimate": -0.0025128278446436836,
+     "ci95": [
+      -0.003024326144754169,
+      -0.0020042528675611377
+     ]
+    }
+   },
+   "code_margin": {
+    "prior": {
+     "estimate": 0.07735159345171472,
+     "ci95": [
+      0.07078430918852827,
+      0.08449088298639428
+     ]
+    },
+    "geometry_only": {
+     "estimate": -0.027980740724617204,
+     "ci95": [
+      -0.032995041822404335,
+      -0.022770676274415473
+     ]
+    },
+    "content_scrambled": {
+     "estimate": -0.02147075425146394,
+     "ci95": [
+      -0.02483790441385925,
+      -0.018163320868444504
+     ]
+    }
+   },
+   "image_code_depth_full": 0.7687633835173431,
+   "sensitivity": {
+    "arrangement": 0.4515554904937744,
+    "content": 0.7594748735427856,
+    "geometry": 0.5397785902023315
+   },
+   "relations_full": {
+    "depth": 0.8988583625226276,
+    "occlusion": 0.7517037031175291,
+    "touch": 0.880848979399862
+   },
+   "patterns": {
+    "fvu_val": 0.2162875533103943,
+    "fvu_test": 0.21265560388565063,
+    "depend_on_both": 0.3828125,
+    "arrangement_only": 0.390625,
+    "content_only": 0.1171875,
+    "stability": 0.649050235748291,
+    "stability_null_max": 0.1663519626755627,
+    "within_seq": 0.7494551521047423,
+    "across_seq": 0.635278473076604
+   },
+   "run": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl/attention_lane/place_model/exp2_biel_cells11_region8_20260930"
+  },
+  "C25": {
+   "rows": {
+    "train": 18890,
+    "val": 4736,
+    "test": 5919
+   },
+   "grid_head_scores_per_grid_not_contrasted": {
+    "full_refit_withheld_depth": 0.975332121065899,
+    "full_withheld_position_acc": 0.9958073816542731
+   },
+   "refit_margin": {
+    "prior": {
+     "estimate": 0.07890266918936428,
+     "ci95": [
+      0.07246412206088697,
+      0.08596031771902318
+     ]
+    },
+    "geometry_only": {
+     "estimate": 0.0248240488062762,
+     "ci95": [
+      0.023117151645382347,
+      0.026415429724837836
+     ]
+    },
+    "content_scrambled": {
+     "estimate": 0.02743035815369166,
+     "ci95": [
+      0.025527956421622876,
+      0.02937890286285315
+     ]
+    },
+    "relations_reassigned": {
+     "estimate": 0.0021131171360060375,
+     "ci95": [
+      0.0015225295946343282,
+      0.0027319910844150167
+     ]
+    },
+    "attention_reassigned": {
+     "estimate": 0.002536296894402157,
+     "ci95": [
+      0.00209089797041869,
+      0.003006180985305992
+     ]
+    }
+   },
+   "code_margin": {
+    "prior": {
+     "estimate": 0.07667805854302712,
+     "ci95": [
+      0.06993868227897876,
+      0.08242197140929715
+     ]
+    },
+    "geometry_only": {
+     "estimate": -0.03636859419136218,
+     "ci95": [
+      -0.041891946050017004,
+      -0.030466176506217614
+     ]
+    },
+    "content_scrambled": {
+     "estimate": -0.024346705674649582,
+     "ci95": [
+      -0.029070847301326468,
+      -0.019189771472241823
+     ]
+    }
+   },
+   "image_code_depth_full": 0.761643088594445,
+   "sensitivity": {
+    "arrangement": 0.5650144219398499,
+    "content": 0.8168904781341553,
+    "geometry": 0.5412822365760803
+   },
+   "relations_full": {
+    "depth": 0.899243337614375,
+    "occlusion": 0.738056893521347,
+    "touch": 0.8813295843092752
+   },
+   "patterns": {
+    "fvu_val": 0.23856334388256073,
+    "fvu_test": 0.23613274097442627,
+    "depend_on_both": 0.5546875,
+    "arrangement_only": 0.296875,
+    "content_only": 0.09765625,
+    "stability": 0.6612063646316528,
+    "stability_null_max": 0.16669490817816285,
+    "within_seq": 0.7449355196043045,
+    "across_seq": 0.6437126303252723
+   },
+   "run": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl/attention_lane/place_model/exp2_biel_cells11_biel33_20260930"
+  },
+  "D25": {
+   "rows": {
+    "train": 18890,
+    "val": 4736,
+    "test": 5919
+   },
+   "grid_head_scores_per_grid_not_contrasted": {
+    "full_refit_withheld_depth": 0.9738217532870889,
+    "full_withheld_position_acc": 0.9253588691970589
+   },
+   "refit_margin": {
+    "prior": {
+     "estimate": 0.12927944525300528,
+     "ci95": [
+      0.11963157119712342,
+      0.1391369899812364
+     ]
+    },
+    "geometry_only": {
+     "estimate": 0.012908846532943885,
+     "ci95": [
+      0.01117114428569751,
+      0.014892022068888743
+     ]
+    },
+    "content_scrambled": {
+     "estimate": 0.013572875652668959,
+     "ci95": [
+      0.011874381643743834,
+      0.015678812150788833
+     ]
+    },
+    "relations_reassigned": {
+     "estimate": -0.001937371931234888,
+     "ci95": [
+      -0.002667515328570866,
+      -0.001290192301783458
+     ]
+    },
+    "attention_reassigned": {
+     "estimate": -0.0026066705336963425,
+     "ci95": [
+      -0.002968215030985391,
+      -0.0022218514035046684
+     ]
+    }
+   },
+   "code_margin": {
+    "prior": {
+     "estimate": 0.09742022472987566,
+     "ci95": [
+      0.08882706189937946,
+      0.10500654257994649
+     ]
+    },
+    "geometry_only": {
+     "estimate": -0.04241118738309113,
+     "ci95": [
+      -0.04655420856143583,
+      -0.03740682636017318
+     ]
+    },
+    "content_scrambled": {
+     "estimate": -0.02319775872423757,
+     "ci95": [
+      -0.02708803771619872,
+      -0.01914974302410135
+     ]
+    }
+   },
+   "image_code_depth_full": 0.7353370200361224,
+   "sensitivity": {
+    "arrangement": 0.9652029871940613,
+    "content": 0.7870469093322754,
+    "geometry": 0.6029179692268372
+   },
+   "relations_full": {
+    "depth": 0.9168501658470652,
+    "occlusion": 0.7646134636378542,
+    "touch": 0.8871895069712166
+   },
+   "patterns": {
+    "fvu_val": 0.19302532076835632,
+    "fvu_test": 0.1899469792842865,
+    "depend_on_both": 0.41796875,
+    "arrangement_only": 0.453125,
+    "content_only": 0.0625,
+    "stability": 0.6174851655960083,
+    "stability_null_max": 0.1669512916709737,
+    "within_seq": 0.7726641558833305,
+    "across_seq": 0.6790028448547261
+   },
+   "run": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl/attention_lane/place_model/exp2_biel_native33_biel33_20261001"
+  },
+  "A": {
+   "rows": {
+    "train": 18890,
+    "val": 4736,
+    "test": 5919
+   },
+   "grid_head_scores_per_grid_not_contrasted": {
+    "full_refit_withheld_depth": 0.9733096373562726,
+    "full_withheld_position_acc": 0.9984348130137519
+   },
+   "refit_margin": {
+    "prior": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "geometry_only": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "content_scrambled": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "relations_reassigned": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "attention_reassigned": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    }
+   },
+   "code_margin": {
+    "prior": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "geometry_only": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "content_scrambled": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    }
+   },
+   "image_code_depth_full": 0.7515871948430141,
+   "sensitivity": {
+    "arrangement": 0.4483740031719208,
+    "content": 0.8225914239883423,
+    "geometry": 0.5028117895126343
+   },
+   "relations_full": {
+    "depth": 0.8857214778594926,
+    "occlusion": 0.7376046461740582,
+    "touch": 0.872607004420582
+   },
+   "patterns": {
+    "fvu_val": 0.25502678751945496,
+    "fvu_test": 0.25161442160606384,
+    "depend_on_both": 0.578125,
+    "arrangement_only": 0.2265625,
+    "content_only": 0.11328125,
+    "stability": 0.6535279750823975,
+    "stability_null_max": 0.1677511244249676,
+    "within_seq": 0.7369744871792261,
+    "across_seq": 0.618537922705349
+   },
+   "run": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl/attention_lane/place_model/s1b_biel_A_20261002"
+  },
+  "B": {
+   "rows": {
+    "train": 18890,
+    "val": 4736,
+    "test": 5919
+   },
+   "grid_head_scores_per_grid_not_contrasted": {
+    "full_refit_withheld_depth": 0.9752655054114743,
+    "full_withheld_position_acc": 0.9962012382511514
+   },
+   "refit_margin": {
+    "prior": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "geometry_only": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "content_scrambled": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "relations_reassigned": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "attention_reassigned": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    }
+   },
+   "code_margin": {
+    "prior": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "geometry_only": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "content_scrambled": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    }
+   },
+   "image_code_depth_full": 0.7567586721559316,
+   "sensitivity": {
+    "arrangement": 0.4954446852207184,
+    "content": 0.7982891798019409,
+    "geometry": 0.5185494422912598
+   },
+   "relations_full": {
+    "depth": 0.9000378331916492,
+    "occlusion": 0.7480502435112112,
+    "touch": 0.8818602140099796
+   },
+   "patterns": {
+    "fvu_val": 0.24827751517295837,
+    "fvu_test": 0.24449755251407623,
+    "depend_on_both": 0.4921875,
+    "arrangement_only": 0.32421875,
+    "content_only": 0.109375,
+    "stability": 0.6625069379806519,
+    "stability_null_max": 0.16688511713869092,
+    "within_seq": 0.718393956715702,
+    "across_seq": 0.5983484266998774
+   },
+   "run": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl/attention_lane/place_model/s1b_biel_B_20261002"
+  },
+  "C": {
+   "rows": {
+    "train": 18890,
+    "val": 4736,
+    "test": 5919
+   },
+   "grid_head_scores_per_grid_not_contrasted": {
+    "full_refit_withheld_depth": 0.9741629993598504,
+    "full_withheld_position_acc": 0.9957594084445639
+   },
+   "refit_margin": {
+    "prior": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "geometry_only": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "content_scrambled": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "relations_reassigned": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "attention_reassigned": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    }
+   },
+   "code_margin": {
+    "prior": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "geometry_only": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "content_scrambled": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    }
+   },
+   "image_code_depth_full": 0.758786552287512,
+   "sensitivity": {
+    "arrangement": 0.6080206036567688,
+    "content": 0.7976105809211731,
+    "geometry": 0.5520962476730347
+   },
+   "relations_full": {
+    "depth": 0.8995422236116383,
+    "occlusion": 0.7429871046067249,
+    "touch": 0.8797379621047736
+   },
+   "patterns": {
+    "fvu_val": 0.23764362931251526,
+    "fvu_test": 0.23455552756786346,
+    "depend_on_both": 0.51953125,
+    "arrangement_only": 0.296875,
+    "content_only": 0.12109375,
+    "stability": 0.6563440561294556,
+    "stability_null_max": 0.16777306237883355,
+    "within_seq": 0.7287720519005156,
+    "across_seq": 0.6252038902193024
+   },
+   "run": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl/attention_lane/place_model/s1b_biel_C_20261002"
+  },
+  "D": {
+   "rows": {
+    "train": 18890,
+    "val": 4736,
+    "test": 5919
+   },
+   "grid_head_scores_per_grid_not_contrasted": {
+    "full_refit_withheld_depth": 0.9778589984782985,
+    "full_withheld_position_acc": 0.946302148141376
+   },
+   "refit_margin": {
+    "prior": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "geometry_only": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "content_scrambled": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "relations_reassigned": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "attention_reassigned": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    }
+   },
+   "code_margin": {
+    "prior": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "geometry_only": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "content_scrambled": {
+     "estimate": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    }
+   },
+   "image_code_depth_full": 0.7156745590213645,
+   "sensitivity": {
+    "arrangement": 0.9140392541885376,
+    "content": 0.8143860697746277,
+    "geometry": 0.5875104665756226
+   },
+   "relations_full": {
+    "depth": 0.9173067567920583,
+    "occlusion": 0.7546728165197287,
+    "touch": 0.8882812380931582
+   },
+   "patterns": {
+    "fvu_val": 0.22677761316299438,
+    "fvu_test": 0.22406263649463654,
+    "depend_on_both": 0.515625,
+    "arrangement_only": 0.36328125,
+    "content_only": 0.05078125,
+    "stability": 0.6572622060775757,
+    "stability_null_max": 0.16733434586775864,
+    "within_seq": 0.732077658301527,
+    "across_seq": 0.6216189359919653
+   },
+   "run": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl/attention_lane/place_model/s1b_biel_D_20261002"
+  }
+ },
+ "common_targets": {
+  "rows": 30000,
+  "shared_test_rows": 5918,
+  "test_rows_dropped_per_arm": {
+   "A25": [
+    9282322
+   ],
+   "B25": [
+    9282362
+   ],
+   "C25": [
+    9282362
+   ],
+   "D25": [
+    9282362
+   ],
+   "A": [
+    9282322
+   ],
+   "B": [
+    9282362
+   ],
+   "C": [
+    9282362
+   ],
+   "D": [
+    9282362
+   ]
+  },
+  "arms": {
+   "A25": {
+    "grid": 8,
+    "image_code_depth_deviation_r2_on_8x8_targets": {
+     "estimate": 0.7631059139837055,
+     "ci95": [
+      0.7536147344853338,
+      0.7725903762081636
+     ],
+     "groups": 133
+    },
+    "scalefree_r2": {
+     "estimate": 0.7369193294211838,
+     "ci95": [
+      0.7240127682523346,
+      0.7507086633842064
+     ],
+     "groups": 133
+    },
+    "ordering": 0.8319395717471958,
+    "mae_metric": 0.2248031267763389,
+    "image_code_depth_deviation_r2_on_33x33_targets": {
+     "estimate": 0.7245548100408283,
+     "ci95": [
+      0.7142291788851386,
+      0.7357347817190255
+     ],
+     "groups": 133
+    },
+    "ordering_33x33": 0.8382179987738209
+   },
+   "B25": {
+    "grid": 11,
+    "image_code_depth_deviation_r2_on_8x8_targets": {
+     "estimate": 0.7744925667003493,
+     "ci95": [
+      0.7653549671466455,
+      0.7847104210573623
+     ],
+     "groups": 133
+    },
+    "scalefree_r2": {
+     "estimate": 0.7500093774980593,
+     "ci95": [
+      0.7377032447213935,
+      0.7631043893251869
+     ],
+     "groups": 133
+    },
+    "ordering": 0.8371825903925005,
+    "mae_metric": 0.21317343207617712,
+    "image_code_depth_deviation_r2_on_33x33_targets": {
+     "estimate": 0.7369995217478011,
+     "ci95": [
+      0.7269618053781536,
+      0.7480667308103665
+     ],
+     "groups": 133
+    },
+    "ordering_33x33": 0.8424249635248031
+   },
+   "C25": {
+    "grid": 11,
+    "image_code_depth_deviation_r2_on_8x8_targets": {
+     "estimate": 0.7680901607557349,
+     "ci95": [
+      0.7581477363075917,
+      0.7788423967420531
+     ],
+     "groups": 133
+    },
+    "scalefree_r2": {
+     "estimate": 0.743988181228886,
+     "ci95": [
+      0.7300005972982186,
+      0.7581770961296146
+     ],
+     "groups": 133
+    },
+    "ordering": 0.8378901506157613,
+    "mae_metric": 0.22068224288238533,
+    "image_code_depth_deviation_r2_on_33x33_targets": {
+     "estimate": 0.7300292663449988,
+     "ci95": [
+      0.7191388208359384,
+      0.7416644718037613
+     ],
+     "groups": 133
+    },
+    "ordering_33x33": 0.8431177310792297
+   },
+   "D25": {
+    "grid": 33,
+    "image_code_depth_deviation_r2_on_8x8_targets": {
+     "estimate": 0.7721399475716285,
+     "ci95": [
+      0.763438462416557,
+      0.7820966903001112
+     ],
+     "groups": 133
+    },
+    "scalefree_r2": {
+     "estimate": 0.7524332361610174,
+     "ci95": [
+      0.7403355303360146,
+      0.7669256012443181
+     ],
+     "groups": 133
+    },
+    "ordering": 0.8377513488644813,
+    "mae_metric": 0.2177975997068348,
+    "image_code_depth_deviation_r2_on_33x33_targets": {
+     "estimate": 0.7353114930668794,
+     "ci95": [
+      0.7255793645962072,
+      0.7461877131452564
+     ],
+     "groups": 133
+    },
+    "ordering_33x33": 0.8437168650642239
+   },
+   "A": {
+    "grid": 8,
+    "image_code_depth_deviation_r2_on_8x8_targets": {
+     "estimate": 0.7515702146803047,
+     "ci95": [
+      0.7414305970734579,
+      0.7615886164789574
+     ],
+     "groups": 133
+    },
+    "scalefree_r2": {
+     "estimate": 0.7240590745351123,
+     "ci95": [
+      0.7097869349919584,
+      0.7388521620598665
+     ],
+     "groups": 133
+    },
+    "ordering": 0.8284335160680485,
+    "mae_metric": 0.22832955118466672,
+    "image_code_depth_deviation_r2_on_33x33_targets": {
+     "estimate": 0.7142799170294929,
+     "ci95": [
+      0.7033174290223311,
+      0.7262498711918791
+     ],
+     "groups": 133
+    },
+    "ordering_33x33": 0.8356426504435858
+   },
+   "B": {
+    "grid": 11,
+    "image_code_depth_deviation_r2_on_8x8_targets": {
+     "estimate": 0.7636368604597659,
+     "ci95": [
+      0.7532236226148624,
+      0.7748897920508672
+     ],
+     "groups": 133
+    },
+    "scalefree_r2": {
+     "estimate": 0.7382767323379513,
+     "ci95": [
+      0.7254233787648154,
+      0.7523366081406457
+     ],
+     "groups": 133
+    },
+    "ordering": 0.8323173599311071,
+    "mae_metric": 0.21935442919190218,
+    "image_code_depth_deviation_r2_on_33x33_targets": {
+     "estimate": 0.7258961550534222,
+     "ci95": [
+      0.714499271684868,
+      0.7385252768487108
+     ],
+     "groups": 133
+    },
+    "ordering_33x33": 0.8395656118882451
+   },
+   "C": {
+    "grid": 11,
+    "image_code_depth_deviation_r2_on_8x8_targets": {
+     "estimate": 0.7646134592405053,
+     "ci95": [
+      0.7550278039152963,
+      0.7750018982041051
+     ],
+     "groups": 133
+    },
+    "scalefree_r2": {
+     "estimate": 0.7382868848258628,
+     "ci95": [
+      0.7250674398836708,
+      0.7531388807579459
+     ],
+     "groups": 133
+    },
+    "ordering": 0.8379869164133675,
+    "mae_metric": 0.22006423549446974,
+    "image_code_depth_deviation_r2_on_33x33_targets": {
+     "estimate": 0.726872388796362,
+     "ci95": [
+      0.716344818502437,
+      0.7392362118317773
+     ],
+     "groups": 133
+    },
+    "ordering_33x33": 0.8432706979492042
+   },
+   "D": {
+    "grid": 33,
+    "image_code_depth_deviation_r2_on_8x8_targets": {
+     "estimate": 0.7511175176034519,
+     "ci95": [
+      0.7415660420567111,
+      0.7617921039958544
+     ],
+     "groups": 133
+    },
+    "scalefree_r2": {
+     "estimate": 0.7363771729568069,
+     "ci95": [
+      0.7226384885456165,
+      0.7519084653744049
+     ],
+     "groups": 133
+    },
+    "ordering": 0.8335108720205137,
+    "mae_metric": 0.22664608440160114,
+    "image_code_depth_deviation_r2_on_33x33_targets": {
+     "estimate": 0.7156445536543595,
+     "ci95": [
+      0.7048824120955881,
+      0.7272378515624225
+     ],
+     "groups": 133
+    },
+    "ordering_33x33": 0.83994843463155
+   }
+  },
+  "paired": {
+   "B25_minus_A25": {
+    "estimate": 0.011386652716643852,
+    "ci95": [
+     0.0070745319234124865,
+     0.015457875200684545
+    ],
+    "groups": 133
+   },
+   "B25_minus_A25_33x33": {
+    "estimate": 0.01244471170697281,
+    "ci95": [
+     0.008581520106560317,
+     0.016191348415735652
+    ],
+    "groups": 133
+   },
+   "C25_minus_A25": {
+    "estimate": 0.004984246772029355,
+    "ci95": [
+     0.0006113740524437888,
+     0.009261909749477928
+    ],
+    "groups": 133
+   },
+   "C25_minus_A25_33x33": {
+    "estimate": 0.0054744563041703165,
+    "ci95": [
+     0.0014980557579309078,
+     0.009130751795421875
+    ],
+    "groups": 133
+   },
+   "D25_minus_A25": {
+    "estimate": 0.009034033587922985,
+    "ci95": [
+     0.0058996287041864605,
+     0.012440287779176365
+    ],
+    "groups": 133
+   },
+   "D25_minus_A25_33x33": {
+    "estimate": 0.01075668302605104,
+    "ci95": [
+     0.007930344445962618,
+     0.013640382846130767
+    ],
+    "groups": 133
+   },
+   "A_minus_A25": {
+    "estimate": -0.011535699303400815,
+    "ci95": [
+     -0.014080747290164411,
+     -0.008957107764899528
+    ],
+    "groups": 133
+   },
+   "A_minus_A25_33x33": {
+    "estimate": -0.01027489301133544,
+    "ci95": [
+     -0.012741007304248504,
+     -0.007829905898810675
+    ],
+    "groups": 133
+   },
+   "B_minus_A25": {
+    "estimate": 0.0005309464760603344,
+    "ci95": [
+     -0.0035224604669398447,
+     0.004811260143183452
+    ],
+    "groups": 133
+   },
+   "B_minus_A25_33x33": {
+    "estimate": 0.0013413450125939752,
+    "ci95": [
+     -0.0025403184947588807,
+     0.005284615675025916
+    ],
+    "groups": 133
+   },
+   "C_minus_A25": {
+    "estimate": 0.0015075452567998582,
+    "ci95": [
+     -0.0033546123531019933,
+     0.006173759563450026
+    ],
+    "groups": 133
+   },
+   "C_minus_A25_33x33": {
+    "estimate": 0.0023175787555336225,
+    "ci95": [
+     -0.001766164361731764,
+     0.006571618551160612
+    ],
+    "groups": 133
+   },
+   "D_minus_A25": {
+    "estimate": -0.011988396380253619,
+    "ci95": [
+     -0.016390454592361964,
+     -0.007494089670175561
+    ],
+    "groups": 133
+   },
+   "D_minus_A25_33x33": {
+    "estimate": -0.008910256386468807,
+    "ci95": [
+     -0.013075257870569564,
+     -0.004620016337548512
+    ],
+    "groups": 133
+   },
+   "C25_minus_B25": {
+    "estimate": -0.006402405944614498,
+    "ci95": [
+     -0.009306227424292376,
+     -0.003535477598762729
+    ],
+    "groups": 133
+   },
+   "C25_minus_B25_33x33": {
+    "estimate": -0.006970255402802494,
+    "ci95": [
+     -0.009739096064124302,
+     -0.004125583778071893
+    ],
+    "groups": 133
+   },
+   "D25_minus_B25": {
+    "estimate": -0.0023526191287208675,
+    "ci95": [
+     -0.005947999823051364,
+     0.0014226392010574225
+    ],
+    "groups": 133
+   },
+   "D25_minus_B25_33x33": {
+    "estimate": -0.0016880286809217715,
+    "ci95": [
+     -0.004943615481390171,
+     0.0017745010777194758
+    ],
+    "groups": 133
+   },
+   "A_minus_B25": {
+    "estimate": -0.022922352020044667,
+    "ci95": [
+     -0.026308930550799112,
+     -0.019346928843093778
+    ],
+    "groups": 133
+   },
+   "A_minus_B25_33x33": {
+    "estimate": -0.02271960471830825,
+    "ci95": [
+     -0.026285920740475498,
+     -0.019238272860914177
+    ],
+    "groups": 133
+   },
+   "B_minus_B25": {
+    "estimate": -0.010855706240583518,
+    "ci95": [
+     -0.013369431037065069,
+     -0.00837520208327956
+    ],
+    "groups": 133
+   },
+   "B_minus_B25_33x33": {
+    "estimate": -0.011103366694378836,
+    "ci95": [
+     -0.013380324699417887,
+     -0.008715781657464458
+    ],
+    "groups": 133
+   },
+   "C_minus_B25": {
+    "estimate": -0.009879107459843994,
+    "ci95": [
+     -0.01235105596693821,
+     -0.007011583900715701
+    ],
+    "groups": 133
+   },
+   "C_minus_B25_33x33": {
+    "estimate": -0.010127132951439188,
+    "ci95": [
+     -0.012512213706106345,
+     -0.007283027796111272
+    ],
+    "groups": 133
+   },
+   "D_minus_B25": {
+    "estimate": -0.02337504909689747,
+    "ci95": [
+     -0.027030292904793113,
+     -0.019270575496556877
+    ],
+    "groups": 133
+   },
+   "D_minus_B25_33x33": {
+    "estimate": -0.021354968093441618,
+    "ci95": [
+     -0.024879477244711862,
+     -0.01741716119718798
+    ],
+    "groups": 133
+   },
+   "D25_minus_C25": {
+    "estimate": 0.00404978681589363,
+    "ci95": [
+     0.0002526737607081942,
+     0.008208223055379658
+    ],
+    "groups": 133
+   },
+   "D25_minus_C25_33x33": {
+    "estimate": 0.005282226721880723,
+    "ci95": [
+     0.0019194793977405868,
+     0.009189867448695871
+    ],
+    "groups": 133
+   },
+   "A_minus_C25": {
+    "estimate": -0.01651994607543017,
+    "ci95": [
+     -0.02120224518170582,
+     -0.012320785811827266
+    ],
+    "groups": 133
+   },
+   "A_minus_C25_33x33": {
+    "estimate": -0.015749349315505756,
+    "ci95": [
+     -0.020132838141118492,
+     -0.011855455555482777
+    ],
+    "groups": 133
+   },
+   "B_minus_C25": {
+    "estimate": -0.0044533002959690204,
+    "ci95": [
+     -0.008154704423251034,
+     -0.0009182467056171373
+    ],
+    "groups": 133
+   },
+   "B_minus_C25_33x33": {
+    "estimate": -0.004133111291576341,
+    "ci95": [
+     -0.007587498277886481,
+     -0.0010275945599154447
+    ],
+    "groups": 133
+   },
+   "C_minus_C25": {
+    "estimate": -0.0034767015152294967,
+    "ci95": [
+     -0.005904895651445805,
+     -0.0009719639876447228
+    ],
+    "groups": 133
+   },
+   "C_minus_C25_33x33": {
+    "estimate": -0.003156877548636694,
+    "ci95": [
+     -0.005382045442381761,
+     -0.0009898724287166142
+    ],
+    "groups": 133
+   },
+   "D_minus_C25": {
+    "estimate": -0.016972643152282973,
+    "ci95": [
+     -0.02060968952712442,
+     -0.012996211933650735
+    ],
+    "groups": 133
+   },
+   "D_minus_C25_33x33": {
+    "estimate": -0.014384712690639123,
+    "ci95": [
+     -0.01794717828603953,
+     -0.01058337238494547
+    ],
+    "groups": 133
+   },
+   "A_minus_D25": {
+    "estimate": -0.0205697328913238,
+    "ci95": [
+     -0.023966117249724906,
+     -0.017114691795603484
+    ],
+    "groups": 133
+   },
+   "A_minus_D25_33x33": {
+    "estimate": -0.02103157603738648,
+    "ci95": [
+     -0.02416359792551592,
+     -0.017655548847079258
+    ],
+    "groups": 133
+   },
+   "B_minus_D25": {
+    "estimate": -0.00850308711186265,
+    "ci95": [
+     -0.012598108765529187,
+     -0.0046280260301313604
+    ],
+    "groups": 133
+   },
+   "B_minus_D25_33x33": {
+    "estimate": -0.009415338013457064,
+    "ci95": [
+     -0.013071086728395359,
+     -0.0059158230944502425
+    ],
+    "groups": 133
+   },
+   "C_minus_D25": {
+    "estimate": -0.007526488331123127,
+    "ci95": [
+     -0.011415205855116347,
+     -0.0035429510343605282
+    ],
+    "groups": 133
+   },
+   "C_minus_D25_33x33": {
+    "estimate": -0.008439104270517417,
+    "ci95": [
+     -0.0119106890366056,
+     -0.004529239650970062
+    ],
+    "groups": 133
+   },
+   "D_minus_D25": {
+    "estimate": -0.021022429968176604,
+    "ci95": [
+     -0.024133823237382283,
+     -0.017844210027523618
+    ],
+    "groups": 133
+   },
+   "D_minus_D25_33x33": {
+    "estimate": -0.019666939412519846,
+    "ci95": [
+     -0.022695819393523553,
+     -0.01660064827954004
+    ],
+    "groups": 133
+   },
+   "B_minus_A": {
+    "estimate": 0.01206664577946115,
+    "ci95": [
+     0.008898686809384998,
+     0.015263097685862089
+    ],
+    "groups": 133
+   },
+   "B_minus_A_33x33": {
+    "estimate": 0.011616238023929415,
+    "ci95": [
+     0.008700065804940477,
+     0.014741113735101355
+    ],
+    "groups": 133
+   },
+   "C_minus_A": {
+    "estimate": 0.013043244560200673,
+    "ci95": [
+     0.008933481326944654,
+     0.01740204856151985
+    ],
+    "groups": 133
+   },
+   "C_minus_A_33x33": {
+    "estimate": 0.012592471766869062,
+    "ci95": [
+     0.00868997472153985,
+     0.016517176077257854
+    ],
+    "groups": 133
+   },
+   "D_minus_A": {
+    "estimate": -0.0004526970768528038,
+    "ci95": [
+     -0.004947816710207151,
+     0.004296933797213772
+    ],
+    "groups": 133
+   },
+   "D_minus_A_33x33": {
+    "estimate": 0.001364636624866633,
+    "ci95": [
+     -0.0028070463112868844,
+     0.00561003070803622
+    ],
+    "groups": 133
+   },
+   "C_minus_B": {
+    "estimate": 0.0009765987807395238,
+    "ci95": [
+     -0.0019521070243081694,
+     0.00448820533311767
+    ],
+    "groups": 133
+   },
+   "C_minus_B_33x33": {
+    "estimate": 0.0009762337429396473,
+    "ci95": [
+     -0.001879397076899475,
+     0.004145654983454428
+    ],
+    "groups": 133
+   },
+   "D_minus_B": {
+    "estimate": -0.012519342856313953,
+    "ci95": [
+     -0.016740353419322437,
+     -0.00821835736765246
+    ],
+    "groups": 133
+   },
+   "D_minus_B_33x33": {
+    "estimate": -0.010251601399062782,
+    "ci95": [
+     -0.014038436657739952,
+     -0.006279901215539677
+    ],
+    "groups": 133
+   },
+   "D_minus_C": {
+    "estimate": -0.013495941637053477,
+    "ci95": [
+     -0.017445993372026396,
+     -0.009499257150279033
+    ],
+    "groups": 133
+   },
+   "D_minus_C_33x33": {
+    "estimate": -0.01122783514200243,
+    "ci95": [
+     -0.015044326213696427,
+     -0.007085694868032742
+    ],
+    "groups": 133
+   }
+  }
+ },
+ "cross_arm_paired": {
+  "shared_test_rows": 5918,
+  "per_arm_minus_reference": {
+   "B25_minus_A25": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": 0.0594805695441334,
+     "ci95": [
+      0.055544907664420724,
+      0.06358443063914136
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": -0.032254916468799494,
+     "ci95": [
+      -0.0370215972949215,
+      -0.02713205231066412
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": 0.004511259635328118,
+     "ci95": [
+      -0.003085041398443308,
+      0.012194306752653523
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": 0.011119777181229694,
+     "ci95": [
+      0.008468876533474964,
+      0.013385841543693894
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 181924,
+     "n_records_ref_only": 28,
+     "n_records_arm_only": 868,
+     "ref": {
+      "balanced_accuracy": 0.8882374398521855,
+      "accuracy": 0.8917954750335305
+     },
+     "arm": {
+      "balanced_accuracy": 0.8991364056153572,
+      "accuracy": 0.9023933070952705
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.01089896576317173,
+      "ci95": [
+       0.00884175859156435,
+       0.01288977391852198
+      ],
+      "groups": 133,
+      "n": 181924
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.010597832061740068,
+      "ci95": [
+       0.008700274793090951,
+       0.012520661650998298
+      ],
+      "groups": 133,
+      "n": 181924,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": -0.008673908664496471,
+     "ci95": [
+      -0.01426056084889807,
+      -0.0022836430073188
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117038,
+     "n_records_ref_only": 16,
+     "n_records_arm_only": 596,
+     "ref": {
+      "balanced_accuracy": 0.7447037102832225,
+      "accuracy": 0.6469266392111963
+     },
+     "arm": {
+      "balanced_accuracy": 0.7522803889941899,
+      "accuracy": 0.639997265845281
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.007576678710967455,
+      "ci95": [
+       0.00031365880152389725,
+       0.015113476470970843
+      ],
+      "groups": 133,
+      "n": 117038
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": -0.006929373365915344,
+      "ci95": [
+       -0.013079253660584425,
+       0.0004577125202428298
+      ],
+      "groups": 133,
+      "n": 117038,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": 0.0078070937736365266,
+     "ci95": [
+      0.00623863697831773,
+      0.009414588346053592
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 328544,
+     "n_records_ref_only": 70,
+     "n_records_arm_only": 2598,
+     "ref": {
+      "balanced_accuracy": 0.8723899636807461,
+      "accuracy": 0.8712318593552157
+     },
+     "arm": {
+      "balanced_accuracy": 0.8808969549758319,
+      "accuracy": 0.8789538083179118
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.008506991295085808,
+      "ci95": [
+       0.006821108229559078,
+       0.010147528338252417
+      ],
+      "groups": 133,
+      "n": 328544
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.007721948962696016,
+      "ci95": [
+       0.00612741295801941,
+       0.009323012210120647
+      ],
+      "groups": 133,
+      "n": 328544,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "C25_minus_A25": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": 0.17002430163391863,
+     "ci95": [
+      0.16680267084593892,
+      0.17346176470984942
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": 0.027749769027046192,
+     "ci95": [
+      0.02272590307217342,
+      0.03288330816891998
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": 0.006090202175858819,
+     "ci95": [
+      -4.765050018155293e-06,
+      0.012299636421194972
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": 0.01247309487532951,
+     "ci95": [
+      0.010027175868151375,
+      0.015121252948247378
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 181924,
+     "n_records_ref_only": 28,
+     "n_records_arm_only": 868,
+     "ref": {
+      "balanced_accuracy": 0.8882374398521855,
+      "accuracy": 0.8917954750335305
+     },
+     "arm": {
+      "balanced_accuracy": 0.8994354938418683,
+      "accuracy": 0.9025087399133704
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.011198053989682766,
+      "ci95": [
+       0.009102755623465278,
+       0.013260040889646635
+      ],
+      "groups": 133,
+      "n": 181924
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.010713264879839934,
+      "ci95": [
+       0.008733949188101919,
+       0.012593212551763757
+      ],
+      "groups": 133,
+      "n": 181924,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": 0.02841315261809236,
+     "ci95": [
+      0.022903451556016242,
+      0.03447530813517909
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117038,
+     "n_records_ref_only": 16,
+     "n_records_arm_only": 596,
+     "ref": {
+      "balanced_accuracy": 0.7447037102832225,
+      "accuracy": 0.6469266392111963
+     },
+     "arm": {
+      "balanced_accuracy": 0.7387054949732245,
+      "accuracy": 0.6740802132640681
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.005998215309998001,
+      "ci95": [
+       -0.014330882340418728,
+       0.0032824719183349527
+      ],
+      "groups": 133,
+      "n": 117038
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.027153574052871717,
+      "ci95": [
+       0.021022754550221304,
+       0.03406464840139106
+      ],
+      "groups": 133,
+      "n": 117038,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": 0.00857854970308502,
+     "ci95": [
+      0.007194482698902565,
+      0.009971390672400703
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 328544,
+     "n_records_ref_only": 70,
+     "n_records_arm_only": 2598,
+     "ref": {
+      "balanced_accuracy": 0.8723899636807461,
+      "accuracy": 0.8712318593552157
+     },
+     "arm": {
+      "balanced_accuracy": 0.881389903466425,
+      "accuracy": 0.8797360475309243
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.008999939785678923,
+      "ci95": [
+       0.00746936112032269,
+       0.01043332469146029
+      ],
+      "groups": 133,
+      "n": 328544
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.00850418817570858,
+      "ci95": [
+       0.0070541336240166185,
+       0.009895188804703185
+      ],
+      "groups": 133,
+      "n": 328544,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "D25_minus_A25": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": 0.5659068039328555,
+     "ci95": [
+      0.5561518215533432,
+      0.5779214392733194
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": -5.5651095780459315e-05,
+     "ci95": [
+      -0.0063385160090841195,
+      0.005288965302572369
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": 0.07964914280136882,
+     "ci95": [
+      0.07178044239825275,
+      0.08791454930895037
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": 0.029870331406644253,
+     "ci95": [
+      0.027665680357996658,
+      0.03223981567276613
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 181952,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 920,
+     "ref": {
+      "balanced_accuracy": 0.8882548247612557,
+      "accuracy": 0.8918121262750616
+     },
+     "arm": {
+      "balanced_accuracy": 0.9170610207540081,
+      "accuracy": 0.9200613348575448
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.02880619599275236,
+      "ci95": [
+       0.02659818003454988,
+       0.03087194654438294
+      ],
+      "groups": 133,
+      "n": 181952
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.028249208582483292,
+      "ci95": [
+       0.026181500526347486,
+       0.030047245932771582
+      ],
+      "groups": 133,
+      "n": 181952,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": 0.028402634206072752,
+     "ci95": [
+      0.023582780501035395,
+      0.03300049048032072
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117054,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 632,
+     "ref": {
+      "balanced_accuracy": 0.7446508754576481,
+      "accuracy": 0.6469150990141302
+     },
+     "arm": {
+      "balanced_accuracy": 0.7639672638631829,
+      "accuracy": 0.6744579424880824
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.019316388405534846,
+      "ci95": [
+       0.010290076351333976,
+       0.02854502742492647
+      ],
+      "groups": 133,
+      "n": 117054
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.027542843473952194,
+      "ci95": [
+       0.02246013699639614,
+       0.0330180724196868
+      ],
+      "groups": 133,
+      "n": 117054,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": 0.014069264069264073,
+     "ci95": [
+      0.012710722343220576,
+      0.015534112604022626
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 328614,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 2794,
+     "ref": {
+      "balanced_accuracy": 0.8723703230014026,
+      "accuracy": 0.8712166858380958
+     },
+     "arm": {
+      "balanced_accuracy": 0.8871718599334293,
+      "accuracy": 0.8851205365565679
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.014801536932026682,
+      "ci95": [
+       0.013495536753135366,
+       0.01616318737309022
+      ],
+      "groups": 133,
+      "n": 328614
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.013903850718472128,
+      "ci95": [
+       0.012533105391430295,
+       0.015296190509064795
+      ],
+      "groups": 133,
+      "n": 328614,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "A_minus_A25": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": 0.05459773701644902,
+     "ci95": [
+      0.050970192569619106,
+      0.05830116614182087
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": 0.03061049045310628,
+     "ci95": [
+      0.027925194775714566,
+      0.0332686687263301
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": -0.032895409190808855,
+     "ci95": [
+      -0.03464901623892401,
+      -0.031146560234825718
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": -0.001242069538158924,
+     "ci95": [
+      -0.0030310415182147415,
+      0.0006495675488813877
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 181952,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.8882548247612557,
+      "accuracy": 0.8918121262750616
+     },
+     "arm": {
+      "balanced_accuracy": 0.8857187090741188,
+      "accuracy": 0.8898006067534294
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.002536115687136964,
+      "ci95": [
+       -0.004268618908071634,
+       -0.0009127378848599129
+      ],
+      "groups": 133,
+      "n": 181952
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": -0.002011519521632079,
+      "ci95": [
+       -0.0035515269319942914,
+       -0.0005027489828293098
+      ],
+      "groups": 133,
+      "n": 181952,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": 0.016789183225761586,
+     "ci95": [
+      0.012957133966428643,
+      0.02037332036346537
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117054,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.7446508754576481,
+      "accuracy": 0.6469150990141302
+     },
+     "arm": {
+      "balanced_accuracy": 0.7376640751065608,
+      "accuracy": 0.6638047396927914
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.00698680035108723,
+      "ci95": [
+       -0.012146695623165763,
+       -0.0016160903767700463
+      ],
+      "groups": 133,
+      "n": 117054
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.01688964067866113,
+      "ci95": [
+       0.013060665927441397,
+       0.020678064034297967
+      ],
+      "groups": 133,
+      "n": 117054,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": -6.698691642929516e-05,
+     "ci95": [
+      -0.0011576819234782332,
+      0.0009689281027571265
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 328614,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.8723703230014026,
+      "accuracy": 0.8712166858380958
+     },
+     "arm": {
+      "balanced_accuracy": 0.8726208448694883,
+      "accuracy": 0.8711253933186048
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.00025052186808571797,
+      "ci95": [
+       -0.0009095008264931731,
+       0.0013873765508102757
+      ],
+      "groups": 133,
+      "n": 328614
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": -9.12925194909529e-05,
+      "ci95": [
+       -0.001180049298067585,
+       0.0009544579402812346
+      ],
+      "groups": 133,
+      "n": 328614,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "B_minus_A25": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": 0.10117576043422095,
+     "ci95": [
+      0.09735245117019276,
+      0.10499780532465572
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": 0.008476368909189933,
+     "ci95": [
+      0.0033466168867882255,
+      0.01399647384838971
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": -0.018196808821362754,
+     "ci95": [
+      -0.024679507186899676,
+      -0.01210886704492311
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": 0.012304811885817472,
+     "ci95": [
+      0.009826035962962644,
+      0.014661388889817424
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 181924,
+     "n_records_ref_only": 28,
+     "n_records_arm_only": 868,
+     "ref": {
+      "balanced_accuracy": 0.8882374398521855,
+      "accuracy": 0.8917954750335305
+     },
+     "arm": {
+      "balanced_accuracy": 0.9003570545911566,
+      "accuracy": 0.9038059849167784
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.012119614738971052,
+      "ci95": [
+       0.010102510917653162,
+       0.014331544788424832
+      ],
+      "groups": 133,
+      "n": 181924
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.01201050988324795,
+      "ci95": [
+       0.010146998184160838,
+       0.014065668984596807
+      ],
+      "groups": 133,
+      "n": 181924,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": 0.012261188689046354,
+     "ci95": [
+      0.0071045526143298735,
+      0.017769367051815404
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117038,
+     "n_records_ref_only": 16,
+     "n_records_arm_only": 596,
+     "ref": {
+      "balanced_accuracy": 0.7447037102832225,
+      "accuracy": 0.6469266392111963
+     },
+     "arm": {
+      "balanced_accuracy": 0.7486924866916731,
+      "accuracy": 0.6605546916386131
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.003988776408450634,
+      "ci95": [
+       -0.0034096915323394207,
+       0.011593873913387932
+      ],
+      "groups": 133,
+      "n": 117038
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.013628052427416737,
+      "ci95": [
+       0.007883471164814653,
+       0.02027991095262054
+      ],
+      "groups": 133,
+      "n": 117038,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": 0.008808880091407975,
+     "ci95": [
+      0.00738745489159769,
+      0.010081239895514882
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 328544,
+     "n_records_ref_only": 70,
+     "n_records_arm_only": 2598,
+     "ref": {
+      "balanced_accuracy": 0.8723899636807461,
+      "accuracy": 0.8712318593552157
+     },
+     "arm": {
+      "balanced_accuracy": 0.8818614780664913,
+      "accuracy": 0.8799095402746664
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.009471514385745228,
+      "ci95": [
+       0.008002467761042109,
+       0.01078698207551361
+      ],
+      "groups": 133,
+      "n": 328544
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.008677680919450667,
+      "ci95": [
+       0.007237320548935273,
+       0.009934701672022523
+      ],
+      "groups": 133,
+      "n": 328544,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "C_minus_A25": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": 0.21268346622692003,
+     "ci95": [
+      0.20844948672508634,
+      0.21654956079355864
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": 0.0068590452579196624,
+     "ci95": [
+      0.0008924841332338287,
+      0.011894694979280512
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": 0.021717449249816168,
+     "ci95": [
+      0.014997122957897997,
+      0.028198555005539253
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": 0.01209178779011181,
+     "ci95": [
+      0.009958801932375186,
+      0.014429191549343811
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 181924,
+     "n_records_ref_only": 28,
+     "n_records_arm_only": 868,
+     "ref": {
+      "balanced_accuracy": 0.8882374398521855,
+      "accuracy": 0.8917954750335305
+     },
+     "arm": {
+      "balanced_accuracy": 0.8997334683042739,
+      "accuracy": 0.9030474263978364
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.011496028452088414,
+      "ci95": [
+       0.009503717663750338,
+       0.013621889086239007
+      ],
+      "groups": 133,
+      "n": 181924
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.011251951364305974,
+      "ci95": [
+       0.009272242639939515,
+       0.013221016901843904
+      ],
+      "groups": 133,
+      "n": 181924,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": 0.028341995574152474,
+     "ci95": [
+      0.023038652207497547,
+      0.03405962887806164
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117038,
+     "n_records_ref_only": 16,
+     "n_records_arm_only": 596,
+     "ref": {
+      "balanced_accuracy": 0.7447037102832225,
+      "accuracy": 0.6469266392111963
+     },
+     "arm": {
+      "balanced_accuracy": 0.7434707632661085,
+      "accuracy": 0.6746441326748578
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.0012329470171139612,
+      "ci95": [
+       -0.00998861559276185,
+       0.00810695414121017
+      ],
+      "groups": 133,
+      "n": 117038
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.027717493463661376,
+      "ci95": [
+       0.021876683820319747,
+       0.03416661714424368
+      ],
+      "groups": 133,
+      "n": 117038,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": 0.007154323371795494,
+     "ci95": [
+      0.00572024554374902,
+      0.008541326975078735
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 328544,
+     "n_records_ref_only": 70,
+     "n_records_arm_only": 2598,
+     "ref": {
+      "balanced_accuracy": 0.8723899636807461,
+      "accuracy": 0.8712318593552157
+     },
+     "arm": {
+      "balanced_accuracy": 0.8798037765356492,
+      "accuracy": 0.8783207119898705
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.007413812854903168,
+      "ci95": [
+       0.005929473831814197,
+       0.008819650592850668
+      ],
+      "groups": 133,
+      "n": 328544
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.007088852634654719,
+      "ci95": [
+       0.0056697072015229845,
+       0.008484707157704953
+      ],
+      "groups": 133,
+      "n": 328544,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "D_minus_A25": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": 0.5185281020608372,
+     "ci95": [
+      0.5090665995396733,
+      0.5288775537939203
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": 0.027158526186908408,
+     "ci95": [
+      0.021465047568817727,
+      0.03267181051821638
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": 0.07279673784696782,
+     "ci95": [
+      0.06439187668530083,
+      0.08152991281819393
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": 0.030128499681572305,
+     "ci95": [
+      0.028140747886462907,
+      0.032265056508695836
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 181952,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 920,
+     "ref": {
+      "balanced_accuracy": 0.8882548247612557,
+      "accuracy": 0.8918121262750616
+     },
+     "arm": {
+      "balanced_accuracy": 0.9174423883408028,
+      "accuracy": 0.9205559708054871
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.029187563579547104,
+      "ci95": [
+       0.027181384704717794,
+       0.031227096860773334
+      ],
+      "groups": 133,
+      "n": 181952
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.028743844530425607,
+      "ci95": [
+       0.02686875549034906,
+       0.030533871620553637
+      ],
+      "groups": 133,
+      "n": 181952,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": 0.05141169499087483,
+     "ci95": [
+      0.045447121964846675,
+      0.05750684352762688
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117054,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 632,
+     "ref": {
+      "balanced_accuracy": 0.7446508754576481,
+      "accuracy": 0.6469150990141302
+     },
+     "arm": {
+      "balanced_accuracy": 0.7541377505281807,
+      "accuracy": 0.6992670049720642
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.009486875070532585,
+      "ci95": [
+       -0.0011621392228763124,
+       0.02013768879020011
+      ],
+      "groups": 133,
+      "n": 117054
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.052351905957933945,
+      "ci95": [
+       0.04625349504502846,
+       0.0594639770673509
+      ],
+      "groups": 133,
+      "n": 117054,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": 0.01502277152834774,
+     "ci95": [
+      0.013694578756291249,
+      0.016489573166183904
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 328614,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 2794,
+     "ref": {
+      "balanced_accuracy": 0.8723703230014026,
+      "accuracy": 0.8712166858380958
+     },
+     "arm": {
+      "balanced_accuracy": 0.8882564496853006,
+      "accuracy": 0.8860821510952059
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.015886126683897994,
+      "ci95": [
+       0.014379078480941995,
+       0.017406153849048044
+      ],
+      "groups": 133,
+      "n": 328614
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.014865465257110166,
+      "ci95": [
+       0.01352250654980559,
+       0.016302491452298534
+      ],
+      "groups": 133,
+      "n": 328614,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "C25_minus_B25": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": 0.11054373208978524,
+     "ci95": [
+      0.10794458167604445,
+      0.11301019889526516
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": 0.060004685495845686,
+     "ci95": [
+      0.05646741178529001,
+      0.06372502542602003
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": 0.0015789425405307008,
+     "ci95": [
+      -0.002817787935865708,
+      0.006765021260410743
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": 0.0013533176940998175,
+     "ci95": [
+      -0.0004970241272904505,
+      0.003367851918496784
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 182792,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.8988609232113998,
+      "accuracy": 0.9021948444133222
+     },
+     "arm": {
+      "balanced_accuracy": 0.8992524213547842,
+      "accuracy": 0.9023808481771631
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.0003914981433844611,
+      "ci95": [
+       -0.0011101080965809583,
+       0.0017829299971569286
+      ],
+      "groups": 133,
+      "n": 182792
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.0001860037638408683,
+      "ci95": [
+       -0.0013845243359986322,
+       0.001650732877929013
+      ],
+      "groups": 133,
+      "n": 182792,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": 0.037087061282588825,
+     "ci95": [
+      0.03161763148828871,
+      0.042297986554954446
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117634,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.7517907019554548,
+      "accuracy": 0.6391094411479674
+     },
+     "arm": {
+      "balanced_accuracy": 0.7380208423642488,
+      "accuracy": 0.6730622099052995
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.013769859591206024,
+      "ci95": [
+       -0.02188043649490881,
+       -0.005291632371577112
+      ],
+      "groups": 133,
+      "n": 117634
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.033952768757332066,
+      "ci95": [
+       0.02708026917908395,
+       0.03983804276637019
+      ],
+      "groups": 133,
+      "n": 117634,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": 0.0007714559294484948,
+     "ci95": [
+      -0.0004860919484400424,
+      0.0018653534226083749
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 331142,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.8808628457474756,
+      "accuracy": 0.8790126290231985
+     },
+     "arm": {
+      "balanced_accuracy": 0.8813862214863322,
+      "accuracy": 0.879809870085945
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.0005233757388565241,
+      "ci95": [
+       -0.0007273448411185823,
+       0.0016850704155620443
+      ],
+      "groups": 133,
+      "n": 331142
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.0007972410627464955,
+      "ci95": [
+       -0.0004201812612440214,
+       0.0018285758343410533
+      ],
+      "groups": 133,
+      "n": 331142,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "D25_minus_B25": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": 0.506426234388722,
+     "ci95": [
+      0.4985122306901391,
+      0.5148165115669732
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": 0.03219926537301904,
+     "ci95": [
+      0.026617761641598656,
+      0.03802094386570778
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": 0.07513788316604071,
+     "ci95": [
+      0.07105607504313705,
+      0.07921403353096218
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": 0.01875055422541456,
+     "ci95": [
+      0.016532843397109084,
+      0.021140717213026204
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 182792,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 80,
+     "ref": {
+      "balanced_accuracy": 0.8988609232113998,
+      "accuracy": 0.9021948444133222
+     },
+     "arm": {
+      "balanced_accuracy": 0.9169006093381523,
+      "accuracy": 0.9199582038601252
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.018039686126752552,
+      "ci95": [
+       0.01597492564653934,
+       0.020047034359982063
+      ],
+      "groups": 133,
+      "n": 182792
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.017763359446802924,
+      "ci95": [
+       0.01586871926068346,
+       0.019524766754779214
+      ],
+      "groups": 133,
+      "n": 182792,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": 0.03707654287056922,
+     "ci95": [
+      0.03175664616600833,
+      0.04248155470661718
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117634,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 52,
+     "ref": {
+      "balanced_accuracy": 0.7517907019554548,
+      "accuracy": 0.6391094411479674
+     },
+     "arm": {
+      "balanced_accuracy": 0.7645663854687054,
+      "accuracy": 0.6736487750140265
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.012775683513250535,
+      "ci95": [
+       0.005128509737899598,
+       0.02132958076820769
+      ],
+      "groups": 133,
+      "n": 117634
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.03453933386605913,
+      "ci95": [
+       0.028741013095349034,
+       0.04051835647386214
+      ],
+      "groups": 133,
+      "n": 117634,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": 0.006262170295627545,
+     "ci95": [
+      0.0048633161827649285,
+      0.007735721018517661
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 331142,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 266,
+     "ref": {
+      "balanced_accuracy": 0.8808628457474756,
+      "accuracy": 0.8790126290231985
+     },
+     "arm": {
+      "balanced_accuracy": 0.8872015607605742,
+      "accuracy": 0.8852395648996503
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.0063387150130985725,
+      "ci95": [
+       0.004904746581809297,
+       0.007851786414139505
+      ],
+      "groups": 133,
+      "n": 331142
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.006226935876451794,
+      "ci95": [
+       0.004770645628712268,
+       0.007719545481927301
+      ],
+      "groups": 133,
+      "n": 331142,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "A_minus_B25": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": -0.0048828325276843755,
+     "ci95": [
+      -0.008090119137080213,
+      -0.0014018159696582977
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": 0.06286540692190577,
+     "ci95": [
+      0.05814872174974417,
+      0.0676774520464954
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": -0.03740666882613697,
+     "ci95": [
+      -0.044861672977504714,
+      -0.030765320649375615
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": -0.012361846719388619,
+     "ci95": [
+      -0.01498532343783121,
+      -0.009866955925576206
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 181924,
+     "n_records_ref_only": 868,
+     "n_records_arm_only": 28,
+     "ref": {
+      "balanced_accuracy": 0.8991364056153572,
+      "accuracy": 0.9023933070952705
+     },
+     "arm": {
+      "balanced_accuracy": 0.8857009141574914,
+      "accuracy": 0.8897836459180757
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.013435491457865822,
+      "ci95": [
+       -0.01564978193522525,
+       -0.011244166249255486
+      ],
+      "groups": 133,
+      "n": 181924
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": -0.012609661177194873,
+      "ci95": [
+       -0.014944630552701519,
+       -0.01040535428006833
+      ],
+      "groups": 133,
+      "n": 181924,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": 0.02546309189025806,
+     "ci95": [
+      0.01876510883699384,
+      0.03127659421198375
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117038,
+     "n_records_ref_only": 596,
+     "n_records_arm_only": 16,
+     "ref": {
+      "balanced_accuracy": 0.7522803889941899,
+      "accuracy": 0.639997265845281
+     },
+     "arm": {
+      "balanced_accuracy": 0.7376866764992183,
+      "accuracy": 0.6638271330678924
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.014593712494971656,
+      "ci95": [
+       -0.022311818389804717,
+       -0.007249849863580941
+      ],
+      "groups": 133,
+      "n": 117038
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.023829867222611458,
+      "ci95": [
+       0.016470870127146365,
+       0.029720982210284467
+      ],
+      "groups": 133,
+      "n": 117038,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": -0.007874080690065823,
+     "ci95": [
+      -0.009635798557822947,
+      -0.006350154733435779
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 328544,
+     "n_records_ref_only": 2598,
+     "n_records_arm_only": 70,
+     "ref": {
+      "balanced_accuracy": 0.8808969549758319,
+      "accuracy": 0.8789538083179118
+     },
+     "arm": {
+      "balanced_accuracy": 0.872637883766041,
+      "accuracy": 0.8711375036524788
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.008259071209790858,
+      "ci95": [
+       -0.010036414865629959,
+       -0.006605904774914931
+      ],
+      "groups": 133,
+      "n": 328544
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": -0.007816304665432941,
+      "ci95": [
+       -0.009621737696426762,
+       -0.0062151118312526185
+      ],
+      "groups": 133,
+      "n": 328544,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "B_minus_B25": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": 0.04169519089008755,
+     "ci95": [
+      0.03946642654047608,
+      0.043878377486809526
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": 0.04073128537798943,
+     "ci95": [
+      0.03776275244900877,
+      0.04352044023780318
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": -0.022708068456690874,
+     "ci95": [
+      -0.025241921395247773,
+      -0.0198764273057948
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": 0.0011850347045877776,
+     "ci95": [
+      -0.00024590848025045684,
+      0.0027061741568311874
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 182792,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.8988609232113998,
+      "accuracy": 0.9021948444133222
+     },
+     "arm": {
+      "balanced_accuracy": 0.9000354094997931,
+      "accuracy": 0.9035515777495733
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.0011744862883933394,
+      "ci95": [
+       -0.00027947631366151133,
+       0.002382857691251244
+      ],
+      "groups": 133,
+      "n": 182792
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.0013567333362510395,
+      "ci95": [
+       -2.1646645296242618e-06,
+       0.0025723194610500887
+      ],
+      "groups": 133,
+      "n": 182792,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": 0.020935097353542827,
+     "ci95": [
+      0.0173853947174009,
+      0.024396815394501597
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117634,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.7517907019554548,
+      "accuracy": 0.6391094411479674
+     },
+     "arm": {
+      "balanced_accuracy": 0.7481096644317206,
+      "accuracy": 0.659766734107486
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.0036810375237342763,
+      "ci95": [
+       -0.008908014291046786,
+       0.0014452534602491709
+      ],
+      "groups": 133,
+      "n": 117634
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.020657292959518507,
+      "ci95": [
+       0.01696456473677231,
+       0.02423995447099147
+      ],
+      "groups": 133,
+      "n": 117634,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": 0.001001786317771448,
+     "ci95": [
+      5.707298430921075e-05,
+      0.0018159030400738472
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 331142,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.8808628457474756,
+      "accuracy": 0.8790126290231985
+     },
+     "arm": {
+      "balanced_accuracy": 0.8818654290656114,
+      "accuracy": 0.8800001207941004
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.0010025833181357413,
+      "ci95": [
+       1.2003911933164433e-05,
+       0.0019078435418638366
+      ],
+      "groups": 133,
+      "n": 331142
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.0009874917709019092,
+      "ci95": [
+       3.638683392500355e-05,
+       0.0017929485442524703
+      ],
+      "groups": 133,
+      "n": 331142,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "C_minus_B25": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": 0.15320289668278664,
+     "ci95": [
+      0.14993327953983837,
+      0.1564584140101606
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": 0.03911396172671916,
+     "ci95": [
+      0.03491608141161707,
+      0.043382722949746017
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": 0.017206189614488047,
+     "ci95": [
+      0.012831714905314859,
+      0.022016260482415555
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": 0.0009720106088821176,
+     "ci95": [
+      -0.0011006122635388946,
+      0.002915854616285066
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 182792,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.8988609232113998,
+      "accuracy": 0.9021948444133222
+     },
+     "arm": {
+      "balanced_accuracy": 0.8995397609558604,
+      "accuracy": 0.9029115059740033
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.0006788377444606475,
+      "ci95": [
+       -0.0008871506698639814,
+       0.0023204675810735032
+      ],
+      "groups": 133,
+      "n": 182792
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.0007166615606809926,
+      "ci95": [
+       -0.0008076832996185311,
+       0.0022314528147773555
+      ],
+      "groups": 133,
+      "n": 182792,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": 0.03701590423864895,
+     "ci95": [
+      0.03141131953025351,
+      0.04175928544787714
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117634,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.7517907019554548,
+      "accuracy": 0.6391094411479674
+     },
+     "arm": {
+      "balanced_accuracy": 0.7430460199560559,
+      "accuracy": 0.6737422853936788
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.008744681999398929,
+      "ci95": [
+       -0.016931305893287438,
+       -9.718486297781567e-05
+      ],
+      "groups": 133,
+      "n": 117634
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.034632844245711274,
+      "ci95": [
+       0.028268737411232946,
+       0.04047654921606415
+      ],
+      "groups": 133,
+      "n": 117634,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": -0.0006527704018410331,
+     "ci95": [
+      -0.0019427053977359736,
+      0.0006165612051211297
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 331142,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.8808628457474756,
+      "accuracy": 0.8790126290231985
+     },
+     "arm": {
+      "balanced_accuracy": 0.8797478625845154,
+      "accuracy": 0.8783543011759306
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.0011149831629602147,
+      "ci95": [
+       -0.0024598282666592197,
+       0.0002083356643191478
+      ],
+      "groups": 133,
+      "n": 331142
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": -0.0006583278472679394,
+      "ci95": [
+       -0.0019507097184161964,
+       0.0006094110269373331
+      ],
+      "groups": 133,
+      "n": 331142,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "D_minus_B25": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": 0.4590475325167038,
+     "ci95": [
+      0.45102218731894445,
+      0.46676412713496435
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": 0.0594134426557079,
+     "ci95": [
+      0.05422462240508986,
+      0.06479491861366943
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": 0.0682854782116397,
+     "ci95": [
+      0.06432802058789347,
+      0.07267584538693468
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": 0.01900872250034261,
+     "ci95": [
+      0.01679008989306693,
+      0.021478446063426564
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 182792,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 80,
+     "ref": {
+      "balanced_accuracy": 0.8988609232113998,
+      "accuracy": 0.9021948444133222
+     },
+     "arm": {
+      "balanced_accuracy": 0.9173292378277685,
+      "accuracy": 0.9205052737537748
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.018468314616368775,
+      "ci95": [
+       0.01636823170598088,
+       0.020543372288444425
+      ],
+      "groups": 133,
+      "n": 182792
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.018310429340452537,
+      "ci95": [
+       0.016308148727167744,
+       0.02034991865538867
+      ],
+      "groups": 133,
+      "n": 182792,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": 0.0600856036553713,
+     "ci95": [
+      0.05419589311785328,
+      0.06521267695332442
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117634,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 52,
+     "ref": {
+      "balanced_accuracy": 0.7517907019554548,
+      "accuracy": 0.6391094411479674
+     },
+     "arm": {
+      "balanced_accuracy": 0.7546546268955,
+      "accuracy": 0.6984460275090535
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.0028639249400451705,
+      "ci95": [
+       -0.008688514126775404,
+       0.012888498714666968
+      ],
+      "groups": 133,
+      "n": 117634
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.05933658636108608,
+      "ci95": [
+       0.05329761008541754,
+       0.06483560608997099
+      ],
+      "groups": 133,
+      "n": 117634,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": 0.007215677754711214,
+     "ci95": [
+      0.005736997551442996,
+      0.008624997034625288
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 331142,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 266,
+     "ref": {
+      "balanced_accuracy": 0.8808628457474756,
+      "accuracy": 0.8790126290231985
+     },
+     "arm": {
+      "balanced_accuracy": 0.8883005300228984,
+      "accuracy": 0.8862210169655313
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.007437684275422796,
+      "ci95": [
+       0.005843249132901601,
+       0.009038796975956425
+      ],
+      "groups": 133,
+      "n": 331142
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.007208387942332897,
+      "ci95": [
+       0.005699901349045814,
+       0.008634161493673059
+      ],
+      "groups": 133,
+      "n": 331142,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "D25_minus_C25": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": 0.39588250229893684,
+     "ci95": [
+      0.38686015485753494,
+      0.40555498376307314
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": -0.027805420122826652,
+     "ci95": [
+      -0.03179819879775639,
+      -0.023769490326599196
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": 0.07355894062551001,
+     "ci95": [
+      0.06899387399356946,
+      0.07817285681522347
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": 0.017397236531314742,
+     "ci95": [
+      0.015038680674984652,
+      0.019651842410921116
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 182792,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 80,
+     "ref": {
+      "balanced_accuracy": 0.8992524213547842,
+      "accuracy": 0.9023808481771631
+     },
+     "arm": {
+      "balanced_accuracy": 0.9169006093381523,
+      "accuracy": 0.9199582038601252
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.01764818798336809,
+      "ci95": [
+       0.01561372675495204,
+       0.019817554193604033
+      ],
+      "groups": 133,
+      "n": 182792
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.017577355682962054,
+      "ci95": [
+       0.015578512170006147,
+       0.01952345153245087
+      ],
+      "groups": 133,
+      "n": 182792,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": -1.0518412019611298e-05,
+     "ci95": [
+      -0.006131943289580948,
+      0.005970686781402576
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117634,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 52,
+     "ref": {
+      "balanced_accuracy": 0.7380208423642488,
+      "accuracy": 0.6730622099052995
+     },
+     "arm": {
+      "balanced_accuracy": 0.7645663854687054,
+      "accuracy": 0.6736487750140265
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.02654554310445656,
+      "ci95": [
+       0.018172760078680544,
+       0.03436312190411993
+      ],
+      "groups": 133,
+      "n": 117634
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.0005865651087270687,
+      "ci95": [
+       -0.005448919144566969,
+       0.006955436130728415
+      ],
+      "groups": 133,
+      "n": 117634,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": 0.0054907143661790505,
+     "ci95": [
+      0.004132508163140153,
+      0.006894241970846018
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 331142,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 266,
+     "ref": {
+      "balanced_accuracy": 0.8813862214863322,
+      "accuracy": 0.879809870085945
+     },
+     "arm": {
+      "balanced_accuracy": 0.8872015607605742,
+      "accuracy": 0.8852395648996503
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.0058153392742420484,
+      "ci95": [
+       0.004471464211168993,
+       0.007105920439923879
+      ],
+      "groups": 133,
+      "n": 331142
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.005429694813705299,
+      "ci95": [
+       0.004088727524044252,
+       0.006791746034374288
+      ],
+      "groups": 133,
+      "n": 331142,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "A_minus_C25": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": -0.11542656461746961,
+     "ci95": [
+      -0.11910764581438317,
+      -0.11169905625438191
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": 0.002860721426060088,
+     "ci95": [
+      -0.0021459725769478947,
+      0.0082240530602248
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": -0.03898561136666767,
+     "ci95": [
+      -0.04568260302253955,
+      -0.032999025743278565
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": -0.013715164413488436,
+     "ci95": [
+      -0.016142483893815472,
+      -0.011257748851853782
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 181924,
+     "n_records_ref_only": 868,
+     "n_records_arm_only": 28,
+     "ref": {
+      "balanced_accuracy": 0.8994354938418683,
+      "accuracy": 0.9025087399133704
+     },
+     "arm": {
+      "balanced_accuracy": 0.8857009141574914,
+      "accuracy": 0.8897836459180757
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.013734579684376858,
+      "ci95": [
+       -0.01592475256550564,
+       -0.011807612202213222
+      ],
+      "groups": 133,
+      "n": 181924
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": -0.012725093995294739,
+      "ci95": [
+       -0.014918546204455409,
+       -0.01075496394672297
+      ],
+      "groups": 133,
+      "n": 181924,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": -0.011623969392330773,
+     "ci95": [
+      -0.01772387395605888,
+      -0.0058683751761730504
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117038,
+     "n_records_ref_only": 596,
+     "n_records_arm_only": 16,
+     "ref": {
+      "balanced_accuracy": 0.7387054949732245,
+      "accuracy": 0.6740802132640681
+     },
+     "arm": {
+      "balanced_accuracy": 0.7376866764992183,
+      "accuracy": 0.6638271330678924
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.0010188184740062,
+      "ci95": [
+       -0.008962200572949736,
+       0.006610999332530403
+      ],
+      "groups": 133,
+      "n": 117038
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": -0.010253080196175601,
+      "ci95": [
+       -0.01653334891842018,
+       -0.004837568640726535
+      ],
+      "groups": 133,
+      "n": 117038,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": -0.008645536619514317,
+     "ci95": [
+      -0.01016678776768965,
+      -0.007131198947014358
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 328544,
+     "n_records_ref_only": 2598,
+     "n_records_arm_only": 70,
+     "ref": {
+      "balanced_accuracy": 0.881389903466425,
+      "accuracy": 0.8797360475309243
+     },
+     "arm": {
+      "balanced_accuracy": 0.872637883766041,
+      "accuracy": 0.8711375036524788
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.008752019700383973,
+      "ci95": [
+       -0.010320668749533671,
+       -0.007206150971492617
+      ],
+      "groups": 133,
+      "n": 328544
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": -0.008598543878445506,
+      "ci95": [
+       -0.010107456710551799,
+       -0.007144796020234008
+      ],
+      "groups": 133,
+      "n": 328544,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "B_minus_C25": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": -0.06884854119969767,
+     "ci95": [
+      -0.07164871236196643,
+      -0.06623025482236627
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": -0.01927340011785626,
+     "ci95": [
+      -0.023278232662036984,
+      -0.015009227646496483
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": -0.024287010997221574,
+     "ci95": [
+      -0.02750152620816579,
+      -0.02112569052282721
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": -0.00016828298951203954,
+     "ci95": [
+      -0.002095732203769203,
+      0.0015579977936934412
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 182792,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.8992524213547842,
+      "accuracy": 0.9023808481771631
+     },
+     "arm": {
+      "balanced_accuracy": 0.9000354094997931,
+      "accuracy": 0.9035515777495733
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.0007829881450088783,
+      "ci95": [
+       -0.0008825816718344037,
+       0.0024143406286380275
+      ],
+      "groups": 133,
+      "n": 182792
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.001170729572410171,
+      "ci95": [
+       -0.0005102577389552899,
+       0.0028200592590528683
+      ],
+      "groups": 133,
+      "n": 182792,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": -0.016151963929046005,
+     "ci95": [
+      -0.02143306403249874,
+      -0.010300023232755782
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117634,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.7380208423642488,
+      "accuracy": 0.6730622099052995
+     },
+     "arm": {
+      "balanced_accuracy": 0.7481096644317206,
+      "accuracy": 0.659766734107486
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.010088822067471748,
+      "ci95": [
+       0.002185964648635036,
+       0.017605829850370472
+      ],
+      "groups": 133,
+      "n": 117634
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": -0.013295475797813558,
+      "ci95": [
+       -0.018875660980796224,
+       -0.00693371736761032
+      ],
+      "groups": 133,
+      "n": 117634,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": 0.00023033038832295325,
+     "ci95": [
+      -0.0008258942053574336,
+      0.0012610662436467143
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 331142,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.8813862214863322,
+      "accuracy": 0.879809870085945
+     },
+     "arm": {
+      "balanced_accuracy": 0.8818654290656114,
+      "accuracy": 0.8800001207941004
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.0004792075792792172,
+      "ci95": [
+       -0.0006343013938012453,
+       0.0016254461585154332
+      ],
+      "groups": 133,
+      "n": 331142
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.0001902507081554137,
+      "ci95": [
+       -0.0008819540429466241,
+       0.0012400289368516323
+      ],
+      "groups": 133,
+      "n": 331142,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "C_minus_C25": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": 0.042659164593001404,
+     "ci95": [
+      0.03927215956174028,
+      0.046012600563410354
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": -0.02089072376912653,
+     "ci95": [
+      -0.023663409856439655,
+      -0.018572501209570068
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": 0.015627247073957348,
+     "ci95": [
+      0.01320059452675358,
+      0.01832736479883801
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": -0.00038130708521769927,
+     "ci95": [
+      -0.0020220964270568887,
+      0.0016017255917967742
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 182792,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.8992524213547842,
+      "accuracy": 0.9023808481771631
+     },
+     "arm": {
+      "balanced_accuracy": 0.8995397609558604,
+      "accuracy": 0.9029115059740033
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.0002873396010761864,
+      "ci95": [
+       -0.0010245812157736011,
+       0.001981777527845187
+      ],
+      "groups": 133,
+      "n": 182792
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.0005306577968401243,
+      "ci95": [
+       -0.0008376399330369317,
+       0.0022741791951519062
+      ],
+      "groups": 133,
+      "n": 182792,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": -7.115704393988325e-05,
+     "ci95": [
+      -0.0026259110508206,
+      0.002756284220023223
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117634,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.7380208423642488,
+      "accuracy": 0.6730622099052995
+     },
+     "arm": {
+      "balanced_accuracy": 0.7430460199560559,
+      "accuracy": 0.6737422853936788
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.005025177591807095,
+      "ci95": [
+       -0.00082424661023891,
+       0.01100275911096982
+      ],
+      "groups": 133,
+      "n": 117634
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.00068007548837921,
+      "ci95": [
+       -0.0021773530712316095,
+       0.00370891896975272
+      ],
+      "groups": 133,
+      "n": 117634,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": -0.0014242263312895282,
+     "ci95": [
+      -0.0024050076308792015,
+      -0.0005325818778709053
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 331142,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.8813862214863322,
+      "accuracy": 0.879809870085945
+     },
+     "arm": {
+      "balanced_accuracy": 0.8797478625845154,
+      "accuracy": 0.8783543011759306
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.0016383589018167388,
+      "ci95": [
+       -0.002656665610758052,
+       -0.0007081435775900761
+      ],
+      "groups": 133,
+      "n": 331142
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": -0.0014555689100144349,
+      "ci95": [
+       -0.002438521590934391,
+       -0.0005392818626887459
+      ],
+      "groups": 133,
+      "n": 331142,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "D_minus_C25": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": 0.3485038004269186,
+     "ci95": [
+      0.3396295050896355,
+      0.35734867736533454
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": -0.0005912428401377846,
+     "ci95": [
+      -0.004504549499273885,
+      0.0032631093262451526
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": 0.066706535671109,
+     "ci95": [
+      0.0607509830004155,
+      0.07224754336817028
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": 0.017655404806242798,
+     "ci95": [
+      0.014944174477727347,
+      0.020150420476573328
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 182792,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 80,
+     "ref": {
+      "balanced_accuracy": 0.8992524213547842,
+      "accuracy": 0.9023808481771631
+     },
+     "arm": {
+      "balanced_accuracy": 0.9173292378277685,
+      "accuracy": 0.9205052737537748
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.018076816472984314,
+      "ci95": [
+       0.015854113533004952,
+       0.02015310166609812
+      ],
+      "groups": 133,
+      "n": 182792
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.018124425576611668,
+      "ci95": [
+       0.016009074700106075,
+       0.020259491390660765
+      ],
+      "groups": 133,
+      "n": 182792,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": 0.02299854237278247,
+     "ci95": [
+      0.017975042245946676,
+      0.02792532805944796
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117634,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 52,
+     "ref": {
+      "balanced_accuracy": 0.7380208423642488,
+      "accuracy": 0.6730622099052995
+     },
+     "arm": {
+      "balanced_accuracy": 0.7546546268955,
+      "accuracy": 0.6984460275090535
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.016633784531251194,
+      "ci95": [
+       0.007295938362871343,
+       0.02458640173717654
+      ],
+      "groups": 133,
+      "n": 117634
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.025383817603754015,
+      "ci95": [
+       0.02073268674180199,
+       0.030196017029837433
+      ],
+      "groups": 133,
+      "n": 117634,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": 0.006444221825262718,
+     "ci95": [
+      0.0050344522525119055,
+      0.007757401439270078
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 331142,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 266,
+     "ref": {
+      "balanced_accuracy": 0.8813862214863322,
+      "accuracy": 0.879809870085945
+     },
+     "arm": {
+      "balanced_accuracy": 0.8883005300228984,
+      "accuracy": 0.8862210169655313
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.0069143085365662715,
+      "ci95": [
+       0.0055088880407395185,
+       0.0082345394583541
+      ],
+      "groups": 133,
+      "n": 331142
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.006411146879586401,
+      "ci95": [
+       0.0050071781379952725,
+       0.0077397589295865035
+      ],
+      "groups": 133,
+      "n": 331142,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "A_minus_D25": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": -0.5113090669164064,
+     "ci95": [
+      -0.5204896017709268,
+      -0.5023430988546372
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": 0.03066614154888674,
+     "ci95": [
+      0.02445921385096801,
+      0.03722833447739983
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": -0.11254455199217768,
+     "ci95": [
+      -0.12099891101022936,
+      -0.10533378151859113
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": -0.03111240094480318,
+     "ci95": [
+      -0.0335986097869173,
+      -0.028939784603775214
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 181952,
+     "n_records_ref_only": 920,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.9170610207540081,
+      "accuracy": 0.9200613348575448
+     },
+     "arm": {
+      "balanced_accuracy": 0.8857187090741188,
+      "accuracy": 0.8898006067534294
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.03134231167988932,
+      "ci95": [
+       -0.033473408274434964,
+       -0.029315001588368708
+      ],
+      "groups": 133,
+      "n": 181952
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": -0.03026072810411537,
+      "ci95": [
+       -0.03223514353879841,
+       -0.028334034486454534
+      ],
+      "groups": 133,
+      "n": 181952,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": -0.011613450980311158,
+     "ci95": [
+      -0.01740021076671859,
+      -0.005791477384866695
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117054,
+     "n_records_ref_only": 632,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.7639672638631829,
+      "accuracy": 0.6744579424880824
+     },
+     "arm": {
+      "balanced_accuracy": 0.7376640751065608,
+      "accuracy": 0.6638047396927914
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.026303188756622076,
+      "ci95": [
+       -0.03508699673305627,
+       -0.018722507650752774
+      ],
+      "groups": 133,
+      "n": 117054
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": -0.010653202795291063,
+      "ci95": [
+       -0.01683778964226644,
+       -0.004927569601081327
+      ],
+      "groups": 133,
+      "n": 117054,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": -0.014136250985693367,
+     "ci95": [
+      -0.015711861128959143,
+      -0.012616229436491783
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 328614,
+     "n_records_ref_only": 2794,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.8871718599334293,
+      "accuracy": 0.8851205365565679
+     },
+     "arm": {
+      "balanced_accuracy": 0.8726208448694883,
+      "accuracy": 0.8711253933186048
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.014551015063940964,
+      "ci95": [
+       -0.015991539156259425,
+       -0.013173281193343591
+      ],
+      "groups": 133,
+      "n": 328614
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": -0.013995143237963081,
+      "ci95": [
+       -0.015552734995562836,
+       -0.012466793863937656
+      ],
+      "groups": 133,
+      "n": 328614,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "B_minus_D25": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": -0.46473104349863453,
+     "ci95": [
+      -0.4739798759204347,
+      -0.4567866692078084
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": 0.008532020004970393,
+     "ci95": [
+      0.0023630140563568464,
+      0.014480850376789943
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": -0.09784595162273159,
+     "ci95": [
+      -0.10267894360272066,
+      -0.09306220818362601
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": -0.017565519520826783,
+     "ci95": [
+      -0.020014142552289844,
+      -0.015302112151253558
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 182792,
+     "n_records_ref_only": 80,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.9169006093381523,
+      "accuracy": 0.9199582038601252
+     },
+     "arm": {
+      "balanced_accuracy": 0.9000354094997931,
+      "accuracy": 0.9035515777495733
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.016865199838359213,
+      "ci95": [
+       -0.019367526534947988,
+       -0.014471481860031799
+      ],
+      "groups": 133,
+      "n": 182792
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": -0.016406626110551884,
+      "ci95": [
+       -0.018600079022126195,
+       -0.014302677971378611
+      ],
+      "groups": 133,
+      "n": 182792,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": -0.01614144551702639,
+     "ci95": [
+      -0.021731416288483962,
+      -0.011019257200817725
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117634,
+     "n_records_ref_only": 52,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.7645663854687054,
+      "accuracy": 0.6736487750140265
+     },
+     "arm": {
+      "balanced_accuracy": 0.7481096644317206,
+      "accuracy": 0.659766734107486
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.01645672103698481,
+      "ci95": [
+       -0.02436427155912893,
+       -0.008298281152170276
+      ],
+      "groups": 133,
+      "n": 117634
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": -0.013882040906540626,
+      "ci95": [
+       -0.019902610603472298,
+       -0.008095813344158246
+      ],
+      "groups": 133,
+      "n": 117634,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": -0.005260383977856097,
+     "ci95": [
+      -0.006814081522196365,
+      -0.0039457711229766955
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 331142,
+     "n_records_ref_only": 266,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.8872015607605742,
+      "accuracy": 0.8852395648996503
+     },
+     "arm": {
+      "balanced_accuracy": 0.8818654290656114,
+      "accuracy": 0.8800001207941004
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.005336131694962831,
+      "ci95": [
+       -0.0067625220962724995,
+       -0.004185401191856319
+      ],
+      "groups": 133,
+      "n": 331142
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": -0.005239444105549885,
+      "ci95": [
+       -0.006799901198140663,
+       -0.003917052217439409
+      ],
+      "groups": 133,
+      "n": 331142,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "C_minus_D25": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": -0.35322333770593545,
+     "ci95": [
+      -0.3634813600433319,
+      -0.3437778422153757
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": 0.006914696353700122,
+     "ci95": [
+      0.0025613643610753085,
+      0.010741725919055777
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": -0.057931693551552664,
+     "ci95": [
+      -0.06210644300800229,
+      -0.05330602806775037
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": -0.017778543616532444,
+     "ci95": [
+      -0.019908407009701257,
+      -0.015511764387642568
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 182792,
+     "n_records_ref_only": 80,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.9169006093381523,
+      "accuracy": 0.9199582038601252
+     },
+     "arm": {
+      "balanced_accuracy": 0.8995397609558604,
+      "accuracy": 0.9029115059740033
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.017360848382291905,
+      "ci95": [
+       -0.019307826786587774,
+       -0.01521889090222539
+      ],
+      "groups": 133,
+      "n": 182792
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": -0.017046697886121932,
+      "ci95": [
+       -0.018863221842993872,
+       -0.015031259445159715
+      ],
+      "groups": 133,
+      "n": 182792,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": -6.0638631920271804e-05,
+     "ci95": [
+      -0.005671290416458161,
+      0.005578676694917435
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117634,
+     "n_records_ref_only": 52,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.7645663854687054,
+      "accuracy": 0.6736487750140265
+     },
+     "arm": {
+      "balanced_accuracy": 0.7430460199560559,
+      "accuracy": 0.6737422853936788
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.021520365512649464,
+      "ci95": [
+       -0.030557485693762813,
+       -0.012744544738671175
+      ],
+      "groups": 133,
+      "n": 117634
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 9.35103796521414e-05,
+      "ci95": [
+       -0.00581684130085433,
+       0.006260815321154767
+      ],
+      "groups": 133,
+      "n": 117634,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": -0.006914940697468579,
+     "ci95": [
+      -0.008313546127994653,
+      -0.005584829226640387
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 331142,
+     "n_records_ref_only": 266,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.8872015607605742,
+      "accuracy": 0.8852395648996503
+     },
+     "arm": {
+      "balanced_accuracy": 0.8797478625845154,
+      "accuracy": 0.8783543011759306
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.007453698176058787,
+      "ci95": [
+       -0.008892661108833086,
+       -0.0061891941513839265
+      ],
+      "groups": 133,
+      "n": 331142
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": -0.006885263723719733,
+      "ci95": [
+       -0.00826357194489899,
+       -0.00561802274918028
+      ],
+      "groups": 133,
+      "n": 331142,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "D_minus_D25": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": -0.04737870187201827,
+     "ci95": [
+      -0.05419793349099077,
+      -0.04073805348323169
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": 0.027214177282688868,
+     "ci95": [
+      0.02438257160196441,
+      0.03009935039327653
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": -0.00685240495440101,
+     "ci95": [
+      -0.009284854535957624,
+      -0.004728930347979323
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": 0.00025816827492805105,
+     "ci95": [
+      -0.0009441121007483083,
+      0.0015253182867873065
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 182872,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.9168948853083577,
+      "accuracy": 0.9199549411610307
+     },
+     "arm": {
+      "balanced_accuracy": 0.9173047966165685,
+      "accuracy": 0.9204798985082462
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.00040991130821077526,
+      "ci95": [
+       -0.000605543092768801,
+       0.0013903660061099384
+      ],
+      "groups": 133,
+      "n": 182872
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.0005249573472155387,
+      "ci95": [
+       -0.0004391030278839556,
+       0.0014990391994468097
+      ],
+      "groups": 133,
+      "n": 182872,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": 0.023009060784802082,
+     "ci95": [
+      0.019028503682505925,
+      0.02758364386311613
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117686,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.7646643171910804,
+      "accuracy": 0.6736740139013986
+     },
+     "arm": {
+      "balanced_accuracy": 0.7547325251475376,
+      "accuracy": 0.698451812450079
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.009931792043542775,
+      "ci95": [
+       -0.016479800808088998,
+       -0.003960504459676095
+      ],
+      "groups": 133,
+      "n": 117686
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.024777798548680386,
+      "ci95": [
+       0.02049538745491993,
+       0.03009212011603575
+      ],
+      "groups": 133,
+      "n": 117686,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": 0.000953507459083668,
+     "ci95": [
+      0.00011540957284445116,
+      0.001800859760407159
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 331408,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.887174212353899,
+      "accuracy": 0.8852230483271375
+     },
+     "arm": {
+      "balanced_accuracy": 0.8882749605198601,
+      "accuracy": 0.8862067300729011
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.001100748165961063,
+      "ci95": [
+       0.00023738432429563916,
+       0.0018725142608564695
+      ],
+      "groups": 133,
+      "n": 331408
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.00098368174576353,
+      "ci95": [
+       0.00019032425277423903,
+       0.0017947739705377224
+      ],
+      "groups": 133,
+      "n": 331408,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "B_minus_A": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": 0.04657802341777193,
+     "ci95": [
+      0.0436105737988115,
+      0.04927722968485395
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": -0.022134121543916346,
+     "ci95": [
+      -0.02689627839691497,
+      -0.01750911899370738
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": 0.014698600369446098,
+     "ci95": [
+      0.00880061334023742,
+      0.02084538738298421
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": 0.013546881423976396,
+     "ci95": [
+      0.010919204336791317,
+      0.016210443844234756
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 181924,
+     "n_records_ref_only": 28,
+     "n_records_arm_only": 868,
+     "ref": {
+      "balanced_accuracy": 0.8857009141574914,
+      "accuracy": 0.8897836459180757
+     },
+     "arm": {
+      "balanced_accuracy": 0.9003570545911566,
+      "accuracy": 0.9038059849167784
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.014656140433665144,
+      "ci95": [
+       0.012447898644640836,
+       0.017189047169355282
+      ],
+      "groups": 133,
+      "n": 181924
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.014022338998702755,
+      "ci95": [
+       0.011860648029146511,
+       0.01643915089538251
+      ],
+      "groups": 133,
+      "n": 181924,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": -0.004527994536715233,
+     "ci95": [
+      -0.010320501263640534,
+      0.0012353668178971687
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117038,
+     "n_records_ref_only": 16,
+     "n_records_arm_only": 596,
+     "ref": {
+      "balanced_accuracy": 0.7376866764992183,
+      "accuracy": 0.6638271330678924
+     },
+     "arm": {
+      "balanced_accuracy": 0.7486924866916731,
+      "accuracy": 0.6605546916386131
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.011005810192454835,
+      "ci95": [
+       0.00368956165329869,
+       0.018926129355721275
+      ],
+      "groups": 133,
+      "n": 117038
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": -0.0032724414292793795,
+      "ci95": [
+       -0.008939599746737881,
+       0.0022762840494647053
+      ],
+      "groups": 133,
+      "n": 117038,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": 0.00887586700783727,
+     "ci95": [
+      0.007402331606935344,
+      0.01037324683086368
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 328544,
+     "n_records_ref_only": 70,
+     "n_records_arm_only": 2598,
+     "ref": {
+      "balanced_accuracy": 0.872637883766041,
+      "accuracy": 0.8711375036524788
+     },
+     "arm": {
+      "balanced_accuracy": 0.8818614780664913,
+      "accuracy": 0.8799095402746664
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.009223594300450277,
+      "ci95": [
+       0.007623741093763878,
+       0.010675987493605522
+      ],
+      "groups": 133,
+      "n": 328544
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.008772036622187592,
+      "ci95": [
+       0.007281747498585778,
+       0.010243697268885861
+      ],
+      "groups": 133,
+      "n": 328544,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "C_minus_A": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": 0.158085729210471,
+     "ci95": [
+      0.15390165461586355,
+      0.1620849756923535
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": -0.023751445195186616,
+     "ci95": [
+      -0.029706149426651677,
+      -0.018514446832059186
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": 0.054612858440625016,
+     "ci95": [
+      0.04810417294559161,
+      0.06102287334333323
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": 0.013333857328270738,
+     "ci95": [
+      0.011091408735129234,
+      0.015776163132125053
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 181924,
+     "n_records_ref_only": 28,
+     "n_records_arm_only": 868,
+     "ref": {
+      "balanced_accuracy": 0.8857009141574914,
+      "accuracy": 0.8897836459180757
+     },
+     "arm": {
+      "balanced_accuracy": 0.8997334683042739,
+      "accuracy": 0.9030474263978364
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.014032554146782505,
+      "ci95": [
+       0.012233750514043417,
+       0.01604959490051915
+      ],
+      "groups": 133,
+      "n": 181924
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.013263780479760779,
+      "ci95": [
+       0.011361666055797026,
+       0.01534081230593572
+      ],
+      "groups": 133,
+      "n": 181924,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": 0.011552812348390888,
+     "ci95": [
+      0.005998189839379663,
+      0.01658725169885023
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117038,
+     "n_records_ref_only": 16,
+     "n_records_arm_only": 596,
+     "ref": {
+      "balanced_accuracy": 0.7376866764992183,
+      "accuracy": 0.6638271330678924
+     },
+     "arm": {
+      "balanced_accuracy": 0.7434707632661085,
+      "accuracy": 0.6746441326748578
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.00578408676689024,
+      "ci95": [
+       -0.0024834634757583515,
+       0.01452668621678314
+      ],
+      "groups": 133,
+      "n": 117038
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.010816999606965258,
+      "ci95": [
+       0.0056544165404033815,
+       0.016583507750174104
+      ],
+      "groups": 133,
+      "n": 117038,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": 0.007221310288224789,
+     "ci95": [
+      0.005673659394257182,
+      0.008814510860758532
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 328544,
+     "n_records_ref_only": 70,
+     "n_records_arm_only": 2598,
+     "ref": {
+      "balanced_accuracy": 0.872637883766041,
+      "accuracy": 0.8711375036524788
+     },
+     "arm": {
+      "balanced_accuracy": 0.8798037765356492,
+      "accuracy": 0.8783207119898705
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.0071658927696082175,
+      "ci95": [
+       0.0056032350687804655,
+       0.008792215175247165
+      ],
+      "groups": 133,
+      "n": 328544
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.007183208337391643,
+      "ci95": [
+       0.005693218891984473,
+       0.00874038834604024
+      ],
+      "groups": 133,
+      "n": 328544,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "D_minus_A": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": 0.46393036504438817,
+     "ci95": [
+      0.45583399697882804,
+      0.4718435695742497
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": -0.0034519642661978724,
+     "ci95": [
+      -0.009318582029199147,
+      0.002514174626656793
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": 0.10569214703777667,
+     "ci95": [
+      0.09803561174005872,
+      0.11439630928166256
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": 0.031370569219731234,
+     "ci95": [
+      0.02908438784712291,
+      0.03348913119985518
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 181952,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 920,
+     "ref": {
+      "balanced_accuracy": 0.8857187090741188,
+      "accuracy": 0.8898006067534294
+     },
+     "arm": {
+      "balanced_accuracy": 0.9174423883408028,
+      "accuracy": 0.9205559708054871
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.03172367926668407,
+      "ci95": [
+       0.029765628917612415,
+       0.03367852534667068
+      ],
+      "groups": 133,
+      "n": 181952
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.030755364052057685,
+      "ci95": [
+       0.028861103751217646,
+       0.03253225238046655
+      ],
+      "groups": 133,
+      "n": 181952,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": 0.03462251176511324,
+     "ci95": [
+      0.028389708252947694,
+      0.0406696549204399
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117054,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 632,
+     "ref": {
+      "balanced_accuracy": 0.7376640751065608,
+      "accuracy": 0.6638047396927914
+     },
+     "arm": {
+      "balanced_accuracy": 0.7541377505281807,
+      "accuracy": 0.6992670049720642
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.016473675421619816,
+      "ci95": [
+       0.006215305513224176,
+       0.026074695160424977
+      ],
+      "groups": 133,
+      "n": 117054
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.03546226527927281,
+      "ci95": [
+       0.029603359492807405,
+       0.04178800254065541
+      ],
+      "groups": 133,
+      "n": 117054,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": 0.015089758444777036,
+     "ci95": [
+      0.013606563891837915,
+      0.016673200415836656
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 328614,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 2794,
+     "ref": {
+      "balanced_accuracy": 0.8726208448694883,
+      "accuracy": 0.8711253933186048
+     },
+     "arm": {
+      "balanced_accuracy": 0.8882564496853006,
+      "accuracy": 0.8860821510952059
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.015635604815812276,
+      "ci95": [
+       0.014083232155526013,
+       0.01722195955265714
+      ],
+      "groups": 133,
+      "n": 328614
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.014956757776601118,
+      "ci95": [
+       0.013433856340794578,
+       0.016553360509369168
+      ],
+      "groups": 133,
+      "n": 328614,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "C_minus_B": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": 0.11150770579269909,
+     "ci95": [
+      0.10864735628500416,
+      0.11434240991739134
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": -0.0016173236512702718,
+     "ci95": [
+      -0.0061322411543840325,
+      0.002780360071560045
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": 0.03991425807117892,
+     "ci95": [
+      0.03665382242349628,
+      0.04298155118299299
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": -0.0002130240957056596,
+     "ci95": [
+      -0.0019021339069350775,
+      0.0016660079873631229
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 182792,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.9000354094997931,
+      "accuracy": 0.9035515777495733
+     },
+     "arm": {
+      "balanced_accuracy": 0.8995397609558604,
+      "accuracy": 0.9029115059740033
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.0004956485439326919,
+      "ci95": [
+       -0.002081543345796666,
+       0.0012527481213953943
+      ],
+      "groups": 133,
+      "n": 182792
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": -0.0006400717755700469,
+      "ci95": [
+       -0.0021219113945435265,
+       0.0009559308740082501
+      ],
+      "groups": 133,
+      "n": 182792,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": 0.01608080688510612,
+     "ci95": [
+      0.010380481957046163,
+      0.02165645405033442
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117634,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.7481096644317206,
+      "accuracy": 0.659766734107486
+     },
+     "arm": {
+      "balanced_accuracy": 0.7430460199560559,
+      "accuracy": 0.6737422853936788
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.005063644475664653,
+      "ci95": [
+       -0.01319717657228524,
+       0.003931411919532131
+      ],
+      "groups": 133,
+      "n": 117634
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.013975551286192767,
+      "ci95": [
+       0.007566382897330875,
+       0.01989083822830284
+      ],
+      "groups": 133,
+      "n": 117634,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": -0.001654556719612481,
+     "ci95": [
+      -0.002760030388973782,
+      -0.0005590639588655094
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 331142,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 0,
+     "ref": {
+      "balanced_accuracy": 0.8818654290656114,
+      "accuracy": 0.8800001207941004
+     },
+     "arm": {
+      "balanced_accuracy": 0.8797478625845154,
+      "accuracy": 0.8783543011759306
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": -0.002117566481095956,
+      "ci95": [
+       -0.0032243040188690538,
+       -0.0009575503848151535
+      ],
+      "groups": 133,
+      "n": 331142
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": -0.0016458196181698486,
+      "ci95": [
+       -0.0027445357630283417,
+       -0.0005484909650944554
+      ],
+      "groups": 133,
+      "n": 331142,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "D_minus_B": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": 0.4173523416266163,
+     "ci95": [
+      0.4088977755149887,
+      0.4250594833329351
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": 0.018682157277718475,
+     "ci95": [
+      0.012603405503607647,
+      0.024514858849783595
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": 0.09099354666833058,
+     "ci95": [
+      0.08598694940426677,
+      0.09588487467275258
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": 0.017823687795754835,
+     "ci95": [
+      0.015442885403183084,
+      0.020275727154083847
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 182792,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 80,
+     "ref": {
+      "balanced_accuracy": 0.9000354094997931,
+      "accuracy": 0.9035515777495733
+     },
+     "arm": {
+      "balanced_accuracy": 0.9173292378277685,
+      "accuracy": 0.9205052737537748
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.017293828327975436,
+      "ci95": [
+       0.014724332569727102,
+       0.01970395061701409
+      ],
+      "groups": 133,
+      "n": 182792
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.016953696004201498,
+      "ci95": [
+       0.014554585445962089,
+       0.019069301564871903
+      ],
+      "groups": 133,
+      "n": 182792,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": 0.03915050630182848,
+     "ci95": [
+      0.033978914602075166,
+      0.04446293239468974
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117634,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 52,
+     "ref": {
+      "balanced_accuracy": 0.7481096644317206,
+      "accuracy": 0.659766734107486
+     },
+     "arm": {
+      "balanced_accuracy": 0.7546546268955,
+      "accuracy": 0.6984460275090535
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.006544962463779447,
+      "ci95": [
+       -0.0034383208927400593,
+       0.016875744759657235
+      ],
+      "groups": 133,
+      "n": 117634
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.038679293401567574,
+      "ci95": [
+       0.03333223670868444,
+       0.04456617571500944
+      ],
+      "groups": 133,
+      "n": 117634,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": 0.006213891436939766,
+     "ci95": [
+      0.00499394076416898,
+      0.007633829704061235
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 331142,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 266,
+     "ref": {
+      "balanced_accuracy": 0.8818654290656114,
+      "accuracy": 0.8800001207941004
+     },
+     "arm": {
+      "balanced_accuracy": 0.8883005300228984,
+      "accuracy": 0.8862210169655313
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.006435100957287054,
+      "ci95": [
+       0.005124316193338888,
+       0.007836901031903648
+      ],
+      "groups": 133,
+      "n": 331142
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.0062208961714309875,
+      "ci95": [
+       0.005002698503703075,
+       0.007648570202994509
+      ],
+      "groups": 133,
+      "n": 331142,
+      "dropped_missing": 0
+     }
+    }
+   },
+   "D_minus_C": {
+    "sensitivity_arrangement_reassignment": {
+     "estimate": 0.3058446358339172,
+     "ci95": [
+      0.29526846076946295,
+      0.3153111514018584
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_content_replacement": {
+     "estimate": 0.020299480928988745,
+     "ci95": [
+      0.0159990541570661,
+      0.025010727319905165
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "sensitivity_geometry_replacement": {
+     "estimate": 0.051079288597151655,
+     "ci95": [
+      0.0455471936419065,
+      0.056257717909181854
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_depth_per_image_correctness": {
+     "estimate": 0.018036711891460496,
+     "ci95": [
+      0.015883445388808287,
+      0.019878155236688066
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_depth_identical_records": {
+     "n_records": 182792,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 80,
+     "ref": {
+      "balanced_accuracy": 0.8995397609558604,
+      "accuracy": 0.9029115059740033
+     },
+     "arm": {
+      "balanced_accuracy": 0.9173292378277685,
+      "accuracy": 0.9205052737537748
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.017789476871908128,
+      "ci95": [
+       0.015884731661715536,
+       0.019617702851333418
+      ],
+      "groups": 133,
+      "n": 182792
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.017593767779771542,
+      "ci95": [
+       0.01575171072924773,
+       0.019255386965830092
+      ],
+      "groups": 133,
+      "n": 182792,
+      "dropped_missing": 0
+     }
+    },
+    "relation_occlusion_per_image_correctness": {
+     "estimate": 0.02306969941672235,
+     "ci95": [
+      0.01825121161645806,
+      0.027793939342626372
+     ],
+     "groups": 133,
+     "n": 5907,
+     "dropped_missing": 11
+    },
+    "relation_occlusion_identical_records": {
+     "n_records": 117634,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 52,
+     "ref": {
+      "balanced_accuracy": 0.7430460199560559,
+      "accuracy": 0.6737422853936788
+     },
+     "arm": {
+      "balanced_accuracy": 0.7546546268955,
+      "accuracy": 0.6984460275090535
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.0116086069394441,
+      "ci95": [
+       0.0005167805727086834,
+       0.02008569343914169
+      ],
+      "groups": 133,
+      "n": 117634
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.024703742115374808,
+      "ci95": [
+       0.01975699233193661,
+       0.029372548274819346
+      ],
+      "groups": 133,
+      "n": 117634,
+      "dropped_missing": 0
+     }
+    },
+    "relation_touch_per_image_correctness": {
+     "estimate": 0.007868448156552245,
+     "ci95": [
+      0.006592596127197102,
+      0.009202346656226447
+     ],
+     "groups": 133,
+     "n": 5918,
+     "dropped_missing": 0
+    },
+    "relation_touch_identical_records": {
+     "n_records": 331142,
+     "n_records_ref_only": 0,
+     "n_records_arm_only": 266,
+     "ref": {
+      "balanced_accuracy": 0.8797478625845154,
+      "accuracy": 0.8783543011759306
+     },
+     "arm": {
+      "balanced_accuracy": 0.8883005300228984,
+      "accuracy": 0.8862210169655313
+     },
+     "paired_balanced_accuracy_arm_minus_ref": {
+      "estimate": 0.00855266743838301,
+      "ci95": [
+       0.007275212288704888,
+       0.009916391553006892
+      ],
+      "groups": 133,
+      "n": 331142
+     },
+     "paired_accuracy_arm_minus_ref": {
+      "estimate": 0.007866715789600836,
+      "ci95": [
+       0.0065621625971617765,
+       0.009185477566594751
+      ],
+      "groups": 133,
+      "n": 331142,
+      "dropped_missing": 0
+     }
+    }
+   }
+  }
+ }
+}

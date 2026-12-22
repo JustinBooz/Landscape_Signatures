@@ -1,0 +1,1 @@
+{"n_store_regions": 320002, "n_random_atoms": 32768, "store_regions_per_random_atom_q0_1_5_10_25_50_75_90_100": [0.0, 5.0, 14.0, 26.0, 68.0, 199.0, 592.0, 1536.0, 36999.0], "random_atoms_ge_100": 21928, "random_atoms_ge_300": 13047, "nnz_seen": 20625061, "secs": 14, "maxrss_mb": 1361.56640625}

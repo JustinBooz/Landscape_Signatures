@@ -1,0 +1,27 @@
+# CANDIDATE user unit for the Biel visual-relationship graph API. NOT installed by the engineering owner; Codex installs it during website
+# integration (systemctl --user link/enable), after review. Loopback only; the site's same-origin proxy forwards /api/biel/v1/ here.
+[Unit]
+Description=Biel visual-relationship graph API (loopback :8786)
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/jubooz/landscape_signatures
+Environment=OMP_NUM_THREADS=4
+Environment=OPENBLAS_NUM_THREADS=4
+Environment=MKL_NUM_THREADS=4
+Environment=SETTLE_S=10
+# Desktop-mounted data drives can appear after the user manager starts: retry instead of starting without the index.
+ExecStartPre=/usr/bin/mountpoint -q /media/jubooz/EXTERNAL_2
+ExecStartPre=/usr/bin/test -r /media/jubooz/EXTERNAL_2/biel_visual_graph_20261022/index_g1/manifest.json
+ExecStart=/usr/bin/bash /home/jubooz/landscape_signatures/scripts/one_off/_gated_run.sh 16 biel-visual-graph-api /home/jubooz/anaconda3/envs/baukultur_vpr/bin/python -u /home/jubooz/landscape_signatures/scripts/biel_visual_graph/api.py --host 127.0.0.1 --port 8786 --cards 1 --linger 90 --retention-hours 24
+Restart=always
+RestartSec=30
+TimeoutStopSec=30
+KillMode=control-group
+MemoryMax=24G
+CPUQuota=400%
+ManagedOOMPreference=avoid
+
+[Install]
+WantedBy=default.target

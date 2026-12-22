@@ -458,7 +458,10 @@ def cmd_run(a):
         json.dump(meta, f, indent=1, default=float)
     lines = [f"# DINO.txt atom pass — 7B CLS dictionary ({meta['at']})",
              f"\nTested {meta['n_atoms_tested']:,} atoms (>= {MIN_TEST} kept firing frames; {meta['n_powered']:,} powered >= {POWERED}); "
-             f"named (>= 1 significant term) {meta['n_named']:,} ({meta['n_named_powered']:,} of the powered). "
+             # 2026-09-20: the key was renamed to `n_named_z3_vacuous_at_N1000` (the bar clears every atom, so the
+             # count is not naming evidence) and this report line was not updated, so the module raised KeyError at
+             # its last statement on every run after the rename. Same number, current name; nothing statistical moved.
+             f"named (>= 1 significant term; VACUOUS — the bar clears every atom) {meta['n_named_z3_vacuous_at_N1000']:,} ({meta['n_named_powered']:,} of the powered). "
              f"Zone-specific atoms: {meta['zone_specific']['named']} of {meta['zone_specific']['n']} named.",
              f"\nAgreement with caption channel A: {json.dumps(null_rep)}",
              "\n| atom | fire | top-5 (z) | n sig | channel A top | badge |", "|---|---|---|---|---|---|"]

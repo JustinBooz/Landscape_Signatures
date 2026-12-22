@@ -1,0 +1,162 @@
+{
+ "built_from": [
+  "corpus_inventory.json",
+  "decode_bench_shard.json",
+  "decode_bench_peek.json",
+  "graph_bench_graph.json",
+  "depth_reliability/speed_bench.json",
+  "depth_reliability_t1369_r0/summary.json",
+  "v2_data/logs/vitl_patch_stream.log (per-worker rates)"
+ ],
+ "measured_gpu_inputs": {
+  "vitl_5090_img_s": 71.6,
+  "vitl_4090_img_s": 42.9,
+  "moge3_1369_r0_5090_batch8_img_s": 69.02,
+  "moge3_1369_r0_5090_batch1_img_s": 53.2,
+  "stream_efficiency_average_over_steady": 0.84
+ },
+ "estimates": {
+  "ratio_4090_over_5090_applied_to_moge3": 0.599,
+  "extra_gpu_share_over_vitl": 0.1,
+  "attrs_rewrite_s": 0.01,
+  "writer_s": 0.005,
+  "gpu_driver_cores_each": 1.0
+ },
+ "gpu": {
+  "optimistic (MoGe-3 batch 8)": {
+   "5090_img_s": 33.5,
+   "4090_img_s": 20.1,
+   "both_img_s": 53.6,
+   "corpus_hours_steady": 85.9,
+   "corpus_days_steady": 3.58,
+   "corpus_days_at_stream_efficiency": 4.26
+  },
+  "conservative (MoGe-3 batch 1)": {
+   "5090_img_s": 29.3,
+   "4090_img_s": 17.5,
+   "both_img_s": 46.8,
+   "corpus_hours_steady": 98.4,
+   "corpus_days_steady": 4.1,
+   "corpus_days_at_stream_efficiency": 4.88
+  }
+ },
+ "cpu_per_photo": {
+  "decode_ms_per_frame_corpus_weighted_E_core": 4.96,
+  "decode_ipc_overhead_factor": 1.17,
+  "cuts_eigsh_4_layers_s": {
+   "depth3": 0.091,
+   "depth5": 0.123
+  },
+  "cuts_quicklook_eigh_4_layers_s_depth3": 0.4,
+  "affinity_fp32_on_cpu_4_layers_s": 0.064,
+  "attention_pooling_on_cpu_4_layers_s_depth3": 0.26,
+  "depth_attributes_reliability_code_as_is_s (pool33 + normals + parts_attrs x 4 layers x 8 parts)": 0.13
+ },
+ "cores": {
+  "optimistic (MoGe-3 batch 8)": {
+   "img_s": 53.6,
+   "decode_cores": 0.31,
+   "feeder_parent_cores": 0.2,
+   "cut_cores_depth3": 4.9,
+   "cut_cores_depth5": 6.6,
+   "cut_cores_quicklook_eigh_depth3": 21.4,
+   "attr_writer_cores": 0.8,
+   "gpu_driver_cores": 2.0,
+   "total_cores_depth3": 8.2,
+   "total_cores_depth5": 9.9,
+   "if_cpu_also_computed_affinity_extra_cores": 3.4,
+   "if_cpu_also_pooled_attention_extra_cores": 13.9,
+   "if_depth_attributes_used_todays_code_extra_cores": 7.0
+  },
+  "conservative (MoGe-3 batch 1)": {
+   "img_s": 46.8,
+   "decode_cores": 0.27,
+   "feeder_parent_cores": 0.2,
+   "cut_cores_depth3": 4.3,
+   "cut_cores_depth5": 5.8,
+   "cut_cores_quicklook_eigh_depth3": 18.7,
+   "attr_writer_cores": 0.7,
+   "gpu_driver_cores": 2.0,
+   "total_cores_depth3": 7.5,
+   "total_cores_depth5": 9.0,
+   "if_cpu_also_computed_affinity_extra_cores": 3.0,
+   "if_cpu_also_pooled_attention_extra_cores": 12.2,
+   "if_depth_attributes_used_todays_code_extra_cores": 6.1
+  }
+ },
+ "cpu_bound_ceiling": {
+  "8_free_cores": {
+   "depth3_img_s": 54.9,
+   "depth5_img_s": 40.7
+  },
+  "10_free_cores": {
+   "depth3_img_s": 76.9,
+   "depth5_img_s": 56.9
+  },
+  "12_free_cores": {
+   "depth3_img_s": 98.9,
+   "depth5_img_s": 73.2
+  },
+  "14_free_cores": {
+   "depth3_img_s": 120.9,
+   "depth5_img_s": 89.4
+  }
+ },
+ "io": {
+  "read_total_TB": 2.09,
+  "Data_1_read_MB_s_measured": 46.2,
+  "Data_1_TB": 1.08,
+  "Data_1_pure_read_hours_at_measured_rate": 6.5,
+  "read_MB_s_needed_at_50_img_s": 6.3
+ },
+ "layouts": {
+  "8 leaves/layer, both vectors int8, per-head attention": {
+   "kB_per_photo": 84.1,
+   "corpus_TB": 1.43,
+   "write_MB_s_at_50_img_s": 4.3
+  },
+  "16 leaves/layer, both vectors int8, per-head attention": {
+   "kB_per_photo": 173.4,
+   "corpus_TB": 2.94,
+   "write_MB_s_at_50_img_s": 8.9
+  },
+  "32 leaves/layer, both vectors int8, per-head attention": {
+   "kB_per_photo": 399.9,
+   "corpus_TB": 6.79,
+   "write_MB_s_at_50_img_s": 20.5
+  },
+  "32 leaves/layer, text-aligned vector only int8, head-mean attention": {
+   "kB_per_photo": 151.6,
+   "corpus_TB": 2.57,
+   "write_MB_s_at_50_img_s": 7.8
+  },
+  "8 leaves/layer, both vectors fp16, per-head attention": {
+   "kB_per_photo": 148.0,
+   "corpus_TB": 2.51,
+   "write_MB_s_at_50_img_s": 7.6
+  }
+ },
+ "free_GB_now": {
+  "DISK_1 (NTFS, nvme)": 501,
+  "DISK_2 (ext4, nvme)": 81,
+  "EXTERNAL_4 (ext4, usb ssd)": 59,
+  "root (ext4; rule: nothing large)": 62,
+  "Data_1 (exFAT usb hdd; the read source)": 844
+ },
+ "word_scoring": {
+  "vocabulary_terms": 13460,
+  "forms": 2,
+  "text_vectors": 26920,
+  "leaf_vectors_at_8_leaves": 530450048,
+  "GFLOP_per_scoring_pass_at_8_leaves": 29244857,
+  "note": "ESTIMATE: one GPU pass is minutes of arithmetic; reading the stored text-aligned vectors (~0.54 TB at 8 leaves/layer, int8) dominates; a matched null doubles the arithmetic"
+ },
+ "host_ram": {
+  "per_gpu_process_GB": "4-6 (ESTIMATE: CUDA context, pinned buffers; the CPU backbone forward bench peaked at 2.98 GB)",
+  "decode_parent_GB_measured": 0.891,
+  "decode_child_GB_measured": 0.622,
+  "cut_worker_GB": "~0.2 each (ESTIMATE: 1089 x 1089 fp64 = 9.5 MB per matrix)",
+  "shard_buffers_GB": "~1.7 per process for a 20,000-row shard at 86 kB/photo (ESTIMATE; less if flushed in chunks)",
+  "total_GB": "~15-20 (ESTIMATE)"
+ }
+}

@@ -1,0 +1,27 @@
+[Unit]
+Description=Local Swiss Landscape Index
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/jubooz/landscape_signatures
+Environment=OMP_NUM_THREADS=2
+Environment=OPENBLAS_NUM_THREADS=2
+Environment=MKL_NUM_THREADS=2
+Environment=CUDA_VISIBLE_DEVICES=
+Environment=SETTLE_S=10
+# Desktop-mounted data drives can appear after the user manager starts.
+# Retry instead of creating cache directories on an unmounted filesystem.
+ExecStartPre=/usr/bin/mountpoint -q /media/jubooz/EXTERNAL_2
+ExecStartPre=/usr/bin/mountpoint -q /media/jubooz/EXTERNAL_1
+ExecStartPre=/usr/bin/test -r /media/jubooz/EXTERNAL_2/national_image_structure_20261014/metadata.parquet
+ExecStart=/usr/bin/bash /home/jubooz/landscape_signatures/scripts/one_off/_gated_run.sh 24 landscape-index-20261019 /home/jubooz/anaconda3/envs/baukultur_vpr/bin/python -u /home/jubooz/landscape_signatures/scripts/landscape_index/service.py --port 8770
+Restart=always
+RestartSec=30
+TimeoutStopSec=30
+KillMode=control-group
+MemoryMax=20G
+CPUQuota=200%
+
+[Install]
+WantedBy=default.target

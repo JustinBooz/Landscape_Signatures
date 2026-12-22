@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <title>School-email access · Landscape Signatures</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+  <style>
+    .access-header{padding:22px 5vw;border-bottom:1px solid #303034}
+    .access-header a{text-decoration:none;font-weight:700}
+    .access-shell{max-width:720px;margin:9vh auto;padding:0 5vw}
+    .access-shell h1{font-size:clamp(32px,5vw,54px);line-height:1.08;font-weight:500;letter-spacing:-.035em;margin:0 0 20px}
+    .access-shell p{font-size:16px;line-height:1.6;color:#d0d0d0}
+    .access-actions{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0}
+    .access-actions a{display:inline-block;border:1px solid #aaa;padding:13px 17px;text-decoration:none;font-size:14px}
+    .access-actions a:first-child{background:#eee;color:#000;border-color:#eee}
+    .access-actions a:hover{border-color:#fff}
+    .access-note{border-top:1px solid #303034;padding-top:20px;font-size:13px!important;color:#aaa!important}
+  </style>
+  <script src="/access.js" defer></script>
+</head>
+<body>
+  <header class="access-header"><a href="/#/landscape-index">Landscape Signatures</a></header>
+  <main class="access-shell">
+    <p class="eyebrow">Landscape Index · school-email access</p>
+    <h1 id="access-title">Checking your access…</h1>
+    <p id="access-status" role="status" aria-live="polite">Checking whether your school-email session is still active.</p>
+    <div class="access-actions">
+      <a id="access-signin" href="/api/session">Open school-email sign-in</a>
+      <a id="access-return" href="/#/landscape-index">Return to the Landscape Index</a>
+    </div>
+    <p class="access-note">Photo analysis requires a USI or ETH email address and a one-time code sent to that mailbox. If access is active but analysis still fails, the analysis service may be temporarily unavailable; signing in again will not fix a service outage.</p>
+  </main>
+</body>
+</html>

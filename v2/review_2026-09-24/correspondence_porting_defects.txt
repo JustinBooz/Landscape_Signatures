@@ -1,0 +1,1 @@
+REPRODUCED: incorrect window gather and incorrect batched softmax axes. Reference oracle agrees with trailing-axis normalization.

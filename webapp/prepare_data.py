@@ -129,7 +129,7 @@ def export_run_meta(clusters: pd.DataFrame) -> None:
         "candidate_framing": (
             "≈0 robustly-discrete signatures: the count is threshold-dependent "
             "(54→3 across the modal threshold). The 116 communities partition a "
-            "continuum — they are NOT density modes."
+            "continuum; they are NOT density modes."
         ),
         "reference_config": {
             "representation": "native4096 (raw embeddings, zero DR)",
@@ -298,9 +298,9 @@ def export_grid() -> None:
         "lon0": round(float(lon0), 5), "lat0": round(float(lat0), 5),
         "clon": CLON, "clat": CLAT, "nx": nx, "ny": ny, "n_cells": len(cells),
         "community_axis1_mean": [round(float(v), 4) for v in cmean],
-        "axis1_label": "axis 1 — dominant cross-model gradient (agreement 0.98; naturalness ↔ urbanization)",
-        "loc_label": "Localizability — geographic distinctiveness (s15, coverage-corrected)",
-        "edge_label": "Perceptual-edge field — rate of change (s16, nugget-corrected variogram)",
+        "axis1_label": "axis 1: dominant cross-model gradient (agreement 0.98; naturalness ↔ urbanization)",
+        "loc_label": "Localizability: geographic distinctiveness (s15, coverage-corrected)",
+        "edge_label": "Perceptual-edge field: rate of change (s16, nugget-corrected variogram)",
         "cells": cells,
     }
     _write_json("gradient_grid.json", payload)
@@ -605,7 +605,7 @@ def export_archetypes() -> None:
                                     "note": "K archetypes (convex hull); each image is a MIXTURE. "
                                             "Map shows argmax per cell; low varexp ⇒ continuum (no pure types). "
                                             "K=48 is a granularity convention, not a discovery: the 2026-07-08 "
-                                            "K-sweep (8→128, held-out, pre-stated rule) found NO natural K — "
+                                            "K-sweep (8→128, held-out, pre-stated rule) found NO natural K; "
                                             "varexp rises smoothly, random anchors converge to fitted corners "
                                             "at high K, mixtures never purify (outputs/archetypes/k_sweep/).",
                                     "archetypes": arch})
@@ -1234,9 +1234,9 @@ def export_hr_fields() -> None:
                 "spokes": [{"axis": int(j2 + 1), "a": round(float(W[j2, 1]), 3),
                             "b": round(float(W[j2, 2]), 3)} for j2 in range(A)],
                 "anchor": "axis 1 (−ve pole) -> 55° · axis 6 (+ve) counter-clockwise · "
-                          "axis 10 (+ve) light — registered axes only, no landmarks",
+                          "axis 10 (+ve) light; registered axes only, no landmarks",
                 "landmarks_rule": "all pre-registered LABES landmarks with observed data, "
-                                  "farthest-point sample (K=8) in the rendered color space — "
+                                  "farthest-point sample (K=8) in the rendered color space; "
                                   "verification overlay, not an input",
                 "landmarks": pins}
     del chan, eq, rgba

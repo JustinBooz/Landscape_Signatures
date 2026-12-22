@@ -1,0 +1,77 @@
+{
+ "null_ctrl_mix": {
+  "U": {
+   "fwer_content_terms": 0.05,
+   "nuisance_term_validated": 0.0,
+   "common_word_share_of_perm_maxima": 0.0005250000000000001,
+   "planted_recovery": null
+  },
+  "S": {
+   "fwer_content_terms": 0.05,
+   "nuisance_term_validated": 0.0,
+   "common_word_share_of_perm_maxima": 0.00035000000000000005,
+   "planted_recovery": null
+  }
+ },
+ "null_google_mix": {
+  "U": {
+   "fwer_content_terms": 0.08,
+   "nuisance_term_validated": 0.94,
+   "common_word_share_of_perm_maxima": 0.00035000000000000005,
+   "planted_recovery": null
+  },
+  "S": {
+   "fwer_content_terms": 0.08,
+   "nuisance_term_validated": 0.0,
+   "common_word_share_of_perm_maxima": 0.00025,
+   "planted_recovery": null
+  }
+ },
+ "planted_ctrl_mix": {
+  "U": {
+   "fwer_content_terms": 0.13333333333333333,
+   "nuisance_term_validated": 0.0,
+   "common_word_share_of_perm_maxima": 0.0005,
+   "planted_recovery": 1.0
+  },
+  "S": {
+   "fwer_content_terms": 0.06666666666666667,
+   "nuisance_term_validated": 0.0,
+   "common_word_share_of_perm_maxima": 0.00016666666666666666,
+   "planted_recovery": 1.0
+  }
+ },
+ "planted_google_mix": {
+  "U": {
+   "fwer_content_terms": 0.1,
+   "nuisance_term_validated": 0.9333333333333333,
+   "common_word_share_of_perm_maxima": 0.0003333333333333333,
+   "planted_recovery": 1.0
+  },
+  "S": {
+   "fwer_content_terms": 0.03333333333333333,
+   "nuisance_term_validated": 0.0,
+   "common_word_share_of_perm_maxima": 0.001,
+   "planted_recovery": 1.0
+  }
+ },
+ "_meta": {
+  "V": 9332,
+  "B": 200,
+  "n_on": 100,
+  "n_off": 5000,
+  "n_off_by_source": [
+   2022,
+   1101,
+   856,
+   581,
+   275,
+   70,
+   50,
+   45
+  ],
+  "common_rate": 0.8,
+  "nuisance": "30 % in google crops, 0.3 % elsewhere",
+  "maxrss_mb": 376.4921875
+ }
+}

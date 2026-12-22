@@ -62,8 +62,18 @@ def _decode_to_request(decode, seed):
     return out
 
 
+# 2026-09-27 (release registration v2/release_20260927_registration.md §1): SERVE_LANE_PREPROCESS=whole sends a
+# prepared view's bytes unchanged, so a retained-only rectangle is captioned whole; the default keeps the
+# campaign's centre-crop geometry. Every record carries its preprocess value (absent = center518).
+PREPROCESS = os.environ.get("SERVE_LANE_PREPROCESS", "center518")
+assert PREPROCESS in ("center518", "whole"), PREPROCESS
+
+
 def _image_b64(jpg_path):
-    """SAME pixels as the serial path: center_crop_518 before the model."""
+    """SAME pixels as the serial path: center_crop_518 before the model (or the prepared bytes unchanged)."""
+    if PREPROCESS == "whole":
+        with open(jpg_path, "rb") as fh:
+            return base64.b64encode(fh.read()).decode()
     pil = Image.open(jpg_path).convert("RGB")
     pil = CA.center_crop_518(pil)
     buf = io.BytesIO()
@@ -180,6 +190,10 @@ def cmd_generate(a, cfg, url, engine):
         log("already DONE"); return
     existing = jsonl_read(out_path)
     done = {r["image_uid"] for r in existing if r.get("type") == "caption"}
+    # 2026-09-21 (user: finish the caption backfill as fast as possible; a second lane of the same family may run on the
+    # other card): before every 64-uid chunk the lane re-reads the records appended since its last read and skips uids
+    # another lane has captioned meanwhile. Per-uid seeds make a rare double caption identical; readers keep the last.
+    seen_off = os.path.getsize(out_path) if os.path.exists(out_path) else 0
     if not any(r.get("type") == "engine_change" and r.get("engine") == engine
                for r in existing):
         jsonl_append(out_path, {"type": "engine_change", "engine": engine,
@@ -203,12 +217,15 @@ def cmd_generate(a, cfg, url, engine):
                 url, a.served_model, a.model, cfg, decode, uid, jpg)
             return _caption_record(cfg, "empty", a.model, "main", uid, "",
                                    prompt_sha, decode, seed, raw, post, dt,
-                                   meta_extra={"engine": engine})
+                                   meta_extra={"engine": engine, "preprocess": PREPROCESS})
         except Exception as e:
             return {"type": "error", "image_uid": uid, "channel": "main",
                     "error": str(e)[:300], "utc": utcnow()}
 
     uids = [str(r.image_uid) for r in todo.itertuples()]
+    if a.reverse:                                  # a second lane works from the other end of the same list
+        uids = uids[::-1]
+    skipped = 0
     # Chunked submission + circuit breaker (2026-08-14: a mid-run server death
     # previously let ex.map() burn the whole todo list into ~100/s connection
     # errors — map() enqueues EVERY future up front and cannot stop early).
@@ -216,7 +233,12 @@ def cmd_generate(a, cfg, url, engine):
     consec_conn_fail = 0
     with cf.ThreadPoolExecutor(max_workers=a.concurrency) as ex:
         for i in range(0, len(uids), 64):
-            chunk = uids[i:i + 64]
+            new, seen_off = _new_caption_uids(out_path, seen_off)
+            done |= new
+            chunk = [u for u in uids[i:i + 64] if u not in done]
+            skipped += min(64, len(uids) - i) - len(chunk)
+            if not chunk:
+                continue
             for rec in ex.map(work, chunk):
                 with _append_lock:
                     jsonl_append(out_path, rec)
@@ -230,7 +252,8 @@ def cmd_generate(a, cfg, url, engine):
                 if n % 200 == 0:
                     rate = n / max(time.time() - t0, 1)
                     log(f"{n}/{len(uids)} ({rate:.2f}/s, "
-                        f"ETA {((len(uids) - n) / max(rate, 1e-9)) / 3600:.1f} h)")
+                        f"ETA {((len(uids) - n - skipped) / max(rate, 1e-9)) / 3600:.1f} h"
+                        f"{f'; {skipped} done by another lane' if skipped else ''})")
             if consec_conn_fail >= ABORT_AFTER:
                 log(f"ABORT: {consec_conn_fail} consecutive connection "
                     f"failures — server presumed dead; exiting for driver retry")
@@ -245,6 +268,27 @@ def cmd_generate(a, cfg, url, engine):
         log("lane complete")
 
 
+def _new_caption_uids(path, off):
+    """uids of caption records appended to `path` after byte offset `off` (complete lines only) -> (set, new offset)."""
+    out = set()
+    if not os.path.exists(path) or os.path.getsize(path) <= off:
+        return out, off
+    with open(path, "rb") as f:
+        f.seek(off)
+        buf = f.read()
+    end = buf.rfind(b"\n") + 1                     # a line still being written is left for the next read
+    for line in buf[:end].splitlines():
+        if b'"caption"' not in line:
+            continue
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        if r.get("type") == "caption":
+            out.add(r["image_uid"])
+    return out, off + end
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True,
@@ -254,6 +298,8 @@ def main():
     ap.add_argument("--concurrency", type=int, default=4)
     ap.add_argument("--probe", action="store_true")
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--reverse", action="store_true",
+                    help="process the to-do list from the end (a second lane of the same family on another card)")
     a = ap.parse_args()
     cfg = load_prereg()
     url = f"http://127.0.0.1:{a.port}/v1/chat/completions"

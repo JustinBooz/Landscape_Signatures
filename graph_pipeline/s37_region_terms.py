@@ -200,6 +200,19 @@ def heat_direct(S_cells, term_frames, blocks, rng, n_perm=50):
     return d / np.maximum(null.std(0), 1e-9)
 
 
+def frame_mean_scores(S, scale, gi):
+    """Frame-mean axis scores (len(gi), K) from a region-score store S (N, cells, K). An int8 store
+    (s35 `score --dtype int8`) keeps code = rint(value / scale) with one fp16 scale per (row, cell), so
+    value = code * scale and the scale is applied before the mean over cells (AUD F53: the 09-19 run
+    averaged the bare codes, weighting each cell by 1 / its scale). An int8 store without its scale is refused."""
+    x = np.asarray(S[gi], dtype=np.float32)
+    if S.dtype == np.int8:
+        if scale is None:
+            raise SystemExit("REFUSED: int8 region scores without their .scale.npy sidecar")
+        x *= np.asarray(scale[gi], dtype=np.float32)[:, :, None]
+    return x.mean(1)
+
+
 # =============================================================================
 # Ø audit
 # =============================================================================
@@ -339,6 +352,36 @@ def run_battery():
     res["e_o_audit"] = {"static": aud, "catches_outside_term": not aud_bad["terms_ok"]}
     gates["e_static_clean"] = aud["static_ok"]
     gates["e_catches_outside_term"] = not aud_bad["terms_ok"]
+    # (f) int8 region-score decoding (AUD F53): an s35 int8 store (per-(row, cell) max-abs scale) must give the
+    # float frame means and the same top-decile pole frames; the bare-code mean must not; a missing scale is refused
+    rf = np.random.default_rng(SEED + 6)
+    nf, nk = 400, 16
+    vals = (rf.standard_normal((nf, CELLS, nk)) * rf.uniform(0.2, 3.0, (nf, CELLS, 1))).astype(np.float32)
+    sc_ = np.maximum(np.abs(vals).max(-1, keepdims=True) / 127.0, 1e-8)
+    q8 = np.clip(np.rint(vals / sc_), -127, 127).astype(np.int8); sc16 = sc_[..., 0].astype(np.float16)
+    gi_ = np.sort(rf.permutation(nf)[:300])
+    ref = vals[gi_].mean(1); got = frame_mean_scores(q8, sc16, gi_); bare = q8[gi_].astype(np.float32).mean(1)
+
+    def decile_jaccard(a, b):
+        out = []
+        for k in range(a.shape[1]):
+            ta = set(np.flatnonzero(a[:, k] >= np.quantile(a[:, k], 0.9))); tb = set(np.flatnonzero(b[:, k] >= np.quantile(b[:, k], 0.9)))
+            out.append(len(ta & tb) / max(len(ta | tb), 1))
+        return float(np.mean(out))
+    try:
+        frame_mean_scores(q8, None, gi_); refused = False
+    except SystemExit:
+        refused = True
+    f16 = vals.astype(np.float16)
+    res["f_int8_decoding"] = {"rel_err": float(np.abs(got - ref).max() / np.abs(ref).max()),
+                              "decile_jaccard_decoded": decile_jaccard(got, ref), "decile_jaccard_bare_codes": decile_jaccard(bare, ref),
+                              "missing_scale_refused": refused,
+                              "fp16_store_rel_err": float(np.abs(frame_mean_scores(f16, None, gi_) - ref).max() / np.abs(ref).max())}
+    gates["f_int8_decoded_matches_float"] = res["f_int8_decoding"]["rel_err"] < 0.02 and res["f_int8_decoding"]["decile_jaccard_decoded"] >= 0.95
+    gates["f_bare_codes_differ"] = res["f_int8_decoding"]["decile_jaccard_bare_codes"] < 0.9
+    gates["f_missing_scale_refused"] = refused
+    gates["f_fp16_store_unchanged"] = res["f_int8_decoding"]["fp16_store_rel_err"] < 1e-3
+    log(f"(f) int8 decoding: {res['f_int8_decoding']}")
     res["gates"] = gates
     res["verdict"] = "PASS" if all(gates.values()) else "FAIL"
     for g, v in gates.items():
@@ -533,9 +576,12 @@ def cmd_channel_a(a):
     for variant in ("raw", "centered"):
         sp = os.path.join(AXES_OUT, "scores", f"scores8_{variant}.npy")
         if not os.path.exists(sp):
+            log(f"channel A poles: {sp} absent, variant {variant} skipped")
             continue
         S = np.load(sp, mmap_mode="r")
-        fm = S[fr.global_index.values].astype(np.float32).mean(1)                # (F, K)
+        scp = sp[:-len(".npy")] + ".scale.npy"
+        fm = frame_mean_scores(S, np.load(scp, mmap_mode="r") if os.path.exists(scp) else None, fr.global_index.values)   # (F, K)
+        log(f"channel A poles: {variant} frame-mean scores {fm.shape} from {S.dtype} store{' x per-cell scale' if S.dtype == np.int8 else ''}")
         for k in range(fm.shape[1]):
             for sign, name in ((1, "+"), (-1, "-")):
                 v = sign * fm[:, k]

@@ -1,0 +1,372 @@
+{
+ "recipe": "biel_field_sc_20261020",
+ "registered_in": "v2/biel_field_shared_campaign_recipe_20261020.md",
+ "status": "engineering recipe (shared geography / campaign variation, generation 2026-10-20); production NOT launched",
+ "inputs": {
+  "cache": "prod_geo_detached",
+  "measurement_space": "the r3 fixed teacher targets: y_bands (2 x 2 band means of unit DINO.txt-aligned cell vectors, 4 x 1024), y_img (1024), presence over 32,767 atoms, relation profiles (42-d); identical to r3",
+  "baseline": {
+   "files": {
+    "r3_receipt": "/media/jubooz/EXTERNAL_2/biel_field_multiscale_production_20261019_r3/engineering_receipt.json",
+    "r3_compare": "/media/jubooz/EXTERNAL_2/biel_field_multiscale_production_20261019_r3/runs/compare_capture_fold__campaign_fold.json",
+    "r3_run_close": "v2_data/biel_field_multiscale_launch_20261019_r3/run_close.json",
+    "r3_report": "v2_data/biel_field_multiscale_launch_20261019_r3/production_report.md",
+    "r3_report_tables": "v2_data/biel_field_multiscale_launch_20261019_r3/production_report_tables.md",
+    "r3_source_manifest": "v2_data/biel_field_multiscale_launch_20261019_r3/source_manifest.json",
+    "r3_recipe": "config/biel_field_ms_recipe_20261019_r3.json",
+    "r3_recipe_doc": "v2/biel_field_multiscale_recipe_20261019_r3.md"
+   },
+   "sha256": {
+    "r3_receipt": "f2e8db5f7b998db39c667ed5feb4dbdfd76cd91c8b1ab36c417ae84f79333a5e",
+    "r3_compare": "307657e3a689b8c7bfe9a8c36d8115e57c961de916c177fbc059be529f58f44a",
+    "r3_run_close": "835a5199bfef24a699430a7dd3581a3e2d91993ad6558218c27a6a42d1f271c1",
+    "r3_report": "8a76f9313a7b9f1937031df5a12a9d687847ab28af5cd39f249504bbb018dc72",
+    "r3_report_tables": "8dd4d8920e24eabc74a62efc33f14d6bc6f6f1a09fc8978034ce9dea2a2e414c",
+    "r3_source_manifest": "8d4d7bb0b13c508d6ef16bf9cfafb2b40bcb8dba9dc040ccf3668dcf81925e54",
+    "r3_recipe": "ab0ed1e3ca9ed78708530e19fc522efca70e24dc1c5561fc23b0361c1bca85c7",
+    "r3_recipe_doc": "947597f2f3fcfc42d7062a6b8adefc4e1d8b8fd9c0b5028c535858de6ae71db8"
+   }
+  },
+  "sidecar": "copied from the r3 production generation after payload verification (no EXTERNAL_1 access at run time); view sidecar built once (disclosure only)"
+ },
+ "protocol": {
+  "seed": 20261016,
+  "stop_share": 0.1,
+  "all": [
+   "campaign_fold:0",
+   "campaign_fold:1",
+   "campaign_fold:2",
+   "campaign_fold:3",
+   "campaign_fold:4",
+   "descriptive_campaign"
+  ],
+  "roles": {
+   "campaign_fold:k": "the r3 campaign-disjoint folds (provider x capture-day units, fit / stop / scored disjoint at the unit); development comparisons already inspected in r3, not an untouched confirmatory test",
+   "descriptive_campaign": "all frozen training rows with a campaign-grouped stop slice: the in-sample description and the export (never used to initialise a fold)"
+  }
+ },
+ "overlap": {
+  "radii_m": [
+   25.0,
+   50.0,
+   100.0,
+   200.0,
+   400.0
+  ],
+  "flag_radius_m": 50.0,
+  "robust_min_captures": 3,
+  "chunk": 1024,
+  "main_component": "the any-overlap component (at the flag radius) holding the most fit captures",
+  "comparability": "each neighbourhood is decomposed within ONE overlap component: main-component captures when present (captures of other components observed only); one non-main component: component-specific, not comparable with the main component and never ranked against it; several non-main components: withheld; decomposed campaigns connected only through non-robust overlap: weak bridge, labelled [review r1, R1-2]",
+  "identification": "overlap is necessary support, not proof: within a component the split is identified only under the model assumptions and comparable local distributions; numerical centring alone identifies nothing"
+ },
+ "balancing": {
+  "radius_m": 50.0,
+  "tau_captures": 4.0,
+  "unit": "campaign unit (provider x capture day, merged over shared captures)",
+  "note": "a capture weighs min(1, tau / n), n = captures of its own campaign unit within radius_m; never above its capture weight; training only, never evaluation"
+ },
+ "atoms": {
+  "M": 4096,
+  "seed": 20261018,
+  "space": "bands",
+  "reuse": "campaign folds: the authenticated r3 atoms of the identical fit rows; descriptive_campaign: new atoms by the r3 rule on its fit rows"
+ },
+ "field": {
+  "cell_sizes_m": [
+   3750.0,
+   1875.0,
+   937.5,
+   468.75,
+   234.375,
+   117.1875,
+   58.59375,
+   29.296875
+  ],
+  "features_per_level": 4,
+  "hidden": 256,
+  "epochs": 60,
+  "batch": 1024,
+  "lr_grid": 0.01,
+  "lr_mlp": 0.001,
+  "weight_decay": 0.0001,
+  "patience": 8,
+  "min_delta": 0.0001,
+  "seed": 20261018,
+  "checkpoint_seconds": 300,
+  "lam": 1.0,
+  "nbr_radii_m": [
+   25.0,
+   50.0,
+   100.0,
+   200.0,
+   400.0,
+   800.0,
+   1600.0,
+   3200.0
+  ],
+  "nodes_per_rung": 16,
+  "members_per_node": 16,
+  "note": "the r3 atom field (multires) settings unchanged, including its neighbourhood term (lam = 1 over 8 rungs, 16 nodes per rung, 16 member captures per node); every variant carries it, so the control differs from the r3 baseline only in balancing"
+ },
+ "residual": {
+  "rank_q": 8,
+  "lr": 0.01,
+  "W0_campaign": 8.0,
+  "W0_provider": 1.0,
+  "W0_campaign_weak": 1.0,
+  "W0_provider_weak": 0.125,
+  "kappa_rows": 16384,
+  "kappa_calibration": "every_epoch",
+  "kappa_note": "lambda = (h / 2) x W0 with h the capture-weighted mean exact (analytic, float64) second directional derivative of a fit row's energy score along the current appearance directions at the rows' current laws (own campaign code), on the same seeded 16,384 fit rows, re-measured before the first batch of every epoch; the prior in force is kept in the model state. Calibrated once at the starting law instead, the bounded real-row fits under-shrank single-capture campaigns (median 0.27 in average directions instead of about 0.89).",
+  "centring": "in the forward pass: codes enter as a_k - c, c the size-biased central code (shares of fit captures); the reference shared law is softmax(s)",
+  "predictive": {
+   "primary": "provider",
+   "secondary": "any",
+   "mixture_weights": "fit capture counts (size-biased: a held-out capture's campaign is drawn in proportion to campaign size)"
+  },
+  "prior_application": "exact proximal step after every optimiser step (Adam per-coordinate step size); infinite prior = codes exactly zero",
+  "diagnostics": "local curvature shrinkage PROXIES of the all-row pointwise energy-score objective through the global centring (e_k: (1[k_i = k] - omega_k) U; mu_p: (1[p_i = p] - omega_p) U), conditional on s, U and the other codes; the neighbourhood term is excluded; best-informed and average-direction proxies of the raw parameters the prior acts on; no sampling uncertainty is estimated (withheld: no calibrated estimator is certified) [review r1, R1-1]"
+ },
+ "evaluation": {
+  "rank_samples": 32,
+  "bootstrap": 400,
+  "seed": 20261018,
+  "marginal_captures": 512,
+  "pairs": 256,
+  "pair_min_count": 20,
+  "area_radii_m": [
+   50.0,
+   100.0,
+   200.0,
+   400.0,
+   800.0,
+   1600.0
+  ],
+  "area_cap": 32,
+  "area_max_nodes": 2000,
+  "area_max_pairs": 4000,
+  "matched_distance_edges_m": [
+   12.5,
+   25.0,
+   50.0,
+   100.0,
+   200.0,
+   400.0
+  ],
+  "description": true,
+  "interval_certification": "v2_data/biel_field_multiscale_20261018_r2/certify/f3_interval_certification.json",
+  "interval_certification_sha256": "f0ff9c41ae8cc2c329dc26fa41c21f5344cf3885475cb7873e17ba8e5d972bc9",
+  "comparisons": [
+   [
+    "sc_pp",
+    "r3_multires"
+   ],
+   [
+    "sc_pp",
+    "blind_provider"
+   ],
+   [
+    "sc_pp",
+    "control"
+   ],
+   [
+    "sc_pp",
+    "free"
+   ],
+   [
+    "sc_any",
+    "r3_multires"
+   ],
+   [
+    "control",
+    "r3_multires"
+   ],
+   [
+    "free",
+    "control"
+   ],
+   [
+    "sc_shared",
+    "r3_multires"
+   ],
+   [
+    "weak_pp",
+    "sc_pp"
+   ],
+   [
+    "sc_pp",
+    "r3_blind"
+   ],
+   [
+    "r3_multires",
+    "r3_blind"
+   ],
+   [
+    "sc_pp",
+    "sc_any"
+   ],
+   [
+    "control",
+    "blind_provider"
+   ],
+   [
+    "r3_multires",
+    "blind_provider"
+   ]
+  ]
+ },
+ "acceptance": {
+  "frozen": "registered before any full execution; never changed after a production result is seen",
+  "E1_primary": "pooled capture-weighted mean of ES_bands(sc_pp) - ES_bands(r3_multires) over every campaign-fold evaluated row: 95 % upper bound below zero (500 m row-block bootstrap of the pooled rows; conditional on the five fitted models)",
+  "U1": "no campaign fold whose own sc_pp - r3_multires band interval lies entirely above zero",
+  "P0": "beyond the provider: pooled ES_bands(sc_pp) - ES_bands(blind_provider) upper bound below zero (a provider-aware law that only predicts the provider's typical photograph fails)",
+  "P1_P2": "content and relations preserved: pooled sc_pp - r3_multires upper bound at most max(margin_fraction x |pooled r3_multires - r3_blind|, margin_floor) in the image and relation-profile spaces",
+  "P3": "between-place variation not flattened (descriptive): at every area radius with >= min_contrast_pairs node-pair contrasts in every fold, mean over folds of Spearman(held-out contrasts, sc_pp contrasts) >= that of r3_multires - spearman_tolerance, and the mean over folds of the sc_pp / held-out mean-contrast ratio >= contrast_ratio_fraction x that of r3_multires",
+  "D1": "description not erased (in-sample, fit rows, own capture masked): the shared + own-campaign law beats the location-blind law in bands, image and relations (upper bounds below zero)",
+  "margin_fraction": 0.25,
+  "margin_floor": 0.001,
+  "min_contrast_pairs": 100,
+  "spearman_tolerance": 0.05,
+  "contrast_ratio_fraction": 0.8,
+  "attribution": "declared secondary readings (never acceptance gates): sc_pp - control (beyond balancing), sc_pp - free (beyond the residual-free limit), sc_any - r3_multires (location-only information), plus control - r3_multires, free - control, sc_shared - r3_multires, weak_pp - sc_pp",
+  "display": "every pooled endpoint also row-unweighted (display only)"
+ },
+ "export": {
+  "scales_m": [
+   50.0,
+   200.0,
+   800.0
+  ],
+  "prior_sensitivity_fraction": 0.25,
+  "top_configurations": 64
+ },
+ "examples": {
+  "seed": 20261018
+ },
+ "variants": {
+  "control": "matched control: balancing only",
+  "sc": "the shared / campaign field (registered)",
+  "sc_free": "identifiability sensitivity: residual-free limit",
+  "sc_weak": "identifiability sensitivity: 8 x weaker residual prior"
+ },
+ "plan": {
+  "note": "required stages must complete and verify before a lane is DONE; pooled + receipt run once both lanes verify; atoms, fits and the export take the lane card; overlap, evaluation, pooled and examples run on CPU",
+  "lanes": {
+   "A": {
+    "card": "4090",
+    "setup": [
+     "inputs"
+    ],
+    "protocols": [
+     {
+      "protocol": "campaign_fold:0",
+      "pre": [
+       "overlap"
+      ],
+      "required_fits": [
+       "control",
+       "sc",
+       "sc_free",
+       "sc_weak"
+      ],
+      "optional_fits": []
+     },
+     {
+      "protocol": "campaign_fold:1",
+      "pre": [
+       "overlap"
+      ],
+      "required_fits": [
+       "control",
+       "sc",
+       "sc_free",
+       "sc_weak"
+      ],
+      "optional_fits": []
+     },
+     {
+      "protocol": "campaign_fold:3",
+      "pre": [
+       "overlap"
+      ],
+      "required_fits": [
+       "control",
+       "sc",
+       "sc_free",
+       "sc_weak"
+      ],
+      "optional_fits": []
+     }
+    ],
+    "post": []
+   },
+   "B": {
+    "card": "5090",
+    "setup": [],
+    "protocols": [
+     {
+      "protocol": "campaign_fold:2",
+      "pre": [
+       "overlap"
+      ],
+      "required_fits": [
+       "control",
+       "sc",
+       "sc_free",
+       "sc_weak"
+      ],
+      "optional_fits": []
+     },
+     {
+      "protocol": "campaign_fold:4",
+      "pre": [
+       "overlap"
+      ],
+      "required_fits": [
+       "control",
+       "sc",
+       "sc_free",
+       "sc_weak"
+      ],
+      "optional_fits": []
+     },
+     {
+      "protocol": "descriptive_campaign",
+      "pre": [
+       "overlap",
+       "atoms"
+      ],
+      "required_fits": [
+       "sc",
+       "sc_free",
+       "sc_weak"
+      ],
+      "optional_fits": []
+     }
+    ],
+    "post": [
+     [
+      "export",
+      "descriptive_campaign",
+      "descriptive_campaign__sc"
+     ],
+     [
+      "examples",
+      "descriptive_campaign__sc"
+     ]
+    ]
+   }
+  },
+  "final": {
+   "pooled": [
+    "campaign_fold:0",
+    "campaign_fold:1",
+    "campaign_fold:2",
+    "campaign_fold:3",
+    "campaign_fold:4"
+   ]
+  }
+ },
+ "budget_hours": 24
+}

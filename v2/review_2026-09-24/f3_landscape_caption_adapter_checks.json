@@ -1,0 +1,10 @@
+{
+  "paired_rows": 107,
+  "discovery_overlap": 60,
+  "empty_missing_and_unobserved_exclusions": "pass",
+  "planted_correlation_all_views_modes": "pass",
+  "unsupported_terms_missing": "pass",
+  "stale_score_refusal": "pass",
+  "producer_sha256": "b957a8a74d50168555c36c1805a0536bae4eae02d371a9ae9ece11ea5333405e",
+  "test_sha256": "95cf1839892e6bf3672b62d1a2c87b5a86051709c8196af96308b4bc874cf35e"
+}

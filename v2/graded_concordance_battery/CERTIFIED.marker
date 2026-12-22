@@ -1,0 +1,16 @@
+{
+  "status": "CERTIFIED",
+  "certified_utc": "2026-09-22T17:13:38.298340+00:00",
+  "module": "/home/jubooz/landscape_signatures/graph_pipeline/s07j_graded_concordance.py",
+  "module_sha256": "f962250d4736f51dc6453617e14600eff4ae7672659f52e1312605236531bcd2",
+  "registration": "/home/jubooz/landscape_signatures/v2/graded_clustering_concordance_prereg.md",
+  "registration_sha256": "f8633981ed0b8137a17f1430edf04eac9229f7603a123872eaec36a9dad9f329",
+  "tests": [
+    "shared labeling across strata",
+    "labeling equal to source",
+    "independently alternating exact enumeration",
+    "one-stratum NaN contract",
+    "200 randomized exact enumerations",
+    "planted threshold curve"
+  ]
+}

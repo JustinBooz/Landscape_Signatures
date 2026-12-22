@@ -1,0 +1,38 @@
+{
+  "scope": "small synthetic diagnostics and receipt reads, CPU only",
+  "code_sha256": {
+    "dataset.py": "654e3846f03e3aab96ca397c4d0b0894ff178feeb6be6fc7802fd53859ed8eb2",
+    "__init__.py": "503946cad90ca389283d5508e3cb6126136600935f0d7b12d0651f32f69c0660",
+    "report_experiment1.py": "66946d113c0aea8fc2177b89068990a3eb5201d1f960be5fb0063981b1251227",
+    "model.py": "40eebbd0ba0a8604aed2a846b98cce415e0794fec0a50d2a31128ad1a92951dc",
+    "patterns.py": "8bc99f5784bb7b4924e387d299f7082a08010fc5bb82d5792a6633f290a1ca3c",
+    "run_experiment1.py": "05046fc3645e82ac46ef509af61daccf10747e76b5d5c8a261ece193670b8bd0",
+    "evaluate.py": "015b0ce8699f3b0ec704eb0072247c645c9dae13bcaabea6b2bed5c8172142f2",
+    "tests_place_model.py": "d00216dcf777f8870c7dbdf406f54d17633b23310f6cb5f337f8f6b3df1509af",
+    "train.py": "c0bafd51d87a313d85ead047451e236c0c86598c52e7978585e98bc47bb281d2"
+  },
+  "checks": {
+    "replace_all_content_summary_max_delta": 0.0,
+    "reverse_depth_order_summary_max_delta": 0.0,
+    "reverse_occlusion_summary_max_delta": 0.0,
+    "unsupported_vs_false_touch_summary_max_delta": 0.0,
+    "reverse_direction_attention_summary_max_delta": 0.0,
+    "sampled_cells_position_and_geometry_jointly_masked": 0,
+    "untrained_synthetic_arrangement_ratio": 0.11758667123129757,
+    "known_rank4_normalized_composition_nmf_by_scale": {
+      "1": {
+        "heldout_r2": -4.8703408126209355,
+        "nonzero_weights": 0
+      },
+      "100": {
+        "heldout_r2": -0.25474128625936987,
+        "nonzero_weights": 64
+      }
+    },
+    "constant_code_fixed_layout_depth_grid_r2": 0.9981834997799118,
+    "current_code_different_from_biel_binding": [],
+    "completed_biel_receipts": 33,
+    "recurrence_score_max_delta_full_composition_scrambled": 0.0
+  }
+}
+

@@ -231,8 +231,8 @@ def run():
     t0 = time.time()
 
     tag = config.active_reduction_tag()
-    k = config.KNN_DEFAULT_K
-    graph_type = config.GRAPH_DEFAULT_TYPE
+    k = config.REF_K if config.reference_only() else config.KNN_DEFAULT_K   # tag runs use the reference graph (2026-09-26)
+    graph_type = config.REF_GRAPH if config.reference_only() else config.GRAPH_DEFAULT_TYPE
 
     # Medoids are computed in the ACTIVE-tag space (the canonical native embeddings),
     # NOT a pca baseline. _compute_medoid/_get_nearest_to_medoid cast per-sample to

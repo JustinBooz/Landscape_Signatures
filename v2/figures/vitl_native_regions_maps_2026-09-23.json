@@ -1,0 +1,33 @@
+{
+  "generation": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl/content_regions_native_P_20260922",
+  "receipts_sha256": {
+    "battery.done.json": "fd52247110283f9a3850df98334b8d2d8be3ff62eb22e3c1f853003bdaa27637",
+    "fields.done.json": "b942c7a53afb09e288c71ba138533f583f6690d51f3c612e404b439553772efa",
+    "regions.done.json": "6d550a815d4bdf01d822a82e8b340a74d31a2ca434ea236fffb0f4aebd3eabff",
+    "persist.done.json": "28fa8bdd3bc0c6e26e2060a3571fb9e406dbfefbaf2d42adcde48c06e28ac6ac",
+    "compare.done.json": "402013ca0660082f2e7c62d23513ef07a10928adcb45eff48f9cc14edfe08bfa"
+  },
+  "partition": "/home/jubooz/landscape_signatures/v2/partition/cells.parquet",
+  "cell_count": 40594,
+  "working_K": 16,
+  "within_vitl_valid_at_K16": 8,
+  "persistent_lineages": 31,
+  "cell_coverage": 0.7846479775336257,
+  "mapped_partition_area_coverage": 0.5300829090307655,
+  "national_extent_lv95": [
+    2480000,
+    2840000,
+    1070000,
+    1300000
+  ],
+  "national_display_m": 400,
+  "detail_extent_lv95": [
+    2670000,
+    2690000,
+    1240000,
+    1260000
+  ],
+  "detail_display_m": 25,
+  "peer_agreement": "Best matching peer rung per ViT-L K16 region, uniform paint within each region; not local agreement",
+  "standing": "review figures; no release map adoption"
+}

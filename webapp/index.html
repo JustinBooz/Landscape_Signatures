@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Swiss Landscape Signatures — A Computational Atlas</title>
+<title>Swiss Landscape Signatures: A Computational Atlas</title>
 <meta name="description" content="7,215,142 street-level images, three vision models, one finding: the Swiss visual landscape is a continuum." />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#050608" />
@@ -62,7 +62,7 @@
       <div class="hs"><b data-count="546">0</b><span>parameter settings</span></div>
       <div class="hs"><b data-count="0">0</b><span>archipelago readings</span></div>
       <div class="hs"><b data-count="0" class="red">0</b><span>persistent density modes</span></div>
-      <div class="hs"><b data-count="116">0</b><span>communities — cuts, not types</span></div>
+      <div class="hs"><b data-count="116">0</b><span>communities: cuts, not types</span></div>
     </div>
   </div>
 
@@ -74,20 +74,20 @@
     <div class="split">
       <div class="split-text reveal">
         <p class="answer"><strong>The answer.</strong> It is a continuous, variable-dimensional
-        manifold — one connected fabric of visual character, with no gaps between types and a
+        manifold: one connected fabric of visual character, with no gaps between types and a
         local dimensionality that varies from place to place.</p>
       </div>
       <div class="split-viz reveal">
         <div class="morph-wrap">
           <div class="orbit-box" id="orbit-box"></div>
-          <div class="morph-caption mono"><span id="morph-label">the swiss manifold — one continuous fabric</span></div>
+          <div class="morph-caption mono"><span id="morph-label">the swiss manifold: one continuous fabric</span></div>
         </div>
       </div>
     </div>
   </div>
 
   <div class="strip-band">
-    <div class="strip-caption mono reveal">The raw material — 7,215,142 Mapillary frames · DINOv3 ViT-7B/16 · ViT-H/16+ · V-JEPA 2.1</div>
+    <div class="strip-caption mono reveal">The raw material: 7,215,142 Mapillary frames · DINOv3 ViT-7B/16 · ViT-H/16+ · V-JEPA 2.1</div>
     <div class="strip" id="film-strip"><div class="strip-track" id="strip-track"></div></div>
   </div>
 
@@ -117,14 +117,14 @@
     <div class="sec-head reveal">
       <span class="sec-no mono">04</span>
       <h2>The continuum, mapped</h2>
-      <p class="sec-dek">A continuum still supports operational cartography — gradients, distinctiveness and
+      <p class="sec-dek">A continuum still supports operational cartography: gradients, distinctiveness and
       thresholds instead of hard type boundaries.</p>
     </div>
     <div class="plate-teasers">
       <a class="teaser reveal" href="#/atlas?layer=manifold2d">
-        <div class="teaser-img"><img src="data/hero_manifold2d.jpg" alt="The Swiss Manifold, flat — every observed block in signature color" /></div>
+        <div class="teaser-img"><img src="data/hero_manifold2d.jpg" alt="The Swiss Manifold, flat: every observed block in signature color" /></div>
         <div class="teaser-cap"><span class="mono">Plate 0</span><b>The Swiss Manifold (2D)</b>
-        <span>Every observed block colored by its full 32-axis signature — similar color, similar overall visual character. Nothing interpolated.</span></div>
+        <span>Every observed block colored by its full 32-axis signature: similar color, similar overall visual character. Nothing interpolated.</span></div>
       </a>
       <a class="teaser reveal d1" href="#/atlas?layer=localizability">
         <div class="teaser-img"><img src="data/hero_loc.jpg" alt="Localizability field" /></div>
@@ -147,8 +147,8 @@
     <div class="split rev">
       <div class="split-text reveal">
         <p>Community detection on the 7.2&nbsp;M-node similarity graph partitions the continuum into
-        <b>116 visual communities</b>. They are real, stable <em>regions</em> — 13 reproduce strongly
-        and 23 moderately across all three backbones — but they are <b>not density modes</b>: move a
+        <b>116 visual communities</b>. They are real, stable <em>regions</em> (13 reproduce strongly
+        and 23 moderately across all three backbones), but they are <b>not density modes</b>: move a
         single detection threshold and the count of “discrete signatures” slides from 54 to 3.</p>
         <p>Each community is characterized by two independent vision-language models, profiled along
         the shared axes, and grounded against the official Swiss landscape typology.</p>
@@ -173,7 +173,7 @@
       <a class="cta-card reveal" href="#/predict">
         <span class="mono cta-k">Live model</span>
         <b>Predict from a photograph</b>
-        <span>Upload any image — the trained dual-encoder returns its position on the continuum and
+        <span>Upload any image: the trained dual-encoder returns its position on the continuum and
         the implied geography.</span>
       </a>
       <a class="cta-card reveal d1" href="#/evidence">
@@ -185,13 +185,13 @@
       <a class="cta-card reveal d2" href="#/docs">
         <span class="mono cta-k">Papers</span>
         <b>Read the full analysis</b>
-        <span>The capstone synthesis, consolidated results, and methods — rendered from the living
+        <span>The capstone synthesis, consolidated results, and methods, rendered from the living
         project documents.</span>
       </a>
     </div>
     <div class="colophon mono">
       Leiden identifies visual-embedding communities; communities stable across the robustness checks are
-      treated as candidate landscape signatures — and after the full battery, almost none qualify as discrete,
+      treated as candidate landscape signatures, and after the full battery, almost none qualify as discrete,
       because the landscape itself is a continuum.
     </div>
   </div>
@@ -208,7 +208,7 @@
   <div class="workbench">
     <aside class="rail" id="atlas-rail">
       <div class="rail-block">
-        <div class="rail-title mono">Fields — combine freely</div>
+        <div class="rail-title mono">Fields: combine freely</div>
         <div class="rail-items" id="rail-fields"></div>
       </div>
       <div class="rail-block">
@@ -216,7 +216,7 @@
         <div class="rail-items" id="rail-structure"></div>
       </div>
       <div class="rail-block">
-        <div class="rail-title mono">Components — isolate any subset</div>
+        <div class="rail-title mono">Components: isolate any subset</div>
         <div id="comp-groups"></div>
         <div class="rail-sub" id="points-controls" hidden>
           <label class="mono">point size <input type="range" id="pt-size" min="0.5" max="4" step="0.5" value="1.2" /></label>
@@ -227,7 +227,7 @@
         <div class="rail-axes" id="rail-axes"></div>
       </div>
       <div class="rail-block">
-        <div class="rail-title mono">The 32 ICA components — 7B lens</div>
+        <div class="rail-title mono">The 32 ICA components (7B lens)</div>
         <div class="rail-axes" id="rail-ica"></div>
       </div>
       <div class="rail-block">
@@ -241,7 +241,7 @@
         <canvas id="atlas-canvas"></canvas>
         <div class="plate-corner tl"></div><div class="plate-corner tr"></div>
         <div class="plate-corner bl"></div><div class="plate-corner br"></div>
-        <div class="plate-tag mono" id="atlas-plate-tag">Plate — </div>
+        <div class="plate-tag mono" id="atlas-plate-tag">Plate </div>
         <div class="plate-coords mono" id="atlas-coords"></div>
         <aside class="trace-card" id="trace-card" hidden></aside>
       </div>
@@ -255,7 +255,7 @@
 <section id="view-communities" class="view">
   <div class="page-head">
     <h2>The 116 communities</h2>
-    <p class="page-dek">Regions of the gradient found by Leiden on the raw-embedding similarity graph —
+    <p class="page-dek">Regions of the gradient found by Leiden on the raw-embedding similarity graph,
     named by their dominant axes, characterized by two vision-language models, grounded against the official
     typology. None survives the discreteness gate robustly: they are <em>cuts through the continuum</em>.</p>
   </div>
@@ -289,7 +289,7 @@
   <div class="verdict-band" id="verdict-band"></div>
   <div class="ev-grid">
     <div class="panel span2">
-      <div class="panel-head"><h3>Direct instruments — full 7.2 M, three neighborhood scales</h3>
+      <div class="panel-head"><h3>Direct instruments: full 7.2 M, three neighborhood scales</h3>
       <span class="mono muted">clusterability battery · manifold null</span></div>
       <div id="ev-instruments"></div>
     </div>
@@ -298,7 +298,7 @@
       <span class="mono muted">modal-separation gate sweep · native4096</span></div>
       <div id="ev-sensitivity"></div>
       <p class="fine">Communities passing the modal-separation gate as the responsibility threshold ρ sweeps.
-      There is no plateau — no natural count of discrete types. At the pre-registered operating point the
+      There is no plateau: no natural count of discrete types. At the pre-registered operating point the
       full gate passes 3 of 116.</p>
     </div>
     <div class="panel">
@@ -306,7 +306,7 @@
       <span class="mono muted">size-weighted mean · reference config</span></div>
       <div id="ev-stability"></div>
       <p class="fine">Fraction of images keeping their community when the pipeline is re-run with a different
-      seed, neighborhood size, graph type, or resolution. Seed-stable, parameter-sensitive — the signature of
+      seed, neighborhood size, graph type, or resolution. Seed-stable, parameter-sensitive: the signature of
       cuts through a gradient.</p>
     </div>
     <div class="panel span2">
@@ -330,9 +330,9 @@
 <section id="view-predict" class="view">
   <div class="page-head">
     <h2>Where does this look belong?</h2>
-    <p class="page-dek">The trained continuous field regresses any photograph to its most likely locations — the
+    <p class="page-dek">The trained continuous field regresses any photograph to its most likely locations: the
     mixture modes of p(location&nbsp;|&nbsp;image). Several modes are the honest answer on a continuum: a look that
-    exists in three valleys yields three candidates. Median modal error ~20&nbsp;km on the leak-free spatial split —
+    exists in three valleys yields three candidates. Median modal error ~20&nbsp;km on the leak-free spatial split:
     a coarse landscape field, not a geolocator.</p>
   </div>
   <div class="predict-grid">
@@ -359,7 +359,7 @@
     <div class="predict-main">
       <div class="plate tall2" id="pred-plate">
         <canvas id="pred-canvas"></canvas>
-        <div class="plate-tag mono">predicted location — mixture modes</div>
+        <div class="plate-tag mono">predicted location: mixture modes</div>
         <div class="plate-corner tl"></div><div class="plate-corner tr"></div>
         <div class="plate-corner bl"></div><div class="plate-corner br"></div>
       </div>
@@ -376,7 +376,7 @@
     <h2>What is the territorial structure of Switzerland's visual landscape?</h2>
     <p class="page-dek">The question these documents answer, each at a different depth. Seven million street-level
     views, three independent vision models, one finding: a single connected visual continuum. Written for the
-    general reader — start with the Summary, or read the full account.</p>
+    general reader: start with the Summary, or read the full account.</p>
   </div>
   <div class="docs-layout">
     <aside class="docs-rail">

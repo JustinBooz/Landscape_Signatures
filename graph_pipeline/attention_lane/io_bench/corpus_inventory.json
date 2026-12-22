@@ -1,0 +1,127 @@
+{
+ "built": "2026-09-21 21:01:37",
+ "seconds": 1.5,
+ "n_shards": 2028,
+ "rows_total": 16576564,
+ "n_done_total": 16496270,
+ "n_missing_total": 80294,
+ "n_decode_fail_total": 0,
+ "tar_GB_total": 2093.6,
+ "mean_tar_kB_per_frame": 126.3,
+ "shards_tar_path_equals_registered_resolver": 2025,
+ "shard_rows_quantiles": {
+  "0": 8,
+  "0.1": 5000,
+  "0.5": 5000,
+  "0.9": 20000,
+  "1.0": 20000
+ },
+ "by_mount": [
+  {
+   "mount": "/media/jubooz/DISK_1",
+   "fstype": "ntfs3",
+   "rota": false,
+   "tran": "nvme",
+   "shards": 10,
+   "rows": 150654,
+   "n_done": 150654,
+   "tar_GB": 13.59,
+   "bytes_per_frame_kB": 90.24
+  },
+  {
+   "mount": "/media/jubooz/DISK_2",
+   "fstype": "ext4",
+   "rota": false,
+   "tran": "nvme",
+   "shards": 687,
+   "rows": 9779243,
+   "n_done": 9779243,
+   "tar_GB": 999.97,
+   "bytes_per_frame_kB": 102.25
+  },
+  {
+   "mount": "/media/jubooz/Data_1",
+   "fstype": "exfat",
+   "rota": true,
+   "tran": "usb",
+   "shards": 1330,
+   "rows": 6646622,
+   "n_done": 6566373,
+   "tar_GB": 1080.05,
+   "bytes_per_frame_kB": 162.5
+  },
+  {
+   "mount": NaN,
+   "fstype": NaN,
+   "rota": NaN,
+   "tran": NaN,
+   "shards": 1,
+   "rows": 45,
+   "n_done": 0,
+   "tar_GB": 0.0,
+   "bytes_per_frame_kB": 0.0
+  }
+ ],
+ "by_source": [
+  {
+   "prefix": "fov90",
+   "source_group": "corrected-google",
+   "shards": 164,
+   "rows": 3083084,
+   "tar_GB": 275.94
+  },
+  {
+   "prefix": "fov90",
+   "source_group": "corrected-mapillary_pano",
+   "shards": 10,
+   "rows": 150654,
+   "tar_GB": 13.59
+  },
+  {
+   "prefix": "fov90",
+   "source_group": "corrected-mapillary_pano_ch",
+   "shards": 179,
+   "rows": 3540664,
+   "tar_GB": 268.34
+  },
+  {
+   "prefix": "fov_capped",
+   "source_group": "corrected-apple",
+   "shards": 100,
+   "rows": 1939784,
+   "tar_GB": 184.65
+  },
+  {
+   "prefix": "native",
+   "source_group": "corrected-commonscore",
+   "shards": 31,
+   "rows": 59104,
+   "tar_GB": 18.63
+  },
+  {
+   "prefix": "native",
+   "source_group": "corrected-flickrcore",
+   "shards": 121,
+   "rows": 240825,
+   "tar_GB": 59.68
+  },
+  {
+   "prefix": "native",
+   "source_group": "corrected-mapillary_sequence",
+   "shards": 92,
+   "rows": 915782,
+   "tar_GB": 192.73
+  },
+  {
+   "prefix": "native_corrected",
+   "source_group": "expansion-mapillary_expansion",
+   "shards": 1331,
+   "rows": 6646667,
+   "tar_GB": 1080.05
+  }
+ ],
+ "sidecar_roots": {
+  "/media/jubooz/EXTERNAL_4/v2_patch_vitl": 1618,
+  "/media/jubooz/DISK_1/v2_patch_vitl": 410
+ }
+}

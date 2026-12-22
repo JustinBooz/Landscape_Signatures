@@ -1,0 +1,24 @@
+/* Layout additions; the shared explorer theme supplies typography and chrome. */
+#map { background: #000 !important; }
+#axis-evidence { margin: 20px 0 26px; border-top: 1px solid #303030; }
+#axis-evidence h2 { font-size: 22px; }
+.axis-poles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.axis-pole { min-width: 0; }
+.axis-pole h3 { font-size: 15px; margin: 10px 0; }
+.axis-pole-low h3::before, .axis-pole-high h3::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: #8db0fe; }
+.axis-pole-high h3::before { background: #f49a7b; }
+.axis-photos { display: grid; gap: 10px; }
+.axis-photos a { display: block; text-decoration: none; font-size: 11px; }
+.axis-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: contain; background: #080808; }
+.axis-photos span { display: block; margin-top: 4px; }
+.axis-words { display: flex; gap: 5px; flex-wrap: wrap; margin: 12px 0; }
+.axis-words > span { font-size: 11px; border: 1px solid #393939; border-radius: 2px; padding: 3px 6px; line-height: 1.35; }
+.axis-pole details { font-size: 11px; margin: 10px 0; }
+.axis-pole summary { line-height: 1.45; }
+.axis-full-evidence { display: block; font-size: 13px; line-height: 1.5; margin-top: 12px; }
+.axis-method { border-top: 1px solid #303030; padding: 15px 0; font-size: 13px; }
+.axis-method > summary { font-size: 14px; }
+.axis-method #coarse { margin: 12px 0; }
+.axis-background { margin: 12px 0; }
+@media (min-width: 801px) { body > main { grid-template-columns: minmax(0, 1fr) 380px; } }
+@media (max-width: 800px) { .axis-photos { grid-template-columns: 1fr 1fr; } }

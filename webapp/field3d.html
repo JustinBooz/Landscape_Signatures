@@ -63,7 +63,7 @@
   <h1>The Swiss Manifold</h1>
   <p>Switzerland represented as an n-dimensional visual embedding space. Every column is
      a datum: one ~300 m block of observed street-level imagery. <b>Color</b> is a
-     3-component PaCMAP embedding of the block's 32-axis visual signature — similar
+     3-component PaCMAP embedding of the block's 32-axis visual signature: similar
      color means similar-looking landscape. <b>Column height</b> is the local intrinsic
      dimension of the embedding: tall columns stand in visually complex terrain, short
      ones in simple, repetitive terrain. Hover for the strongest axes; click for the
@@ -75,8 +75,8 @@
 </div>
 
 <div id="legend" class="panel"></div>
-<div id="hint" class="panel">drag — orbit · right-drag — pan · scroll — zoom<br>
-  orthographic (axonometric) projection — parallel lines stay parallel</div>
+<div id="hint" class="panel">drag: orbit · right-drag: pan · scroll: zoom<br>
+  orthographic (axonometric) projection: parallel lines stay parallel</div>
 
 <div id="profile" class="panel">
   <button class="close" id="pclose">×</button>
@@ -161,7 +161,7 @@
       `<div style="display:flex;align-items:center;gap:7px;margin-top:3px">${thumb(o.axis, o.z)}` +
       `<span>axis ${o.axis} <b style="color:#fff">${o.z >= 0 ? "+" : "−"}${Math.abs(o.z).toFixed(1)}σ</b></span></div>`).join("");
     return {
-      html: `<b style="color:#fff">strongest axes here — pole examples</b>${rows}` +
+      html: `<b style="color:#fff">strongest axes here: pole examples</b>${rows}` +
         `<div style="color:#fff;font-size:10px;margin-top:4px">local dimension ≈ ` +
         `${Math.round(dim[i])} · of all 32 · click for the full profile</div>`,
       style: { background: "rgba(5,6,8,0.94)", border: "1px solid #2a2d33",
@@ -465,10 +465,10 @@
 
   const tmed = Math.round(T_MIN + (T_MAX - T_MIN) * (vmed - dmin) / (dmax - dmin));
   document.getElementById("legend").innerHTML =
-    `<span class="strong">${n.toLocaleString()} columns · ${total.toLocaleString()} points</span> ` +
-    `— one column per observed ~300 m block, filled to the ground plane. ` +
+    `<span class="strong">${n.toLocaleString()} columns · ${total.toLocaleString()} points</span>: ` +
+    `one column per observed ~300 m block, filled to the ground plane. ` +
     `<span class="strong">Color</span>: 3-component PaCMAP of the block's 32-axis ` +
-    `signature in perceptual color (computed from the data — similar color = similar ` +
+    `signature in perceptual color (computed from the data; similar color = similar ` +
     `visual signature). <span class="strong">Column thickness</span>: local intrinsic ` +
     `dimension, normalized ${T_MIN}–${T_MAX} (thinnest → ${T_MIN}, median ≈ ${tmed}, ` +
     `tallest → ${T_MAX}; underlying dimension ≈ ${Math.round(dmin)}–${Math.round(dmax)}). ` +

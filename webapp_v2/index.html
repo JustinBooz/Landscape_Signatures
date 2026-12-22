@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Computer vision models reveal recurring patterns in Switzerland’s photographed landscapes. Explore what makes places distinctive, and where distant places look alike.">
+  <title>Landscape Signatures</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/landscape-index-theme.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" href="#/finding"><img src="/favicon.svg" width="30" height="30" alt=""><span>Landscape Signatures<small>Patterns, Perceptions, and Place</small></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#/finding" data-view="finding">Overview</a>
+      <a href="#/manifold" data-view="manifold">Swiss Manifold</a>
+      <a href="#/atlas" data-view="atlas">Atlas</a>
+      <a href="#/landscape-index" data-view="landscape-index">Landscape Index</a>
+      <a href="#/cities" data-view="cities">Cities</a>
+      <a href="#/findings" data-view="findings">Discoveries</a>
+      <a href="#/methods" data-view="methods">How it works</a>
+    </nav>
+    <a class="archive-link" href="/archive/v1/">v1 archive ↗</a>
+  </header>
+  <main id="main">
+    <section id="overview" class="view">
+      <figure class="landscape-definition">
+        <div><blockquote>“An area, as perceived by people, whose character is the result of the action and interaction of natural and/or human factors.”</blockquote><figcaption><a href="https://www.coe.int/en/web/landscape/definition-and-legal-recognition-of-landscapes">European Landscape Convention, Article 1 ↗</a></figcaption><p class="definition-premise">Landscape is defined in terms of human perception.</p></div>
+      </figure>
+      <div class="hero">
+        <div class="hero-copy"><h1><span class="hero-question">But how do people see landscape? Can we measure it?</span><span>Can we discover patterns that make places what they are?</span></h1><p class="dek">Computer vision models let us compare visual qualities across millions of photographs, revealing patterns from individual scenes to geographic regions.</p><p class="hero-actions"><a class="button primary" href="#/landscape-index">Explore a photograph →</a><a class="button" href="#/manifold">Explore in 3D ↗</a><a class="button" href="#/findings">Discover the findings →</a></p></div>
+        <a class="hero-image" href="#/atlas" aria-label="Explore the visual atlas"><img src="/assets/current-landscape-field.webp" alt="Current visual profiles at photographed locations across Switzerland" fetchpriority="high" width="1800" height="1200"></a>
+      </div>
+      <div class="cards">
+        <a class="card" href="#/manifold"><span class="number">01 / Swiss Manifold</span><h3>Where does our model recover human-perceived differences in the landscape?</h3><p>Colour shows visual resemblance; height shows how closely profiles recur in distant places.</p><b>Explore in 3D ↗</b></a>
+        <a class="card" href="#/atlas"><span class="number">02 / Atlas</span><h3>Explore Switzerland’s landscapes</h3><p>Compare visual profiles, geographic regions and directions, with the photographs and words behind them.</p><b>Explore the maps ↗</b></a>
+        <a class="card" href="#/cities"><span class="number">03 / Cities</span><h3>Look closer, city by city.</h3><p>Explore 15, 10 and 5 km views over aerial imagery.</p><b>Choose a city ↗</b></a>
+      </div>
+      <div class="research-intro"><div><p class="eyebrow">What makes this possible</p><h2>From small visual qualities<br>to territorial patterns</h2></div><div><p>Vision transformers measure small image patches. Their recurring combinations describe whole scenes and, in turn, territorial patterns.</p><a href="#/methods">Follow a photograph through the method →</a></div></div>
+    </section>
+    <section id="landscape-index" class="view landscape-index" hidden aria-labelledby="li-title">
+      <div class="li-intro">
+        <p class="eyebrow">Landscape Index · photo-led exploration</p>
+        <h1 id="li-title">What visual patterns recur in this photograph?</h1>
+        <p>See which parts of a photograph carry visual features, compare recorded views, and explore a national map of similar visual contexts.</p>
+      </div>
+      <div class="li-service-strip"><div id="li-service" class="li-service" role="status" aria-live="polite">Connecting to the Landscape Index…</div><a class="li-renew-access" href="/access.html">Sign in / renew access</a></div>
+      <p id="li-access-note" class="li-access-note" role="alert" hidden></p>
+      <div id="li-unavailable" class="li-unavailable" hidden>
+        <h2>Sign in to use photograph analysis.</h2>
+        <p>Analysis is available to USI and ETH email accounts. Your school mailbox receives a one-time sign-in code. If you have already signed in and this still appears, the service may be temporarily unavailable.</p>
+        <a class="li-signin" href="/access.html">Sign in with your school email</a>
+        <button id="li-retry" type="button">Try connecting again</button>
+      </div>
+      <div class="li-workspace">
+        <div class="li-left">
+          <section class="li-panel li-entry" aria-labelledby="li-upload-title">
+            <p class="li-step">01 / Begin with a photograph</p>
+            <h2 id="li-upload-title">Follow its visual evidence.</h2>
+            <p>Choose a JPEG, PNG or WebP image. Compare its original crop with measured cell maps, then follow a feature across Switzerland.</p>
+            <div class="li-actions"><label class="li-drop" for="li-file"><span aria-hidden="true">↥</span><strong>Choose a photograph</strong><small>Maximum 24 MiB</small><input id="li-file" type="file" accept="image/jpeg,image/png,image/webp" disabled></label><button id="li-download-report" type="button" hidden disabled>Download landscape A4 · PNG</button></div>
+            <p class="li-note">Uploaded photographs are stored on the analysis server. Use images you are comfortable submitting. The modelled map shows similar visual contexts, not where your photograph was taken.</p>
+            <p id="li-upload-status" class="li-status" role="status" aria-live="polite">Connect the service to start.</p>
+            <details class="li-start-options"><summary>Example or existing image ID</summary><button id="li-sample" class="li-sample" type="button" disabled><img src="/graph_pipeline/outputs_v2_vitl_sparse_atom_gram_20260925/campaign_findings_20260927/methods_assets/ridge_original.jpg" alt="Mountain ridge above a Swiss valley"><span><strong>Try the mountain ridge example</strong><small>See its cell maps and related Swiss photographs</small></span><b aria-hidden="true">↗</b></button><form id="li-existing-form" class="li-existing"><label for="li-existing-id">Or inspect an existing photograph</label><div><input id="li-existing-id" type="number" min="0" step="1" placeholder="Image ID" disabled><button type="submit" disabled>Open →</button></div></form></details>
+          </section>
+          <section class="li-panel li-map-panel" aria-labelledby="li-map-title"><p class="li-step">02 / Across Switzerland</p><h2 id="li-map-title">Where is this pattern observed?</h2><p id="li-map-description" class="li-note">The map will show recorded photographs and their pattern membership when the service is connected.</p><button id="li-fit-results" type="button">Fit results</button><div id="li-map-modes" class="li-map-modes"><button id="li-observed-mode" hidden type="button" aria-pressed="true">Observed photographs</button><button id="li-predictor-mode" type="button" aria-pressed="false" disabled>Modelled visual context</button></div><p id="li-predictor-status" class="li-note">Modelled visual context is available only after a photograph has been measured by the national predictor.</p><button id="li-predictor-retry" class="li-retry-model" type="button" hidden>Check model again</button><div class="li-map-wrap"><img id="li-map-base" alt="" aria-hidden="true"><canvas id="li-map" tabindex="0" aria-label="Map of observed Swiss photographs. Drag to pan, use the mouse wheel or buttons to zoom, and select a mapped area to inspect its evidence."></canvas><div class="li-map-controls" role="group" aria-label="Map navigation"><button id="li-map-zoom-in" type="button" aria-label="Zoom in">+</button><button id="li-map-zoom-out" type="button" aria-label="Zoom out">−</button><button id="li-map-home" type="button" aria-label="Show Switzerland">⌂</button></div><div id="li-map-scale" class="li-map-scale" aria-label="Geographic scale"><i aria-hidden="true"></i><span></span></div><span id="li-map-tooltip" class="li-map-tooltip" hidden></span></div><p id="li-map-resolution" class="li-map-resolution">Pan or zoom to explore recorded geography.</p><div id="li-map-legend" class="li-map-legend" hidden><span class="li-legend-ramp" aria-hidden="true"></span><span>Fewer observed members</span><span>More observed members</span><span class="li-zero-note">Grey: photographed, no selected feature</span></div><p id="li-map-counts" class="li-note">No map data loaded.</p><details class="li-map-reading"><summary>How to read this map</summary><p id="li-map-scope" class="li-note">Colours describe photographed observations in each display cell, with the number of photographs as the denominator. They do not estimate land-area prevalence or the location of the uploaded photograph.</p></details><div id="li-map-photos" class="li-map-photos" aria-live="polite"></div></section>
+<section id="li-query" class="li-panel" aria-labelledby="li-query-title"><p class="li-step">03 / Inside this photograph</p><h2 id="li-query-title">Visual features across image cells</h2><p class="li-note">The analysis divides the scored crop into 8 × 8 cells. Compare the photograph with one measured feature at a time.</p><div id="li-query-content"></div></section>
+          <section id="li-atoms" class="li-panel" aria-labelledby="li-atoms-title"><p class="li-step">04 / Image parts</p><h2 id="li-atoms-title">Explore image features</h2><p class="li-note">Select a feature to highlight the cells where it responds. Feature numbers identify measurements, not named objects.</p><div id="li-atoms-content"></div></section>
+          <section id="li-directions" class="li-panel" aria-labelledby="li-directions-title"><p class="li-step">05 / Embedding maps</p><h2 id="li-directions-title">Visual direction maps</h2><div id="li-directions-content"></div></section>
+          <section id="li-patterns" class="li-panel" aria-labelledby="li-patterns-title"><p class="li-step">06 / Recurring combinations</p><h2 id="li-patterns-title">Recurring combinations</h2><p class="li-note">These combinations connect measured visual directions. Select one to explore its recorded Swiss examples.</p><div id="li-patterns-content"></div></section>
+        </div>
+        <div class="li-right">
+          
+          <section id="li-similar" class="li-panel" aria-labelledby="li-similar-title"><p class="li-step">07 / Compare photographs</p><h2 id="li-similar-title">Similar recorded views</h2><p class="li-note">These are nearby profiles in the reference bank, with each match tied to its original capture. Content, arrangement and the joint profile can differ.</p><div id="li-similar-tabs" class="li-similar-tabs" role="group" aria-label="Photograph comparison"></div><div id="li-similar-content" class="li-similar-content"></div></section>
+        </div>
+      </div>
+      <div class="li-biel-entry"><button id="biel-start" class="button" type="button" disabled>local analysis of Biel/Bienne</button><button id="biel-download-report" class="button" type="button" title="Download a one-page A4 landscape PNG of the current Biel analysis" hidden disabled>Download Biel A4 · PNG</button><p class="li-note">Use this photograph to inspect visual relationships and find comparable conditions within the 15 km Biel/Bienne frame.</p><span id="biel-report-status" class="li-note" role="status" aria-live="polite"></span></div>
+      <section id="biel-results" hidden aria-label="Local analysis of Biel/Bienne"></section>
+      <p class="li-footer-note">This tool follows visible evidence across photographs. Similarity and recurring measurements do not by themselves certify a landscape type.</p>
+    </section>
+    <section id="explorer" class="view" hidden>
+      <div id="atlas-tabs" class="subnav" aria-label="Atlas layers" hidden><span>Atlas</span><a href="#/atlas?layer=field" data-layer="field">Visual field · 2D</a><a href="#/atlas?layer=axes" data-layer="axes">Visual directions</a><a href="#/atlas?layer=regions" data-layer="regions">National regions</a></div>
+      <div id="city-toolbar" class="subnav city-toolbar" hidden><a href="#/cities">← All cities</a><label for="city-jump">City</label><select id="city-jump"></select><div id="city-widths" aria-label="City view width"><button data-width="15">15 km</button><button data-width="10">10 km</button><button data-width="5">5 km</button></div></div>
+      <div class="frame-wrap"><p id="frame-loading" role="status">Opening the explorer…</p><iframe id="result-frame" title="Interactive landscape explorer" allow="fullscreen" hidden></iframe></div>
+    </section>
+    <section id="city-picker" class="view" hidden>
+      <div class="city-heading"><p class="eyebrow">Cities</p><h1>Explore the urban landscape.</h1><p>Choose a city, then adjust the region detail and compare it with aerial imagery. Explore centred 15, 10 and 5 km views; the map identifies when a smaller study area uses its own regional hierarchy.</p><label for="city-search">Find a city</label><input type="search" id="city-search" placeholder="Zürich, Bern, Genève…" autocomplete="off"><p id="city-count" class="small" aria-live="polite"></p></div>
+      <div id="city-list" class="city-grid"></div>
+      <p id="city-missing" class="city-note"></p>
+    </section>
+  </main>
+  <footer class="site-credit" data-site-credit><span>© <a href="https://justinbooz.com/" target="_blank" rel="noopener noreferrer">Justin Booz</a> 2026</span><a href="/archive/v1/">Explore the preserved v1 site ↗</a></footer>
+  <script src="/biel-report.js"></script>
+  <script src="/biel-local.js"></script>
+  <script src="/site.js"></script>
+  <script src="/landscape-index-report.js"></script>
+</body>
+</html>

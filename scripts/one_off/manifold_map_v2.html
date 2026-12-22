@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The visual landscape map · scale-adaptive 2D atlas</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,Arial,Helvetica,sans-serif;background:#0b0f15;color:#eef3f9}
+    *{box-sizing:border-box}body{margin:0}a{color:#a5d8ff}button,select,input{font:inherit}
+    header{padding:18px 23px;border-bottom:1px solid #27313f;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    header b{letter-spacing:-.02em}header nav{display:flex;gap:17px;font-size:13px}
+    .app{display:grid;grid-template-columns:318px minmax(0,1fr);height:calc(100vh - 61px);min-height:530px}
+    aside{border-right:1px solid #27313f;padding:22px;overflow:auto;background:#101722}
+    h1{font-size:25px;line-height:1.12;letter-spacing:-.035em;margin:0 0 11px}h2{font-size:15px;margin:23px 0 8px}
+    p{font-size:13px;line-height:1.5;color:#b5c1d0;margin:8px 0 14px}
+    .control{margin:20px 0}.control label{font-size:12px;font-weight:700;display:block;margin-bottom:8px;color:#dce6f3}
+    select{width:100%;border:1px solid #344457;border-radius:4px;background:#182434;color:#eef3f9;padding:9px}
+    input[type=range]{width:100%;accent-color:#8fcfff}button{padding:8px 11px;border:1px solid #38536c;color:#e7f5ff;background:#1a3042;border-radius:4px;cursor:pointer}
+    button:hover{background:#29465d}.choices{display:flex;gap:6px;flex-wrap:wrap}.choices button{font-size:12px}
+    .choices button.active{background:#a6dbff;color:#08111b;border-color:#a6dbff}
+    .metric{padding:11px 12px;margin:13px 0;border-left:2px solid #80caff;background:#172230;font-size:13px;line-height:1.45}
+    .metric strong{color:white}.fine{font-size:11px;color:#92a4b8}.divider{border-top:1px solid #283646;margin:17px 0}
+    main{position:relative;overflow:hidden;background:radial-gradient(ellipse at 52% 45%,#192537,#0b1119 70%)}
+    canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+    .panel{position:absolute;background:rgba(10,16,24,.93);border:1px solid #2c3d4e;border-radius:5px;padding:11px 13px;backdrop-filter:blur(4px);max-width:340px}
+    #readout{bottom:16px;left:16px;font-size:12px;line-height:1.45}#readout b{font-size:15px}
+    #profile{right:16px;top:16px;display:none;max-height:calc(100% - 32px);overflow:auto}
+    #profile h2{margin:0 0 8px}.directions{display:grid;grid-template-columns:1fr auto;gap:8px 14px;font-size:12px}
+    #loading{left:50%;top:50%;transform:translate(-50%,-50%);font-size:14px}
+    @media(max-width:780px){.app{display:block;height:auto}aside{border-right:0;border-bottom:1px solid #27313f}main{height:68vh;min-height:440px}header nav{gap:8px}header{padding:12px}}
+  </style>
+</head>
+<body>
+<header><b>Swiss Landscape Signatures · research view</b><nav><a href="index.html" id="otherView">3D field</a><a href="../index.html">Findings</a><a href="../methods.html">Methods</a><a href="../../spatial_regions_city_core_v2_20260928/atlas_public_50m/index.html">City maps</a></nav></header>
+<div class="app">
+<aside>
+  <h1>The visual landscape map</h1>
+  <p>The 2D twin of the visual field places each measured cell on the map. Similar colours indicate similar visual profiles within the displayed area. Zooming refits the colours so finer differences can emerge locally.</p>
+  <div class="control"><label for="city">Centre</label><select id="city"><option value="national">Switzerland</option></select></div>
+  <div class="control"><label for="width">Square side: <output id="widthText">360 km</output></label><input id="width" type="range" min="0" max="1000" value="950"><div class="choices" id="presets"><button data-width="360">National</button><button data-width="15">15 km</button><button data-width="10">10 km</button><button data-width="5">5 km</button></div></div>
+  <div class="control"><label>Colour frame</label><div class="choices" id="colourChoices"><button data-colour="local" class="active">Refit to view</button><button data-colour="national">Keep national colours</button></div><p class="fine">The same colour need not mean the same thing at different zoom levels when the frame is refitted. Keep national colours to compare views on one fixed scale.</p></div>
+  <div class="control" style="display:none"><label>Column height</label><div class="choices" id="heightChoices"><button data-height="distinct" class="active">Distinctiveness</button><button data-height="residual">Unshown variation</button></div><p id="heightExplain" class="fine">Distance of the place's full measured profile from the mean profile of the displayed view.</p></div>
+  <div class="control"><label>Photograph positions</label><div class="choices" id="pointChoices"><button data-points="on" class="active">All locations</button><button data-points="off">Cells only</button></div><p class="fine">The full location layer includes every eligible image: 7.25 million distinct positions at 0.1 m display precision represent 15.90 million photographs. Each location inherits its measured place-cell colour; overlapping locations combine within a screen pixel. A lighter preview is shown while the full layer loads or while dragging.</p></div>
+  <div class="control"><label for="pointSize">Cell marker size: <output id="pointSizeText">1.6 px</output></label><input id="pointSize" type="range" min="80" max="400" value="155"></div>
+  <div class="metric" id="fidelity"><strong>Loading profiles…</strong></div>
+  <div class="divider"></div>
+  <p class="fine">Drag to pan · scroll to zoom · click a cell for its measured profile. The basemap provides geographic orientation; it is not used to fit the visual profiles. Dots account for every eligible photograph location; larger circles place each cell's measured profile at its average photographed location. Blank areas have no displayed observations.</p>
+  <p class="fine"><a href="validation.json">Measurement and fidelity record</a> · <a href="viewpoints_all.json">All-location coverage record</a> · <a href="visual_recurrence-pilot.json">Distant-recurrence measurements</a>. The 128-number delivery sketch preserves 97.5% of variation across these place profiles. On-page colour fidelity uses that sketch; the record compares it directly with all 1,024 original sparse-atom directions. Geographic labels and photographs do not determine the colours.</p>
+</aside>
+<main>
+  <canvas id="field" aria-label="Interactive 2D map of colour-coded measured place cells and photograph positions"></canvas>
+  <div id="readout" class="panel">Loading measured place profiles…</div>
+  <div id="profile" class="panel"></div>
+  <div id="loading" class="panel">Loading measured place profiles…</div>
+  <div class="panel fine" style="right:13px;bottom:13px;max-width:none;padding:5px 8px">Basemap © CARTO · LV95 measurements projected for display</div>
+</main>
+</div>
+<script src="app.js?v=20260929h"></script>
+</body></html>

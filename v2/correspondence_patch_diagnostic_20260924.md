@@ -1,0 +1,5 @@
+# Matcher porting correction diagnostic — 2026-09-24
+
+Test only the two reproduced tensor-axis defects in a separate model instance: fine-window softmax over trailing pixel axes, and pixel-offset gather along the window axis. Pin the installed implementation SHA256 to 87c28571fcdf5b906e71191ee2b5fabe896e2ddc011ebc323f25929a9b10e55c. Refuse other versions. Do not modify site-packages, weights, model configuration, confidence thresholds, the original failed pilot or its records.
+
+A numerical fixture checks the exact patched gather method against explicit window coordinates. Re-run the same self, translated and blank-image probes using both processors and both float and integer coordinates. Preserve all raw predictions, including blank-image matches. This isolates whether the two changes explain the translation error; it does not certify the full port, remove other possible defects, or waive the original zero-blank-match criterion. No real photographic pair is evaluated under this diagnostic. A corrected matcher cannot be promoted unless its applicable implementation and correspondence-validation requirements are satisfied.

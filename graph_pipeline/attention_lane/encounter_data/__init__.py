@@ -1,0 +1,1 @@
+"""Data-preparation package for the predictive landscape representation: inventory / protection, camera conventions, frozen teacher extraction, repeat-pair qualification and protected cohorts (v2/predictive_landscape_data_preparation_20261026.md)."""

@@ -32,7 +32,7 @@ LOG=$REPO/v2_data/logs/targeted_captions.log
 mkdir -p "$CAPTION_STORE" "$REPO/v2_data/logs"
 say(){ echo "[targeted $(date '+%m-%d %H:%M:%S')] $*" | tee -a "$LOG"; }
 WEBHOOK_URL=$(/usr/bin/grep -E '^WEBHOOK_URL=' "$REPO/.env" 2>/dev/null | head -1 | cut -d= -f2- | tr -d '"' | tr -d "'")
-post(){ [ -n "${WEBHOOK_URL:-}" ] || return 0; local p; p=$(python3 -c 'import json,sys;print(json.dumps({"text":sys.argv[1]}))' "$1"); curl -s -m 12 -X POST -H 'Content-type: application/json' -d "$p" "$WEBHOOK_URL" >/dev/null 2>&1; return 0; }
+post(){ [ "${CAPTION_NOTIFY:-1}" != 0 ] || return 0; [ -n "${WEBHOOK_URL:-}" ] || return 0; local p; p=$(python3 -c 'import json,sys;print(json.dumps({"text":sys.argv[1]}))' "$1"); curl -s -m 12 -X POST -H 'Content-type: application/json' -d "$p" "$WEBHOOK_URL" >/dev/null 2>&1; return 0; }
 die(){ say "FATAL: $1"; post ":x: targeted-captions ABORTED: $1"; exit 1; }
 # the DONE marker means "every requested family is in the cache": a run asking for a family without a DONE.json proceeds
 ALL_IN=1; for m in $MODELS; do [ -s "$CAPTION_STORE/captions/arm-empty_$m.DONE.json" ] || ALL_IN=0; done

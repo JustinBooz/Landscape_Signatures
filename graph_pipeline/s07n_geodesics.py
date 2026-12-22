@@ -248,6 +248,10 @@ def _variant_dir(variant):
     if variant == config.VARIANT:
         return config.OUTPUT_DIR
     d = config.all_variant_output_dirs().get(variant)
+    if d is None and variant in config._VARIANT_CONFIG:
+        # declared but not a cross-backbone peer (the isolated-signal arms, 2026-09-24): resolve by its own out_subdir
+        cand = os.path.join(config.BASE_DIR, config._VARIANT_CONFIG[variant]["out_subdir"])
+        d = cand if os.path.isdir(cand) else None
     if d is None:
         sys.exit(f"[s07n] variant {variant!r} has no output dir on disk")
     return d

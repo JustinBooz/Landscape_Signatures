@@ -1,0 +1,271 @@
+<title>Biel Graph Viewer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@700;800&family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: one column of examples; each example = photo stage (heat canvas + graph SVG) beside a node card, then matches, then maps. */
+:root{--bg:#f4f5f3;--panel:#ffffff;--ink:#1b2128;--ink2:#46515c;--muted:#76818c;--rule:#d8dde1;--accent:#2a78d6;--cov:#e3e7ea;--frame:#8b96a1;--focus:#1b2128;
+--o0:#cde2fb;--o1:#9ec5f4;--o2:#5598e7;--o3:#256abf;--o4:#104281;--m0:#eef0f1;--m1:#fbd9c7;--m2:#f5a77f;--m3:#eb6834;--m4:#b8461c;--m5:#7a2a0c;
+--disp:"Chivo",ui-sans-serif,system-ui,sans-serif;--body:"Source Sans 3",ui-sans-serif,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111417;--panel:#191d21;--ink:#e7ebef;--ink2:#b4bdc6;--muted:#87919b;--rule:#2d343b;--accent:#5598e7;--cov:#2a3036;--frame:#6b7681;--focus:#e7ebef;
+--o0:#184f95;--o1:#256abf;--o2:#3987e5;--o3:#6da7ec;--o4:#b7d3f6;--m0:#24292e;--m1:#5c2410;--m2:#9a3c16;--m3:#d95926;--m4:#f08a5d;--m5:#f8c4a8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111417;--panel:#191d21;--ink:#e7ebef;--ink2:#b4bdc6;--muted:#87919b;--rule:#2d343b;--accent:#5598e7;--cov:#2a3036;--frame:#6b7681;--focus:#e7ebef;
+--o0:#184f95;--o1:#256abf;--o2:#3987e5;--o3:#6da7ec;--o4:#b7d3f6;--m0:#24292e;--m1:#5c2410;--m2:#9a3c16;--m3:#d95926;--m4:#f08a5d;--m5:#f8c4a8;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto;display:grid;gap:56px}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;margin:0;line-height:1.15}h1{font-size:clamp(28px,4vw,40px);font-weight:800}h2{font-size:clamp(22px,2.6vw,28px);font-weight:700}h3{font-size:17px;font-weight:700}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}.lede,.sub{color:var(--ink2);max-width:72ch;margin:8px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.toc a{font-size:14px;color:var(--ink);text-decoration:none;border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:4px 12px}.toc a:hover,.toc a:focus-visible{border-color:var(--accent);outline:none}
+.ex{display:grid;gap:22px;padding-top:28px;border-top:1px solid var(--rule)}
+.viewer{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}@media (max-width:900px){.viewer{grid-template-columns:minmax(0,1fr)}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:10px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--panel)}.seg span{font-size:12px;color:var(--muted);padding:5px 8px;border-right:1px solid var(--rule);align-self:center}
+.seg button{font:inherit;font-size:13px;color:var(--ink2);background:none;border:0;padding:5px 10px;cursor:pointer}.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}.seg button:disabled{opacity:.35;cursor:not-allowed}
+.seg button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.stage{position:relative;width:100%;max-width:620px;aspect-ratio:1;border-radius:6px;overflow:hidden;background:#000}
+.stage img,.stage canvas,.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage canvas.heat{filter:blur(5px);mix-blend-mode:normal}.stage svg text{font-family:var(--body);pointer-events:none}
+.node{cursor:pointer}.node circle.dot{stroke:#fff;stroke-width:2.5}.node.dim{opacity:.25}.node.on circle.dot{stroke:#fff;stroke-width:4}
+.link{fill:none;transition:opacity .15s}.link.dim{opacity:.08}
+.lab{font-size:15px;font-weight:600;fill:#fff;paint-order:stroke;stroke:rgba(10,14,20,.78);stroke-width:4px;stroke-linejoin:round}.lab2{font-size:12.5px;font-weight:400}
+.cap{font-size:13.5px;color:var(--muted);margin:8px 0 0;max-width:75ch}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;display:grid;gap:10px;min-width:0;align-self:start;align-content:start}.card p{margin:0}
+.card h4{font-family:var(--disp);font-size:16px;margin:0;display:flex;gap:8px;align-items:center}.card .sw{width:13px;height:13px;border-radius:50%;display:inline-block}
+.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:14px}.card dt{color:var(--muted)}.card dd{margin:0;font-variant-numeric:tabular-nums}
+.card .sect{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.words{display:flex;flex-wrap:wrap;gap:6px}.word{font-size:13.5px;border:1px solid var(--rule);border-radius:999px;padding:1px 9px;background:var(--bg)}.word b{font-family:var(--mono);font-weight:400;font-size:11.5px;color:var(--muted);margin-left:5px}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--bg);margin-top:3px}.bar i{display:block;height:100%}
+.hint{font-size:13.5px;color:var(--muted)}code{font-family:var(--mono);font-size:12.5px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}.fact{font-size:13px;border:1px solid var(--rule);background:var(--panel);border-radius:6px;padding:4px 9px;color:var(--ink2)}.fact b{font-family:var(--mono);font-weight:500;color:var(--ink)}
+.matches{display:grid;gap:26px}.match{display:grid;gap:10px}.mstages{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:900px}.mstages .stage{max-width:none}
+.mh{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.rank{font-family:var(--disp);font-weight:800;font-size:20px}
+.chip{font-size:13px;border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:2px 10px;color:var(--ink2)}.chip b{color:var(--ink);font-variant-numeric:tabular-nums}.meta{font-size:13px;color:var(--muted)}
+.corr{width:100%;max-width:900px;border-collapse:collapse;font-size:13.5px}.corr td,.corr th{border-bottom:1px solid var(--rule);padding:5px 6px;text-align:left;vertical-align:top}.corr th{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.corr tr{cursor:default}.corr tr:hover td{background:var(--bg)}.corr .n{text-align:right;font-variant-numeric:tabular-nums}.tbl{overflow-x:auto}
+.num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;color:#fff;font-size:12px;font-weight:700}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media (max-width:760px){.maps{grid-template-columns:1fr}}.maps figure{margin:0;display:grid;gap:8px;align-content:start}.maps figcaption{font-size:13.5px;color:var(--ink2)}
+.map{width:100%;max-width:440px;height:auto;background:var(--panel);border:1px solid var(--rule);border-radius:6px}.map .frame{fill:none;stroke:var(--frame);stroke-width:.8}.map .cov{fill:var(--cov)}.map .qdot{fill:none;stroke:var(--ink);stroke-width:2}
+.map .scalebar line{stroke:var(--ink2);stroke-width:2}.map text{fill:var(--ink2);font-size:9px;font-family:var(--body)}.map rect:hover{stroke:var(--ink);stroke-width:1}
+.o0{fill:var(--o0)}.o1{fill:var(--o1)}.o2{fill:var(--o2)}.o3{fill:var(--o3)}.o4{fill:var(--o4)}.m0{fill:var(--m0)}.m1{fill:var(--m1)}.m2{fill:var(--m2)}.m3{fill:var(--m3)}.m4{fill:var(--m4)}.m5{fill:var(--m5)}.mw{fill:none;stroke:var(--frame);stroke-width:.5;stroke-dasharray:1.2 1}.mx{fill:var(--cov)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--ink2)}.lg{display:inline-flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums}.lg i{display:inline-block;width:12px;height:12px;border-radius:2px;border:1px solid var(--rule)}
+.lg i.o0{background:var(--o0)}.lg i.o1{background:var(--o1)}.lg i.o2{background:var(--o2)}.lg i.o3{background:var(--o3)}.lg i.o4{background:var(--o4)}.lg i.cov{background:var(--cov)}.lg i.m0{background:var(--m0)}.lg i.m1{background:var(--m1)}.lg i.m2{background:var(--m2)}.lg i.m3{background:var(--m3)}.lg i.m4{background:var(--m4)}.lg i.m5{background:var(--m5)}.lg i.mw{border-style:dashed}
+.note{font-size:14px;color:var(--ink2);border-left:3px solid var(--accent);padding:4px 0 4px 12px;max-width:80ch;margin:0}
+.foot{font-size:13.5px;color:var(--muted);max-width:85ch;display:grid;gap:6px}
+@media (prefers-reduced-motion:reduce){.link{transition:none}}
+</style>
+<div class="wrap" id="app">
+<header><p class="eyebrow">Biel visual-relationship backend · generation g1</p><h1>What the tool sees in a photograph</h1>
+<p class="lede">Each photograph is read by the frozen teacher on a 33 × 33 grid. Soft colours show how strongly each spot resembles each part. Nodes sit at the parts' centres, from two coarse parts down to eight fine ones, and lines show how much the teacher's attention flows between them. Hover or tap a node for its position, depth, horizon, surface direction and inherited words.</p>
+<nav class="toc" id="toc"></nav></header>
+</div>
+<script>
+const DATA = /*__DATA__*/null;
+const NS = 'http://www.w3.org/2000/svg', LEVELS = {1:'Coarse', 2:'Middle', 3:'Fine', 4:'Regions'}, LEVELNAME = {1:'coarse part', 2:'middle part', 3:'fine part', 4:'region'};
+const hex2rgb = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+const dec = b => { const s = atob(b), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; };
+const el = (tag, attrs = {}, parent) => { const e = tag.startsWith('svg:') ? document.createElementNS(NS, tag.slice(4)) : document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'text') e.textContent = v; else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } if (parent) parent.appendChild(e); return e; };
+const pct = v => (v * 100).toFixed(v < 0.1 ? 1 : 0) + '%';
+const third = (v, a, b, c) => v < 518 / 3 ? a : (v < 1036 / 3 ? b : c);
+
+function heatCanvas(canvas, layers, retained) {
+  const N = 33, off = document.createElement('canvas'); off.width = N; off.height = N; const c = off.getContext('2d'), im = c.createImageData(N, N);
+  for (let i = 0; i < N * N; i++) {
+    let r = 0, g = 0, b = 0, a = 0;
+    for (const L of layers) { const m = L.heat[i] / 255 * L.w; r += m * L.rgb[0]; g += m * L.rgb[1]; b += m * L.rgb[2]; a += m; }
+    if (a > 0) { r /= a; g /= a; b /= a; }
+    let alpha = Math.min(1, a) * 0.64;
+    if (!retained[i]) { r = 12; g = 15; b = 20; alpha = 0.55; }
+    im.data[4*i] = r; im.data[4*i+1] = g; im.data[4*i+2] = b; im.data[4*i+3] = alpha * 255;
+  }
+  c.putImageData(im, 0, 0);
+  const mid = document.createElement('canvas'); mid.width = 132; mid.height = 132; const mc = mid.getContext('2d'); mc.imageSmoothingEnabled = true; mc.imageSmoothingQuality = 'high'; mc.drawImage(off, 0, 0, 132, 132);
+  canvas.width = 518; canvas.height = 518; const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, 518, 518); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(mid, 0, 0, 518, 518);
+}
+
+function gridCanvas(canvas, slot, level) {
+  canvas.width = 518; canvas.height = 518; const ctx = canvas.getContext('2d'), E = [...Array(34).keys()].map(k => Math.round(k * 518 / 33)); ctx.clearRect(0, 0, 518, 518);
+  const grp = i => slot[i] < 0 ? -1 : (level >= 3 ? slot[i] : slot[i] >> (3 - level));
+  ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1;
+  for (const e of E) { ctx.beginPath(); ctx.moveTo(e + .5, 0); ctx.lineTo(e + .5, 518); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, e + .5); ctx.lineTo(518, e + .5); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.lineWidth = 2;
+  for (let r = 0; r < 33; r++) for (let c = 0; c < 33; c++) { const i = 33 * r + c;
+    if (c < 32 && grp(i) !== grp(i + 1)) { ctx.beginPath(); ctx.moveTo(E[c + 1], E[r]); ctx.lineTo(E[c + 1], E[r + 1]); ctx.stroke(); }
+    if (r < 32 && grp(i) !== grp(i + 33)) { ctx.beginPath(); ctx.moveTo(E[c], E[r + 1]); ctx.lineTo(E[c + 1], E[r + 1]); ctx.stroke(); } }
+}
+
+function arrowDefs(svg, colors) {
+  const defs = el('svg:defs', {}, svg);
+  colors.forEach((c, k) => { const m = el('svg:marker', {id: svg.dataset.uid + 'a' + k, viewBox: '0 0 10 10', refX: 8.5, refY: 5, markerWidth: 4.2, markerHeight: 4.2, orient: 'auto-start-reverse'}, defs); el('svg:path', {d: 'M0,0 L10,5 L0,10 z', fill: c}, m); });
+  const m = el('svg:marker', {id: svg.dataset.uid + 'aw', viewBox: '0 0 10 10', refX: 8.5, refY: 5, markerWidth: 4.5, markerHeight: 4.5, orient: 'auto-start-reverse'}, defs); el('svg:path', {d: 'M0,0 L10,5 L0,10 z', fill: '#ffffff'}, m);
+}
+
+const labelWord = n => { const w = ((n.specific && n.specific[0]) || n.words[0] || {t: ''}).t; return w.length > 24 ? w.slice(0, 23) + '…' : w; };
+function placeLabels(nodes, rad, all) {
+  // greedy: right, left, above, below; skip positions overlapping earlier labels, node discs or the frame edge
+  const boxes = [], out = {}, discs = all.map(n => ({x: n.x, y: n.y, r: rad(n)}));
+  for (const n of nodes) { const r = rad(n), w = Math.max(labelWord(n).length * 7.6, 60), h = 34;
+    const opts = [{x: n.x + r + 6, y: n.y - 4, anchor: 'start', b: {x0: n.x + r + 4, x1: n.x + r + 8 + w, y0: n.y - 18, y1: n.y + 16}}, {x: n.x - r - 6, y: n.y - 4, anchor: 'end', b: {x0: n.x - r - 8 - w, x1: n.x - r - 4, y0: n.y - 18, y1: n.y + 16}},
+                  {x: n.x, y: n.y - r - 22, anchor: 'middle', b: {x0: n.x - w / 2, x1: n.x + w / 2, y0: n.y - r - 36, y1: n.y - r - 2}}, {x: n.x, y: n.y + r + 18, anchor: 'middle', b: {x0: n.x - w / 2, x1: n.x + w / 2, y0: n.y + r + 4, y1: n.y + r + 38}}];
+    const own = discs.filter(d => !(d.x === n.x && d.y === n.y)); const ok = o => { const b = o.b; return !(b.x0 < 2 || b.x1 > 516 || b.y0 < 2 || b.y1 > 516) && !boxes.some(q => !(b.x1 < q.x0 || b.x0 > q.x1 || b.y1 < q.y0 || b.y0 > q.y1)) && !own.some(d => d.x + d.r > b.x0 && d.x - d.r < b.x1 && d.y + d.r > b.y0 && d.y - d.r < b.y1); };
+    const pick = opts.find(ok) || opts.find(o => !(o.b.x0 < 2 || o.b.x1 > 516 || o.b.y0 < 2 || o.b.y1 > 516) && !boxes.some(q => !(o.b.x1 < q.x0 || o.b.x0 > q.x1 || o.b.y1 < q.y0 || o.b.y0 > q.y1)));
+    const use = pick || opts[0]; boxes.push(use.b); out[n.id] = use; }
+  return out;
+}
+function curve(a, b, bend) { const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, ox = -dy / L * bend, oy = dx / L * bend; return `M${a.x},${a.y} Q${mx + ox},${my + oy} ${b.x},${b.y}`; }
+function shorten(a, b, ra, rb) { const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1; return [{x: a.x + dx / L * ra, y: a.y + dy / L * ra}, {x: b.x - dx / L * (rb + 4), y: b.y - dy / L * (rb + 4)}]; }
+const radius = n => 7 + 30 * Math.sqrt(n.share);
+
+function buildViewer(root, ex, idx) {
+  const Q = ex.q, retained = dec(Q.retained), state = {level: 3, links: 'attention', heat: 'soft', grid: false, focus: null, pinned: null};
+  Q.comps.forEach(c => c.heatA = dec(c.heat)); for (const L of [1, 2, 3]) Q.levels[L].nodes.forEach(n => n.heatA = dec(n.heat));
+  const view = el('div', {class: 'viewer'}, root), left = el('div', {}, view), card = el('aside', {class: 'card', 'aria-live': 'polite'}, view);
+  const controls = el('div', {class: 'controls'}, left);
+  const seg = (label, key, opts) => { const s = el('div', {class: 'seg', role: 'group', 'aria-label': label}, controls); el('span', {text: label}, s); const btns = {};
+    for (const [v, t] of opts) { const b = el('button', {type: 'button', text: t, 'aria-pressed': String(state[key] === v)}, s); b.onclick = () => { state[key] = v; state.focus = state.pinned = null; sync(); }; btns[v] = b; } return btns; };
+  const lb = seg('Nodes', 'level', [[1, 'Coarse'], [2, 'Middle'], [3, 'Fine'], [4, 'Regions']]);
+  const kb = seg('Links', 'links', [['attention', 'Attention'], ['depth', 'Depth order'], ['contact', 'Contact'], ['none', 'None']]);
+  const hb = seg('Colour', 'heat', [['soft', 'Soft parts'], ['focus', 'Focus only'], ['off', 'Photo']]);
+  const gb = seg('Cells', 'grid', [[false, 'Hide'], [true, 'Show grid']]);
+  const stage = el('div', {class: 'stage'}, left); el('img', {src: Q.crop, alt: Q.label}, stage); const heat = el('canvas', {class: 'heat'}, stage), grid = el('canvas', {}, stage);
+  const svg = el('svg:svg', {viewBox: '0 0 518 518', role: 'img', 'aria-label': 'part graph drawn on the photograph'}, stage); svg.dataset.uid = 'v' + idx; arrowDefs(svg, DATA.cat);
+  el('p', {class: 'cap', text: 'Soft colours: affinity of each 33 × 33 cell to the part\'s mean teacher vector, smoothed for display (Show grid draws the exact cells and the teacher\'s hard cut). Grey veil: cells the exterior mask excludes. Node size grows with the part\'s share of analysed cells. Attention arrows point from the attending part to the attended one; width = mean attention weight.'}, left);
+
+  function nodesOf(L) { return L === 4 ? Q.comps : Q.levels[L].nodes; }
+  function colorOf(n) { return n.color || DATA.cat[n.slot]; }
+  function sync() {
+    for (const [v, b] of Object.entries(lb)) b.setAttribute('aria-pressed', String(state.level === +v));
+    for (const [v, b] of Object.entries(kb)) { b.setAttribute('aria-pressed', String(state.links === v)); b.disabled = (v === 'depth' && state.level !== 3) || (v === 'contact' && state.level !== 4) || (v === 'attention' && state.level === 4); }
+    if (kb[state.links].disabled) state.links = state.level === 4 ? 'contact' : 'attention', kb[state.links].setAttribute('aria-pressed', 'true');
+    for (const [v, b] of Object.entries(hb)) b.setAttribute('aria-pressed', String(state.heat === v));
+    for (const [v, b] of Object.entries(gb)) b.setAttribute('aria-pressed', String(String(state.grid) === v));
+    drawHeat(); drawGrid(); drawGraph(); drawCard();
+  }
+  function drawHeat() {
+    const nodes = nodesOf(state.level), f = state.pinned || state.focus;
+    if (state.heat === 'off') { heat.getContext('2d') && heatCanvas(heat, [], new Uint8Array(1089).fill(1)); return; }
+    let layers;
+    if (state.heat === 'focus' || f) layers = nodes.filter(n => !f || n.id === f).map(n => ({heat: n.heatA, rgb: hex2rgb(colorOf(n)), w: f ? 1.15 : 1}));
+    else layers = nodes.map(n => ({heat: n.heatA, rgb: hex2rgb(colorOf(n)), w: 1}));
+    if (state.heat === 'focus' && !f) layers = [];
+    heatCanvas(heat, layers, retained);
+  }
+  function drawGrid() { grid.hidden = !state.grid; if (state.grid) gridCanvas(grid, Q.slot, state.level === 4 ? 3 : state.level); }
+  function drawGraph() {
+    while (svg.childNodes.length > 1) svg.removeChild(svg.lastChild);
+    const L = state.level, nodes = nodesOf(L), byId = Object.fromEntries(nodes.map(n => [n.id, n])), f = state.pinned || state.focus, gl = el('svg:g', {}, svg), gn = el('svg:g', {}, svg);
+    const isLinked = (a, b) => !f || a === f || b === f;
+    if (L > 1 && L < 4) { const parents = Object.fromEntries(Q.levels[L - 1].nodes.map(p => [p.id, p]));
+      for (const p of Object.values(parents)) el('svg:circle', {cx: p.x, cy: p.y, r: radius(p) + 10, fill: 'none', stroke: p.color, 'stroke-width': 2.5, 'stroke-dasharray': '5 4', opacity: f ? .35 : .9}, gl);
+      for (const n of nodes) { const p = parents[n.parent]; if (p) el('svg:line', {x1: n.x, y1: n.y, x2: p.x, y2: p.y, stroke: '#fff', 'stroke-width': 1.3, 'stroke-dasharray': '2 3', opacity: f ? .25 : .7}, gl); } }
+    if (state.links === 'attention' && L < 4) { const W = Q.levels[L].att, ids = Q.levels[L].nodes.map(n => n.id); const keep = new Set();
+      ids.forEach((a, i) => { const out = ids.map((b, j) => [j, W[i][j]]).filter(([j]) => j !== i).sort((x, y) => y[1] - x[1]).slice(0, L === 3 ? 2 : 3); out.forEach(([j]) => keep.add(i + ',' + j)); });
+      ids.forEach((a, i) => ids.forEach((b, j) => { if (i === j || !keep.has(i + ',' + j)) return; const A = byId[a], B = byId[b], [p, q] = shorten(A, B, radius(A), radius(B)), w = W[i][j];
+        const path = el('svg:path', {d: curve(p, q, 28), class: 'link' + (isLinked(a, b) ? '' : ' dim'), stroke: A.color, 'stroke-width': (1.2 + 22 * w).toFixed(2), 'stroke-linecap': 'round', opacity: .92, 'marker-end': `url(#${svg.dataset.uid}a${DATA.cat.indexOf(A.color)})`}, gl);
+        el('svg:title', {text: `${a} attends to ${b}: ${w.toFixed(3)} of its patch attention`}, path); })); }
+    if (state.links === 'depth' && L === 3) for (const r of Q.rel) { if (!byId[r.a] || !byId[r.b] || !(r.depth === 'a_nearer' || r.depth === 'b_nearer')) continue;
+      const near = r.depth === 'a_nearer' ? byId[r.a] : byId[r.b], far = r.depth === 'a_nearer' ? byId[r.b] : byId[r.a], [p, q] = shorten(near, far, radius(near), radius(far)), occ = r.occl && r.occl.includes('occludes');
+      const path = el('svg:path', {d: curve(p, q, 18), class: 'link' + (isLinked(near.id, far.id) ? '' : ' dim'), stroke: '#ffffff', 'stroke-width': occ ? 4 : 2.2, 'stroke-dasharray': occ ? '' : '7 5', 'marker-end': `url(#${svg.dataset.uid}aw)`}, gl);
+      el('svg:title', {text: `${near.id} is nearer than ${far.id}${occ ? ' and occludes it' : ''}${r.touch ? '; they touch' : ''} (MoGe-3 estimate)`}, path); }
+    if (state.links === 'contact' && L === 4) for (const c of Q.contacts) { const A = byId[c.a], B = byId[c.b]; if (!A || !B) continue;
+      const line = el('svg:line', {x1: A.x, y1: A.y, x2: B.x, y2: B.y, class: 'link' + (isLinked(c.a, c.b) ? '' : ' dim'), stroke: '#fff', 'stroke-width': Math.min(1 + c.k / 4, 7).toFixed(1), opacity: .85}, gl);
+      el('svg:title', {text: `${c.a} and ${c.b} share ${c.k} cell edges`}, line); }
+    const shown = L === 4 ? nodes.filter(n => n.cells >= 4) : nodes, labelled = new Set((L === 4 ? [...shown].sort((a, b) => b.cells - a.cells).slice(0, 8) : shown).map(n => n.id));
+    const place = placeLabels([...shown].filter(n => labelled.has(n.id)).sort((a, b) => b.share - a.share), n => L === 4 ? 4 + 14 * Math.sqrt(n.share) : radius(n), shown);
+    for (const n of shown) { const g = el('svg:g', {class: 'node' + (f && n.id !== f ? ' dim' : '') + (n.id === f ? ' on' : ''), tabindex: 0, role: 'button', 'aria-label': `${LEVELNAME[L]} ${n.id}: ${(n.words[0] || {}).t || ''}`}, gn);
+      const r = L === 4 ? 4 + 14 * Math.sqrt(n.share) : radius(n); el('svg:circle', {class: 'dot', cx: n.x, cy: n.y, r: r, fill: colorOf(n)}, g);
+      if (place[n.id]) { const P = place[n.id], w = labelWord(n);
+        el('svg:text', {x: P.x, y: P.y, 'text-anchor': P.anchor, class: 'lab', text: w}, g);
+        el('svg:text', {x: P.x, y: P.y + 16, 'text-anchor': P.anchor, class: 'lab lab2', text: `${pct(n.share)}${n.depth_m != null ? ' · ' + Math.round(n.depth_m) + ' m' : ''}`}, g); }
+      g.addEventListener('mouseenter', () => { if (!state.pinned) { state.focus = n.id; drawHeat(); drawGraph(); drawCard(); } });
+      g.addEventListener('mouseleave', () => { if (!state.pinned) { state.focus = null; drawHeat(); drawGraph(); drawCard(); } });
+      const pin = () => { state.pinned = state.pinned === n.id ? null : n.id; state.focus = null; drawHeat(); drawGraph(); drawCard(); };
+      g.addEventListener('click', e => { e.stopPropagation(); pin(); }); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pin(); } }); }
+  }
+  svg.addEventListener('click', () => { if (state.pinned) { state.pinned = null; drawHeat(); drawGraph(); drawCard(); } });
+  function bar(obj, colors) { if (!obj) return '<span class="hint">not known for this photograph</span>'; const ks = Object.keys(obj);
+    return `<div class="bar">${ks.map((k, i) => `<i style="width:${obj[k] * 100}%;background:${colors[i]}" title="${k} ${pct(obj[k])}"></i>`).join('')}</div><span class="hint">${ks.map(k => `${k} ${pct(obj[k])}`).join(' · ')}</span>`; }
+  function drawCard() {
+    const id = state.pinned || state.focus, L = state.level, nodes = nodesOf(L), n = nodes.find(x => x.id === id);
+    if (!n) { const c = Q.counts; card.innerHTML = `<h4>${Q.label}</h4><p class="hint">${Q.sub}</p><div class="facts"><span class="fact">analysed cells <b>${c.retained}</b>/1089</span><span class="fact">fine parts <b>${Q.levels[3].nodes.length}</b></span><span class="fact">connected regions <b>${c.components}</b></span><span class="fact">single-cell regions <b>${c.single}</b></span></div><p class="hint">Hover or tap a node in the photograph to see its spatial and linguistic attributes. Tap again (or the background) to release it.</p>`; return; }
+    const tiers = Object.entries(n.tiers).filter(([, v]) => v > 0).map(([k, v]) => `${k} ${v}`).join(' · ');
+    let att = '';
+    if (L < 4) { const ids = Q.levels[L].nodes.map(x => x.id), i = ids.indexOf(n.id), W = Q.levels[L].att;
+      const out = ids.map((b, j) => [b, W[i][j]]).filter(([b]) => b !== n.id).sort((a, b) => b[1] - a[1]).slice(0, 3), inn = ids.map((b, j) => [b, W[j][i]]).filter(([b]) => b !== n.id).sort((a, b) => b[1] - a[1]).slice(0, 3);
+      att = `<div class="sect">Attention (ViT-L layer 12)</div><dl><dt>to itself</dt><dd>${W[i][i].toFixed(3)}</dd><dt>attends to</dt><dd>${out.map(([b, v]) => `<code>${b}</code> ${v.toFixed(3)}`).join(' · ')}</dd><dt>attended by</dt><dd>${inn.map(([b, v]) => `<code>${b}</code> ${v.toFixed(3)}`).join(' · ')}</dd></dl>`; }
+    let rel = '';
+    if (L === 3) { const rs = Q.rel.filter(r => r.a === n.id || r.b === n.id).map(r => { const other = r.a === n.id ? r.b : r.a, mine = r.a === n.id; const bits = [];
+        if (r.depth === 'a_nearer' || r.depth === 'b_nearer') bits.push(((r.depth === 'a_nearer') === mine) ? 'nearer than' : 'farther than'); else if (r.depth === 'indeterminate') bits.push('depth tie with');
+        if (r.occl === 'a_occludes_b' || r.occl === 'b_occludes_a') bits.push(((r.occl === 'a_occludes_b') === mine) ? 'occludes' : 'occluded by'); if (r.touch) bits.push('touches');
+        return bits.length ? `${bits.join(', ')} <code>${other}</code>` : null; }).filter(Boolean);
+      rel = `<div class="sect">Relations (MoGe-3)</div><p class="hint" style="margin:0">${rs.length ? rs.join('<br>') : 'no supported depth, occlusion or touch relation'}</p>`; }
+    const t = n.teacher ? ` · teacher tier ${n.teacher.tier || 'none'}` : '';
+    card.innerHTML = `<h4><span class="sw" style="background:${colorOf(n)}"></span><code>${n.id}</code> ${LEVELNAME[L]}</h4>
+      <div class="sect">Spatial</div><dl>
+      <dt>position</dt><dd>${third(n.y, 'upper', 'middle', 'lower')} ${third(n.x, 'left', 'centre', 'right')} · x ${pct(n.x / 518)}, y ${pct(n.y / 518)} of the frame</dd>
+      <dt>extent</dt><dd>${pct((n.bbox[2] - n.bbox[0]) / 518)} wide × ${pct((n.bbox[3] - n.bbox[1]) / 518)} tall</dd>
+      <dt>area</dt><dd>${pct(n.share)} of analysed cells (${n.cells} cells)${n.pieces ? ` · ${n.pieces} connected piece${n.pieces > 1 ? 's' : ''}` : ''}</dd>
+      <dt>depth</dt><dd>${n.depth_m != null ? 'median ' + n.depth_m + ' m' : 'no valid depth'}${t}<br><span class="hint">${tiers}</span></dd>
+      <dt>horizon</dt><dd>${bar(n.horizon, ['#5598e7', '#1baf7a', '#eda100'])}</dd>
+      <dt>surfaces face</dt><dd>${bar(n.facing, ['#e87ba4', '#1baf7a', '#6250d6', '#eb6834'])}</dd></dl>
+      <div class="sect">Words most specific to this ${L === 4 ? 'region' : 'part'}</div><div class="words">${(n.specific || []).map(w => `<span class="word" title="cosine ${w.s.toFixed(3)}, ${w.d >= 0 ? '+' : ''}${w.d.toFixed(3)} above the other ${L === 4 ? 'regions' : 'parts'}">${w.t}<b>${w.s.toFixed(3)}</b></span>`).join('')}</div>
+      <div class="sect">Strongest words overall</div><div class="words">${n.words.map(w => `<span class="word">${w.t}<b>${w.s.toFixed(3)}</b></span>`).join('')}</div>
+      <p class="hint">Inherited DINO.txt associations: cosine of each term vector with the mean teacher vector. "Most specific" orders the same scores by their margin over this photo's other ${L === 4 ? 'regions' : 'parts'}.</p>
+      ${att}${rel}<p class="hint" style="margin:0">Depth, horizon and surface direction are monocular MoGe-3 estimates; words are similarities, not names.</p>`;
+  }
+  sync();
+}
+
+function buildMatch(root, ex, m, idx) {
+  const box = el('article', {class: 'match'}, root), head = el('div', {class: 'mh'}, box);
+  el('span', {class: 'rank', text: '#' + m.rank}, head); for (const k of ['combined', 'content', 'arrangement']) el('span', {class: 'chip', html: `${k} <b>${m.scores[k].toFixed(3)}</b>`}, head);
+  el('span', {class: 'meta', text: `${m.image.provider} · ${m.image.captured_at.slice(0, 10)} · capture ${m.image.capture}`}, head);
+  const stages = el('div', {class: 'mstages'}, box), Q = ex.q, R = m.ref, qc = Object.fromEntries(Q.comps.map(c => [c.id, c])), rc = Object.fromEntries(R.comps.map(c => [c.id, c]));
+  R.comps.forEach(c => c.heatA = c.heatA || dec(c.heat));
+  const mk = (img, side) => { const st = el('div', {class: 'stage'}, stages); el('img', {src: img, alt: side}, st); const cv = el('canvas', {class: 'heat'}, st), sv = el('svg:svg', {viewBox: '0 0 518 518'}, st); return [cv, sv]; };
+  const [qcv, qsv] = mk(Q.crop, 'query'), [rcv, rsv] = mk(R.crop, 'reference'); const qret = dec(Q.retained), rret = dec(R.retained); let focus = null;
+  function draw() {
+    const lay = (side) => m.corr.map((c, k) => ({c, k})).filter(({k}) => focus === null || k === focus).map(({c, k}) => { const n = side === 'q' ? qc[c.q] : rc[c.r]; return n ? {heat: n.heatA, rgb: hex2rgb(DATA.cat[k]), w: 1} : null; }).filter(Boolean);
+    heatCanvas(qcv, lay('q'), qret); heatCanvas(rcv, lay('r'), rret);
+    for (const [sv, side] of [[qsv, 'q'], [rsv, 'r']]) { sv.innerHTML = '';
+      m.corr.forEach((c, k) => { const n = side === 'q' ? qc[c.q] : rc[c.r]; if (!n) return; const g = el('svg:g', {opacity: focus === null || focus === k ? 1 : .25}, sv);
+        el('svg:circle', {cx: n.x, cy: n.y, r: 13, fill: DATA.cat[k], stroke: '#fff', 'stroke-width': 2.5}, g); el('svg:text', {x: n.x, y: n.y + 5, 'text-anchor': 'middle', class: 'lab', style: 'font-size:14px', text: k + 1}, g);
+        const w = labelWord(n); el('svg:text', {x: n.x + (n.x < 330 ? 18 : -18), y: n.y + 5, 'text-anchor': n.x < 330 ? 'start' : 'end', class: 'lab lab2', text: w}, g); }); }
+  }
+  const tw = el('div', {class: 'tbl'}, box), t = el('table', {class: 'corr'}, tw);
+  t.innerHTML = '<thead><tr><th>#</th><th>Query region</th><th>Biel region</th><th class="n">Mass</th><th class="n">Content</th><th class="n">Position</th></tr></thead>';
+  const tb = el('tbody', {}, t);
+  m.corr.forEach((c, k) => { const a = qc[c.q], b = rc[c.r]; const tr = el('tr', {tabindex: 0}, tb);
+    tr.innerHTML = `<td><span class="num" style="background:${DATA.cat[k]}">${k + 1}</span></td><td><code>${c.q}</code> ${a ? (a.specific || a.words).slice(0, 2).map(w => w.t).join(', ') : ''}<br><span class="hint">${a ? `${third(a.y, 'upper', 'middle', 'lower')} ${third(a.x, 'left', 'centre', 'right')} · ${pct(a.share)}${a.depth_m != null ? ' · ' + Math.round(a.depth_m) + ' m' : ''}` : ''}</span></td><td><code>${c.r}</code> ${b ? (b.specific || b.words).slice(0, 2).map(w => w.t).join(', ') : ''}<br><span class="hint">${b ? `${third(b.y, 'upper', 'middle', 'lower')} ${third(b.x, 'left', 'centre', 'right')} · ${pct(b.share)}${b.depth_m != null ? ' · ' + Math.round(b.depth_m) + ' m' : ''}` : ''}</span></td><td class="n">${c.mass.toFixed(2)}</td><td class="n">${c.c.toFixed(2)}</td><td class="n">${c.p.toFixed(2)}</td>`;
+    const on = () => { focus = k; draw(); }, off = () => { focus = null; draw(); }; tr.addEventListener('mouseenter', on); tr.addEventListener('mouseleave', off); tr.addEventListener('focus', on); tr.addEventListener('blur', off); });
+  el('p', {class: 'cap', text: `Left: the query; right: the Biel photograph. Numbered regions are the largest correspondences of the arrangement plan (exact optimal transport between the two region graphs); hover a row to isolate a pair. Weakly similar mass ${m.cov.weak.toFixed(2)}; coverage kappa ${m.cov.kappa.toFixed(3)}.`}, box);
+  draw();
+}
+
+function legend(prefix, edges, fmt, offset) { const lo = [0].concat(edges), hi = edges.concat([null]); return lo.map((a, i) => `<span class="lg"><i class="${prefix}${i + offset}"></i>${hi[i] === null ? '&gt;' + fmt(a) : fmt(a) + '–' + fmt(hi[i])}</span>`).join(''); }
+
+function build() {
+  const app = document.getElementById('app'), toc = document.getElementById('toc');
+  DATA.examples.forEach((ex, i) => {
+    const s = el('section', {class: 'ex', id: 'ex' + i}, app); const Q = ex.q;
+    el('a', {href: '#ex' + i, text: Q.label}, toc);
+    const h = el('header', {}, s); el('p', {class: 'eyebrow', text: Q.kind === 'upload' ? 'Real upload' : 'Archived Biel photograph'}, h); el('h2', {text: Q.label}, h); el('p', {class: 'sub', text: Q.sub}, h);
+    buildViewer(s, ex, i);
+    el('h3', {text: `Top three Biel matches (combined score; ${ex.k} candidates re-ranked of ${ex.pool.toLocaleString('en-US')} eligible photographs)`}, s);
+    const ms = el('div', {class: 'matches'}, s); ex.matches.forEach((m, j) => buildMatch(ms, ex, m, i * 10 + j));
+    const maps = el('div', {class: 'maps'}, s);
+    maps.innerHTML = `<figure><figcaption><b>Observed comparable photographs.</b> Top 200 results, one per capture, per 200 m cell over the reference captures there. Grey: photographed, no match. Blank: no photographs.</figcaption>${ex.maps.observed}<div class="legend">${legend('o', ex.maps.obins, v => v.toFixed(3), 0)}<span class="lg"><i class="cov"></i>no match</span></div></figure>
+      <figure><figcaption><b>Modelled comparable conditions.</b> The finished field's mass on the 16 prototype photographs nearest this image's latent, per 200 m node. Not a probability of origin. Dashed: withheld.</figcaption>${ex.maps.model}<div class="legend"><span class="lg"><i class="m0"></i>0</span>${legend('m', ex.maps.mbins, v => v.toFixed(4), 1)}<span class="lg"><i class="mw"></i>withheld</span></div></figure>`;
+    if (ex.note) el('p', {class: 'note', text: ex.note}, s);
+  });
+  const R = DATA.refused, s = el('section', {class: 'ex', id: 'refused'}, app); el('a', {href: '#refused', text: 'A refused upload'}, toc);
+  const h = el('header', {}, s); el('p', {class: 'eyebrow', text: 'Upload refused'}, h); el('h2', {text: 'A real photograph the exterior-support rule declines'}, h);
+  el('p', {class: 'sub', text: 'National photograph 102. Before any graph is built the teacher scores 64 blocks (its 8 × 8 measurement lattice) for landscape consistency; analysis needs at least 8 landscape-consistent blocks and at most 8 uncertain ones. Hover a block for its scores.'}, h);
+  const v = el('div', {class: 'viewer'}, s), st = el('div', {class: 'stage'}, v); el('img', {src: R.crop, alt: 'refused upload'}, st); const sv = el('svg:svg', {viewBox: '0 0 518 518'}, st);
+  const col = {E: '#1baf7a', C: '#e34948', U: '#eda100', X: '#0c0f14'}, name = {E: 'landscape-consistent', C: 'capture-related (confound)', U: 'uncertain', X: 'invalid'}, cnt = {E: 0, C: 0, U: 0, X: 0};
+  R.cls.forEach((c, k) => { cnt[c]++; const x = (k % 8) * 518 / 8, y = Math.floor(k / 8) * 518 / 8; const r = el('svg:rect', {x: x + 1, y: y + 1, width: 518 / 8 - 2, height: 518 / 8 - 2, rx: 4, fill: col[c], 'fill-opacity': c === 'E' ? .18 : .45, stroke: col[c] === '#0c0f14' ? '#555' : col[c], 'stroke-width': 2}, sv);
+    el('svg:title', {text: `${name[c]}; landscape score ${R.land[k] ?? 'n/a'}, nuisance score ${R.nuis[k] ?? 'n/a'}`}, r); });
+  const c = el('aside', {class: 'card'}, v); c.innerHTML = `<h4>Refused before analysis</h4><div class="facts">${Object.keys(cnt).map(k => `<span class="fact"><span class="sw" style="background:${col[k]};width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:5px"></span>${name[k]} <b>${cnt[k]}</b></span>`).join('')}</div><p class="hint">The job ends as <code>unsupported</code> with code <code>mask_excluded</code> and recovery guidance; nothing is matched or mapped. The Biel reference itself only contains photographs this rule admitted (278,751 of 445,563 acquired renditions). These blocks are the real resolution of the mask, so they are drawn as blocks.</p>`;
+  const f = el('footer', {class: 'foot'}, app); f.innerHTML = '<p>Match scores are explicit graph similarities (content of matched regions, their positions and their relative displacements) from exact optimal transport; the listed correspondences reconstruct each score. They do not explain the field model.</p><p>Arrangement and combined modes re-rank a content shortlist of 300; measured recall against exhaustive ranking is incomplete for arrangement. Model-map prototype sets are sensitive to small latent changes. Engineering compliance only: no human has judged whether these matches look comparable.</p><p>Images: Apple, Google and Mapillary street-level imagery; licences as recorded per photograph. Private engineering page.</p>';
+}
+build();
+</script>

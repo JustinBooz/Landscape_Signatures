@@ -34,18 +34,24 @@ def _stratified_sample(labels, coords, n_sample, min_per_cluster=50):
     unique_labels = np.unique(labels)
     n_clusters = len(unique_labels)
 
-    # Allocate proportionally, with minimum per cluster
-    cluster_sizes = {l: (labels == l).sum() for l in unique_labels}
+    # Allocate proportionally, with minimum per cluster. Members are grouped by ONE stable sort
+    # (2026-09-26: the per-label `labels == l` scans were O(n_clusters x n) -- 514,146 Leiden
+    # communities x 15.9 M rows ran for hours on the direct-token tag; the grouping below yields the
+    # same ascending member arrays in the same label order, so the draws are unchanged).
+    order = np.argsort(labels, kind='stable')
+    sorted_labels = labels[order]
+    starts = np.searchsorted(sorted_labels, unique_labels, side='left')
+    ends = np.searchsorted(sorted_labels, unique_labels, side='right')
     total_min = min(min_per_cluster * n_clusters, n_sample // 2)
 
     # Proportional allocation for remaining budget
     remaining_budget = n_sample - total_min
-    total_count = sum(cluster_sizes.values())
+    total_count = n_total
 
     sampled_indices = []
 
-    for label in unique_labels:
-        members = np.where(labels == label)[0]
+    for label, a, b in zip(unique_labels, starts, ends):
+        members = order[a:b]
         n_members = len(members)
 
         # Minimum allocation
@@ -134,8 +140,8 @@ def run():
     manifest_df = pd.read_parquet(config.manifest_path())
 
     # Load Leiden labels (reference resolution + reference seed for sampling)
-    k = config.KNN_DEFAULT_K
-    gt = config.GRAPH_DEFAULT_TYPE
+    k = config.REF_K if config.reference_only() else config.KNN_DEFAULT_K   # tag runs use the reference graph (2026-09-26)
+    gt = config.REF_GRAPH if config.reference_only() else config.GRAPH_DEFAULT_TYPE
     primary_leiden_path = config.leiden_labels_path_tag(config.active_reduction_tag(), k, gt, 1.0, REF_SEED)
     if os.path.exists(primary_leiden_path):
         primary_labels = np.load(primary_leiden_path)

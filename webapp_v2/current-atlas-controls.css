@@ -1,0 +1,25 @@
+#current-map-controls .atlas-layer{padding:15px 0;border-top:1px solid #343434}
+#current-map-controls .layer-switch{font-size:16px;font-weight:600;line-height:1.4;margin:0 0 6px}
+#current-map-controls .layer-intro{font-size:12px;line-height:1.5;color:#bdbdbd;margin:0 0 5px}
+#current-map-controls .layer-controls{margin-top:13px}
+#current-map-controls .atlas-layer[data-active="false"] .layer-controls{display:none}
+#current-map-controls label:not(.layer-switch){display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:12px;line-height:1.4}
+#current-map-controls output{font-variant-numeric:tabular-nums;color:#f4ead4;text-align:right;white-space:nowrap}
+#current-map-controls input[type=range]{accent-color:#dcd1ac;cursor:pointer}
+#current-map-controls .fine{font-size:11.5px;line-height:1.5;color:#b7b7b7}
+#current-map-controls details{border-top:1px solid #292929;padding-top:10px;margin-top:14px}
+#current-map-controls details[open]>summary{margin-bottom:10px}
+#current-map-controls summary{color:#d8d8d8;font-size:12px;line-height:1.45}
+#current-map-controls select{width:100%;padding:9px 7px;font-size:12px;line-height:1.5}
+.setting-context{padding:7px 9px;background:#191919;color:#e1dccf;font-size:12px;border-left:2px solid #bdb493;margin-bottom:12px}
+.slider-poles{display:flex;justify-content:space-between;font-size:11px;line-height:1.4;color:#d3d3d3;margin-top:3px;gap:12px}
+.segmented{display:flex;margin:14px 0 8px;border:1px solid #555;border-radius:4px;overflow:hidden}
+.segmented button{flex:1;min-height:40px;border:0;border-radius:0;padding:7px 8px;background:#111;color:#aaa;font:12px/1.4 Areal,Arial,sans-serif;cursor:pointer}
+.segmented button+button{border-left:1px solid #555}
+.segmented button[aria-pressed=true]{color:#fff;background:#38352e}
+.segmented button:focus-visible{outline:2px solid #f5e5b6;outline-offset:-3px}
+.homogeneity-gradient{height:13px;border-radius:2px;background:linear-gradient(90deg,#5a3f8b,#955992,#d96f59,#f9ac53,#fff1aa);margin-top:14px}
+.method-steps{padding-left:19px;font-size:12px;line-height:1.5;color:#c5c5c5}
+.method-steps li{margin-bottom:7px}
+#current-map-controls .axis-current-examples{display:block;margin-top:18px}
+#atlas-layer-status:empty{display:none}

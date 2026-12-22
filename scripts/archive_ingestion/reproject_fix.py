@@ -722,6 +722,20 @@ def worklist(source, done, variants):
         panos.append((pid, sub))
     return panos
 
+def _ledger_worklist(path, source, done, variants):
+    """Biel acquisition ledger worklist (2026-09-30, DECISIONS: new images processed exactly like the corpus). The parquet
+    carries the manifest branch's columns (source, suffix, pano_id, image_type, embedding_file, sample_key, lat, lon,
+    global_index, is_ugc, capture_date); grouping, done-set and attempts semantics are identical to worklist()."""
+    g = pd.read_parquet(path); g = g[g.source == source].copy(); g = g[g["pano_id"].notna()]
+    g["pano_id"] = g["pano_id"].astype(str).str.strip(); g = g[~g["pano_id"].isin(["", "nan", "None", "NaN", "none"])]
+    req = set(variants); panos = []
+    for pid, sub in g.groupby("pano_id", sort=False):
+        got = done.get(pid)
+        if got is not None and ("*" in got or req <= got):
+            continue
+        panos.append((pid, sub))
+    return panos
+
 def _census_worklist(done, variants):
     """mapillary_pano_ch worklist from the CH census. Synthesizes the two suffix rows per pano
     (0_180 / 90_270) so build_meta + _emit_crops read the same columns the manifest branch supplies.
@@ -912,8 +926,11 @@ def _google_patch():
 async def _google_pano(pid, sub, ctx):
     from streetlevel import streetview
     r0 = sub.iloc[0]; args = ctx["args"]
-    p = await _acall_sync(ctx, streetview.find_panorama, r0.lat, r0.lon)
+    radius = int(getattr(args, "google_radius", 50) or 50)
+    p = await _acall_sync(ctx, streetview.find_panorama, r0.lat, r0.lon, radius)
     if p is None:
+        if getattr(args, "worklist_parquet", None):        # acquisition mode (2026-09-30): the metadata endpoint answers None transiently
+            raise Transient("no_pano_at_coords")           # as well as for true absence; requeue (attempts-bounded), never a permanent drop
         return ("drop", [_srec(pid, "google", "dropped_no_pano_at_coords")])
     cands = [c for c in ([p] + list(getattr(p, "historical", None) or [])) if c is not None]
     pano = next((c for c in cands if str(c.id) == pid), None)
@@ -1501,7 +1518,12 @@ def main():
                     help="google/bing/mapillary_pano fov emission (D8); apple ignores this")
     ap.add_argument("--allow-coord-fallback", action="store_true",
                     help="google: accept nearest pano <=8 m when the stored id is gone (D9; OFF for M1)")
+    ap.add_argument("--worklist-parquet", default=None, help="acquisition-ledger worklist (manifest-branch columns) instead of the manifest")
+    ap.add_argument("--google-radius", type=int, default=50, help="google: search radius (m) for the coordinate resolution; the id must still match")
+    ap.add_argument("--apple-tar-dir", action="append", default=[], help="extra directory of staged apple face tars (biel acquisition)")
     args = ap.parse_args()
+    for d in args.apple_tar_dir:
+        if d not in APPLE_TAR_DIRS: APPLE_TAR_DIRS.append(d)
     _assert_out_root()
     lock = open(f"/tmp/reproject_fix_{args.source}.lock", "w")   # per-source: sources may run concurrently
     try:
@@ -1515,7 +1537,7 @@ def main():
         variants = _variants_for(src, args.fov_mode)
         ledger = SourceLedger(src, list(variants), args.max_attempts)
         done = load_done(src)
-        panos = worklist(src, done, variants)
+        panos = _ledger_worklist(args.worklist_parquet, src, done, variants) if args.worklist_parquet else worklist(src, done, variants)
         keep = []                                          # attempts already exhausted (e.g. crash
         for pid, sub in panos:                             # before the drop landed): drop now
             na = ledger.attempts.get(pid, 0)

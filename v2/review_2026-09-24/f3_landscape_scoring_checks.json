@@ -1,0 +1,7 @@
+{
+  "centering_orientation": "pass",
+  "zero_nonfinite_missingness": "pass",
+  "row_permutation": "pass",
+  "script_sha256": "8462f6c520e8c40cd0ec0050402e9bf147007ce1e2047232ac3222d6387e63bd",
+  "scope": "Numerical scoring fixtures only; new-fit production scoring awaits completed axes."
+}

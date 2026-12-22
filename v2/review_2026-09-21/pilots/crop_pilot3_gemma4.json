@@ -1,0 +1,42 @@
+{
+ "family": "gemma4",
+ "summary": {
+  "n": {
+   "knn_cluster": 150,
+   "random_crops": 100,
+   "random_direction": 300,
+   "real_nonspecific": 150,
+   "real_specific": 150
+  },
+  "selected": {
+   "knn_cluster": 0.3733333333,
+   "random_crops": 0.0,
+   "random_direction": 0.01,
+   "real_nonspecific": 0.1866666667,
+   "real_specific": 0.46
+  },
+  "confirmed": {
+   "knn_cluster": 0.3733333333,
+   "random_crops": 0.0,
+   "random_direction": 0.01,
+   "real_nonspecific": 0.1866666667,
+   "real_specific": 0.46
+  },
+  "coherence": {
+   "knn_cluster": 0.7391837835,
+   "random_crops": 0.160070166,
+   "random_direction": 0.4153017551,
+   "real_nonspecific": 0.6561582386,
+   "real_specific": 0.7093479037
+  },
+  "half0_median": {
+   "knn_cluster": 51.0,
+   "random_crops": 50.0,
+   "random_direction": 50.5,
+   "real_nonspecific": 51.0,
+   "real_specific": 51.0
+  }
+ },
+ "n_ctrl": 4973,
+ "seed": 20260921
+}

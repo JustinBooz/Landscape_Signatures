@@ -1,0 +1,422 @@
+{
+ "tag": "attention_pass",
+ "mode": "both",
+ "env": {
+  "python": "/media/jubooz/DISK_2/conda_envs/attention_pass/bin/python",
+  "prefix": "/media/jubooz/DISK_2/conda_envs/attention_pass",
+  "versions": {
+   "torch": "2.11.0+cu128",
+   "numpy": "2.4.6",
+   "scipy": "1.17.1",
+   "pillow": "12.3.0",
+   "ftfy": "6.3.1",
+   "regex": "2026.7.19",
+   "pyarrow": "25.0.1",
+   "moge": "3.0.0",
+   "flex_gemm": "1.0.0",
+   "setuptools": "78.1.0"
+  },
+  "threads": 6,
+  "numpy_blas": "scipy-openblas 0.3.31.188.0",
+  "torch_config_blas": [
+   "- Intel(R) MKL-DNN v3.10.2 (Git Hash f1d471933dc852f956fd05389f9313c7148783d5)",
+   "- LAPACK is enabled (usually provided by MKL)",
+   "- Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=70d99e998b4955e0049d13a98d77ae1b14db1f45, CUDA_VERSION=12.8, CUDNN_VERSION=9.19.0, CXX_COMPILER=/opt/rh/gcc-toolset-13/root/usr/bin/c++, CXX_FLAGS= -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DLIBKINETO_NOXPUPTI=ON -DUSE_FBGEMM -DUSE_MSLK -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -DC10_NODEPRECATED -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-dangling-reference -Wno-error=dangling-reference -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.11.0, USE_CUDA=ON, USE_CUDNN=ON, USE_CUSPARSELT=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=1, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF,"
+  ]
+ },
+ "started": "2026-09-21T21:16:51",
+ "code_sha1": "66a17b5b48898d2229068f84d19d7362f86c4d9c",
+ "rss_after_frames_GB": 0.82,
+ "vitl_model": {
+  "head": "dinov3_vitl16_dinotxt_vision_head_and_text_encoder-a442d8f5.pth",
+  "backbone": "dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth",
+  "module_sha1": "5d6f068d0be54643b0dd9368d91a5a024387b215",
+  "load_s": 4.1,
+  "bridge_file_sha1": "5d6f068d0be54643b0dd9368d91a5a024387b215",
+  "stream_bridge_sha1": "5d6f068d0be54643b0dd9368d91a5a024387b215",
+  "cuda_noop_during_model_call": true,
+  "torch_hub_dir": "/home/jubooz/.cache/torch/hub",
+  "n_params_M": 866.6,
+  "bridge_equals_stream": true
+ },
+ "weight_copies": {
+  "backbone": {
+   "path": "/home/jubooz/.cache/torch/hub/checkpoints/8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035",
+   "exists": true,
+   "sha256_matches_name": true
+  },
+  "head_and_text": {
+   "path": "/home/jubooz/.cache/torch/hub/checkpoints/a442d8f52a3a7ad715bf6b7d8117fb3a84d54249389b0a13f6956cd0d2eca4f0",
+   "exists": true,
+   "sha256_matches_name": true
+  }
+ },
+ "rss_after_vitl_load_GB": 6.14,
+ "moge_model": {
+  "ckpt_sha256": "9b41b7b9f65ad80aab7ad686f5e9cc0d1fd33f1964022618dfbcd52fc1fb7925",
+  "ckpt_sha256_s": 0.5,
+  "moge_commit": "74fbce054ebed49800de42d0ad0e83495065719a",
+  "moge_dirty": "",
+  "flexgemm_commit": "b2fadb29d41846c7981ade6801ffc689fae119cf",
+  "flexgemm_dirty": "",
+  "versions": {
+   "torch": "2.11.0+cu128",
+   "triton": "3.6.0",
+   "flex_gemm": "1.0.0",
+   "moge": "3.0.0",
+   "utils3d_moge": "1.7"
+  },
+  "flex_gemm_autotune_mode": "adaptive (default)",
+  "import_s": 0.12,
+  "import_shim": "flex_gemm import-time GPU-name lookup shimmed (patched during import only, restored after)",
+  "load_s": 2.03,
+  "load_warnings": [],
+  "weights_missing": [],
+  "weights_unexpected": [],
+  "n_params_M": 370.3,
+  "model_dtype": "torch.float32",
+  "num_tokens_range": [
+   1200,
+   3600
+  ],
+  "has_refiner": true,
+  "refiner_depth_resolution": 256,
+  "infer_signature": "(image: torch.Tensor, num_tokens: int = None, resolution_level: int = 9, force_projection: bool = True, apply_mask: bool = True, fov_x: Union[numbers.Number, torch.Tensor, NoneType] = None, refine_steps: int = 3, return_per_step: bool = False, use_fp16: bool = False) -> Dict[str, torch.Tensor]",
+  "load_total_s": 2.9,
+  "moge_cfg_sha1": "1afc5df5b99dfa309f585aa3a479500e28eec80f",
+  "moge_cfg_sha1_equals_stored": true
+ },
+ "rss_after_moge_load_GB": 6.8,
+ "frames": [
+  {
+   "id": "ql00",
+   "set": "quicklook",
+   "uid": "unified_7166859211742088376_face0_face2::img2",
+   "source": "apple",
+   "sidecar": "/media/jubooz/DISK_1/v2_patch_vitl/fov_capped__corrected-apple-000031.vitl.sample8x8_fp16.pt",
+   "chw_sha1": "1522dbe296990b87102c9297639e0410a5ad8913",
+   "decode_vs_stored_crop518_maxabs": 0,
+   "vs_sidecar": {
+    "aligned": {
+     "cos_min": 0.999999,
+     "cos_median": 1.0,
+     "rel_maxabs": 0.000607
+    },
+    "raw": {
+     "cos_min": 1.0,
+     "cos_median": 1.0,
+     "rel_maxabs": 0.000324
+    }
+   },
+   "t_vitl_s": 1.206,
+   "attn_rel_err": {
+    "L12": 7.69617353740763e-07,
+    "L18": 9.193505122769657e-07,
+    "L24": 1.7087857023637459e-06
+   },
+   "cls_to_registers_head_mean": {
+    "L12": 0.3568,
+    "L18": 0.3848,
+    "L24": 0.4219
+   }
+  },
+  {
+   "id": "ql12",
+   "set": "quicklook",
+   "uid": "51694475061::img",
+   "source": "flickr",
+   "sidecar": "/media/jubooz/EXTERNAL_4/v2_patch_vitl/native__corrected-flickrcore-000108.vitl.sample8x8_fp16.pt",
+   "chw_sha1": "55a795793ea53dcc5d2182939614a5035f1c7222",
+   "decode_vs_stored_crop518_maxabs": 0,
+   "vs_sidecar": {
+    "aligned": {
+     "cos_min": 0.999999,
+     "cos_median": 1.0,
+     "rel_maxabs": 0.000957
+    },
+    "raw": {
+     "cos_min": 1.0,
+     "cos_median": 1.0,
+     "rel_maxabs": 0.000311
+    }
+   },
+   "t_vitl_s": 1.2,
+   "attn_rel_err": {
+    "L12": 1.0701957137597809e-06,
+    "L18": 1.1497051146628064e-06,
+    "L24": 9.989145792784976e-07
+   },
+   "cls_to_registers_head_mean": {
+    "L12": 0.37,
+    "L18": 0.4014,
+    "L24": 0.4557
+   },
+   "moge_from_same_decoded_array": true
+  },
+  {
+   "id": "ql19",
+   "set": "quicklook",
+   "uid": "unified_xaAhHYCRDs-u7bBneKL9jw_0_180::img1",
+   "source": "google",
+   "sidecar": "/media/jubooz/DISK_1/v2_patch_vitl/fov90__corrected-google-000157.vitl.sample8x8_fp16.pt",
+   "chw_sha1": "532d38fad9ee79efd6c2160ee1546d092aca87a1",
+   "decode_vs_stored_crop518_maxabs": 0,
+   "vs_sidecar": {
+    "aligned": {
+     "cos_min": 1.0,
+     "cos_median": 1.0,
+     "rel_maxabs": 0.000921
+    },
+    "raw": {
+     "cos_min": 1.0,
+     "cos_median": 1.0,
+     "rel_maxabs": 0.000383
+    }
+   },
+   "t_vitl_s": 1.22,
+   "attn_rel_err": {
+    "L12": 7.148777861022268e-07,
+    "L18": 7.995012645005799e-07,
+    "L24": 9.616268906881403e-07
+   },
+   "cls_to_registers_head_mean": {
+    "L12": 0.3717,
+    "L18": 0.352,
+    "L24": 0.3219
+   },
+   "moge_from_same_decoded_array": true
+  },
+  {
+   "id": "ql42",
+   "set": "quicklook",
+   "uid": "unified_599782954820553_628868589048236_seq::img1",
+   "source": "mapillary_sequence",
+   "sidecar": "/media/jubooz/EXTERNAL_4/v2_patch_vitl/native__corrected-mapillary_sequence-001034.vitl.sample8x8_fp16.pt",
+   "chw_sha1": "748d7931b44e8f1369134ebf7c43d95c6f535909",
+   "decode_vs_stored_crop518_maxabs": 0,
+   "vs_sidecar": {
+    "aligned": {
+     "cos_min": 1.0,
+     "cos_median": 1.0,
+     "rel_maxabs": 0.000866
+    },
+    "raw": {
+     "cos_min": 1.0,
+     "cos_median": 1.0,
+     "rel_maxabs": 0.000416
+    }
+   },
+   "t_vitl_s": 1.187,
+   "attn_rel_err": {
+    "L12": 6.435525251251012e-07,
+    "L18": 1.175609423482462e-06,
+    "L24": 1.191644154293438e-06
+   },
+   "cls_to_registers_head_mean": {
+    "L12": 0.3961,
+    "L18": 0.3924,
+    "L24": 0.4203
+   }
+  },
+  {
+   "id": "fs0003",
+   "set": "fit_sample",
+   "uid": "152399369::img",
+   "source": "commons",
+   "sidecar": "/media/jubooz/EXTERNAL_4/v2_patch_vitl/native__corrected-commonscore-000011.vitl.sample8x8_fp16.pt",
+   "chw_sha1": "9c84f6454307c5acbffb066276780e30c7ebe3de",
+   "vs_sidecar": {
+    "aligned": {
+     "cos_min": 0.999999,
+     "cos_median": 1.0,
+     "rel_maxabs": 0.001222
+    },
+    "raw": {
+     "cos_min": 1.0,
+     "cos_median": 1.0,
+     "rel_maxabs": 0.000411
+    }
+   },
+   "t_vitl_s": 1.228,
+   "attn_rel_err": {
+    "L12": 6.80110640237307e-07,
+    "L18": 1.0514374408454251e-06,
+    "L24": 9.17648116670665e-07
+   },
+   "cls_to_registers_head_mean": {
+    "L12": 0.3397,
+    "L18": 0.3754,
+    "L24": 0.384
+   }
+  },
+  {
+   "id": "fs0016",
+   "set": "fit_sample",
+   "uid": "105416270::img",
+   "source": "commons",
+   "sidecar": "/media/jubooz/EXTERNAL_4/v2_patch_vitl/native__corrected-commonscore-000011.vitl.sample8x8_fp16.pt",
+   "chw_sha1": "2461bea2dc3f23a327b111d484afbe47b6b1d14d",
+   "vs_sidecar": {
+    "aligned": {
+     "cos_min": 1.0,
+     "cos_median": 1.0,
+     "rel_maxabs": 0.000719
+    },
+    "raw": {
+     "cos_min": 1.0,
+     "cos_median": 1.0,
+     "rel_maxabs": 0.000435
+    }
+   },
+   "t_vitl_s": 1.197,
+   "attn_rel_err": {
+    "L12": 6.186722586434299e-07,
+    "L18": 9.44394611701716e-07,
+    "L24": 1.397930538322809e-06
+   },
+   "cls_to_registers_head_mean": {
+    "L12": 0.3518,
+    "L18": 0.3872,
+    "L24": 0.4549
+   }
+  },
+  {
+   "id": "fs0037",
+   "set": "fit_sample",
+   "uid": "114544696::img",
+   "source": "commons",
+   "sidecar": "/media/jubooz/EXTERNAL_4/v2_patch_vitl/native__corrected-commonscore-000011.vitl.sample8x8_fp16.pt",
+   "chw_sha1": "9aa3358d1c30f0db356f1313a6a1e25349809a95",
+   "vs_sidecar": {
+    "aligned": {
+     "cos_min": 1.0,
+     "cos_median": 1.0,
+     "rel_maxabs": 0.000819
+    },
+    "raw": {
+     "cos_min": 1.0,
+     "cos_median": 1.0,
+     "rel_maxabs": 0.000418
+    }
+   },
+   "t_vitl_s": 1.211,
+   "attn_rel_err": {
+    "L12": 1.1142144732453053e-06,
+    "L18": 7.878310045719604e-07,
+    "L24": 1.0700846844321074e-06
+   },
+   "cls_to_registers_head_mean": {
+    "L12": 0.3498,
+    "L18": 0.3687,
+    "L24": 0.4918
+   }
+  },
+  {
+   "id": "fs0048",
+   "set": "fit_sample",
+   "uid": "180414776::img",
+   "source": "commons",
+   "sidecar": "/media/jubooz/EXTERNAL_4/v2_patch_vitl/native__corrected-commonscore-000011.vitl.sample8x8_fp16.pt",
+   "chw_sha1": "985be6af02e70aea7dcef06f3f5d6b9759142ad5",
+   "vs_sidecar": {
+    "aligned": {
+     "cos_min": 0.999999,
+     "cos_median": 1.0,
+     "rel_maxabs": 0.000851
+    },
+    "raw": {
+     "cos_min": 1.0,
+     "cos_median": 1.0,
+     "rel_maxabs": 0.000339
+    }
+   },
+   "t_vitl_s": 1.212,
+   "attn_rel_err": {
+    "L12": 8.53813368132663e-07,
+    "L18": 1.021603508575686e-06,
+    "L24": 1.152925998339798e-06
+   },
+   "cls_to_registers_head_mean": {
+    "L12": 0.3359,
+    "L18": 0.4181,
+    "L24": 0.5979
+   }
+  }
+ ],
+ "decomposition_check_maxabs": {
+  "global": 0.0,
+  "aligned": 0.0,
+  "raw": 0.0
+ },
+ "text": {
+  "terms": [
+   "sky",
+   "mountain"
+  ],
+  "n_templates": 80,
+  "n_texts": 160,
+  "tokens_sha1": "4a4496cef74247f700073f8219fce8101329a7d1",
+  "t_s": 14.94
+ },
+ "moge": [
+  {
+   "fov_x_in": null,
+   "fov_x_out_deg": 86.4381,
+   "t_s": 1.964,
+   "use_fp16": false,
+   "photo": 19,
+   "run": "est",
+   "precision": "fp32",
+   "primary": false,
+   "stored_moge_cfg_sha1": "1afc5df5b99dfa309f585aa3a479500e28eec80f",
+   "chw_sha1": "532d38fad9ee79efd6c2160ee1546d092aca87a1",
+   "fed_same_decoded_array_as_vitl": true
+  },
+  {
+   "fov_x_in": 89.99999999999999,
+   "fov_x_out_deg": 90.0,
+   "t_s": 1.93,
+   "use_fp16": false,
+   "photo": 19,
+   "run": "given",
+   "precision": "fp32",
+   "primary": true,
+   "stored_moge_cfg_sha1": "1afc5df5b99dfa309f585aa3a479500e28eec80f",
+   "chw_sha1": "532d38fad9ee79efd6c2160ee1546d092aca87a1",
+   "fed_same_decoded_array_as_vitl": true
+  },
+  {
+   "photo": 19,
+   "run": "est",
+   "precision": "fp16",
+   "error": "RuntimeError: Input type (c10::Half) and bias type (float) should be the same"
+  },
+  {
+   "photo": 19,
+   "run": "given",
+   "precision": "fp16",
+   "error": "RuntimeError: Input type (c10::Half) and bias type (float) should be the same"
+  },
+  {
+   "fov_x_in": null,
+   "fov_x_out_deg": 69.2617,
+   "t_s": 1.928,
+   "use_fp16": false,
+   "photo": 12,
+   "run": "est",
+   "precision": "fp32",
+   "primary": true,
+   "stored_moge_cfg_sha1": "1afc5df5b99dfa309f585aa3a479500e28eec80f",
+   "chw_sha1": "55a795793ea53dcc5d2182939614a5035f1c7222",
+   "fed_same_decoded_array_as_vitl": true
+  },
+  {
+   "photo": 12,
+   "run": "est",
+   "precision": "fp16",
+   "error": "RuntimeError: Input type (c10::Half) and bias type (float) should be the same"
+  }
+ ],
+ "peak_rss_GB": 7.06,
+ "finished": "2026-09-21T21:17:39"
+}

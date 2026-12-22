@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeeae3">
+  <meta name="description" content="A local research instrument for photographs, recurring visual patterns and observed places in the Swiss national landscape representation.">
+  <title>Landscape Index · Swiss Landscape Signatures</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a href="#record" class="skip-link">Skip to evidence</a>
+  <header class="masthead">
+    <a class="wordmark" href="#" aria-label="Landscape Index home"><span class="brand-mark" aria-hidden="true">↗</span><span>Landscape Index<small>Swiss Landscape Signatures</small></span></a>
+    <nav aria-label="Primary navigation"><a href="#" class="home-link">Pattern atlas</a><button type="button" id="open-photo">Open a photograph</button><button type="button" id="about-button">About the evidence</button></nav>
+    <span class="local-tag"><span aria-hidden="true"></span>National model · local workspace</span>
+  </header>
+  <div class="introduction">
+    <p class="eyebrow">Photographs / patterns / places</p>
+    <h1>A landscape, in relation.</h1>
+    <p class="intro-copy">Explore what photographs share, how their visual structure differs, and where those relationships recur.</p>
+    <div id="population-strip" class="population-strip" aria-live="polite"><span>Loading the national index…</span></div>
+  </div>
+  <main class="workspace">
+    <aside class="inventory-panel" aria-labelledby="inventory-heading">
+      <div class="panel-top"><h2 id="inventory-heading">Pattern atlas</h2><span id="inventory-total" class="mono">—</span></div>
+      <p class="panel-description">Measured combinations of two visual directions. Every record remains accessible.</p>
+      <label class="search-field"><span class="sr-only">Search pattern IDs, axes or measured terms</span><span aria-hidden="true">⌕</span><input id="pattern-search" type="search" placeholder="Terms, axes or pattern ID" autocomplete="off"></label>
+      <div class="inventory-filters">
+        <label>Evidence<select id="category-filter"><option value="">All outcomes</option></select></label>
+        <label>Order<select id="sort-filter"><option value="views">Photograph count</option><option value="residual">Excess recurrence</option><option value="id">Pattern ID</option></select></label>
+      </div>
+      <p class="inventory-note">Terms belong to the individual directions. They are not validated names for the combination.</p>
+      <div id="pattern-list" class="pattern-list" aria-live="polite"><div class="loading">Loading patterns…</div></div>
+      <div class="pagination"><button type="button" id="previous-page" disabled>← Previous</button><span id="page-status" class="mono">—</span><button type="button" id="next-page" disabled>Next →</button></div>
+    </aside>
+    <section id="record" class="record-panel" aria-label="Landscape evidence record" tabindex="-1"><div class="loading record-loading">Opening the national evidence index…</div></section>
+    <aside class="geography-panel" aria-labelledby="geography-heading">
+      <div class="panel-top"><h2 id="geography-heading">Observed geography</h2><span class="scale-label">10 km blocks</span></div>
+      <p id="map-description" class="panel-description">Photographic coverage in Swiss LV95 coordinates. Select a block to open its place record.</p>
+      <div id="map-container" class="map-container"><div class="loading">Loading geography…</div></div>
+      <div id="map-legend" class="map-legend"></div>
+      <div id="map-status" class="map-status" aria-live="polite">No block selected.</div>
+      <details class="block-access"><summary>Find a block by ID</summary><form id="block-form"><label class="sr-only" for="block-id">Observed block ID</label><input id="block-id" placeholder="Block ID" autocomplete="off"><button type="submit">Open</button></form></details>
+      <section class="compare-tray" aria-labelledby="compare-heading">
+        <h3 id="compare-heading">Compare places</h3>
+        <p>Select blocks for two areas. Their photographic coverage stays attached to the comparison.</p>
+        <div class="map-modes" role="group" aria-label="Map selection mode"><button type="button" data-mode="inspect" class="active" aria-pressed="true">Inspect</button><button type="button" data-mode="left" aria-pressed="false">Select A</button><button type="button" data-mode="right" aria-pressed="false">Select B</button></div>
+        <div class="tray-area"><span class="area-key area-a">A</span><span id="left-selection">No blocks selected</span><button type="button" data-clear="left" aria-label="Clear area A">Clear</button></div>
+        <div class="tray-area"><span class="area-key area-b">B</span><span id="right-selection">No blocks selected</span><button type="button" data-clear="right" aria-label="Clear area B">Clear</button></div>
+        <button type="button" id="compare-button" class="primary-button" disabled>Compare selected areas <span aria-hidden="true">↗</span></button>
+      </section>
+      <p class="scope-note">The map describes the photographed corpus. Coverage is uneven; a high count is not an estimate of how much landscape exists.</p>
+    </aside>
+  </main>
+  <footer><span>Swiss Landscape Signatures / national representation</span><span>Exploratory evidence. Human interpretation remains a separate test.</span></footer>
+  <dialog id="photo-dialog"><form id="photo-form"><button type="button" class="dialog-close" data-close="photo-dialog" aria-label="Close photograph dialog">×</button><p class="eyebrow">Open an observation</p><h2>A photograph in the national corpus</h2><p>Enter its global image ID, or open a photograph from any pattern or place record.</p><label for="photo-id">Global image ID</label><input id="photo-id" name="image" type="number" min="0" step="1" required placeholder="For example, 5674608"><button type="submit" class="primary-button">Open photograph →</button><p class="scope-note">This version uses existing scored photographs. New uploads are not yet supported.</p></form></dialog>
+  <dialog id="about-dialog"><button type="button" class="dialog-close" data-close="about-dialog" aria-label="Close evidence information">×</button><p class="eyebrow">Reading this instrument</p><h2>Evidence you can follow.</h2><p>The index connects the frozen national model’s measured visual directions, recurring combinations and exact photographic memberships. It does not fit a new model as you explore.</p><dl class="about-definitions"><dt>A pattern</dt><dd>An operational combination of two signed axis tails. Membership is measured; landscape meaning is not assumed.</dd><dt>Related records</dt><dd>Shared constituents and shared geography are different relationships. Neither is automatically perceptual similarity.</dd><dt>Photographic examples</dt><dd>Selected by a recorded, reproducible rule. Unavailable images stay unavailable; they are not silently replaced.</dd><dt>Recurrence</dt><dd>Describes supported photographs, captures, acquisitions and observed geographic blocks. It is not a population survey of Swiss land area.</dd><dt>Uncertainty</dt><dd>Controls use the same exposed discovery population. Positive residual recurrence is not independent confirmation or proof of semantic coherence.</dd></dl><p class="scope-note">The Gaussian reference admits many combinations. It provides limited selectivity for landscape meaning; counterexamples and weak records remain part of the atlas.</p></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

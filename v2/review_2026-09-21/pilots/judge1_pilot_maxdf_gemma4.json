@@ -1,0 +1,63 @@
+{
+ "family": "gemma4",
+ "summary": {
+  "n": {
+   "knn_cluster": 80,
+   "random_crops": 50,
+   "random_direction": 120,
+   "real_nonspecific": 80,
+   "real_specific": 80
+  },
+  "named_vs_control": {
+   "knn_cluster": 0.9875,
+   "random_crops": 0.0,
+   "random_direction": 0.6083333333,
+   "real_nonspecific": 0.925,
+   "real_specific": 0.925
+  },
+  "named_strict": {
+   "knn_cluster": 0.9875,
+   "random_crops": 0.0,
+   "random_direction": 0.5833333333,
+   "real_nonspecific": 0.9125,
+   "real_specific": 0.925
+  },
+  "best_prec_median": {
+   "knn_cluster": 0.4900000095,
+   "random_crops": null,
+   "random_direction": 0.1899999976,
+   "real_nonspecific": 0.3899999857,
+   "real_specific": 0.4549999982
+  },
+  "best_base_median": {
+   "knn_cluster": 0.0199075006,
+   "random_crops": null,
+   "random_direction": 0.008948321,
+   "real_nonspecific": 0.0182988141,
+   "real_specific": 0.012165695
+  },
+  "coherence_median": {
+   "knn_cluster": 0.7315207422,
+   "random_crops": 0.1581113487,
+   "random_direction": 0.4229250848,
+   "real_nonspecific": 0.6594746411,
+   "real_specific": 0.6946526468
+  },
+  "two_witness_onset": {
+   "knn_cluster": 0.9125,
+   "random_crops": 0.0,
+   "random_direction": 0.4583333333,
+   "real_nonspecific": 0.7875,
+   "real_specific": 0.9
+  }
+ },
+ "two_witness_stored": {
+  "real_nonspecific": 0.8125,
+  "real_specific": 0.9
+ },
+ "n_vocab": 47436,
+ "n_ctrl": 4973,
+ "n_target": 314903,
+ "n_perm": 100,
+ "seed": 20260921
+}

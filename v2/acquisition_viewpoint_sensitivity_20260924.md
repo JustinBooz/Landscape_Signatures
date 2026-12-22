@@ -1,0 +1,7 @@
+# Viewpoint sensitivity of the frozen overlap panel — 2026-09-24
+
+The original rectangle inventory retained geographic extrema to establish spatial coverage, not the closest possible view matches. Diagnose that choice using only existing metadata; keep the original photographic panel and its results unchanged.
+
+For each of its 64 sequence pairs, scan the complete unique primary-candidate database. For each original place midpoint, consider candidates with midpoint within 50 m. Keep the eight best candidates ordered by between-acquisition distance, circular heading difference, then canonical endpoint key. Consider at most 64 combinations across the two places and choose the smallest summed between-acquisition distance (then summed heading difference, endpoint keys), requiring four distinct photographs and at least 250 m separation in both sequences. No atom responses, captions or image matching affect selection. These are alternative metadata candidates, not new verified views.
+
+Report original and alternative metadata distances, available candidate counts, selected row IDs, and any unsupported comparisons. Preserve code/input hashes. The eight-candidate and 50 m limits are explicit: no alternative found does not mean none exists. Do not silently replace original images or alter its selection receipt. Known-answer checks cover candidate ordering, spatial limits and four-image/separation constraints.

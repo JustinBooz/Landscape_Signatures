@@ -203,7 +203,7 @@ def export_evidence_extra() -> None:
         payload["sensitivity"] = json.load(sp.open())
     # Headline numbers transcribed from FINAL_ANALYSIS.md §3 (2026-06-10 + Appendix A).
     payload["headline"] = {
-        "source": "FINAL_ANALYSIS.md §3 — headline numbers (transcribed)",
+        "source": "FINAL_ANALYSIS.md §3: headline numbers (transcribed)",
         "backbones": ["DINOv3 ViT-7B/16", "DINOv3 ViT-H/16+", "V-JEPA 2.1 ViT-G/16"],
         "tags": ["native4096", "native1280", "native1664"],
         "rows": [
@@ -220,10 +220,10 @@ def export_evidence_extra() -> None:
             {"label": "Cluster ↔ STL AMI [95% CI]",
              "values": ["0.148 [0.145, 0.166]", "0.151 [0.147, 0.167]", "0.082 [0.083, 0.095]"]},
             {"label": "Cross-partition AMI vs 7B [CI]",
-             "values": ["—", "0.684 [0.681, 0.692]", "0.529 [0.525, 0.541]"]},
+             "values": ["n/a", "0.684 [0.681, 0.692]", "0.529 [0.525, 0.541]"]},
             {"label": "Geometry vs 7B (CKA [CI])",
-             "values": ["—", "[0.896, 0.902]", "[0.489, 0.503]"]},
-            {"label": "PERMANOVA — geography vs capture nuisance",
+             "values": ["n/a", "[0.896, 0.902]", "[0.489, 0.503]"]},
+            {"label": "PERMANOVA: geography vs capture nuisance",
              "values": ["landscape-driven 5/5", "landscape-driven 5/5", "NOT confirmed 0/5"]},
             {"label": "Localizability field vs coverage null",
              "values": ["88% of grid significant", "87%", "79%"]},
@@ -232,7 +232,7 @@ def export_evidence_extra() -> None:
         ],
     }
     payload["pyramid"] = {
-        "source": "FINAL_ANALYSIS.md §2 — the evidence pyramid (transcribed)",
+        "source": "FINAL_ANALYSIS.md §2: the evidence pyramid (transcribed)",
         "layers": [
             {"n": 1, "title": "Direct clusterability instruments",
              "sub": "full 7.2 M, no subsampling",
@@ -252,14 +252,14 @@ def export_evidence_extra() -> None:
              "text": "7B↔ViT-H share the manifold (CKA 0.899, partition AMI 0.684 = "
                      "76% of the seed ceiling). Cross-family, the leading ~32-D "
                      "gradient still agrees (SVCCA ≈ 0.90) while fine cut lines "
-                     "diverge — the gradient is a property of the landscape, the "
+                     "diverge: the gradient is a property of the landscape, the "
                      "cuts are model choices."},
             {"n": 4, "title": "Geographic & external structure",
              "sub": "distinctiveness, edges, official typology",
              "text": "The distinctiveness field beats a coverage-matched null on "
                      "88% of the grid; perceptual-edge fields align with official "
                      "STL boundaries at 2.4–2.7× chance; the STL signal lives in "
-                     "the first few 'ruler' dimensions — the expert typology tracks "
+                     "the first few 'ruler' dimensions: the expert typology tracks "
                      "the dominant gradient."},
             {"n": 5, "title": "Statistical bounds",
              "sub": "pre-registered s21–s24 + s07m",

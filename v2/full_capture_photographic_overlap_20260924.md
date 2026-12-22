@@ -1,0 +1,9 @@
+# Photographic overlap audit — 2026-09-24
+
+From all 165,390 metadata rectangle witnesses, rank by SHA256 of ordered global-row corner IDs and greedily retain up to 64 rectangles with no creator reused anywhere in the panel. Selection uses metadata only and is frozen before pixels, atoms or captions are inspected. Do not interpret this panel as a representative prevalence estimate. Different creators are a conservative dependence restriction, not proof of independent equipment or original imagery.
+
+Read the four canonical archive photographs per rectangle through corpus_tars and the existing square518 producer crop. Persist source-byte and crop hashes, canonical resolution status, failures, original acquisition timestamps and headings. Never substitute cached thumbnails or another image with a matching approximate location. Group archive reads and use at most two readers.
+
+Apply the existing exploratory ORB reciprocal-ratio/RANSAC audit unchanged: 3000 features, ratio 0.75, homography 3px, fundamental 2px, deterministic seeds, one OpenCV thread. Compare all six pair roles per rectangle, including same-capture/different-place negative controls, and retain all outcomes. Self-matches, known translations and blank inputs are implementation checks. Report spatial support and matches; no count threshold automatically certifies scenery, physical independence or landscape meaning. Failed matching is inconclusive, particularly for changing seasons or viewpoint. Fixed apparatus can match too; photograph and control inspection is required.
+
+Produce reproducible metadata selection, canonical-image receipts, all pair metrics and illustrated cards. This is an evidence audit before selecting a quantitative view-verification rule, not a semantic training set or an atom eligibility screen. Any later admission rule requires separate registration and validation; no flags on the upstream candidates are changed by this script.

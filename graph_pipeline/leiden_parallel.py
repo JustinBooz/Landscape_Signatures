@@ -555,6 +555,7 @@ def _run_leiden_loop(g, weight_array, actual_runs, graph_path, tag, k,
             singleton_count = int(np.sum(sizes == 1))
             largest_cluster_size = int(sizes.max())
             sorted_sizes = np.sort(sizes)[::-1]
+            n = len(labels)   # F39 (2026-09-26): was undefined in the worker; the meta was never written
             top10_percent = float(sorted_sizes[:10].sum() / n * 100) if len(sizes) >= 10 else 100.0
 
             meta = {

@@ -1,0 +1,196 @@
+<meta charset="utf-8"><title>Biel Graph Viewer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@700;800&family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: one column of examples; each example = photo stage (attention heat canvas + white wireframe SVG) beside a node card, word strip, then matches and maps. */
+:root{--bg:#f4f5f3;--panel:#ffffff;--ink:#1b2128;--ink2:#46515c;--muted:#76818c;--rule:#d8dde1;--accent:#2a78d6;--cov:#e3e7ea;--frame:#8b96a1;--focus:#1b2128;
+--o0:#cde2fb;--o1:#9ec5f4;--o2:#5598e7;--o3:#256abf;--o4:#104281;--m0:#eef0f1;--m1:#fbd9c7;--m2:#f5a77f;--m3:#eb6834;--m4:#b8461c;--m5:#7a2a0c;
+--disp:"Chivo",ui-sans-serif,system-ui,sans-serif;--body:"Source Sans 3",ui-sans-serif,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111417;--panel:#191d21;--ink:#e7ebef;--ink2:#b4bdc6;--muted:#87919b;--rule:#2d343b;--accent:#5598e7;--cov:#2a3036;--frame:#6b7681;--focus:#e7ebef;
+--o0:#184f95;--o1:#256abf;--o2:#3987e5;--o3:#6da7ec;--o4:#b7d3f6;--m0:#24292e;--m1:#5c2410;--m2:#9a3c16;--m3:#d95926;--m4:#f08a5d;--m5:#f8c4a8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111417;--panel:#191d21;--ink:#e7ebef;--ink2:#b4bdc6;--muted:#87919b;--rule:#2d343b;--accent:#5598e7;--cov:#2a3036;--frame:#6b7681;--focus:#e7ebef;
+--o0:#184f95;--o1:#256abf;--o2:#3987e5;--o3:#6da7ec;--o4:#b7d3f6;--m0:#24292e;--m1:#5c2410;--m2:#9a3c16;--m3:#d95926;--m4:#f08a5d;--m5:#f8c4a8;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto;display:grid;gap:56px}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;margin:0;line-height:1.15}h1{font-size:clamp(28px,4vw,40px);font-weight:800}h2{font-size:clamp(22px,2.6vw,28px);font-weight:700}h3{font-size:17px;font-weight:700}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}.lede,.sub{color:var(--ink2);max-width:72ch;margin:8px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.toc a{font-size:14px;color:var(--ink);text-decoration:none;border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:4px 12px}.toc a:hover,.toc a:focus-visible{border-color:var(--accent);outline:none}
+.ex{display:grid;gap:22px;padding-top:28px;border-top:1px solid var(--rule)}
+.viewer{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}@media (max-width:900px){.viewer{grid-template-columns:minmax(0,1fr)}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:10px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--panel)}.seg span{font-size:12px;color:var(--muted);padding:5px 8px;border-right:1px solid var(--rule);align-self:center}
+.seg button{font:inherit;font-size:13px;color:var(--ink2);background:none;border:0;padding:5px 10px;cursor:pointer}.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}.seg button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.stage{position:relative;width:100%;max-width:640px;aspect-ratio:1;border-radius:4px;overflow:hidden;background:#000}
+.stage img,.stage canvas,.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}.stage canvas.heat{filter:blur(2px)}
+.nd{cursor:pointer}.nd rect{fill:rgba(255,255,255,.06);stroke:#fff;stroke-width:.8}.nd:hover rect,.nd.on rect{fill:rgba(255,255,255,.22);stroke-width:1.6}.nd.dim{opacity:.3}
+.ln{stroke:#fff;fill:none;stroke-linecap:round;transition:opacity .12s}.ln.weak{stroke-dasharray:6 5}.ln.tree{stroke-dasharray:1.5 4;stroke-width:.6}.ln.dim{opacity:.07}
+.tip{position:absolute;pointer-events:none;background:rgba(10,14,20,.86);color:#fff;font-size:12.5px;padding:3px 8px;border-radius:4px;white-space:nowrap;transform:translate(-50%,-130%)}
+.cap{font-size:13.5px;color:var(--muted);margin:8px 0 0;max-width:78ch}
+.scale{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-top:8px}.scale i{display:block;width:180px;height:9px;border-radius:2px}
+.wordstrip{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.wordstrip button{font:inherit;font-size:13px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:999px;padding:2px 10px;cursor:pointer}.wordstrip button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#fff}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;display:grid;gap:10px;min-width:0;align-self:start;align-content:start}.card p{margin:0}
+.card h4{font-family:var(--disp);font-size:16px;margin:0;display:flex;gap:8px;align-items:center}
+.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:14px}.card dt{color:var(--muted)}.card dd{margin:0;font-variant-numeric:tabular-nums}
+.card .sect{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.words{display:flex;flex-wrap:wrap;gap:6px}.word{font-size:13.5px;border:1px solid var(--rule);border-radius:999px;padding:1px 9px;background:var(--bg)}.word b{font-family:var(--mono);font-weight:400;font-size:11.5px;color:var(--muted);margin-left:5px}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--bg);margin-top:3px}.bar i{display:block;height:100%}
+.hint{font-size:13.5px;color:var(--muted)}code{font-family:var(--mono);font-size:12.5px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}.fact{font-size:13px;border:1px solid var(--rule);background:var(--panel);border-radius:6px;padding:4px 9px;color:var(--ink2)}.fact b{font-family:var(--mono);font-weight:500;color:var(--ink)}
+.matches{display:grid;gap:28px}.match{display:grid;gap:10px}.pairstage{position:relative;width:100%;max-width:960px;aspect-ratio:1050/518;background:#000;border-radius:4px;overflow:hidden}
+.pairstage img,.pairstage canvas{position:absolute;top:0;height:100%;width:calc(518/1050*100%)}.pairstage .L{left:0}.pairstage .R{left:calc(532/1050*100%)}.pairstage canvas{filter:blur(2px)}.pairstage svg{position:absolute;inset:0;width:100%;height:100%}
+.mh{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.rank{font-family:var(--disp);font-weight:800;font-size:20px}
+.chip{font-size:13px;border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:2px 10px;color:var(--ink2)}.chip b{color:var(--ink);font-variant-numeric:tabular-nums}.meta{font-size:13px;color:var(--muted)}
+.corr{width:100%;max-width:960px;border-collapse:collapse;font-size:13.5px}.corr td,.corr th{border-bottom:1px solid var(--rule);padding:5px 6px;text-align:left;vertical-align:top}.corr th{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.corr tr:hover td,.corr tr:focus td{background:var(--bg)}.corr .n{text-align:right;font-variant-numeric:tabular-nums}.tbl{overflow-x:auto}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media (max-width:760px){.maps{grid-template-columns:1fr}}.maps figure{margin:0;display:grid;gap:8px;align-content:start}.maps figcaption{font-size:13.5px;color:var(--ink2)}
+.map{width:100%;max-width:440px;height:auto;background:var(--panel);border:1px solid var(--rule);border-radius:6px}.map .frame{fill:none;stroke:var(--frame);stroke-width:.8}.map .cov{fill:var(--cov)}.map .qdot{fill:none;stroke:var(--ink);stroke-width:2}
+.map .scalebar line{stroke:var(--ink2);stroke-width:2}.map text{fill:var(--ink2);font-size:9px;font-family:var(--body)}.map rect:hover{stroke:var(--ink);stroke-width:1}
+.o0{fill:var(--o0)}.o1{fill:var(--o1)}.o2{fill:var(--o2)}.o3{fill:var(--o3)}.o4{fill:var(--o4)}.m0{fill:var(--m0)}.m1{fill:var(--m1)}.m2{fill:var(--m2)}.m3{fill:var(--m3)}.m4{fill:var(--m4)}.m5{fill:var(--m5)}.mw{fill:none;stroke:var(--frame);stroke-width:.5;stroke-dasharray:1.2 1}.mx{fill:var(--cov)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--ink2)}.lg{display:inline-flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums}.lg i{display:inline-block;width:12px;height:12px;border-radius:2px;border:1px solid var(--rule)}
+.lg i.o0{background:var(--o0)}.lg i.o1{background:var(--o1)}.lg i.o2{background:var(--o2)}.lg i.o3{background:var(--o3)}.lg i.o4{background:var(--o4)}.lg i.cov{background:var(--cov)}.lg i.m0{background:var(--m0)}.lg i.m1{background:var(--m1)}.lg i.m2{background:var(--m2)}.lg i.m3{background:var(--m3)}.lg i.m4{background:var(--m4)}.lg i.m5{background:var(--m5)}.lg i.mw{border-style:dashed}
+.note{font-size:14px;color:var(--ink2);border-left:3px solid var(--accent);padding:4px 0 4px 12px;max-width:80ch;margin:0}
+.foot{font-size:13.5px;color:var(--muted);max-width:85ch;display:grid;gap:6px}
+@media (prefers-reduced-motion:reduce){.ln{transition:none}}
+</style>
+<div class="wrap" id="app">
+<header><p class="eyebrow">Biel visual-relationship backend · generation g1</p><h1>What the tool sees in a photograph</h1>
+<p class="lede">The colour field is the frozen teacher's measured attention. White squares are its regions, from two coarse parts down to the individual connected regions; white lines connect the regions that attend to each other most. Hover a square for its position, depth, horizon, surface direction and words; hover a word to see where it fits.</p>
+<nav class="toc" id="toc"></nav></header>
+</div>
+<script>
+const DATA = /*__DATA__*/null;
+const NS = 'http://www.w3.org/2000/svg', LEVELNAME = {1: 'coarse part', 2: 'middle part', 3: 'fine part', 4: 'region'};
+const dec = b => { const s = atob(b), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; };
+const el = (tag, attrs = {}, parent) => { const e = tag.startsWith('svg:') ? document.createElementNS(NS, tag.slice(4)) : document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'text') e.textContent = v; else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } if (parent) parent.appendChild(e); return e; };
+const pct = v => (v * 100).toFixed(v < 0.1 ? 1 : 0) + '%', third = (v, a, b, c) => v < 518 / 3 ? a : (v < 1036 / 3 ? b : c);
+function turbo(t) { t = Math.max(0, Math.min(1, t));
+  const r = 0.13572138 + t * (4.61539260 + t * (-42.66032258 + t * (132.13108234 + t * (-152.94239396 + t * 59.28637943))));
+  const g = 0.09140261 + t * (2.19418839 + t * (4.84296658 + t * (-14.18503333 + t * (4.27729857 + t * 2.82956604))));
+  const b = 0.10667330 + t * (12.64194608 + t * (-60.58204836 + t * (110.36276771 + t * (-89.90310912 + t * 27.34824973))));
+  return [255 * Math.max(0, Math.min(1, r)), 255 * Math.max(0, Math.min(1, g)), 255 * Math.max(0, Math.min(1, b))]; }
+const LUT = [...Array(256).keys()].map(i => turbo(0.1 + 0.9 * i / 255));   // low end starts in the blue, as a tint over the whole photo
+function paint(canvas, f, alpha = 0.55) {
+  const off = document.createElement('canvas'); off.width = 33; off.height = 33; const c = off.getContext('2d'), im = c.createImageData(33, 33);
+  if (f) for (let i = 0; i < 1089; i++) { const [r, g, b] = LUT[f[i]]; im.data[4 * i] = r; im.data[4 * i + 1] = g; im.data[4 * i + 2] = b; im.data[4 * i + 3] = 255 * alpha; }
+  c.putImageData(im, 0, 0); const mid = document.createElement('canvas'); mid.width = 132; mid.height = 132; const mc = mid.getContext('2d'); mc.imageSmoothingEnabled = true; mc.imageSmoothingQuality = 'high'; mc.drawImage(off, 0, 0, 132, 132);
+  canvas.width = 518; canvas.height = 518; const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, 518, 518); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(mid, 0, 0, 518, 518);
+}
+const side = n => 7 + 22 * Math.sqrt(n.share);
+
+function buildViewer(root, ex, idx) {
+  const Q = ex.q, state = {level: 4, layer: 1, field: 'received', word: null, focus: null, pinned: null, tree: true};
+  Q.received = Q.received.map(dec); Q.words.forEach(w => w.f = dec(w.heat)); for (const L of [1, 2, 3, 4]) Q.levels[L].nodes.forEach(n => n.sentF = n.sent.map(dec));
+  const view = el('div', {class: 'viewer'}, root), left = el('div', {}, view), card = el('aside', {class: 'card', 'aria-live': 'polite'}, view), controls = el('div', {class: 'controls'}, left);
+  const seg = (label, key, opts) => { const s = el('div', {class: 'seg', role: 'group', 'aria-label': label}, controls); el('span', {text: label}, s); const btns = {};
+    for (const [v, t] of opts) { const b = el('button', {type: 'button', text: t}, s); b.onclick = () => { state[key] = v; if (key !== 'field') { state.focus = state.pinned = null; } if (key === 'field' && v !== 'word') state.word = null; sync(); }; btns[JSON.stringify(v)] = [b, v]; } return () => { for (const [b, v] of Object.values(btns)) b.setAttribute('aria-pressed', String(state[key] === v)); }; };
+  const syncs = [seg('Nodes', 'level', [[1, 'Coarse'], [2, 'Middle'], [3, 'Fine'], [4, 'Regions']]), seg('Layer', 'layer', DATA.layers.map((L, i) => [i, String(L)])), seg('Field', 'field', [['received', 'Attention'], ['off', 'Photo']]), seg('Hierarchy', 'tree', [[true, 'Show'], [false, 'Hide']])];
+  const stage = el('div', {class: 'stage'}, left); el('img', {src: Q.crop, alt: Q.label}, stage); const heat = el('canvas', {class: 'heat'}, stage);
+  const svg = el('svg:svg', {viewBox: '0 0 518 518', role: 'img', 'aria-label': 'region graph drawn on the photograph'}, stage); const tip = el('div', {class: 'tip', hidden: ''}, stage);
+  const scale = el('div', {class: 'scale'}, left); scale.innerHTML = `<span>low</span><i style="background:linear-gradient(90deg,${[0, .2, .4, .6, .8, 1].map(t => 'rgb(' + turbo(0.1 + 0.9 * t).map(Math.round).join(',') + ')').join(',')})"></i><span>high</span><span class="fieldname"></span>`;
+  const ws = el('div', {class: 'wordstrip', role: 'group', 'aria-label': 'word association fields'}, left);
+  Q.words.forEach(w => { const b = el('button', {type: 'button', text: w.t, 'aria-pressed': 'false'}, ws); w.btn = b;
+    b.addEventListener('mouseenter', () => { if (!state.word) { state.hoverWord = w; drawHeat(); } }); b.addEventListener('mouseleave', () => { state.hoverWord = null; drawHeat(); });
+    b.addEventListener('click', () => { state.word = state.word === w ? null : w; state.field = state.word ? 'word' : 'received'; sync(); }); });
+  el('p', {class: 'cap', text: 'Field: attention each patch receives from all patches at the chosen layer of the frozen ViT-L tower (head mean), or, while you hover a square, the attention that region sends; words show the inherited DINO.txt association of every patch with the term. 33 × 33 patches, smoothed for display and scaled per field. Squares: regions at their centroids, size growing with area. Solid lines: each region\'s strongest attention links (attention per unit area of the attended region); dashed: the next strongest; dotted: the coarse-to-fine hierarchy.'}, left);
+
+  const nodesOf = () => Q.levels[state.level].nodes;
+  function sync() { syncs.forEach(f => f()); Q.words.forEach(w => w.btn.setAttribute('aria-pressed', String(state.word === w))); drawHeat(); drawGraph(); drawCard(); }
+  function currentField() {
+    const f = state.pinned || state.focus, n = f && nodesOf().find(x => x.id === f);
+    if (state.hoverWord) return [state.hoverWord.f, `word: ${state.hoverWord.t}`];
+    if (state.word) return [state.word.f, `word: ${state.word.t}`];
+    if (state.field === 'off') return [null, ''];
+    if (n) return [n.sentF[state.layer], `attention sent by ${n.id}, layer ${DATA.layers[state.layer]}`];
+    return [Q.received[state.layer], `attention received, layer ${DATA.layers[state.layer]}`];
+  }
+  function drawHeat() { const [f, name] = currentField(); paint(heat, f); scale.querySelector('.fieldname').textContent = name; }
+  function drawGraph() {
+    svg.innerHTML = ''; const nodes = nodesOf(), A = Q.levels[state.level].att[state.layer], ids = nodes.map(n => n.id), byId = Object.fromEntries(nodes.map(n => [n.id, n])), f = state.pinned || state.focus;
+    const gl = el('svg:g', {}, svg), gn = el('svg:g', {}, svg), linked = (a, b) => !f || a === f || b === f;
+    if (state.tree && state.level > 1) { const par = Object.fromEntries(Q.levels[state.level - 1].nodes.map(p => [p.id, p]));
+      for (const n of nodes) { const p = par[n.parent]; if (p) el('svg:line', {x1: n.x, y1: n.y, x2: p.x, y2: p.y, class: 'ln tree' + (linked(n.id, '') ? '' : ' dim'), opacity: .75}, gl); }
+      for (const p of Object.values(par)) { const s = side(p) + 6; el('svg:rect', {x: p.x - s / 2, y: p.y - s / 2, width: s, height: s, fill: 'none', stroke: '#fff', 'stroke-width': .6, 'stroke-dasharray': '2 3', opacity: f ? .3 : .8}, gl); } }
+    const seen = new Set(), K = state.level === 4 ? [2, 2] : [1, 2];
+    ids.forEach((a, i) => { const ranked = ids.map((b, j) => [j, A.density[i][j]]).filter(([j]) => j !== i).sort((x, y) => y[1] - x[1]);
+      ranked.slice(0, K[0] + K[1]).forEach(([j, d], r) => { const key = i < j ? i + '-' + j : j + '-' + i; if (seen.has(key)) return; seen.add(key);
+        const B = nodes[j], ln = el('svg:line', {x1: nodes[i].x, y1: nodes[i].y, x2: B.x, y2: B.y, class: 'ln' + (r >= K[0] ? ' weak' : '') + (linked(a, B.id) ? '' : ' dim'), 'stroke-width': r >= K[0] ? .6 : .85, opacity: .9}, gl);
+        el('svg:title', {text: `${a} → ${B.id}: ${(A.mass[i][j]).toFixed(3)} of its attention (${d.toFixed(2)} per unit area); ${B.id} → ${a}: ${(A.mass[j][i]).toFixed(3)}`}, ln); }); });
+    for (const n of nodes) { const s = side(n), g = el('svg:g', {class: 'nd' + (f && n.id !== f ? ' dim' : '') + (n.id === f ? ' on' : ''), tabindex: 0, role: 'button', 'aria-label': `${LEVELNAME[state.level]} ${n.id}: ${(n.specific[0] || {}).t || ''}`}, gn);
+      el('svg:rect', {x: n.x - s / 2, y: n.y - s / 2, width: s, height: s}, g);
+      const enter = () => { if (!state.pinned) { state.focus = n.id; drawHeat(); drawGraph(); drawCard(); } showTip(n); }, leave = () => { if (!state.pinned) { state.focus = null; drawHeat(); drawGraph(); drawCard(); } tip.hidden = true; };
+      g.addEventListener('mouseenter', enter); g.addEventListener('mouseleave', leave); g.addEventListener('focus', enter); g.addEventListener('blur', leave);
+      const pin = e => { e.stopPropagation(); state.pinned = state.pinned === n.id ? null : n.id; state.focus = null; drawHeat(); drawGraph(); drawCard(); };
+      g.addEventListener('click', pin); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pin(e); } }); }
+  }
+  function showTip(n) { tip.hidden = false; tip.textContent = `${n.specific[0] ? n.specific[0].t : n.id} · ${pct(n.share)}${n.depth_m != null ? ' · ' + Math.round(n.depth_m) + ' m' : ''}`; tip.style.left = (n.x / 518 * 100) + '%'; tip.style.top = ((n.y - side(n) / 2) / 518 * 100) + '%'; }
+  svg.addEventListener('click', () => { if (state.pinned) { state.pinned = null; drawHeat(); drawGraph(); drawCard(); } });
+  const bar = (obj, colors) => { if (!obj) return '<span class="hint">not known for this photograph</span>'; const ks = Object.keys(obj);
+    return `<div class="bar">${ks.map((k, i) => `<i style="width:${obj[k] * 100}%;background:${colors[i]}" title="${k} ${pct(obj[k])}"></i>`).join('')}</div><span class="hint">${ks.map(k => `${k} ${pct(obj[k])}`).join(' · ')}</span>`; };
+  function drawCard() {
+    const id = state.pinned || state.focus, L = state.level, nodes = nodesOf(), n = nodes.find(x => x.id === id);
+    if (!n) { const c = Q.counts; card.innerHTML = `<h4>${Q.label}</h4><p class="hint">${Q.sub}</p><div class="facts"><span class="fact">analysed cells <b>${c.retained}</b>/1089</span><span class="fact">fine parts <b>${Q.levels[3].nodes.length}</b></span><span class="fact">regions <b>${c.components}</b></span><span class="fact">single-cell regions <b>${c.single}</b></span></div><p class="hint">Hover or tap a square for its spatial and linguistic attributes; tap again or the background to release it. Hover a word below the photo to see where it fits.</p>`; return; }
+    const A = Q.levels[L].att[state.layer], i = nodes.indexOf(n), others = nodes.map((b, j) => j).filter(j => j !== i);
+    const out = others.map(j => [nodes[j].id, A.mass[i][j], A.density[i][j]]).sort((a, b) => b[2] - a[2]).slice(0, 3), inn = others.map(j => [nodes[j].id, A.mass[j][i]]).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    let rel = '';
+    if (L === 3) { const rs = Q.rel.filter(r => r.a === n.id || r.b === n.id).map(r => { const o = r.a === n.id ? r.b : r.a, mine = r.a === n.id, bits = [];
+        if (r.depth === 'a_nearer' || r.depth === 'b_nearer') bits.push(((r.depth === 'a_nearer') === mine) ? 'nearer than' : 'farther than'); if (r.occl === 'a_occludes_b' || r.occl === 'b_occludes_a') bits.push(((r.occl === 'a_occludes_b') === mine) ? 'occludes' : 'occluded by'); if (r.touch) bits.push('touches');
+        return bits.length ? `${bits.join(', ')} <code>${o}</code>` : null; }).filter(Boolean);
+      rel = `<div class="sect">Relations (MoGe-3)</div><p class="hint">${rs.length ? rs.join('<br>') : 'no supported depth, occlusion or touch relation'}</p>`; }
+    const tiers = Object.entries(n.tiers).filter(([, v]) => v > 0).map(([k, v]) => `${k} ${v}`).join(' · ');
+    card.innerHTML = `<h4><code>${n.id}</code> ${LEVELNAME[L]}${n.parent && L > 1 ? ` <span class="hint">in <code>${n.parent}</code></span>` : ''}</h4>
+      <div class="sect">Spatial</div><dl><dt>position</dt><dd>${third(n.y, 'upper', 'middle', 'lower')} ${third(n.x, 'left', 'centre', 'right')} · x ${pct(n.x / 518)}, y ${pct(n.y / 518)}</dd>
+      <dt>extent</dt><dd>${pct((n.bbox[2] - n.bbox[0]) / 518)} wide × ${pct((n.bbox[3] - n.bbox[1]) / 518)} tall</dd><dt>area</dt><dd>${pct(n.share)} of analysed cells (${n.cells})${n.pieces ? ` · ${n.pieces} piece${n.pieces > 1 ? 's' : ''}` : ''}</dd>
+      <dt>depth</dt><dd>${n.depth_m != null ? 'median ' + n.depth_m + ' m' : 'no valid depth'}${n.teacher ? ' · teacher tier ' + (n.teacher.tier || 'none') : ''}<br><span class="hint">${tiers}</span></dd>
+      <dt>horizon</dt><dd>${bar(n.horizon, ['#5598e7', '#1baf7a', '#eda100'])}</dd><dt>surfaces face</dt><dd>${bar(n.facing, ['#e87ba4', '#1baf7a', '#6250d6', '#eb6834'])}</dd></dl>
+      <div class="sect">Words most specific to this ${L === 4 ? 'region' : 'part'}</div><div class="words">${n.specific.map(w => `<span class="word" title="cosine ${w.s.toFixed(3)}, ${w.d >= 0 ? '+' : ''}${w.d.toFixed(3)} above the others">${w.t}<b>${w.s.toFixed(3)}</b></span>`).join('')}</div>
+      <div class="sect">Strongest words overall</div><div class="words">${n.words.map(w => `<span class="word">${w.t}<b>${w.s.toFixed(3)}</b></span>`).join('')}</div>
+      <div class="sect">Attention · layer ${DATA.layers[state.layer]}</div><dl><dt>to itself</dt><dd>${A.mass[i][i].toFixed(3)}</dd><dt>attends to</dt><dd>${out.map(([b, m, d]) => `<code>${b}</code> ${m.toFixed(3)}`).join(' · ')}</dd><dt>attended by</dt><dd>${inn.map(([b, m]) => `<code>${b}</code> ${m.toFixed(3)}`).join(' · ')}</dd></dl>
+      ${rel}<p class="hint">Attention: share of the region's patch attention landing on each other region. Depth, horizon and surface direction are monocular MoGe-3 estimates; words are inherited DINO.txt associations, not names.</p>`;
+  }
+  sync();
+}
+
+function buildMatch(root, ex, m) {
+  const box = el('article', {class: 'match'}, root), head = el('div', {class: 'mh'}, box);
+  el('span', {class: 'rank', text: '#' + m.rank}, head); for (const k of ['combined', 'content', 'arrangement']) el('span', {class: 'chip', html: `${k} <b>${m.scores[k].toFixed(3)}</b>`}, head);
+  el('span', {class: 'meta', text: `${m.image.provider} · ${m.image.captured_at.slice(0, 10)} · capture ${m.image.capture}`}, head);
+  const st = el('div', {class: 'pairstage'}, box); el('img', {class: 'L', src: ex.q.crop, alt: 'query'}, st); el('img', {class: 'R', src: m.crop, alt: 'Biel photograph'}, st);
+  const qc = el('canvas', {class: 'L'}, st), rc = el('canvas', {class: 'R'}, st), qmap = dec(m.qmap), rmap = dec(m.rmap); m.top.forEach(c => { c.qb = dec(c.qblob); c.rb = dec(c.rblob); });
+  const svg = el('svg:svg', {viewBox: '0 0 1050 518', preserveAspectRatio: 'none'}, st); let focus = null;
+  function draw() { const c0 = focus === null ? null : m.top[focus]; paint(qc, c0 ? c0.qb : qmap, .52); paint(rc, c0 ? c0.rb : rmap, .52); svg.innerHTML = ''; m.top.forEach((c, k) => { const on = focus === null || focus === k, g = el('svg:g', {opacity: on ? 1 : .15}, svg), rx = c.rx + 532;
+      el('svg:line', {x1: c.qx, y1: c.qy, x2: rx, y2: c.ry, class: 'ln' + (k >= 3 ? ' weak' : ''), 'stroke-width': k < 3 ? .9 : .6}, g);
+      for (const [x, y, s] of [[c.qx, c.qy, c.qs], [rx, c.ry, c.rs]]) { const w = 7 + 22 * Math.sqrt(s); el('svg:rect', {x: x - w / 2, y: y - w / 2, width: w, height: w, fill: 'rgba(255,255,255,.08)', stroke: '#fff', 'stroke-width': .8}, g);
+        el('svg:text', {x: x + w / 2 + 3, y: y - w / 2 + 2, fill: '#fff', 'font-size': 12, 'font-family': 'var(--mono)', style: 'paint-order:stroke;stroke:rgba(0,0,0,.7);stroke-width:3px', text: k + 1}, g); } }); }
+  const tw = el('div', {class: 'tbl'}, box), t = el('table', {class: 'corr'}, tw); t.innerHTML = '<thead><tr><th>#</th><th>Query region</th><th>Biel region</th><th class="n">Mass</th><th class="n">Content</th><th class="n">Position</th><th class="n">Score share</th></tr></thead>';
+  const tb = el('tbody', {}, t);
+  m.top.forEach((c, k) => { const tr = el('tr', {tabindex: 0}, tb);
+    tr.innerHTML = `<td>${k + 1}</td><td><code>${c.q}</code> ${c.qw.join(', ')}<br><span class="hint">${third(c.qy, 'upper', 'middle', 'lower')} ${third(c.qx, 'left', 'centre', 'right')} · ${pct(c.qs)}</span></td><td><code>${c.r}</code> ${c.rw.join(', ')}<br><span class="hint">${third(c.ry, 'upper', 'middle', 'lower')} ${third(c.rx, 'left', 'centre', 'right')} · ${pct(c.rs)}</span></td><td class="n">${c.mass.toFixed(2)}</td><td class="n">${c.c.toFixed(2)}</td><td class="n">${c.p.toFixed(2)}</td><td class="n">${pct(c.contrib / m.total)}</td>`;
+    const on = () => { focus = k; draw(); }, off = () => { focus = null; draw(); }; tr.addEventListener('mouseenter', on); tr.addEventListener('mouseleave', off); tr.addEventListener('focus', on); tr.addEventListener('blur', off); });
+  el('p', {class: 'cap', text: `Field: where each photograph's matched regions contribute to the position score per unit area (every correspondence's contribution spread over its region's cells); while you hover a row, the two regions of that correspondence. Squares and lines: the eight largest correspondences of the arrangement plan; hover a row to isolate one. Weakly similar mass ${m.cov.weak.toFixed(2)}; coverage ${m.cov.kappa.toFixed(3)}.`}, box);
+  draw();
+}
+function legend(prefix, edges, fmt, offset) { const lo = [0].concat(edges), hi = edges.concat([null]); return lo.map((a, i) => `<span class="lg"><i class="${prefix}${i + offset}"></i>${hi[i] === null ? '&gt;' + fmt(a) : fmt(a) + '–' + fmt(hi[i])}</span>`).join(''); }
+
+function build() {
+  const app = document.getElementById('app'), toc = document.getElementById('toc');
+  DATA.examples.forEach((ex, i) => { const s = el('section', {class: 'ex', id: 'ex' + i}, app), Q = ex.q; el('a', {href: '#ex' + i, text: Q.label}, toc);
+    const h = el('header', {}, s); el('p', {class: 'eyebrow', text: Q.kind === 'upload' ? 'Real upload' : 'Archived Biel photograph'}, h); el('h2', {text: Q.label}, h); el('p', {class: 'sub', text: Q.sub}, h);
+    buildViewer(s, ex, i); el('h3', {text: `Top three Biel matches (combined score; ${ex.k} candidates re-ranked of ${ex.pool.toLocaleString('en-US')} eligible photographs)`}, s);
+    const ms = el('div', {class: 'matches'}, s); ex.matches.forEach(m => buildMatch(ms, ex, m));
+    const maps = el('div', {class: 'maps'}, s);
+    maps.innerHTML = `<figure><figcaption><b>Observed comparable photographs.</b> Top 200 results, one per capture, per 200 m cell over the reference captures there. Grey: photographed, no match. Blank: no photographs.</figcaption>${ex.maps.observed}<div class="legend">${legend('o', ex.maps.obins, v => v.toFixed(3), 0)}<span class="lg"><i class="cov"></i>no match</span></div></figure>
+      <figure><figcaption><b>Modelled comparable conditions.</b> The finished field's mass on the 16 prototype photographs nearest this image's latent, per 200 m node. Not a probability of origin. Dashed: withheld.</figcaption>${ex.maps.model}<div class="legend"><span class="lg"><i class="m0"></i>0</span>${legend('m', ex.maps.mbins, v => v.toFixed(4), 1)}<span class="lg"><i class="mw"></i>withheld</span></div></figure>`;
+    if (ex.note) el('p', {class: 'note', text: ex.note}, s); });
+  const R = DATA.refused, s = el('section', {class: 'ex', id: 'refused'}, app); el('a', {href: '#refused', text: 'A refused upload'}, toc);
+  const h = el('header', {}, s); el('p', {class: 'eyebrow', text: 'Upload refused'}, h); el('h2', {text: 'A real photograph the exterior-support rule declines'}, h);
+  el('p', {class: 'sub', text: 'National photograph 102. Before any graph is built the teacher scores 64 blocks (its 8 × 8 measurement lattice) for landscape consistency; analysis needs at least 8 landscape-consistent blocks and at most 8 uncertain ones. Hover a block for its scores.'}, h);
+  const v = el('div', {class: 'viewer'}, s), st = el('div', {class: 'stage'}, v); el('img', {src: R.crop, alt: 'refused upload'}, st); const sv = el('svg:svg', {viewBox: '0 0 518 518'}, st);
+  const name = {E: 'landscape-consistent', C: 'capture-related (confound)', U: 'uncertain', X: 'invalid'}, dash = {E: '', C: '6 4', U: '2 3', X: '1 5'}, cnt = {E: 0, C: 0, U: 0, X: 0};
+  R.cls.forEach((c, k) => { cnt[c]++; const x = (k % 8) * 518 / 8, y = Math.floor(k / 8) * 518 / 8, r = el('svg:rect', {x: x + 3, y: y + 3, width: 518 / 8 - 6, height: 518 / 8 - 6, fill: c === 'E' ? 'rgba(255,255,255,.12)' : 'rgba(0,0,0,.35)', stroke: '#fff', 'stroke-width': c === 'E' ? 1 : .7, 'stroke-dasharray': dash[c]}, sv);
+    el('svg:title', {text: `${name[c]}; landscape score ${R.land[k] ?? 'n/a'}, nuisance score ${R.nuis[k] ?? 'n/a'}`}, r); });
+  const c = el('aside', {class: 'card'}, v); c.innerHTML = `<h4>Refused before analysis</h4><div class="facts">${Object.keys(cnt).map(k => `<span class="fact">${name[k]} <b>${cnt[k]}</b></span>`).join('')}</div><p class="hint">Solid squares: landscape-consistent blocks; dashed: capture-related; short dashes: uncertain; dotted: invalid. The job ends as <code>unsupported</code> with code <code>mask_excluded</code>; nothing is matched or mapped. The Biel reference itself only contains photographs this rule admitted (278,751 of 445,563 acquired renditions). These blocks are the mask's real resolution.</p>`;
+  const f = el('footer', {class: 'foot'}, app); f.innerHTML = '<p>Attention comes from one extra forward pass of the frozen teacher tower on these photographs (4090, about 15 s); the backend itself stores only part-level attention. Match scores are explicit graph similarities from exact optimal transport; the correspondences reconstruct each score and do not explain the field model.</p><p>Arrangement and combined modes re-rank a content shortlist of 300; measured recall against exhaustive ranking is incomplete for arrangement. Model-map prototype sets are sensitive to small latent changes. Engineering compliance only: no human has judged whether these matches look comparable.</p><p>Images: Apple, Google and Mapillary street-level imagery; licences as recorded per photograph. Private engineering page.</p>';
+}
+build();
+</script>

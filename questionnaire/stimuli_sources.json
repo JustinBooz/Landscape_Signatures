@@ -1,0 +1,168 @@
+{
+  "size": [
+    3840,
+    1920
+  ],
+  "scenes": [
+    {
+      "id": "S01",
+      "location": "L1",
+      "time": null,
+      "place": "Confignon",
+      "source": "Confignon/Confignon.jpg",
+      "source_sha256": "3a930046aa549bbaa8d9a3abee32f11f9838e408da1ac18ed13ccfee2676e6de",
+      "source_size": [
+        5760,
+        2880
+      ],
+      "image": "stimuli/S01.jpg",
+      "image_sha256": "67a9c9a8cc2af0eda0deb3082edd8ace4e8598288dc850875b395e1637a1a2cf",
+      "image_bytes": 1313734,
+      "processing": "resized from 5760x2880, JPEG quality 90, metadata removed"
+    },
+    {
+      "id": "S02",
+      "location": "L2",
+      "time": null,
+      "place": "Erstfeld",
+      "source": "Erstfeld/Erstfeld.jpg",
+      "source_sha256": "81b62a60800e6bc51fc6e4f033cbcb3998552a0950b53ca68733c0a479d79f21",
+      "source_size": [
+        3840,
+        1920
+      ],
+      "image": "stimuli/S02.jpg",
+      "image_sha256": "81b62a60800e6bc51fc6e4f033cbcb3998552a0950b53ca68733c0a479d79f21",
+      "image_bytes": 736931,
+      "processing": "copied unchanged"
+    },
+    {
+      "id": "S03",
+      "location": "L3",
+      "time": null,
+      "place": "Frenkendorf",
+      "source": "Frenkendorf/Frenkendorf.jpg",
+      "source_sha256": "28f91bc89b41df281051dde3aff88c270a7ccbc662b9a2306c419f83e94c6519",
+      "source_size": [
+        5760,
+        2880
+      ],
+      "image": "stimuli/S03.jpg",
+      "image_sha256": "a2c5053a83a1821d962e225901c34cbf5a561a86f5940b03ac8f598cadce6232",
+      "image_bytes": 1712550,
+      "processing": "resized from 5760x2880, JPEG quality 90, metadata removed"
+    },
+    {
+      "id": "S04",
+      "location": "L4",
+      "time": null,
+      "place": "Neckertal",
+      "source": "Neckertal/Neckertal.jpg",
+      "source_sha256": "cafa51e266bd902f3c0dc768c9a6eb2cb557ac4a764b30b95dcf0faae28713bc",
+      "source_size": [
+        5760,
+        2880
+      ],
+      "image": "stimuli/S04.jpg",
+      "image_sha256": "3ecc5c5a178719907557dee2f6e35aee2b233c30afe12e9f3900d220b6d21096",
+      "image_bytes": 1333093,
+      "processing": "resized from 5760x2880, JPEG quality 90, metadata removed"
+    },
+    {
+      "id": "S05",
+      "location": "L5",
+      "time": null,
+      "place": "Weinfelden",
+      "source": "Weinfelden/Weinfelden.jpg",
+      "source_sha256": "a264f89458dd717a0a6f502693a232b5fd0b8e4658001e7e95bd9de6b77f087d",
+      "source_size": [
+        5760,
+        2880
+      ],
+      "image": "stimuli/S05.jpg",
+      "image_sha256": "fd574d6d24b40e626302cb308133a9426c08789a620282b00bac7baaaba0889e",
+      "image_bytes": 1168941,
+      "processing": "resized from 5760x2880, JPEG quality 90, metadata removed"
+    },
+    {
+      "id": "S06",
+      "location": "L6",
+      "time": null,
+      "place": "Zurich",
+      "source": "Zurich/Zurich.jpg",
+      "source_sha256": "ef80d269cacb864f20e1b40cf6b199465aa056b590007b1778b967ad2c91bd9b",
+      "source_size": [
+        5760,
+        2880
+      ],
+      "image": "stimuli/S06.jpg",
+      "image_sha256": "a831933aa8f4d51ec28e81f633d6b91c2d7751a71fc5a50729c5d559656cc4d6",
+      "image_bytes": 1176070,
+      "processing": "resized from 5760x2880, JPEG quality 90, metadata removed"
+    },
+    {
+      "id": "S07",
+      "location": "L7",
+      "time": "before",
+      "place": "Martigny",
+      "source": "Martigny/Martigny_2013.jpg",
+      "source_sha256": "e3785b17f3e7286d544f952c5c926dd19226c08ac96c8c5e9131aabbd3f13377",
+      "source_size": [
+        13312,
+        6656
+      ],
+      "image": "stimuli/S07.jpg",
+      "image_sha256": "9e125b092716a53502523c0feffb72e23b84bfbeb5773e90537408fc95a36fda",
+      "image_bytes": 977453,
+      "processing": "resized from 13312x6656, JPEG quality 90, metadata removed"
+    },
+    {
+      "id": "S08",
+      "location": "L7",
+      "time": "after",
+      "place": "Martigny",
+      "source": "Martigny/Martigny_2026.jpg",
+      "source_sha256": "eee5f89d16f664e6afebde5d11d802b2e798d59b0abd0921e24d945df1c5cd6f",
+      "source_size": [
+        5760,
+        2880
+      ],
+      "image": "stimuli/S08.jpg",
+      "image_sha256": "33681f88a992cbb42570c317c719543c8d5ea46c571e1e310d9dc0c5e6289ed5",
+      "image_bytes": 1014975,
+      "processing": "resized from 5760x2880, JPEG quality 90, metadata removed"
+    },
+    {
+      "id": "S09",
+      "location": "L8",
+      "time": "before",
+      "place": "Sant’Antonino",
+      "source": "Sant’Antonino/Sant’Antonino_2013.jpg",
+      "source_sha256": "400f812634d5ed1ba9ac0df1b9372e69279311c07f80a25e7863b4a391e4e940",
+      "source_size": [
+        13312,
+        6656
+      ],
+      "image": "stimuli/S09.jpg",
+      "image_sha256": "821b9ecb36752127d9a8160e53504fe9afc6c8d4d6af63dd4d4201c4abd1c390",
+      "image_bytes": 997460,
+      "processing": "resized from 13312x6656, JPEG quality 90, metadata removed"
+    },
+    {
+      "id": "S10",
+      "location": "L8",
+      "time": "after",
+      "place": "Sant’Antonino",
+      "source": "Sant’Antonino/Sant’Antonino_2026.jpg",
+      "source_sha256": "254f5fed1dd3c251e1e1140577fed3e07492b4548da0a6c4d544ecc6321d8391",
+      "source_size": [
+        5760,
+        2880
+      ],
+      "image": "stimuli/S10.jpg",
+      "image_sha256": "7442750ccaf8795a1f31c966591351e0c45a2b545f771ecff5fca362bec8e283",
+      "image_bytes": 1078179,
+      "processing": "resized from 5760x2880, JPEG quality 90, metadata removed"
+    }
+  ]
+}

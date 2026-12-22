@@ -1,0 +1,19 @@
+[Unit]
+Description=Resume certified native 7B region discovery after ViT-L
+Wants=vitl-discovery-resume.service
+After=vitl-discovery-resume.service
+
+[Service]
+Type=exec
+WorkingDirectory=/home/jubooz/landscape_signatures
+ExecStart=/usr/bin/bash /home/jubooz/landscape_signatures/scripts/one_off/_resume_native_7b_parallel_persistent.sh
+Restart=on-failure
+RestartSec=300
+TimeoutStartSec=infinity
+Nice=10
+CPUQuota=600%
+MemoryHigh=65G
+MemoryMax=80G
+
+[Install]
+WantedBy=default.target

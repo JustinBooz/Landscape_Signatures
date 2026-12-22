@@ -1,0 +1,63 @@
+{
+ "family": "molmo2",
+ "summary": {
+  "n": {
+   "knn_cluster": 150,
+   "random_crops": 100,
+   "random_direction": 300,
+   "real_nonspecific": 150,
+   "real_specific": 150
+  },
+  "named_vs_control": {
+   "knn_cluster": 1.0,
+   "random_crops": 0.03,
+   "random_direction": 0.8733333333,
+   "real_nonspecific": 0.9866666667,
+   "real_specific": 0.9866666667
+  },
+  "named_strict": {
+   "knn_cluster": 0.0,
+   "random_crops": 0.0,
+   "random_direction": 0.0,
+   "real_nonspecific": 0.0,
+   "real_specific": 0.0
+  },
+  "best_prec_median": {
+   "knn_cluster": null,
+   "random_crops": null,
+   "random_direction": null,
+   "real_nonspecific": null,
+   "real_specific": null
+  },
+  "best_base_median": {
+   "knn_cluster": null,
+   "random_crops": null,
+   "random_direction": null,
+   "real_nonspecific": null,
+   "real_specific": null
+  },
+  "coherence_median": {
+   "knn_cluster": 0.7455683947,
+   "random_crops": 0.1618027836,
+   "random_direction": 0.4095738083,
+   "real_nonspecific": 0.7045032978,
+   "real_specific": 0.7259663939
+  },
+  "two_witness_onset": {
+   "knn_cluster": 0.0,
+   "random_crops": 0.0,
+   "random_direction": 0.0,
+   "real_nonspecific": 0.0,
+   "real_specific": 0.0
+  }
+ },
+ "two_witness_stored": {
+  "real_nonspecific": 0.0,
+  "real_specific": 0.0
+ },
+ "n_vocab": 26889,
+ "n_ctrl": 105,
+ "n_target": 271641,
+ "n_perm": 100,
+ "seed": 20260921
+}

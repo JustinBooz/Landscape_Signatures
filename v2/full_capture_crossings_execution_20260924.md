@@ -1,0 +1,11 @@
+# Full-corpus capture crossing index — 2026-09-24
+
+Execution specification extending §3 of `landscape_content_separation_design.md`, before reading atom responses on these pairs. The former 170,264-row reference audit is not the whole-corpus support estimate.
+
+Use the completed native-Mapillary capture metadata. Require recorded valid physical ID, sequence, creator, heading, coordinates, acquisition time and patch decode. Deduplicate physical IDs in ascending global-row order. Preserve source, actual acquisition/creator IDs, timestamp, heading, UID and coordinates in the observation table. No atom, image content or caption response selects observations.
+
+Build a cKDTree on LV95 coordinates. Query in bounded chunks of 50,000 rows, at most 64 neighbors per observation within 50 m, with two extra query slots so cap saturation is recorded. Drop self, same-physical-image and same-sequence pairs. Persist canonical unordered endpoint pairs, deduplicated within each chunk; a pair can occur in two chunks, so downstream consumers MUST deduplicate endpoints globally before counting or fitting. No dense all-pairs matrix. The primary candidate stratum is ≤25 m and ≤20° circular heading difference with different creators; preserve the full ≤50 m candidate set and sensitivity flags ≤10 m, ≤45°, zero-heading, same calendar season and elapsed time. Same season does not mean matching appearance.
+
+Each chunk has a source/config/code identity and output hash. Resume only after verifying that identity and file hash. Complete means every observation has been queried; capped neighborhoods remain a support limitation, not evidence of absent crossings. Metadata proximity never certifies pixel correspondence. The next stage must verify view overlap and construct observed rectangles with acquisition-pair weighting using the registered calculator; until then these are candidate pairs only.
+
+Before production, use synthetic fixtures for circular headings, same-sequence exclusion, physical-ID exclusion, cross-chunk endpoint canonicalization, query cap and distance flags. Preserve input hashes, exact observation order and all zero-heading flags. This index does not alter existing geometry, atom tiers or region maps.

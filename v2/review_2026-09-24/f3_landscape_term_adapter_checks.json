@@ -1,0 +1,9 @@
+{
+  "training_only_vocabulary": "pass",
+  "reversed_axis_poles": "pass",
+  "known_rate_difference": "pass",
+  "caption_support_counts": "pass",
+  "stale_caption_refusal": "pass",
+  "script_sha256": "721b7d6aa999c9856e175e10c1b0e5765f5597287438255b68b7c92439c6f1af",
+  "test_sha256": "09c82268d5ceecff66d4abdd42be202a859abddabdb525775ec059294add2a7d"
+}

@@ -1,0 +1,807 @@
+{
+ "built": "2026-09-21T21:18:00",
+ "cpu_only": true,
+ "code_sha1": "66a17b5b48898d2229068f84d19d7362f86c4d9c",
+ "steps_ran_this_code": true,
+ "envs": {
+  "dinotxt": {
+   "python": "/home/jubooz/anaconda3/envs/dinotxt/bin/python",
+   "prefix": "/home/jubooz/anaconda3/envs/dinotxt",
+   "versions": {
+    "torch": "2.11.0+cu128",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pillow": "12.3.0",
+    "ftfy": "6.3.1",
+    "regex": "2026.7.19",
+    "pyarrow": "25.0.1",
+    "moge": null,
+    "flex_gemm": null,
+    "setuptools": "78.1.0"
+   },
+   "threads": 6,
+   "numpy_blas": "mkl-sdl 2025",
+   "torch_config_blas": [
+    "- Intel(R) MKL-DNN v3.10.2 (Git Hash f1d471933dc852f956fd05389f9313c7148783d5)",
+    "- LAPACK is enabled (usually provided by MKL)",
+    "- Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=70d99e998b4955e0049d13a98d77ae1b14db1f45, CUDA_VERSION=12.8, CUDNN_VERSION=9.19.0, CXX_COMPILER=/opt/rh/gcc-toolset-13/root/usr/bin/c++, CXX_FLAGS= -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DLIBKINETO_NOXPUPTI=ON -DUSE_FBGEMM -DUSE_MSLK -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -DC10_NODEPRECATED -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-dangling-reference -Wno-error=dangling-reference -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.11.0, USE_CUDA=ON, USE_CUDNN=ON, USE_CUSPARSELT=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=1, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF,"
+   ]
+  },
+  "attention_pass": {
+   "python": "/media/jubooz/DISK_2/conda_envs/attention_pass/bin/python",
+   "prefix": "/media/jubooz/DISK_2/conda_envs/attention_pass",
+   "versions": {
+    "torch": "2.11.0+cu128",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pillow": "12.3.0",
+    "ftfy": "6.3.1",
+    "regex": "2026.7.19",
+    "pyarrow": "25.0.1",
+    "moge": "3.0.0",
+    "flex_gemm": "1.0.0",
+    "setuptools": "78.1.0"
+   },
+   "threads": 6,
+   "numpy_blas": "scipy-openblas 0.3.31.188.0",
+   "torch_config_blas": [
+    "- Intel(R) MKL-DNN v3.10.2 (Git Hash f1d471933dc852f956fd05389f9313c7148783d5)",
+    "- LAPACK is enabled (usually provided by MKL)",
+    "- Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=70d99e998b4955e0049d13a98d77ae1b14db1f45, CUDA_VERSION=12.8, CUDNN_VERSION=9.19.0, CXX_COMPILER=/opt/rh/gcc-toolset-13/root/usr/bin/c++, CXX_FLAGS= -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DLIBKINETO_NOXPUPTI=ON -DUSE_FBGEMM -DUSE_MSLK -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -DC10_NODEPRECATED -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-dangling-reference -Wno-error=dangling-reference -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.11.0, USE_CUDA=ON, USE_CUDNN=ON, USE_CUSPARSELT=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=1, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF,"
+   ]
+  },
+  "depth_metric": {
+   "python": "/media/jubooz/DISK_2/conda_envs/depth_metric/bin/python",
+   "prefix": "/media/jubooz/DISK_2/conda_envs/depth_metric",
+   "versions": {
+    "torch": "2.11.0+cu128",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pillow": "12.3.0",
+    "ftfy": null,
+    "regex": null,
+    "pyarrow": null,
+    "moge": "3.0.0",
+    "flex_gemm": "1.0.0",
+    "setuptools": "78.1.0"
+   },
+   "threads": 6,
+   "numpy_blas": "scipy-openblas 0.3.31.188.0",
+   "torch_config_blas": [
+    "- Intel(R) MKL-DNN v3.10.2 (Git Hash f1d471933dc852f956fd05389f9313c7148783d5)",
+    "- LAPACK is enabled (usually provided by MKL)",
+    "- Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=70d99e998b4955e0049d13a98d77ae1b14db1f45, CUDA_VERSION=12.8, CUDNN_VERSION=9.19.0, CXX_COMPILER=/opt/rh/gcc-toolset-13/root/usr/bin/c++, CXX_FLAGS= -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DLIBKINETO_NOXPUPTI=ON -DUSE_FBGEMM -DUSE_MSLK -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -DC10_NODEPRECATED -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-dangling-reference -Wno-error=dangling-reference -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.11.0, USE_CUDA=ON, USE_CUDNN=ON, USE_CUSPARSELT=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=1, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF,"
+   ]
+  }
+ },
+ "vitl": {
+  "frames": [
+   {
+    "id": "ql00",
+    "set": "quicklook",
+    "source": "apple",
+    "uid": "unified_7166859211742088376_face0_face2::img2",
+    "decode_identical_across_envs": true,
+    "decode_vs_stored_crop518_maxabs": 0,
+    "sidecar_new_env": {
+     "aligned": {
+      "cos_min": 0.999999,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000607
+     },
+     "raw": {
+      "cos_min": 1.0,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000324
+     }
+    },
+    "sidecar_dinotxt_env": {
+     "aligned": {
+      "cos_min": 0.999999,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000607
+     },
+     "raw": {
+      "cos_min": 1.0,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000324
+     }
+    },
+    "between_envs_maxabs": {
+     "pt_raw": 0.0,
+     "pt_al": 0.0,
+     "global": 0.0,
+     "cls_raw": 0.0,
+     "regions_al": 0.0,
+     "regions_raw": 0.0
+    },
+    "between_envs_bitwise_equal": {
+     "pt_raw": true,
+     "pt_al": true,
+     "global": true,
+     "cls_raw": true
+    },
+    "raw_patch_token_absmax": 3.578057050704956
+   },
+   {
+    "id": "ql12",
+    "set": "quicklook",
+    "source": "flickr",
+    "uid": "51694475061::img",
+    "decode_identical_across_envs": true,
+    "decode_vs_stored_crop518_maxabs": 0,
+    "sidecar_new_env": {
+     "aligned": {
+      "cos_min": 0.999999,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000957
+     },
+     "raw": {
+      "cos_min": 1.0,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000311
+     }
+    },
+    "sidecar_dinotxt_env": {
+     "aligned": {
+      "cos_min": 0.999999,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000957
+     },
+     "raw": {
+      "cos_min": 1.0,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000311
+     }
+    },
+    "between_envs_maxabs": {
+     "pt_raw": 0.0,
+     "pt_al": 0.0,
+     "global": 0.0,
+     "cls_raw": 0.0,
+     "regions_al": 0.0,
+     "regions_raw": 0.0
+    },
+    "between_envs_bitwise_equal": {
+     "pt_raw": true,
+     "pt_al": true,
+     "global": true,
+     "cls_raw": true
+    },
+    "raw_patch_token_absmax": 3.886871814727783
+   },
+   {
+    "id": "ql19",
+    "set": "quicklook",
+    "source": "google",
+    "uid": "unified_xaAhHYCRDs-u7bBneKL9jw_0_180::img1",
+    "decode_identical_across_envs": true,
+    "decode_vs_stored_crop518_maxabs": 0,
+    "sidecar_new_env": {
+     "aligned": {
+      "cos_min": 1.0,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000921
+     },
+     "raw": {
+      "cos_min": 1.0,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000383
+     }
+    },
+    "sidecar_dinotxt_env": {
+     "aligned": {
+      "cos_min": 1.0,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000921
+     },
+     "raw": {
+      "cos_min": 1.0,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000383
+     }
+    },
+    "between_envs_maxabs": {
+     "pt_raw": 0.0,
+     "pt_al": 0.0,
+     "global": 0.0,
+     "cls_raw": 0.0,
+     "regions_al": 0.0,
+     "regions_raw": 0.0
+    },
+    "between_envs_bitwise_equal": {
+     "pt_raw": true,
+     "pt_al": true,
+     "global": true,
+     "cls_raw": true
+    },
+    "raw_patch_token_absmax": 3.562899351119995
+   },
+   {
+    "id": "ql42",
+    "set": "quicklook",
+    "source": "mapillary_sequence",
+    "uid": "unified_599782954820553_628868589048236_seq::img1",
+    "decode_identical_across_envs": true,
+    "decode_vs_stored_crop518_maxabs": 0,
+    "sidecar_new_env": {
+     "aligned": {
+      "cos_min": 1.0,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000866
+     },
+     "raw": {
+      "cos_min": 1.0,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000416
+     }
+    },
+    "sidecar_dinotxt_env": {
+     "aligned": {
+      "cos_min": 1.0,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000866
+     },
+     "raw": {
+      "cos_min": 1.0,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000416
+     }
+    },
+    "between_envs_maxabs": {
+     "pt_raw": 0.0,
+     "pt_al": 0.0,
+     "global": 0.0,
+     "cls_raw": 0.0,
+     "regions_al": 0.0,
+     "regions_raw": 0.0
+    },
+    "between_envs_bitwise_equal": {
+     "pt_raw": true,
+     "pt_al": true,
+     "global": true,
+     "cls_raw": true
+    },
+    "raw_patch_token_absmax": 3.102855682373047
+   },
+   {
+    "id": "fs0003",
+    "set": "fit_sample",
+    "source": "commons",
+    "uid": "152399369::img",
+    "decode_identical_across_envs": true,
+    "decode_vs_stored_crop518_maxabs": null,
+    "sidecar_new_env": {
+     "aligned": {
+      "cos_min": 0.999999,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.001222
+     },
+     "raw": {
+      "cos_min": 1.0,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000411
+     }
+    },
+    "sidecar_dinotxt_env": {
+     "aligned": {
+      "cos_min": 0.999999,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.001222
+     },
+     "raw": {
+      "cos_min": 1.0,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000411
+     }
+    },
+    "between_envs_maxabs": {
+     "pt_raw": 0.0,
+     "pt_al": 0.0,
+     "global": 0.0,
+     "cls_raw": 0.0,
+     "regions_al": 0.0,
+     "regions_raw": 0.0
+    },
+    "between_envs_bitwise_equal": {
+     "pt_raw": true,
+     "pt_al": true,
+     "global": true,
+     "cls_raw": true
+    },
+    "raw_patch_token_absmax": 3.3280832767486572
+   },
+   {
+    "id": "fs0016",
+    "set": "fit_sample",
+    "source": "commons",
+    "uid": "105416270::img",
+    "decode_identical_across_envs": true,
+    "decode_vs_stored_crop518_maxabs": null,
+    "sidecar_new_env": {
+     "aligned": {
+      "cos_min": 1.0,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000719
+     },
+     "raw": {
+      "cos_min": 1.0,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000435
+     }
+    },
+    "sidecar_dinotxt_env": {
+     "aligned": {
+      "cos_min": 1.0,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000719
+     },
+     "raw": {
+      "cos_min": 1.0,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000435
+     }
+    },
+    "between_envs_maxabs": {
+     "pt_raw": 0.0,
+     "pt_al": 0.0,
+     "global": 0.0,
+     "cls_raw": 0.0,
+     "regions_al": 0.0,
+     "regions_raw": 0.0
+    },
+    "between_envs_bitwise_equal": {
+     "pt_raw": true,
+     "pt_al": true,
+     "global": true,
+     "cls_raw": true
+    },
+    "raw_patch_token_absmax": 3.1030232906341553
+   },
+   {
+    "id": "fs0037",
+    "set": "fit_sample",
+    "source": "commons",
+    "uid": "114544696::img",
+    "decode_identical_across_envs": true,
+    "decode_vs_stored_crop518_maxabs": null,
+    "sidecar_new_env": {
+     "aligned": {
+      "cos_min": 1.0,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000819
+     },
+     "raw": {
+      "cos_min": 1.0,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000418
+     }
+    },
+    "sidecar_dinotxt_env": {
+     "aligned": {
+      "cos_min": 1.0,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000819
+     },
+     "raw": {
+      "cos_min": 1.0,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000418
+     }
+    },
+    "between_envs_maxabs": {
+     "pt_raw": 0.0,
+     "pt_al": 0.0,
+     "global": 0.0,
+     "cls_raw": 0.0,
+     "regions_al": 0.0,
+     "regions_raw": 0.0
+    },
+    "between_envs_bitwise_equal": {
+     "pt_raw": true,
+     "pt_al": true,
+     "global": true,
+     "cls_raw": true
+    },
+    "raw_patch_token_absmax": 3.0252723693847656
+   },
+   {
+    "id": "fs0048",
+    "set": "fit_sample",
+    "source": "commons",
+    "uid": "180414776::img",
+    "decode_identical_across_envs": true,
+    "decode_vs_stored_crop518_maxabs": null,
+    "sidecar_new_env": {
+     "aligned": {
+      "cos_min": 0.999999,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000851
+     },
+     "raw": {
+      "cos_min": 1.0,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000339
+     }
+    },
+    "sidecar_dinotxt_env": {
+     "aligned": {
+      "cos_min": 0.999999,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000851
+     },
+     "raw": {
+      "cos_min": 1.0,
+      "cos_median": 1.0,
+      "rel_maxabs": 0.000339
+     }
+    },
+    "between_envs_maxabs": {
+     "pt_raw": 0.0,
+     "pt_al": 0.0,
+     "global": 0.0,
+     "cls_raw": 0.0,
+     "regions_al": 0.0,
+     "regions_raw": 0.0
+    },
+    "between_envs_bitwise_equal": {
+     "pt_raw": true,
+     "pt_al": true,
+     "global": true,
+     "cls_raw": true
+    },
+    "raw_patch_token_absmax": 3.0057528018951416
+   }
+  ],
+  "summary": {
+   "n_frames": 8,
+   "sidecar_aligned_cos_min_new_env": 0.999999,
+   "sidecar_raw_cos_min_new_env": 1.0,
+   "sidecar_aligned_cos_min_dinotxt_env": 0.999999,
+   "sidecar_raw_cos_min_dinotxt_env": 1.0,
+   "gate_cos_ge_0.999": true,
+   "raw_patch_tokens_maxabs_between_envs": 0.0,
+   "aligned_patch_tokens_maxabs_between_envs": 0.0,
+   "all_tokens_bitwise_equal_between_envs": true,
+   "decode_identical_across_envs": true,
+   "decomposition_check_maxabs_new_env": {
+    "global": 0.0,
+    "aligned": 0.0,
+    "raw": 0.0
+   },
+   "vitl_s_per_frame_new_env_median": 1.2085,
+   "model_new_env": {
+    "head": "dinov3_vitl16_dinotxt_vision_head_and_text_encoder-a442d8f5.pth",
+    "backbone": "dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth",
+    "module_sha1": "5d6f068d0be54643b0dd9368d91a5a024387b215",
+    "load_s": 4.1,
+    "bridge_file_sha1": "5d6f068d0be54643b0dd9368d91a5a024387b215",
+    "stream_bridge_sha1": "5d6f068d0be54643b0dd9368d91a5a024387b215",
+    "cuda_noop_during_model_call": true,
+    "torch_hub_dir": "/home/jubooz/.cache/torch/hub",
+    "n_params_M": 866.6,
+    "bridge_equals_stream": true
+   },
+   "weight_copies": {
+    "backbone": {
+     "path": "/home/jubooz/.cache/torch/hub/checkpoints/8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035",
+     "exists": true,
+     "sha256_matches_name": true
+    },
+    "head_and_text": {
+     "path": "/home/jubooz/.cache/torch/hub/checkpoints/a442d8f52a3a7ad715bf6b7d8117fb3a84d54249389b0a13f6956cd0d2eca4f0",
+     "exists": true,
+     "sha256_matches_name": true
+    }
+   }
+  }
+ },
+ "attention": {
+  "frames": [
+   {
+    "id": "ql00",
+    "between_envs_cls_maxabs": {
+     "L12": 0.0,
+     "L18": 0.0,
+     "L24": 0.0
+    },
+    "between_envs_graph_groups_equal_share": 1.0,
+    "between_envs_graph_u_maxabs": 0.0,
+    "cls_to_registers_L24_new_env": 0.4219,
+    "vs_stored_quicklook": {
+     "cls_maxabs_new_env": {
+      "L12": 6.128102540969849e-06,
+      "L18": 7.189810276031494e-06,
+      "L24": 2.606213092803955e-05
+     },
+     "cls_stored_dtype": "float16 (so up to ~5e-4 relative rounding is storage)",
+     "cls_equal_after_fp16_rounding_new_env": {
+      "L12": true,
+      "L18": true,
+      "L24": true
+     },
+     "graph_groups_equal_share_new_env": 1.0,
+     "graph_groups_equal_share_dinotxt_env": 1.0,
+     "graph_u_maxabs_new_env": 0.0,
+     "graph_u_maxabs_dinotxt_env": 0.0
+    }
+   },
+   {
+    "id": "ql12",
+    "between_envs_cls_maxabs": {
+     "L12": 0.0,
+     "L18": 0.0,
+     "L24": 0.0
+    },
+    "between_envs_graph_groups_equal_share": 1.0,
+    "between_envs_graph_u_maxabs": 0.0,
+    "cls_to_registers_L24_new_env": 0.4557,
+    "vs_stored_quicklook": {
+     "cls_maxabs_new_env": {
+      "L12": 1.0319054126739502e-05,
+      "L18": 3.8025900721549988e-06,
+      "L24": 1.952052116394043e-05
+     },
+     "cls_stored_dtype": "float16 (so up to ~5e-4 relative rounding is storage)",
+     "cls_equal_after_fp16_rounding_new_env": {
+      "L12": true,
+      "L18": true,
+      "L24": true
+     },
+     "graph_groups_equal_share_new_env": 1.0,
+     "graph_groups_equal_share_dinotxt_env": 1.0,
+     "graph_u_maxabs_new_env": 0.0,
+     "graph_u_maxabs_dinotxt_env": 0.0
+    }
+   },
+   {
+    "id": "ql19",
+    "between_envs_cls_maxabs": {
+     "L12": 0.0,
+     "L18": 0.0,
+     "L24": 0.0
+    },
+    "between_envs_graph_groups_equal_share": 1.0,
+    "between_envs_graph_u_maxabs": 0.0,
+    "cls_to_registers_L24_new_env": 0.3219,
+    "vs_stored_quicklook": {
+     "cls_maxabs_new_env": {
+      "L12": 6.623566150665283e-06,
+      "L18": 1.2636184692382812e-05,
+      "L24": 9.781122207641602e-05
+     },
+     "cls_stored_dtype": "float16 (so up to ~5e-4 relative rounding is storage)",
+     "cls_equal_after_fp16_rounding_new_env": {
+      "L12": true,
+      "L18": true,
+      "L24": true
+     },
+     "graph_groups_equal_share_new_env": 1.0,
+     "graph_groups_equal_share_dinotxt_env": 1.0,
+     "graph_u_maxabs_new_env": 0.0,
+     "graph_u_maxabs_dinotxt_env": 0.0
+    }
+   },
+   {
+    "id": "ql42",
+    "between_envs_cls_maxabs": {
+     "L12": 0.0,
+     "L18": 0.0,
+     "L24": 0.0
+    },
+    "between_envs_graph_groups_equal_share": 1.0,
+    "between_envs_graph_u_maxabs": 0.0,
+    "cls_to_registers_L24_new_env": 0.4203,
+    "vs_stored_quicklook": {
+     "cls_maxabs_new_env": {
+      "L12": 6.878748536109924e-06,
+      "L18": 3.7569552659988403e-06,
+      "L24": 6.033480167388916e-05
+     },
+     "cls_stored_dtype": "float16 (so up to ~5e-4 relative rounding is storage)",
+     "cls_equal_after_fp16_rounding_new_env": {
+      "L12": true,
+      "L18": true,
+      "L24": true
+     },
+     "graph_groups_equal_share_new_env": 1.0,
+     "graph_groups_equal_share_dinotxt_env": 1.0,
+     "graph_u_maxabs_new_env": 0.0,
+     "graph_u_maxabs_dinotxt_env": 0.0
+    }
+   },
+   {
+    "id": "fs0003",
+    "between_envs_cls_maxabs": {
+     "L12": 0.0,
+     "L18": 0.0,
+     "L24": 0.0
+    },
+    "between_envs_graph_groups_equal_share": 1.0,
+    "between_envs_graph_u_maxabs": 0.0,
+    "cls_to_registers_L24_new_env": 0.384
+   },
+   {
+    "id": "fs0016",
+    "between_envs_cls_maxabs": {
+     "L12": 0.0,
+     "L18": 0.0,
+     "L24": 0.0
+    },
+    "between_envs_graph_groups_equal_share": 1.0,
+    "between_envs_graph_u_maxabs": 0.0,
+    "cls_to_registers_L24_new_env": 0.4549
+   },
+   {
+    "id": "fs0037",
+    "between_envs_cls_maxabs": {
+     "L12": 0.0,
+     "L18": 0.0,
+     "L24": 0.0
+    },
+    "between_envs_graph_groups_equal_share": 1.0,
+    "between_envs_graph_u_maxabs": 0.0,
+    "cls_to_registers_L24_new_env": 0.4918
+   },
+   {
+    "id": "fs0048",
+    "between_envs_cls_maxabs": {
+     "L12": 0.0,
+     "L18": 0.0,
+     "L24": 0.0
+    },
+    "between_envs_graph_groups_equal_share": 1.0,
+    "between_envs_graph_u_maxabs": 0.0,
+    "cls_to_registers_L24_new_env": 0.5979
+   }
+  ]
+ },
+ "moge": {
+  "runs": [
+   {
+    "photo": 19,
+    "run": "est",
+    "precision_cpu": "fp32",
+    "stored": "GPU (RTX 5090) fp16 autocast, same config sha1",
+    "primary": false,
+    "t_cpu_s": 1.964,
+    "fov_out_cpu": 86.4381,
+    "mask_agreement": 0.99999,
+    "depth_abs_log_ratio_median": 0.00107,
+    "depth_abs_log_ratio_p95": 0.00149,
+    "depth_abs_log_ratio_max": 0.004,
+    "depth_rel_diff_median_pct": 0.107,
+    "patch33_zone_call_k1.25_agreement": 1.0,
+    "patch33_zone_call_k1.25_n_changed": 0,
+    "fov_out_gpu": 86.414,
+    "new_env_vs_depth_metric_env_cpu": {
+     "depth_bitwise_equal": true,
+     "depth_maxabs_finite": 0.0,
+     "mask_equal": true,
+     "normal_maxabs": 0.0
+    }
+   },
+   {
+    "photo": 19,
+    "run": "given",
+    "precision_cpu": "fp32",
+    "stored": "GPU (RTX 5090) fp16 autocast, same config sha1",
+    "primary": true,
+    "t_cpu_s": 1.93,
+    "fov_out_cpu": 90.0,
+    "mask_agreement": 0.99999,
+    "depth_abs_log_ratio_median": 0.00082,
+    "depth_abs_log_ratio_p95": 0.00135,
+    "depth_abs_log_ratio_max": 0.004,
+    "depth_rel_diff_median_pct": 0.082,
+    "patch33_zone_call_k1.25_agreement": 1.0,
+    "patch33_zone_call_k1.25_n_changed": 0,
+    "normal_angle_deg_median": 0.009,
+    "normal_angle_deg_p95": 0.031,
+    "fov_out_gpu": 90.0,
+    "new_env_vs_depth_metric_env_cpu": {
+     "depth_bitwise_equal": true,
+     "depth_maxabs_finite": 0.0,
+     "mask_equal": true,
+     "normal_maxabs": 0.0
+    }
+   },
+   {
+    "photo": 19,
+    "run": "est",
+    "precision": "fp16",
+    "error": "RuntimeError: Input type (c10::Half) and bias type (float) should be the same"
+   },
+   {
+    "photo": 19,
+    "run": "given",
+    "precision": "fp16",
+    "error": "RuntimeError: Input type (c10::Half) and bias type (float) should be the same"
+   },
+   {
+    "photo": 12,
+    "run": "est",
+    "precision_cpu": "fp32",
+    "stored": "GPU (RTX 5090) fp16 autocast, same config sha1",
+    "primary": true,
+    "t_cpu_s": 1.928,
+    "fov_out_cpu": 69.2617,
+    "mask_agreement": 0.99999,
+    "depth_abs_log_ratio_median": 0.00074,
+    "depth_abs_log_ratio_p95": 0.00113,
+    "depth_abs_log_ratio_max": 0.005,
+    "depth_rel_diff_median_pct": 0.074,
+    "patch33_zone_call_k1.25_agreement": 1.0,
+    "patch33_zone_call_k1.25_n_changed": 0,
+    "normal_angle_deg_median": 0.014,
+    "normal_angle_deg_p95": 0.072,
+    "fov_out_gpu": 69.237,
+    "new_env_vs_depth_metric_env_cpu": {
+     "depth_bitwise_equal": true,
+     "depth_maxabs_finite": 0.0,
+     "mask_equal": true,
+     "normal_maxabs": 0.0
+    }
+   },
+   {
+    "photo": 12,
+    "run": "est",
+    "precision": "fp16",
+    "error": "RuntimeError: Input type (c10::Half) and bias type (float) should be the same"
+   }
+  ],
+  "model_new_env": {
+   "ckpt_sha256": "9b41b7b9f65ad80aab7ad686f5e9cc0d1fd33f1964022618dfbcd52fc1fb7925",
+   "ckpt_sha256_s": 0.5,
+   "moge_commit": "74fbce054ebed49800de42d0ad0e83495065719a",
+   "moge_dirty": "",
+   "flexgemm_commit": "b2fadb29d41846c7981ade6801ffc689fae119cf",
+   "flexgemm_dirty": "",
+   "versions": {
+    "torch": "2.11.0+cu128",
+    "triton": "3.6.0",
+    "flex_gemm": "1.0.0",
+    "moge": "3.0.0",
+    "utils3d_moge": "1.7"
+   },
+   "flex_gemm_autotune_mode": "adaptive (default)",
+   "import_s": 0.12,
+   "import_shim": "flex_gemm import-time GPU-name lookup shimmed (patched during import only, restored after)",
+   "load_s": 2.03,
+   "load_warnings": [],
+   "weights_missing": [],
+   "weights_unexpected": [],
+   "n_params_M": 370.3,
+   "model_dtype": "torch.float32",
+   "num_tokens_range": [
+    1200,
+    3600
+   ],
+   "has_refiner": true,
+   "refiner_depth_resolution": 256,
+   "infer_signature": "(image: torch.Tensor, num_tokens: int = None, resolution_level: int = 9, force_projection: bool = True, apply_mask: bool = True, fov_x: Union[numbers.Number, torch.Tensor, NoneType] = None, refine_steps: int = 3, return_per_step: bool = False, use_fp16: bool = False) -> Dict[str, torch.Tensor]",
+   "load_total_s": 2.9,
+   "moge_cfg_sha1": "1afc5df5b99dfa309f585aa3a479500e28eec80f",
+   "moge_cfg_sha1_equals_stored": true
+  }
+ },
+ "text": {
+  "terms": [
+   "sky",
+   "mountain"
+  ],
+  "n_texts": 160,
+  "tokens_identical": true,
+  "text_embeddings_bitwise_equal": true,
+  "text_embeddings_maxabs": 0.0,
+  "t_s_new_env": 14.94,
+  "t_s_dinotxt_env": 16.89
+ },
+ "single_process": {
+  "both_models_loaded_in_one_process": true,
+  "rss_after_vitl_load_GB": 6.14,
+  "rss_after_moge_load_GB": 6.8,
+  "peak_rss_GB": 7.06,
+  "moge_fed_from_the_tower's_decoded_array": true
+ }
+}

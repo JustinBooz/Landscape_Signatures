@@ -1,0 +1,101 @@
+{
+ "battery_generator_no_common": {
+  "planted": {
+   "cur": 1.0,
+   "minp": 1.0,
+   "woolf": 1.0
+  },
+  "null": {
+   "cur": 0.0,
+   "minp": 0.06666666666666667,
+   "woolf": 0.1
+  },
+  "weak": {
+   "cur": 0.9,
+   "minp": 0.9666666666666667,
+   "woolf": 0.9666666666666667
+  },
+  "bar95_current_median": 4.496872615814209,
+  "bar95_woolf_median": 5.143416047096252,
+  "share_null_max_set_by_common_terms_current": 0.0,
+  "terms_per_crop": 39.00455616839543
+ },
+ "gemma4_control_profile_27_common": {
+  "planted": {
+   "cur": 1.0,
+   "minp": 1.0,
+   "woolf": 1.0
+  },
+  "null": {
+   "cur": 0.0,
+   "minp": 0.0,
+   "woolf": 0.1
+  },
+  "weak": {
+   "cur": 0.8,
+   "minp": 0.9333333333333333,
+   "woolf": 0.9333333333333333
+  },
+  "bar95_current_median": 5.2442069172859185,
+  "bar95_woolf_median": 5.147952044010163,
+  "share_null_max_set_by_common_terms_current": 0.9243333333333333,
+  "terms_per_crop": 43.37455616839543
+ },
+ "hypothetical_one_term_at_0.8": {
+  "planted": {
+   "cur": 0.0,
+   "minp": 1.0,
+   "woolf": 1.0
+  },
+  "null": {
+   "cur": 0.0,
+   "minp": 0.0,
+   "woolf": 0.06666666666666667
+  },
+  "weak": {
+   "cur": 0.0,
+   "minp": 0.9666666666666667,
+   "woolf": 0.9333333333333333
+  },
+  "bar95_current_median": 15.511575746536256,
+  "bar95_woolf_median": 5.146121370792389,
+  "share_null_max_set_by_common_terms_current": 1.0,
+  "terms_per_crop": 39.804556168395436
+ },
+ "planted_common": [
+  {
+   "q_ctrl": 0.1,
+   "q_on": 0.4,
+   "z_current": 4.33,
+   "validated_current": false,
+   "validated_minp": true,
+   "validated_woolf": true
+  },
+  {
+   "q_ctrl": 0.2,
+   "q_on": 0.5,
+   "z_current": 0.98,
+   "validated_current": false,
+   "validated_minp": true,
+   "validated_woolf": true
+  },
+  {
+   "q_ctrl": 0.26,
+   "q_on": 0.6,
+   "z_current": -0.18,
+   "validated_current": false,
+   "validated_minp": true,
+   "validated_woolf": false
+  },
+  {
+   "q_ctrl": 0.26,
+   "q_on": 0.9,
+   "z_current": 7.1,
+   "validated_current": true,
+   "validated_minp": true,
+   "validated_woolf": true
+  }
+ ],
+ "secs": 18.8,
+ "maxrss_mb": 275.90625
+}

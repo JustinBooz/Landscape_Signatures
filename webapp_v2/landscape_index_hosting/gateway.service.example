@@ -1,0 +1,17 @@
+[Unit]
+Description=Landscape Index public API gateway
+After=network-online.target gp-landscape-index-public.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/jubooz/landscape_signatures
+EnvironmentFile=%h/.config/landscape-index/gateway.env
+ExecStart=/home/jubooz/anaconda3/envs/baukultur_vpr/bin/python -u /home/jubooz/landscape_signatures/webapp_v2/landscape_index_hosting/gateway.py --port 8772 --upstream-port 8773
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target

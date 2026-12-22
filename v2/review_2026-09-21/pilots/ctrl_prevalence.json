@@ -1,0 +1,286 @@
+{
+ "n_pure_controls": 4881,
+ "gemma4": {
+  "n_control_captioned": 4855,
+  "garbage_regex": 1083,
+  "markdown_bold": 1350,
+  "langs": {
+   "en": 4813,
+   "de": 12,
+   "fr": 16,
+   "it": 14
+  },
+  "terms_per_crop_mean": 30.701956745623068,
+  "sum_prevalence": 30.701956745623065,
+  "n_terms": 22116,
+  "n_terms_prev_ge": {
+   "0.05": 86,
+   "0.1": 27,
+   "0.2": 6,
+   "0.3": 0,
+   "0.5": 0
+  },
+  "top60": [
+   [
+    "sky",
+    0.261
+   ],
+   [
+    "tree",
+    0.258
+   ],
+   [
+    "white",
+    0.258
+   ],
+   [
+    "specific",
+    0.215
+   ],
+   [
+    "green",
+    0.204
+   ],
+   [
+    "blue",
+    0.203
+   ],
+   [
+    "low",
+    0.19
+   ],
+   [
+    "area",
+    0.188
+   ],
+   [
+    "road",
+    0.184
+   ],
+   [
+    "light",
+    0.182
+   ],
+   [
+    "dark",
+    0.179
+   ],
+   [
+    "clear",
+    0.174
+   ],
+   [
+    "small",
+    0.167
+   ],
+   [
+    "line",
+    0.157
+   ],
+   [
+    "surface",
+    0.145
+   ],
+   [
+    "blurry",
+    0.141
+   ],
+   [
+    "color",
+    0.137
+   ],
+   [
+    "cloud",
+    0.134
+   ],
+   [
+    "large",
+    0.131
+   ],
+   [
+    "dense",
+    0.121
+   ],
+   [
+    "high",
+    0.109
+   ],
+   [
+    "vehicle",
+    0.108
+   ],
+   [
+    "building",
+    0.107
+   ],
+   [
+    "bright",
+    0.105
+   ],
+   [
+    "base",
+    0.104
+   ],
+   [
+    "resolution",
+    0.104
+   ],
+   [
+    "such",
+    0.104
+   ],
+   [
+    "provide",
+    0.099
+   ],
+   [
+    "point",
+    0.094
+   ],
+   [
+    "location",
+    0.092
+   ],
+   [
+    "texture",
+    0.091
+   ],
+   [
+    "safety",
+    0.091
+   ],
+   [
+    "leaf",
+    0.089
+   ],
+   [
+    "sign",
+    0.085
+   ],
+   [
+    "object",
+    0.085
+   ],
+   [
+    "local",
+    0.085
+   ],
+   [
+    "foliage",
+    0.084
+   ],
+   [
+    "cover",
+    0.084
+   ],
+   [
+    "structure",
+    0.083
+   ],
+   [
+    "grass",
+    0.08
+   ],
+   [
+    "lighting",
+    0.08
+   ],
+   [
+    "shape",
+    0.078
+   ],
+   [
+    "label",
+    0.078
+   ],
+   [
+    "json",
+    0.076
+   ],
+   [
+    "common",
+    0.076
+   ],
+   [
+    "car",
+    0.075
+   ],
+   [
+    "low-resolution",
+    0.073
+   ],
+   [
+    "forest",
+    0.072
+   ],
+   [
+    "wall",
+    0.072
+   ],
+   [
+    "overcast",
+    0.07
+   ],
+   [
+    "type",
+    0.07
+   ],
+   [
+    "lane",
+    0.069
+   ],
+   [
+    "atmosphere",
+    0.068
+   ],
+   [
+    "ground",
+    0.067
+   ],
+   [
+    "make",
+    0.067
+   ],
+   [
+    "context",
+    0.065
+   ],
+   [
+    "look",
+    0.065
+   ],
+   [
+    "detail",
+    0.064
+   ],
+   [
+    "create",
+    0.063
+   ],
+   [
+    "field",
+    0.063
+   ]
+  ],
+  "secs": 29
+ },
+ "molmo2": {
+  "n_control_captioned": 0,
+  "garbage_regex": 0,
+  "markdown_bold": 0,
+  "langs": {},
+  "terms_per_crop_mean": null,
+  "sum_prevalence": 0.0,
+  "n_terms": 0,
+  "n_terms_prev_ge": {
+   "0.05": 0,
+   "0.1": 0,
+   "0.2": 0,
+   "0.3": 0,
+   "0.5": 0
+  },
+  "top60": [],
+  "secs": 0
+ },
+ "maxrss_mb": 3852.6953125
+}

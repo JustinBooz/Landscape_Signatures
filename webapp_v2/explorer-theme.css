@@ -1,0 +1,152 @@
+/* Shared presentation for the public v2 explorers.  Scientific colours in
+   maps, plots, photograph overlays and data-driven SVG elements are unchanged. */
+@font-face {
+  font-family: "Areal";
+  src: url("/assets/fonts/Areal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  --panel: #000;
+  --ink: #f4f4f4;
+  --muted: #aaa;
+  --line: #303030;
+  --link: #f4f4f4;
+  --accent: #eee;
+  font-family: "Areal", Arial, sans-serif !important;
+  background: #000 !important;
+  color: #f4f4f4 !important;
+}
+
+html, body {
+  background: #000 !important;
+  color: #f4f4f4 !important;
+  font-family: "Areal", Arial, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+body :where(h1, h2, h3, h4, h5, h6, p, li, a, label, button, select,
+  input, textarea, output, summary, figcaption, table, small, strong, em,
+  code, pre, .eyebrow, .badge, .metric, .fine, .small, .meta),
+svg text {
+  font-family: "Areal", Arial, sans-serif !important;
+}
+
+h1, h2, h3, h4 {
+  color: #f4f4f4 !important;
+  font-weight: 500 !important;
+  letter-spacing: -.025em;
+}
+h1 { line-height: 1.08; }
+h2, h3 { line-height: 1.2; }
+p, li { color: #d0d0d0; }
+a { color: #eee !important; text-underline-offset: .2em; }
+a:hover { color: #fff !important; }
+a:focus-visible, button:focus-visible, select:focus-visible,
+input:focus-visible, summary:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+/* All interaction chrome uses the same quiet black-and-white vocabulary. */
+header, footer, main, aside, .mast, .hero, .panel, .controls, .filters,
+.note, .metric, .card, .language, .pilot, .subtle, .scorepanel,
+.theme-city figure, .theme-methods .panel, .theme-methods .mapgrid figure,
+.theme-methods .heatcard, .theme-methods .parallel div, .theme-methods .box,
+.theme-report .feature-explorers a, .theme-report .gallery a,
+.theme-report details, .theme-report .pairfoot, .theme-pairs .nav a,
+.theme-pairs .map, .research-topnav, .leaflet-control-layers {
+  background: #000 !important;
+  color: #f4f4f4 !important;
+  border-color: #303030 !important;
+  box-shadow: none !important;
+}
+.research-topnav { border-bottom: 1px solid #303030; }
+.research-links a[aria-current="page"], .mast .active,
+.subnav a.active, .theme-methods .mast .active {
+  background: #171717 !important;
+  color: #fff !important;
+  border-color: #777 !important;
+}
+.theme-report .feature-explorers a:hover,
+.theme-report .gallery a:hover, .theme-methods .subnav a:hover {
+  background: #111 !important;
+  border-color: #777 !important;
+}
+.theme-report .feature-explorers :is(strong, span, em) {
+  color: #eee !important;
+  font-family: "Areal", Arial, sans-serif !important;
+}
+
+button, select, input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+textarea, .theme-city select, .theme-city .controls select,
+.theme-report .filters :is(select, input, button), .concept,
+.theme-pairs .concept, .theme-methods .subnav a {
+  color: #eee !important;
+  background: #111 !important;
+  border: 1px solid #454545 !important;
+  border-radius: 3px;
+}
+button:hover { background: #202020 !important; border-color: #777 !important; }
+button.active, .choices button.active, button[aria-pressed="true"],
+.theme-report .jump {
+  color: #050505 !important;
+  background: #eee !important;
+  border-color: #eee !important;
+}
+button.active:hover, .theme-report .jump:hover { background: #fff !important; }
+input[type="range"], input[type="checkbox"], input[type="radio"],
+#k-slider, #overlay-opacity { accent-color: #e5e5e5 !important; }
+button:disabled, select:disabled { opacity: .5; cursor: not-allowed; }
+label, .control label, figcaption, summary { color: #eee !important; }
+
+.fine, .small, .meta, .sub, .source, .footer, .receipts,
+.eyebrow, .badge, .theme-report .lead, .theme-report .hero .sub,
+.theme-methods .lead, .theme-pairs .footer,
+#heightExplain, #bounds, #status, #explanation {
+  color: #b8b8b8 !important;
+}
+.divider, table, td, th, .stat, section, .theme-report section,
+.theme-city td, .theme-city th { border-color: #303030 !important; }
+th, .theme-report th { background: #141414 !important; color: #eee !important; }
+td { color: #d5d5d5; }
+summary { cursor: pointer; }
+details > summary { padding-block: .25em; }
+
+/* Do not give overlay canvases opaque CSS backgrounds: the aerial imagery
+   must remain visible beneath the independently adjustable region layer. */
+#field, #map, .app > main, .aerial-stack, .frame-wrap {
+  background: #000 !important;
+}
+#overlay-regions, #regions { background: transparent !important; }
+#readout, #profile, #loading, #fidelity {
+  background: rgba(0, 0, 0, .94) !important;
+  color: #d5d5d5 !important;
+  border-color: #353535 !important;
+  box-shadow: none !important;
+}
+#readout b, #profile b, #fidelity b { color: #fff !important; }
+.leaflet-bar a {
+  color: #f4f4f4 !important;
+  background: #111 !important;
+  border-color: #454545 !important;
+}
+.leaflet-control-attribution {
+  background: rgba(0, 0, 0, .85) !important;
+  color: #aaa !important;
+}
+
+/* A sentence beneath each city diagnostic remains easy to distinguish from
+   its numeric legend without drawing attention away from the map. */
+.diagnostic-explanation, .map-explanation, .figure-explanation {
+  color: #c8c8c8 !important;
+  font-size: 13px;
+  line-height: 1.5;
+  max-width: 62ch;
+  margin: .5em 0 .9em;
+}
+::selection { background: #ededed; color: #000; }

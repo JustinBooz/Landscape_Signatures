@@ -1,0 +1,9 @@
+# Acquisition overlap inventory — 2026-09-24
+
+Consume every unique primary metadata candidate from the hashed full acquisition crossing database. Canonicalize by actual sequence IDs, retaining a reversible sequence-code table and the number of distinct creators per sequence. This table does not equate different creators with verified independent acquisitions.
+
+Aggregate counts and coordinate bounds across all candidate pairs with a disk-backed database and batches of 100,000. Retain the pair at each of four extrema of the geographic midpoint (minimum/maximum easting/northing); ties use the earliest sorted endpoint pair. Check exact input-pair count conservation. For each sequence pair, examine at most six pairs of those extrema and retain the witness with largest minimum separation across its two sequences, requiring at least 250 m in both sequences and four distinct photographs. This is a bounded witness search, not enumeration of every rectangle; failure to produce a witness does not prove no rectangle exists. Geography, not atom responses, selects witnesses.
+
+Every candidate explicitly has independence_verified=false and views_comparable_verified=false. These must not enter the registered inferential calculator as verified observations. Subsequent canonical-photograph overlap review and acquisition checks remain necessary. Sequences with inconsistent creator IDs are flagged, not silently treated as independent. No landscape tier or representation changes here.
+
+Verify global pair deduplication upstream, input database hash, pair-count conservation and output hashes. Interrupted aggregation restarts deterministically from immutable inputs; only an atomic completion receipt authorizes consumption. A synthetic end-to-end test must cross aggregation batches and verify sequence orientation, count conservation and the 250 m witness criterion before corpus execution.

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The visual landscape field · scale-adaptive view</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,Arial,Helvetica,sans-serif;background:#0b0f15;color:#eef3f9}
+    *{box-sizing:border-box}body{margin:0}a{color:#a5d8ff}button,select,input{font:inherit}
+    header{padding:18px 23px;border-bottom:1px solid #27313f;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    header b{letter-spacing:-.02em}header nav{display:flex;gap:17px;font-size:13px}
+    .app{display:grid;grid-template-columns:318px minmax(0,1fr);height:calc(100vh - 61px);min-height:530px}
+    aside{border-right:1px solid #27313f;padding:22px;overflow:auto;background:#101722}
+    h1{font-size:25px;line-height:1.12;letter-spacing:-.035em;margin:0 0 11px}h2{font-size:15px;margin:23px 0 8px}
+    p{font-size:13px;line-height:1.5;color:#b5c1d0;margin:8px 0 14px}
+    .control{margin:20px 0}.control label{font-size:12px;font-weight:700;display:block;margin-bottom:8px;color:#dce6f3}
+    select{width:100%;border:1px solid #344457;border-radius:4px;background:#182434;color:#eef3f9;padding:9px}
+    input[type=range]{width:100%;accent-color:#8fcfff}button{padding:8px 11px;border:1px solid #38536c;color:#e7f5ff;background:#1a3042;border-radius:4px;cursor:pointer}
+    button:hover{background:#29465d}.choices{display:flex;gap:6px;flex-wrap:wrap}.choices button{font-size:12px}
+    .choices button.active{background:#a6dbff;color:#08111b;border-color:#a6dbff}
+    .metric{padding:11px 12px;margin:13px 0;border-left:2px solid #80caff;background:#172230;font-size:13px;line-height:1.45}
+    .metric strong{color:white}.fine{font-size:11px;color:#92a4b8}.divider{border-top:1px solid #283646;margin:17px 0}
+    main{position:relative;overflow:hidden;background:radial-gradient(ellipse at 52% 45%,#192537,#0b1119 70%)}
+    canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+    .panel{position:absolute;background:rgba(10,16,24,.93);border:1px solid #2c3d4e;border-radius:5px;padding:11px 13px;backdrop-filter:blur(4px);max-width:340px}
+    #readout{bottom:16px;left:16px;font-size:12px;line-height:1.45}#readout b{font-size:15px}
+    #profile{right:16px;top:16px;display:none;max-height:calc(100% - 32px);overflow:auto}
+    #profile h2{margin:0 0 8px}.directions{display:grid;grid-template-columns:1fr auto;gap:8px 14px;font-size:12px}
+    #loading{left:50%;top:50%;transform:translate(-50%,-50%);font-size:14px}
+    @media(max-width:780px){.app{display:block;height:auto}aside{border-right:0;border-bottom:1px solid #27313f}main{height:68vh;min-height:440px}header nav{gap:8px}header{padding:12px}}
+  </style>
+</head>
+<body>
+<header><b>Swiss Landscape Signatures · research view</b><nav><a href="map.html" id="otherView">2D atlas</a><a href="../index.html">Findings</a><a href="../methods.html">Methods</a><a href="../../spatial_regions_city_core_v2_20260928/atlas_public_50m/index.html">City maps</a></nav></header>
+<div class="app">
+<aside>
+  <h1>The visual landscape field</h1>
+  <p>Each column is an observed, adaptive place cell. Its colour summarizes the visible places in the selected square. Zooming refits the colours, so smaller differences can emerge within a city.</p>
+  <div class="control"><label for="city">Centre</label><select id="city"><option value="national">Switzerland</option></select></div>
+  <div class="control"><label for="width">Square side: <output id="widthText">360 km</output></label><input id="width" type="range" min="0" max="1000" value="950"><div class="choices" id="presets"><button data-width="360">National</button><button data-width="15">15 km</button><button data-width="10">10 km</button><button data-width="5">5 km</button></div></div>
+  <div class="control"><label>Colour frame</label><div class="choices" id="colourChoices"><button data-colour="local" class="active">Refit to view</button><button data-colour="national">Keep national colours</button></div><p class="fine">The same colour need not mean the same thing at different zoom levels when the frame is refitted. Keep national colours to compare views on one fixed scale.</p></div>
+  <div class="control"><label>Column height</label><div class="choices" id="heightChoices"><button data-height="distinct" class="active">Distinctiveness</button><button data-height="residual">Unshown variation</button><button data-height="local">Geographic predictability · pilot</button><button data-height="rarity">Distant visual rarity · pilot</button></div><p id="heightExplain" class="fine">Distance of the place's full measured profile from the mean profile of the displayed view. Taller means less typical here, not more complex terrain.</p><div id="localControl" style="display:none"><label for="localK">Number of closest visual analogues</label><select id="localK"><option value="0">32</option><option value="1">64</option><option value="2">128</option><option value="3" selected>256</option><option value="4">512</option><option value="5">1,024</option></select><p class="fine">This score asks if visually similar places lie near the actual place, compared with observed geography. It does not measure whether a suburb-like scene repeats nationally.</p></div><div id="rarityControl" style="display:none"><label for="rarityRadius">Distance from this place</label><select id="rarityRadius"><option value="0">At least 20 km</option><option value="1" selected>At least 50 km</option><option value="2">At least 100 km</option><option value="3">At least 150 km</option></select><label for="rarityRank">Distant visual analogue</label><select id="rarityRank"><option value="0">Closest</option><option value="1">5th closest</option><option value="2" selected>20th closest</option></select><p class="fine">Taller means the closest distant places are less visually similar: a relative rarity measure. Low columns indicate recurrence across distant places, a possible sign of visual homogenization. Compare the distance and analogue-rank settings; inspect the photographs before assigning a landscape meaning.</p></div></div>
+  <div class="control"><label>Photograph positions</label><div class="choices" id="pointChoices"><button data-points="on" class="active">All locations</button><button data-points="off">Columns only</button></div><p class="fine">The full location layer includes every eligible image: 7.25 million distinct positions at 0.1 m display precision represent 15.90 million photographs. Each location inherits its measured place-cell colour; overlapping locations combine within a screen pixel. A lighter preview is shown while the full layer loads or while dragging.</p></div>
+  <div class="metric" id="fidelity"><strong>Loading profiles…</strong></div>
+  <div class="divider"></div>
+  <p class="fine">Drag to rotate · scroll to change scale · Shift-drag to pan · click a column for its measured directions. This refitted colour frame is a visualization of measured profiles, not a new set of named research axes. The vertical scale is stretched for legibility; the raw profile distance appears on click. Sparse image coverage and excluded image parts remain distinct from measured colour similarity.</p>
+  <p class="fine"><a href="validation.json">Measurement and fidelity record</a> · <a href="viewpoints_all.json">All-location coverage record</a> · <a href="visual_recurrence-pilot.json">Distant-recurrence measurements</a> · <a href="localizability-pilot.json">Geographic-predictability checks</a> · <a href="localizability-overview.png">Geographic-predictability map</a>. The 128-number delivery sketch preserves 97.5% of variation across these place profiles. On-page colour fidelity uses that sketch; the record compares it directly with all 1,024 original sparse-atom directions. Geographic labels and photographs do not determine the colours.</p>
+</aside>
+<main>
+  <canvas id="field" aria-label="Interactive geographic field of colour-coded, height-coded place cells"></canvas>
+  <div id="readout" class="panel">Loading measured place profiles…</div>
+  <div id="profile" class="panel"></div>
+  <div id="loading" class="panel">Loading measured place profiles…</div>
+</main>
+</div>
+<script src="app.js?v=20260929h"></script>
+</body></html>

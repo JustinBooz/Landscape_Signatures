@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Human-study sets · Landscape Signatures</title>
+  <link rel="stylesheet" href="sets.css">
+</head>
+<body>
+  <a class="skip" href="#sets">Skip to the complete sets</a>
+  <header class="masthead">
+    <p class="eyebrow">Landscape Signatures / Human studies</p>
+    <h1>Compare the complete sets.</h1>
+    <p class="lead">Six single scenes and two before-and-after pairs. Ten images, eight places, considered together.</p>
+    <p class="intro">The aim is to give the human study useful comparisons between photographed structure and environmental context. Attention, perception, EEG, affect and familiarity are responses to investigate with participants.</p>
+    <p id="release-status" class="notice" role="status">Loading the selection record…</p>
+    <p class="notice"><a href="/tool/geographic/"><b>New: geographically broader versions of your preferred set</b></a> · Four alternatives with Erstfeld, Martigny and Sant’Antonino retained. Complete panoramas, maps and explicit score-versus-distance comparisons.</p>
+    <p class="notice"><a href="/tool/option-c/"><b>New: more like Option C</b></a> · Six complete urban/settlement-edge variants and four longer-history panorama candidates, with exact positions and construction evidence.</p>
+  <p class="notice"><a href="/tool/temporal/"><b>30 more temporal pairs</b></a> · Additional urban and periurban changes in Valais and Ticino, with exact panoramas, dates and construction evidence.</p></header>
+  <nav class="sticky" aria-label="Page sections">
+    <div id="set-links"></div>
+    <a href="#method">How selection works</a>
+    <a href="#confidence">Checks and limits</a>
+    <button id="export" type="button">Export my notes</button>
+  </nav>
+  <main>
+    <section id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">What differs between the options?</h2>
+      <p>Each option is a complete design. The two approved temporal pairs stay the same. All six single-scene positions were open to replacement during the search.</p>
+      <div id="comparison" class="table-wrap"></div>
+    </section>
+    <div id="sets"></div>
+    <section id="method" aria-labelledby="method-title">
+      <p class="eyebrow">The selection, step by step</p>
+      <h2 id="method-title">How did these places become a set?</h2>
+      <p class="section-lead">First define usable material. Then measure differences between images. Finally compare whole sets and check their exact photographs.</p>
+      <div class="steps">
+        <article class="step"><span class="step-number">01</span><div>
+          <h3>Start with the scored database.</h3>
+          <p>A capture is a recorded camera position and date. It can contain several camera views. The search accounts for every capture with frozen national model scores; it does not begin with a list of nominated places.</p>
+          <div id="population"></div>
+          <p class="small">Accounting for every record does not mean every record passes eligibility. The exclusions below are part of the selection and change what the options can represent.</p>
+        </div></article>
+        <article class="step"><span class="step-number">02</span><div>
+          <h3>Apply the declared eligibility rules.</h3>
+          <p>These are study requirements and practical screening choices. Their numerical thresholds are not universal scientific boundaries. The leading-512 outlier screen is only an eligibility rule; the later visual comparison uses all 2,112 model coordinates.</p>
+          <div id="eligibility" class="table-wrap"></div>
+          <p><b>Image masking and image eligibility are different.</b> The frozen mask removes unwanted cells before the model profile is calculated. The whole-image rule then asks whether enough usable material remains to consider that capture for the study.</p>
+          <p>The source and season rules also remove usable photographs. Separate searches check what changes when those restrictions are relaxed. A road-distance screen cannot guarantee a safe place to stand; photographs and access evidence still need checking.</p>
+        </div></article>
+        <article class="step"><span class="step-number">03</span><div>
+          <h3>Measure four kinds of difference.</h3>
+          <p>For each pair of images, the program makes four numbers. A larger number means the pair differs more under that particular measurement.</p>
+          <div class="measurement-grid">
+            <article><h4>Content</h4><p>Difference in the model's pooled description of the retained visual material. It is derived from the scene's image patches without their explicit position labels.</p><p class="small">This is a learned visual description, not a count of named objects. It can still carry clues about arrangement.</p></article>
+            <article><h4>Configuration</h4><p>Difference in the model component that uses the original positions of image patches. It describes spatial organization using 64 coordinates.</p><p class="small">It is not a pure measure of arrangement independent of content, camera or appearance.</p></article>
+            <article><h4>Environment</h4><p>Difference in ten mapped measurements around the camera position: building cover, pre-1946 building share, building size, land-use diversity, vegetation greenness, forest cover, water cover, road/path density, elevation and population density.</p><p class="small">Each is converted to its position in the national distribution. The ten percentile differences contribute equally through their root-mean-square. Their definitions are listed below.</p></article>
+            <article><h4>Geographic prediction</h4><p>Difference between the visual profiles that the frozen geographic model predicts at the two coordinates.</p><p class="small">This is learned geographic context. It is neither the distance between places nor a direct observation of their photographs.</p></article>
+          </div>
+          <details id="environment-measurements"><summary>The 10 environmental measurements: definitions, units and sources</summary>
+            <p>Each measurement describes a <b>circle with a 1,024 m radius</b> around the camera: about 3.29 km², or 2.048 km across. These are mapped surroundings, not quantities counted in the photograph or a calculation of what the camera can see.</p>
+            <div class="table-wrap"><table>
+              <thead><tr><th scope="col">Measurement and unit</th><th scope="col">What is calculated</th><th scope="col">Source and important detail</th></tr></thead>
+              <tbody>
+                <tr data-env-field="built"><th scope="row">1. Building cover<br>Fraction, 0–1</th><td>The area covered by mapped building footprints, divided by the circle's total area. Overlapping footprints count only once. A value of 0.10 means about 10% building cover.</td><td>swissTLM3D building footprints. This measures ground coverage, not building height, floor area or visible buildings.</td></tr>
+                <tr data-env-field="pre1946_known"><th scope="row">2. Pre-1946 building share<br>Fraction, 0–1</th><td>The footprint area assigned to buildings constructed before 1946, divided by the footprint area with a known construction period. The two included periods are up to 1918 and 1919–1945.</td><td>Mapped footprints joined to the Swiss Federal Register of Buildings and Dwellings (GWR). Only unique register matches with known periods enter the denominator. This is an area share among dated buildings, not a share of all buildings or a rating of heritage value.</td></tr>
+                <tr data-env-field="mean_footprint"><th scope="row">3. Mean building footprint<br>m² per building record</th><td>The sum of the full footprint areas of included building records, divided by their number. Larger values indicate larger buildings on average, not necessarily more buildings.</td><td>swissTLM3D footprint records. Inclusion uses footprint centres allocated to 100 m grid-cell centres. This introduces uncertainty near the circle boundary; full footprints are used rather than clipping each included building.</td></tr>
+                <tr data-env-field="land_entropy"><th scope="row">4. Land-use diversity<br>Shannon entropy, in nats</th><td>How mixed the 72 land-use categories are among the reported statistical sample points in the circle: −Σ p × ln(p), where p is each category's share. Zero means one category; higher values mean more categories and/or a more even mixture.</td><td>Swiss Land Use Statistics (Arealstatistik, AS72), sampled on a 100 m lattice. This measures mapped land-use mixture, not biodiversity or visual complexity.</td></tr>
+                <tr data-env-field="ndvi"><th scope="row">5. Vegetation greenness<br>Mean NDVI, unitless</th><td>The average valid vegetation-index pixel value in the circle. NDVI contrasts near-infrared and red reflectance; larger values usually indicate greener vegetation.</td><td>The frozen LABES 2020 NDVI raster, converted from stored integers by multiplying by 0.0001. This is not the proportion of the photograph occupied by vegetation, and it is not matched to each photograph's date.</td></tr>
+                <tr data-env-field="forest"><th scope="row">6. Forest cover<br>Fraction, 0–1</th><td>The mapped forest area divided by the circle's total area. Overlaps count once. The included source classes are forest, open forest and shrub forest.</td><td>swissTLM3D land-cover polygons: Wald, Wald offen and Gebueschwald. This is mapped cover, not tree visibility or a measure of forest condition.</td></tr>
+                <tr data-env-field="water"><th scope="row">7. Water cover<br>Fraction, 0–1</th><td>The mapped area of standing and flowing water divided by the circle's total area. Overlaps count once.</td><td>swissTLM3D land-cover polygons: Stehende Gewaesser and Fliessgewaesser. Water can be nearby without appearing in the photograph.</td></tr>
+                <tr data-env-field="roads"><th scope="row">8. Road and path density<br>Metres per hectare</th><td>The length of the mapped road/path network in the circle, divided by its area in hectares. It includes path classes in the road layer; railways are not included.</td><td>swissTLM3D road geometry. Overlap is removed within each source class, level and structure group, then group lengths are added. Separate levels can both count. This is network density, not traffic volume, walkability or permission to enter.</td></tr>
+                <tr data-env-field="elevation"><th scope="row">9. Mean terrain elevation<br>Metres</th><td>The average ground elevation across valid terrain-raster pixels in the circle.</td><td>The prepared digital terrain model. This is average terrain height, not camera height, slope, relief or the height of visible mountains.</td></tr>
+                <tr data-env-field="population"><th scope="row">10. Population density<br>Reported inhabitants per hectare</th><td>The published STATPOP population counts in included 100 m cells, added together and divided by the circle's area in hectares. Cells are included by their centres.</td><td>Swiss population statistics, STATPOP field BBTOT. Published disclosure rules and unlocated or unreported records limit precision. This is residential population, not the number of people present or visible when the photograph was taken.</td></tr>
+              </tbody>
+            </table></div>
+            <p><b>How the ten become one environmental distance.</b> Each raw measurement is first converted to a percentile rank from 0 to 1. Its reference is all scored captures with a valid value and a whole 1,024 m circle inside Switzerland, before the source and season filters. Tied values receive their shared middle rank. These are capture-weighted ranks, not percentages of Switzerland's land area.</p>
+            <p>For a pair of sites, subtract their ranks for each measurement. For example, the 20th versus 80th percentile gives a difference of 0.60. Square the ten differences, average them, then take the square root:</p>
+            <p class="formula">Environmental distance = √[(Δbuilding cover² + Δpre-1946 share² + Δbuilding size² + Δland-use diversity² + ΔNDVI² + Δforest² + Δwater² + Δroads² + Δelevation² + Δpopulation²) / 10]</p>
+            <p>All ten receive equal weight in this average: one tenth of the sum of squared rank differences. The resulting distance is then divided by <b>0.13374402080065628</b> before it enters the whole-set score. Equal weighting does not make these fields independent: building cover, roads and population can be related.</p>
+            <p class="small">The selection uses the prepared central estimates. Polygon/line measurements use a 20 m calculation grid with boundary uncertainty; other fields retain their source pixel or sample-point support. Missing measurements are not filled in. Source dates differ, so this is mapped context rather than a reconstruction of the capture year. Each temporal pair uses the same current environmental context for both endpoints; construction change is not encoded as a change in these ten fields.</p>
+          </details>
+          <details><summary>Show the distance calculations and scales</summary>
+            <p>The frozen capture profile has 2,112 coordinates. The 64-coordinate configuration component is recovered with the saved model rotation. Squared content distance is full squared profile distance minus squared configuration distance, with numerical negatives clamped to zero.</p>
+            <div id="scales" class="table-wrap"></div>
+            <p>Each distance is divided by its fixed scale. There is no additional percentage weighting such as “40% content”. These scales still affect the result. They were estimated from 20,000 seeded pair draws among 2,048 captures sampled from the full population with complete environmental measurements. This small sample estimates units; it does not define the search pool.</p>
+          </details>
+        </div></article>
+        <article class="step"><span class="step-number">04</span><div>
+          <h3>Ask whether the four explanations can be distinguished.</h3>
+          <p>Suppose content and environment always change together in a set. A participant's response would give little help in separating their associations. The score rewards sets where the four measurements vary in sufficiently different ways.</p>
+          <p>The program therefore checks the <b>least distinguishable combination</b> of the four measurements. It tries to improve that weakest part. Maximizing only the strongest contrast could leave another measurement almost impossible to distinguish.</p>
+          <p>This “balanced score” describes a proposed statistical design. It is not a percentage, an image-quality rating, or a measured prediction of EEG, affect or human-study power.</p>
+          <details><summary>Show the exact whole-set calculation</summary>
+            <ol>
+              <li>Make a table of four scaled distances for every pair: 45 comparisons for all ten images.</li>
+              <li>Adjust that table for same-place pairs, single-versus-temporal comparisons, source differences, capture-year gaps, missing years and an intercept.</li>
+              <li>Allow comparisons sharing an image or place to be related. Check three covariance assumptions, with ratios 0, 0.3 and 1, keeping marginal variance fixed.</li>
+              <li>Calculate a 4 × 4 matrix describing the remaining variation and overlap between the four columns. Its smallest eigenvalue measures the weakest distinguishable combination.</li>
+              <li>Repeat with six singles and the two after images: eight places and 28 comparisons. Take the smallest result across all six scenarios.</li>
+            </ol>
+            <p class="formula">H = [DᵀWD − DᵀWQ (QᵀWQ)⁺ QᵀWD] / number of comparisons<br>Set score = min over scenarios of max(0, smallest eigenvalue of H)</p>
+            <p class="small">D contains the four scaled distances; Q contains the adjustment columns; W is the inverse of the assumed comparison-correlation matrix. These adjustments reduce specified associations in the design. They do not prove that all confounding has been removed.</p>
+          </details>
+          <div id="worked-example"></div>
+        </div></article>
+        <article class="step"><span class="step-number">05</span><div>
+          <h3>Try replacements against the complete set.</h3>
+          <p>The original searches started from three feasible sets. Subsequent checks continued the reviewed candidates. In each pass, every eligible capture is considered for each of the six single-scene positions. Each replacement is evaluated with the other nine images kept in place.</p>
+          <p>After a complete pass, the best improving replacement is applied to each set. No single scene is permanently fixed. The approved temporal pairs stay fixed, and each set must meet the urban and periurban coverage requirement.</p>
+          <details><summary>How does it avoid unnecessary calculation?</summary><p>A mathematical upper bound can show that a replacement cannot beat the retained score. Only then can the expensive exact calculation be skipped. The bound is checked against the direct calculation in engineering tests. This saves computation without using a smaller nomination pool.</p></details>
+          <p><b>The stopping rule is limited:</b> no eligible one-scene replacement improves the set under the current rules. Two or more simultaneous replacements might still improve it. Multiple starts reduce dependence on one starting choice; they do not prove a global optimum.</p>
+        </div></article>
+        <article class="step"><span class="step-number">06</span><div>
+          <h3>Check the exact images, then check the set again.</h3>
+          <p>Review verifies image identity, readable exterior scene content, the photographed urban or periurban condition, viewpoint and field-recording constraints. A municipality's classification is only a preliminary clue: a field inside a city municipality is still a field.</p>
+          <div id="coverage-method"></div>
+          <p>An excluded photograph or corrected coverage label changes the rules. A selected set is checked against the whole eligible population under the revised rules. A previously finished search does not certify a changed selection.</p>
+          <p>The discovered image-pattern inventory is also checked for exact selected views. Those roles describe what the existing representation contains; they do not validate landscape meaning or participants' responses.</p>
+        </div></article>
+      </div>
+    </section>
+    <section id="confidence" aria-labelledby="confidence-title">
+      <p class="eyebrow">What the evidence establishes</p>
+      <h2 id="confidence-title">Checks, choices and remaining uncertainty.</h2>
+      <div id="checks"></div><div id="sensitivities"></div>
+      <p>Current environmental measurements describe the mapped context available to this analysis. They do not reconstruct the before-year environment. The two temporal pairs combine construction change with possible differences in season, lighting and viewpoint; they cannot establish a general causal effect of construction.</p>
+      <details><summary>Research precedents and what they support</summary>
+        <p><a href="https://arxiv.org/html/2211.15053v1">Golan and colleagues (2022)</a> demonstrate why stimulus sets that separate competing model predictions can be more informative than typical examples. Their face-study Bayesian objective is different from the four-distance criterion used here; it does not validate these landscape sites.</p>
+        <p><a href="https://pubmed.ncbi.nlm.nih.gov/25111580/">Westfall, Kenny and Judd (2014)</a> show why both participants and sampled stimuli matter for statistical power. Ten images do not become 45 independent observations because all pairs can be compared. Our covariance scenarios are declared assumptions, not measured human noise.</p>
+        <p>The road and street links use current official GeoAdmin records. A mapped road is location evidence, not permission for stationary recording.</p>
+      </details>
+      <p>These are candidate study designs. The human study is where their relationships with perception, attention, EEG, affect and familiarity will be investigated.</p>
+      <p><a href="selection.json">Download the selection and evidence record</a> · <a href="BUILD.json">Website package receipt</a></p>
+    </section>
+  </main>
+  <footer>Landscape Signatures · Human-study preparation · Unlisted review page</footer>
+  <dialog id="image-dialog"><button id="close-image" type="button">Close</button><h2 id="image-title"></h2><img id="image-full" alt=""><p id="image-caption"></p></dialog>
+  <script src="selection.js"></script><script src="sets.js"></script>
+</body>
+</html>

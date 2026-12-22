@@ -1,0 +1,560 @@
+{
+ "recipe": "biel_field_jf_20261021",
+ "registered_in": "v2/biel_joint_field_recipe_20261021.md",
+ "status": "engineering registration r1 (NOT a production authorisation)",
+ "contract": {
+  "plan": "v2/biel_joint_field_engineering_plan_20261021.md",
+  "plan_sha256": "f0489b9b4a3e62e3ec668e158803045885e195eace3e6615a718104e040c69fd"
+ },
+ "inputs": {
+  "sc_out": "/media/jubooz/EXTERNAL_2/biel_field_shared_campaign_production_20261020",
+  "sc_recipe": "config/biel_field_sc_recipe_20261020.json",
+  "sc_recipe_sha256": "6b0d4f72d0c11b470bdd04f63e4a05e7a325fd0ae8e91d216c79e9bbd4d9cf7a",
+  "sc_pooled_sha256": "c1911b49b8e944195b0d32d3c7bce48da8ca11701284b16b0561cc3feb58f663",
+  "sc_receipt_sha256": "5d81b15dc386abf7690f81b07fa36bb1f5736f7542f210684843d60eb79714b3",
+  "sc_final_done_sha256": "f73653872791c749118ac352abe289a150bfb28874b57b0a2c5d6fd0c410c984",
+  "cache": "prod_geo_detached",
+  "bundle": "/media/jubooz/EXTERNAL_2/cloud_biel_full_20261005_bundle_copy",
+  "bundle_manifest_sha256": "0ec91e55bb26acf7d7abe948b0b815f372ee59e9e5471591da75bb58756b864c",
+  "note": "arm A is the accepted production run, authenticated (final bundle verified) and reused; its recipe sections below are copied verbatim so every arm fits the same field"
+ },
+ "protocol": {
+  "seed": 20261016,
+  "stop_share": 0.1,
+  "all": [
+   "campaign_fold:0",
+   "campaign_fold:1",
+   "campaign_fold:2",
+   "campaign_fold:3",
+   "campaign_fold:4",
+   "descriptive_campaign"
+  ],
+  "roles": {
+   "campaign_fold:k": "the r3 campaign-disjoint folds (provider x capture-day units, fit / stop / scored disjoint at the unit); development comparisons already inspected in r3, not an untouched confirmatory test",
+   "descriptive_campaign": "all frozen training rows with a campaign-grouped stop slice: the in-sample description and the export (never used to initialise a fold)"
+  }
+ },
+ "field": {
+  "cell_sizes_m": [
+   3750.0,
+   1875.0,
+   937.5,
+   468.75,
+   234.375,
+   117.1875,
+   58.59375,
+   29.296875
+  ],
+  "features_per_level": 4,
+  "hidden": 256,
+  "epochs": 60,
+  "batch": 1024,
+  "lr_grid": 0.01,
+  "lr_mlp": 0.001,
+  "weight_decay": 0.0001,
+  "patience": 8,
+  "min_delta": 0.0001,
+  "seed": 20261018,
+  "checkpoint_seconds": 300,
+  "lam": 1.0,
+  "nbr_radii_m": [
+   25.0,
+   50.0,
+   100.0,
+   200.0,
+   400.0,
+   800.0,
+   1600.0,
+   3200.0
+  ],
+  "nodes_per_rung": 16,
+  "members_per_node": 16,
+  "note": "the r3 atom field (multires) settings unchanged, including its neighbourhood term (lam = 1 over 8 rungs, 16 nodes per rung, 16 member captures per node); every variant carries it, so the control differs from the r3 baseline only in balancing"
+ },
+ "residual": {
+  "rank_q": 8,
+  "lr": 0.01,
+  "W0_campaign": 8.0,
+  "W0_provider": 1.0,
+  "W0_campaign_weak": 1.0,
+  "W0_provider_weak": 0.125,
+  "kappa_rows": 16384,
+  "kappa_calibration": "every_epoch",
+  "kappa_note": "lambda = (h / 2) x W0 with h the capture-weighted mean exact (analytic, float64) second directional derivative of a fit row's energy score along the current appearance directions at the rows' current laws (own campaign code), on the same seeded 16,384 fit rows, re-measured before the first batch of every epoch; the prior in force is kept in the model state. Calibrated once at the starting law instead, the bounded real-row fits under-shrank single-capture campaigns (median 0.27 in average directions instead of about 0.89).",
+  "centring": "in the forward pass: codes enter as a_k - c, c the size-biased central code (shares of fit captures); the reference shared law is softmax(s)",
+  "predictive": {
+   "primary": "provider",
+   "secondary": "any",
+   "mixture_weights": "fit capture counts (size-biased: a held-out capture's campaign is drawn in proportion to campaign size)"
+  },
+  "prior_application": "exact proximal step after every optimiser step (Adam per-coordinate step size); infinite prior = codes exactly zero",
+  "diagnostics": "local curvature shrinkage PROXIES of the all-row pointwise energy-score objective through the global centring (e_k: (1[k_i = k] - omega_k) U; mu_p: (1[p_i = p] - omega_p) U), conditional on s, U and the other codes; the neighbourhood term is excluded; best-informed and average-direction proxies of the raw parameters the prior acts on; no sampling uncertainty is estimated (withheld: no calibrated estimator is certified) [review r1, R1-1]"
+ },
+ "balancing": {
+  "radius_m": 50.0,
+  "tau_captures": 4.0,
+  "unit": "campaign unit (provider x capture day, merged over shared captures)",
+  "note": "a capture weighs min(1, tau / n), n = captures of its own campaign unit within radius_m; never above its capture weight; training only, never evaluation"
+ },
+ "arms": {
+  "A": {
+   "source": "accepted shared / campaign production (variant sc and its references), authenticated reuse",
+   "embedding": "free",
+   "objective": "pointwise + neighbourhood + prior"
+  },
+  "B": {
+   "embedding": "free",
+   "objective": "A + recurring pair term",
+   "fit": "biel_field_sc fitting loop (unchanged)"
+  },
+  "C_b": {
+   "embedding": "band_pca",
+   "objective": "B",
+   "note": "the fixed band-derived embedding constraint: E_fixed from the top-256 principal axes of fit-row band targets with per-atom spherical normalisation; logits confined to span(E_fixed): a constrained output space, not an equivalent model or a rotation of B"
+  },
+  "C_f": {
+   "embedding": "adapter_frozen",
+   "objective": "B",
+   "note": "the fold's pretrained adapter, frozen: the representation as constructed (finer retained cells, encoder family and reconstruction pretraining together); no input-only claim"
+  },
+  "C": {
+   "embedding": "adapter_joint",
+   "objective": "B + reconstruction",
+   "note": "the same pretrained adapter, jointly trained: the matched joint-training contrast against C_f"
+  },
+  "C_free": {
+   "embedding": "adapter_joint",
+   "objective": "B + reconstruction",
+   "residual": false,
+   "note": "identifiability sensitivity of the exported field (descriptive protocol only)"
+  },
+  "C_weak": {
+   "embedding": "adapter_joint",
+   "objective": "B + reconstruction",
+   "W0": "weak",
+   "note": "identifiability sensitivity of the exported field (descriptive protocol only)"
+  }
+ },
+ "pairs": {
+  "edges_m": [
+   0.0,
+   12.5,
+   25.0,
+   50.0,
+   100.0,
+   200.0,
+   400.0,
+   800.0,
+   1600.0,
+   3200.0,
+   "inf"
+  ],
+  "relation": "different_unit",
+  "pool_per_bin": 65536,
+  "batch_per_bin": 128,
+  "stop_per_bin": 4096,
+  "eval_per_bin": 4096,
+  "eval_same_unit_per_bin": 2048,
+  "same_unit_exact_max_campaigns": 64,
+  "seed": 20261021,
+  "masking": "own campaign unit of each photograph AND the partner's capture",
+  "score": "(|y_i - y_j| - pi_i' D pi_j)^2 in the fixed band space, equal weight per separation bin",
+  "law": "campaign_marginal",
+  "law_note": "each photograph's law in the pair term is the unseen-campaign mixture over its provider's other fit campaigns (own and partner excluded), estimated by two independent campaign draws per photograph in the unbiased product form; own codes never enter (they can encode where a campaign was)"
+ },
+ "lambda_c": {
+  "rule": "lam_c(rho) = rho x lam_c_base; lam_c_base = mean |grad L_obs| / mean |grad L_pair| over fixed seeded fit batches at the arm-B initial state, all field parameters",
+  "rho_grid": [
+   0.1,
+   0.3,
+   1.0,
+   3.0
+  ],
+  "batches": 16,
+  "seed": 20261021,
+  "selection": "per protocol, on its STOP campaigns only: admissible = stop ES at the best epoch <= arm A stop ES + selection_margin; rho* = the admissible weight with the lowest stop-pair score at its best epoch (exact ties: the smaller weight); none admissible: the smallest weight, flagged. Arm B = the rho* fit; every other arm of the protocol trains with lam_c(rho*)",
+  "selection_margin": 0.002,
+  "stop_rule": "every arm stops on arm A stop rule (unseen-campaign provider-law ES on the stop campaigns); the stop-pair score is recorded every epoch",
+  "evidence": "v2_data/biel_joint_field_engineering_20261021/design/synthetic_weight_check/weight_check.json: a fixed weight can collapse the field to a broad flat law (stop ES 1.06 vs 0.67) that nevertheless scores a lower stop-pair score; the ES admissibility excludes it",
+  "shared_by_arms": true
+ },
+ "adapter": {
+  "d_tok": 128,
+  "heads": 4,
+  "layers": 2,
+  "ff": 256,
+  "slots": 4,
+  "d_lat": 256,
+  "n_freq": 8,
+  "dec_hidden": 512,
+  "baseline_rows": 16384,
+  "pretrain": {
+   "epochs": 30,
+   "batch": 512,
+   "lr": 0.001,
+   "weight_decay": 0.0001,
+   "patience": 4,
+   "min_delta": 0.0001,
+   "seed": 20261021,
+   "stop": "stop rows' reconstruction loss"
+  },
+  "joint": {
+   "beta": 1.0,
+   "gamma": 0.1,
+   "lr": 0.0001,
+   "weight_decay": 0.0001,
+   "rec_batch": 512,
+   "clip": 1.0
+  },
+  "input": "Q = 64 cached row-seeded exterior cells (unit al_q directions from the verified bundle), positions, validity, relation profile; no coordinates / campaign / provider"
+ },
+ "cells": {
+  "store": "/media/jubooz/EXTERNAL_2/biel_joint_field_engineering_20261021/cells_q64",
+  "Q": 64,
+  "rebuild_check_max_abs": 0.005,
+  "alt_seed": 20261021,
+  "alt_rows_per_fold": 4096
+ },
+ "evaluation": {
+  "rank_samples": 32,
+  "bootstrap": 400,
+  "seed": 20261018,
+  "marginal_captures": 512,
+  "pairs": 256,
+  "pair_min_count": 20,
+  "area_radii_m": [
+   50.0,
+   100.0,
+   200.0,
+   400.0,
+   800.0,
+   1600.0
+  ],
+  "area_cap": 32,
+  "area_max_nodes": 2000,
+  "area_max_pairs": 4000,
+  "matched_distance_edges_m": [
+   12.5,
+   25.0,
+   50.0,
+   100.0,
+   200.0,
+   400.0
+  ],
+  "description": true,
+  "interval_certification": "v2_data/biel_field_multiscale_20261018_r2/certify/f3_interval_certification.json",
+  "interval_certification_sha256": "f0ff9c41ae8cc2c329dc26fa41c21f5344cf3885475cb7873e17ba8e5d972bc9",
+  "comparisons": [
+   [
+    "sc_pp",
+    "r3_multires"
+   ],
+   [
+    "sc_pp",
+    "blind_provider"
+   ],
+   [
+    "sc_pp",
+    "control"
+   ],
+   [
+    "sc_pp",
+    "free"
+   ],
+   [
+    "sc_any",
+    "r3_multires"
+   ],
+   [
+    "control",
+    "r3_multires"
+   ],
+   [
+    "free",
+    "control"
+   ],
+   [
+    "sc_shared",
+    "r3_multires"
+   ],
+   [
+    "weak_pp",
+    "sc_pp"
+   ],
+   [
+    "sc_pp",
+    "r3_blind"
+   ],
+   [
+    "r3_multires",
+    "r3_blind"
+   ],
+   [
+    "sc_pp",
+    "sc_any"
+   ],
+   [
+    "control",
+    "blind_provider"
+   ],
+   [
+    "r3_multires",
+    "blind_provider"
+   ]
+  ],
+  "recurring_radii_m": [
+   50.0,
+   200.0,
+   800.0
+  ],
+  "recurring_cap": 32,
+  "recurring_max_pairs": 3000,
+  "recurring_min_units": 2,
+  "laws": {
+   "arms": [
+    "A",
+    "B",
+    "C_b",
+    "C_f",
+    "C"
+   ],
+   "modes": [
+    "pp",
+    "any",
+    "shared"
+   ]
+  },
+  "representation": {
+   "probe_units": 64,
+   "probe_seed": 20261021,
+   "jacobian_iters": 20,
+   "alt_cells": true
+  },
+  "pooled_t3": {
+   "design": "block2k+unit",
+   "block_m": 2000.0,
+   "rule": "block side >= 2 x the largest registered radius (800 m); declared before the calibration run",
+   "certification": "v2_data/biel_joint_field_engineering_20261021/design/r2_closure/pooled_t3_calibration.json",
+   "certification_sha256": "198e37c298f2ac6086fa4708231e2993ad3135c5dbb51d8ce2a9ae22a3fa762e"
+  }
+ },
+ "acceptance": {
+  "frozen": "registered before any full execution; never changed after a production result is seen",
+  "T1": "pooled held-out pair score over pairs of different campaign units, every (fold, separation bin) cell weighted equally, B_pp - A_pp: upper 95 % bound < 0 (dyadic block x campaign-unit product weights; coverage certified, review r1 closure)",
+  "T2": "pooled B_pp - A_pp over every held-out row (capture weights): bands upper bound <= +0.002; image and relations upper bound <= max(0.25 x |pooled A_pp - r3_multires| in that space, 0.001) (block x campaign-unit product weights; coverage certified)",
+  "T3": "over supported node pairs (folds with two campaign units on both sides; fold 0 has one held-out unit and is unsupported), every (fold, radius) cell weighted equally: mean of (pred_B - obs)^2 - (pred_A - obs)^2: upper bound < 0; resampled over PHYSICAL factors shared across radii and folds (2 km blocks of both node centres, dominant campaign units; review r2, R2-3); passes only under the registered end-to-end calibration (evaluation.pooled_t3), else labelled uncalibrated and failed closed",
+  "T4": "Spearman(observed recurring, predicted) of B_pp >= that of A_pp - 0.05 at every radius, pooled over the supported folds (descriptive)",
+  "attribution": "the same comparisons for C_b vs B (the fixed band-derived embedding constraint), C_f vs C_b (the frozen pretrained representation: inputs, encoder and pretraining together) and C vs C_f (joint training, matched), each reported with its interval",
+  "R1": "effective rank AND relative spread (RMS distance to the centroid / RMS norm) of scored-row latents: C >= 0.5 x C_f for each (rank alone is scale-free and misses collapse on the fixed-radius sphere)",
+  "R2": "independent-target cell reconstruction of C not worse than C_f by more than 5 % of the constant baseline",
+  "R3": "campaign-identity probe accuracy C <= C_f + 0.05",
+  "R4": "decoder amplification C <= 2 x C_f",
+  "readings": {
+   "objective": "two separate statements for B vs A: held-out pair prediction (T1 and T2) and recurring-contrast fidelity (T3 with a certified pooled interval, and T4); \"the objective improves recurring geographic contrast\" needs both; otherwise the established part is stated and the other named as NOT established with its state (fails, unsupported, withheld, uncalibrated)",
+   "trainable": "the same split for C vs C_f; any positive trainable statement additionally needs R1 to R4 explicitly true in every pooled fold",
+   "negative": "a negative or mixed outcome is reported in full and never weakens a criterion; the capture-clustered contrast ratio is reported, never targeted"
+  },
+  "margin_fraction": 0.25,
+  "margin_floor": 0.001,
+  "bands_margin": 0.002,
+  "spearman_tolerance": 0.05,
+  "R1_rank_fraction": 0.5,
+  "R2_margin": 0.05,
+  "R3_margin": 0.05,
+  "R4_factor": 2.0,
+  "intervals": "every interval carries its status; a withheld or unavailable interval fails its criterion closed",
+  "R1_to_R4_evidence": "each check is True or False only from finite measurements of BOTH arms; missing, null or nonfinite evidence of either arm, or an absent fold, makes it unavailable and the combined statement fails closed (review r2, R2-2)"
+ },
+ "budget_hours": 24,
+ "overlap": {
+  "radii_m": [
+   25.0,
+   50.0,
+   100.0,
+   200.0,
+   400.0
+  ],
+  "flag_radius_m": 50.0,
+  "robust_min_captures": 3,
+  "chunk": 1024,
+  "main_component": "the any-overlap component (at the flag radius) holding the most fit captures",
+  "comparability": "each neighbourhood is decomposed within ONE overlap component: main-component captures when present (captures of other components observed only); one non-main component: component-specific, not comparable with the main component and never ranked against it; several non-main components: withheld; decomposed campaigns connected only through non-robust overlap: weak bridge, labelled [review r1, R1-2]",
+  "identification": "overlap is necessary support, not proof: within a component the split is identified only under the model assumptions and comparable local distributions; numerical centring alone identifies nothing"
+ },
+ "atoms": {
+  "M": 4096,
+  "seed": 20261018,
+  "space": "bands",
+  "reuse": "campaign folds: the authenticated r3 atoms of the identical fit rows; descriptive_campaign: arm A's authenticated atoms"
+ },
+ "export": {
+  "scales_m": [
+   50.0,
+   200.0,
+   800.0
+  ],
+  "prior_sensitivity_fraction": 0.25,
+  "top_configurations": 64
+ },
+ "examples": {
+  "seed": 20261018
+ },
+ "plan": {
+  "note": "required stages must complete and verify before a lane is DONE; pooled + receipt run once both lanes verify; fits and pretraining take the lane card; cells, inputs, pairs, weight selection, evaluation, pooled and examples run on CPU (lambda and export take the card). Each protocol fits arm B's four-weight grid, selects rho* on its stop campaigns, then fits the C arms at lam_c(rho*)",
+  "lanes": {
+   "A": {
+    "card": "4090",
+    "setup": [
+     "cells",
+     "inputs"
+    ],
+    "protocols": [
+     {
+      "protocol": "campaign_fold:0",
+      "pre": [
+       "pairs",
+       "lambda",
+       "pretrain"
+      ],
+      "arms": [
+       "B_rho0.1",
+       "B_rho0.3",
+       "B_rho1",
+       "B_rho3",
+       "select",
+       "C_b",
+       "C_f",
+       "C"
+      ],
+      "evaluate": true
+     },
+     {
+      "protocol": "campaign_fold:1",
+      "pre": [
+       "pairs",
+       "lambda",
+       "pretrain"
+      ],
+      "arms": [
+       "B_rho0.1",
+       "B_rho0.3",
+       "B_rho1",
+       "B_rho3",
+       "select",
+       "C_b",
+       "C_f",
+       "C"
+      ],
+      "evaluate": true
+     },
+     {
+      "protocol": "campaign_fold:3",
+      "pre": [
+       "pairs",
+       "lambda",
+       "pretrain"
+      ],
+      "arms": [
+       "B_rho0.1",
+       "B_rho0.3",
+       "B_rho1",
+       "B_rho3",
+       "select",
+       "C_b",
+       "C_f",
+       "C"
+      ],
+      "evaluate": true
+     }
+    ],
+    "post": []
+   },
+   "B": {
+    "card": "5090",
+    "setup": [],
+    "protocols": [
+     {
+      "protocol": "campaign_fold:2",
+      "pre": [
+       "pairs",
+       "lambda",
+       "pretrain"
+      ],
+      "arms": [
+       "B_rho0.1",
+       "B_rho0.3",
+       "B_rho1",
+       "B_rho3",
+       "select",
+       "C_b",
+       "C_f",
+       "C"
+      ],
+      "evaluate": true
+     },
+     {
+      "protocol": "campaign_fold:4",
+      "pre": [
+       "pairs",
+       "lambda",
+       "pretrain"
+      ],
+      "arms": [
+       "B_rho0.1",
+       "B_rho0.3",
+       "B_rho1",
+       "B_rho3",
+       "select",
+       "C_b",
+       "C_f",
+       "C"
+      ],
+      "evaluate": true
+     },
+     {
+      "protocol": "descriptive_campaign",
+      "pre": [
+       "pairs",
+       "lambda",
+       "pretrain"
+      ],
+      "arms": [
+       "B_rho0.1",
+       "B_rho0.3",
+       "B_rho1",
+       "B_rho3",
+       "select",
+       "C",
+       "C_free",
+       "C_weak"
+      ],
+      "evaluate": false
+     }
+    ],
+    "post": [
+     [
+      "export",
+      "--protocol",
+      "descriptive_campaign",
+      "--export-name",
+      "descriptive_campaign__C"
+     ],
+     [
+      "examples",
+      "--export-name",
+      "descriptive_campaign__C"
+     ]
+    ]
+   }
+  },
+  "final": {
+   "pooled": [
+    "campaign_fold:0",
+    "campaign_fold:1",
+    "campaign_fold:2",
+    "campaign_fold:3",
+    "campaign_fold:4"
+   ]
+  }
+ }
+}

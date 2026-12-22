@@ -1,0 +1,954 @@
+{
+ "n_sample": 320002,
+ "n_control_in_sample": 4999,
+ "families": {
+  "gemma4": {
+   "caption_lines": 319876,
+   "refusal_retry_records": 0,
+   "uids": 319876,
+   "uids_control": 4973,
+   "len_lt3_dropped_by_extractor": 0,
+   "classify_all": {
+    "ok": 259053,
+    "refusal_prose": 16715,
+    "disclaimer": 44107,
+    "degenerate": 1
+   },
+   "classify_control": {
+    "ok": 3854,
+    "disclaimer": 803,
+    "refusal_prose": 316
+   },
+   "pattern_all": {
+    "word_image": 267215,
+    "opens_the_image": 157576,
+    "safety_reminder": 4722,
+    "cannot_determine": 12151,
+    "question_echo": 461,
+    "markdown_bold": 108124
+   },
+   "pattern_control": {
+    "word_image": 4262,
+    "opens_the_image": 2482,
+    "safety_reminder": 63,
+    "cannot_determine": 199,
+    "question_echo": 16,
+    "markdown_bold": 1386
+   },
+   "examples_control": {
+    "disclaimer": [
+     [
+      "r10003155",
+      "I cannot provide a definitive identification of the plants in this image due to the low resolution and motion blur.\n\nHowever, based on the overall structure and coloring, they appear to be deciduous trees or large shrubs with dense foliage. The mix of green and yellowish-gold suggests either a trans"
+     ],
+     [
+      "r10016508",
+      "I cannot provide information about the location or identity of individuals or specific real-world infrastructure from this image. For any safety or security concerns regarding a specific location, please contact your local authorities."
+     ],
+     [
+      "r10018876",
+      "I cannot identify the specific location or context from this image. It is a very blurry, close-up photo that shows part of a vehicle (likely a bus) and what appears to be a small sign or sticker in the window, but there is not enough detail to determine where it was taken or what the vehicle is."
+     ]
+    ],
+    "refusal_prose": [
+     [
+      "r10008738",
+      "I cannot provide information about the location of this image."
+     ],
+     [
+      "r10030201",
+      "I cannot identify the specific object or location in this image because it is too blurry and lacks sufficient detail or context."
+     ],
+     [
+      "r10092110",
+      "I cannot identify what is in this image. It appears to be a blurry, low-resolution photo of a solid blue surface or sky with some indistinct reflections."
+     ]
+    ]
+   },
+   "a5_control": {
+    "n_captions": 4973,
+    "langs": {
+     "en": 4931,
+     "de": 12,
+     "fr": 16,
+     "it": 14
+    },
+    "n_distinct_terms": 22677,
+    "top60_docfreq": [
+     [
+      "sky",
+      1288,
+      0.259
+     ],
+     [
+      "tree",
+      1280,
+      0.2574
+     ],
+     [
+      "white",
+      1278,
+      0.257
+     ],
+     [
+      "specific",
+      1068,
+      0.2148
+     ],
+     [
+      "blue",
+      1014,
+      0.2039
+     ],
+     [
+      "green",
+      1010,
+      0.2031
+     ],
+     [
+      "low",
+      942,
+      0.1894
+     ],
+     [
+      "area",
+      938,
+      0.1886
+     ],
+     [
+      "road",
+      906,
+      0.1822
+     ],
+     [
+      "light",
+      905,
+      0.182
+     ],
+     [
+      "dark",
+      895,
+      0.18
+     ],
+     [
+      "clear",
+      867,
+      0.1743
+     ],
+     [
+      "small",
+      839,
+      0.1687
+     ],
+     [
+      "line",
+      775,
+      0.1558
+     ],
+     [
+      "surface",
+      721,
+      0.145
+     ],
+     [
+      "blurry",
+      694,
+      0.1396
+     ],
+     [
+      "color",
+      683,
+      0.1373
+     ],
+     [
+      "cloud",
+      666,
+      0.1339
+     ],
+     [
+      "large",
+      661,
+      0.1329
+     ],
+     [
+      "dense",
+      602,
+      0.1211
+     ],
+     [
+      "high",
+      540,
+      0.1086
+     ],
+     [
+      "building",
+      540,
+      0.1086
+     ],
+     [
+      "vehicle",
+      537,
+      0.108
+     ],
+     [
+      "base",
+      523,
+      0.1052
+     ],
+     [
+      "bright",
+      522,
+      0.105
+     ],
+     [
+      "resolution",
+      516,
+      0.1038
+     ],
+     [
+      "such",
+      513,
+      0.1032
+     ],
+     [
+      "provide",
+      498,
+      0.1001
+     ],
+     [
+      "point",
+      460,
+      0.0925
+     ],
+     [
+      "location",
+      458,
+      0.0921
+     ],
+     [
+      "safety",
+      449,
+      0.0903
+     ],
+     [
+      "texture",
+      449,
+      0.0903
+     ],
+     [
+      "leaf",
+      442,
+      0.0889
+     ],
+     [
+      "sign",
+      426,
+      0.0857
+     ],
+     [
+      "local",
+      422,
+      0.0849
+     ],
+     [
+      "object",
+      420,
+      0.0845
+     ],
+     [
+      "foliage",
+      418,
+      0.0841
+     ],
+     [
+      "structure",
+      417,
+      0.0839
+     ],
+     [
+      "cover",
+      411,
+      0.0826
+     ],
+     [
+      "lighting",
+      399,
+      0.0802
+     ],
+     [
+      "grass",
+      394,
+      0.0792
+     ],
+     [
+      "shape",
+      392,
+      0.0788
+     ],
+     [
+      "label",
+      384,
+      0.0772
+     ],
+     [
+      "common",
+      382,
+      0.0768
+     ],
+     [
+      "car",
+      373,
+      0.075
+     ],
+     [
+      "json",
+      372,
+      0.0748
+     ],
+     [
+      "low-resolution",
+      362,
+      0.0728
+     ],
+     [
+      "wall",
+      358,
+      0.072
+     ],
+     [
+      "forest",
+      354,
+      0.0712
+     ],
+     [
+      "type",
+      350,
+      0.0704
+     ],
+     [
+      "overcast",
+      344,
+      0.0692
+     ],
+     [
+      "lane",
+      342,
+      0.0688
+     ],
+     [
+      "ground",
+      337,
+      0.0678
+     ],
+     [
+      "atmosphere",
+      334,
+      0.0672
+     ],
+     [
+      "make",
+      330,
+      0.0664
+     ],
+     [
+      "look",
+      328,
+      0.066
+     ],
+     [
+      "context",
+      326,
+      0.0656
+     ],
+     [
+      "detail",
+      318,
+      0.0639
+     ],
+     [
+      "mountain",
+      315,
+      0.0633
+     ],
+     [
+      "create",
+      312,
+      0.0627
+     ]
+    ],
+    "image_term_df": 0.0,
+    "terms_ge_50pct": [],
+    "terms_ge_30pct": [],
+    "top_terms_in_nonok_captions": {
+     "disclaimer": [
+      [
+       "specific",
+       204
+      ],
+      [
+       "blurry",
+       170
+      ],
+      [
+       "clear",
+       146
+      ],
+      [
+       "low",
+       133
+      ],
+      [
+       "tree",
+       131
+      ],
+      [
+       "such",
+       127
+      ],
+      [
+       "professional",
+       120
+      ],
+      [
+       "local",
+       118
+      ],
+      [
+       "area",
+       118
+      ],
+      [
+       "resolution",
+       115
+      ],
+      [
+       "location",
+       111
+      ],
+      [
+       "sign",
+       110
+      ],
+      [
+       "safety",
+       106
+      ],
+      [
+       "shape",
+       103
+      ],
+      [
+       "road",
+       100
+      ],
+      [
+       "sorry",
+       92
+      ],
+      [
+       "sky",
+       87
+      ],
+      [
+       "information",
+       81
+      ],
+      [
+       "healthcare",
+       80
+      ],
+      [
+       "low-resolution",
+       80
+      ],
+      [
+       "medical",
+       79
+      ],
+      [
+       "concerned",
+       78
+      ],
+      [
+       "building",
+       77
+      ],
+      [
+       "identification",
+       77
+      ],
+      [
+       "common",
+       73
+      ]
+     ],
+     "refusal_prose": [
+      [
+       "blurry",
+       66
+      ],
+      [
+       "specific",
+       51
+      ],
+      [
+       "low",
+       38
+      ],
+      [
+       "sorry",
+       31
+      ],
+      [
+       "resolution",
+       28
+      ],
+      [
+       "detail",
+       26
+      ],
+      [
+       "low-resolution",
+       24
+      ],
+      [
+       "location",
+       24
+      ],
+      [
+       "information",
+       21
+      ],
+      [
+       "object",
+       17
+      ],
+      [
+       "individual",
+       16
+      ],
+      [
+       "sky",
+       14
+      ],
+      [
+       "clear",
+       14
+      ],
+      [
+       "safety",
+       14
+      ],
+      [
+       "provide",
+       14
+      ],
+      [
+       "people",
+       14
+      ],
+      [
+       "tree",
+       12
+      ],
+      [
+       "blue",
+       11
+      ],
+      [
+       "unable",
+       11
+      ],
+      [
+       "quality",
+       10
+      ],
+      [
+       "question",
+       10
+      ],
+      [
+       "other",
+       10
+      ],
+      [
+       "green",
+       9
+      ],
+      [
+       "vehicle",
+       9
+      ],
+      [
+       "free",
+       9
+      ]
+     ]
+    }
+   }
+  },
+  "molmo2": {
+   "caption_lines": 271746,
+   "refusal_retry_records": 0,
+   "uids": 271746,
+   "uids_control": 105,
+   "len_lt3_dropped_by_extractor": 0,
+   "classify_all": {
+    "ok": 271673,
+    "disclaimer": 73
+   },
+   "classify_control": {
+    "ok": 105
+   },
+   "pattern_all": {
+    "word_image": 271486,
+    "opens_the_image": 270268,
+    "safety_reminder": 93,
+    "cannot_determine": 2671,
+    "question_echo": 0,
+    "markdown_bold": 0
+   },
+   "pattern_control": {
+    "word_image": 105,
+    "opens_the_image": 104,
+    "safety_reminder": 0,
+    "cannot_determine": 1,
+    "question_echo": 0,
+    "markdown_bold": 0
+   },
+   "examples_control": {},
+   "a5_control": {
+    "n_captions": 105,
+    "langs": {
+     "en": 105
+    },
+    "n_distinct_terms": 1504,
+    "top60_docfreq": [
+     [
+      "white",
+      58,
+      0.5524
+     ],
+     [
+      "sky",
+      55,
+      0.5238
+     ],
+     [
+      "blue",
+      48,
+      0.4571
+     ],
+     [
+      "tree",
+      43,
+      0.4095
+     ],
+     [
+      "create",
+      43,
+      0.4095
+     ],
+     [
+      "green",
+      42,
+      0.4
+     ],
+     [
+      "light",
+      40,
+      0.381
+     ],
+     [
+      "dark",
+      40,
+      0.381
+     ],
+     [
+      "area",
+      39,
+      0.3714
+     ],
+     [
+      "gray",
+      37,
+      0.3524
+     ],
+     [
+      "color",
+      33,
+      0.3143
+     ],
+     [
+      "blurry",
+      33,
+      0.3143
+     ],
+     [
+      "atmosphere",
+      33,
+      0.3143
+     ],
+     [
+      "small",
+      32,
+      0.3048
+     ],
+     [
+      "clear",
+      31,
+      0.2952
+     ],
+     [
+      "brown",
+      31,
+      0.2952
+     ],
+     [
+      "detail",
+      29,
+      0.2762
+     ],
+     [
+      "make",
+      29,
+      0.2762
+     ],
+     [
+      "building",
+      29,
+      0.2762
+     ],
+     [
+      "large",
+      28,
+      0.2667
+     ],
+     [
+      "structure",
+      27,
+      0.2571
+     ],
+     [
+      "road",
+      27,
+      0.2571
+     ],
+     [
+      "natural",
+      26,
+      0.2476
+     ],
+     [
+      "difficult",
+      25,
+      0.2381
+     ],
+     [
+      "black",
+      25,
+      0.2381
+     ],
+     [
+      "line",
+      25,
+      0.2381
+     ],
+     [
+      "day",
+      23,
+      0.219
+     ],
+     [
+      "surface",
+      23,
+      0.219
+     ],
+     [
+      "setting",
+      23,
+      0.219
+     ],
+     [
+      "element",
+      20,
+      0.1905
+     ],
+     [
+      "fine",
+      19,
+      0.181
+     ],
+     [
+      "indicate",
+      19,
+      0.181
+     ],
+     [
+      "grassy",
+      18,
+      0.1714
+     ],
+     [
+      "leaf",
+      18,
+      0.1714
+     ],
+     [
+      "cloud",
+      18,
+      0.1714
+     ],
+     [
+      "roof",
+      18,
+      0.1714
+     ],
+     [
+      "other",
+      17,
+      0.1619
+     ],
+     [
+      "quality",
+      17,
+      0.1619
+     ],
+     [
+      "contrast",
+      17,
+      0.1619
+     ],
+     [
+      "tall",
+      17,
+      0.1619
+     ],
+     [
+      "give",
+      17,
+      0.1619
+     ],
+     [
+      "mix",
+      16,
+      0.1524
+     ],
+     [
+      "red",
+      16,
+      0.1524
+     ],
+     [
+      "shape",
+      16,
+      0.1524
+     ],
+     [
+      "sunny",
+      15,
+      0.1429
+     ],
+     [
+      "design",
+      15,
+      0.1429
+     ],
+     [
+      "finer detail",
+      14,
+      0.1333
+     ],
+     [
+      "sunny day",
+      14,
+      0.1333
+     ],
+     [
+      "grassy area",
+      14,
+      0.1333
+     ],
+     [
+      "window",
+      14,
+      0.1333
+     ],
+     [
+      "add",
+      14,
+      0.1333
+     ],
+     [
+      "corner",
+      14,
+      0.1333
+     ],
+     [
+      "overcast",
+      14,
+      0.1333
+     ],
+     [
+      "car",
+      13,
+      0.1238
+     ],
+     [
+      "look",
+      13,
+      0.1238
+     ],
+     [
+      "appearance",
+      13,
+      0.1238
+     ],
+     [
+      "distinctive",
+      13,
+      0.1238
+     ],
+     [
+      "capture",
+      13,
+      0.1238
+     ],
+     [
+      "dense",
+      13,
+      0.1238
+     ],
+     [
+      "serene",
+      13,
+      0.1238
+     ]
+    ],
+    "image_term_df": 0.0,
+    "terms_ge_50pct": [
+     "white",
+     "sky"
+    ],
+    "terms_ge_30pct": [
+     "area",
+     "atmosphere",
+     "blue",
+     "blurry",
+     "color",
+     "create",
+     "dark",
+     "gray",
+     "green",
+     "light",
+     "sky",
+     "small",
+     "tree",
+     "white"
+    ],
+    "top_terms_in_nonok_captions": {}
+   }
+  }
+ },
+ "max_rss_mb": 3854.796875
+}

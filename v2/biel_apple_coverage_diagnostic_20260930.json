@@ -1,0 +1,255 @@
+{
+  "generated_utc": "2026-09-30T20:04:13.592021+00:00",
+  "input": "v2_data/biel_acquisition_20260930/lookaround.parquet",
+  "input_sha256": "1fb8ce82b24cb14d74416edefa997695ef13261cbfb99db9b3c7f94f4e638c8a",
+  "script_sha256": "2499c2ba6dde40ac0840097573c5c9f266df8aac44ae6c7f97ed40bd55e9c37e",
+  "original_panoramas": 135670,
+  "unique_source_ids": 135670,
+  "by_year": {
+    "2021": 67180,
+    "2022": 332,
+    "2025": 58518,
+    "2026": 9640
+  },
+  "sequence_ids_present": 0,
+  "collection_ids_present": 0,
+  "heading_unit": "Apple ledger radians; four quadrants are an engineering sensitivity, not object visibility",
+  "occupied_cells": {
+    "10": 46868,
+    "25": 18442,
+    "50": 8690,
+    "100": 3790
+  },
+  "grid_origin_lv95": [
+    2483000.0,
+    1072000.0
+  ],
+  "policy_curves": [
+    {
+      "policy": "latest_coverage_core",
+      "radius_m": 5.0,
+      "repair_50m_added": 196,
+      "panoramas": 57724,
+      "retained_fraction": 0.4254735755878234,
+      "projected_four_crops": 230896,
+      "projected_aligned_int8_gb": 257.983333344,
+      "nearest_camera_metres": {
+        "median": 1.1202576709215561,
+        "p95": 4.7436693131643075,
+        "p99": 4.932935652519146,
+        "max": 4.999888869043641
+      },
+      "occupied_cell_retention": {
+        "10": 0.8750320047793804,
+        "25": 0.9636156599067346,
+        "50": 1.0,
+        "100": 1.0
+      },
+      "retained_by_year": {
+        "2021": 29350,
+        "2022": 106,
+        "2025": 22509,
+        "2026": 5759
+      }
+    },
+    {
+      "policy": "each_year_and_heading_quadrant",
+      "radius_m": 5.0,
+      "repair_50m_added": 115,
+      "panoramas": 76359,
+      "retained_fraction": 0.562828923122282,
+      "projected_four_crops": 305436,
+      "projected_aligned_int8_gb": 341.267918904,
+      "nearest_camera_metres": {
+        "median": 0.0,
+        "p95": 4.62981414070714,
+        "p99": 4.89865145393375,
+        "max": 4.9998311374175675
+      },
+      "occupied_cell_retention": {
+        "10": 0.920926858410856,
+        "25": 0.9773343455156708,
+        "50": 1.0,
+        "100": 1.0
+      },
+      "retained_by_year": {
+        "2021": 41197,
+        "2022": 200,
+        "2025": 28542,
+        "2026": 6420
+      },
+      "max_same_year_heading_camera_distance_m": 4.999934115910424
+    },
+    {
+      "policy": "latest_coverage_core",
+      "radius_m": 10.0,
+      "repair_50m_added": 434,
+      "panoramas": 31123,
+      "retained_fraction": 0.22940222598953341,
+      "projected_four_crops": 124492,
+      "projected_aligned_int8_gb": 139.096654488,
+      "nearest_camera_metres": {
+        "median": 4.129997273493108,
+        "p95": 6.677956487541033,
+        "p99": 8.260232221016038,
+        "max": 9.992575723174081
+      },
+      "occupied_cell_retention": {
+        "10": 0.6555218912690962,
+        "25": 0.9137295304196942,
+        "50": 1.0,
+        "100": 1.0
+      },
+      "retained_by_year": {
+        "2021": 16272,
+        "2022": 54,
+        "2025": 11641,
+        "2026": 3156
+      }
+    },
+    {
+      "policy": "each_year_and_heading_quadrant",
+      "radius_m": 10.0,
+      "repair_50m_added": 278,
+      "panoramas": 45183,
+      "retained_fraction": 0.33303604334045844,
+      "projected_four_crops": 180732,
+      "projected_aligned_int8_gb": 201.934393848,
+      "nearest_camera_metres": {
+        "median": 2.812067815362032,
+        "p95": 5.73655929022066,
+        "p99": 6.867749194198194,
+        "max": 9.997402922762747
+      },
+      "occupied_cell_retention": {
+        "10": 0.7595160877357685,
+        "25": 0.940461988938293,
+        "50": 1.0,
+        "100": 1.0
+      },
+      "retained_by_year": {
+        "2021": 24687,
+        "2022": 114,
+        "2025": 16656,
+        "2026": 3726
+      },
+      "max_same_year_heading_camera_distance_m": 9.997962593328115
+    },
+    {
+      "policy": "latest_coverage_core",
+      "radius_m": 20.0,
+      "repair_50m_added": 927,
+      "panoramas": 16775,
+      "retained_fraction": 0.12364561067295644,
+      "projected_four_crops": 67100,
+      "projected_aligned_int8_gb": 74.9717694,
+      "nearest_camera_metres": {
+        "median": 5.643679975273937,
+        "p95": 11.893545508775734,
+        "p99": 15.835552762815862,
+        "max": 19.999619897093996
+      },
+      "occupied_cell_retention": {
+        "10": 0.35792011607066654,
+        "25": 0.8102700357878755,
+        "50": 1.0,
+        "100": 1.0
+      },
+      "retained_by_year": {
+        "2021": 8857,
+        "2022": 27,
+        "2025": 6244,
+        "2026": 1647
+      }
+    },
+    {
+      "policy": "each_year_and_heading_quadrant",
+      "radius_m": 20.0,
+      "repair_50m_added": 650,
+      "panoramas": 26078,
+      "retained_fraction": 0.19221640745927618,
+      "projected_four_crops": 104312,
+      "projected_aligned_int8_gb": 116.549257968,
+      "nearest_camera_metres": {
+        "median": 4.733301150175758,
+        "p95": 10.273564631307613,
+        "p99": 11.982532150490876,
+        "max": 19.98781577354192
+      },
+      "occupied_cell_retention": {
+        "10": 0.48525646496543484,
+        "25": 0.8631927122871705,
+        "50": 1.0,
+        "100": 1.0
+      },
+      "retained_by_year": {
+        "2021": 14388,
+        "2022": 69,
+        "2025": 9520,
+        "2026": 2101
+      },
+      "max_same_year_heading_camera_distance_m": 19.9954557515716
+    }
+  ],
+  "naive_year_filter_diagnostics": [
+    {
+      "policy": "only_2025",
+      "panoramas": 58518,
+      "retained_fraction": 0.4313260116459055,
+      "projected_four_crops": 234072,
+      "projected_aligned_int8_gb": 261.531922608,
+      "nearest_camera_metres": {
+        "median": 67.97767121920003,
+        "p95": 3237.6158087783824,
+        "p99": 4178.468910580186,
+        "max": 5476.579436321663
+      },
+      "occupied_cell_retention": {
+        "10": 0.392485277801485,
+        "25": 0.39019629107472076,
+        "50": 0.3795166858457998,
+        "100": 0.36728232189973614
+      },
+      "retained_by_year": {
+        "2021": 0,
+        "2022": 0,
+        "2025": 58518,
+        "2026": 0
+      }
+    },
+    {
+      "policy": "only_2025_or_2026",
+      "panoramas": 68158,
+      "retained_fraction": 0.5023807768850889,
+      "projected_four_crops": 272632,
+      "projected_aligned_int8_gb": 304.615550448,
+      "nearest_camera_metres": {
+        "median": 0.0,
+        "p95": 1825.3228093237326,
+        "p99": 2802.8200598907742,
+        "max": 4393.997810444915
+      },
+      "occupied_cell_retention": {
+        "10": 0.4846590424170009,
+        "25": 0.4799371000976033,
+        "50": 0.4727272727272727,
+        "100": 0.4715039577836412
+      },
+      "retained_by_year": {
+        "2021": 0,
+        "2022": 0,
+        "2025": 58518,
+        "2026": 9640
+      }
+    }
+  ],
+  "elapsed_seconds": 1.885441890975926,
+  "limitations": [
+    "Metadata inventory, not downloaded/eligible imagery.",
+    "2D camera proximity does not establish visual or route equivalence.",
+    "No route, junction, elevation, image-quality or visual-novelty guards applied.",
+    "All 50m occupied cells retained only on the stated anchored grid.",
+    "Panorama-to-four-crop and aligned-int8 storage are projections.",
+    "No selected worklist was applied or harvest job changed."
+  ]
+}

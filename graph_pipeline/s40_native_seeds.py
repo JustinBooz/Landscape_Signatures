@@ -401,12 +401,14 @@ def cmd_fit_sample(a):
         side = torch.load(sc, map_location="cpu", weights_only=False)
         sub = fr[fr.stem == stem].set_index("uid")
         uids = [u for u in side["uids"] if u in sub.index]; pos = {u: i for i, u in enumerate(side["uids"])}
-        seeds_all, lab_atom, lab_val, lab_norm, contrib, stats = [], [], [], [], [], {"cos_pooled_vs_sidecar": [], "firing_jaccard": [], "home_norm_dev": [], "empty_meaningful": 0, "n_meaningful": 0, "seeds_per_frame": []}
+        seeds_all, lab_atom, lab_val, lab_norm, contrib, kept, stats = [], [], [], [], [], [], {"cos_pooled_vs_sidecar": [], "firing_jaccard": [], "home_norm_dev": [], "identity_dev": [], "empty_meaningful": 0, "n_meaningful": 0, "seeds_per_frame": [], "no_pixels": 0}
         B = 16
         for b0 in range(0, len(uids), B):
-            batch = uids[b0:b0 + B]; imgs = []
+            batch = uids[b0:b0 + B]; imgs = []; okb = []
             for u in batch:
-                row, arr = X._decode((0, side["jpeg"][pos[u]]))
+                jb = side["jpeg"][pos[u]]                      # a sidecar whose tar member was absent carries no bytes
+                row, arr = (X._decode((0, jb)) if jb is not None else (0, None))
+                okb.append(arr is not None)
                 imgs.append(arr if arr is not None else np.zeros((3, X.CROP, X.CROP), np.uint8))
             x_u8 = torch.from_numpy(np.stack(imgs)).cuda()
             with torch.no_grad():
@@ -417,8 +419,13 @@ def cmd_fit_sample(a):
                 pt_al = image_tokens[:, tower.nreg + 1:].float().cpu().numpy()            # (B, 1089, 1024)
             for k, u in enumerate(batch):
                 fi = int(sub.loc[u, "fit_idx"]); x_tok = pt_al[k]
-                x_r, n_r, pre = pre_activations(x_tok, W_enc, b_enc, b_dec)
                 side_al = side["aligned"][pos[u]].float().numpy()
+                # a frame with no pixels (tar member absent) has all-zero stored tokens: it carries no evidence and is
+                # excluded from the pass and from every statistic, counted as frames_without_pixels (2026-09-18).
+                if (not okb[k]) or float(np.linalg.norm(side_al, axis=1).min()) < 1e-6:
+                    stats["no_pixels"] += 1
+                    continue
+                x_r, n_r, pre = pre_activations(x_tok, W_enc, b_enc, b_dec)
                 stats["cos_pooled_vs_sidecar"].append(float((l2(x_r) * l2(side_al)).sum(1).min()))
                 z_rec = np.where(pre > thr, pre, 0.0)
                 Z = codes[fi * 64:(fi + 1) * 64].toarray()                                     # codes of record (64, M)
@@ -431,10 +438,17 @@ def cmd_fit_sample(a):
                 meaningful = {a_: {r for r in F if Z[r, a_] >= tau[a_]} for a_, F in firing.items()}
                 meaningful = {a_: M_ for a_, M_ in meaningful.items() if M_}
                 atoms = np.array(sorted(firing), dtype=np.int64); c = contributions(x_tok, n_r, W_enc, b_enc, b_dec, atoms)
-                # G3: home-norm pooled map vs stored pre-activation on meaningful (r, a)
+                # G3 (corrected 2026-09-18): gate on the EXACT identity — full pooling over ALL tokens with the
+                # region's own norm, which is what the decomposition claims; the home-token-only figure drops the
+                # straddling tokens' share of the region and is reported as characterisation, never gated.
                 for a_, M_ in list(meaningful.items())[:20]:
                     j = int(np.searchsorted(atoms, a_))
                     for r in list(M_)[:4]:
+                        c_exact = contributions_region_norm(x_tok, n_r, W_enc, b_enc, b_dec, int(a_), int(r))
+                        # the reference is THIS frame's own pre-activation, not the code of record: the codes were
+                        # encoded from the stream's int8 tokens and these tokens are recomputed at full precision, so
+                        # comparing to Z would fold the quantization difference (G1's business) into the identity.
+                        stats["identity_dev"].append(abs(float(P_OP[r] @ c_exact) - float(pre[r, a_])) / (abs(float(pre[r, a_])) + 1e-6))
                         toks = region_tokens(r); pooled = float(P_OP[r, toks] @ c[toks, j] / P_OP[r, toks].sum())
                         stats["home_norm_dev"].append(abs(pooled - float(Z[r, a_])) / (abs(float(Z[r, a_])) + 1e-6))
                 recs, n_single = seeds_for_frame(c, atoms, firing, tau)
@@ -447,15 +461,17 @@ def cmd_fit_sample(a):
                     contrib.append((fi, r_["atom"], r_["tokens"].astype(np.int16), c[r_["tokens"], int(np.searchsorted(atoms, r_["atom"]))].astype(np.float16)))
                 top, val = label_map(c, atoms, firing)
                 lab_atom.append(top.astype(np.int16)); lab_val.append(val.astype(np.float16)); lab_norm.append(np.linalg.norm(x_tok, axis=1).astype(np.float16))
-                done += 1
+                kept.append(u); done += 1
         seeds = np.array(seeds_all, dtype=[("fit_idx", "i4"), ("atom", "i2"), ("r0", "u1"), ("c0", "u1"), ("r1", "u1"), ("c1", "u1"), ("px", "f4"), ("py", "f4"), ("n_tokens", "u2"), ("mass", "f2"), ("peak", "f2")])
-        np.savez(outp, seeds=seeds, fit_idx=np.array([int(sub.loc[u, "fit_idx"]) for u in uids], np.int32))
+        np.savez(outp, seeds=seeds, fit_idx=np.array([int(sub.loc[u, "fit_idx"]) for u in kept], np.int32))   # frames WITH pixels
         np.savez(os.path.join(FIT_ROOT, f"{stem}.labels33.npz"), atom=np.stack(lab_atom) if lab_atom else np.zeros((0, G * G), np.int16), val=np.stack(lab_val) if lab_val else np.zeros((0, G * G), np.float16), norm=np.stack(lab_norm) if lab_norm else np.zeros((0, G * G), np.float16))
         np.save(os.path.join(FIT_ROOT, f"{stem}.contrib.npy"), np.array(contrib, dtype=object), allow_pickle=True)
-        json.dump({"stem": stem, "n_frames": len(uids), "cos_pooled_vs_sidecar_median": float(np.median(stats["cos_pooled_vs_sidecar"])) if stats["cos_pooled_vs_sidecar"] else None,
+        json.dump({"stem": stem, "n_frames": len(kept), "n_frames_in_shard": len(uids), "cos_pooled_vs_sidecar_median": float(np.median(stats["cos_pooled_vs_sidecar"])) if stats["cos_pooled_vs_sidecar"] else None,
                    "cos_pooled_vs_sidecar_min": float(np.min(stats["cos_pooled_vs_sidecar"])) if stats["cos_pooled_vs_sidecar"] else None,
                    "firing_jaccard_median": float(np.median(stats["firing_jaccard"])) if stats["firing_jaccard"] else None,
+                   "identity_dev_p99": float(np.quantile(stats["identity_dev"], 0.99)) if stats["identity_dev"] else None,
                    "home_norm_dev_p99": float(np.quantile(stats["home_norm_dev"], 0.99)) if stats["home_norm_dev"] else None,
+                   "frames_without_pixels": int(stats.get("no_pixels", 0)),
                    "meaningful_regions": stats["n_meaningful"], "meaningful_atoms_without_tokens": stats["empty_meaningful"],
                    "seeds_per_frame_median": float(np.median(stats["seeds_per_frame"])) if stats["seeds_per_frame"] else None,
                    "params_sha": psha, "tau_sha": file_sha(os.path.join(OUT, "tau.parquet")), "code_sha": code_sha(), "stream_module_sha": file_sha(X.__file__), "when": time.strftime("%F %H:%M")},
@@ -472,10 +488,12 @@ def cmd_certify(a):
         raise SystemExit("[s40] no fit-sample outputs to certify")
     df = pd.DataFrame(rows); n = int(df.n_frames.sum())
     g = {"G1_cos_median": float(np.nanmedian(df.cos_pooled_vs_sidecar_median)), "G1_cos_min": float(np.nanmin(df.cos_pooled_vs_sidecar_min)),
-         "G2_firing_jaccard_median": float(np.nanmedian(df.firing_jaccard_median)), "G3_home_norm_dev_p99_max": float(np.nanmax(df.home_norm_dev_p99)),
+         "G2_firing_jaccard_median": float(np.nanmedian(df.firing_jaccard_median)), "G3_identity_dev_p99_max": (float(np.nanmax(df.identity_dev_p99)) if "identity_dev_p99" in df.columns else None),
+         "home_norm_dev_p99_median": float(np.nanmedian(df.home_norm_dev_p99)), "home_norm_dev_p99_max": float(np.nanmax(df.home_norm_dev_p99)),
+         "frames_without_pixels": (int(df.frames_without_pixels.sum()) if "frames_without_pixels" in df.columns else None),
          "G4_meaningful_without_tokens_share": float(df.meaningful_atoms_without_tokens.sum() / max(df.meaningful_regions.sum(), 1)),
          "seeds_per_frame_median": float(np.nanmedian(df.seeds_per_frame_median)), "n_frames": n}
-    gates = {"G1": g["G1_cos_median"] >= 0.999 and g["G1_cos_min"] >= 0.995, "G2": g["G2_firing_jaccard_median"] >= 0.98, "G3": g["G3_home_norm_dev_p99_max"] <= 1e-2, "G4": g["G4_meaningful_without_tokens_share"] <= 0.01}
+    gates = {"G1": g["G1_cos_median"] >= 0.999 and g["G1_cos_min"] >= 0.995, "G2": g["G2_firing_jaccard_median"] >= 0.98, "G3": (g["G3_identity_dev_p99_max"] is not None and g["G3_identity_dev_p99_max"] <= 1e-2), "G4": g["G4_meaningful_without_tokens_share"] <= 0.01}
     ok = all(gates.values())
     json.dump({"pass": ok, "gates": gates, "results": g, "code_sha": code_sha(), "when": time.strftime("%F %H:%M")}, open(os.path.join(OUT, "certification.json"), "w"), indent=2)
     if ok:

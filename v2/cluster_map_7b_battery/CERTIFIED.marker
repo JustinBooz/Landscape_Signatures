@@ -1,0 +1,14 @@
+{
+  "status": "CERTIFIED",
+  "certified_utc": "2026-09-23T13:16:04.644588+00:00",
+  "module_sha256": "2a4fda653634ce1a6f0d6beffbb8fa223ed99c135c4dee217510f4e3b65e8bfa",
+  "registration_sha256": "2edb63dc0f03bbe1faf2a7e87506a78639dc21d7cd0ff5bee59e411756a34d8b",
+  "partition_marker_sha256": "75ae61360272685e03fb6a286b8caf6f85cdf0f812deb748f7c4d38b46c0fc1c",
+  "tests": [
+    "exact aggregation and fragment denominator contract",
+    "deterministic top-n and ties",
+    "weighted support and missing coverage",
+    "palette and order independent of validation",
+    "registered partition and production row identity"
+  ]
+}

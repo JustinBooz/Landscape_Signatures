@@ -1,0 +1,89 @@
+/* Public research site. Maps and original photographs retain their own colours. */
+body.theme-report,
+body.theme-methods,
+body.theme-pairs,
+body.theme-city {
+  background: #101715;
+  color: #e9f0eb;
+  color-scheme: dark;
+}
+body.theme-report,
+body.theme-methods {
+  --ink: #e9f0eb;
+  --muted: #aebfb5;
+  --green: #9bdfb9;
+  --line: #34473c;
+  --paper: #101715;
+  --orange: #f2aa7d;
+  --warm: #f2aa7d;
+}
+body.theme-report a,
+body.theme-methods a,
+body.theme-pairs a,
+body.theme-city a { color: #9bdfb9; }
+body.theme-report a:hover,
+body.theme-methods a:hover,
+body.theme-pairs a:hover,
+body.theme-city a:hover { color: #f2aa7d; }
+body.theme-report :focus-visible,
+body.theme-methods :focus-visible,
+body.theme-pairs :focus-visible,
+body.theme-city :focus-visible { outline: 2px solid #f2c58b; outline-offset: 3px; }
+
+/* Research synthesis. */
+.theme-report .mast, .theme-report section { border-color: #34473c; }
+.theme-report .badge, .theme-report .lead, .theme-report .hero .sub { color: #bdcfc3; }
+.theme-report .note, .theme-report th { background: #203128; }
+.theme-report figure, .theme-report .pair, .theme-report .atlaslink,
+.theme-report .gallery a, .theme-report details { background: #1b2720; border-color: #34473c; }
+.theme-report .pairfoot { background: #26372b; }
+.theme-report .scene img { background: #25342b; }
+.theme-report .filters { background: #101715; }
+.theme-report input, .theme-report select, .theme-report button {
+  background: #1b2720; color: #e9f0eb; border-color: #597063;
+}
+.theme-report .jump { background: #478e6a; color: #fff; }
+.theme-report .jump:hover { background: #63a982; color: #101715; }
+.theme-report td, .theme-report th, .theme-report .atlaslink,
+.theme-report .gallery a { border-color: #34473c; }
+.theme-report .gallery img { background: #edf0e9; }
+.theme-report .feature-explorers{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;margin:26px 0 21px}
+.theme-report .feature-explorers a{display:flex;flex-direction:column;text-decoration:none;background:#1b2c29;border:1px solid #4c6a60;border-radius:7px;padding:19px 18px;min-height:160px}
+.theme-report .feature-explorers a:hover{background:#29443b;border-color:#b0e9cf}
+.theme-report .feature-explorers strong{font:normal 26px/1.1 Georgia,serif;color:#eff7ef;margin-bottom:11px}
+.theme-report .feature-explorers span{font-size:13px;color:#c4d7cc;line-height:1.45}
+.theme-report .feature-explorers em{font-size:13px;color:#b0e9cf;font-style:normal;font-weight:700;margin-top:auto;padding-top:13px}
+@media(max-width:760px){.theme-report .feature-explorers{grid-template-columns:1fr}}
+
+/* Worked photograph-to-map explanation. */
+.theme-methods .mast .active, .theme-methods .subtle { background: #203128; }
+.theme-methods .lead { color: #bdcfc3; }
+.theme-methods .subnav a, .theme-methods .panel, .theme-methods .heatcard,
+.theme-methods .mapgrid figure { background: #1b2720; border-color: #34473c; }
+.theme-methods .parallel div, .theme-methods .box { background: #203128; border-color: #577b63; }
+.theme-methods .parallel div + div { background: #222e28; border-color: #485b4e; }
+.theme-methods .bar, .theme-methods .scenebar i { background: #33453a; }
+.theme-methods .heatmap { background: #34473c; }
+.theme-methods .heatmap span { background: #1d2a22; }
+.theme-methods .heatmap span.off { background: #0c1110; }
+.theme-methods .scorebig { color: #9dd5e9; }
+.theme-methods .pilot { background: #111; }
+.theme-methods .mast { flex-wrap: wrap; align-items: center; }
+.theme-methods .mast span:last-child { display: flex; flex-wrap: wrap; }
+
+/* Score-selected image and biogeographic pair galleries. */
+.theme-pairs .card, .theme-pairs article, .theme-pairs .pair,
+.theme-pairs .map { background: #1b2720; border-color: #34473c; }
+.theme-pairs .language, .theme-pairs .note, .theme-pairs .evidence,
+.theme-pairs .nav a { background: #203128; }
+.theme-pairs .concept { background: #26372b; border-color: #597063; }
+.theme-pairs .meta, .theme-pairs .limit, .theme-pairs .caption,
+.theme-pairs .footer { color: #aebfb5; }
+.theme-pairs .scene img, .theme-pairs .scenes img { background: #25342b; }
+.theme-pairs td, .theme-pairs th { border-color: #34473c; }
+
+/* National and city support-adaptive atlas. Precomputed map colours stay intact. */
+.theme-city .controls, .theme-city .note { background: #203128; }
+.theme-city figure { background: #1b2720; }
+.theme-city select { background: #1b2720; color: #e9f0eb; border: 1px solid #597063; }
+.theme-city td, .theme-city th { border-color: #34473c; }

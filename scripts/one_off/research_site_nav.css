@@ -1,0 +1,7 @@
+.research-topnav{display:flex;align-items:center;gap:24px;min-height:56px;padding:10px clamp(16px,3vw,42px);background:#0b191d;color:#e9f2ee;border-bottom:1px solid #345056;font:14px/1.35 system-ui,Arial,sans-serif;position:relative;z-index:30}
+.research-topnav .research-brand{flex:none;color:#e9f2ee;text-decoration:none;font-weight:750;letter-spacing:.015em}
+.research-topnav .research-links{display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:thin}
+.research-topnav a{color:#bdd0ce;text-decoration:none;padding:7px 10px;border-radius:5px;white-space:nowrap}
+.research-topnav a:hover,.research-topnav a[aria-current=page]{color:#0b1b19;background:#b0e9cf}
+.research-topnav a:focus-visible{outline:2px solid #eec38b;outline-offset:2px}
+@media(max-width:760px){.research-topnav{align-items:flex-start;flex-direction:column;gap:4px;padding:10px 15px}.research-topnav .research-links{max-width:100%;padding-bottom:2px}}

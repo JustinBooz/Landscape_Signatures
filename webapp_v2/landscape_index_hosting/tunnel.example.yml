@@ -1,0 +1,8 @@
+# Example for a NEW dedicated named Tunnel. Do not overwrite the existing
+# predict.landscape-signatures.com Tunnel configuration.
+tunnel: <NEW_TUNNEL_UUID>
+credentials-file: /home/jubooz/.cloudflared/<NEW_TUNNEL_UUID>.json
+ingress:
+  - hostname: index-api.landscape-signatures.com
+    service: http://127.0.0.1:8772
+  - service: http_status:404

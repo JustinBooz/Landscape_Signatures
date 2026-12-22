@@ -163,6 +163,27 @@ _VARIANT_CONFIG = {
         "out_subdir": "outputs_v2_vitl",
         "embedding_dim": 1024,
     },
+    # Isolated-signal recomputation (user 2026-09-24 03:50; v2/isolated_signal_recomputation_prereg.md):
+    # frame vectors rebuilt from the converged ViT-L region dictionary by 7B row —
+    # capture-removed (primary), full reconstruction and landscape-only (controls).
+    # Written by scripts/one_off/isolated_signal_reconstruction.py; no .pt shards.
+    # NOT in all_variant_output_dirs() (never a cross-backbone peer of the trio).
+    "vitl_iso_v2": {"pt_dir": "/home/jubooz/landscape_signatures/training_data_v2_vitl_UNUSED", "out_subdir": "outputs_v2_vitl_iso", "embedding_dim": 1024},
+    "vitl_rec_v2": {"pt_dir": "/home/jubooz/landscape_signatures/training_data_v2_vitl_UNUSED", "out_subdir": "outputs_v2_vitl_rec", "embedding_dim": 1024},
+    "vitl_lo_v2": {"pt_dir": "/home/jubooz/landscape_signatures/training_data_v2_vitl_UNUSED", "out_subdir": "outputs_v2_vitl_lo", "embedding_dim": 1024},
+    # Tunnel-evidence atoms excluded from the capture/mixed-removed ViT-L arm.
+    # Separate output generation: old iso PCA, geometry and regions cannot be reused.
+    "vitl_tunnel_v2": {"pt_dir": "/home/jubooz/landscape_signatures/training_data_v2_vitl_UNUSED", "out_subdir": "outputs_v2_vitl_tunnel", "embedding_dim": 1024},
+    # Dense eligible-image geometry population, preserving original 7B rows in
+    # original_row.npy. This is separate from the all-row ViT-L region arm.
+    "vitl_content_v2": {"pt_dir": "/home/jubooz/landscape_signatures/training_data_v2_vitl_UNUSED", "out_subdir": "outputs_v2_vitl_content_geometry", "embedding_dim": 1024},
+    # Region-first exterior sensitivity: dense eligible rows with exact original-row map.
+    # This is a provisional axis/geometry population, not a certified clean-exterior corpus.
+    "vitl_regionfirst_v2": {"pt_dir": "/home/jubooz/landscape_signatures/training_data_v2_vitl_UNUSED", "out_subdir": "outputs_v2_vitl_regionfirst_geometry", "embedding_dim": 1024},
+    # All region atoms retained under the same provisional part bits. Sensitivity only.
+    "vitl_regionfirst_allatom_v2": {"pt_dir": "/home/jubooz/landscape_signatures/training_data_v2_vitl_UNUSED", "out_subdir": "outputs_v2_vitl_regionfirst_all_atom_geometry", "embedding_dim": 1024},
+    "vitl_exterior_v1_v2": {"pt_dir": "/home/jubooz/landscape_signatures/training_data_v2_vitl_UNUSED", "out_subdir": "outputs_v2_vitl_exterior_v1_geometry", "embedding_dim": 1024},
+    "vitl_maskaware_regionmean_v2": {"pt_dir": "/home/jubooz/landscape_signatures/training_data_v2_vitl_UNUSED", "out_subdir": "outputs_v2_vitl_maskaware_regionmean_geometry", "embedding_dim": 127},
     # Synthetic known-answer validation (synthetic_validation.py): datasets with
     # known K / intrinsic dim / topology are run through the REAL steps to verify
     # the machinery. The harness writes the normed memmap + manifest directly
@@ -328,6 +349,13 @@ LEIDEN_RESOLUTIONS = [0.25, 0.5, 1.0, 2.0, 4.0]
 # is NOT the canonical reference, and no step loads "the reference clustering" from it.
 REF_PCA = 256
 REF_K = 100
+if (VARIANT == 'vitl_maskaware_regionmean_v2'
+        and str(os.environ.get('REDUCTION_TAG', '')).endswith('_atomtoken_exact')):
+    # The masked 8x8 sparse-atom token instrument exact-reranks its candidates to 50
+    # exact neighbors. Every '*_atomtoken_exact' tag (pooled native127 shortlist, or the
+    # audited sketch family, 2026-09-25) uses that direct-token graph; the pooled
+    # native127 tag itself keeps k=100.
+    REF_K = 50
 REF_GRAPH = "snn_jaccard"
 REF_RES = 1.0
 REF_SEED = 0
@@ -684,6 +712,24 @@ def cross_method_consensus_path():
 def cross_paradigm_path():
     """Per-cluster cross-paradigm gate: density recovery + modal separation (s07h)."""
     return os.path.join(OUTPUT_DIR, "cross_paradigm_support.parquet")
+
+def graded_concordance_profiles_path():
+    """Per-community continuous clustering-concordance profile (s07j)."""
+    return os.path.join(OUTPUT_DIR, "graded_concordance_profiles.parquet")
+
+def graded_concordance_curves_path():
+    """Community- and row-weighted threshold curves for the s07j profile."""
+    return os.path.join(OUTPUT_DIR, "graded_concordance_curves.parquet")
+
+def graded_concordance_source_methods_path():
+    """Per-method/per-community nuisance-stratified co-association (s07j)."""
+    return os.path.join(OUTPUT_DIR, "graded_concordance_source_methods.parquet")
+
+def graded_concordance_summary_path():
+    return os.path.join(OUTPUT_DIR, "graded_concordance_summary.json")
+
+def graded_concordance_report_path():
+    return os.path.join(OUTPUT_DIR, "graded_concordance_report.md")
 
 def cross_method_point_consensus_path():
     return os.path.join(OUTPUT_DIR, "cross_method_point_consensus.npy")

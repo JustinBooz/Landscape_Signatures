@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>QUALISCAPES Responses</title>
+<link rel="stylesheet" href="styles.css">
+<style>html{font-size:16px} .card{max-width:1200px} .scroll{overflow-x:auto}</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <div class="part">QUALISCAPES · study team only</div>
+    <h1>Questionnaire responses</h1>
+    <label class="field">Admin token <input id="token" type="password" autocomplete="off"></label>
+    <p><button class="btn small" id="load" type="button">Load</button>
+       <label class="note"><input type="checkbox" id="auto"> refresh every 30 s</label></p>
+    <p id="msg" class="hint"></p>
+  </div>
+  <div class="card" id="out" hidden>
+    <p id="summary"></p>
+    <p>
+      <button class="btn ghost small" data-dl="wide" type="button">Download wide CSV (one row per session)</button>
+      <button class="btn ghost small" data-dl="long" type="button">Download long CSV (one row per answer)</button>
+      <button class="btn ghost small" data-dl="json" type="button">Download everything (JSON)</button>
+    </p>
+    <div class="scroll"><table><thead><tr><th>Participant</th><th>Started</th><th>Status</th><th>Answers</th>
+      <th>Revision primary / backup</th><th>Device</th><th>Session</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="note"><a href="./">Back to the questionnaire start screen</a></p>
+  </div>
+</main>
+<script type="module">
+import { mergeSnapshots, longTable, wideTable, toCsv } from "./export_format.js";
+const $ = (id) => document.getElementById(id);
+let data = null, merged = [], timer = null;
+$("token").value = sessionStorage.getItem("qs.admin") || "";
+
+async function load() {
+  $("msg").textContent = "Loading…";
+  try {
+    const res = await fetch("/api/admin/export", { headers: { authorization: "Bearer " + $("token").value } });
+    if (!res.ok) throw new Error(res.status === 401 ? "Wrong admin token." : (await res.json().catch(() => ({}))).error || "HTTP " + res.status);
+    data = await res.json();
+  } catch (e) { $("msg").textContent = e.message; return; }
+  sessionStorage.setItem("qs.admin", $("token").value);
+  merged = mergeSnapshots(data);
+  const done = merged.filter((m) => m.state.status === "completed").length;
+  const mismatch = merged.filter((m) => m.revisions.primary !== m.revisions.backup).length;
+  $("msg").textContent = "";
+  $("summary").textContent = `${merged.length} sessions (${done} completed) · primary database ${data.primary_ok ? "OK" : "UNAVAILABLE"} · ` +
+    `backup database ${data.backup_ok ? "OK" : "UNAVAILABLE"} · ${mismatch ? mismatch + " session(s) differ between the two databases" : "both databases agree"} · ${data.exported_at}`;
+  $("rows").replaceChildren(...merged.slice().reverse().map((m) => {
+    const s = m.state, tr = document.createElement("tr");
+    const cells = [s.participant_code, (s.started_at || "").slice(0, 16).replace("T", " "), s.status,
+      Object.values(s.answers || {}).filter((a) => a.value !== null && a.value !== undefined).length,
+      `${m.revisions.primary ?? "missing"} / ${m.revisions.backup ?? "missing"}`, s.device_id, s.session_id];
+    for (const c of cells) { const td = document.createElement("td"); td.textContent = c; tr.append(td); }
+    return tr;
+  }));
+  $("out").hidden = false;
+}
+function save(name, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.append(a); a.click(); a.remove();
+}
+document.querySelectorAll("[data-dl]").forEach((b) => b.addEventListener("click", () => {
+  const stamp = new Date().toISOString().slice(0, 19).replace(/:/g, "");
+  const states = merged.map((m) => m.state);
+  if (b.dataset.dl === "wide") save(`responses_wide_${stamp}.csv`, toCsv(wideTable(states)), "text/csv");
+  if (b.dataset.dl === "long") save(`responses_long_${stamp}.csv`, toCsv(longTable(states)), "text/csv");
+  if (b.dataset.dl === "json") save(`export_${stamp}.json`, JSON.stringify(data, null, 1), "application/json");
+}));
+$("load").addEventListener("click", load);
+$("auto").addEventListener("change", () => { clearInterval(timer); if ($("auto").checked) timer = setInterval(load, 30000); });
+</script>
+</body>
+</html>

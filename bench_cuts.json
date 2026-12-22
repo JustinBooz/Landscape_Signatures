@@ -1,0 +1,16 @@
+{
+ "n_layer_graphs": 32,
+ "identical_parts": 32,
+ "ncut_maxabs_max": 0.0,
+ "per_layer_ms_median": {
+  "affinity_s": 22.5,
+  "eigh_s": 83.3,
+  "lanczos_s": 19.8
+ },
+ "per_photo_4_layers_s": {
+  "affinity_s": 0.09,
+  "eigh_s": 0.333,
+  "lanczos_s": 0.079
+ },
+ "blas_threads": "1"
+}

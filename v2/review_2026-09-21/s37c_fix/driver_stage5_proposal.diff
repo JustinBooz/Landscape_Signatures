@@ -1,0 +1,38 @@
+--- a/scripts/one_off/_run_region_crop_captions.sh	2026-09-21 18:50:04.444429519 +0200
++++ b/scripts/one_off/_run_region_crop_captions.sh	2026-09-21 18:50:04.456884204 +0200
+@@ -40,13 +40,28 @@
+ # [4] caption lanes (the targeted driver; its stages 0-2 skip on the artifacts above)
+ if [ -f "$STORE/TARGETED_CAPTIONS_DONE.marker" ]; then say "[4] captions DONE — skip"; else
+   env CAPTION_STORE=$STORE MODELS="molmo2 gemma4" /usr/bin/bash scripts/one_off/_run_targeted_captions.sh || die "caption lanes"; fi
+-# [5] terms. HELD by default since 2026-09-21 16:20 while the user rules on it: as coded s37c reads the channel-B file F20
+-# withdrew (s37c:199, audit F26), its z-variance omits the 1/(n-y) term so a near-ubiquitous word ("image", 82.6 % of
+-# gemma4 captions) sets the maxT bar for every term, and it builds dense crops x terms matrices of ~21-38 GB. Confirmed by
+-# the 2026-09-21 assessment and independently by the review session. Release: delete $STORE/terms/HOLD_S37C_TERMS.
+-# When released it now enters the ONE memory-gated queue (it was a bare python call).
+-if [ -f "$STORE/terms/REGION_CROP_TERMS_DONE.marker" ]; then say "[5] terms DONE — skip"
++# [5] terms. HELD by default since 2026-09-21 16:20 while the user rules on it. Before the 2026-09-21 s37c fix
++# (results_1_audit F30) s37c read the channel-B file F20 withdrew (audit F26), scored terms with the Fightin'-Words z at
++# a0 = n_ON whose two-sided |z| maxT bar was set by common terms' large negative z, tested crop pairs of one capture
++# sequence as independent, and built dense crops x terms matrices of ~21-38 GB. Release: delete $STORE/terms/HOLD_S37C_TERMS.
++# CPU stages, each through the ONE memory-gated queue; each skips on its artifact:
++#   [5a] discard candidates (spaCy lg models, ~3.5 GB)  [5b] STOP until the user's approval file exists
++#   [5c] random-dictionary crop sets                    [5d] band (same test on the random sets)
++#   [5e] terms (s37c run)                               [5f] precision (s37d run)
++if [ -f "$STORE/terms/REGION_CROP_TERMS_DONE.marker" ] && [ -f "$STORE/terms/NAME_PRECISION_DONE.marker" ]; then say "[5] terms + precision DONE — skip"
+ elif [ -f "$STORE/terms/HOLD_S37C_TERMS" ]; then say "[5] terms HELD ($(head -1 "$STORE/terms/HOLD_S37C_TERMS")); delete that file to release"; say "captions complete; terms not run"; exit 0
+ else
+-  ( cd graph_pipeline && /usr/bin/bash ../scripts/one_off/_gated_run.sh 45 s37c-terms env CAPTION_STORE=$STORE CUDA_VISIBLE_DEVICES= "$PY" s37c_region_crop_terms.py run ) >> "$LOG" 2>&1 || die "terms"; fi
++  KEY=$(basename "$(realpath "$STORE")"); APPROVAL="config/s37c_discard_approved_${KEY}.yaml"
++  GR="../scripts/one_off/_gated_run.sh"
++  [ -s "$STORE/terms/discard/discard_candidates.parquet" ] || \
++    ( cd graph_pipeline && /usr/bin/bash $GR 8 s37c-discard env CAPTION_STORE=$STORE CUDA_VISIBLE_DEVICES= "$PY" s37c_discard_candidates.py run ) >> "$LOG" 2>&1 || die "discard candidates"
++  if [ ! -s "$APPROVAL" ]; then say "[5b] discard candidates ready ($STORE/terms/discard/discard_candidates.md); waiting for the user's decisions in $APPROVAL"; exit 0; fi
++  [ -s "$STORE/terms/band/random_sets.parquet" ] || \
++    ( cd graph_pipeline && /usr/bin/bash $GR 4 s37c-randsets env CAPTION_STORE=$STORE CUDA_VISIBLE_DEVICES= "$PY" s37c_random_band.py select ) >> "$LOG" 2>&1 || die "random sets"
++  [ -s "$STORE/terms/band/band_meta.json" ] || \
++    ( cd graph_pipeline && /usr/bin/bash $GR 10 s37c-band env CAPTION_STORE=$STORE CUDA_VISIBLE_DEVICES= "$PY" s37c_region_crop_terms.py band ) >> "$LOG" 2>&1 || die "band"
++  [ -f "$STORE/terms/REGION_CROP_TERMS_DONE.marker" ] || \
++    ( cd graph_pipeline && /usr/bin/bash $GR 10 s37c-terms env CAPTION_STORE=$STORE CUDA_VISIBLE_DEVICES= "$PY" s37c_region_crop_terms.py run ) >> "$LOG" 2>&1 || die "terms"
++  ( cd graph_pipeline && /usr/bin/bash $GR 8 s37d-precision env CAPTION_STORE=$STORE CUDA_VISIBLE_DEVICES= "$PY" s37d_name_precision.py run ) >> "$LOG" 2>&1 || die "precision"
++fi
+ say "ALL DONE — $STORE/terms/region_crop_terms_report.md"

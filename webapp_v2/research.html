@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>What the landscapes reveal · Landscape Signatures</title>
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/explorer-theme.css">
+  <style>
+    body{margin:0;background:#000;color:#eee;font-family:Areal,Arial,sans-serif;line-height:1.65}
+    .reading{max-width:1120px;margin:auto;padding:clamp(24px,5vw,72px)}
+    .reading h1,.reading h2,.reading h3{font-weight:400;line-height:1.12;letter-spacing:-.035em;color:#fff}
+    .reading h1{font-size:clamp(42px,6vw,80px);max-width:920px;margin:.2em 0 .5em}
+    .reading h2{font-size:clamp(30px,4vw,48px);max-width:850px;margin:.3em 0 .6em}
+    .reading h3{font-size:24px}.reading p{max-width:780px;font-size:17px;margin:1em 0}
+    .reading .lead{font-size:clamp(20px,2.2vw,26px);color:#ddd;line-height:1.55}
+    .reading .overline{color:#b5b5b5;text-transform:uppercase;letter-spacing:.13em;font-size:12px}
+    .reading section{padding:clamp(32px,5vw,65px) 0;border-top:1px solid #303030}
+    .reading header{padding:0 0 50px}.reading a{color:#eee;text-decoration:underline;text-underline-offset:.25em}
+    .reading .jump{display:inline-block;margin:8px 22px 10px 0}.reading figure{margin:26px 0;background:#0c0c0c;border:1px solid #242424;border-radius:3px;overflow:hidden}
+    .reading figure img{display:block;width:100%;height:auto}.reading figcaption{padding:16px 20px;color:#c1c1c1;font-size:14px;line-height:1.6}
+    .reading .pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.reading .pair figure{margin:12px 0}
+    .reading details{border-top:1px solid #333;margin-top:24px;padding:16px 0;color:#bbb}.reading summary{cursor:pointer;color:#ddd}
+    .reading details p,.reading details li{font-size:15px}.reading .principle{border-left:2px solid #acbdaa;padding:2px 0 2px 22px;margin:30px 0}
+    .reading .principle p{font-size:21px}.reading .small{font-size:14px;color:#aaa}.reading footer{padding:30px 0}
+    @media(max-width:700px){.reading .pair{grid-template-columns:1fr}.reading{padding:26px 22px}.reading section{padding:35px 0}}
+  </style>
+</head>
+<body>
+<main class="reading">
+  <header>
+    <p class="overline">What we have learned</p>
+    <h1>A country of connected differences.</h1>
+    <p class="lead">A suburb, a forest edge and a mountain village can each feel recognisable. But which visible features give them that character, how widely do those features recur, and where do they change?</p>
+    <p>Computer vision models make it possible to compare recurring visual features across millions of photographs. Landscape Signatures uses that ability to follow their combinations across places and test how those patterns relate to other descriptions of the landscape.</p>
+    <p>That gives us a way to investigate familiar impressions with evidence: to ask what makes places alike, what makes them different, and what a regional label leaves out.</p>
+    <a class="jump" href="/#/manifold" target="_top">Explore the Swiss Manifold →</a>
+    <a class="jump" href="/#/atlas" target="_top">Open the Atlas →</a>
+  </header>
+
+  <section>
+    <p class="overline">01 / Character is a combination</p>
+    <h2>Landscape character does not fit into a few visual boxes.</h2>
+    <p>Broad contrasts recur in the measurements: streets and fields, wooded ground and open roads, Alpine terrain and built surroundings. But individual places combine these features in different proportions. Changing the scale reveals further differences.</p>
+    <p>The leading directions reproduce more reliably than many later individual directions. A small set describes substantial variation, while a much larger set is needed to describe most measured patch differences. The result is richer than a short catalogue of landscape types.</p>
+    <div class="pair">
+      <figure><img loading="lazy" src="/graph_pipeline/outputs_v2_vitl_sparse_atom_gram_20260925/direction_atlas_r1024/maps/d010.png" alt="Geographic scores for visual direction 10"><figcaption>One measured contrast connects glacier and mountain-peak descriptions with Alpine locations, and urban descriptions with other places. It combines several visual qualities.</figcaption></figure>
+      <figure><img loading="lazy" src="/graph_pipeline/outputs_v2_vitl_sparse_atom_gram_20260925/direction_atlas_r1024/maps/d013.png" alt="Geographic scores for visual direction 13"><figcaption>Another contrast is associated with field, corn and wheat descriptions at one end and apartment-related descriptions at the other. The images help show what those words capture.</figcaption></figure>
+    </div>
+    <div class="principle"><p>A map can reveal regional character without proving that every boundary separates a distinct landscape type.</p></div>
+    <details><summary>How much variation do the directions describe?</summary>
+      <p>The exact spectrum of retained sparse patch measurements reaches 50% coverage with 22 directions, 75% with 166 and 90% with 1,004. These percentages describe variation in image measurements, not the proportion of landscape meaning explained or the share of Switzerland represented.</p>
+      <figure><img loading="lazy" src="/graph_pipeline/outputs_v2_vitl_sparse_atom_gram_20260925/campaign_findings_20260927/assets/spectrum_stability.svg" alt="Cumulative patch variation and reproducibility of fitted directions"><figcaption>The coverage curve describes how much of the measured variation is retained. Individual direction matches become weaker further down the spectrum, even where groups of directions still describe a repeatable span.</figcaption></figure>
+      <p>Grouping methods support broad organisation but disagree on many boundaries. Image source also shapes the groups, so they remain evidence about photographed appearances rather than a certified classification of natural landscape types.</p>
+    </details>
+    <a class="jump" href="/#/atlas?layer=axes" target="_top">Map the visual directions →</a>
+    <a class="jump" href="/#/examples" target="_top">Inspect photographs and words →</a>
+  </section>
+
+  <section>
+    <p class="overline">02 / Geography, with more than one reading</p>
+    <h2>Familiar regions explain part of the picture.</h2>
+    <p>The visual patterns partly correspond to established agricultural and biogeographic regions. That is useful supporting evidence: a method starting from photographs can recover some structure recognised through other kinds of information.</p>
+    <p>Yet most measured variation remains within those reference categories. Two places with the same official landscape label can look different, and similar visible qualities can cross a formal boundary. The atlas makes those distinctions available to inspect.</p>
+    <figure><img loading="lazy" src="/graph_pipeline/outputs_v2_vitl_sparse_atom_gram_20260925/campaign_findings_20260927/assets/external_evidence.svg" alt="Comparison of visual profiles with external landscape classifications and geographic baselines"><figcaption>Landscape categories predict some visual differences in held-out places, but location alone also predicts much of that structure. Agreement supports a connection; it does not identify its cause or prove that both methods measure the same feature.</figcaption></figure>
+    <p>The municipal comparison with residents' descriptions is also encouraging for some familiar elements, including mountains and valleys, fields, farms and woodland. It is much less informative for other elements, and sparse survey responses limit what can be concluded locally.</p>
+    <details><summary>What the external comparisons can and cannot establish</summary>
+      <p>National reference categories account for approximately 24–38% of held-out visual-profile variation in these tests. The comparisons consider multiple map scales and match the number of regions where appropriate. Reference maps overlap in their origins, and geography and photographic sampling can produce agreement even without identical visual meanings.</p>
+      <p>The resident survey joins 869 municipalities to the image geography, but the median municipality has only one respondent; the main displayed analysis requires at least three. The mountains-and-valleys prediction is close to a geographic baseline. These are municipal associations, not validated labels for every photograph or neighbourhood.</p>
+      <a href="/graph_pipeline/outputs_v2_vitl_sparse_atom_gram_20260925/campaign_findings_20260927/index.html#external">Inspect the full comparisons and survey results →</a>
+    </details>
+    <a class="jump" href="/#/atlas?layer=regions" target="_top">Explore the national regions →</a>
+  </section>
+
+  <section>
+    <p class="overline">03 / What a national view misses</p>
+    <h2>Looking closer can reveal a different set of contrasts.</h2>
+    <p>A contrast that matters across Switzerland may reveal little about the differences between neighbouring streets. We tested how much extra visual structure appears within geographic areas and within groups of similar photographs.</p>
+    <p>The extra contribution is usually modest inside broad geographic categories. Some visual groups contain much stronger additional structure. This tells us where a national description is insufficient, and where more detailed photographic interpretation is worthwhile.</p>
+    <figure><img loading="lazy" src="/graph_pipeline/outputs_v2_vitl_sparse_atom_gram_20260925/campaign_findings_20260927/assets/local_gains.svg" alt="Additional variation described by local directions across geographic and visual contexts"><figcaption>Each dot is a smaller context. The added directions are evaluated on a separate geographic half, so the gain must extend beyond the photographs used to find it. Strong local gains do not by themselves establish what the contrast means.</figcaption></figure>
+    <p>The city maps offer a complementary view: they group neighbouring areas by their measured appearance and show how those divisions change with detail and photographic support. A smaller drawing cell does not create information where photographs are sparse.</p>
+    <details><summary>How to read local patterns responsibly</summary>
+      <p>Local-axis gains are measured after 256 global directions, across 483 overlapping contexts. Gains from overlapping contexts cannot be added together. The strongest local directions have not yet been photographically named; capture differences can contribute.</p>
+      <p>The city maps use a 50 m drawing grid with a variable surrounding window for each estimate. Their 10 and 5 km views crop the same fitted 15 km map. Repeatability and source-sensitivity panels help show where the apparent divisions depend on the observations or measurement choices.</p>
+    </details>
+    <a class="jump" href="/#/cities" target="_top">Explore a city →</a>
+  </section>
+
+  <section>
+    <p class="overline">04 / Distinctive here, familiar elsewhere?</p>
+    <h2>A place can stand out locally and still resemble distant places.</h2>
+    <p>A suburban area could differ strongly from its rural surroundings while resembling suburbs elsewhere. A village could share its region's materials and forms yet have a less common overall visual profile. These are different questions, and the atlas keeps them distinguishable.</p>
+    <p>Comparing nearby surroundings asks whether a place stands out in its current context. Comparing distant visual analogues asks how widely a similar measured appearance recurs. The second comparison is relevant to questions about homogeneity, provided the source images and photographic coverage are also considered.</p>
+    <div class="principle"><p>Visual recurrence is measurable. A claim that landscapes are becoming more alike requires evidence of change over time.</p></div>
+    <details><summary>What the distant comparison measures</summary>
+      <p>The available exploratory comparison uses 40,570 place profiles and all 1,024 published directions. It measures distance to similar profiles beyond several geographic separations, with the 1st, 5th and 20th analogues reported. The 50 km separation and 20th analogue are display choices, not natural boundaries or validated thresholds of sameness.</p>
+      <p>The distance describes similarity in this measured representation. A percentile is a relative rank among observed places, not a probability of uniqueness. Photographic interpretation, source differences and uneven coverage remain relevant.</p>
+    </details>
+    <a class="jump" href="/#/manifold" target="_top">Explore the Swiss Manifold →</a>
+  </section>
+
+  <section>
+    <p class="overline">Why the method matters</p>
+    <h2>Useful evidence can occupy only part of a photograph.</h2>
+    <p>A dashboard can obscure the bottom of an otherwise informative view. An exterior glimpse can sit inside an unsuitable image. Analysing retained image parts lets the method use supported exterior evidence while preserving where it occurred in the photograph.</p>
+    <p>Buildings, infrastructure, farmland and nature all belong to the visible exterior environment studied here. The aim is to reduce capture effects and enclosed interiors, not to define landscape as only natural scenery.</p>
+    <p>Photographs and associated words provide the route back from a numerical contrast to something we can inspect. Words are clues that need visual judgment: a repeatable association does not make a word the complete meaning of an axis.</p>
+    <details><summary>Which results are shown, and what remains uncertain?</summary>
+      <p>The photographs and figures in this evidence review describe the completed sparse-atom generation. A vision transformer measures appearance in image patches; the retained ViT-L patch measurements are expressed through a sparse dictionary. Directions describe variation across those measurements, and image-score averages support its geographic maps. The Atlas now also offers maps from a newer model of visual content and arrangement. Its measurements belong to a separate generation and should be compared with the earlier maps as such.</p>
+      <p>The photographs are not a uniform survey of Switzerland. Roads, contributors, seasons, cameras and masks affect what is observed. Colour compresses many measurements into three channels; it helps exploration but cannot preserve every difference. Region counts and display settings describe choices in the instrument, not an authoritative number of landscape types.</p>
+    </details>
+    <a class="jump" href="/#/methods" target="_top">Follow a photograph through the method →</a>
+    <a class="jump" href="/graph_pipeline/outputs_v2_vitl_sparse_atom_gram_20260925/campaign_findings_20260927/index.html">Read the full evidence report →</a>
+  </section>
+  <footer><p class="small">All figures above reuse the published measurements. Their linked record preserves the evidence, settings and limitations behind each result.</p></footer>
+</main>
+</body>
+</html>

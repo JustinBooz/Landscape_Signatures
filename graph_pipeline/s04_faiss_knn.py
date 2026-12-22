@@ -172,6 +172,8 @@ def _build_index(data, tag):
 
 def _search_knn(index, data, k, tag, is_gpu=False, input_fp=None):
     """Search for k nearest neighbors. Returns (distances, neighbors)."""
+    if config.VARIANT == "vitl_maskaware_regionmean_v2" and tag == "native127":
+        return _search_knn_checkpointed(index, data, k, tag, is_gpu, input_fp)
     neighbors_path = config.knn_neighbors_path_tag(tag, k)
     distances_path = config.knn_distances_path_tag(tag, k)
 
@@ -233,6 +235,54 @@ def _search_knn(index, data, k, tag, is_gpu=False, input_fp=None):
     logger.info(f"    Saved: {neighbors_path}, {distances_path}")
 
     return all_distances, all_neighbors
+
+
+def _search_knn_checkpointed(index, data, k, tag, is_gpu, input_fp):
+    """Batch-resumable candidate search for the masked atom-token instrument."""
+    n = len(data)
+    npth = config.knn_neighbors_path_tag(tag, k)
+    dpth = config.knn_distances_path_tag(tag, k)
+    if os.path.exists(npth) and os.path.exists(dpth):
+        config.check_input_fingerprint(_recorded_knn_fp(tag), input_fp,
+                                       f"s04 final candidate kNN ({tag})", log=logger)
+        return np.load(dpth, mmap_mode="r"), np.load(npth, mmap_mode="r")
+    pn, pd = npth + ".partial.npy", dpth + ".partial.npy"
+    progress = os.path.join(config.OUTPUT_DIR, f"knn_progress_k{k}_{tag}.json")
+    expected = dict(input_fingerprint=input_fp, n=n, k=k, tag=tag)
+    start = 0
+    if os.path.exists(progress):
+        with open(progress) as f:
+            receipt = json.load(f)
+        assert all(receipt.get(key) == value for key, value in expected.items())
+        assert os.path.exists(pn) and os.path.exists(pd)
+        start = int(receipt["next_row"])
+        near = np.load(pn, mmap_mode="r+")
+        dist = np.load(pd, mmap_mode="r+")
+        assert near.shape == dist.shape == (n, k)
+        logger.info(f"  [CHECKPOINT] candidate search resumes at {start:,}/{n:,}")
+    else:
+        near = np.lib.format.open_memmap(pn, mode="w+", dtype=np.int64, shape=(n, k))
+        dist = np.lib.format.open_memmap(pd, mode="w+", dtype=np.float32, shape=(n, k))
+    batch = 5000 if is_gpu else 50000
+    t0 = time.time()
+    for row in range(start, n, batch):
+        end = min(row + batch, n)
+        D, I = index.search(data[row:end].copy(), k)
+        dist[row:end] = D
+        near[row:end] = I
+        if (row // batch) % 20 == 0 or end == n:
+            near.flush(); dist.flush()
+            tmp = progress + ".tmp"
+            with open(tmp, "w") as f:
+                json.dump(dict(expected, next_row=end), f, indent=2)
+            os.replace(tmp, progress)
+            logger.info(f"    k={k} checkpointed candidate search: {end:,}/{n:,} "
+                        f"({time.time()-t0:.0f}s this invocation)")
+    near.flush(); dist.flush()
+    os.replace(pn, npth); os.replace(pd, dpth)
+    _write_knn_meta(tag, input_fp, [k])
+    logger.info(f"  candidate search complete: {n:,} rows, k={k}")
+    return dist, near
 
 
 def _recall_diagnostics(data, tag):
@@ -593,6 +643,10 @@ def run():
 
     del index, gpu_res
     gc.collect()
+
+    if config.VARIANT == "vitl_maskaware_regionmean_v2":
+        logger.info("Candidate-only neighbor search complete; exact atom-token rerank follows.")
+        return
 
     # Recall diagnostics
     logger.info("\n--- FAISS Recall Diagnostics ---")

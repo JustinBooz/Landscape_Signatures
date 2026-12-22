@@ -1,0 +1,127 @@
+{
+ "tag": "depth_metric",
+ "mode": "moge",
+ "env": {
+  "python": "/media/jubooz/DISK_2/conda_envs/depth_metric/bin/python",
+  "prefix": "/media/jubooz/DISK_2/conda_envs/depth_metric",
+  "versions": {
+   "torch": "2.11.0+cu128",
+   "numpy": "2.4.6",
+   "scipy": "1.17.1",
+   "pillow": "12.3.0",
+   "ftfy": null,
+   "regex": null,
+   "pyarrow": null,
+   "moge": "3.0.0",
+   "flex_gemm": "1.0.0",
+   "setuptools": "78.1.0"
+  },
+  "threads": 6,
+  "numpy_blas": "scipy-openblas 0.3.31.188.0",
+  "torch_config_blas": [
+   "- Intel(R) MKL-DNN v3.10.2 (Git Hash f1d471933dc852f956fd05389f9313c7148783d5)",
+   "- LAPACK is enabled (usually provided by MKL)",
+   "- Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=70d99e998b4955e0049d13a98d77ae1b14db1f45, CUDA_VERSION=12.8, CUDNN_VERSION=9.19.0, CXX_COMPILER=/opt/rh/gcc-toolset-13/root/usr/bin/c++, CXX_FLAGS= -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DLIBKINETO_NOXPUPTI=ON -DUSE_FBGEMM -DUSE_MSLK -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -DC10_NODEPRECATED -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-dangling-reference -Wno-error=dangling-reference -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.11.0, USE_CUDA=ON, USE_CUDNN=ON, USE_CUSPARSELT=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=1, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF,"
+  ]
+ },
+ "started": "2026-09-21T21:17:42",
+ "code_sha1": "66a17b5b48898d2229068f84d19d7362f86c4d9c",
+ "rss_after_frames_GB": 0.48,
+ "moge_model": {
+  "ckpt_sha256": "9b41b7b9f65ad80aab7ad686f5e9cc0d1fd33f1964022618dfbcd52fc1fb7925",
+  "ckpt_sha256_s": 0.5,
+  "moge_commit": "74fbce054ebed49800de42d0ad0e83495065719a",
+  "moge_dirty": "",
+  "flexgemm_commit": "b2fadb29d41846c7981ade6801ffc689fae119cf",
+  "flexgemm_dirty": "",
+  "versions": {
+   "torch": "2.11.0+cu128",
+   "triton": "3.6.0",
+   "flex_gemm": "1.0.0",
+   "moge": "3.0.0",
+   "utils3d_moge": "1.7"
+  },
+  "flex_gemm_autotune_mode": "adaptive (default)",
+  "import_s": 0.87,
+  "import_shim": "flex_gemm import-time GPU-name lookup shimmed (patched during import only, restored after)",
+  "load_s": 2.1,
+  "load_warnings": [],
+  "weights_missing": [],
+  "weights_unexpected": [],
+  "n_params_M": 370.3,
+  "model_dtype": "torch.float32",
+  "num_tokens_range": [
+   1200,
+   3600
+  ],
+  "has_refiner": true,
+  "refiner_depth_resolution": 256,
+  "infer_signature": "(image: torch.Tensor, num_tokens: int = None, resolution_level: int = 9, force_projection: bool = True, apply_mask: bool = True, fov_x: Union[numbers.Number, torch.Tensor, NoneType] = None, refine_steps: int = 3, return_per_step: bool = False, use_fp16: bool = False) -> Dict[str, torch.Tensor]",
+  "load_total_s": 3.7,
+  "moge_cfg_sha1": "1afc5df5b99dfa309f585aa3a479500e28eec80f",
+  "moge_cfg_sha1_equals_stored": true
+ },
+ "rss_after_moge_load_GB": 3.39,
+ "frames": [],
+ "moge": [
+  {
+   "fov_x_in": null,
+   "fov_x_out_deg": 86.4381,
+   "t_s": 2.282,
+   "use_fp16": false,
+   "photo": 19,
+   "run": "est",
+   "precision": "fp32",
+   "primary": false,
+   "stored_moge_cfg_sha1": "1afc5df5b99dfa309f585aa3a479500e28eec80f",
+   "chw_sha1": "532d38fad9ee79efd6c2160ee1546d092aca87a1",
+   "fed_same_decoded_array_as_vitl": false
+  },
+  {
+   "fov_x_in": 89.99999999999999,
+   "fov_x_out_deg": 90.0,
+   "t_s": 1.94,
+   "use_fp16": false,
+   "photo": 19,
+   "run": "given",
+   "precision": "fp32",
+   "primary": true,
+   "stored_moge_cfg_sha1": "1afc5df5b99dfa309f585aa3a479500e28eec80f",
+   "chw_sha1": "532d38fad9ee79efd6c2160ee1546d092aca87a1",
+   "fed_same_decoded_array_as_vitl": false
+  },
+  {
+   "photo": 19,
+   "run": "est",
+   "precision": "fp16",
+   "error": "RuntimeError: Input type (c10::Half) and bias type (float) should be the same"
+  },
+  {
+   "photo": 19,
+   "run": "given",
+   "precision": "fp16",
+   "error": "RuntimeError: Input type (c10::Half) and bias type (float) should be the same"
+  },
+  {
+   "fov_x_in": null,
+   "fov_x_out_deg": 69.2617,
+   "t_s": 1.94,
+   "use_fp16": false,
+   "photo": 12,
+   "run": "est",
+   "precision": "fp32",
+   "primary": true,
+   "stored_moge_cfg_sha1": "1afc5df5b99dfa309f585aa3a479500e28eec80f",
+   "chw_sha1": "55a795793ea53dcc5d2182939614a5035f1c7222",
+   "fed_same_decoded_array_as_vitl": false
+  },
+  {
+   "photo": 12,
+   "run": "est",
+   "precision": "fp16",
+   "error": "RuntimeError: Input type (c10::Half) and bias type (float) should be the same"
+  }
+ ],
+ "peak_rss_GB": 3.39,
+ "finished": "2026-09-21T21:17:59"
+}

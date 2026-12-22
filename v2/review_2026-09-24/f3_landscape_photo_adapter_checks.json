@@ -1,0 +1,7 @@
+{
+  "two_axis_adapter_selection": "pass",
+  "unchanged_original_pilot_selection": "pass",
+  "producer_sha256": "07203d4655b1086ea66458dc13c824185726656872164e40d8d94e2af21e13d5",
+  "renderer_sha256": "69616b7f11fb1a4a2d1356aeaece782f5bc6dd595dd72a34201f5684c0074ab9",
+  "scope": "Selection-stage fixture only; archive extraction reuses existing renderer. No new F3-L photographs rendered before axes exist."
+}
