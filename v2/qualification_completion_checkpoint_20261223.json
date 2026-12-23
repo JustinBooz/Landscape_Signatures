@@ -1,0 +1,129 @@
+{
+  "schema": "qualification_completion_checkpoint/v1",
+  "created_utc": "2026-12-23T16:41:32.890681+00:00",
+  "scope": "completed city metadata operation and reviewed generated-only national engineering; no feature or production admission",
+  "C0": {
+    "status": "completed_and_independently_reviewed",
+    "source_commit": "93913933c826e1f0d1419288921f50475ed5e2b5",
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C0_join/full_city_v3_result_review.json",
+      "bytes": 45196,
+      "sha256": "80400793a5153c3d65c223a03b9b8d9c41bd42ff4b0cba43873942f61b07c9ec"
+    },
+    "review_text": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C0_join/full_city_v3_result_review.md",
+      "bytes": 7936,
+      "sha256": "0bec2cea4ed2882046a60971c69be74ff0eef8ba52fadc22e44e28f9d92f3f5a"
+    },
+    "summary": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C0_join/full_city_v3_run_20261223/summary.json",
+      "bytes": 4924335,
+      "sha256": "bb6fe1b57b5ce5777b8944260d95b9549b15cd6a253c808dfd59b8ffbc610b68"
+    },
+    "generation": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C0_join/full_city_v3_run_20261223/generation.json",
+      "bytes": 194,
+      "sha256": "683ad1b43fda3371a20b95fd3f86bffa73c8916e318a28c32ed910d360eb997a"
+    },
+    "database": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C0_join/full_city_v3_run_20261223/identity.sqlite",
+      "bytes": 735141888,
+      "review_time_sha256": "d631a5f15f0f5dea8d4a69ad250f3fea5b1c9d7afcc396f659b574b11d33315e"
+    },
+    "counts": {
+      "city_observations": 243517,
+      "shards": 1619,
+      "native_rows_including_two_canonical_targets": 243519,
+      "captures": 157959,
+      "dependence_groups": 16166,
+      "supported_native_views": 243018,
+      "biel_bundle_rows": 278751,
+      "biel_method_links": 199265,
+      "distinct_city_row_biel_unit_pairs": 47970,
+      "distinct_linked_city_rows": 37824,
+      "distinct_linked_biel_units": 21565,
+      "coordinate_block_conflicts_closed": 64,
+      "protection_records_all_access_denied": 1217585
+    },
+    "external_cost": {
+      "wall_seconds": 276.44,
+      "user_cpu_seconds": 249.86,
+      "system_cpu_seconds": 21.83,
+      "peak_rss_bytes": 387776512,
+      "physical_read_bytes": 32768,
+      "logical_read_bytes": 23438703093,
+      "cache_state": "warm; not a disk-throughput or national forecast"
+    },
+    "output_files": [
+      {
+        "name": "generation.json",
+        "bytes": 194,
+        "allocated_bytes": 4096
+      },
+      {
+        "name": "identity.sqlite",
+        "bytes": 735141888,
+        "allocated_bytes": 735260672
+      },
+      {
+        "name": "summary.json",
+        "bytes": 4924335,
+        "allocated_bytes": 4927488
+      }
+    ],
+    "final_logical_bytes": 740066417,
+    "final_allocated_bytes": 740192256,
+    "limitation": "protection memberships overlap; captures are not qualified independent visits; upstream sources were verified by the executed instrument but not rehashed by the result reviewer; canonical content hashes were not independently regenerated"
+  },
+  "national_roster": {
+    "status": "accepted_source_header_and_generated_fixture_scope_only",
+    "independent_tests_passed": 40,
+    "original_overlap_probes_rejected": 2,
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_roster_v1/independent_v3_review/review_receipt.json",
+      "bytes": 2063,
+      "sha256": "f24239b2eb7a972efc533734e6d738f503fcf7580ddf8c3fabcd2db07a6808a5"
+    },
+    "actual_roster_admitted": false,
+    "source": {
+      "path": "scripts/landscape_qualification/national/national_roster.py",
+      "bytes": 31982,
+      "sha256": "47ac44d1731a316832afaa3f70e096d354c4ea9667aebed86ec1502d6882720d"
+    },
+    "tests": {
+      "path": "scripts/landscape_qualification/national/test_national_roster.py",
+      "bytes": 16892,
+      "sha256": "5c4cc7a4dbc3bc9b10763c8dc6b30e35441a1e094e0f338072b597940accd23a"
+    }
+  },
+  "C1_reader_design": {
+    "status": "accepted_for_generated_regional_adapter_implementation",
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/actual_reader_plan_v1_independent/review_receipt.json",
+      "bytes": 8206,
+      "sha256": "cbc8e6ffb803152f3730230efd9279e8c312ec41f4ee073759c00206b11f49a1"
+    },
+    "source_bindings_checked": 34,
+    "critical_limits": [
+      "code or primary-mask support cannot establish dense presence",
+      "complete extraction missingness ledger required",
+      "support and weighting endpoints unresolved",
+      "two input passes plus all setup/readback/replay costs required",
+      "scene source strategy separate"
+    ]
+  },
+  "C2_parameter_constraint_design": {
+    "status": "accepted_for_generated_checker_implementation",
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C2/visual_constraints_source_review_v1_independent/review_receipt.json",
+      "bytes": 6279,
+      "sha256": "2b6a4496b7b085bc2ebcc602aab2c03af6a969a9687ce09f58865fdac2704acb"
+    },
+    "source_bindings_checked": 22,
+    "historical_numerics_sha256": "1539cc1384f46b93e8067214bda3cfc83b488636b0aa58842b860052b45f08f7",
+    "actual_parameter_operation_admitted": false
+  },
+  "gate_B_complete": false,
+  "feature_access_authorized": false,
+  "national_production_admitted": false
+}
