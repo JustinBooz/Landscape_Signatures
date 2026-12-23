@@ -1,0 +1,53 @@
+{
+  "created_at": "2026-12-23T16:01:15.819084+00:00",
+  "scope": "reviewed metadata-only city join and failure-report helper; no feature/production admission",
+  "independent_tests": {
+    "city_identity": 92,
+    "guarded_failure": 16,
+    "original_failure_probes_rejected": 7
+  },
+  "real_full_city_join_status": "admitted_not_yet_run_at_this_checkpoint",
+  "gate_B_complete": false,
+  "files": [
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/identity_join.py",
+      "bytes": 61265,
+      "sha256": "07855470aaa8accfac2dd2506c45da4f4acf9c2a3d86d3826b016a254668a9fc"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_identity_join.py",
+      "bytes": 26823,
+      "sha256": "adb630f314a0dc586bbfc6ab83da42658753883aa2ff07eeb288d2e399647120"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/guarded_failure.py",
+      "bytes": 7088,
+      "sha256": "14304b52b858777272d2816f01d6abf27cc7f3c519348771bffbf15b0a252e68"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_guarded_failure.py",
+      "bytes": 8891,
+      "sha256": "ca203d90cf3a76eb3972080b987450336d98f85250437069a1a4825325b5a653"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C0_join/independent_successor_v2_review/review_receipt.json",
+      "bytes": 2267,
+      "sha256": "3e6e9b8d4f3ec99cc4a66dbef24e574697be13d5450c06f36fff8146c659948f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C0_join/full_city_v2_admission.json",
+      "bytes": 1048,
+      "sha256": "f186d25a5e947462580d5f7149430d03dddce7a1c774cc78609618152cad6a0e"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C2/guard_repair_v1/independent_review.json",
+      "bytes": 1145,
+      "sha256": "d06b2c647a1f68110fdb97ceb8da8da2e3e7e686f57af1cb3435afd9acf85127"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C2/hq_visual_tables_setup_count_erratum.json",
+      "bytes": 1141,
+      "sha256": "12d591ae8406cc24e14c15603eb5bdfdc0f9721b9c48a16d6017c452a33e5806"
+    }
+  ]
+}
