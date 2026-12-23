@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "created_utc": "2026-12-23T15:46:14.586696+00:00",
+  "kind": "qualification_review_checkpoint",
+  "previous_source_checkpoint": "493a016871ea3b969309f4df42792417b035af98",
+  "evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223",
+  "evidence": [
+    {
+      "relative_to_evidence_root": "codex/A1_review/root_review.md",
+      "sha256": "6de67e11e12c0a565769a465f3aab13eeb5c926ba39439da816aab52bdbc954e",
+      "bytes": 3935
+    },
+    {
+      "relative_to_evidence_root": "codex/A1_review/root_boundary_reproductions.json",
+      "sha256": "587aacd9d22c0ce9d9a192c99f6067f9ee16a90de03d486a9cfacbc78803b3c6",
+      "bytes": 1513
+    },
+    {
+      "relative_to_evidence_root": "codex/A1_review/scientific_review_final_receipt.json",
+      "sha256": "a1642a6a1950d323e4e444afec0e0abd14b59219525e28810ff7876b2c30623b",
+      "bytes": 4378
+    },
+    {
+      "relative_to_evidence_root": "codex/C0_join/independent_successor_review/review_receipt.json",
+      "sha256": "30afe207fcf04c6caf1687c4fff603f7c96199da322364fac6915d0e453d7fa0",
+      "bytes": 3713
+    },
+    {
+      "relative_to_evidence_root": "codex/C0_join/independent_successor_review/review.md",
+      "sha256": "1842ae6b3e992ebaf83f9555b3ac68df3128aaa2537a64401b9143c398031e22",
+      "bytes": 7986
+    },
+    {
+      "relative_to_evidence_root": "codex/C0_join/visual_exposure/source_proof.json",
+      "sha256": "7d3968d726239efb01477b90deee1db109f4a5f98fadfe1a11da1dda5f6ca28e",
+      "bytes": 39249
+    },
+    {
+      "relative_to_evidence_root": "codex/C0_join/visual_exposure/independent_review.json",
+      "sha256": "f0101b82fd5c8529fe7c8e4cbbb317ae4160b99b7f16a1ab20219a9c6ec6eae2",
+      "bytes": 1485
+    },
+    {
+      "relative_to_evidence_root": "codex/C2/hq_visual_state_schema.json",
+      "sha256": "03046e768238a3a5b3cd2da72c6ba525756490a184a5b506e15d55cbbde0e65e",
+      "bytes": 9774
+    },
+    {
+      "relative_to_evidence_root": "codex/C2/hq_visual_tables.json",
+      "sha256": "8fed8340c6bf64bacf4218dbed905471ffbf98d85128631352e593695d4d3330",
+      "bytes": 19601
+    },
+    {
+      "relative_to_evidence_root": "codex/C2/tables_independent_review.json",
+      "sha256": "7cce64755b5642654cf5c5c6f61446d639b456436b284c329a1d0c92a7251095",
+      "bytes": 2394
+    }
+  ],
+  "dispositions": {
+    "city_A1": "repair_before_empirical_admission; A1r2 assigned to original Claude session",
+    "identity_successor_v1": "repair_before_actual_metadata_run",
+    "visual_exposure": "source_semantics_reviewed; row_exposure_unjoined",
+    "visual_setup": "completed_fixed_CPU_measurement_accepted; failure_report_path_repair_before_reuse",
+    "C1_runner": "synthetic_implementation_in_progress; not_reviewed"
+  },
+  "scientific_production_admitted": false,
+  "observation_access_admitted": false,
+  "next_decision_target": "2026-12-29",
+  "execution_contract": "v2/qualification_execution_20261223.md",
+  "scope": "This additive checkpoint preserves independent review evidence. It does not alter earlier receipts, admit observations or establish full-workflow costs."
+}
