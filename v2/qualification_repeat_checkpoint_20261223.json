@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "created_at": "2026-12-23T17:19:03.786084+00:00",
+  "scope": "generated repeat metadata engineering and independent city review; no actual observation access",
+  "R2": {
+    "status": "accepted_generated_only",
+    "source": {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/repeat_metadata.py",
+      "bytes": 25224,
+      "sha256": "6159475f9e5731dd076c22e6cb73f126f38dbf5c8b44bf01c27ea900bb962c14"
+    },
+    "tests": {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_repeat_metadata.py",
+      "bytes": 22305,
+      "sha256": "38286e4a48d3750b58d0f60a0d00752ae7297e8357ac4a3fd3888427d5b63761"
+    },
+    "author_receipt": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R2_provenance/attachment_v2/receipt.json",
+      "bytes": 9080,
+      "sha256": "d18810749b00dec72cb57460b592a243f6d48e6ebe8aa43cb4a534d1e12427fc"
+    },
+    "independent_review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R2_provenance/attachment_v2_independent/review.json",
+      "bytes": 6179,
+      "sha256": "be2ce1d0bc5564e7253b504fa506b0f53fb097735069f602f2f1a60280007ca2"
+    },
+    "tests_passed": 76,
+    "original_invalid_successes_now_rejected": 10,
+    "crash_recovery": "subprocess exit83, rollback journal observed, exact normal resume",
+    "provider_id_precision": "uint64 max and int64 max retained exactly",
+    "actual_metadata_rows_read": 0,
+    "actual_source_entry_point": false,
+    "independent_visits_qualified": false,
+    "actual_storage_fit_proven": false,
+    "next": "source-bound selected-capture count/width sizing and finite cumulative replay before actual admission"
+  },
+  "A1r2": {
+    "status": "changes_required",
+    "independent_review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/A1r2_review/review_receipt.json",
+      "bytes": 11206,
+      "sha256": "e65a361b8c0e5c1669b69402bdc170d3b427b3c7f2eb2570a98c686282da38cd"
+    },
+    "tests_passed": 53,
+    "blocking_groups": [
+      "E1 admission/source classification bypass",
+      "E2 mutable approval body",
+      "E3 replaceable writer/output ownership",
+      "E4 incomplete source/code change detection"
+    ],
+    "actual_rows_read": 0,
+    "A2_admitted": false,
+    "next": "Claude A1r3 design-only active in original session; repair assignment follows design completion without overlapping authors"
+  },
+  "post_gate_B_production_authorized": false
+}
