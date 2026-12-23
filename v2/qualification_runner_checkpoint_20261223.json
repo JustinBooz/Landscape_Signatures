@@ -1,0 +1,29 @@
+{
+  "created_at": "2026-12-23T16:12:25.553167+00:00",
+  "scope": "generated-only transactional reconstruction runner; no real-data/national-retention admission",
+  "independent_tests_passed": 36,
+  "original_independent_failure_probes_now_rejected": 2,
+  "gate_B_complete": false,
+  "files": [
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/reconstruction_runner.py",
+      "bytes": 40335,
+      "sha256": "87330d666bc71a36cdb0f8b98d686f1bc2286e76311a07a46a93ee956a2b12fe"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_reconstruction_runner.py",
+      "bytes": 26879,
+      "sha256": "82bb61f98e95a07b60db9f22e236d0e831fc918ce019546b63005fc3e9922450"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/runner_v2/receipt.json",
+      "bytes": 3783,
+      "sha256": "342237f5fa63ae40a3f508b42bd05239f7acc67286ffd0147cb335647ed25ab4"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/runner_v2_independent/review_receipt.json",
+      "bytes": 2720,
+      "sha256": "040a2bb811b8189aab43924b19a8cac5d06a39a3e875b3ab2b0f4483a395a48a"
+    }
+  ]
+}
