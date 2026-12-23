@@ -1,0 +1,38 @@
+# Landscape Signatures qualification instruments
+
+Bounded engineering for the [persistent qualification programme](../../v2/qualification_execution_20261223.md).
+These instruments do not authorize empirical observations, evaluate protected
+outcomes or admit national production. Existing data and historical receipts
+remain unchanged. Machine-local state and full evidence live at
+`/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/`.
+
+| Instrument | Implemented and checked scope | Still required |
+|---|---|---|
+| `national/identity_audit.py` | Metadata-only deterministic city/source panel; distinct row namespaces, source bindings, support and known protection checks; interpreted source/track/stratum/coordinate-basis/row-role codes fail closed. | Complete catalogue join, all purpose-specific protection and model-exposure policies, repeat provenance and an explicit access contract. All panel observations remain closed to feature reads. |
+| [`national/reconstruction.py`](national/C1_README.md) | Stored-code decoding with production family precision/normalization and bias; weighted centred FP64 moments including cross terms; explicit zero-target policy; bound checkpoints. | Approved real rows and capture weights, actual target/decoder checks, transactional runner and external aggregation, complete cost and scientific-value gates. |
+| [`national/hq.py`](national/hq_README.md) | Undo the full scene rotation/centering before separating H and Q; validate actual transform identity/orthogonality and propagate storage rounding bounds. | Approved visual-only inference, actual observation precision comparison, exposure/independent repeats and complete costs. |
+| `context_sources.py` | Metadata and schema audit for the two pre-nominated context fields. | Population support, observation vintage, radius-aware folds, payload/helper-chain qualification and empirical precision. Matching file stats are not a fresh payload hash. |
+| `resources.py` | Passive bounded RAM, CPU, device, disk and service-reachability observations; source/mount guards. | Complete-operation workload pilots. Five-minute samples can miss transient peaks; HTTP reachability is not functional validation. The observer never launches or admits a job. |
+
+Run the bounded synthetic battery from the repository root with the project conda
+environment:
+
+```bash
+conda run -n baukultur_vpr python -m pytest -q \
+  scripts/landscape_qualification/national/test_identity_audit.py \
+  scripts/landscape_qualification/national/test_reconstruction.py \
+  scripts/landscape_qualification/national/test_hq.py \
+  scripts/landscape_qualification/test_resources.py
+```
+
+For real metadata or parameter checks, inspect the instrument's arguments and the
+current source-bound receipt first. Use a new output generation and the shared
+memory gate with the campaign's actual available-memory and disk floors. Do not
+edit a live observer or worker's source; stop the owned process safely, preserve
+its executed source and start a new generation. The live orchestrator records
+process start identity and the current generation, not just a stale status flag.
+
+The panel's first executed source and its receipt are preserved separately from
+subsequent guard/enum repairs. A passing panel is not proof of complete catalogue
+coverage. Archived rounded H/Q scores do not recover discarded precision, and
+reconstruction coverage does not by itself establish landscape meaning.

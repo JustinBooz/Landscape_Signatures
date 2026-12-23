@@ -1,0 +1,46 @@
+{
+  "schema": "landscape_qualification_checkpoint.v1",
+  "created_at": "2026-12-23T15:27:32.686994+00:00",
+  "scope": "Reviewed engineering instruments and bounded metadata/transform checks only; no empirical row authorization or production admission.",
+  "source_sha256": {
+    "scripts/landscape_qualification/README.md": "b07d30fb7be893f4785a70a3a446160604c743981cf9985d34929ec824133657",
+    "scripts/landscape_qualification/resources.py": "ce71fb73e58d15af66ff22dd9ff736723b6af0ed73ef498a7a933ede972fa538",
+    "scripts/landscape_qualification/test_resources.py": "2e36b346b0383dc87d6dbf14dfdf34a67688b7603297bbc4e4102875221a96be",
+    "scripts/landscape_qualification/context_sources.py": "fe1d2cfd818cc6edf0551861f9f6a30d91f19e213615a7bdbbf609432cfecfcd",
+    "scripts/landscape_qualification/national/identity_audit.py": "54a56ce80077bfccb472c9e75138efe5c30d5c82ed0bc6979f885749867cc47b",
+    "scripts/landscape_qualification/national/test_identity_audit.py": "62d291c15556be5c07e3af4b19860d5fc36a6a7703cb62ace0f5fc699e6613fa",
+    "scripts/landscape_qualification/national/reconstruction.py": "479c07405df312b56d1a891c2f96b3e6049f9a45e684d39b84a2377ee195ff20",
+    "scripts/landscape_qualification/national/test_reconstruction.py": "834fd9624eb785eccdeb31616f7cc7b2f53d853494832f6437bee1b73f8cabc8",
+    "scripts/landscape_qualification/national/C1_README.md": "a2289184936dd48aea6df04d04edaa526944c106423f6d1b61636b3efbc32ac7",
+    "scripts/landscape_qualification/national/hq.py": "7103e7dece539901426284b05f53351b42a6e15a575544188427582bd194c431",
+    "scripts/landscape_qualification/national/test_hq.py": "94e2d5c9ad935e52848f1c9c6743aea099a70f40b40a51dffd47c60269cbbbc5",
+    "scripts/landscape_qualification/national/hq_README.md": "2d4d8ad63b467e28074924bca1f5bc5fd17188b57512bb5726c7d89d945648ef"
+  },
+  "verification": {
+    "command": "conda run -n baukultur_vpr python -m pytest -q scripts/landscape_qualification/national/test_identity_audit.py scripts/landscape_qualification/national/test_reconstruction.py scripts/landscape_qualification/national/test_hq.py scripts/landscape_qualification/test_resources.py",
+    "tests_passed": 72,
+    "subtests_passed": 27,
+    "scope": "Synthetic checks; actual transform metadata/synthetic-probe check and metadata panel are separately bound.",
+    "documentation_review": "Independent reviewer checked scope, all source/evidence hashes and the five interpreted enum domains; 34 identity tests passed. README wording narrowed to those domains."
+  },
+  "full_evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223",
+  "evidence_sha256": {
+    "codex/C0_join/panel_v1/audit.json": "8d65dcaa337c37c3b60e2fae290fb3b078e7d15f38621d0c9a51cdcfceb864a3",
+    "codex/C0_join/C0_panel_report.md": "8db612e9f1e20dcbd947baf78ee63c425d1c20d1e2c1470f70e01408ca18e463",
+    "codex/C0_join/independent_review.md": "66a0b9d38be0f0965e2dfed02c039804380a6874fb7d5fa450599fa5c632b875",
+    "codex/C1/C1_receipt_r2.json": "56cd24c4d297ce664a4153d196f2fa83c22a243a3c06060977f2e60276fae875",
+    "codex/C1_C2_independent_review.json": "bac53283fd4e14eeb30ac901f7ebc7dee2c9e96f199415c35a7701da28fb245c",
+    "codex/C2/hq_actual_transform_qualification.json": "9aa0857dcbf4c6ce94dde56c3fc0b20640dbb57a91d10d47f7022e8220a58d38",
+    "codex/R4/context_source_audit.json": "f110f32aa336cd4dd5457bd729b92ebad6b9c33b7f0f1edfb0ff6df06b74ba40",
+    "codex/R4/R4_context_source_report.md": "774cff8f73130b84c19331548326fa3f6c38e5b92425e257cd6c0f6772717749",
+    "codex/independent_resource_context_review.md": "0ac593bd13fc0808494bb65cacbaf1e94e23597ff9e5f6cd9b8158051e71bb31",
+    "codex/independent_resource_context_review_r2_receipt.json": "5cf55b79b09bf2aa09903b9f46e16148b8f91aad0e5168119cb0681751ac4796"
+  },
+  "remaining": [
+    "Complete city identity/protection/model-exposure/repeat contract",
+    "Real approved decoder and visual-only inference qualification",
+    "Complete runner/restart and full CPU/GPU/I/O/storage/service costs",
+    "Independent review of Claude city A1 and admitted development qualification",
+    "Endpoints, resolvability and independent Gate B admit/narrow/unrun decision"
+  ]
+}
