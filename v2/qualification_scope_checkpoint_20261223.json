@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "created_at": "2026-12-23T20:52:37.769242+00:00",
+  "scope": "Accepted metadata result, source/header reuse audits and generated R2 sizing implementation",
+  "national_metadata": {
+    "status": "completed_independently_accepted_metadata_only",
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_metadata_actual_v3_result_review/review.json",
+      "bytes": 2173,
+      "sha256": "dee17e56a4676d773e6370c815ae4fee1a86a269edb1216f071e8b4b55f28476"
+    },
+    "manifest_and_native_rows": 16576564,
+    "supported_exports": 16126549,
+    "fully_masked_exports": 369721,
+    "no_patch_data_exports": 80294,
+    "selected_engineering_rows": 4096,
+    "selected_capture_keys": 4096,
+    "selected_group_keys": 3680,
+    "canonical_targets_outside_selection": 24,
+    "external_wall_seconds": 397.23,
+    "peak_rss_bytes": 288591872,
+    "output_bytes": 13263330,
+    "physical_read_bytes": 0,
+    "throughput_scope": "warm cache; not cold disk benchmark",
+    "national_scientific_population_qualified": false
+  },
+  "R2_sizing_worker": {
+    "status": "generated_qualified_not_yet_actual_admitted",
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R2_provenance/sizing_actual_v1_independent/review.json",
+      "bytes": 3125,
+      "sha256": "1453a8bc80823f3b927c8848f56b2c8df75f2cceccef6f5fc1465c4a7508a840"
+    },
+    "source": {
+      "path": "scripts/landscape_qualification/national/repeat_sizing_actual.py",
+      "bytes": 57265,
+      "sha256": "5e2ec16e8a4a73765cb0a0ac71316fac8edaf19ef56420091082fe10ecdab8e6"
+    },
+    "tests": {
+      "path": "scripts/landscape_qualification/national/test_repeat_sizing_actual.py",
+      "bytes": 22818,
+      "sha256": "7b9767f04ad1ca759ffe66364ea4dd5a4c8b3bc9e47284428b455839e30c8003"
+    },
+    "tests_passed": 109,
+    "additional_cost_domain_probes": 10,
+    "selected_export_count": null,
+    "storage_fit_certified": false
+  },
+  "R4_schema": {
+    "status": "accepted_source_footer_audit_only",
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R4/schema_census_v1_independent/review.json",
+      "bytes": 5502,
+      "sha256": "f9b03113973afd0e90244bf6a4b14243b758b810b7b5f0f7cfa7c21015c32957"
+    },
+    "context_partitions": 398,
+    "footprint_partitions": 413,
+    "actual_rows_decoded": 0,
+    "per_object_observation_vintage_qualified": false,
+    "independent_support_qualified": false
+  },
+  "R4_scale": {
+    "status": "accepted_source_header_audit_only_with_consumer_qualifications",
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R4/scale_reuse_v1_independent/review.json",
+      "bytes": 5628,
+      "sha256": "e6806dc11e884d54ed4a9ea3ba414d7d26f9de58bda4e53584208f4c5fece428"
+    },
+    "capture_mean_files": 256,
+    "capture_mean_rows": 9570939,
+    "capture_mean_bytes": 80855325440,
+    "actual_array_payload_reads": 0,
+    "conclusions": [
+      "Counts and sums cannot recover within-place capture dispersion.",
+      "Diagonal centred moments support only their fixed basis; rotated axes or genuine H/Q require pre-transformed accumulation, covariance or replay.",
+      "Inherited FP32 equal-supported-cell profiles cannot substitute for full-precision capture-weighted moments.",
+      "No mean-bank retirement until every exact-generation consumer completes or is explicitly left unrun."
+    ]
+  },
+  "city_engineering": {
+    "status": "A1r4_original_boundary_repairs_passed_cumulative_cost_repair_required_A1r5_running",
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/A1r4_review/review.json",
+      "bytes": 4914,
+      "sha256": "d4ced8600c40554cfa16b3e5226d5cc820dc8270fb3aec1e4571480ee1631513"
+    },
+    "tests_passed": 72,
+    "new_accounting_counterexamples": 3,
+    "actual_rows_admitted": false
+  },
+  "feature_access_authorized": false,
+  "gate_B_complete": false
+}
