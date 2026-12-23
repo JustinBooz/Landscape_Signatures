@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "created_at": "2026-12-23T20:56:57.153488+00:00",
+  "status": "accepted_generated_engineering_scope_only",
+  "independent_review": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/operation_v1_independent/review_receipt.json",
+    "sha256": "fcc8f7a249a3b3411e3be0724d3008a8056030acddd0b60541e48f454036bfcc"
+  },
+  "source_bindings": [
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/reconstruction_operation.py",
+      "snapshot": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/operation_v1/source_snapshot/reconstruction_operation.py",
+      "bytes": 34670,
+      "sha256": "05eac226dc8b23342fd8e995b730c5337edc300c4828c88990fd4b089bb5949a"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_reconstruction_operation.py",
+      "snapshot": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/operation_v1/source_snapshot/test_reconstruction_operation.py",
+      "bytes": 18075,
+      "sha256": "b470f4eca3bd96b08bab1b57e617e1de0b6f08d380508b14e90cbf9d7401bb4a"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/reconstruction_runner.py",
+      "snapshot": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/operation_v1/source_snapshot/reconstruction_runner.py",
+      "bytes": 41584,
+      "sha256": "b25d164186134efd9d168b76da518469ca82e5bb00c0717f77f90cda1bee082a"
+    }
+  ],
+  "independent_tests_passed": 96,
+  "independent_subtests_passed": 100,
+  "additional_generated_probes": [
+    "external exact digest refusal before source/output",
+    "end-publication failure propagation and durable claim",
+    "second-attempt full replay with zero recompute and byte-identical moments"
+  ],
+  "actual_source_access_admitted": false,
+  "gate_B_complete": false,
+  "generated_cost_scope": "Full standalone generated processes; not actual or national throughput",
+  "generated_all_cell_wall_seconds": 3.61,
+  "generated_primary_mask_wall_seconds": 3.62,
+  "maximum_direct_oracle_absolute_error": 1.875676716167618e-07,
+  "safe_and_crash_resumed_moments_byte_identical": true,
+  "next": "Bind native roster, five-purpose disposition, support census, decoder lineage and complete source/read/replay costs before any actual operation."
+}

@@ -1,4 +1,4 @@
-"""Synthetic-only transactional C1 runner; no real-data adapter or admission.
+"""Transactional C1 runner; generated-only default plus a concrete regional seam.
 
 One finite manifest-ordered partition commits its scalar image ledger, FP64
 partition moments, external group updates and cursor in one SQLite transaction.
@@ -27,7 +27,7 @@ import scipy
 
 from . import reconstruction as K
 
-VERSION = "c1_synthetic_transactional_runner_v2"
+VERSION = "c1_transactional_runner_v3"
 SCOPE = "generated_synthetic_only"
 SCHEMA = (
     "CREATE TABLE metadata(name TEXT PRIMARY KEY,payload TEXT NOT NULL,sha TEXT NOT NULL)",
@@ -208,12 +208,26 @@ def _file_identity(fd):
 class ReconstructionRunner:
     """Owned writer. The source protocol is binding(), manifest(), read(ordinal).
 
-    All three source methods must generate bounded synthetic inputs. There is no
-    production catalogue/bank adapter. Declaring this scope is not C0 admission.
+    The default path admits only bounded generated streams. A separate concrete
+    regional operation validates its exact admission before using this machinery;
+    neither declaring a scope nor constructing this runner grants actual access.
     Wall/RSS guards are checked between bounded operations and by SQLite's
     progress handler; they are soft stop limits, not operating-system quotas.
     """
-    def __init__(self, out, contract, limits, source, decoders):
+    def __init__(self, out, contract, limits, source, decoders, *, regional_operation=None):
+        # No arbitrary scope/callback is accepted. The concrete regional module
+        # validates its live owned operation before any runner output is opened.
+        self.regional_operation = regional_operation
+        if regional_operation is None:
+            K.require(type(contract) is RunnerContract and contract.scope == SCOPE,
+                      "Only generated synthetic streams are admitted by default")
+            self.report_prefix = "synthetic"
+            self.measurement_scope = "generated_synthetic_measurement_not_a_production_forecast"
+            self.expected_source_scope = SCOPE
+        else:
+            from . import reconstruction_operation as operation
+            labels = operation.authorize_runner(regional_operation, out, contract, limits, source, decoders)
+            self.report_prefix, self.measurement_scope, self.expected_source_scope = labels
         self.out, self.contract, self.limits, self.source = Path(out), contract, limits, source
         self.decoders = dict(decoders)
         self.names = tuple(n for n, _ in contract.accounts)
@@ -247,8 +261,8 @@ class ReconstructionRunner:
             self.guard()
             with self.stage("source_and_code_binding"):
                 identity = source.binding()
-                K.require(identity.get("scope") == SCOPE and K.fingerprint(identity) == contract.source_sha256,
-                          "Synthetic source binding differs")
+                K.require(identity.get("scope") == self.expected_source_scope and K.fingerprint(identity) == contract.source_sha256,
+                          "Admitted source binding differs")
                 files = [Path(__file__), Path(K.__file__)]
                 self.binding = dict(version=VERSION, contract=asdict(contract), limits=asdict(limits),
                                     source=identity, decoders={n: dict(identity=d.identity, max_rows=d.max_rows,
@@ -325,6 +339,8 @@ class ReconstructionRunner:
         self.metrics["counters"][name] = self.metrics["counters"].get(name, 0) + amount
 
     def guard(self):
+        if self.regional_operation is not None:
+            self.regional_operation.guard()
         K.require(os.getpid() == self.owner_pid and self.dir_fd is not None, "Runner ownership unavailable in this process")
         K.require(_surface(self.out) == self.surface, "Output directory/mount identity changed")
         directory = os.fstat(self.dir_fd)
@@ -432,7 +448,8 @@ class ReconstructionRunner:
                       "Explicit finite FP64 account weights required")
             K.require(np.all(np.diff(record.indptr)[~record.present] == 0), "Missing codes cannot contain stored entries")
             K.require(input_digest(record) == entry["input_sha256"], "Original image contents changed")
-            self.count("source_images_read"); self.count("generated_input_array_bytes", size)
+            self.count("source_images_read")
+            self.count("generated_input_array_bytes" if self.regional_operation is None else "input_array_bytes", size)
             return record
 
     def _compute(self, entry, accounts):
@@ -642,8 +659,9 @@ class ReconstructionRunner:
                     for field, value in record["accounts"][name]["counts"].items():
                         coverage[name][field] = coverage[name].get(field, 0) + value
         cursor = self._meta("cursor")
-        return dict(status="synthetic_complete" if cursor["next_ordinal"] == self.contract.manifest_images else "synthetic_checkpoint",
-                    feature_access_authorized=False, gate_B_complete=False, binding_sha256=self.binding_sha,
+        return dict(status=self.report_prefix + ("_complete" if cursor["next_ordinal"] == self.contract.manifest_images else "_checkpoint"),
+                    **{("feature_access_authorized" if self.regional_operation is None else "additional_feature_access_authorized"): False},
+                    gate_B_complete=False, binding_sha256=self.binding_sha,
                     cursor=cursor, coverage=coverage,
                     totals={name: self.total(name).scalars() for name in self.names}, costs=self.costs())
 
@@ -669,7 +687,7 @@ class ReconstructionRunner:
     def costs(self):
         self.guard()
         io = _io()
-        return dict(scope="generated_synthetic_measurement_not_a_production_forecast", **self.metrics,
+        return dict(scope=self.measurement_scope, **self.metrics,
                     wall_seconds=time.monotonic() - self.started, cpu_seconds=time.process_time() - self.cpu_started,
                     process_peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024,
                     process_io_delta={key: value - self.io_started.get(key, 0) for key, value in io.items()},
