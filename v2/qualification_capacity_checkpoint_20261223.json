@@ -1,0 +1,66 @@
+{
+  "schema": "qualification_capacity_checkpoint_v1",
+  "date": "2026-12-23",
+  "created_utc": "2026-12-23T16:27:12.869565+00:00",
+  "status": "reviewed_engineering_and_metadata_admission_only",
+  "C0": {
+    "version": "v3",
+    "independent_tests_passed": 114,
+    "output_cap_bytes": 3221225472,
+    "main_cap_bytes": 1577058304,
+    "post_1_30_forecast_margin_bytes": 345842,
+    "status": "fresh_metadata_operation_admitted_not_yet_run",
+    "previous_failed_v2_preserved": true,
+    "all_features_closed": true
+  },
+  "C2": {
+    "fixed_snapshot_adapter_independent_tests": 16,
+    "original_fractional_index_probes_rejected": 4,
+    "status": "generated_CPU_helper_only",
+    "production_speedup_certified": false
+  },
+  "R1_retention": {
+    "status": "conditional_design_mathematics_and_payload_arithmetic_checked",
+    "generated_comparisons": 1440,
+    "actual_key_counts_and_implementation_unqualified": true,
+    "budget_split_adopted": false
+  },
+  "national_roster": {
+    "status": "draft_physical_extent_repair_required",
+    "actual_roster_admitted": false
+  },
+  "files": [
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C0_join/independent_successor_v3_review/review_receipt.json",
+      "bytes": 1794,
+      "sha256": "823fb7e7c78d5e6d6476912e6c4ef4c2c42e1fb0a006222ed30cceba433be8ed"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C0_join/v3_capacity_independent_review_r2.json",
+      "bytes": 8422,
+      "sha256": "3a79158f3f95c9ad9c305ee7be88ebce5876334b931d0a56c81b7ad1c65fe3ab"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C0_join/full_city_v3_admission.json",
+      "bytes": 1287,
+      "sha256": "9f3517e1c7c0c7e01c76bff5f09e517081c487db5778ff0ed40341cff53ea281"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C2/solve_adapter_v2_independent/review_receipt.json",
+      "bytes": 2367,
+      "sha256": "63eeb664aaeb3e13e27d570e0e4b36ccfbb9a2101b5b7ee00a0ecb142c80a4eb"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/retention_design_v1_independent/review_receipt.json",
+      "bytes": 1480,
+      "sha256": "6379eca6e7894715a353bf926b78aaf3246386995edbe2138b4013c7f8242b86"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_roster_v1/independent_review/review_receipt.json",
+      "bytes": 1409,
+      "sha256": "16586c3531047d02fb1836b0400a991cee9d8f4e4c00343c4fee49067de0b1c1"
+    }
+  ],
+  "gate_B_complete": false,
+  "national_production_admitted": false
+}

@@ -426,3 +426,179 @@ def test_no_patch_status_precedence_does_not_invent_supported_view(tmp_path,monk
     refresh(paths,monkeypatch);out=tmp_path/'out';J.run(audit(out),**paths)
     assert read_db(out,'SELECT support_status,n_usable FROM native_rows WHERE global_index=20')==[{'support_status':2,'n_usable':8}]
     assert read_db(out,'SELECT * FROM views_native WHERE global_index=20')==[]
+
+
+def test_directory_lock_survives_replaceable_lock_name(tmp_path):
+    out=tmp_path/'out';a=audit(out);b=audit(out)
+    with a.ownership():
+        (out/'join.lock').write_text('untrusted replacement')
+        (out/'join.lock').unlink()
+        (out/'join.lock').write_text('another inode')
+        with pytest.raises(BlockingIOError):
+            with b.ownership(): pass
+    with b.ownership(): pass
+
+
+@pytest.mark.parametrize('replacement',['regular','symlink','missing','directory','hardlink'])
+def test_database_replacement_denies_sql_receipts_and_failure(tmp_path,replacement):
+    import os
+    out=tmp_path/'out';a=audit(out);l=J.Ledger(a)
+    l.phase('one',{},lambda:l.sql('CREATE TABLE payload(x)'))
+    path=out/'identity.sqlite';path.rename(out/'original.sqlite')
+    target=tmp_path/'target';target.write_bytes(b'preserve replacement')
+    if replacement=='regular':path.write_bytes(target.read_bytes())
+    elif replacement=='symlink':path.symlink_to(target)
+    elif replacement=='directory':path.mkdir()
+    elif replacement=='hardlink':os.link(out/'original.sqlite',path);os.link(path,out/'extra_link')
+    original=(out/'original.sqlite').read_bytes()
+    with pytest.raises(RuntimeError,match='database'):
+        l.sql('CREATE TABLE forbidden(x)')
+    assert a.record_failure(ValueError('original error')) is False
+    assert not (out/'failure.json').exists()
+    assert (out/'original.sqlite').read_bytes()==original
+    assert target.read_bytes()==b'preserve replacement'
+    l.close()
+
+
+@pytest.mark.parametrize('kind',['fifo','symlink','directory','hardlink'])
+def test_initial_database_must_be_singly_linked_regular_file(tmp_path,kind):
+    import os
+    out=tmp_path/'out';a=audit(out)
+    target=tmp_path/'original';target.write_bytes(b'unchanged')
+    p=out/'identity.sqlite'
+    if kind=='fifo':os.mkfifo(p)
+    elif kind=='symlink':p.symlink_to(target)
+    elif kind=='directory':p.mkdir()
+    else:os.link(target,p)
+    st=p.lstat()
+    write_json(out/'generation.json',dict(version=J.VERSION,instrument_sha256=hashed(J.__file__),database_identity=[st.st_dev,st.st_ino]))
+    with pytest.raises((RuntimeError,OSError)):
+        J.Ledger(a)
+    assert target.read_bytes()==b'unchanged'
+    assert a.owner_depth==0
+
+
+def test_previous_generation_never_opened_or_reused(tmp_path):
+    out=tmp_path/'out';a=audit(out)
+    with sqlite3.connect(out/'identity.sqlite') as db:db.execute('CREATE TABLE original(x)')
+    before=(out/'identity.sqlite').read_bytes()
+    with pytest.raises(ValueError,match='fresh v3'):
+        J.Ledger(a)
+    assert (out/'identity.sqlite').read_bytes()==before
+    assert not (out/'generation.json').exists()
+    write_json(out/'generation.json',dict(version='qualification_identity_join_v2',instrument_sha256=hashed(J.__file__)))
+    with pytest.raises(ValueError,match='generation/instrument'):
+        J.Ledger(a)
+    assert (out/'identity.sqlite').read_bytes()==before
+
+
+def test_failure_keeps_collected_costs_stages_and_original_exception(tmp_path,monkeypatch):
+    paths=fixture(tmp_path/'sources',monkeypatch);out=tmp_path/'out';a=audit(out)
+    def stop(l,paths):
+        l.sql('CREATE TABLE uncommitted(x)')
+        raise RuntimeError('original phase failure')
+    monkeypatch.setattr(J,'biel_metadata',stop)
+    with pytest.raises(RuntimeError,match='original phase failure'):
+        J.run(a,**paths)
+    r=json.loads((out/'failure.json').read_text())
+    assert r['current_phase']=='05_biel' and '04b_territories' in r['completed_stages']
+    assert '05_biel' not in r['completed_stages'] and a.owner_depth==0
+    costs=r['costs']
+    for key in ['wall_seconds','cpu_user_seconds','cpu_system_seconds','peak_rss_bytes','full_hash_bytes']:
+        assert costs[key]>0
+    assert costs['projected_reads'] and costs['checkpoint_integrity']['table_passes']>0
+    assert costs['process_io_delta'] and not r['feature_access_authorized']
+    monkeypatch.setattr(a,'cost_snapshot',lambda:(_ for _ in ()).throw(TypeError('report failed')))
+    assert a.record_failure(ValueError('preserve me')) is False
+    fresh=audit(out)
+    monkeypatch.setattr(fresh,'cost_snapshot',lambda:(_ for _ in ()).throw(TypeError('report failed')))
+    with pytest.raises(RuntimeError,match='original phase failure'):
+        J.run(fresh,**paths)
+
+
+def test_interrupted_integrity_costs_remain_measured(tmp_path):
+    a=audit(tmp_path/'out');l=J.Ledger(a)
+    l.sql('CREATE TABLE data(x)');l.db.executemany('INSERT INTO data VALUES (?)',[(i,) for i in range(6)]);l.db.commit()
+    calls=0
+    def guard():
+        nonlocal calls
+        calls+=1
+        if calls==2:raise RuntimeError('interrupt digest')
+    a.guard=guard
+    with pytest.raises(RuntimeError,match='interrupt digest'):l.table_digest('data')
+    assert a.integrity_costs['rows']==2 and a.integrity_costs['canonical_bytes']>0
+    assert a.integrity_costs['seconds']>0 and a.integrity_costs['table_passes']==1
+    l.close()
+
+
+def test_database_main_and_rollback_fit_declared_output_cap(tmp_path):
+    a=audit(tmp_path/'out');l=J.Ledger(a)
+    main=l.sql('PRAGMA max_page_count').fetchone()[0]*l.sql('PRAGMA page_size').fetchone()[0]
+    assert main*2+J.RECEIPT_RESERVE+J.JOURNAL_OVERHEAD<=J.limits()['output_cap_bytes']==3<<30
+    assert main>500<<20
+    l.close()
+
+
+def test_sqlite_full_retains_failure_costs_without_cap_increase(tmp_path):
+    a=audit(tmp_path/'out');a.output_cap=J.RECEIPT_RESERVE+J.JOURNAL_OVERHEAD+(64<<10)
+    l=J.Ledger(a)
+    l.phase('saved',{},lambda:l.sql('CREATE TABLE saved(x)'))
+    def large():
+        l.sql('CREATE TABLE too_large(x)')
+        l.sql('INSERT INTO too_large VALUES (zeroblob(1000000))')
+    with pytest.raises(sqlite3.OperationalError,match='full') as exc:
+        l.phase('large',{},large)
+    assert a.record_failure(exc.value)
+    r=json.loads((a.out/'failure.json').read_text())
+    assert r['completed_stages']==['saved'] and r['current_phase']=='large'
+    assert r['costs']['checkpoint_integrity']['table_passes']==1
+    assert not l.sql("SELECT name FROM sqlite_master WHERE name='too_large'").fetchone()
+    assert l.sql('PRAGMA max_page_count').fetchone()[0]==8
+    l.close()
+
+
+def test_failure_serialization_bound_preserves_original(tmp_path):
+    a=audit(tmp_path/'out')
+    assert not a.record_failure(RuntimeError('x'*(17<<20)))
+    assert not list(a.out.iterdir())
+
+
+def test_database_copy_replacement_rejected_between_sessions(tmp_path):
+    out=tmp_path/'out';a=audit(out);l=J.Ledger(a)
+    l.phase('saved',{},lambda:l.sql('CREATE TABLE saved(x)'));l.close()
+    path=out/'identity.sqlite';original=path.read_bytes()
+    replacement=out/'new.sqlite';replacement.write_bytes(original);replacement.replace(path)
+    with pytest.raises(ValueError,match='persisted database regular-file identity'):
+        J.Ledger(audit(out))
+    assert path.read_bytes()==original
+
+
+@pytest.mark.parametrize('name', ['summary.json.tmp','failure.json.tmp','preflight.json.tmp'])
+def test_stranded_temp_is_preserved_and_new_failure_not_started(tmp_path,name):
+    a=audit(tmp_path/'out');(a.out/name).write_bytes(b'preserve interrupted receipt')
+    assert not a.record_failure(ValueError('original failure'))
+    assert sorted(p.name for p in a.out.iterdir())==[name]
+    assert (a.out/name).read_bytes()==b'preserve interrupted receipt'
+    with pytest.raises(ValueError,match='stranded receipt temporary'):
+        with a.ownership(): pass
+    assert a.owner_depth==0
+
+
+def test_receipt_role_caps_and_multiple_temporaries(tmp_path):
+    a=J.JoinAudit(tmp_path)
+    with pytest.raises(ValueError,match='role allowance'):
+        a.write_json('preflight.json',{'large':'x'*(1<<20)})
+    with pytest.raises(ValueError,match='role allowance'):
+        a.write_json('generation.json',{'large':'x'*4096})
+    (tmp_path/'summary.json.tmp').write_bytes(b'a');(tmp_path/'failure.json.tmp').write_bytes(b'b')
+    with pytest.raises(ValueError,match='multiple receipt temporary'):
+        a.guard()
+
+
+def test_journal_overhead_allowance_is_monitored(tmp_path):
+    a=J.JoinAudit(tmp_path,output_cap=J.RECEIPT_RESERVE+J.JOURNAL_OVERHEAD+(64<<10))
+    # Sparse generated file exercises size accounting, without a database or observations.
+    with (tmp_path/'identity.sqlite-journal').open('wb') as f:f.truncate((32<<10)+J.JOURNAL_OVERHEAD+1)
+    with pytest.raises(RuntimeError,match='journal exceeds monitored'):
+        a.guard()
+    assert a.storage_highwater['journal']==(32<<10)+J.JOURNAL_OVERHEAD+1

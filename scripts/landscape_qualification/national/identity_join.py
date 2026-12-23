@@ -20,13 +20,18 @@ from pathlib import Path
 import resource
 import sqlite3
 import stat
+import sys
 import time
 
 import pyarrow as pa
 import pyarrow.parquet as pq
 from scripts.landscape_qualification.national import identity_audit as A
 
-VERSION = "qualification_identity_join_v2"
+VERSION = "qualification_identity_join_v3"
+OUTPUT_CAP = 3 << 30
+RECEIPT_RESERVE = 32 << 20
+JOURNAL_OVERHEAD = 32 << 20
+RECEIPT_LIMITS = {"preflight.json":1 << 20, "generation.json":4096, "summary.json":8 << 20, "failure.json":8 << 20}
 OUTPUT_ROOT = Path("/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C0_join")
 OUTPUT_VOLUME = Path("/media/jubooz/EXTERNAL_2")
 BLOCKS = ("capture_track_test", "geographic_challenge", "source_transfer", "language", "local_extensions")
@@ -211,7 +216,7 @@ def validate_policy_constants():
 
 
 class JoinAudit(A.Audit):
-    def __init__(self, out, batch_rows=4096, max_seconds=1800, output_cap=1 << 30):
+    def __init__(self, out, batch_rows=4096, max_seconds=1800, output_cap=OUTPUT_CAP):
         super().__init__(out, batch_rows, max_seconds)
         self.output_cap = output_cap
         self.absent = set()
@@ -221,8 +226,19 @@ class JoinAudit(A.Audit):
         self.output_identity = mount_identity(self.out)
         self.output_fd = os.open(self.out, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
         self.integrity_costs = dict(table_passes=0, rows=0, canonical_bytes=0, seconds=0.)
+        self.storage_highwater = dict(database=0, journal=0, total=0)
+        self.completed_stages = []
+        self.current_phase = None
+        self.database_fd = None
+        self.database_identity = None
+        self.owner_depth = 0
+        usage = resource.getrusage(resource.RUSAGE_SELF)
+        self.cpu_before = (usage.ru_utime, usage.ru_stime)
 
     def __del__(self):
+        if getattr(self, "database_fd", None) is not None:
+            os.close(self.database_fd)
+            self.database_fd = None
         if getattr(self, "output_fd", None) is not None:
             os.close(self.output_fd)
             self.output_fd = None
@@ -235,17 +251,106 @@ class JoinAudit(A.Audit):
         if current != self.output_identity or os.fstat(self.output_fd).st_dev != current["device"]:
             raise RuntimeError("output mount/device/directory changed; no output writes permitted")
 
+    @contextmanager
+    def ownership(self):
+        """Cooperating writers lock the pinned directory inode, not a replaceable name."""
+        self.check_mount()
+        if self.owner_depth == 0:
+            fcntl.flock(self.output_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        self.owner_depth += 1
+        try:
+            self.check_mount()
+            require(not any(n.endswith(".tmp") for n in os.listdir(self.output_fd)),
+                    "stranded receipt temporary file; review before resume")
+            yield
+        finally:
+            self.owner_depth -= 1
+            if self.owner_depth == 0:
+                fcntl.flock(self.output_fd, fcntl.LOCK_UN)
+
+    def pin_database(self):
+        self.check_mount()
+        require(self.owner_depth > 0, "database requires directory ownership")
+        if self.database_fd is not None:
+            self.check_database(); return
+        # A new version never adopts a previous-generation database, even when
+        # its SQL schema happens to match. The marker is checked before SQLite.
+        expected = dict(version=VERSION, instrument_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
+        try:
+            fd = os.open("generation.json", os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=self.output_fd)
+        except FileNotFoundError:
+            try: os.stat("identity.sqlite", dir_fd=self.output_fd, follow_symlinks=False)
+            except FileNotFoundError: saved = None
+            else: raise ValueError("existing database needs a fresh v3 output generation")
+        else:
+            try:
+                require(stat.S_ISREG(os.fstat(fd).st_mode), "generation marker not regular")
+                handle = os.fdopen(fd, "r"); fd = None
+                with handle:
+                    saved = json.loads(handle.read(4096))
+                require(isinstance(saved, dict) and
+                        {k:saved.get(k) for k in expected} == expected and
+                        set(saved) == {*expected, "database_identity"},
+                        "checkpoint generation/instrument changed; fresh output required")
+            finally:
+                if fd is not None: os.close(fd)
+        # O_NONBLOCK prevents a hostile/nonregular replacement from hanging open.
+        try:
+            fd = os.open("identity.sqlite", os.O_RDWR | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+                         0o600, dir_fd=self.output_fd)
+        except FileExistsError:
+            fd = os.open("identity.sqlite", os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=self.output_fd)
+        st = os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1:
+            os.close(fd)
+            raise RuntimeError("database is not a singly linked regular file")
+        self.database_fd = fd
+        self.database_identity = (st.st_dev, st.st_ino)
+        self.check_database()
+        if saved is None:
+            self.write_json("generation.json", dict(expected, database_identity=self.database_identity))
+        else:
+            require(saved["database_identity"] == list(self.database_identity),
+                    "persisted database regular-file identity changed")
+
+    def check_database(self):
+        if self.database_fd is None:
+            return
+        try:
+            path = os.stat("identity.sqlite", dir_fd=self.output_fd, follow_symlinks=False)
+            pinned = os.fstat(self.database_fd)
+            valid = all(stat.S_ISREG(x.st_mode) and x.st_nlink == 1 and
+                        (x.st_dev, x.st_ino) == self.database_identity for x in (path, pinned))
+        except OSError as exc:
+            raise RuntimeError("database file missing/replaced; no further output writes") from exc
+        if not valid:
+            raise RuntimeError("database regular-file identity changed; no further output writes")
+
+    def cost_snapshot(self):
+        usage = resource.getrusage(resource.RUSAGE_SELF)
+        return dict(wall_seconds=time.monotonic()-self.started,
+            cpu_user_seconds=usage.ru_utime-self.cpu_before[0],
+            cpu_system_seconds=usage.ru_stime-self.cpu_before[1],
+            peak_rss_bytes=usage.ru_maxrss*1024,
+            process_io_delta={k:v-self.rchar_before.get(k,0) for k,v in self.io_counters().items()},
+            full_hash_bytes=self.hash_bytes, full_hash_seconds=sum(x.get("hash_seconds",0) for x in self.files.values()),
+            projected_reads=self.costs, checkpoint_integrity=dict(self.integrity_costs),
+            storage_highwater_observed_bytes=dict(self.storage_highwater))
+
     def write_json(self, name, data):
         """Atomic receipt via the open original directory, never a fallback mount."""
         require(Path(name).name == name, "unsafe output receipt name")
-        self.check_mount()
+        self.check_mount(); self.check_database()
+        require(not any(n.endswith(".tmp") for n in os.listdir(self.output_fd)),
+                "stranded receipt temporary file; preservation/review required")
+        encoded = (json.dumps(data, sort_keys=True, indent=2, allow_nan=False)+"\n").encode()
+        require(len(encoded) <= RECEIPT_LIMITS.get(name, 8 << 20), "receipt exceeds bounded role allowance")
         tmp = name + ".tmp"
         fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=self.output_fd)
         try:
-            with os.fdopen(fd, "w") as handle:
-                json.dump(data, handle, sort_keys=True, indent=2, allow_nan=False)
-                handle.write("\n"); handle.flush(); os.fsync(handle.fileno())
-            self.check_mount()
+            with os.fdopen(fd, "wb") as handle:
+                handle.write(encoded); handle.flush(); os.fsync(handle.fileno())
+            self.check_mount(); self.check_database()
             os.replace(tmp, name, src_dir_fd=self.output_fd, dst_dir_fd=self.output_fd)
             os.fsync(self.output_fd)
         except BaseException:
@@ -257,14 +362,21 @@ class JoinAudit(A.Audit):
     def record_failure(self, exc):
         try:
             self.write_json("failure.json", dict(status="failed_closed", error=str(exc),
-                            progress_guard=self.progress_error, source_bindings=self.files))
+                            progress_guard=self.progress_error, source_bindings=self.files,
+                            current_phase=self.current_phase, completed_stages=list(self.completed_stages),
+                            costs=self.cost_snapshot(), limits=dict(limits(), output_cap_bytes=self.output_cap,
+                            batch_rows=self.batch_rows, max_seconds=self.max_seconds),
+                            output_database_identity=self.database_identity,
+                            ownership_anchor=self.output_identity,
+                            feature_access_authorized=False))
             return True
-        except (OSError, RuntimeError):
-            # The caller reports the original error; never write to a fallback.
+        except BaseException:
+            # Reporting must never replace the original exception, including
+            # serialization/counter failures. Never write to a fallback.
             return False
 
     def guard(self):
-        self.check_mount()
+        self.check_mount(); self.check_database()
         if time.monotonic() - self.started > self.max_seconds:
             raise RuntimeError("30-minute metadata audit wall limit")
         mem = next(int(l.split()[1])*1024 for l in Path("/proc/meminfo").read_text().splitlines() if l.startswith("MemAvailable:"))
@@ -276,10 +388,20 @@ class JoinAudit(A.Audit):
         if fs.f_bavail*fs.f_frsize < 40 << 30:
             raise RuntimeError("less than 40 GiB output volume headroom")
         # A flat, owned output directory only. SQLite temp files are disabled.
-        entries = (os.stat(name, dir_fd=self.output_fd, follow_symlinks=False) for name in os.listdir(self.output_fd))
-        size = sum(s.st_size for s in entries if stat.S_ISREG(s.st_mode))
+        entries = {name:os.stat(name, dir_fd=self.output_fd, follow_symlinks=False) for name in os.listdir(self.output_fd)}
+        sizes = {name:s.st_size for name,s in entries.items() if stat.S_ISREG(s.st_mode)}
+        require(sum(n.endswith(".tmp") for n in entries) <= 1, "multiple receipt temporary files")
+        for name, limit in RECEIPT_LIMITS.items():
+            require(sizes.get(name, 0) <= limit and sizes.get(name+".tmp", 0) <= limit,
+                    "existing receipt exceeds role allowance")
+        size = sum(sizes.values())
+        for key, value in (("database",sizes.get("identity.sqlite",0)),("journal",sizes.get("identity.sqlite-journal",0)),("total",size)):
+            self.storage_highwater[key] = max(self.storage_highwater[key],value)
+        main_cap = max(4096, (self.output_cap-RECEIPT_RESERVE-JOURNAL_OVERHEAD)//2//4096*4096)
+        if sizes.get("identity.sqlite-journal",0) > main_cap+JOURNAL_OVERHEAD:
+            raise RuntimeError("rollback journal exceeds monitored allowance")
         if size > self.output_cap:
-            raise RuntimeError("owned output exceeds 1 GiB cap")
+            raise RuntimeError(f"owned output exceeds {self.output_cap} byte cap")
 
     def progress(self):
         try:
@@ -392,9 +514,23 @@ def policy_metadata(audit, release):
 class Ledger:
     def __init__(self, audit):
         self.a = audit
-        audit.check_mount()
-        self.db = sqlite3.connect(f"/proc/self/fd/{audit.output_fd}/identity.sqlite")
-        audit.db = self.db
+        self.ownership = audit.ownership()
+        self.ownership.__enter__()
+        try:
+            self._open()
+        except BaseException:
+            try:
+                if hasattr(self, "db"): self.db.close()
+            except Exception: pass
+            audit.db = None
+            self.ownership.__exit__(None, None, None)
+            raise
+
+    def _open(self):
+        self.a.check_mount(); self.a.pin_database()
+        self.db = sqlite3.connect(f"/proc/self/fd/{self.a.output_fd}/identity.sqlite")
+        self.a.check_database()
+        self.a.db = self.db
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA journal_mode=DELETE")
         self.db.execute("PRAGMA synchronous=FULL")
@@ -404,15 +540,23 @@ class Ledger:
         self.db.execute("PRAGMA temp_store=MEMORY")
         self.db.execute("PRAGMA threads=0")
         page_size = self.db.execute("PRAGMA page_size").fetchone()[0]
-        self.db.execute(f"PRAGMA max_page_count={max(1,(audit.output_cap-(16<<20))//2//page_size)}")
-        self.db.set_progress_handler(audit.progress, 20000)
+        self.db.execute(f"PRAGMA max_page_count={max(1,(self.a.output_cap-RECEIPT_RESERVE-JOURNAL_OVERHEAD)//2//page_size)}")
+        self.db.set_progress_handler(self.a.progress, 20000)
         self.db.execute("CREATE TABLE IF NOT EXISTS stages(name TEXT PRIMARY KEY,binding TEXT NOT NULL,finished REAL NOT NULL,artifacts TEXT NOT NULL)")
         require([r[1] for r in self.db.execute("PRAGMA table_info(stages)")] ==
-                ["name", "binding", "finished", "artifacts"], "checkpoint schema requires a new v2 output generation")
+                ["name", "binding", "finished", "artifacts"], "checkpoint schema requires a new v3 output generation")
         self.db.commit()
         # Verify saved tables once on opening and once at closure. Per-sidecar
         # checkpoints create no tables and incur no full-ledger rehash.
         self.verify_integrity()
+        self.a.completed_stages = [r[0] for r in self.db.execute("SELECT name FROM stages ORDER BY name")]
+
+    def close(self):
+        try:
+            self.db.close()
+        finally:
+            self.a.db = None
+            self.ownership.__exit__(None, None, None)
 
     def objects(self):
         return {r["name"]:dict(r) for r in self.db.execute(
@@ -427,15 +571,17 @@ class Ledger:
         order = keys or [r["name"] for r in columns]
         cursor = self.db.execute(f"SELECT * FROM {name} ORDER BY " + ",".join(order))
         digest = hashlib.sha256(); count = size = 0
-        while rows := cursor.fetchmany(self.a.batch_rows):
-            self.a.guard()
-            for row in rows:
-                values = [dict(nonfinite_float=str(v)) if isinstance(v, float) and not math.isfinite(v) else v for v in row]
-                encoded = json.dumps(values, separators=(",", ":"), ensure_ascii=True, allow_nan=False).encode() + b"\n"
-                digest.update(encoded); count += 1; size += len(encoded)
-        costs = self.a.integrity_costs
-        costs["table_passes"] += 1; costs["rows"] += count; costs["canonical_bytes"] += size
-        costs["seconds"] += time.monotonic() - start
+        try:
+            while rows := cursor.fetchmany(self.a.batch_rows):
+                self.a.guard()
+                for row in rows:
+                    values = [dict(nonfinite_float=str(v)) if isinstance(v, float) and not math.isfinite(v) else v for v in row]
+                    encoded = json.dumps(values, separators=(",", ":"), ensure_ascii=True, allow_nan=False).encode() + b"\n"
+                    digest.update(encoded); count += 1; size += len(encoded)
+        finally:
+            costs = self.a.integrity_costs
+            costs["table_passes"] += 1; costs["rows"] += count; costs["canonical_bytes"] += size
+            costs["seconds"] += time.monotonic() - start
         return dict(rows=count, sha256=digest.hexdigest(), canonical_bytes=size)
 
     def verify_integrity(self):
@@ -452,6 +598,8 @@ class Ledger:
         require(self.objects() == expected, "checkpoint schema/object inventory changed")
 
     def phase(self, name, binding, fn):
+        self.a.check_mount(); self.a.check_database()
+        self.a.current_phase = name
         saved = self.db.execute("SELECT binding FROM stages WHERE name=?", (name,)).fetchone()
         signature = A.digest(binding)
         if saved:
@@ -467,16 +615,20 @@ class Ledger:
             created = {k:v for k,v in after.items() if k not in before}
             artifacts = dict(objects=created, tables={k:self.table_digest(k) for k,v in created.items() if v["type"] == "table"})
             self.db.execute("INSERT INTO stages VALUES (?,?,?,?)", (name, signature, time.time(), json.dumps(artifacts, sort_keys=True)))
-            self.a.check_mount()
+            self.a.check_mount(); self.a.check_database()
             self.db.commit()
+            self.a.completed_stages.append(name)
         except BaseException:
-            self.db.rollback()
+            try: self.db.rollback()
+            except Exception: pass  # keep the original failure
             raise
 
     def sql(self, statement, params=()):
+        self.a.check_mount(); self.a.check_database()
         return self.db.execute(statement, params)
 
     def put(self, table, rows, columns):
+        self.a.check_mount(); self.a.check_database()
         if not rows:
             return
         # SQLite has signed integer storage; bit masks remain exact hex strings.
@@ -711,16 +863,26 @@ def summary(l):
         biel_coordinate_states=records("SELECT camera_block_status,count(*) n FROM biel GROUP BY camera_block_status"),
         policies=records("SELECT * FROM policies"),
         unknowns=["Source/language/local confirmation populations unresolved and closed; geographic capture and group metadata bound separately.","No repeat-place, independent-repeat or model-training exposure qualification.","Repeat support needs a separately reviewed projection of source-qualified manifest capture_date and capture census_captured_at/year/season/creator_id; date_resolution/date_basis alone do not identify visits.","Biel split exposure is distinct from native capture partition exclusion.","All feature access closed even when an old confirmation marker exists.","City place is a spatial-cell index; global crop azimuth remains unqualified."],
-        costs=dict(cpu_user_seconds=resource.getrusage(resource.RUSAGE_SELF).ru_utime,cpu_system_seconds=resource.getrusage(resource.RUSAGE_SELF).ru_stime,process_io_delta={k:v-l.a.rchar_before.get(k,0) for k,v in l.a.io_counters().items()},wall_seconds=time.monotonic()-l.a.started,peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,full_hash_bytes=l.a.hash_bytes,projected_reads=l.a.costs,checkpoint_integrity=l.a.integrity_costs),
+        costs=l.a.cost_snapshot(),
+        output_database_identity=l.a.database_identity,ownership_anchor=l.a.output_identity,
         source_bindings=l.a.files,absence_bindings=sorted(l.a.absent),limits=limits())
 
 
 def limits():
-    return dict(cpu_threads=1,batch_rows=4096,peak_rss_stop_bytes=4<<30,host_headroom_bytes=24<<30,disk_floor_bytes=40<<30,output_cap_bytes=1<<30,max_seconds=1800)
+    return dict(cpu_threads=1,batch_rows=4096,peak_rss_stop_bytes=4<<30,host_headroom_bytes=24<<30,disk_floor_bytes=40<<30,output_cap_bytes=OUTPUT_CAP,receipt_reserve_bytes=RECEIPT_RESERVE,journal_overhead_allowance_bytes=JOURNAL_OVERHEAD,max_seconds=1800)
 
 
-def run(audit,catalog=A.CATALOG,city=A.CITY,native=A.NATIVE,release=A.RELEASE,biel=A.BIEL):
-    """Internal entry for fixtures or admitted CLI; never an admission itself."""
+def run(audit, **sources):
+    """Internal fixture/admitted entry; fresh v3 generation and closed features."""
+    with audit.ownership():
+        try:
+            return _run(audit, **sources)
+        except BaseException as exc:
+            audit.record_failure(exc)
+            raise
+
+
+def _run(audit,catalog=A.CATALOG,city=A.CITY,native=A.NATIVE,release=A.RELEASE,biel=A.BIEL):
     with catalogue_snapshot(audit,catalog) as source_db:
         paths,sel,split_sha=A.load_sources(audit,catalog,city,native,release,biel)
         policies=policy_metadata(audit,release)
@@ -755,13 +917,27 @@ def run(audit,catalog=A.CATALOG,city=A.CITY,native=A.NATIVE,release=A.RELEASE,bi
             audit.guard()
             return result
         finally:
-            ledger.db.close()
+            active_error = sys.exc_info()[0] is not None
+            try: ledger.close()
+            except Exception:
+                if not active_error: raise
 
 
 def preflight(out,catalog=A.CATALOG,city=A.CITY,native=A.NATIVE,release=A.RELEASE,biel=A.BIEL):
     """Bounded metadata headers only. No candidate/native/Biel rows scanned."""
     out=prepare_output(out)
-    audit=JoinAudit(out);audit.guard()
+    audit=JoinAudit(out)
+    with audit.ownership():
+        return _preflight(audit,catalog,city,native,release,biel)
+
+
+def _preflight(audit,catalog,city,native,release,biel):
+    audit.guard()
+    capacity = audit.read_json(OUTPUT_ROOT/"v3_capacity_plan_r2.json")
+    require(capacity["margin_fits_main_cap"] and capacity["total_output_hard_cap_bytes"] == OUTPUT_CAP,
+            "capacity evidence does not support configured allowance")
+    for name, sha in capacity["source_bindings"].items():
+        audit.bind(OUTPUT_ROOT/name, sha)
     policies=policy_metadata(audit,release)
     inputs=json.loads((native/"inputs.json").read_text())
     paths=dict(candidates=city/"candidates.parquet",manifest=Path(inputs["manifest"]["path"]),rows=native/"rows.parquet",captures=native/"captures_partition.parquet",groups=native/"groups_partition.parquet",views=native/"views.parquet",biel=biel/"metadata/partition.parquet")
@@ -783,6 +959,12 @@ def preflight(out,catalog=A.CATALOG,city=A.CITY,native=A.NATIVE,release=A.RELEAS
         inventory["journal_mode"]=db.execute("PRAGMA journal_mode").fetchone()[0]
         inventory["declared_shards"]=db.execute("SELECT count(*),sum(row_count) FROM shards").fetchone()
         require(inventory["journal_mode"]=="delete","catalogue preflight is not DELETE mode")
+    if Path(catalog).resolve() == A.CATALOG.resolve():
+        width = audit.read_json(OUTPUT_ROOT/"v3_biel_width_observation.json")
+        require(inventory["declared_shards"][1] == capacity["city_rows"] and sources["biel"]["rows"] == capacity["biel_rows"],
+                "capacity denominator changed; new width assessment needed")
+        require(width["source_bindings"][str(paths["biel"].absolute())]["stat"] == sources["biel"]["stat"],
+                "Biel width evidence source changed")
     total_hash=sum(x["stat"]["bytes"] for x in sources.values())+inventory["sidecar_bytes"]+inventory["receipt_bytes"]+inventory["catalogue"]["bytes"]
     projected=sum(x["projected_compressed_bytes_one_full_pass"] for x in sources.values())+sources["rows"]["projected_compressed_bytes_one_full_pass"]+inventory["sidecar_bytes"]
     mem=next(int(x.split()[1])*1024 for x in Path("/proc/meminfo").read_text().splitlines() if x.startswith("MemAvailable:"))
@@ -790,15 +972,19 @@ def preflight(out,catalog=A.CATALOG,city=A.CITY,native=A.NATIVE,release=A.RELEAS
     report=dict(version=VERSION,status="preflight_only_real_join_not_run",sources=sources,inventory=inventory,policies=policies,policy_bindings=audit.files,
         reviewed_code_paths=sorted(str(p.absolute()) for p in {*POLICY_FILES,*HELPER_FILES,Path(__file__)}),
         resource_observation=dict(mem_available_bytes=mem,output_available_bytes=fs.f_bavail*fs.f_frsize,output_mount=audit.output_identity),limits=limits(),
+        capacity_evidence=capacity,
         forecast=dict(full_source_hash_bytes=total_hash,projected_read_upper_bound_compressed_bytes=projected,
             io_seconds_at_20_MiB_s=(total_hash+projected)/(20<<20),python_sqlite_allowance_seconds=600,
-            checkpoint_integrity_allowance_seconds=180,
+            checkpoint_integrity_allowance_seconds=240,
             checkpoint_integrity_method="Each immutable table hashed canonically when its stage commits; every completed table verified once at resume and once at closure. Per-sidecar checkpoints have no owned tables. Schema/view/index SQL and exact object inventory bound. No whole DB hash per shard.",
-            checkpoint_integrity_read_budget_bytes=1<<30,
-            pessimistic_wall_seconds=(total_hash+projected)/(20<<20)+780,
+            checkpoint_integrity_read_budget_bytes=2*capacity["main_hard_cap_bytes"],
+            sqlite_main_and_rollback_write_allowance_bytes=2*capacity["main_hard_cap_bytes"]+JOURNAL_OVERHEAD,
+            sqlite_summary_query_read_allowance_bytes=2*capacity["main_hard_cap_bytes"],
+            sqlite_io_accounting="Main/journal writes and summary-query reads are included in the 600-second Python/SQLite allowance; canonical reads/serialization are included in the 240-second integrity allowance. These are bounded forecasts, not measured bandwidth guarantees.",
+            pessimistic_wall_seconds=(total_hash+projected)/(20<<20)+840,
             uncertainty="Unmeasured projected decoding, SQLite inserts/indexes, canonical table hashing and source disk contention; allowances are estimates, not admission. Integrity passes count toward the 30-minute cap.",
-            output_budget_bytes=1<<30,output_forecast="Narrow tables and indexed component/split summaries; actual SQLite size unknown until measured; hard cap aborts."),
-        proposed_operation="One metadata-only full-city run, shared gate need 28 GiB, no GPU, one thread, 30 min, <=4 GiB RSS and <=1 GiB outputs. Per-shard and per-source transactions resume; all real features closed. Independent review and admission JSON required.",
+            output_budget_bytes=OUTPUT_CAP,output_forecast="Measured widths and maximum Biel key multiplicity bound table/index/link allowances; 1.30 forecast margin fits main-file cap. Main-sized rollback payload plus separate 32 MiB journal overhead and 32 MiB receipts; overhead and total sizes monitored. Actual unfinished-table size remains unmeasured; hard cap aborts."),
+        proposed_operation="One metadata-only full-city run, shared gate need 28 GiB, no GPU, one thread, 30 min, <=4 GiB RSS and <=3 GiB outputs. Fresh v3 output required; same-version per-shard and per-source transactions resume; all real features closed. Independent review and admission JSON required.",
         real_data_contract_qualified=False,gate_B_complete=False)
     audit.close_bindings(); audit.guard()
     audit.write_json("preflight.json",report)
@@ -836,21 +1022,15 @@ def main():
     require(args.out.resolve().is_relative_to(OUTPUT_ROOT),"output outside owned external directory")
     prepare_output(args.out)
     pa.set_cpu_count(1);pa.set_io_thread_count(1)
-    audit=JoinAudit(args.out)
-    audit.check_mount()
-    lockfd=os.open("join.lock",os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW,0o600,dir_fd=audit.output_fd)
-    with os.fdopen(lockfd,"a") as lock:
-        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        if args.mode=="preflight":
-            result=preflight(args.out)
-        else:
+    if args.mode=="preflight":
+        result=preflight(args.out)
+    else:
+        audit=JoinAudit(args.out)
+        with audit.ownership():
             require(args.admission is not None,"full-city run needs independent review admission")
             admission=json.loads(args.admission.read_text())
             verify_admission(audit,admission)
-            try:result=run(audit)
-            except BaseException as exc:
-                audit.record_failure(exc)
-                raise
+            result=run(audit)
     print(json.dumps(dict(status=result["status"],gate_B_complete=False,feature_access_authorized=False)))
 
 
