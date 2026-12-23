@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "created_at": "2026-12-23T17:27:22.776635+00:00",
+  "scope": "bounded qualification engineering and scientific design review",
+  "C1_panel_weights": {
+    "status": "accepted_finite_generated_panel_arithmetic_helper",
+    "independent_review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/panel_weights_v1_independent/review.json",
+      "bytes": 4941,
+      "sha256": "6a51e50dbb08fd44d71df516f6df2c29afb94c82c225bf37a3028abb728129c6"
+    },
+    "tests_passed": 10,
+    "subtests_passed": 17,
+    "independent_generated_panels": 256,
+    "actual_rows_read": 0,
+    "national_estimand_adopted": false,
+    "source": {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/reconstruction_weights.py",
+      "bytes": 8048,
+      "sha256": "d17396c9ad7e74ecdd6626455871df41876679708d78671cf1b924856b4e9b98"
+    },
+    "tests": {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_reconstruction_weights.py",
+      "bytes": 5470,
+      "sha256": "9555d7c4b456be0b5f8cf537ec98e8908da9604a37404360363c7d19850dfd60"
+    }
+  },
+  "Claude_A1r3": {
+    "status": "root_scientific_review_requires_revision_no_adoption",
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/A1r3_design_review/review.json",
+      "bytes": 488,
+      "sha256": "b8ef9341293db9f4ac24c2df4c9bef37e2155c5c49f6c48657dd8c1fbf47a282"
+    },
+    "review_text": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/A1r3_design_review/review.md",
+      "bytes": 6123,
+      "sha256": "ffb972a214fe50a3250663ec5df40dbb3accbcd88228a42af6560e94fbb4ae9c"
+    },
+    "endpoint_and_uncertainty_changes_adopted": false,
+    "next": "A1r4 engineering repair dispatched in original session; scientific revisions remain separate"
+  },
+  "feature_access_authorized": false,
+  "gate_B_complete": false,
+  "national_metadata_actual": {
+    "status": "accepted_bounded_metadata_only_engineering_pending_separate_actual_admission",
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_metadata_actual_v3_independent/review.json",
+      "bytes": 10880,
+      "sha256": "36e0660518603c8a0c685d2b2ea1a7a7eefd76b4a6158fe055afccb75fea1450"
+    },
+    "source": {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/national_metadata_actual.py",
+      "bytes": 31004,
+      "sha256": "9fbdef3e76a9da9c684c15b36584b7df0afd3c8dd5eb757ad86b8506309e26e2"
+    },
+    "tests": {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_national_metadata_actual.py",
+      "bytes": 23764,
+      "sha256": "d82342f02d522f1c103112cfdb8206e52b81819dd2a261cf9588d055da8ae265"
+    },
+    "tests_passed": 140,
+    "retry_limit": 2,
+    "attempt_wall_seconds": 1800,
+    "feature_access_authorized": false,
+    "actual_operation_not_yet_started": true
+  }
+}
