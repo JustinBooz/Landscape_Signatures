@@ -209,6 +209,11 @@ rulings: [DECISIONS](DECISIONS.md); accepted numbers: [RESULTS](RESULTS.md); pla
 The masked atom-token generation, the explanatory spectrum over sparse atom tokens, the attention campaign and the
 Element Atlas remain separate lanes with their own registrations; their state is in the lane map.
 
+The [per-image representation reader](../scripts/representation_catalog/README.md) joins existing dense features,
+genuine sparse codes and dictionaries, spatial atom patterns, transformer attention and scene graphs by original
+image identity. Exact-crop layer measurements can be added on demand. Each source retains its own model space,
+geometry, coverage and provenance; the reader does not require another copy of the corpus.
+
 ## The five live programme documents
 
 | Document | Purpose |
