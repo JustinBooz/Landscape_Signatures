@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "created_at": "2026-12-23T21:59:36.371358+00:00",
+  "A1r5": {
+    "status": "original_accounting_repairs_accepted_four_narrow_repairs_required",
+    "review_receipt": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/A1r5_review/receipt.json",
+      "bytes": 518,
+      "sha256": "301cbe7de90cc21c48b6ec8c3adc85b16e113d5467f87553cdc0aee9ad29b030"
+    },
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/A1r5_review/review.json",
+      "bytes": 16895,
+      "sha256": "5f806c0faf0a4576e41ed51240fc912a6adba93ae40d655ba933eb8d99c7ed4c"
+    },
+    "report": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/A1r5_review/review.md",
+      "bytes": 5657,
+      "sha256": "79494d01f786520884f6d34851dc0aa2d5187469134aafb3a17dfd4092271ba1"
+    },
+    "independent_tests_passed": 91,
+    "required_repairs": [
+      "S1 exact coherent supervisor claim/end/closure records",
+      "S2 durable closure elapsed accounting",
+      "S3 pinned supervision directory ownership",
+      "R1 conservative repeated-row-group decode costs"
+    ],
+    "actual_observations_admitted": false
+  },
+  "successor": {
+    "package": "A1r6",
+    "scope": "repair_only_S1_S2_S3_R1_generated_only",
+    "canonical_session_id": "9cd9acf2-fc9d-4fe7-8e44-16563f84bde5",
+    "dispatch": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/A1r5_review/A1r6_dispatch.txt",
+      "bytes": 1426,
+      "sha256": "27f97cd79ac3d2c96071dad2767cf39477e4ffef75e826330bfa0fc3922d2467"
+    }
+  },
+  "gate_B_complete": false,
+  "existing_scientific_results_revised": false
+}
