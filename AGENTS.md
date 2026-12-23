@@ -47,6 +47,15 @@ Coordinate system throughout: **EPSG:2056** (Swiss LV95 / CH1903+).
   retire duplicate layouts/copies only after full verification and consumer checks. Prefer
   lossless transport, appropriate drive placement and finite full-precision analysis phases
   before reducing precision or national coverage. See `v2/national_completion_execution_plan_20261223.md`.
+- **Storage transport (2026-12-23):** read [`scripts/storage_reclamation/README.md`](scripts/storage_reclamation/README.md)
+  before running regional seed-0 source-NPZ consumers. The flat sparse bank is canonical;
+  historical tools that glob, stat or open the old `*.codes.npz` paths require the explicit
+  exact-restoration preflight after certified retirement. An empty directory is not an empty
+  scientific population. Check the bound `ACTIVE.json`/`RETIRED.json` receipts; do not silently
+  skip missing shards. Preserve the certificate directory and exact container templates as
+  required reconstruction inputs, not disposable logs. The Biel duplicate bundle's `teacher` path now links to its retained
+  EXTERNAL_1 copy; preserve that link and the EXTERNAL_2 derived arrays. Current execution
+  evidence is indexed in `v2/CAMPAIGN_STATUS.md`.
 
 ## Repository layout
 

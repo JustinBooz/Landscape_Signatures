@@ -1,0 +1,197 @@
+{
+  "kind": "completed_storage_engineering_receipt_not_a_scientific_result",
+  "date": "2026-12-23",
+  "parent_commit": "0411e7d06b3657f6fdec8225c267f9b319a08161",
+  "evidence_root": "/media/jubooz/EXTERNAL_2/storage_reclamation_20261223",
+  "teacher": {
+    "status": "complete",
+    "retired_files": 27848,
+    "logical_bytes": 512043095164,
+    "allocated_bytes": 512107126784,
+    "operation_observed_available_gain_bytes": 512064933888,
+    "canonical": "/media/jubooz/EXTERNAL_1/cloud_biel_full_20261005/recovered_volume_20261011/first_fit_20261005/bundle/teacher",
+    "stable_path": "/media/jubooz/EXTERNAL_2/cloud_biel_full_20261005_bundle_copy/teacher",
+    "derived_arrays_moved": false
+  },
+  "sparse": {
+    "status": "retired_verified_duplicate_payloads",
+    "retired_shards": 2028,
+    "logical_bytes": 282782989884,
+    "allocated_bytes": 282787270656,
+    "canonical": "/media/jubooz/DISK_1/v2_direct_atom_codes_flat_20260925",
+    "certificate_templates_required": true,
+    "historical_restore_preflight_required": true
+  },
+  "total_retired_allocated_bytes": 794894397440,
+  "before_available_bytes": 1948587778048,
+  "after_available_bytes": 2743443742720,
+  "net_observed_available_gain_bytes": 794855964672,
+  "capacity_note": "Observed availability includes concurrent writes and retained proof metadata. Per-file allocation is a separate quantity. No reserved-block adjustment was made.",
+  "volumes_before": [
+    {
+      "path": "/media/jubooz/DISK_1",
+      "total_bytes": 2000396742656,
+      "available_bytes": 177634000896,
+      "free_including_reserved_bytes": 177634000896
+    },
+    {
+      "path": "/media/jubooz/DISK_2",
+      "total_bytes": 2015102976000,
+      "available_bytes": 30957690880,
+      "free_including_reserved_bytes": 51458535424
+    },
+    {
+      "path": "/media/jubooz/DISK_4",
+      "total_bytes": 1967847137280,
+      "available_bytes": 53528662016,
+      "free_including_reserved_bytes": 153565384704
+    },
+    {
+      "path": "/media/jubooz/Data_1",
+      "total_bytes": 2000364240896,
+      "available_bytes": 142910947328,
+      "free_including_reserved_bytes": 142910947328
+    },
+    {
+      "path": "/media/jubooz/Data_2",
+      "total_bytes": 1000169537536,
+      "available_bytes": 869124538368,
+      "free_including_reserved_bytes": 869124538368
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_1",
+      "total_bytes": 983349346304,
+      "available_bytes": 85555793920,
+      "free_including_reserved_bytes": 135582724096
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2",
+      "total_bytes": 1967743811584,
+      "available_bytes": 357187252224,
+      "free_including_reserved_bytes": 457218703360
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_3",
+      "total_bytes": 983351140352,
+      "available_bytes": 105197715456,
+      "free_including_reserved_bytes": 155224735744
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_4",
+      "total_bytes": 1967845998592,
+      "available_bytes": 126491176960,
+      "free_including_reserved_bytes": 146511929344
+    }
+  ],
+  "volumes_after": [
+    {
+      "path": "/media/jubooz/DISK_1",
+      "total_bytes": 2000396742656,
+      "available_bytes": 177634000896,
+      "free_including_reserved_bytes": 177634000896
+    },
+    {
+      "path": "/media/jubooz/DISK_2",
+      "total_bytes": 2015102976000,
+      "available_bytes": 30957690880,
+      "free_including_reserved_bytes": 51458535424
+    },
+    {
+      "path": "/media/jubooz/DISK_4",
+      "total_bytes": 1967847137280,
+      "available_bytes": 53528662016,
+      "free_including_reserved_bytes": 153565384704
+    },
+    {
+      "path": "/media/jubooz/Data_1",
+      "total_bytes": 2000364240896,
+      "available_bytes": 142910947328,
+      "free_including_reserved_bytes": 142910947328
+    },
+    {
+      "path": "/media/jubooz/Data_2",
+      "total_bytes": 1000169537536,
+      "available_bytes": 869124538368,
+      "free_including_reserved_bytes": 869124538368
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_1",
+      "total_bytes": 983349346304,
+      "available_bytes": 85555793920,
+      "free_including_reserved_bytes": 135582724096
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2",
+      "total_bytes": 1967743811584,
+      "available_bytes": 869255946240,
+      "free_including_reserved_bytes": 969287397376
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_3",
+      "total_bytes": 983351140352,
+      "available_bytes": 387984986112,
+      "free_including_reserved_bytes": 438012006400
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_4",
+      "total_bytes": 1967845998592,
+      "available_bytes": 126491176960,
+      "free_including_reserved_bytes": 146511929344
+    }
+  ],
+  "precision_changed": false,
+  "unique_measurements_deleted": false,
+  "filesystem_reserves_changed": false,
+  "scientific_production_launched": false,
+  "tests": {
+    "passed": 45,
+    "subtests_passed": 5,
+    "seconds": 15.61,
+    "log_sha256": "794da5975a0068669501f7f5a79f67e33bc228a391853f9d8ea0973935a8af54"
+  },
+  "source_sha256": {
+    "scripts/storage_reclamation/__init__.py": "17f8cf0e380b90c69dc1f9303800bc28535b8879b2d8d046430b7ea92d1bb3af",
+    "scripts/storage_reclamation/compat.py": "09b7407bcd5b44622192f3df335750980169ee3e40a78e5c777b4d38b2311f3e",
+    "scripts/storage_reclamation/consolidate_biel_teacher.py": "9d14e4ade745365fe6976a723160320e61b14ece1b2ebd9602cc9a9e370103c7",
+    "scripts/storage_reclamation/legacy_sparse.py": "45fb20955870b643bf6f345f45b0383431e4389c72a189134d4c40778600a8b8",
+    "scripts/storage_reclamation/legacy_worker.py": "280270d68b262b791c544bc6d041a9bf36c8f6cebe0561b50317f7b80df1c05f",
+    "scripts/storage_reclamation/restore_sparse.py": "0d56ae92f15a418a1938ed3f70cef0a99cca9e29f1f603ee840fa292fc4ea4b4",
+    "scripts/storage_reclamation/retire_sparse.py": "5b4157124c2eef7a83301bf662f71b09e4ca989ef508820c6bd42448acafc137",
+    "scripts/storage_reclamation/sparse.py": "c2342bcb264113eb3702c9e8630cf697a6f7751b7588b845a2f60dc853a7b695",
+    "scripts/storage_reclamation/test_biel_verifier.py": "f95c9eab1788321bbffdfbcfee86af41e3d06aa1d0c81b11c3d9f8137a6f99ab",
+    "scripts/storage_reclamation/test_consolidate_biel_teacher.py": "ced6e8b99162c7c9644288a99130a12920475787cb574faa98d5caa229017257",
+    "scripts/storage_reclamation/test_retire_sparse.py": "a16de9aef51ab8da32047f3e6a4457409a032a5623f2b4497a1ede2c5cd99a8d",
+    "scripts/storage_reclamation/test_sparse.py": "fd0b56d2cc99342e3867dd7a074bcfb450edbd864cea3af973a5a6429b90ad2b",
+    "scripts/storage_reclamation/test_sparse_retirement_review.py": "b4cb8b67f73e9e3fa78706447f4ad091f2bdd168f0888f7ec89afb96a31ef7ff",
+    "scripts/storage_reclamation/validate_sparse_readers.py": "4523c87155a11085e0558c9f71b23b950e1c51fe25554320552a5e76a8dfa41e",
+    "scripts/storage_reclamation/verify_biel_duplicate.py": "20bbaee551e5d5b90b7a14d7928c4d2428c9c068d019beaf98d6f3a8989c0f54"
+  },
+  "proof_sha256": {
+    "teacher/verification.json": "61282fec98406301bafe2634a29e345f85d47c46960a435b9df2887cb4dce6c7",
+    "teacher/transition.json": "67b8f733a036da0ad74d00b00cd1335c01da28586709fa0f43d1ffdfbbc77b68",
+    "teacher/reader_before.json": "4511be8bd5c61c72c1e9b71ab27dc72a3df7c29f636b2d16639b0cdbc842a3d8",
+    "teacher/reader_after.json": "4511be8bd5c61c72c1e9b71ab27dc72a3df7c29f636b2d16639b0cdbc842a3d8",
+    "teacher/verify_biel_duplicate.executed.py": "8a74a2d30a3744e7bff07de7a5e168058cae4c515b09f3d65a5bf5085b9bce45",
+    "teacher/INDEPENDENT_COMPLETION_REVIEW.md": "1010931d21d7a79c4a281cf7216df242b86c830f0d45c4003544ed4ddc81af5e",
+    "sparse/contract.json": "a07d7658977868390a8177b0a72f9f0181e7c06a15ab6ae2c6059dd4743f5227",
+    "sparse/manifest.json": "0898511d3ee80d0899898d66eda61cd1448ba9b06e11031393649749a0f7f5c6",
+    "sparse/COMPLETE.json": "5de5f0ee1b583baf0365550c41dd4e8e13bb9569d5f18c7b5dc597dad2f0d13f",
+    "sparse/ACTIVE.json": "0d9234a73055c41cceff5e7e229c83e626dfaa31a1d36614249cfc900966a381",
+    "sparse/RETIRED.json": "37f4e3b02914d74833f1c250e804607bdc7180b4e6b04f8c5c7f0f58c5b7f8ba",
+    "sparse/reader_gate.json": "a6724a6af6f1828e0018b835703f20e3a99f2ec03b0fcffb3c5f321a8c3ca00d",
+    "sparse/reader_validation_before/validation.json": "5dcc296657573442d7176ddb36f2b1fce964aa361e6b69337085aec6f1f4e988",
+    "sparse/reader_validation_after/validation.json": "9d654db42678828aeb6b736e4657a79da8e7a460c11c5ef633899f362ba63d29",
+    "sparse/legacy_real_postcheck.json": "517d64c37cf675f240586937499022472b970e788e84746ab1ce0f58eb9a1a2f",
+    "sparse/COMPLETION_RECEIPT.json": "010d27fd9a6cb5e58dede2ab25e9ab02fa6f094a7dfc29d20acc94d8de4a73c4",
+    "sparse/INDEPENDENT_COMPLETION_REVIEW.md": "9e4808c894455bd8671a82200595e3eb69f14d511b7e2d7798cd9454e9f97f57",
+    "source_test_receipt.json": "83026d9f5d19442531b1032f7a5affafcbc31bb9d1e6dbd7d207dec28a4961ce",
+    "final_storage_tests.log": "794da5975a0068669501f7f5a79f67e33bc228a391853f9d8ea0973935a8af54",
+    "historical_lint_check.json": "f00eaa84da4c062825840fd892c238bda756de6ed350cb276b3bed325ac1f1de",
+    "filesystems/before_retirement.json": "ebdbd4f2afb6b9e1fb5651d648bf963f72a496c5f2be6b086c153462e2d67ab2",
+    "filesystems/after_retirement.json": "76ff3b49c5bbed33bcbd5a80b45e7b42524c5043f3c185176dc674afe0d20612",
+    "claude_science_review.md": "6d3019b0098cf9576f3d8f814c60f000b1f45aa80182e25b340b76453f3f6b47",
+    "claude_final_science_review.md": "088574532bf715500725c5df781c2e15089b55731e617c592a16a59368f38b89",
+    "claude_closure_review.md": "9db919b0dce0da3a99058bce65a4a51359f78e6ef204a59e874221486ff340e1",
+    "assemble_execution_receipt.py": "29e026919aa1e11a601f12976c5787b9711e0803009f8d779017dda5b74ae509"
+  }
+}
