@@ -42,6 +42,11 @@ Coordinate system throughout: **EPSG:2056** (Swiss LV95 / CH1903+).
   other bulk artifacts on an appropriate disk. Root free space is not the project's
   storage limit and is not a reason to stop or ask the user about storage. Use
   versioned directories and stable links/manifests; preserve existing data.
+- **Fixed capacity, one authoritative copy (user, 2026-12-23).** No additional storage
+  and no standing duplicate backups against drive failure. Preserve distinct measurements;
+  retire duplicate layouts/copies only after full verification and consumer checks. Prefer
+  lossless transport, appropriate drive placement and finite full-precision analysis phases
+  before reducing precision or national coverage. See `v2/national_completion_execution_plan_20261223.md`.
 
 ## Repository layout
 
