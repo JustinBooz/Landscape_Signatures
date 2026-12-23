@@ -1,0 +1,54 @@
+{
+  "created_utc": "2026-12-23T16:58:31.416298+00:00",
+  "scope": "independently reviewed generated metadata selector and original saved-state parameter checker; no actual metadata or parameter run in this checkpoint",
+  "instruments": {
+    "national_metadata.py": {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/national_metadata.py",
+      "bytes": 35754,
+      "sha256": "ca9f50007816d48e65ec7a5b8180257461b3c3097348f431da6ee7f03ecbb1ad"
+    },
+    "test_national_metadata.py": {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_national_metadata.py",
+      "bytes": 18310,
+      "sha256": "cb4f367d1e0d25d7330da9754d08ebbb6d5fd63712364fd2464b690b700cfa57"
+    },
+    "hq_constraints.py": {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/hq_constraints.py",
+      "bytes": 28094,
+      "sha256": "1168f636a4f82711fa265ea0f3af1d8bdee848e395590cf92d1c40a4f2196684"
+    },
+    "test_hq_constraints.py": {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_hq_constraints.py",
+      "bytes": 16932,
+      "sha256": "0110c5747e5f503abdea05c0a974260867d46cbdbe7c198445e725f9af54fca5"
+    }
+  },
+  "reviews": {
+    "national_metadata": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_metadata_v1/independent_review/review_receipt.json",
+      "bytes": 1437,
+      "sha256": "e5cf94191d880602336218c6b142ec0113d8e1a7186e514476e8ef3cf8cdc7f1"
+    },
+    "hq_constraints": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C2/constraints_checker_v1_independent/review_receipt.json",
+      "bytes": 1837,
+      "sha256": "37ae8298d711af91c587272b298eb76df7d1cddd71d490a9132caae814238b89"
+    }
+  },
+  "verification": {
+    "national_metadata_tests": 60,
+    "national_metadata_independent_oracles": 4,
+    "hq_constraint_tests": 35,
+    "hq_constraint_subtests": 33,
+    "hq_constraint_independent_oracles": 4
+  },
+  "actual_observations_admitted": false,
+  "national_production_admitted": false,
+  "remaining": [
+    "Actual national metadata adapter and admission",
+    "Actual saved-state parameter-only check",
+    "Independent regional reader review",
+    "Repeat metadata attachment repair/review",
+    "Claude city A1r2 review"
+  ]
+}
