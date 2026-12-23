@@ -1,0 +1,37 @@
+{
+  "created_at": "2026-12-23T16:10:32.994357+00:00",
+  "scope": "actual bounded metadata stop and independently reviewed requirements; no production or feature admission",
+  "gate_B_complete": false,
+  "files": [
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C0_join/full_city_v2_run_20261223/operation_disposition.json",
+      "sha256": "1a0fd37f210951152ac3069dd15904f13f37c21cc8a08be756dfea46532390c0",
+      "bytes": 1535
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/runner_v1_independent/independent_receipt.json",
+      "sha256": "0867ad2fe6c3b7750044852f8fada546c0f89eb289fd06564bbd587a695ee320",
+      "bytes": 7269
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R2_provenance/admission_requirements_r3.md",
+      "sha256": "b203f4dec3f254796f2862660c1a2d27e5e87e6291941067390467134fde46ee",
+      "bytes": 11242
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R2_provenance/r3_review.json",
+      "sha256": "41a7a3f2048bfdd8e153369141c0e876f48c6d5effebd9a873cf9b4c4ceabbf5",
+      "bytes": 2815
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_pilot_source_audit/independent_review.json",
+      "sha256": "7105697e14110f70ea60ffa8ba5bb2e6a9e9a2a0f96f09b3d59dba61030c9a56",
+      "bytes": 11197
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_pilot_source_audit/pilot_checklist.md",
+      "sha256": "21cea5917bac80d8b00cd44879539efe1d1e1e49a14e80c3b41e82e0b57ca16f",
+      "bytes": 23766
+    }
+  ]
+}
