@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "created_at": "2026-12-23T17:37:56.938974+00:00",
+  "scope": "generated repeat sizing verifier and source-bound actual-operation design",
+  "status": "accepted_generated_verifier_and_source_bound_design_only",
+  "source": {
+    "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/repeat_sizing.py",
+    "bytes": 22695,
+    "sha256": "d8617117182c0aec19181207cea11cae16e298759c2a59c15e03b767fa57aa4f"
+  },
+  "tests": {
+    "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_repeat_sizing.py",
+    "bytes": 11598,
+    "sha256": "0276aa917df0191ec6c0ef4856d66c919d1b5eba5518a7948fb514a1763db146"
+  },
+  "independent_review": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R2_provenance/sizing_v2_independent/review.json",
+    "bytes": 4671,
+    "sha256": "33fa10c2090a1c8ae2ff133b217a69b536f074a07ea3630bb131e7f97d0fef3e"
+  },
+  "author_tests_passed": 64,
+  "independent_generated_populations": 64,
+  "sqlite_payload_overflow_objects": 512,
+  "original_affinity_counterexamples_rejected": 3,
+  "actual_rows_read": 0,
+  "actual_operation_admitted": false,
+  "storage_fit_certified": false,
+  "feature_access_authorized": false,
+  "gate_B_complete": false,
+  "next": "Complete and independently review the bounded actual metadata sizing worker, then separately admit exact sources and full operation costs."
+}
