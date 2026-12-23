@@ -1,0 +1,45 @@
+{
+  "created_utc": "2026-12-23T17:09:24.333871+00:00",
+  "scope": "actual saved visual parameter constraint completion and independently repaired generated regional source adapter",
+  "source": {
+    "reconstruction_source.py": {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/reconstruction_source.py",
+      "bytes": 38764,
+      "sha256": "aeb75db848618cfe06ff2eb1cd8650fe98bcf57fd9a7ad9ffb001fabcce1ebb9"
+    },
+    "test_reconstruction_source.py": {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_reconstruction_source.py",
+      "bytes": 32054,
+      "sha256": "721cbb514995ecfa690fbd8639e7f6564ccb3445da5984fb200420aab8d42092"
+    }
+  },
+  "reviews": {
+    "regional_reader": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/source_adapter_v2_independent/review.json",
+      "bytes": 7784,
+      "sha256": "164ce810d8f4dcdca880c4d41469042b9b86b16c828eb216c6f7a0d3dafa5c1e"
+    },
+    "parameter_result": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C2/saved_visual_constraints_actual_v1_review/review_receipt.json",
+      "bytes": 2165,
+      "sha256": "53277bce5fa97a479ddc2e7e18da495aac6bf81bc1c7a723432f9033b098c1eb"
+    }
+  },
+  "regional_reader_tests": {
+    "passed": 57,
+    "subtests": 83,
+    "independent_boundary_rejections": 9
+  },
+  "parameter_result": {
+    "wall_seconds": 1.58,
+    "peak_rss_bytes": 1369047040,
+    "finite_fp64_values": 77627456,
+    "orthonormality": 4.8568018014303555e-15,
+    "centring": 1.0412889371330917e-16,
+    "whitening": 2.3092638912203256e-14,
+    "cache_state": "warm; not national throughput"
+  },
+  "actual_parameters_checked": true,
+  "actual_observations_admitted": false,
+  "national_production_admitted": false
+}
