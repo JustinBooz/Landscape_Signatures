@@ -1393,3 +1393,10 @@ Current release: https://landscape-signatures.com/tool, deployment80a0c673. All8
 ## 2026-11-30 — Map-export analysis scope correction
 
 The local pair-ranking AUROC was removed from accepted v2 results after the user identified that it answered the wrong question for the requested STL spatial-concordance figure. This is an estimand/scope correction, not a demonstrated arithmetic failure. Exact withdrawn text and the other superseded export attempts are preserved in [the v2 archive](v2/archive/map_export_analysis_superseded_20261130.md); the corrected, independently verified established-instrument comparison is in [v2 RESULTS](v2/RESULTS.md).
+
+
+## 2026-12-23 — Workstation feasibility provenance corrections
+
+The MoGe t1369/refine-1 paragraph in v2 RESULTS attributed 28.9/30.9/30.4 images/s to the RTX 5090. Its bound `graph_pipeline/outputs_v2_vitl/attention_lane/depth_reliability_t1369_r1/speed_bench.json` explicitly names RTX 4090 (SHA256 `dedc8d5f0c46f82c19ee44c13ba21e4216598bbece66767e58e38532868d85ff`). The card label is corrected; numerical results and their preloaded-input scope are unchanged. The older 5090 benchmark used a different refine configuration and cannot supply this label.
+
+The second October21 geographic campaign's development-selection heading and prose still described its final reserve as unopened. The later frozen `FINAL_E.json` exists, schema `national-final-e-v2`, timestamp 2026-10-21 18:59 UTC, SHA256 `1569c5491dc70fb312850654de477ad63ebda7e71196f34da2969520f2cfacd4`. The stale status is removed and the valid development estimates retain their development-only interpretation with a pointer to the subsequent final artifact. No protected test was newly evaluated or used to tune this plan. No new final accuracy estimate is certified by this documentation correction.

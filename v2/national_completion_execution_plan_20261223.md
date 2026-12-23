@@ -2,6 +2,8 @@
 
 **Operational design, 23 December 2026. Implementation and national production are not complete.**
 
+The [three-to-four-week workstation campaign](workstation_completion_campaign_20261223.md) owns the near-term schedule and measured feasibility gates. This document retains the complete national objective and storage contract; fitting its artifacts on disk does not prove its computation fits four weeks.
+
 User priorities: finish the national Landscape Signatures analyses across the five families and scales; preserve distinct existing data; minimize losses of quality and precision. The user additionally rules out more storage capacity and duplicate copies for protection against drive failure. One verified authoritative copy per distinct measurement is the storage policy. This plan joins the earlier access, storage and analysis proposals into one dependency-ordered campaign. It does not authorize a blind cleanup, replace scientific registrations, restart an explicitly paused service, or promise that arbitrary native tensors fit on the current machine. baug-irl-013 owns this research; JBLT consumes frozen products for the human-study software.
 
 ## Decision

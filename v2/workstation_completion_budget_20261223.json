@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "status": "designed_not_production_admitted",
+  "created": "2026-12-23",
+  "timezone": "Europe/Zurich",
+  "day1": "2026-12-23",
+  "day21": "2027-01-12",
+  "day28": "2027-01-19",
+  "scope": {
+    "baseline": "National existing-measurement accounting plus scoped city attention/relationship comparisons; conditional on qualified instruments and end-to-end budgets.",
+    "national_five_family_completion": "Not certified feasible within 28 days. Independent extraction, storage and consumer admission required.",
+    "no_automatic_runner_created": true
+  },
+  "units": {
+    "GB": "1000000000 bytes",
+    "GiB": "1073741824 bytes",
+    "hours": "assigned-card wall hours, not GPU busy hours or guaranteed availability"
+  },
+  "historical_measured": {
+    "city_rows": 243517,
+    "city_extraction_elapsed_s": 38800.972,
+    "city_old_full_chain_elapsed_s": 59122.972,
+    "summed_shard_worker_s": 62164.699725,
+    "extraction_combined_rows_s": 6.2760541153453575,
+    "old_full_chain_combined_rows_s": 4.118822037566041,
+    "includes_historical_downtime": true,
+    "source": "extraction_feasibility.md; timing_source_bindings.json in evidence root"
+  },
+  "component_measured": {
+    "4090": {
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpu_index": 0,
+      "images_unique": 2,
+      "warmup_calls": 4,
+      "timed_calls": 16,
+      "batch_size": 1,
+      "calls_per_second": 27.296157596900517,
+      "median_seconds": 0.03665173551416956,
+      "peak_allocated_bytes": 1560999424,
+      "dtype": "float32 stored/computed tensors; production Tower enables TF32 outside its hook check",
+      "checks": [
+        {
+          "index": 1363656,
+          "max_abs_vs_cpu": 0.007965087890625,
+          "max_hook_relative_error": 2.8141554261917432e-06
+        },
+        {
+          "index": 9369348,
+          "max_abs_vs_cpu": 0.01299285888671875,
+          "max_hook_relative_error": 3.6246205774019226e-06
+        }
+      ],
+      "same_process_bit_identical_repeats": {
+        "1363656": true,
+        "9369348": true
+      },
+      "limitations": [
+        "Two already verified exact crops, warm in memory, not representative throughput.",
+        "Includes tower with four hook checks, CPU transfers and FP64 part pooling; no raw diagnostic attention queries.",
+        "Excludes image source reads/decode, depth, partitioning, graph assembly, compression and durable output.",
+        "No strict-FP32-throughout claim: production Tower enables TF32.",
+        "No national or per-source extrapolation certified."
+      ]
+    },
+    "5090": {
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "gpu_index": 1,
+      "images_unique": 2,
+      "warmup_calls": 4,
+      "timed_calls": 16,
+      "batch_size": 1,
+      "calls_per_second": 37.661834766045324,
+      "median_seconds": 0.02646020147949457,
+      "peak_allocated_bytes": 1586546688,
+      "dtype": "float32 stored/computed tensors; production Tower enables TF32 outside its hook check",
+      "checks": [
+        {
+          "index": 1363656,
+          "max_abs_vs_cpu": 0.0069732666015625,
+          "max_hook_relative_error": 2.627988975629056e-06
+        },
+        {
+          "index": 9369348,
+          "max_abs_vs_cpu": 0.012180328369140625,
+          "max_hook_relative_error": 4.060112790137769e-06
+        }
+      ],
+      "same_process_bit_identical_repeats": {
+        "1363656": true,
+        "9369348": true
+      },
+      "limitations": [
+        "Two already verified exact crops, warm in memory, not representative throughput.",
+        "Includes tower with four hook checks, CPU transfers and FP64 part pooling; no raw diagnostic attention queries.",
+        "Excludes image source reads/decode, depth, partitioning, graph assembly, compression and durable output.",
+        "No strict-FP32-throughout claim: production Tower enables TF32.",
+        "No national or per-source extrapolation certified."
+      ]
+    }
+  },
+  "arithmetic_not_forecasts": {
+    "population_scenarios": {
+      "archive_rows": 16576564,
+      "usable_canonical_views": 16031413
+    },
+    "historical_elapsed_proportions_days": {
+      "archive": {
+        "extraction": 30.56990524675743,
+        "old_full_chain": 46.58088596199839
+      },
+      "usable_canonical": {
+        "extraction": 29.564557310045394,
+        "old_full_chain": 45.04898727882924
+      }
+    },
+    "necessary_active_rates_rows_s": {
+      "18": {
+        "archive": 13.989673514660494,
+        "usable_canonical": 13.52959719810957
+      },
+      "21": {
+        "archive": 11.99114872685185,
+        "usable_canonical": 11.59679759837963
+      },
+      "28": {
+        "archive": 8.993361545138889,
+        "usable_canonical": 8.697598198784723
+      }
+    },
+    "rate_assumptions": {
+      "retry_fraction": 0.05,
+      "productive_fraction": 0.8,
+      "warning": "Necessary extraction rate only; remaining hours must subtract baseline, services, replays, consumers and verification. Do not apply allowances again to historical elapsed analogies."
+    },
+    "regional_decode_multiply_add_flops": 140438387001344,
+    "full_region_covariance_multiply_add_flops": 2224868758126592,
+    "forbidden_city_float64_pair_matrix_bytes": 474404234312,
+    "dated_national_example": {
+      "first_day": 4,
+      "last_day": 14,
+      "physical_card_hours": 528,
+      "baseline_reserved_card_hours": 224,
+      "maximum_remaining_card_hours": 304,
+      "productive_fraction_assumption": 0.8,
+      "productive_card_hours": 243.2,
+      "archive_required_completed_rows_s_per_active_card_average": 19.880062362938595,
+      "limit": "Optimistic upper bound on spare hours; excludes extra national consumers/replays and is not measured availability."
+    }
+  },
+  "planning_caps_not_forecasts": {
+    "stages": [
+      {
+        "id": "qualification",
+        "first_day": 1,
+        "last_day": 3,
+        "gpu_5090_hours": 16,
+        "gpu_4090_hours": 8
+      },
+      {
+        "id": "implementation_qualification",
+        "first_day": 4,
+        "last_day": 7,
+        "gpu_5090_hours": 16,
+        "gpu_4090_hours": 16
+      },
+      {
+        "id": "R1_national_account",
+        "first_day": 8,
+        "last_day": 14,
+        "gpu_5090_hours": 96,
+        "gpu_4090_hours": 0
+      },
+      {
+        "id": "R3_city_controls",
+        "first_day": 8,
+        "last_day": 14,
+        "gpu_5090_hours": 0,
+        "gpu_4090_hours": 72
+      },
+      {
+        "id": "R2_R4_profiles",
+        "first_day": 8,
+        "last_day": 17,
+        "gpu_5090_hours": 24,
+        "gpu_4090_hours": 0
+      },
+      {
+        "id": "bounded_repairs",
+        "first_day": 15,
+        "last_day": 17,
+        "gpu_5090_hours": 8,
+        "gpu_4090_hours": 8
+      },
+      {
+        "id": "independent_verification",
+        "first_day": 18,
+        "last_day": 21,
+        "gpu_5090_hours": 24,
+        "gpu_4090_hours": 16
+      },
+      {
+        "id": "recovery",
+        "first_day": 22,
+        "last_day": 24,
+        "gpu_5090_hours": 16,
+        "gpu_4090_hours": 16
+      },
+      {
+        "id": "final_reverification",
+        "first_day": 25,
+        "last_day": 28,
+        "gpu_5090_hours": 8,
+        "gpu_4090_hours": 8
+      }
+    ],
+    "total_gpu_5090_hours": 208,
+    "total_gpu_4090_hours": 144,
+    "R2_R4_allocation": "All24h assigned5090 here. Moving hours to4090 does not increase combined cap.",
+    "cpu_threads_aggregate": 16,
+    "host_memory_aggregate_bytes": 68719476736,
+    "initial_per_job_host_bytes": 25769803776,
+    "minimum_mem_available_bytes": 25769803776,
+    "pilot_projection_headroom_fraction": 0.3,
+    "storage": {
+      "target": "/media/jubooz/EXTERNAL_2",
+      "snapshot_free_bytes": 357201670144,
+      "durable_bytes": 68719476736,
+      "scratch_bytes": 68719476736,
+      "floor_bytes": 42949672960,
+      "unallocated_after_quotas_bytes": 176813043712,
+      "recheck_required": true,
+      "reclamation_credited_bytes": 0
+    },
+    "protected_validation_days": [
+      [
+        18,
+        21
+      ],
+      [
+        25,
+        28
+      ]
+    ],
+    "pilot_headroom_rule": "1.30 * forecast_assigned_hours_including_every_declared_pass_and_consumer <= allocated_cap",
+    "service_window": "48h qualification estimate provisional atGateB; recheck after48h production byday9"
+  },
+  "unmeasured_admission_requirements": [
+    "Full production-code reconstruction and reduction throughput over representative whole shards, including largest and all cohorts.",
+    "Exact R3 frozen fit/null/target roster and end-to-end throughput.",
+    "48h service-safe CPU/GPU/I/O availability under actual work.",
+    "Complete compact extractor through readback and global consumers, source/crop identity and postprocessing drain.",
+    "Per-volume national peak and qualified retained consumers for every temporary bank."
+  ],
+  "source_evidence": {
+    "timing.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_four_week_plan_20261223/timing.json",
+      "sha256": "c6eb286e1293a09e7a99c957a78a6fdbeaa58793fd156ed16b392f726c9cb3af"
+    },
+    "resource_snapshot.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_four_week_plan_20261223/resource_snapshot.json",
+      "sha256": "0a8340a0fc79f4e8c19a5ea3e425d70c96a6b06d1a4c5e191d6e4974f979682c"
+    },
+    "science_timing_evidence.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_four_week_plan_20261223/science_timing_evidence.json",
+      "sha256": "853738b9ace43e8b31deef78ae553b759f6bfde039de7fbc25f300f01fd0b439"
+    },
+    "existing_data_costs.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_four_week_plan_20261223/existing_data_costs.json",
+      "sha256": "fb69c8d34151456ceffb541d94b35e2f3f1b85fa385ac71f9318adf570a7cecf"
+    },
+    "layer_component_4090.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_four_week_plan_20261223/layer_component_4090.json",
+      "sha256": "63d362b37136c2d84b484fc0103e17927c5389c65f2b2b249ef8f7176abb2c01"
+    },
+    "layer_component_5090.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_four_week_plan_20261223/layer_component_5090.json",
+      "sha256": "5ad0748c39f53fff6d1d0b57cef6a3cc316b38647bde153d9a6f714c5637413f"
+    },
+    "a1_production_benchmark.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_four_week_plan_20261223/a1_production_benchmark.json",
+      "sha256": "c6ff3bf10ef6a174a343e0def9206c8dba2e2ba0a324ea8ba3998b79c660e742"
+    },
+    "a1_production_benchmark_5090.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_four_week_plan_20261223/a1_production_benchmark_5090.json",
+      "sha256": "42a8ee4780ab5170c10ee9664dec7e3b8061972d33c757e6bca97f06cc1f51f5"
+    },
+    "claude_round1.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_four_week_plan_20261223/claude_round1.json",
+      "sha256": "3e105abcb14841969b4547dd3e02a4cad2cc16a73d97d0eb2b0e9abad7790e53"
+    },
+    "claude_round2.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_four_week_plan_20261223/claude_round2.json",
+      "sha256": "7b4e3f4336a62436c3d57f4444dcf9f3e294100494802a3972bb3589d10b13f3"
+    },
+    "claude_round3.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_four_week_plan_20261223/claude_round3.json",
+      "sha256": "ed69c9a06d85c65bf9fe12fba2665f67b75388544bf5d00605301c3e74d2a751"
+    }
+  },
+  "a1_kernel_measured": {
+    "4090": {
+      "complete": true,
+      "scope": "Engineering benchmark only: actual production fp16 CSR and original q+scale inputs; no fresh encoding. 8 cohort midpoint ranges, not representative national estimates.",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "tf32": false,
+      "decode_dtype": "float32",
+      "moments_dtype": "float64",
+      "covariance_dtype": "float64",
+      "dimensions": {
+        "atoms": 32768,
+        "features": 1024
+      },
+      "batch_cells": 4096,
+      "frames_per_cohort": 128,
+      "benchmark_wall_seconds": 1.4537437540129758,
+      "totals": {
+        "cells": 65536,
+        "nnz": 4670636,
+        "host_selected_payload_bytes": 95788104,
+        "host_read_seconds": 1.0202535340213217,
+        "host_dequant_normalize_seconds": 0.1289471459458582,
+        "transfer_seconds": 0.029504898935556412,
+        "decode_seconds": 0.004945159831549972,
+        "fp64_energy_mean_seconds": 0.012395504105370492,
+        "fp64_covariance_seconds": 0.11758869711775333
+      },
+      "limitations": [
+        "Midpoint source-stratified engineering ranges; timing is not a national forecast.",
+        "Host file reads may be cache-warm; no drop_caches or direct I/O used.",
+        "Only scalar energy/sum and full residual covariance timed; no full capture weighting, atlas aggregation or output ledger.",
+        "FP32 sparse GPU versus SciPy arithmetic compared numerically, not byte-identical.",
+        "Peak allocated VRAM is allocator measurement, not process/service reserve."
+      ]
+    },
+    "5090": {
+      "complete": true,
+      "scope": "Engineering benchmark only: actual production fp16 CSR and original q+scale inputs; no fresh encoding. 8 cohort midpoint ranges, not representative national estimates.",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "tf32": false,
+      "decode_dtype": "float32",
+      "moments_dtype": "float64",
+      "covariance_dtype": "float64",
+      "dimensions": {
+        "atoms": 32768,
+        "features": 1024
+      },
+      "batch_cells": 4096,
+      "frames_per_cohort": 128,
+      "benchmark_wall_seconds": 0.4883465289603919,
+      "totals": {
+        "cells": 65536,
+        "nnz": 4670636,
+        "host_selected_payload_bytes": 95788104,
+        "host_read_seconds": 0.04639416409190744,
+        "host_dequant_normalize_seconds": 0.12796773097943515,
+        "transfer_seconds": 0.022435823106206954,
+        "decode_seconds": 0.004080328799318522,
+        "fp64_energy_mean_seconds": 0.009599475946743041,
+        "fp64_covariance_seconds": 0.11019150010542944
+      },
+      "limitations": [
+        "Midpoint source-stratified engineering ranges; timing is not a national forecast.",
+        "Host file reads may be cache-warm; no drop_caches or direct I/O used.",
+        "Only scalar energy/sum and full residual covariance timed; no full capture weighting, atlas aggregation or output ledger.",
+        "FP32 sparse GPU versus SciPy arithmetic compared numerically, not byte-identical.",
+        "Peak allocated VRAM is allocator measurement, not process/service reserve."
+      ]
+    }
+  },
+  "review_scope": "Three completed Claude design reviews; new A1 probes independently checked numerically, not reviewed as a national throughput certificate by Claude."
+}

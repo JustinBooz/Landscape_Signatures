@@ -1,3 +1,7 @@
+## 2026-12-23 — Deadline-bound scientific release
+
+The three-to-four-week schedule is now a [designed campaign](workstation_completion_campaign_20261223.md), linked to the national completion/storage contract below. Its implementation and measured state belong in CAMPAIGN_STATUS. Extra covariance/solver sweeps, wider true-layer coverage and later national expansion only enter the deadline after their named consumer, full cost and storage gates pass; no new broad search is implied. Completing all national families remains the objective, not an already feasible four-week promise.
+
 ## 2026-12-23 — Reclaim capacity before choosing national precision
 
 Moved into the [national completion execution plan](national_completion_execution_plan_20261223.md), which now owns the retention, capacity, drive-placement and migration design. The user rules out added storage and duplicate backups; one verified authoritative copy is the policy. The earlier proposal is preserved in Git history. Implementation and measured status belong in CAMPAIGN_STATUS.
