@@ -1,0 +1,49 @@
+{
+  "version": "qualification_integrity_scope_review_checkpoint_v1",
+  "created_at": "2026-12-24T11:51:27.271084+00:00",
+  "city": {
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/A1r11_review/receipt.json",
+      "sha256": "d60d67f0b8c29089d7cd1c869ab02b53cb7af14a4619f342c32f235ef6429cce"
+    },
+    "state": "five_bounded_repair_groups_required_before_actual_admission",
+    "submitted_tests_passed": 47,
+    "independent_cases": 9,
+    "successor": "A1r12 in original Claude session; actual access disabled"
+  },
+  "C1": {
+    "claude_challenge": {
+      "path": "/home/jubooz/landscape_signatures/v2_data/landscape_qualification_20261223/claude/G1_C1_transition/receipt.json",
+      "sha256": "922ad2647d1815e6eadf958098facc918dcb1dfb89e32bbaa7ab309f199ab38e"
+    },
+    "root_disposition": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/G1_root_review/receipt.json",
+      "sha256": "98f61cb5518be179442bfe81a679525657f68c911ef002d40a9bcd836fffcb0c"
+    },
+    "state": "P0_integrity_instrument_preparation_admitted_numerical_work_unrun",
+    "historical_lineage": "Existing near-scoring truncated and later full-file digests found; current comparison unrun; historical scorer-memory identity unproven",
+    "protection": "Biel development folds distinguished from outer tests; additional predictive-landscape correspondence unresolved",
+    "successor": "Generated-only opaque one-pass hash/CRC instrument and disabled exact proposal"
+  },
+  "R2": {
+    "submitted_package": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R2_provenance/acquisition_actual_v1/receipt.json",
+      "sha256": "d512090447a945155c4c3d89a51482527525c263659f2659b3409331569df1b8"
+    },
+    "state": "actual_audit_adapter_under_independent_review",
+    "author_tests": 138,
+    "conditional_forecast_seconds_including_margin": 462.861,
+    "actual_access_admitted": false
+  },
+  "R4": {
+    "submitted_package": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R4/key_census_v2/receipt.json",
+      "sha256": "a831d7b423aa1440dffe291f8da829a40a1d746616e5d8501f016233cfd58e8e"
+    },
+    "state": "narrow_v2_repairs_under_independent_review",
+    "author_tests": 79,
+    "actual_access_admitted": false
+  },
+  "gate_B_complete": false,
+  "target_date": "2026-12-29"
+}
