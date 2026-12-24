@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "created_at": "2026-12-24T01:55:45.978211+00:00",
+  "city": {
+    "status": "accepted_generated_engineering_integrated",
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/A1r7_review/receipt.json",
+      "bytes": 493,
+      "sha256": "45fc2bfc3de32840d4e0816c6ec4fed4836dcfa5e7ae6f4566a2aa886842912f"
+    },
+    "integration_tests": 95,
+    "integration_test_seconds": 121.718,
+    "integration_log": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/A1r7_review/integration_tests.log",
+      "bytes": 196,
+      "sha256": "4a1d0ee433a92009e8a1428c0218c45b0b393956b53346cdb2dabb079d26086d"
+    },
+    "external_timing": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/A1r7_review/integration_tests.time",
+      "bytes": 842,
+      "sha256": "4c410dd6b740c19c43b4ea1525d0d56c8ab4adcb9ea68c5d179743a5e443cadb"
+    },
+    "actual_rows_enabled": false,
+    "scientific_design_adopted": false
+  },
+  "C1_metadata_preflight": {
+    "status": "accepted_generated_v2",
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/metadata_preflight_v2_independent/receipt.json",
+      "bytes": 1298,
+      "sha256": "0265eb3fa405fa0cc69cc95572a7604726817b63c2e40172d717b1b03a26f798"
+    },
+    "tests": 139,
+    "subtests": 17,
+    "independent_cases": 11,
+    "actual_entry_disabled": true
+  },
+  "sources": [
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/city/README.md",
+      "bytes": 19422,
+      "sha256": "ea1dcca01145342b30a6a6f01c1f0fd075c77f6031eebe1e05329facd2d97e32"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/city/__init__.py",
+      "bytes": 539,
+      "sha256": "4466de854c84c11ed13964625bdae76550b3736ead23ef184b4d93bfeded38bd"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/city/adapter.py",
+      "bytes": 23310,
+      "sha256": "f0143622b9100a1c03207c7ea763883313d85826c5d1ead27fc7a4a531fc222d"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/city/contract.py",
+      "bytes": 31994,
+      "sha256": "a8907c320baa8d92b14abe7a3b3339d9e6f52f4e7e3699b4323960c22acd74fe"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/city/design.py",
+      "bytes": 22602,
+      "sha256": "8db804244739c2d23a101795f8e1cdd8d6ff6b818242b8b5ed70f43286574496"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/city/evaluate.py",
+      "bytes": 27480,
+      "sha256": "6b0aabadb25c81ecc678a6d797241601efc13f819b8d7135ef846557110a5989"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/city/features.py",
+      "bytes": 22640,
+      "sha256": "525e31810e0045f4123265500e2c26d9d9de4d89f7f79b89edbaf6be82ccdf4f"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/city/producer_fixture.py",
+      "bytes": 11812,
+      "sha256": "a542d25e30cfd140ab2ea1189b5e609e40917c530e00f12254a0c3432f8576a0"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/city/receipts.py",
+      "bytes": 27034,
+      "sha256": "728fbf4d74c99bbc2f96160a93dc69b68627d0126558f5c7918a94ef31da40fb"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/city/shards.py",
+      "bytes": 48036,
+      "sha256": "79425063fd124fcad95760361ee96ee19700dc41948568874594b23ab5454837"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/city/supervisor.py",
+      "bytes": 39637,
+      "sha256": "a0df867bd20d8549fe8ac65dfe5bd79e7dd03491ab9a234ded40548ae8c9f0e4"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/city/synthetic.py",
+      "bytes": 20875,
+      "sha256": "5b702073720d250bd776d2e8dbd1968f9d44892f9060b7aa6604565a89fd4f33"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/city/test_city.py",
+      "bytes": 189060,
+      "sha256": "0d26d29fbac4f1aca8965b98b3988e39f0314ab0839ad0a4bdbdc5423f2eb99a"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/city/worker.py",
+      "bytes": 5125,
+      "sha256": "4755a8bb1bde93f87a3470194fcbcdc949e4a2bf4b89adbb0a558eb4129f8b1c"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/reconstruction_preflight.py",
+      "bytes": 37476,
+      "sha256": "40aed019400c52e52d2bd4147202cbc7ffca3f3c47c0af5a73a169dac65d92f3"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_reconstruction_preflight.py",
+      "bytes": 33047,
+      "sha256": "76470ad2627195e46b779bcc3e40306b8b660e6f0012c937f58b07eb3655c4f5"
+    }
+  ],
+  "gate_B_complete": false,
+  "feature_access_authorized": false
+}
