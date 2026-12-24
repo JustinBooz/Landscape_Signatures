@@ -1,0 +1,50 @@
+{
+  "version": "r2_actual_attachment_engineering_checkpoint_v2",
+  "created_at": "2026-12-24T01:59:39.227505+00:00",
+  "scope": "Reviewed metadata attachment engineering and exact bounded actual operation admission; no feature access or scientific result",
+  "sources": [
+    {
+      "path": "scripts/landscape_qualification/national/repeat_metadata_actual.py",
+      "sha256": "9e464f44d00c28de7352d33875151690806b1d34a8976268e75a165e3956ec60",
+      "bytes": 38203
+    },
+    {
+      "path": "scripts/landscape_qualification/national/test_repeat_metadata_actual.py",
+      "sha256": "c22356e4a5d4dcccff78145a064615901b8e9ec3f03d2b649bee004d0048114b",
+      "bytes": 28464
+    }
+  ],
+  "review": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R2_provenance/attachment_actual_v2_independent/review_receipt.json",
+    "sha256": "36c2dffc2dc006bfc88bd2933945743ad988cb10776b9f0a776531a3d264a79b",
+    "bytes": 9276
+  },
+  "author_receipt": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R2_provenance/attachment_actual_v2/receipt.json",
+    "sha256": "31abfba9e6d1e284cee05d070de6d5c80cfd7fa781ebbcdff6419abd8eb1014f",
+    "bytes": 12771
+  },
+  "independent_tests_passed": 63,
+  "original_invalid_success_cases_now_rejected": 5,
+  "fresh_preflight": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R2_provenance/attachment_actual_operation_v2/fresh_preflight.json",
+    "sha256": "f4ff871006092aca1ce70f22c09d40298799160d39e382b621773bb3d817e646",
+    "bytes": 70223
+  },
+  "fresh_changes_only": [
+    "output_parent",
+    "output_parent_identity"
+  ],
+  "forecast_seconds_including_1_30": 2398.6744089221957,
+  "wall_cap_seconds": 2400,
+  "external_whole_process_timeout_seconds": 2400,
+  "termination_grace_seconds": 10,
+  "output_cap_bytes": 3221225472,
+  "shared_gate_gib": 28,
+  "limitations": [
+    "Conditional forecast has only 1.326 seconds margin; completion and cold I/O throughput remain unmeasured.",
+    "External whole-process timeout at 2400 seconds includes preflight and final closure; ten-second termination grace is failure cleanup, never valid completion.",
+    "One actual attempt now; no automatic retry. At most two total attempts require separate reviewed retry.",
+    "Actual result requires independent review before acceptance; dates do not establish independent visits."
+  ]
+}
