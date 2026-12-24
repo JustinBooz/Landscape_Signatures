@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "created_at": "2026-12-24T01:47:15.847298+00:00",
+  "scope": "independent_generated_engineering_review_no_actual_admission",
+  "A1r6": {
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/A1r6_review/receipt.json",
+      "sha256": "f5f51d4e18788c54afa762284fc608b60f2e131124f19ed6a864fda63bb0e5bc"
+    },
+    "tests": 95,
+    "original_four_repairs_accepted": true,
+    "remaining": "Durable elapsed must cover prewrite plus separately recorded write interval",
+    "successor": "A1r7 repair only in canonical session"
+  },
+  "R2_attachment_v1": {
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R2_provenance/attachment_actual_v1_independent/review_receipt.json",
+      "sha256": "287f7243fb3970f7bbe9410fa853d85f0678a3197870f805475a068602c21bf7"
+    },
+    "tests": 47,
+    "remaining": [
+      "Require all pinned immutable receipts and final artifact readback",
+      "Bind final database state through summary and end publication"
+    ],
+    "conditional_forecast_seconds": 2398.6744089221957,
+    "cap_seconds": 2400,
+    "actual_completion_qualified": false,
+    "successor": "v2 repair only"
+  },
+  "C1_preflight_v1": {
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/metadata_preflight_v1_independent/receipt.json",
+      "sha256": "4ff639f178694272e987fc3e48b8604e31a43674e093a67dd1ada6e2d40fe888"
+    },
+    "tests": 134,
+    "subtests": 17,
+    "independent_probes": 9,
+    "remaining": "Reject selected all-invalid mask/native supported-status contradiction without row substitution",
+    "successor": "v2 repair only"
+  },
+  "actual_inputs_read_by_reviews": false,
+  "feature_access_authorized": false,
+  "existing_scientific_results_revised": false,
+  "gate_B_complete": false
+}
