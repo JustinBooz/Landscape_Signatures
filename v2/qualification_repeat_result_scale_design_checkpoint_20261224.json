@@ -1,0 +1,54 @@
+{
+  "version": "repeat_result_scale_design_checkpoint_v1",
+  "created_at": "2026-12-24T05:49:40.409747+00:00",
+  "R2_result": {
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R2_provenance/attachment_actual_result_review_v2/review_receipt.json",
+      "bytes": 16247,
+      "sha256": "3502f78098dc87f226b99c6311ed0e71e1a4390482a84ec585ad52e584d012e0"
+    },
+    "disposition": "accepted_completed_metadata_attachment_only",
+    "city_observations": 243517,
+    "captures": 157959,
+    "complete_exports": 271576,
+    "noncity_exports": 28059,
+    "database_bytes": 161226752,
+    "database_sha256": "83af00cfe9ee76442a37217748cd9e4d2492764f122d43d858e14e0777c41bc6",
+    "worker_wall_seconds": 221.47,
+    "worker_cpu_seconds": 221.33,
+    "worker_peak_rss_bytes": 392376320,
+    "review_wall_seconds_all_attempts": 0.73,
+    "review_cpu_seconds_all_attempts": 0.71,
+    "independent_visits_qualified": false,
+    "feature_access_authorized": false
+  },
+  "R4_design": {
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R4/moment_consumer_design_v1_independent/receipt.json",
+      "bytes": 14103,
+      "sha256": "0491f5aa96c21096715e327d94af8e2806e9f9b7f7cf7880c2fe925b5704d1d3"
+    },
+    "disposition": "accepted_source_design_generated_algebra_only",
+    "successor": "Generated-first native-release key/constituent census K0; actual metadata and numerical rows unadmitted"
+  },
+  "city_census": {
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/A1r9_review/receipt.json",
+      "bytes": 1774,
+      "sha256": "35d521046f412f088fc3d8d614efadb658d39f19bbfa171350a6fda2fc3245a3"
+    },
+    "tests_passed": 24,
+    "disposition": "Three repairs required: source-directory path closure, durable completion timing, complete ledger/read budget",
+    "successor": "A1r10 in original canonical session; no actual input admission"
+  },
+  "C1": {
+    "package": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/metadata_actual_v2/receipt.json",
+      "bytes": 93243,
+      "sha256": "d4a80dc33e898fdd3de0242255e72f46db23f2878024ab3d3294f8733875d4c4"
+    },
+    "state": "Frozen implementation under independent review; author216tests+17subtests; no actual admission"
+  },
+  "gate_B_complete": false,
+  "target_date": "2026-12-29"
+}
