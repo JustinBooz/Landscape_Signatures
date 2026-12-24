@@ -1,0 +1,37 @@
+{
+  "version": "C1_staged_metadata_design_checkpoint",
+  "created_at": "2026-12-24T03:50:38.603348+00:00",
+  "review": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/metadata_actual_v1_independent/receipt.json",
+    "sha256": "55ecbef582afec34655617a196cc721ce3276d7a43f338b6bbc4b385d3c30cd6"
+  },
+  "sources": [
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/reconstruction_preflight_actual.py",
+      "bytes": 11126,
+      "sha256": "2761aa15dc85c2ded6554ac7a1a8822459afc2ff534e8a37a8b80b295aaf23a7",
+      "snapshot": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/metadata_actual_v1/source_snapshot/reconstruction_preflight_actual.py"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_reconstruction_preflight_actual.py",
+      "bytes": 8969,
+      "sha256": "97ddadd3ab115298b63fc71cb77b22d830053c8b9e621f8b004a34678512a46b",
+      "snapshot": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/metadata_actual_v1/source_snapshot/test_reconstruction_preflight_actual.py"
+    }
+  ],
+  "disposition": "accepted_staged_design_and_pure_validators_only",
+  "validation": {
+    "submitted_tests": 178,
+    "submitted_subtests": 17,
+    "pytest_seconds": 16.87,
+    "external_wall_seconds": 17.31,
+    "peak_rss_kib": 742808,
+    "independent_generated_probes": 21,
+    "package_artifacts_verified": 16,
+    "package_artifact_bytes": 204467,
+    "static_sources_verified": 17,
+    "small_authorities_verified": 18
+  },
+  "actual_operation_admitted": false,
+  "next": "Implement the three reviewed adapter seams and generated end-to-end operation; independent review before actual admission"
+}
