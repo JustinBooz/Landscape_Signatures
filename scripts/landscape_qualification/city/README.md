@@ -304,3 +304,27 @@ One rule added to the ledger. The pre-write measurement in the end record and th
 closure are disjoint intervals, so a closure is refused when its durable total is below their sum by more than
 `COMPONENT_TOLERANCE_S` (1e-6 s). The tolerance covers double rounding of monotonic-clock differences (about
 1.5e-8 s at a year of uptime) and is far below any real durable write. Nothing else changed.
+
+## A1r9: header census (generated fixtures only)
+
+`header_census.py` is a separate finite operation: receipts, exact Parquet footer ranges, store ZIP directories
+with two NPY headers, the bank layout and identity columns of a sealed ledger. It decodes no row group, page or
+array and keeps no cell value. `census_actual` and any job that is not a generated fixture are refused
+unconditionally; `ACTUAL_REQUIREMENTS` lists what a separate root admission would need. It reuses the reviewed
+supervision directory, profile, breach rules and verified-bundle bootstrap without changing `supervisor.py`,
+and allows the operation plus one replay. Tests: `test_header_census.py`.
+
+## A1r10: three repairs of the header census
+
+- **Source path identity.** A pinned descriptor is no longer taken as proof of the declared path. Before every
+  shard, before every checkpoint and before publication each source directory must still be the inode at its
+  declared path, with the same ancestors and the same mount, and still the named entry of its pinned parent;
+  likewise the ledger file.
+- **Durable closure accounting.** Three records per attempt, as in the supervisor ledger: claim, closure record,
+  and a final record with the measured time until the closure record was durable. The ledger charges that
+  durable total; above the grant the attempt is an overrun, never completed. The write of the final record is
+  the one unmeasured tail and needs an external complete-process timeout; `closure_reserve_s` is a margin, not
+  a bound.
+- **One input envelope.** Header ranges, the ledger seal and the ledger query are debited to `max_read_bytes`
+  before they are read; seal plus one worst-case pass of the query must fit before the first ledger byte.
+  Counters stay separate; read-back of checkpoints and output has its own `max_readback_bytes`.

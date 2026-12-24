@@ -1,0 +1,39 @@
+{
+  "version": "city_census_and_c1_admission_checkpoint_v1",
+  "created_at": "2026-12-24T07:50:53.819808+00:00",
+  "city": {
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/A1r10_review/receipt.json",
+      "sha256": "7049ecdbaa1d6ceb588c57a6404afe7f57bd331134a054b7aa4e9de0ba100047"
+    },
+    "state": "A1r10_integrated_generated_repairs_accepted",
+    "focused_tests_passed": 34,
+    "unchanged_prior_tests": 95,
+    "original_root_probes_passed": 3,
+    "successor": "A1r11 actual census adapter and disabled admission preparation in original Claude session; actual access remains closed"
+  },
+  "C1": {
+    "preparation": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/metadata_actual_operation_v2/preparation_receipt.json",
+      "sha256": "1abf931610e887cb4635e0a6468948a89659b98da7096182c3e9077419ab498a"
+    },
+    "root_review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/metadata_actual_operation_v2/root_admission_review.json",
+      "sha256": "f64f6f11e63f0e0a039c65d3bfb1366d596cb6e252aa2275d57c4fc27c5f874f"
+    },
+    "admission": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/metadata_actual_operation_v2/admission.json",
+      "sha256": "b4f01c552a13285207714678e1b2e5907e2edc3b4e7c5a5e2034c2059f5f5069"
+    },
+    "static_pack": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/metadata_actual_operation_v2/static_pack.json",
+      "sha256": "35111f8ef3779f848833d4733622006199d0b71b473a95ee81ad58673663b617"
+    },
+    "launch": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/metadata_actual_operation_v2/launch.sh",
+      "sha256": "df21b112cc22bc35861a45dea60bd3b21c3e1b3cee873170188fb369bd135fde"
+    },
+    "scope": "One metadata-only attempt through shared resource gate after this publication; no numerical values, protected-purpose evaluation or scientific admission"
+  },
+  "gate_B_complete": false
+}
