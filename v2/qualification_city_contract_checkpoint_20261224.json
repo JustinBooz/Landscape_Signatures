@@ -1,0 +1,37 @@
+{
+  "version": "city_contract_repeat_execution_checkpoint_v1",
+  "created_at": "2026-12-24T03:48:54.938101+00:00",
+  "city_gap_map_review": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/A1r8_review/receipt.json",
+    "sha256": "26356bf5609561f944732c9b03306f85cf62af936dd542a18274720fdbbb9d33",
+    "bytes": 1633
+  },
+  "city_scope": "Source gap map accepted with explicit qualifications; header census generated implementation dispatched; actual feature rows remain disabled",
+  "repeat_execution": {
+    "status": "exit0_complete_pending_independent_result_review",
+    "outer_wall_seconds": 221.47,
+    "outer_cpu_seconds": 221.33,
+    "outer_peak_rss_bytes": 392376320,
+    "database_bytes": 161226752,
+    "stdout": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R2_provenance/attachment_actual_operation_v2/stdout.log",
+      "sha256": "49be6fcb2748e66943a9d4ba873ec45d9768a6c3e200d989e21ae381706d4ff5",
+      "bytes": 3401
+    },
+    "external_time": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R2_provenance/attachment_actual_operation_v2/external_time.txt",
+      "sha256": "47acaa64952d75072ebc3c2e75242101db82613cd8958dbf8477334dbedbddde",
+      "bytes": 1268
+    },
+    "passive_resource_context": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R2_provenance/attachment_actual_operation_v2/passive_resource_context.json",
+      "sha256": "b912c658c27ac7f82421a27d01aadbeb7c9c1c1e25cc7186dd8c592cb2bf58ac",
+      "bytes": 568
+    },
+    "cold_storage_throughput_certified": false
+  },
+  "C1_staged_design": "Frozen under independent review; actual worker not built/admitted",
+  "R4_moment_consumer_design": "Frozen under independent review; actual key census and numerical consumer not built/admitted",
+  "gate_B_complete": false,
+  "next_major_decision": "29 December targeted evidence-backed admit/narrow/unrun"
+}
