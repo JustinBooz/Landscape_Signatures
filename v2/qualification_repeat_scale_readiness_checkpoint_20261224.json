@@ -1,0 +1,51 @@
+{
+  "version": "qualification_repeat_scale_readiness_v1",
+  "created_at": "2026-12-24T13:50:21.155903+00:00",
+  "reviewed_source_hashes": {
+    "scripts/landscape_qualification/national/repeat_acquisition_actual.py": "be646f95a96a34ed35631fc985af0a115c99e01d8ad5e2bd012f49c672a853a7",
+    "scripts/landscape_qualification/national/test_repeat_acquisition_actual.py": "6f168f474255246fda553904071404bf6e992abc98a3757fceb8fb29447087a8",
+    "scripts/landscape_qualification/national/scale_key_census.py": "275ab97cb4b259024f106ea726f1863dd89d7df58d21d1d8ae388d64b1848263",
+    "scripts/landscape_qualification/national/test_scale_key_census.py": "535d8631043b1e3d1f55301efe73f9f46e1f4f2d40e5bb6530f5cbf2d1c0641f"
+  },
+  "R2": {
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R2_provenance/acquisition_actual_v1_independent/receipt.json",
+      "sha256": "bf08099f87d810787f5535395c8d03c6e8d8433d8cfcf99f8172b6362c44cb99"
+    },
+    "state": "accepted_generated_actual_audit_adapter",
+    "tests_passed": 138,
+    "actual_operation": "exact_admission_launcher_allocation_preparation_in_progress",
+    "actual_data_access": false,
+    "conditional_wall_forecast_seconds_including_1_30": 462.861319727
+  },
+  "R4": {
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R4/key_census_v2_independent/review_receipt.json",
+      "sha256": "60a0b54c52ff4593fd4b179bdd4773edf0eba358353b8297fb70da621b046b85"
+    },
+    "state": "accepted_generated_key_census_v2",
+    "tests_passed": 79,
+    "original_five_failure_cases": "all_refuse",
+    "original_release_roster": {
+      "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R4/original_manifest_roster_projection_v1/receipt.json",
+      "sha256": "f9dfd3bde9771d6cbcfe83b878049e369a18be1f48e19da45c5e82e4445b6a17",
+      "state": "root_checked_independent_review_pending",
+      "rows": 256,
+      "source_json_bytes": 325866,
+      "feature_or_child_access": false,
+      "cached_READY": "missing_separate_failure_preserved"
+    }
+  },
+  "C1": {
+    "state": "generated_opaque_integrity_worker_under_independent_review",
+    "numerical_access_admitted": false,
+    "protection_successor": "Claude G2 exact source-bound metadata-only correspondence design"
+  },
+  "city": {
+    "package": "A1r12",
+    "state": "independent_review_running",
+    "actual_access_admitted": false
+  },
+  "gate_B_complete": false,
+  "target_date": "2026-12-29"
+}
