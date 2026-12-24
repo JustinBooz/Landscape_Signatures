@@ -1,0 +1,63 @@
+{
+  "version": "metadata_result_acquisition_semantics_checkpoint_v1",
+  "created_at": "2026-12-24T09:50:53.961518+00:00",
+  "C1": {
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/metadata_actual_result_review_v2/review_receipt.json",
+      "sha256": "0d5d3145ee69704c25e3b910ce27fc4af6fe9e6c880041277de4b499aa86d3f2"
+    },
+    "state": "completed_independently_accepted_metadata_only",
+    "images": 7,
+    "captures": 6,
+    "whole_dense_files": 4,
+    "whole_dense_extent_bytes": 666127948,
+    "wall_seconds": 12.3,
+    "cpu_seconds": 11.47,
+    "external_peak_rss_bytes": 199839744,
+    "conservative_aggregate_rss_bytes": 278458368,
+    "operation_total_retained_bytes": 298451,
+    "primary_cells": 439,
+    "all_cells": 448,
+    "observed_capture_mass": 6,
+    "missing_capture_mass": 0,
+    "all35_purpose_memberships_closed": true,
+    "disk_streaming_rate_measured": false,
+    "passive_context_addendum": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/metadata_actual_result_review_v2/passive_context_addendum.json",
+      "sha256": "5991ce98fdbbea0b29f2e39511ca95ae4a0b44987bac60c35e7e0b47cbd5c615"
+    },
+    "numerical_transition_design": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/numerical_transition_v1/receipt.json",
+      "sha256": "5d0ee3fc0d6db4dc0c77351fff6740ea02a16e1c294d66694f66634c7928f82e"
+    },
+    "numerical_access_authorized": false
+  },
+  "R2": {
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R2_provenance/acquisition_semantics_v1_independent/receipt.json",
+      "sha256": "0d0c1481529da0a277fb3935c83a33d9b8bae0371c112cee493de8ad89ac1d1a"
+    },
+    "state": "pure_acquisition_semantics_and_worker_design_accepted",
+    "tests_passed": 97,
+    "independent_timestamp_cases": 4096,
+    "generated_variant_captures_reconciled": 465,
+    "actual_timestamp_audit_run": false,
+    "successor": "Generated-tested one-attempt attachment-only audit adapter; no actual access"
+  },
+  "R4": {
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R4/key_census_v1_independent/review_receipt.json",
+      "sha256": "62b53693d9e31aa3f221669ac0576695860642121ac812c84715683f637fb89a"
+    },
+    "state": "two_publication_integrity_repairs_required",
+    "tests_passed": 69,
+    "successor": "Repair immutable receipt preservation and final DB state seal; no actual access"
+  },
+  "city": {
+    "package": "A1r11",
+    "state": "frozen_adapter_and_disabled_proposal_under_independent_review",
+    "actual_access_admitted": false
+  },
+  "gate_B_complete": false,
+  "target_date": "2026-12-29"
+}
