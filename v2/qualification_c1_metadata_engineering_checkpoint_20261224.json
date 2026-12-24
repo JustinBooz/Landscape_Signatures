@@ -1,0 +1,28 @@
+{
+  "version": "c1_actual_metadata_engineering_checkpoint_v1",
+  "created_at": "2026-12-24T07:48:59.390061+00:00",
+  "C1": {
+    "state": "independent_generated_review_accepted_actual_admission_in_preparation",
+    "review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/metadata_actual_v2_independent/review_receipt.json",
+      "sha256": "216606d10b697b55901c12395d2f2a5de0a96deb1aeb08d725e2a345ba0de390"
+    },
+    "tests_passed": 216,
+    "subtests_passed": 17,
+    "scope": "One separate admitted metadata-only operation: complete C0/core reconciliation, deterministic engineering nomination, selected headers/masks/pointers and serialized-parameter ZIP metadata. Numerical feature values and protected purposes remain closed.",
+    "limits": {
+      "wall_seconds": 600,
+      "cpu_seconds": 450,
+      "rss_bytes": 4294967296,
+      "read_chars_bytes": 6442450944,
+      "output_bytes": 33554432,
+      "max_images": 8,
+      "max_dense_files": 4,
+      "max_dense_extent_bytes": 3221225472
+    },
+    "forecast_with_margin_seconds": 557.084352,
+    "forecast_is_measured": false
+  },
+  "gate_B_complete": false,
+  "target_date": "2026-12-29"
+}

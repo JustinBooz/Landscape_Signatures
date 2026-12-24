@@ -158,5 +158,334 @@ def test_costs_price_reopening_and_reconciliation_twice():
 
 def test_actual_entry_refuses_before_any_open():
     with mock.patch('builtins.open',side_effect=AssertionError('actual IO forbidden')):
-        with pytest.raises(ValueError,match='staged binding proposal only'):
+        with pytest.raises(ValueError,match='exact separately approved'):
             A.run_actual('/unread/actual.json',approved=True)
+
+# End-to-end fixtures below use the real visual_exposure producer. No actual
+# receipt's scope, marker or acquired flag is relabelled for execution.
+import hashlib
+import json
+import os
+from pathlib import Path
+import sqlite3
+import numpy as np
+from . import test_reconstruction_preflight as T
+
+
+def prepare(f, name='operation'):
+    f.repin(); pack=copy.deepcopy(f.pack)
+    pack['files']={k:v for k,v in pack['files'].items() if not k.startswith(('dense:','missing:'))}
+    core=Path(pack['files']['core']['stat']['path']).parent
+    for key,filename in [('core_generation','generation.json'),('core_claim','attempt_1.json')]:
+        path=core/filename
+        pack['files'][key]=dict(A.V.small(path),parent_mount=A.M.mount_binding(path.parent,True),generated_fixture_id=f.marker)
+    pack['roots']=sorted(set(f.index.values()))
+    pack['root_bindings']={p:dict(identity=A.N.directory(p),mount=A.M.mount_binding(p,True)) for p in pack['roots']}
+    path=f.root/('staged-'+name+'.json');path.write_bytes(A.N.encoded(pack));pb=A.V.small(path)
+    admission=dict(version=A.VERSION,approved=True,approved_by='root',one_attempt=True,
+        scope='generated_fixture_only',limits=A.cost_design(1,1)['full_operation_limits'],code=A.code_bindings(),
+        runtime=A.runtime(),required_environment=A.V.REQUIRED_ENV,population_contract='generated:finite_c1_panel',
+        capture_mass_policy='explicit_equal_unit_mass_per_selected_capture',output_name=name,output_parent=str(f.root),
+        output_parent_mount=A.M.mount_binding(f.root,True),pack_binding=pb,generated_fixture_id=f.marker,
+        actual_metadata_header_access_approved=False,**A.P.CLOSED)
+    ap=f.root/('admission-'+name+'.json');ap.write_bytes(A.N.encoded(admission))
+    return ap,A.V.small(ap),pack,admission
+
+
+def local_worker(f, name='local'):
+    ap,ab,pack,a=prepare(f,name);parent=f.root/name;parent.mkdir()
+    # Generated in-process qualification invokes the identical worker, while
+    # production actual entry is only via separately admitted supervisor.
+    return A._worker(a,ab,pack,a['pack_binding'],parent/'worker',dict(generated_in_process_test=True))
+
+
+def test_complete_generated_supervisor_and_unchanged_scientific_outputs(tmp_path):
+    f=T.Fixture(tmp_path);old=f.run();oldp=json.loads((tmp_path/'result/proposal.json').read_text())
+    ap,ab,_,_=prepare(f);end=A.run_generated(ap,ab['sha256'])
+    assert end['status']=='complete' and end['exit_code']==0
+    new=json.loads((tmp_path/'operation/worker/proposal.json').read_text())
+    for k in ('selection','candidates','roster','protection_packet','complete_missing_ledgers','headers'):
+        assert new[k]==oldp[k]
+    # Population identifier is intentionally explicit; compare exact weight accounts.
+    for policy in new['censuses']:
+        x=new['censuses'][policy]['result'];y=oldp['censuses'][policy]['result']
+        assert x['captures']==y['captures']
+    assert new['actual_metadata_acquired'] is False
+    assert end['child_peak_rss_bytes']<4<<30
+    assert end['worker_artifacts']['attempt_1_end.json']
+    with pytest.raises(ValueError,match='one attempt'):
+        A.run_generated(ap,ab['sha256'])
+
+
+def test_strict_core_wrappers_never_relabel_generated(tmp_path):
+    f=T.Fixture(tmp_path);_,_,pack,_=prepare(f)
+    objs=[json.loads(Path(pack['files'][k]['stat']['path']).read_text()) for k in ('core_end','core_summary','core_generation','core_claim')]
+    A.core_chain(pack,*objs,actual=False)
+    with pytest.raises(ValueError,match='scope/acquisition'):
+        A.core_chain(pack,*objs,actual=True)
+    files=A.Files(pack,A.P.Budget(tmp_path))
+    try:
+        with pytest.raises(ValueError,match='actual wrapper'):
+            A.load_core_actual(files,None,None)
+    finally:files.close()
+
+
+@pytest.mark.parametrize('field',['claim_flattened','wrong_generation','summary_count','wrong_model','runtime','table_stat'])
+def test_producer_receipt_schema_not_convenience_bindings(tmp_path,field):
+    f=T.Fixture(tmp_path);_,_,pack,_=prepare(f)
+    end,summary,generation,claim=[json.loads(Path(pack['files'][k]['stat']['path']).read_text()) for k in ('core_end','core_summary','core_generation','core_claim')]
+    if field=='claim_flattened':end['claim']={'path':pack['files']['core_claim']['stat']['path'],'sha256':pack['files']['core_claim']['sha256']}
+    elif field=='wrong_generation':claim['generation_sha256']='0'*64
+    elif field=='summary_count':summary['rows']+=1
+    elif field=='wrong_model':generation['plan']['model_id']='x'
+    elif field=='runtime':generation['plan']['runtime']['pyarrow']='invented'
+    else:end['table']['stat']['inode']+=1
+    with pytest.raises(ValueError):A.core_chain(pack,end,summary,generation,claim,actual=False)
+
+
+def test_one_snapshot_one_reconciliation_and_binding_precedes_headers(tmp_path):
+    f=T.Fixture(tmp_path);events=[]
+    original=A.Output.write;parse=A.P.npy_header
+    def write(self,name,*args,**kwargs):
+        result=original(self,name,*args,**kwargs);events.append(name);return result
+    def header(*args,**kwargs):
+        assert 'dynamic_sources.json' in events;return parse(*args,**kwargs)
+    with mock.patch.object(A.V,'Snapshot',wraps=A.V.Snapshot) as snap, \
+         mock.patch.object(A.P,'reconcile_core',wraps=A.P.reconcile_core) as reconcile, \
+         mock.patch.object(A.Output,'write',write),mock.patch.object(A.P,'npy_header',header):
+        local_worker(f)
+    assert snap.call_count==reconcile.call_count==1
+
+
+def test_dynamic_publication_failure_prevents_all_header_reads(tmp_path):
+    f=T.Fixture(tmp_path);original=A.Output.write
+    def fail(self,name,*args,**kwargs):
+        if name=='dynamic_sources.json':raise OSError('generated publication failure')
+        return original(self,name,*args,**kwargs)
+    with mock.patch.object(A.Output,'write',fail),mock.patch.object(A.P,'npy_header',side_effect=AssertionError('header read forbidden')):
+        with pytest.raises(OSError,match='publication'):local_worker(f)
+    assert not (tmp_path/'local/worker/proposal.json').exists()
+
+
+@pytest.mark.parametrize('key,start,size,kind',[
+    ('primary',128,8,'selected_mask_uint64'),('indptr',128,520,'selected_image_csr_pointers'),
+    ('parameters',0,30,'zip_local_header'),('core',1,1,'core_metadata_hash'),
+    ('c0',0,8,'json_metadata'),('primary',0,10,'npy_header')])
+def test_wrong_phase_cannot_self_register_ranges(tmp_path,key,start,size,kind):
+    f=T.Fixture(tmp_path);_,_,pack,_=prepare(f);files=A.Files(pack,A.P.Budget(tmp_path))
+    try:
+        with pytest.raises(ValueError):files.take(key,start,size,kind)
+        assert files.budget.metadata_bytes==0
+    finally:files.close()
+
+
+def test_exact_selected_range_cannot_read_other_row_or_payload(tmp_path):
+    f=T.Fixture(tmp_path);original=A.P.selected_metadata;probes=[]
+    def selected(files,*args,**kwargs):
+        # No parsed header yet: both body and made-up ZIP offset are closed.
+        for tup in [('primary',128+8*9,8,'selected_mask_uint64'),('dense:a',123,30,'zip_local_header')]:
+            with pytest.raises(ValueError,match='unapproved'):files.take(*tup)
+            probes.append(tup)
+        result=original(files,*args,**kwargs)
+        offset=files.offsets['primary']
+        for tup in [('primary',offset+8*9,8,'selected_mask_uint64'),('indptr',files.offsets['indptr'],16,'csr_global_part_boundary'),('dense:e',0,10,'zip_footer_raw_window')]:
+            with pytest.raises(ValueError,match='unapproved'):files.take(*tup)
+            probes.append(tup)
+        return result
+    with mock.patch.object(A.P,'selected_metadata',selected):local_worker(f)
+    assert len(probes)==5
+
+
+@pytest.mark.parametrize('change',['all_invalid','missing_truncated','missing_drift'])
+def test_selected_support_failures_do_not_replace_nomination(tmp_path,change):
+    f=T.Fixture(tmp_path)
+    if change=='all_invalid':
+        bad=f.invalid.copy();bad[0]=(1<<64)-1;np.save(f.paths['invalid'],bad)
+    if change=='missing_truncated':f.paths['missing:a'].write_text('{')
+    original=A.Files.begin_selected
+    def begin(self,*args):
+        if change=='missing_drift':f.paths['missing:a'].write_text('{}')
+        return original(self,*args)
+    with mock.patch.object(A.Files,'begin_selected',begin):
+        with pytest.raises((ValueError,json.JSONDecodeError)):local_worker(f)
+    assert not (tmp_path/'local/worker/proposal.json').exists()
+
+
+def test_missing_pinned_receipt_and_failed_reporting_stop(tmp_path):
+    f=T.Fixture(tmp_path);original=A.P.selected_metadata
+    def remove(files,*args,**kwargs):
+        (files.budget.owner.path/'attempt_1.json').unlink()
+        return original(files,*args,**kwargs)
+    with mock.patch.object(A.P,'selected_metadata',remove),mock.patch.object(A.Output,'failure',side_effect=OSError('report unavailable')):
+        with pytest.raises((ValueError,FileNotFoundError)):local_worker(f)
+    assert not (tmp_path/'local/worker/proposal.json').exists()
+
+
+def test_scope_rejection_and_static_inventory_no_dynamic_paths(tmp_path):
+    f=T.Fixture(tmp_path);ap,ab,pack,a=prepare(f)
+    with pytest.raises(ValueError,match='scope'):
+        A.run_actual(ap,ab['sha256'])
+    pack['files']['dense:unselected']=copy.deepcopy(pack['files']['parameters'])
+    with pytest.raises(ValueError,match='exact static'):
+        A.validate_pack(pack,tmp_path/'out',tmp_path,actual=False)
+
+
+def test_namespace_failure_happens_before_candidate_stat(tmp_path):
+    f=T.Fixture(tmp_path)
+    with sqlite3.connect(f.c0) as db:db.execute("UPDATE observations SET row_index_in_file=99 WHERE global_index=9")
+    f.remake_core()
+    with mock.patch.object(A,'dynamic_sources',side_effect=AssertionError('candidate stat before complete namespace check')):
+        with pytest.raises(ValueError,match='native/global/shard-local'):local_worker(f)
+
+
+def test_candidate_overflow_happens_before_candidate_stat(tmp_path):
+    f=T.Fixture(tmp_path)
+    query='WITH RECURSIVE copies(n) AS (SELECT 0 UNION ALL SELECT n+1 FROM copies WHERE n<128) SELECT base.* FROM ('+A.P.CANDIDATES+') base CROSS JOIN copies LIMIT 129'
+    with mock.patch.object(A.P,'CANDIDATES',query),mock.patch.object(A,'dynamic_sources',side_effect=AssertionError('stat after oversized query')):
+        with pytest.raises(ValueError,match='candidate query exceeds'):local_worker(f)
+
+
+def test_unselected_dense_and_missing_paths_are_never_opened(tmp_path):
+    f=T.Fixture(tmp_path);opened=[];original=os.open
+    forbidden={str(f.paths['dense:e']),str(f.paths['missing:e'])}
+    def track(path,*args,**kwargs):
+        if str(path) in forbidden:raise AssertionError('unselected source opened')
+        opened.append(str(path));return original(path,*args,**kwargs)
+    with mock.patch('os.open',track):local_worker(f)
+    assert not set(opened)&forbidden
+
+
+def test_output_replacement_cannot_receive_failure_receipt(tmp_path):
+    f=T.Fixture(tmp_path);original=A.P.selected_metadata
+    def replace(files,*args,**kwargs):
+        p=files.budget.owner.path;p.rename(p.with_name('preserved_worker'));p.mkdir()
+        return original(files,*args,**kwargs)
+    with mock.patch.object(A.P,'selected_metadata',replace):
+        with pytest.raises(ValueError,match='output'):local_worker(f)
+    assert list((tmp_path/'local/worker').iterdir())==[]
+    assert (tmp_path/'local/preserved_worker/dynamic_sources.json').exists()
+
+
+def test_stranded_pending_is_preserved_and_never_second_temp(tmp_path):
+    f=T.Fixture(tmp_path);original=A.P.selected_metadata
+    def strand(files,*args,**kwargs):
+        (files.budget.owner.path/'proposal.json.pending').write_text('GENERATED_INTERRUPTION')
+        return original(files,*args,**kwargs)
+    with mock.patch.object(A.P,'selected_metadata',strand):
+        with pytest.raises(ValueError,match='pending'):local_worker(f)
+    p=tmp_path/'local/worker'
+    assert (p/'proposal.json.pending').read_text()=='GENERATED_INTERRUPTION'
+    assert len(list(p.glob('*.pending')))==1 and not (p/'proposal.json').exists()
+
+
+def test_subprocess_death_is_recorded_and_cannot_restart(tmp_path):
+    f=T.Fixture(tmp_path);ap,ab,_,_=prepare(f);original=A.subprocess.Popen
+    def killed(*args,**kwargs):
+        child=original(*args,**kwargs);os.kill(child.pid,A.signal.SIGKILL);return child
+    with mock.patch.object(A.subprocess,'Popen',killed):result=A.run_generated(ap,ab['sha256'])
+    assert result['status']=='failed_closed' and result['exit_code']==-9
+    assert (tmp_path/'operation/launch.json').exists()
+    with pytest.raises(ValueError,match='one attempt'):A.run_generated(ap,ab['sha256'])
+
+
+def test_supervisor_mount_loss_stops_child_even_when_reporting_fails(tmp_path):
+    f=T.Fixture(tmp_path);ap,ab,_,_=prepare(f);original=A.subprocess.Popen;seen=[]
+    def move(*args,**kwargs):
+        child=original(*args,**kwargs);seen.append(child)
+        out=tmp_path/'operation';out.rename(tmp_path/'preserved_operation');out.mkdir()
+        return child
+    with mock.patch.object(A.subprocess,'Popen',move):
+        with pytest.raises(ValueError,match='mount drift'):A.run_generated(ap,ab['sha256'])
+    assert seen[0].returncode is not None
+    assert list((tmp_path/'operation').iterdir())==[]
+    assert (tmp_path/'preserved_operation/launch.json').exists()
+
+
+def test_derived_npy_and_zip_offsets_refuse_wrong_sequence(tmp_path):
+    f=T.Fixture(tmp_path);_,_,pack,_=prepare(f);files=A.Files(pack,A.P.Budget(tmp_path))
+    files.phase='selected';files.dynamic_bound=True
+    try:
+        for args in [('primary',10,128,'npy_header'),('parameters',0,100,'zip_central_directory'),
+                     ('parameters',123,30,'zip_local_header'),('parameters',153,10,'zip_local_name_extra')]:
+            with pytest.raises(ValueError,match='unapproved'):files.take(*args)
+    finally:files.close()
+
+
+def test_final_required_artifact_readback_detects_removal(tmp_path):
+    f=T.Fixture(tmp_path);original=A.Output.write
+    def deleted(self,name,*args,**kwargs):
+        result=original(self,name,*args,**kwargs)
+        if name=='attempt_1_end.json':(self.path/'proposal.json').unlink()
+        return result
+    with mock.patch.object(A.Output,'write',deleted):
+        with pytest.raises((ValueError,FileNotFoundError)):local_worker(f)
+
+
+def test_failure_reporting_cannot_double_charge_end_pending(tmp_path):
+    f=T.Fixture(tmp_path);original=A.Output.write
+    def strand(self,name,*args,**kwargs):
+        if name=='proposal.json':
+            (self.path/'proposal.json.pending').write_text('generated pending')
+            raise OSError('generated partial write')
+        return original(self,name,*args,**kwargs)
+    with mock.patch.object(A.Output,'write',strand):
+        with pytest.raises(OSError):local_worker(f)
+    p=tmp_path/'local/worker'
+    assert (p/'proposal.json.pending').exists() and (p/'attempt_1_end.json').exists()
+    assert sum(x.stat().st_size for x in p.iterdir())<32<<20
+
+
+def test_supervisor_observes_only_exact_publication_link_pair(tmp_path):
+    owner=A.LaunchOutput(tmp_path/'outer',{'output_parent_mount':A.M.mount_binding(tmp_path,True)})
+    try:
+        w=owner.path/'worker';w.mkdir();pending=w/'generation.json.pending';pending.write_text('generated')
+        os.link(pending,w/'generation.json')
+        assert owner.check()==len('generated')
+        (w/'generation.json').unlink();os.link(pending,tmp_path/'outside')
+        with pytest.raises(ValueError,match='unowned worker hardlink'):owner.check()
+    finally:owner.close()
+
+
+def test_supervisor_deadline_failure_terminates_child(tmp_path):
+    f=T.Fixture(tmp_path);ap,ab,_,_=prepare(f);children=[];original=A.subprocess.Popen
+    def launch(*args,**kwargs):
+        p=original(*args,**kwargs);children.append(p);return p
+    with mock.patch.object(A.subprocess,'Popen',launch), \
+         mock.patch.object(A,'process_usage',side_effect=TimeoutError('generated deadline')):
+        result=A.run_generated(ap,ab['sha256'])
+    assert result['status']=='failed_closed' and children[0].returncode is not None
+    assert 'generated deadline' in result['termination_reason']
+
+
+def test_extra_patch_root_binding_rejects_before_directory_stat(tmp_path):
+    f=T.Fixture(tmp_path);_,_,pack,_=prepare(f)
+    pack['root_bindings']['/unadmitted']=copy.deepcopy(next(iter(pack['root_bindings'].values())))
+    with mock.patch.object(A,'check_roots',side_effect=AssertionError('unexpected path stat')):
+        with pytest.raises(ValueError,match='exact patch root'):
+            A.validate_pack(pack,tmp_path/'out',tmp_path,actual=False)
+
+
+def test_supervisor_publication_counterpart_created_after_enumeration(tmp_path):
+    owner=A.LaunchOutput(tmp_path/'outer',{'output_parent_mount':A.M.mount_binding(tmp_path,True)})
+    original=Path.iterdir
+    try:
+        w=owner.path/'worker';w.mkdir();pending=w/'generation.json.pending';pending.write_text('generated')
+        os.link(pending,w/'generation.json')
+        def stale(path):
+            if path==w:return iter([pending])
+            return original(path)
+        with mock.patch.object(Path,'iterdir',stale):assert owner.check()==len('generated')
+    finally:owner.close()
+
+
+def test_supervisor_publication_unlink_between_stat_and_counterpart(tmp_path):
+    owner=A.LaunchOutput(tmp_path/'outer',{'output_parent_mount':A.M.mount_binding(tmp_path,True)})
+    original=Path.lstat
+    try:
+        w=owner.path/'worker';w.mkdir();pending=w/'generation.json.pending';pending.write_text('generated')
+        final=w/'generation.json';os.link(pending,final);old=final.lstat();pending.unlink();seen=[]
+        def raced(path):
+            if path==final and not seen:seen.append(True);return old
+            return original(path)
+        with mock.patch.object(Path,'lstat',raced):assert owner.check()==len('generated')
+    finally:owner.close()

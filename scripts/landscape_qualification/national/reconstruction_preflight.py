@@ -242,11 +242,19 @@ def nominate(candidates,sizes):
 
 
 def load_core(files,snapshot,budget):
+    """Strict generated wrapper retained for the original generated entry."""
     end=files.json('core_end',4<<20);summary=files.json('core_summary',8<<20)
     require(end.get('status')=='complete' and end.get('scope')=='generated_fixture' and end.get('actual_metadata_acquired') is False,'complete generated core required')
     require(all(end.get(k)==v for k,v in V.CLOSED.items()) and all(summary.get(k)==v for k,v in V.CLOSED.items()),'core closed flags differ')
     core=files.stat('core');require(end['table']==summary['table'] and end['table']['stat']==core,'core table receipt identity differs')
     require(core['bytes']<=LIMITS['fixture_bytes'],'generated core size ceiling')
+    return reconcile_core(files,snapshot,budget,end,summary)
+
+
+def reconcile_core(files,snapshot,budget,end,summary,*,row_group_ceiling=None):
+    """Common typed reconciliation, called only after a scope-specific wrapper."""
+    core=files.stat('core')
+    require(end['table']==summary['table'] and end['table']['stat']==core,'core table receipt identity differs')
     # Core is metadata, so a full integrity traversal is authorized here.
     data=bytearray();offset=0
     while offset<core['bytes']:
@@ -262,6 +270,8 @@ def load_core(files,snapshot,budget):
                       protection_reference=dict(c0_path=files.pack['files']['c0']['stat']['path'],c0_sha256=files.pack['files']['c0']['sha256'],relations=list(V.PROTECTIONS),row_key='global_index'),**V.CLOSED)
         require(metadata==json.loads(N.encoded(expected)) and summary['metadata']==metadata,'exact core dictionary/source/closure differs')
         require(pf.schema_arrow.equals(V.SCHEMA.with_metadata({b'landscape_exposure':N.encoded(expected)}),check_metadata=True),'typed core schema differs')
+        if row_group_ceiling is not None:
+            core_envelope(pf.metadata,files.pack['counts']['observations'],row_group_ceiling)
         for batch in pf.iter_batches(batch_size=4096,use_threads=False):
             budget.guard()
             for row in batch.to_pylist():
@@ -278,6 +288,14 @@ def load_core(files,snapshot,budget):
             require(found is not None and all(found[f]==encoded[f] for f in fields),'core/native exposure reconciliation differs')
             budget.c0_rows+=1
     require(budget.c0_rows==budget.core_rows,'C0/core coverage differs');files.check()
+
+
+def core_envelope(metadata,rows,row_group_ceiling=4096):
+    """Producer-bound footer checks before any Parquet page decoding."""
+    require(metadata.num_rows==rows and metadata.num_row_groups<=(rows+4095)//4096 and
+            all(0<metadata.row_group(i).num_rows<=row_group_ceiling and
+                metadata.row_group(i).total_byte_size<=1<<20
+                for i in range(metadata.num_row_groups)), 'core row-group/count envelope differs')
 
 
 def protection_packet(db,rows,budget):
@@ -302,13 +320,14 @@ def protection_packet(db,rows,budget):
     require(len(N.encoded(packet))<=12<<20,'complete protection packet byte ceiling');return packet
 
 
-def metadata_proposal(files,snapshot,budget,population_contract,capture_mass_policy):
+def discover_metadata(files,snapshot,budget,*,core_loader=load_core):
+    """One complete reconciliation and namespace check before candidate discovery."""
     layout=files.json('layout');complete=files.json('complete');index=files.json('index')
     parts=validate_layout(layout,complete,files.pack['files']['layout']['sha256'])
     require(set(index)==set(parts) and len(set(index.values()))<=2,'exact bounded-root patch index required')
     require(all(type(p) is str and Path(p).is_absolute() for p in index.values()),'absolute patch roots required')
     require(complete.get('products',{}).get(files.pack['files']['indptr']['stat']['path'])==files.pack['files']['indptr']['sha256'],'pointer receipt identity differs')
-    db=snapshot.db;load_core(files,snapshot,budget)
+    db=snapshot.db;core_loader(files,snapshot,budget)
     relation=db.execute("SELECT type FROM sqlite_master WHERE name='protected_memberships'").fetchone()
     require(relation is not None and relation[0]=='view','purpose relation producer kind differs')
     require(db.execute('SELECT count(DISTINCT image_uid) FROM observations').fetchone()[0]==files.pack['counts']['observations'],'duplicate observation UID')
@@ -335,12 +354,24 @@ def metadata_proposal(files,snapshot,budget,population_contract,capture_mass_pol
     require(0<len(candidates)<=128,'candidate query exceeds finite bound/empty');budget.guard()
     require(len({r['city'] for r in candidates})<=2 and len({r['source'] for r in candidates})<=8,'candidate domain expansion')
     names=sorted({r['embedding_file'] for r in candidates});require(len(names)<=64,'dense stat path ceiling')
-    sizes={}
-    for name in names:
+    return dict(layout=layout,complete=complete,index=index,parts=parts,candidates=candidates,names=names)
+
+
+def metadata_proposal(files,snapshot,budget,population_contract,capture_mass_policy):
+    discovery=discover_metadata(files,snapshot,budget)
+    candidates=discovery['candidates'];index=discovery['index'];sizes={}
+    for name in discovery['names']:
         key='dense:'+name[:-3];rec=files.stat(key);budget.dense_stats+=1
         require(Path(rec['path'])==Path(index[name[:-3]])/(name[:-3]+'.vitl.patch8x8_1024.pt'),'dense path/index differs')
         sizes[name]=rec['bytes']
-    rows,selection=nominate(candidates,sizes);packet=protection_packet(db,rows,budget)
+    rows,selection=nominate(candidates,sizes)
+    return selected_metadata(files,snapshot,budget,population_contract,capture_mass_policy,discovery,rows,selection)
+
+
+def selected_metadata(files,snapshot,budget,population_contract,capture_mass_policy,discovery,rows,selection,*,scope='generated_metadata_proposal_only'):
+    """Unchanged selected support/header/weight consumers on the held snapshot."""
+    layout,index,parts,candidates=(discovery[k] for k in ('layout','index','parts','candidates'))
+    packet=protection_packet(snapshot.db,rows,budget)
     offsets={k:npy_header(files,k,'<i8' if k=='indptr' else '<u8',layout['tokens']+1 if k=='indptr' else layout['rows']) for k in ('primary','invalid','indptr')}
     expected={0:0,layout['tokens']:layout['nnz']}
     for row in rows:
@@ -387,7 +418,7 @@ def metadata_proposal(files,snapshot,budget,population_contract,capture_mass_pol
         censuses[policy]=dict(result=census,complete_result_sha256=digest(census))
     header_loads=2+2*len(rows);allowance=max(h['loader_allowance_bytes'] for h in headers.values())*header_loads
     numerical=sum((65664+1024+16+4*sum(r['nnz_per_cell'])) if r['dense_present'] else 16 for r in support)
-    return dict(version=VERSION,scope='generated_metadata_proposal_only',population_contract=population_contract,
+    return dict(version=VERSION,scope=scope,population_contract=population_contract,
                 capture_mass_policy=capture_mass_policy,selection=selection,candidates=candidates,roster=support,
                 nomination_rule=dict(core_model_id=V.MODEL,canonical_own_rows=True,native_track=0,direct_fit_exposed=True,
                                      geographic_rule='not_member_no_access_grant',fit_labels_grant_no_purpose=True,

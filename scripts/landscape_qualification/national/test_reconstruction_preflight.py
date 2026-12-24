@@ -513,3 +513,16 @@ def test_partial_invalid_and_zero_code_support_remain_admitted(tmp_path,invalid)
         assert census['totals']['missing']==dict(numerator=1,denominator=2)
     assert len(p['protection_packet']['protected_memberships'])==40
     assert all(p[k]==v for k,v in P.CLOSED.items())
+
+
+def test_actual_core_footer_envelope_precedes_decode():
+    from types import SimpleNamespace
+    def metadata(rows,groups):
+        return SimpleNamespace(num_rows=rows,num_row_groups=len(groups),
+            row_group=lambda i:SimpleNamespace(num_rows=groups[i][0],total_byte_size=groups[i][1]))
+    P.core_envelope(metadata(8193,[(4096,700000),(4096,700000),(1,1024)]),8193)
+    for m,rows in [(metadata(8193,[(8192,700000),(1,1024)]),8193),
+                   (metadata(10,[(10,(1<<20)+1)]),10),
+                   (metadata(10,[(5,100),(5,100)]),10),
+                   (metadata(9,[(9,100)]),10)]:
+        with pytest.raises(ValueError,match='row-group/count'):P.core_envelope(m,rows)
