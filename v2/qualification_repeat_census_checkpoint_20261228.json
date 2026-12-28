@@ -1,0 +1,24 @@
+{
+  "schema": "qualification_repeat_census_checkpoint_v1",
+  "time": "2026-12-28T14:02:31.864656+00:00",
+  "state": "complete_metadata_evidence_census_root_reviewed",
+  "source_sha256": "c3010a08c055fa7cfeeed30eefa52d0dc439791a69224880e38f1eea3520d44d",
+  "implementation": "scripts/landscape_qualification/national/repeat_evidence_census.py",
+  "implementation_sha256": "fbdb4be93b1b43d08100d1453e68443b4d2b9816f8fe3deb2f6c3804bab95ff0",
+  "tests": "tests/landscape_qualification/test_repeat_evidence_census.py",
+  "generated_tests_passed": 7,
+  "actual_manifest_rows": 99092,
+  "actual_distinct_capture_keys": 99092,
+  "actual_documented_verified_campaigns": 0,
+  "actual_result_receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/repeat_fast_20261228/actual_census_v2/root_review.json",
+  "actual_result_receipt_sha256": "ec4fadfde6fe114795f4fca909cb690f2b8f20455520ff01952fa82248a38da0",
+  "complete_external_wall_seconds": 0.25,
+  "external_peak_rss_bytes": 120123392,
+  "source_unchanged": true,
+  "scope": "Recorded metadata only. No independent-repeat eligibility determination, protection clearance, image/feature outcomes or national production.",
+  "successors": {
+    "repeat_fast": "bounded original-provider acquisition-evidence census if within exact scope/caps",
+    "variance_fast": "one descriptive stl_types run through existing gate; result pending"
+  },
+  "new_E2_contrast_measured": false
+}

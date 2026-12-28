@@ -1,3 +1,9 @@
+## 2026-12-28 — Complete recorded campaign-evidence census
+
+A bounded read of the four campaign-evidence columns in the retained m6 capture manifest counted **99,092 rows and 99,092 distinct nonblank capture keys**, with no duplicate or conflicting keys. All 99,092 verification flags are false, all campaign identities are blank, and every row has a nonblank evidence-description field. There are **zero documented verified campaign identities in this manifest**. This measures the state of the derived metadata; it does not establish that independent visits are absent from the original provider records, and it does not qualify or reject a repeat-place population. No images, feature outcomes or protected evaluation results were read.
+
+The complete successful operation, including full source hashes before and after the projected read, took **0.25 seconds** and **120,123,392 bytes peak RSS**. Source identity was unchanged. The first attempt stopped before row reading because the exact Arrow text type was `large_string`, not the initially specified `string`; its failed receipt is preserved. The corrected reader passed seven generated tests, including an actual Parquet fixture. [Source and aggregate checkpoint](qualification_repeat_census_checkpoint_20261228.json).
+
 ## 2026-12-02 — Fixed ten-image human-study audit
 
 The final six singles and both dates of Martigny / Sant’Antonino have now been measured together with the frozen national instrument. **This is a postselection audit, not evidence that the final ten images were jointly optimized.** The October geographic search scored six singles only. Its archived score is independently reproduced to an absolute difference of 9.14 × 10⁻⁹.
