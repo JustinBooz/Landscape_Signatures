@@ -20,3 +20,10 @@ Reference: [official subagent configuration](https://learn.chatgpt.com/docs/agen
 
 The verified effective-config receipt is stored at
 `v2_data/codex_config_verification_20261228/receipt.json` (local, gitignored).
+
+The existing `qualify-landscape-signatures` heartbeat uses the same Sol Medium /
+Luna High routing, a shared three-worker limit including Claude, and one campaign
+ledger. Its earlier Luna Medium implementation instruction was replaced on
+2026-12-28. The saved configuration and schedule read-back are recorded in
+`v2_data/codex_config_verification_20261228/routing_closure.json`. This updates the
+existing two-hour schedule; it does not add a scheduler or migrate running agents.
