@@ -106,6 +106,63 @@ class HQTests(unittest.TestCase):
         self.assertTrue(np.all(np.abs(recovered-expected) <= bound+1e-12))
         self.assertTrue(np.any(np.abs(recovered-expected) > 0))
 
+    def test_fp32_view_single_cast_bound_through_dense_rotation(self):
+        # Independent known answer: arbitrary-angle orthogonal rotation and
+        # complete FP32 score cast, then error propagation through every axis.
+        c, s = np.cos(.37), np.sin(.37)
+        V = np.array([[c, -s], [s, c]], dtype=np.float64)
+        mean = np.array([2.25, -7.5], dtype=np.float64)
+        b = binding(V, mean)
+        t = FrozenHQTransform(V, mean, b)
+        exact_scores = np.array([[1.00000013, -4.00000031],
+                                 [0.33333337, 9.87654321]], dtype=np.float64)
+        stored = exact_scores.astype(np.float32)
+        got = t.recover(stored, binding=b, storage_kind="view_float32")
+        exact_theta = exact_scores @ V.T + mean
+        recovered = np.column_stack((got.h[:, 0], got.q[:, 0]))
+        propagated = np.column_stack((got.storage_error_bound_h[:, 0],
+                                      got.storage_error_bound_q[:, 0]))
+        self.assertTrue(np.any(np.abs(recovered - exact_theta) > 0))
+        # Both two-term dot products plus their mean additions are rounded.
+        # gamma_3 times the absolute expression bounds each evaluation error.
+        u64 = np.finfo(np.float64).eps / 2
+        gamma3 = 3*u64 / (1-3*u64)
+        evaluation_bound = gamma3 * ((np.abs(exact_scores) + np.abs(stored.astype(np.float64)))
+                                      @ np.abs(V.T) + 2*np.abs(mean))
+        self.assertTrue(np.all(np.abs(recovered - exact_theta) <= propagated + evaluation_bound))
+        np.testing.assert_allclose(propagated, single_rounding_bound(stored) @ np.abs(V.T),
+                                   rtol=0, atol=0)
+
+    def test_fp32_subnormal_large_and_overflow(self):
+        # Identity/zero mean makes this comparison independent of inverse-dot
+        # roundoff; both endpoints of the FP32 scale range remain represented.
+        V, mean = np.eye(2), np.zeros(2)
+        b = binding(V, mean)
+        t = FrozenHQTransform(V, mean, b)
+        largest = float(np.finfo(np.float32).max)
+        exact = np.array([[1e-44, -1e-44], [largest*(1-1e-8), -largest*(1-1e-8)]])
+        stored = exact.astype(np.float32)
+        got = t.recover(stored, binding=b, storage_kind="view_float32")
+        reconstructed = np.concatenate((got.h, got.q), axis=1)
+        bound = np.concatenate((got.storage_error_bound_h, got.storage_error_bound_q), axis=1)
+        self.assertTrue(np.all(np.abs(reconstructed-exact) <= bound))
+        with np.errstate(over="ignore"):
+            overflowed = np.array([[2*largest, 0.]]).astype(np.float32)
+        with self.assertRaisesRegex(ValueError, "Nonfinite/overflowed"):
+            t.recover(overflowed, binding=b, storage_kind="view_float32")
+
+    def test_fp32_view_requires_float32_and_rejects_external_bound(self):
+        for scores, bound in ((np.zeros((1, 2), dtype=np.float64), None),
+                              (np.zeros((1, 2), dtype=np.float32), np.zeros((1, 2)))):
+            with self.subTest(dtype=scores.dtype, external_bound=bound is not None), \
+                    self.assertRaises(ValueError):
+                self.t.recover(scores, binding=self.b, storage_kind="view_float32",
+                               score_error_bound=bound)
+        with self.assertRaisesRegex(ValueError, "binding"):
+            self.t.recover(np.zeros((1, 2), dtype=np.float32),
+                           binding=dataclasses.replace(self.b, generation="different"),
+                           storage_kind="view_float32")
+
     def test_dense_rotation_propagates_error_in_all_coordinates(self):
         c = np.sqrt(.5); V = np.array([[c, -c], [c, c]])
         b = binding(V, self.mean); t = FrozenHQTransform(V, self.mean, b)

@@ -142,6 +142,9 @@ class FrozenHQTransform:
 
         ``inference_float64``: fresh raw scene scores, storage error zero.
         ``view_float16``: one archived cast; compute its conservative bound.
+        ``view_float32``: one cast of each complete visual score; compute its
+        conservative bound. This covers score storage only, not upstream
+        inference accuracy (which may include int8/FP16 model arithmetic).
         ``capture_mean_float32``: caller MUST supply a bound incorporating the
         constituent FP16 views, reduction and FP32 cast, not just the final mean.
 
@@ -155,7 +158,7 @@ class FrozenHQTransform:
         if z.ndim != 2 or z.shape[1] != self.rank or not 0 < z.shape[0] <= self.max_batch_rows:
             raise ValueError("Expected a nonempty bounded row batch containing every frozen axis")
         dtypes = {"inference_float64": np.dtype("float64"), "view_float16": np.dtype("float16"),
-                  "capture_mean_float32": np.dtype("float32")}
+                  "view_float32": np.dtype("float32"), "capture_mean_float32": np.dtype("float32")}
         if storage_kind not in dtypes or z.dtype != dtypes[storage_kind]:
             raise ValueError("Score dtype must match explicit supported storage provenance")
         if not np.isfinite(z).all():
@@ -169,7 +172,8 @@ class FrozenHQTransform:
         else:
             if score_error_bound is not None:
                 raise ValueError("Do not override the registered single-cast precision bound")
-            error = single_rounding_bound(z) if storage_kind == "view_float16" else np.zeros(z.shape)
+            error = (single_rounding_bound(z) if storage_kind in ("view_float16", "view_float32")
+                     else np.zeros(z.shape))
         theta = z.astype(np.float64) @ self._V.T + self._mean
         propagated = error @ np.abs(self._V.T)
         if not np.isfinite(theta).all() or not np.isfinite(propagated).all():

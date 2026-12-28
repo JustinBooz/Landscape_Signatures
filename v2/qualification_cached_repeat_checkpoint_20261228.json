@@ -1,0 +1,710 @@
+{
+  "schema": "cached_temporal_development_checkpoint_v1",
+  "status": "independently_checked_development_result",
+  "registered_rules": "v2/temporal_repeat_development_20261228.md",
+  "main_code": "scripts/landscape_qualification/national/temporal_repeat_actual.py",
+  "main_code_sha256": "46952a18e9df5dfe72833f6de680716daa06ed277d5759684af75dc0d8cbd35c",
+  "admission": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_temporal_metadata_20261228/actual_repeat_v1/admission.json",
+  "admission_sha256": "2bd63a00a26f6e394cc83518dbb66d6394ae3c4b83182028fb224c5c40d246ff",
+  "actual_result": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_temporal_metadata_20261228/actual_repeat_v1/run/result.json",
+  "actual_result_sha256": "eadd1896e8094ade67532ace42bd196ba548b249170edfc31d5387997913c278",
+  "actual_complete_process_timer": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_temporal_metadata_20261228/actual_repeat_v1/time.txt",
+  "actual_complete_process_seconds": 1.32,
+  "actual_peak_rss_bytes": 150405120,
+  "logical_input_read_account_bytes": 248490329,
+  "population": {
+    "places": 54,
+    "endpoints": 108,
+    "views": 432,
+    "strata": 13,
+    "blocks_10km": 34
+  },
+  "eligible_roster": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_temporal_metadata_20261228/roster_v2/result.json",
+  "eligible_roster_sha256": "48403adf124c75e731ba2fb64519f037b09ad87c50f3171e0ebe8263ae9965a5",
+  "city_protection": {
+    "source": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_temporal_metadata_20261228/protection_metadata/v2/result.json",
+    "sha256": "51fa2c7d7792c776fd2d3e748fc7f7364880e8ca234648302f0453e455ed5035",
+    "protected_endpoints": 4,
+    "protected_place_components_excluded": 1,
+    "registered_protected_set_units": 8547
+  },
+  "national_identity": {
+    "source": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_temporal_metadata_20261228/national_exposure_join/reproduced_result.json",
+    "sha256": "aeb390c9069f4d4eaf979c0a6c8f5caa2e5302e27f514704b36db60403c2fb53",
+    "outside_exact_capture_sets": 392,
+    "scope": "Exact catalog nonmembership; not independent place, upstream model, or campaign evidence."
+  },
+  "results": {
+    "full": {
+      "pooled": {
+        "places": 54,
+        "strata": 13,
+        "contrast": 0.05744062905580884,
+        "normalizer": 0.10821673962012064,
+        "alignment": 0.5307924564854378
+      },
+      "strata": [
+        {
+          "stratum": [
+            9,
+            8,
+            6
+          ],
+          "blocks": 2,
+          "places": 2,
+          "contrast": 0.017920545818703927,
+          "visit_a_squared_contrast": 0.06695565953777725,
+          "visit_b_squared_contrast": 0.07310087907429849,
+          "normalizer": 0.07002826930603787,
+          "alignment": 0.2559044511065592
+        },
+        {
+          "stratum": [
+            9,
+            8,
+            7
+          ],
+          "blocks": 2,
+          "places": 2,
+          "contrast": 0.10052804111793183,
+          "visit_a_squared_contrast": 0.18021963466947896,
+          "visit_b_squared_contrast": 0.15880435097920637,
+          "normalizer": 0.16951199282434265,
+          "alignment": 0.5930438280087023
+        },
+        {
+          "stratum": [
+            9,
+            9,
+            6
+          ],
+          "blocks": 2,
+          "places": 5,
+          "contrast": 0.03891527739065451,
+          "visit_a_squared_contrast": 0.08233598084900784,
+          "visit_b_squared_contrast": 0.07755865987445265,
+          "normalizer": 0.07994732036173025,
+          "alignment": 0.4867614976284152
+        },
+        {
+          "stratum": [
+            12,
+            8,
+            6
+          ],
+          "blocks": 2,
+          "places": 3,
+          "contrast": 0.06642389163099435,
+          "visit_a_squared_contrast": 0.10393261374383969,
+          "visit_b_squared_contrast": 0.10117861379668769,
+          "normalizer": 0.10255561377026369,
+          "alignment": 0.6476865496587195
+        },
+        {
+          "stratum": [
+            13,
+            8,
+            6
+          ],
+          "blocks": 3,
+          "places": 5,
+          "contrast": 0.05944425784066916,
+          "visit_a_squared_contrast": 0.11295986154513923,
+          "visit_b_squared_contrast": 0.10785254129850186,
+          "normalizer": 0.11040620142182055,
+          "alignment": 0.5384141205397966
+        },
+        {
+          "stratum": [
+            13,
+            8,
+            7
+          ],
+          "blocks": 4,
+          "places": 10,
+          "contrast": 0.03153581621608304,
+          "visit_a_squared_contrast": 0.09384247234368329,
+          "visit_b_squared_contrast": 0.09053088685122941,
+          "normalizer": 0.09218667959745636,
+          "alignment": 0.3420864744645081
+        },
+        {
+          "stratum": [
+            14,
+            8,
+            7
+          ],
+          "blocks": 2,
+          "places": 2,
+          "contrast": 0.07584924794577508,
+          "visit_a_squared_contrast": 0.14156436260172575,
+          "visit_b_squared_contrast": 0.11317522017936807,
+          "normalizer": 0.1273697913905469,
+          "alignment": 0.5955042174262714
+        },
+        {
+          "stratum": [
+            16,
+            8,
+            7
+          ],
+          "blocks": 5,
+          "places": 7,
+          "contrast": 0.05739940736493682,
+          "visit_a_squared_contrast": 0.11865992483828035,
+          "visit_b_squared_contrast": 0.09793914114229789,
+          "normalizer": 0.10829953299028912,
+          "alignment": 0.5300060469335879
+        },
+        {
+          "stratum": [
+            16,
+            9,
+            7
+          ],
+          "blocks": 2,
+          "places": 2,
+          "contrast": 0.06174188377018167,
+          "visit_a_squared_contrast": 0.0859243216975118,
+          "visit_b_squared_contrast": 0.10096059938297212,
+          "normalizer": 0.09344246054024197,
+          "alignment": 0.6607476238662603
+        },
+        {
+          "stratum": [
+            17,
+            9,
+            7
+          ],
+          "blocks": 2,
+          "places": 2,
+          "contrast": 0.09716875502400188,
+          "visit_a_squared_contrast": 0.1862819893251401,
+          "visit_b_squared_contrast": 0.1453988151589523,
+          "normalizer": 0.16584040224204621,
+          "alignment": 0.5859172656985168
+        },
+        {
+          "stratum": [
+            20,
+            8,
+            7
+          ],
+          "blocks": 2,
+          "places": 3,
+          "contrast": 0.049091166771293396,
+          "visit_a_squared_contrast": 0.11754687358546619,
+          "visit_b_squared_contrast": 0.0726429218237113,
+          "normalizer": 0.09509489770458875,
+          "alignment": 0.5162334463389883
+        },
+        {
+          "stratum": [
+            34,
+            8,
+            6
+          ],
+          "blocks": 5,
+          "places": 6,
+          "contrast": 0.04040872734389476,
+          "visit_a_squared_contrast": 0.09187537338085125,
+          "visit_b_squared_contrast": 0.08129667995145291,
+          "normalizer": 0.08658602666615209,
+          "alignment": 0.4666887822407862
+        },
+        {
+          "stratum": [
+            34,
+            9,
+            7
+          ],
+          "blocks": 3,
+          "places": 5,
+          "contrast": 0.11948555850365009,
+          "visit_a_squared_contrast": 0.16428063686414826,
+          "visit_b_squared_contrast": 0.17456707378956063,
+          "normalizer": 0.16942385532685444,
+          "alignment": 0.7052463673025099
+        }
+      ],
+      "permuted_C_quantiles": {
+        "min": -0.019889614037678933,
+        "q025": -0.014445258475099716,
+        "median": -0.0030284541924981145,
+        "q975": 0.013955463262898177,
+        "max": 0.025078586867377014
+      },
+      "permutations": 100,
+      "p_value": null
+    },
+    "H": {
+      "pooled": {
+        "places": 54,
+        "strata": 13,
+        "contrast": 0.049446817901713756,
+        "normalizer": 0.08900977339661684,
+        "alignment": 0.5555212199157579
+      },
+      "strata": [
+        {
+          "stratum": [
+            9,
+            8,
+            6
+          ],
+          "blocks": 2,
+          "places": 2,
+          "contrast": 0.01845341702192555,
+          "visit_a_squared_contrast": 0.051304904703978534,
+          "visit_b_squared_contrast": 0.05777002042205355,
+          "normalizer": 0.054537462563016045,
+          "alignment": 0.33836222212581496
+        },
+        {
+          "stratum": [
+            9,
+            8,
+            7
+          ],
+          "blocks": 2,
+          "places": 2,
+          "contrast": 0.07977678833249713,
+          "visit_a_squared_contrast": 0.14717096762336107,
+          "visit_b_squared_contrast": 0.12141434846639988,
+          "normalizer": 0.13429265804488047,
+          "alignment": 0.594051748576127
+        },
+        {
+          "stratum": [
+            9,
+            9,
+            6
+          ],
+          "blocks": 2,
+          "places": 5,
+          "contrast": 0.0339807053637681,
+          "visit_a_squared_contrast": 0.06820210464693832,
+          "visit_b_squared_contrast": 0.06289495439557678,
+          "normalizer": 0.06554852952125756,
+          "alignment": 0.5184053038557954
+        },
+        {
+          "stratum": [
+            12,
+            8,
+            6
+          ],
+          "blocks": 2,
+          "places": 3,
+          "contrast": 0.056052553954434536,
+          "visit_a_squared_contrast": 0.09140869332697474,
+          "visit_b_squared_contrast": 0.07877604586338821,
+          "normalizer": 0.08509236959518147,
+          "alignment": 0.6587259729761789
+        },
+        {
+          "stratum": [
+            13,
+            8,
+            6
+          ],
+          "blocks": 3,
+          "places": 5,
+          "contrast": 0.050127377270029375,
+          "visit_a_squared_contrast": 0.08993831275767088,
+          "visit_b_squared_contrast": 0.09027900898805558,
+          "normalizer": 0.09010866087286323,
+          "alignment": 0.5562992145755608
+        },
+        {
+          "stratum": [
+            13,
+            8,
+            7
+          ],
+          "blocks": 4,
+          "places": 10,
+          "contrast": 0.028680594218593907,
+          "visit_a_squared_contrast": 0.07338963965687606,
+          "visit_b_squared_contrast": 0.07145270427682152,
+          "normalizer": 0.07242117196684879,
+          "alignment": 0.39602499434450766
+        },
+        {
+          "stratum": [
+            14,
+            8,
+            7
+          ],
+          "blocks": 2,
+          "places": 2,
+          "contrast": 0.06472607903436584,
+          "visit_a_squared_contrast": 0.11606558706671678,
+          "visit_b_squared_contrast": 0.09081262577435079,
+          "normalizer": 0.10343910642053378,
+          "alignment": 0.6257408950462183
+        },
+        {
+          "stratum": [
+            16,
+            8,
+            7
+          ],
+          "blocks": 5,
+          "places": 7,
+          "contrast": 0.0472306772839548,
+          "visit_a_squared_contrast": 0.09848989164358406,
+          "visit_b_squared_contrast": 0.08111298122936987,
+          "normalizer": 0.08980143643647696,
+          "alignment": 0.5259456770200381
+        },
+        {
+          "stratum": [
+            16,
+            9,
+            7
+          ],
+          "blocks": 2,
+          "places": 2,
+          "contrast": 0.05697803146520643,
+          "visit_a_squared_contrast": 0.07616738327328931,
+          "visit_b_squared_contrast": 0.09280756110018532,
+          "normalizer": 0.08448747218673731,
+          "alignment": 0.674396215089398
+        },
+        {
+          "stratum": [
+            17,
+            9,
+            7
+          ],
+          "blocks": 2,
+          "places": 2,
+          "contrast": 0.0868068074169452,
+          "visit_a_squared_contrast": 0.14919549585221553,
+          "visit_b_squared_contrast": 0.12496292003083487,
+          "normalizer": 0.1370792079415252,
+          "alignment": 0.6332602056905301
+        },
+        {
+          "stratum": [
+            20,
+            8,
+            7
+          ],
+          "blocks": 2,
+          "places": 3,
+          "contrast": 0.04220798225491765,
+          "visit_a_squared_contrast": 0.09995903898066752,
+          "visit_b_squared_contrast": 0.06184923463929629,
+          "normalizer": 0.0809041368099819,
+          "alignment": 0.5217036349334123
+        },
+        {
+          "stratum": [
+            34,
+            8,
+            6
+          ],
+          "blocks": 5,
+          "places": 6,
+          "contrast": 0.03573695488757128,
+          "visit_a_squared_contrast": 0.07353676290925404,
+          "visit_b_squared_contrast": 0.07072851040684083,
+          "normalizer": 0.07213263665804744,
+          "alignment": 0.49543391928103475
+        },
+        {
+          "stratum": [
+            34,
+            9,
+            7
+          ],
+          "blocks": 3,
+          "places": 5,
+          "contrast": 0.10189629717091364,
+          "visit_a_squared_contrast": 0.14258871954556984,
+          "visit_b_squared_contrast": 0.14419643375271735,
+          "normalizer": 0.1433925766491436,
+          "alignment": 0.7106106853790343
+        }
+      ],
+      "permuted_C_quantiles": {
+        "min": -0.01698828689194955,
+        "q025": -0.012251095081369128,
+        "median": -0.0021349536458896944,
+        "q975": 0.011966323641735138,
+        "max": 0.02089661290203913
+      },
+      "permutations": 100,
+      "p_value": null
+    },
+    "Q": {
+      "pooled": {
+        "places": 54,
+        "strata": 13,
+        "contrast": 0.007993811154095079,
+        "normalizer": 0.019206966223503798,
+        "alignment": 0.4161933259565456
+      },
+      "strata": [
+        {
+          "stratum": [
+            9,
+            8,
+            6
+          ],
+          "blocks": 2,
+          "places": 2,
+          "contrast": -0.0005328712032216492,
+          "visit_a_squared_contrast": 0.015650754833798738,
+          "visit_b_squared_contrast": 0.01533085865224496,
+          "normalizer": 0.015490806743021848,
+          "alignment": -0.03439918992351331
+        },
+        {
+          "stratum": [
+            9,
+            8,
+            7
+          ],
+          "blocks": 2,
+          "places": 2,
+          "contrast": 0.02075125278543473,
+          "visit_a_squared_contrast": 0.033048667046118,
+          "visit_b_squared_contrast": 0.037390002512806456,
+          "normalizer": 0.03521933477946223,
+          "alignment": 0.5892005886929924
+        },
+        {
+          "stratum": [
+            9,
+            9,
+            6
+          ],
+          "blocks": 2,
+          "places": 5,
+          "contrast": 0.0049345720268864305,
+          "visit_a_squared_contrast": 0.014133876202069526,
+          "visit_b_squared_contrast": 0.014663705478875886,
+          "normalizer": 0.014398790840472707,
+          "alignment": 0.3427073899161126
+        },
+        {
+          "stratum": [
+            12,
+            8,
+            6
+          ],
+          "blocks": 2,
+          "places": 3,
+          "contrast": 0.010371337676559811,
+          "visit_a_squared_contrast": 0.01252392041686498,
+          "visit_b_squared_contrast": 0.022402567933299467,
+          "normalizer": 0.017463244175082222,
+          "alignment": 0.5938952449258175
+        },
+        {
+          "stratum": [
+            13,
+            8,
+            6
+          ],
+          "blocks": 3,
+          "places": 5,
+          "contrast": 0.009316880570639795,
+          "visit_a_squared_contrast": 0.023021548787468343,
+          "visit_b_squared_contrast": 0.017573532310446296,
+          "normalizer": 0.02029754054895732,
+          "alignment": 0.4590152461165253
+        },
+        {
+          "stratum": [
+            13,
+            8,
+            7
+          ],
+          "blocks": 4,
+          "places": 10,
+          "contrast": 0.0028552219974891184,
+          "visit_a_squared_contrast": 0.02045283268680722,
+          "visit_b_squared_contrast": 0.019078182574407892,
+          "normalizer": 0.019765507630607554,
+          "alignment": 0.14445477702114318
+        },
+        {
+          "stratum": [
+            14,
+            8,
+            7
+          ],
+          "blocks": 2,
+          "places": 2,
+          "contrast": 0.011123168911409275,
+          "visit_a_squared_contrast": 0.025498775535008983,
+          "visit_b_squared_contrast": 0.02236259440501734,
+          "normalizer": 0.02393068497001316,
+          "alignment": 0.46480779490212637
+        },
+        {
+          "stratum": [
+            16,
+            8,
+            7
+          ],
+          "blocks": 5,
+          "places": 7,
+          "contrast": 0.010168730080981984,
+          "visit_a_squared_contrast": 0.020170033194696225,
+          "visit_b_squared_contrast": 0.01682615991292799,
+          "normalizer": 0.018498096553812106,
+          "alignment": 0.5497176453480238
+        },
+        {
+          "stratum": [
+            16,
+            9,
+            7
+          ],
+          "blocks": 2,
+          "places": 2,
+          "contrast": 0.004763852304975236,
+          "visit_a_squared_contrast": 0.009756938424222483,
+          "visit_b_squared_contrast": 0.00815303828278681,
+          "normalizer": 0.008954988353504646,
+          "alignment": 0.5319774986765721
+        },
+        {
+          "stratum": [
+            17,
+            9,
+            7
+          ],
+          "blocks": 2,
+          "places": 2,
+          "contrast": 0.010361947607056658,
+          "visit_a_squared_contrast": 0.03708649347292457,
+          "visit_b_squared_contrast": 0.02043589512811741,
+          "normalizer": 0.028761194300520994,
+          "alignment": 0.3602752896415347
+        },
+        {
+          "stratum": [
+            20,
+            8,
+            7
+          ],
+          "blocks": 2,
+          "places": 3,
+          "contrast": 0.006883184516375717,
+          "visit_a_squared_contrast": 0.017587834604798645,
+          "visit_b_squared_contrast": 0.010793687184414993,
+          "normalizer": 0.01419076089460682,
+          "alignment": 0.4850468954763139
+        },
+        {
+          "stratum": [
+            34,
+            8,
+            6
+          ],
+          "blocks": 5,
+          "places": 6,
+          "contrast": 0.004671772456323478,
+          "visit_a_squared_contrast": 0.018338610471597218,
+          "visit_b_squared_contrast": 0.010568169544612089,
+          "normalizer": 0.014453390008104652,
+          "alignment": 0.32323022167836124
+        },
+        {
+          "stratum": [
+            34,
+            9,
+            7
+          ],
+          "blocks": 3,
+          "places": 5,
+          "contrast": 0.017589261332736403,
+          "visit_a_squared_contrast": 0.02169191731857835,
+          "visit_b_squared_contrast": 0.030370640036843182,
+          "normalizer": 0.026031278677710767,
+          "alignment": 0.6756971699510549
+        }
+      ],
+      "permuted_C_quantiles": {
+        "min": -0.003251219003059074,
+        "q025": -0.002673216109241921,
+        "median": -0.00043758449841985647,
+        "q975": 0.0022876179765341956,
+        "max": 0.004181973965337893
+      },
+      "permutations": 100,
+      "p_value": null
+    }
+  },
+  "precision": {
+    "max_capture_mean_component_storage_bound": {
+      "full": 1.7799796032246543e-08,
+      "H": 2.4019194804127897e-08,
+      "Q": 2.4990670142923912e-08
+    },
+    "scope": "Final per-view score storage only; excludes upstream inference, FP64 evaluation and reduction roundoff. Full inverse applied before H/Q split."
+  },
+  "limits": [
+    "Selected near recent construction and prior visual review; not nationally representative.",
+    "Apple CAR 2021/2026; hardware, season, acquisition and route dependence remain unresolved.",
+    "Capture-average unharmonized four-view profiles; no direction-matched claim.",
+    "Exact-capture nonmembership is established, not unseen places or upstream encoder/SAE exposure.",
+    "Stratum permutations are descriptive controls, not significance tests.",
+    "Q repeat contrast is not configuration beyond content; E4 and encoder replication remain unrun."
+  ],
+  "primary_E2_status": "unrun",
+  "primary_E4_status": "unrun",
+  "five_family_completion": false,
+  "independent_actual": {
+    "result": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_temporal_metadata_20261228/actual_repeat_v1/independent/independent_result.json",
+    "sha256": "ccbdbb51ef710708fceb7eeb01e050439d0acccf2e319848442008f3b312f453",
+    "script": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_temporal_metadata_20261228/actual_repeat_v1/independent/recompute.py",
+    "script_sha256": "fc2bbf753e001b9f48cfa340f46b19ec2f2eb71225d3d1e04ddeda9fe9e450a9",
+    "method": "Direct inverse after FP64 view averaging; explicit unordered-pair contrasts, independent place-count pooling; every stratum full/H/Q checked. Permutations inspected in source, not replayed.",
+    "max_abs_checked_metric_difference": 8.881784197001252e-16,
+    "max_abs_H_plus_Q_closure_delta": 1.6653345369377348e-16,
+    "complete_successful_child_seconds": 0.15,
+    "peak_rss_bytes": 109150208,
+    "successful_child_accounted_named_artifact_reads_bytes": 80731540,
+    "failed_first_child_seconds": 0.05,
+    "failed_first_peak_rss_bytes": 36683776,
+    "failed_before_payload_access": true,
+    "corrected_retry_authorized": 1,
+    "complete_process_timer": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_temporal_metadata_20261228/actual_repeat_v1/independent/retry1_time.txt",
+    "gate_wrapper": "settling; no numerical process running",
+    "successful_child_named_artifact_reads_corrected_bytes": 80741872,
+    "named_artifact_counter_correction_bytes": 10332,
+    "counter_correction": "Final self-script SHA read added; runtime/import/system reads are outside this named-artifact account.",
+    "failed_first_named_artifact_read_bytes": 1277409,
+    "out_of_gate_preflight_named_artifact_read_bytes": 36460887,
+    "out_of_gate_preflight_axes_hash_read_bytes": 35752718,
+    "combined_main_and_independent_attempts_and_preflight_named_artifact_read_bytes": 366970497,
+    "cost_scope": "Successful complete child 0.15s plus failed child 0.05s; preflight has no complete external timer. Shared gate wait/settling is separate. No complete-total elapsed-cost claim."
+  },
+  "precision_addendum": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_temporal_metadata_20261228/actual_repeat_v1/storage_error_propagation.json",
+    "sha256": "1066190c1a4815eccd82b9cd61453391c3b4611c60e5e10d3cf60e13a9541590",
+    "scope": "Root Cauchy-Schwarz propagation of recorded final-storage-only bounds; excludes upstream inference and evaluation/reduction roundoff. Not a scientific uncertainty interval."
+  },
+  "engineering_review": {
+    "generated_tests": 22,
+    "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/HQ_fp32_views_20261228/repeat_kernel_review/review.md",
+    "sha256": "a299f4927ab1a079d5393a2d2f04f00ddfb4023333e1abc48ae607579b98f35b",
+    "claude_model": "claude-haiku-5-5",
+    "claude_session": "2b2b14af-d8d0-4664-a1eb-8bd8b6a197a3",
+    "claude_disposition": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/HQ_fp32_views_20261228/claude_review/root_disposition.json",
+    "claude_disposition_sha256": "a65ecadf296a913bda295109d3372c46be9240f259bf5a26d0256f6f3dd8dfb5"
+  },
+  "five_family_cost_consolidation": {
+    "table": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/gate_b_five_family_costs_20261228/table.md",
+    "table_sha256": "d765df89b4f0589611c7743189c02fae96420c5ae3b3d90d3c9254dc111c69ba",
+    "root_scope_clarification": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/gate_b_five_family_costs_20261228/root_scope_clarification.json",
+    "scope": "Existing receipt consolidation, not a new integrated national runtime measurement."
+  }
+}
