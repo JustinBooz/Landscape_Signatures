@@ -20,19 +20,18 @@ objective is finished or impossible on this workstation.
 | E1: geographic replication of internal structure | Type-specific directions capture more held-out projection energy than equally many pooled-national directions at low rank: rank 1, 33.15% versus 15.10%; rank 4, 77.25% versus 66.80%. The rank-64 advantage is negligible and its equal-type sensitivity is negative. | There is transferable low-rank structure within mapped types at this representation and scale. Spatially contiguous arbitrary partitions and acquisition balance have not been tested; neither official-type specificity nor landscape meaning follows yet. The target directions were globally fitted. | **Admit the limited geographic result.** The next inferential addition is the spatially matched partition comparison, not more unchanged replications of this calculation. |
 | E2: persistent place differences | A checked calculation uses 54 places, 108 endpoints, 432 original views and 13 strata. Full-profile cross-visit contrast is 0.05744; normalized alignment is 0.531. | This selected Apple CAR 2021/2026 cohort was chosen near recent construction. View directions are not harmonized, campaign independence is unverified, and acquisition conditions are imbalanced. Positive contrast is useful development evidence; it does not establish independent national place persistence. | **Narrow to development evidence.** Keep primary E2 unrun until independent campaign/visit evidence, comparable support and protection roles are established. |
 | E3: continuous versus discrete prediction | The matched-capacity supplement completed 111 fits on 23,991 cells. At total EDF 8 the continuous field has lower pooled error than official types; at EDF 16/32 official types have lower error. All nested selections choose EDF 32. Generated numerical oracles and actual retained-result checks passed. | The development curves show no consistent continuous-over-official-type advantage across this grid. Global target-fit exposure, one representation/scale, missing acquisition controls and absent uncertainty prevent a confirmatory continuum ranking. Equal smoother EDF does not equal every model-class complexity. | **Admit these bounded development curves and measured cost.** Keep primary E3 unrun; qualify independent targets, acquisition/encoder replication and uncertainty. Do not expand the grid just because all selections reach its boundary. |
-| E4: configuration beyond content | Full recovery of 2,048 content and 64 configuration coefficients was checked. In the same development cohort, H alignment is 0.556 and Q alignment is 0.416. | Q can repeat without adding information beyond H or acquisition. No fold-safe conditional residual-Q endpoint has run; the primary E2 population is also unresolved. | **Keep primary E4 unrun.** A conditional development test may inform design, but cannot repair missing independent support. |
+| E4: configuration beyond content | The finite conditional development supplement completed 265 fits. An independent SVD replay reproduced all retained fits and contrasts. Residual Q alignment is 0.269–0.397 across all five fixed penalties, versus raw Q alignment 0.416; pooled held-out squared-error ratios improve at every setting. | Content predicts part of the repeatable configuration differences, while positive residual contrast remains. Shrinkage, nonlinear content dependence and repeated prediction error prevent a claim of content-independent information. Independent E2 support remains unresolved. | **Admit the conditional development curves; keep primary E4 unrun.** Do not select a penalty or expand the grid using these outcomes. |
 
 The independent numerical checks used different calculations where feasible:
 direct pair contrasts versus aggregated identities for the repeat result, and
 covariance eigendecomposition versus SVD for geographic transfer. They validate
 the calculations at the stated scope, not the study's missing independence.
 No confidence interval, significance test or useful-effect threshold is invented
-for these descriptive measurements. A [finite conditional-Q development supplement](e4_conditional_development_20261228.md)
-is now registered: metadata supports the common-fit block-exclusion comparisons,
-but numerical fits and their complete runtime remain unrun. The [support checkpoint](qualification_e4_conditional_support_checkpoint_20261228.json)
-records actual counts and the method review. Positive residual contrast alone will
-not be reported as information absent from H; held-out prediction error and all
-fixed regularization settings are required. Encoder replication and controlled provider
+for these descriptive measurements. The [finite conditional-Q development supplement](e4_conditional_development_20261228.md)
+has now run at all fixed settings. Its [measured checkpoint](qualification_e4_conditional_development_checkpoint_20261228.json)
+records the complete curves, held-out prediction error, independent SVD replay
+and complete command costs. Positive residual contrast alone is not information
+absent from H. Encoder replication and controlled provider
 comparisons remain required, separate from representation-family coverage.
 
 The [whole-national capture census](qualification_national_capture_availability_checkpoint_20261228.json)
@@ -61,7 +60,15 @@ roles. Its intersections are recorded in RESULTS; they do not select or authoriz
 an outcome population. The [candidate view/native-manifest join](qualification_national_repeat_views_checkpoint_20261228.json)
 now retains exact support accounting and UID matches in all three native encoder
 banks; its measured cost and coverage are in RESULTS. Explicit distinct-place
-and comparable pixel/crop eligibility remain the next dependencies.
+and comparable original-view eligibility remain dependencies before numerical admission.
+A bounded Claude methods review supports a descriptive training-only recorded-repeat
+measurement once the type, matching and inherited protection joins are fixed.
+Different encoder preprocessing does not require identical pixel bytes; exact source
+UIDs, intended views, masking and row bindings remain required, with effective field
+of view and historical provenance disclosed. The candidate-only metadata funnel
+will measure the existing 5/10/20 m intersections before choosing a final roster.
+No new 100 m thinning, alternative normalization or creator weighting is adopted
+from the review. Primary independent E2/E4 remain separate, unrun endpoints.
 Source code also shows fixed relative panorama crop directions without a compass
 rotation; absolute view equivalence is unverified. Apple and Google require their
 own provider-specific evidence. Feature/outcome access and protected roles remain
@@ -127,6 +134,7 @@ the linked checkpoints. They are not extrapolations to 16.6 million images.
 | Within-type geographic direction transfer | 2.07 s / 299 MB | 2.79 s / 248 MB; all 389 supported type/fold/rank records and 2,677 block-energy records checked | Per-library thread limits did not establish a combined eight-thread process cap. Costs retain that deviation. |
 | Cached repeat development contrast | 1.32 s / 150 MB | Final numerical pass 0.15 s / 109 MB, plus the disclosed failed pre-payload attempt and source-hash work | Aggregate logical named reads, including verification, are about 367 MB; no new imagery. |
 | Finite prediction benchmark | 2.50 s / 309 MB | Final complete review process 4.43 s / 398 MB at the model/fold scope stated above; earlier internal-only timing disclosed | Mechanics/runtime qualification only, not a fair primary model ranking. |
+| Conditional-Q development supplement | 1.79 s / 149 MB; 265 fits; 2.62 MB output | Independent actual retained-mean SVD replay, 0.85 s / 64 MB; all fits, pairs, strata and pooled curves matched | 255.36 MB metered main/wrapper/replay input, plus small text inspections. Selected cohort, no spatial buffer, no primary E4 or independence claim. |
 | Matched-capacity development supplement | 2.87 s / 259 MB; 111 fits; source-read forecast 915 MB, not measured logical reads | Independent generated numerical oracle plus actual retained-result reconciliation; whole-process cost of the latter checker was not captured | Capacity curves are measured; target exposure, primary E3, uncertainty and acquisition/encoder controls remain unresolved. |
 | Shared recorded acquisition support | 6.11 s / 211 MB; 41.3 MB scoped reads, 0.65 MB output | Independent generated pair oracle and retained reconciliation, 0.44 CPU s across two bounded reporting passes | Recorded sequence-pair support only; exact purpose roles, distinct places and comparable views still need qualification. |
 | Candidate group/territory join | 1.72 s / 231 MB; 1.04 GB scoped reads, about 320 KB output | Independent exact-ID generated oracle and all-edge retained reconciliation, 0.39 s / 151 MB | Metadata intersections only; no numerical permission, geographic distance cutoff or independent-place claim. |

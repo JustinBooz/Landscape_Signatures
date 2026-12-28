@@ -1,3 +1,23 @@
+## 2026-12-28 — Conditional configuration measured in the fixed development cohort
+
+The [finite conditional supplement](e4_conditional_development_20261228.md) completed all **265 fits**, with 53 training sets and all 122 within-stratum place comparisons at each fixed ridge setting. It retains the previously inspected 54 places, 108 endpoints, 432 views and 13 strata. Both visits of every place in either compared 10 km block are excluded from the common predictor's training set. There is no spatial buffer. Training-only year-month adjustment precedes the H2048-to-Q64 ridge prediction; no individual H coordinate is rescaled. Every fit and comparison was supported.
+
+Raw Q has pooled C = **0.007993811154**, D = **0.019206966224**, and C/D = **0.416193326**. Fresh reconstruction matched the earlier raw-Q calculation before fitting. The table reports all predeclared penalties; none is selected from these outcomes. Squared-error ratios compare held-out residual place differences with the raw Q differences, separately for the two visits.
+
+| Ridge r | Residual C | Residual D | Residual C/D | Residual C / raw D | Earlier squared-error ratio | Later squared-error ratio |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0.01 | 0.002864453 | 0.009901464 | 0.289296 | 0.149136 | 0.542145 | 0.486455 |
+| 0.1 | 0.002508062 | 0.009164606 | 0.273668 | 0.130581 | 0.500063 | 0.452148 |
+| 1 | 0.002586785 | 0.009621760 | 0.268847 | 0.134680 | 0.516809 | 0.483648 |
+| 10 | 0.004639622 | 0.014067025 | 0.329823 | 0.241559 | 0.737191 | 0.727155 |
+| 100 | 0.007204429 | 0.018128383 | 0.397412 | 0.375095 | 0.945353 | 0.942198 |
+
+Content predicts a substantial part of these held-out configuration differences, and positive pooled residual contrast remains at every setting. The residual alignment depends on the penalty; strong shrinkage approaches the unadjusted result. One of 13 strata has negative residual C at every setting. At r = 0.01 and 0.1, the earlier-visit squared error exceeds the raw baseline in one stratum; all pooled ratios remain below one. Full pair, stratum, prediction and cross-term records are retained. These observations do not establish content-independent information: nonlinear content dependence, shrinkage and repeated prediction errors remain possible.
+
+An independent group-mean acquisition projection and H0 SVD reproduced all training sets, fits, pair metrics, strata and pooled curves from the retained exact FP64 endpoint means. Maximum absolute discrepancy was **4.27e-14** in fit diagnostics and **1.56e-15** in pooled quantities. This replay did not reread original scores/axes or independently repeat their reconstruction; those remain covered by the admitted loader and the earlier reconstruction checks. The [checkpoint](qualification_e4_conditional_development_checkpoint_20261228.json) binds exact sources, full results, review and costs. The main command took **1.79 s**, peaked at **149 MB RSS**, and produced **2.62 MB**; independent replay took **0.85 s**, peaking at **64 MB RSS**. Metered main, wrapper and replay inputs total **255.36 MB**, excluding additional small text inspections. Gate waiting/settling and prior generated qualification are separate.
+
+**Primary E4 remains unrun.** This is the same selected Apple CAR, recent-construction development cohort with unharmonized headings, imbalanced acquisition and unverified campaign independence. The 122 comparisons and 53 predictors are not independent samples. No national claim, content-independence proof, confidence interval, significance test or five-family result follows.
+
 ## 2026-12-28 — Candidate views and native encoder identities measured
 
 All **6,633 candidate captures** from the shared-support edge bank have retained

@@ -1,0 +1,418 @@
+{
+  "schema": "e4_conditional_development_checkpoint/1",
+  "date": "2026-12-28",
+  "status": "measured_development_only_independently_replayed",
+  "source_commit": "bc6abb69e2ff25bdb1ab4e87da1ea530acf3ff68",
+  "protocol": "v2/e4_conditional_development_20261228.md",
+  "protocol_sha256": "e19e7495dd1750614e1e59849115b20707058b1c0fce577f399312c8beda557a",
+  "scope": {
+    "places": 54,
+    "endpoints": 108,
+    "views": 432,
+    "strata": 13,
+    "pairs_per_r": 122,
+    "training_sets": 53,
+    "fits": 265,
+    "r_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "pair_weight_sum": 1.0,
+    "unsupported_pairs": []
+  },
+  "actual_operation": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e4_conditional_development_20261228/actual_v1_operation",
+  "root_admission_sha256": "0e01756906dd888f9a6c5cf20cb32a5da1dee360ad992924593a471022823769",
+  "worker_admission_sha256": "bc89e50e1723f06386f7d955464c5b18022c8ff297ef650fd7c1fb6a3d6e99e5",
+  "output_sha256": {
+    "completion.json": "7a826bc12ece5e496623ffbd48312962d432236c6030e2159d0d4cf46ea03b5c",
+    "result.json": "b59839064096478d62aa449a9b5940fd98ff632aeac44138e5ec7e19d1070b10",
+    "selected_endpoint_means_fp64.npz": "2b9937ad0b9ce78f9f961e2a5fe1618d776e1a31c6e7eff8309b2e910232ba2b"
+  },
+  "prior_raw_q": {
+    "result_sha256": "eadd1896e8094ade67532ace42bd196ba548b249170edfc31d5387997913c278",
+    "gate_status": "matched",
+    "checks": 70,
+    "gate_before_fitting": true
+  },
+  "curves": [
+    {
+      "r": 0.01,
+      "pooled": {
+        "raw_C": 0.007993811154095077,
+        "raw_D": 0.019206966223503787,
+        "residual_C": 0.0028644528762280636,
+        "residual_D": 0.009901464146243806,
+        "prediction_C": 0.007395347661682171,
+        "raw_prediction_AB": 0.005919233480302037,
+        "prediction_raw_AB": 0.006605472459247137,
+        "raw_sq_before": 0.02004454550537493,
+        "raw_sq_after": 0.018369386941632652,
+        "residual_sq_before": 0.010867044482693966,
+        "residual_sq_after": 0.008935883809793625,
+        "prediction_sq_before": 0.01469811150285815,
+        "prediction_sq_after": 0.012943293559898537,
+        "raw_prediction_sq_before": 0.011937806262769555,
+        "raw_prediction_sq_after": 0.011188398345868785,
+        "weight_mass": 1.0000000000000002,
+        "pairs": 122,
+        "raw_C_over_D": 0.4161933259565458,
+        "residual_C_over_D": 0.28929588936750483,
+        "residual_C_over_raw_D": 0.14913614377698023,
+        "before_residual_over_raw_squared": 0.5421447186108548,
+        "after_residual_over_raw_squared": 0.48645520061103426
+      },
+      "negative_residual_strata": 1,
+      "strata_with_before_error_ratio_above_one": 1,
+      "strata_with_after_error_ratio_above_one": 0
+    },
+    {
+      "r": 0.1,
+      "pooled": {
+        "raw_C": 0.007993811154095077,
+        "raw_D": 0.019206966223503787,
+        "residual_C": 0.002508062145719811,
+        "residual_D": 0.009164605830958841,
+        "prediction_C": 0.006452928297366377,
+        "raw_prediction_AB": 0.0056042582923395215,
+        "prediction_raw_AB": 0.006334419013402119,
+        "raw_sq_before": 0.02004454550537493,
+        "raw_sq_after": 0.018369386941632652,
+        "residual_sq_before": 0.01002353474380117,
+        "residual_sq_after": 0.00830567691811651,
+        "prediction_sq_before": 0.012286397843205354,
+        "prediction_sq_after": 0.010858044776962861,
+        "raw_prediction_sq_before": 0.011153704302389563,
+        "raw_prediction_sq_after": 0.0104608774002395,
+        "weight_mass": 1.0000000000000002,
+        "pairs": 122,
+        "raw_C_over_D": 0.4161933259565458,
+        "residual_C_over_D": 0.27366830521475977,
+        "residual_C_over_raw_D": 0.13058085886831342,
+        "before_residual_over_raw_squared": 0.5000629593279312,
+        "after_residual_over_raw_squared": 0.4521477469284726
+      },
+      "negative_residual_strata": 1,
+      "strata_with_before_error_ratio_above_one": 1,
+      "strata_with_after_error_ratio_above_one": 0
+    },
+    {
+      "r": 1.0,
+      "pooled": {
+        "raw_C": 0.007993811154095077,
+        "raw_D": 0.019206966223503787,
+        "residual_C": 0.002586785311221816,
+        "residual_D": 0.009621760207436547,
+        "prediction_C": 0.003977143094570179,
+        "raw_prediction_AB": 0.004354689648962615,
+        "prediction_raw_AB": 0.005029479288480821,
+        "raw_sq_before": 0.02004454550537493,
+        "raw_sq_after": 0.018369386941632652,
+        "residual_sq_before": 0.01035919772594115,
+        "residual_sq_after": 0.008884322688931938,
+        "prediction_sq_before": 0.006800004255449382,
+        "prediction_sq_after": 0.005989579631886569,
+        "raw_prediction_sq_before": 0.00824267601744158,
+        "raw_prediction_sq_after": 0.007737321942293639,
+        "weight_mass": 1.0000000000000002,
+        "pairs": 122,
+        "raw_C_over_D": 0.4161933259565458,
+        "residual_C_over_D": 0.2688474099804025,
+        "residual_C_over_raw_D": 0.13467953663896887,
+        "before_residual_over_raw_squared": 0.516808810814061,
+        "after_residual_over_raw_squared": 0.4836482957847862
+      },
+      "negative_residual_strata": 1,
+      "strata_with_before_error_ratio_above_one": 0,
+      "strata_with_after_error_ratio_above_one": 0
+    },
+    {
+      "r": 10.0,
+      "pooled": {
+        "raw_C": 0.007993811154095077,
+        "raw_D": 0.019206966223503787,
+        "residual_C": 0.0046396221018829295,
+        "residual_D": 0.014067024814196343,
+        "prediction_C": 0.0009808186650078084,
+        "raw_prediction_AB": 0.001987274068992576,
+        "prediction_raw_AB": 0.002347733648227374,
+        "raw_sq_before": 0.02004454550537493,
+        "raw_sq_after": 0.018369386941632652,
+        "residual_sq_before": 0.014776662203165477,
+        "residual_sq_after": 0.013357387425227197,
+        "prediction_sq_before": 0.0013520041718000542,
+        "prediction_sq_after": 0.001241545674294068,
+        "raw_prediction_sq_before": 0.0033099437370047516,
+        "raw_prediction_sq_after": 0.003126772595349759,
+        "weight_mass": 1.0000000000000002,
+        "pairs": 122,
+        "raw_C_over_D": 0.4161933259565458,
+        "residual_C_over_D": 0.32982255758877,
+        "residual_C_over_raw_D": 0.241559340912745,
+        "before_residual_over_raw_squared": 0.7371911824692222,
+        "after_residual_over_raw_squared": 0.7271547748255994
+      },
+      "negative_residual_strata": 1,
+      "strata_with_before_error_ratio_above_one": 0,
+      "strata_with_after_error_ratio_above_one": 0
+    },
+    {
+      "r": 100.0,
+      "pooled": {
+        "raw_C": 0.007993811154095077,
+        "raw_D": 0.019206966223503787,
+        "residual_C": 0.007204429081988051,
+        "residual_D": 0.018128383017175786,
+        "prediction_C": 4.4153499739240924e-05,
+        "raw_prediction_AB": 0.00037955165625508364,
+        "prediction_raw_AB": 0.0004539839155911785,
+        "raw_sq_before": 0.02004454550537493,
+        "raw_sq_after": 0.018369386941632652,
+        "residual_sq_before": 0.01894917203526177,
+        "residual_sq_after": 0.017307593999089828,
+        "prediction_sq_before": 5.317275320336302e-05,
+        "prediction_sq_after": 5.314264400823709e-05,
+        "raw_prediction_sq_before": 0.0005742731116582598,
+        "raw_prediction_sq_after": 0.0005574677932755349,
+        "weight_mass": 1.0000000000000002,
+        "pairs": 122,
+        "raw_C_over_D": 0.4161933259565458,
+        "residual_C_over_D": 0.39741156589433235,
+        "residual_C_over_raw_D": 0.3750945879819327,
+        "before_residual_over_raw_squared": 0.945353040316158,
+        "after_residual_over_raw_squared": 0.9421976930467745
+      },
+      "negative_residual_strata": 1,
+      "strata_with_before_error_ratio_above_one": 0,
+      "strata_with_after_error_ratio_above_one": 0
+    }
+  ],
+  "fit_ranges": [
+    {
+      "r": 0.01,
+      "train_places": [
+        46,
+        52
+      ],
+      "train_endpoints": [
+        92,
+        104
+      ],
+      "z_rank": [
+        4,
+        4
+      ],
+      "h_rank": [
+        88,
+        100
+      ],
+      "edf_slope": [
+        84.36691243938544,
+        95.60947123960605
+      ],
+      "edf_total": [
+        88.36691243938544,
+        99.60947123960605
+      ],
+      "alpha": [
+        0.0004975705945276898,
+        0.0005313096289178154
+      ]
+    },
+    {
+      "r": 0.1,
+      "train_places": [
+        46,
+        52
+      ],
+      "train_endpoints": [
+        92,
+        104
+      ],
+      "z_rank": [
+        4,
+        4
+      ],
+      "h_rank": [
+        88,
+        100
+      ],
+      "edf_slope": [
+        65.04565155395285,
+        72.87069239252372
+      ],
+      "edf_total": [
+        69.04565155395285,
+        76.87069239252372
+      ],
+      "alpha": [
+        0.004975705945276899,
+        0.0053130962891781534
+      ]
+    },
+    {
+      "r": 1.0,
+      "train_places": [
+        46,
+        52
+      ],
+      "train_endpoints": [
+        92,
+        104
+      ],
+      "z_rank": [
+        4,
+        4
+      ],
+      "h_rank": [
+        88,
+        100
+      ],
+      "edf_slope": [
+        27.890590932774288,
+        30.905936562826735
+      ],
+      "edf_total": [
+        31.890590932774288,
+        34.90593656282674
+      ],
+      "alpha": [
+        0.04975705945276898,
+        0.053130962891781534
+      ]
+    },
+    {
+      "r": 10.0,
+      "train_places": [
+        46,
+        52
+      ],
+      "train_endpoints": [
+        92,
+        104
+      ],
+      "z_rank": [
+        4,
+        4
+      ],
+      "h_rank": [
+        88,
+        100
+      ],
+      "edf_slope": [
+        6.320837478866342,
+        7.073812216271093
+      ],
+      "edf_total": [
+        10.320837478866341,
+        11.073812216271094
+      ],
+      "alpha": [
+        0.4975705945276898,
+        0.5313096289178153
+      ]
+    },
+    {
+      "r": 100.0,
+      "train_places": [
+        46,
+        52
+      ],
+      "train_endpoints": [
+        92,
+        104
+      ],
+      "z_rank": [
+        4,
+        4
+      ],
+      "h_rank": [
+        88,
+        100
+      ],
+      "edf_slope": [
+        0.863589912960938,
+        0.9751169723610118
+      ],
+      "edf_total": [
+        4.863589912960938,
+        4.975116972361012
+      ],
+      "alpha": [
+        4.975705945276898,
+        5.313096289178153
+      ]
+    }
+  ],
+  "cost": {
+    "main_complete_command_wall_seconds": 1.7902614020276815,
+    "main_complete_command_cpu_seconds": 1.78,
+    "main_peak_rss_bytes": 149086208,
+    "main_scoped_logical_input_bytes": 251599489,
+    "wrapper_binding_logical_input_bytes": 810400,
+    "independent_replay": {
+      "cpu_limit_seconds": 10,
+      "input_limit_bytes": 16777216,
+      "metered_input_bytes": 2953728,
+      "output_limit_bytes": 1048576,
+      "rss_limit_bytes": 2147483648,
+      "wall_limit_seconds": 20,
+      "whole_cpu_seconds": 0.85,
+      "whole_peak_rss_kib": 62736,
+      "whole_wall_seconds": 0.85
+    },
+    "aggregate_metered_logical_input_bytes": 255363617,
+    "main_output_bytes": 2622980,
+    "review_output_bytes_reported": 20499,
+    "physical_main_input_bytes_reported": 0,
+    "qualifications": [
+      "Warm-cache whole-command resource measurements; not a national forecast.",
+      "Shared resource-gate waiting and settling are separate.",
+      "Aggregate metered bytes cover admitted main operation, wrapper binding and independent replay; additional small coordinator/worker text inspections are not exhaustively metered.",
+      "Implementation/generated qualification costs are separate in their retained receipts."
+    ]
+  },
+  "independent_review": {
+    "method": "Training acquisition group means plus H0 SVD, compared with production Z-SVD and Gram eigensolve",
+    "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e4_conditional_development_20261228/actual_review/receipt.json",
+    "receipt_sha256": "9cd7257d18cc565a74d03d5ff6182871b64404277bbbda5ddc3ea666b9d4b844",
+    "max_absolute_errors": {
+      "fit": 4.263256414560601e-14,
+      "pair": 3.365363543395006e-16,
+      "pooled": 1.5543122344752192e-15,
+      "raw_gate": 0.0,
+      "roster": 0.0,
+      "stratum": 8.992806499463768e-15,
+      "summary": 0.0
+    },
+    "scope_limitations": [
+      "Retained selected FP64 means only; no original score/axes/image/feature reread",
+      "Prior raw-Q gate recorded by producer; prior numerical result file not independently opened",
+      "Exploratory development cohort only; primary E4 remains unrun"
+    ]
+  },
+  "generated_qualification": {
+    "delta_receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e4_conditional_development_20261228/independent_review/delta_receipt.json",
+    "delta_sha256": "3560882b6fef56c21d8a5afd7ea2d39e6245d5a68bae004643ceefb58d7b32c9",
+    "repairs": [
+      "Prior raw-Q comparison required before fits",
+      "Numerical-zero partialled H rejected",
+      "Exact FP64 means retained for independent replay"
+    ],
+    "final_freeze_addendum": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e4_conditional_development_20261228/implementation/repair_final_freeze_addendum.json"
+  },
+  "limits": [
+    "Already inspected Apple CAR/construction-selected54-place2021/2026 development cohort; primary E4 unrun.",
+    "No independent-campaign, national, heading, hardware, season or unexposed-model inference.",
+    "53 pair-specific block-excluded predictors, no spatial buffer; comparisons are not independent sample sizes.",
+    "Positive residual C may reflect shrinkage, repeatable prediction error or nonlinear H dependence.",
+    "No regularization selection, significance test, confidence interval or useful-effect claim."
+  ],
+  "gate_wrapper": {
+    "exec_session_id": 64135,
+    "state": "exited_zero",
+    "returncode": 0
+  }
+}
