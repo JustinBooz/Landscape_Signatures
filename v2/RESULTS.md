@@ -1,3 +1,57 @@
+## 2026-12-28 — Type directions retain an advantage over fixed geographic controls
+
+The [registered geographic supplement](type_direction_geographic_control_20261228.md)
+completed both fixed partitions, with **39 and 64 geographic groups**, on the
+same released 1 km, 256-direction target used by the earlier transfer calculation.
+Centers and PCA bases use only buffered training cells. Within each comparison,
+official-type, geographic-group and pooled directions are evaluated on identical
+held-out cells using the same official-type training mean. The table reports
+projection energy relative to that origin, not freshly centered test variance.
+Both constructions, all four ranks and all support failures are retained.
+
+| Groups | Rank | Cells / types | Type % | Geographic % | Pooled % | Type − geographic pp | Equal-type pp |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 39 | 1 | 22,323 / 34 | 33.0924 | 27.6907 | 15.1298 | 5.4016 | 8.2388 |
+| 39 | 4 | 22,323 / 34 | 77.3289 | 72.6552 | 66.9484 | 4.6737 | 5.5673 |
+| 39 | 16 | 22,323 / 34 | 97.1196 | 96.2825 | 96.5176 | 0.8371 | 0.9565 |
+| 39 | 64 | 21,881 / 32 | 99.7916 | 99.7380 | 99.7928 | 0.0536 | 0.0350 |
+| 64 | 1 | 20,589 / 34 | 32.8676 | 28.6244 | 14.9800 | 4.2432 | 6.9916 |
+| 64 | 4 | 20,589 / 34 | 77.2780 | 73.0012 | 66.8873 | 4.2768 | 5.3814 |
+| 64 | 16 | 20,521 / 34 | 97.1357 | 96.0871 | 96.5117 | 1.0486 | 1.3083 |
+| 64 | 64 | 19,560 / 32 | 99.7994 | 99.6834 | 99.7968 | 0.1159 | 0.1455 |
+
+The primary fractions pool energies before division. The last column first pools
+each supported type's folds and then weights supported types equally. The
+geographic comparator is substantially stronger than the pooled baseline at low
+rank, while official-type directions retain a positive excess at every registered
+setting. Higher-rank excess is much smaller. Support differs between the two
+constructions at **every rank**, and some ranks also differ within a construction;
+differences between their aggregates cannot be attributed to capacity alone.
+Do not compare these fractions directly with the earlier transfer aggregates on
+different support. The 39-group construction matches only the nominal type count:
+neither partition matches type sizes, spatial spans or acquisition composition.
+
+The independent covariance/eigen replay reproduced **936 records**, including
+757 supported and 179 unsupported cases, all **4,930 block-energy records**, and
+every retained cell index. Maximum absolute numerical difference was
+**8.88e−15** across 24,999 numerical fields; 374,126 exact fields also agreed.
+The main complete child took **5.78 s / 316 MB RSS** and the independent child
+**4.98 s / 280 MB RSS**, each on one CPU with a hard 2 GiB address-space limit.
+Both reported zero filesystem input blocks on warm cache. The conservative
+eight-source-traversal bound is **1.830 GB**, with a separate small-read reserve
+inside the 2 GiB package ceiling; this is not measured logical throughput.
+Shared-gate waiting and settling are separate from those child timings.
+The [checkpoint](qualification_type_direction_geographic_control_checkpoint_20261228.json)
+binds all source, output, admission, support and complete-command records.
+
+**This is a descriptive E1 extension.** The globally fitted explanatory target,
+one representation/scale, missing acquisition balance and absence of a fully
+matched arbitrary-partition null prevent official-type specificity or a
+confirmatory landscape-signature claim. No confidence interval, p-value or best
+setting is selected. Native geometry, encoder/five-family replication and
+independent observations remain separate requirements. This finite supplement
+is closed; no further control grid is implied by its result.
+
 ## 2026-12-28 — Official types and buffer sensitivity measured for repeat candidates
 
 The exact official-map join assigns an unambiguous type to all **6,633** retained candidate captures. It accounts for all 456 polygon features, including one original self-intersection. The first attempt refused that polygon; the single targeted correction preserves it and marks any point in its bounding box unresolved. **No candidate falls in that box.** No source geometry was repaired, no candidate was silently dropped, and exact int64 identities and FP64 coordinates were retained.

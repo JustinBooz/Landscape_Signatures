@@ -1,0 +1,79 @@
+{
+  "schema": "true_layer_pooling_checkpoint_v1",
+  "at": "2026-12-28T20:20:01.997641+00:00",
+  "status": "pure_adapter_generated_qualified_producer_integration_unrun",
+  "scope": "Already computed normalized blocks6/12/18/24 on their own native33x33 eight-part labels; FP64accumulation toFP32means and explicit support/empty statuses",
+  "generated_review": {
+    "status": "pure_adapter_generated_qualified_current_scene_graph_call_incompatible",
+    "final_source_sha256": "f78ec54525e0ee5cfb9b52ff5d7c76a3d7e471ed848147dfecb935168e8711fb",
+    "final_test_sha256": "100f760317b89827834f0fdbd6e20063bd2031b1270a519ac57704cc5bac76b5",
+    "author_repair_receipt_sha256": "a9dd726dfbef84dbdc8285d75f26bbce56bd07847b6b08d2562aa1df1d6d289f",
+    "independent_oracle_sha256": "e1106ce3592629fe5fd67ac5278826acb833ee3a1fd6005bd7896b6c5271a5b6",
+    "reference_sha256": {
+      "layer_features.py": "f28cfe78417be9b625c0670a0305b460a6ab08301910efdb6a79808f5a4704ce",
+      "scene_graph_pass.py": "c360613025482ba9903fd4b5440fe37884035b829b85fed8826cc8fb36c5726c",
+      "corpus_pass.py": "7f143482fb7c050143cb23ced19a2d6a485d76f40ec9e0cf7afda5bb66c2ba57"
+    },
+    "independent_generated_oracle": {
+      "checked_fp32_values": 24576,
+      "max_absolute_difference": 0,
+      "measured_parts": 24,
+      "early_stopped_empty_parts": 4,
+      "unknown_empty_parts": 4,
+      "excluded_patches_per_layer": 966,
+      "lossless_npz_bytes": 139666,
+      "lossless_npz_sha256": "7e817a3e662cb69b91b8ec69c5add4e3e7509358219b6b43ea52fa10999a8cc9",
+      "independent_refusals": 6,
+      "post_repair_wall_seconds": 0.14,
+      "post_repair_cpu_seconds": 0.13,
+      "post_repair_peak_rss_kib": 79624
+    },
+    "final_author_suite": "4/4 passed independently, whole command wall 6.09 s, CPU 6.09 s, peak RSS 85428 KiB",
+    "defect_history": "Old d1a5004 accepted signed -1 as a supported patch while part counts summed to seven for eight supported patches. Repaired f78ec545 rejects negative or >=8 labels and requires count-sum closure. The independent six-refusal oracle now passes.",
+    "current_producer_blocker": "scene_graph_pass.py:152 calls Tower.forward(check=False); corpus_pass.py:1296-1300 populates hook_rel_err only under check=True; pure adapter requires finite hook_rel_err. Existing scene-graph forward output therefore cannot be passed directly. Producer integration must use check=True on the same forward or obtain a separately justified hook check; no integration or second forward was performed.",
+    "read_and_output_scope": {
+      "named_source_bytes_once_including_reference_corpus_pass": 336302,
+      "actual_image_weight_feature_reads_bytes": 0,
+      "actual_model_forwards": 0,
+      "persisted_independent_oracle_array_bytes": 0,
+      "review_cpu_seconds_approx_including_old_and_new_suites_and_oracles": 12.5,
+      "source_reads_not_byte_instrumented": true,
+      "within_4MiB_named_source_and_8MiB_output_caps": true
+    },
+    "limitation": "Adapter arithmetic and validation only. No producer integration, image/resource purpose admission, true model call, or whole-pipeline throughput verified."
+  },
+  "root_disposition": "Accept pure arithmetic/validation after signed-label repair. Existing scene_graph_pass forward(check=False) output is incompatible; future same-forward check=True integration and its hook-check work must be explicitly included in complete measurement. No model calls, real rows, full-pipeline timing or national feasibility qualified.",
+  "metadata_only_resource_fixture": "v2/qualification_development_resource_fixture_checkpoint_20261228.json",
+  "bindings": {
+    "scripts/landscape_qualification/national/true_layer_pooling.py": {
+      "sha256": "f78ec54525e0ee5cfb9b52ff5d7c76a3d7e471ed848147dfecb935168e8711fb",
+      "bytes": 4274
+    },
+    "scripts/landscape_qualification/national/test_true_layer_pooling.py": {
+      "sha256": "100f760317b89827834f0fdbd6e20063bd2031b1270a519ac57704cc5bac76b5",
+      "bytes": 5329
+    },
+    "scripts/landscape_qualification/national/verify_true_layer_pooling.py": {
+      "sha256": "e1106ce3592629fe5fd67ac5278826acb833ee3a1fd6005bd7896b6c5271a5b6",
+      "bytes": 4114
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/true_layer_pooling_20261228/README.md": {
+      "sha256": "7a9339a09f587b9001ab9f3cd04618b2e3a9a28bcded97f67a0410e34301faed",
+      "bytes": 2158
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/true_layer_pooling_20261228/receipt.json": {
+      "sha256": "a9dd726dfbef84dbdc8285d75f26bbce56bd07847b6b08d2562aa1df1d6d289f",
+      "bytes": 2234
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/true_layer_pooling_20261228/independent_review/review.md": {
+      "sha256": "22dad5b405d34fc5f873bebe51db45c76a985a16104430b1546c15c706db841c",
+      "bytes": 3865
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/true_layer_pooling_20261228/independent_review/generated_review.json": {
+      "sha256": "50b07abb8f8e215026db6f92473870fcc2a2d5f4f9a6a2d4302913f538f6069c",
+      "bytes": 2700
+    }
+  },
+  "actual_model_calls": 0,
+  "actual_data_payload_bytes": 0
+}
