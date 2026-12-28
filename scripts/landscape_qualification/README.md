@@ -25,6 +25,13 @@ remain unchanged. Machine-local state and full evidence live at
 | `context_sources.py` | Metadata and schema audit for the two pre-nominated context fields. | Population support, observation vintage, radius-aware folds, payload/helper-chain qualification and empirical precision. Matching file stats are not a fresh payload hash. |
 | `resources.py` | Passive bounded RAM, CPU, device, disk and service-reachability observations; source/mount guards. | Complete-operation workload pilots. Five-minute samples can miss transient peaks; HTTP reachability is not functional validation. The observer never launches or admits a job. |
 
+The finite development benchmark in `national/e3_feasibility_benchmark.py` has
+also run on the exact released 1-km inputs, with an independent numerical check.
+It defaults to a plan; an actual run requires the explicit development-only
+admission and a fresh output directory. [The checkpoint](../../v2/qualification_finite_benchmark_checkpoint_20261228.json)
+binds source hashes, the 105-fit operation, complete child timing and limits.
+Its globally exposed explanatory targets do not qualify a primary E3 comparison.
+
 Run the bounded synthetic battery from the repository root with the project conda
 environment:
 

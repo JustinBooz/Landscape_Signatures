@@ -1,0 +1,301 @@
+{
+  "schema": "repeat_metadata_checkpoint_20261228_v1",
+  "status": "accepted_metadata_feasibility_only",
+  "reviewed_at": "2026-12-28T14:48:20.796777+00:00",
+  "national_temporal_panel": {
+    "pairs": 311,
+    "before_locations": 84,
+    "after_endpoints": 308,
+    "unique_endpoints": 392,
+    "provider_counts_selected_endpoints": {
+      "apple": 392
+    },
+    "before_years": {
+      "2021": 311
+    },
+    "after_years": {
+      "2026": 311
+    },
+    "camera_type_pair_counts": {
+      "('CAR', 'CAR')": 311
+    },
+    "same_month_rows": 7,
+    "places_with_same_month_option": 1,
+    "month_offset_counts": {
+      "0": 7,
+      "1": 116,
+      "2": 159,
+      "3": 29
+    },
+    "separation_max_m": 9.984638551402771,
+    "panorama_receipts_checked": 392,
+    "panorama_images_missing_by_stat": 0,
+    "panorama_image_total_bytes_by_stat": 547171211,
+    "spatial_10km_blocks_at_earlier_cameras": 48
+  },
+  "mapped_type_support": {
+    "CRS": {
+      "source": "EPSG:21781",
+      "target": "EPSG:2056"
+    },
+    "map_polygons": 456,
+    "invalid_source_polygons": 1,
+    "invalid_geometry_policy": "in-memory make_valid with independent buffer(0) sensitivity; require identical type memberships for every queried point; original shapefile unchanged",
+    "endpoint_membership_count_distribution": {
+      "1": 392
+    },
+    "pair_type_relation": {
+      "same_mapped_type_rows": 311
+    },
+    "earlier_anchor_counts_by_STL_type": {
+      "1": 7,
+      "8": 1,
+      "9": 10,
+      "10": 2,
+      "12": 6,
+      "13": 16,
+      "14": 2,
+      "15": 1,
+      "16": 9,
+      "17": 3,
+      "20": 3,
+      "22": 3,
+      "23": 5,
+      "34": 16
+    },
+    "month_pair_counts": {
+      "(7, 7)": 7,
+      "(8, 6)": 87,
+      "(8, 7)": 116,
+      "(9, 6)": 29,
+      "(9, 7)": 72
+    },
+    "recorded_calendar_days_distinct": {
+      "before": 31,
+      "after": 21
+    },
+    "strata_with_at_least_two_anchors_and_two_10km_blocks": 14,
+    "union_earlier_anchors_in_those_strata": 59,
+    "union_earlier_blocks_in_those_strata": 37
+  },
+  "independent_verification": {
+    "source": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_temporal_metadata_20261228/independent/verify.py",
+    "source_sha256": "d7ae2566c506b753096f3290d893cb62531d88102bfbdf93b0f846736f6169ab",
+    "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_temporal_metadata_20261228/independent/verification.json",
+    "receipt_sha256": "fbbefedd9d1f00108dc10e88bacfc4799f42106c33c51a282e851afa3ffb23c4",
+    "matched_pairs_and_endpoints": true,
+    "matched_STL_type_and_month_support": true,
+    "types_over_all_endpoints": 14,
+    "types_in_supported_strata": 9,
+    "all_392_receipts_exact_hash_match": true,
+    "image_pixels_checked": false,
+    "source_unchanged": true,
+    "projection_warning": "GDAL emitted PROJ database warning; pyproj EPSG control point independently passed, make_valid and buffer(0) memberships identical at all queried points."
+  },
+  "costs": {
+    "metadata_complete_external_seconds": 0.55,
+    "metadata_peak_rss_bytes": 212623360,
+    "metadata_corrected_logical_reads_bytes": 28899263,
+    "type_support_complete_external_seconds": 5.48,
+    "type_support_complete_peak_rss_bytes": 179523584,
+    "type_support_logical_read_upper_bytes": 8416134,
+    "independent_complete_external_seconds": 5.52,
+    "independent_complete_peak_rss_bytes": 269225984,
+    "independent_logical_read_upper_bytes": 41475426,
+    "read_scope": "logical source accounting/forecasts, not physical disk-byte throughput; imports/final output are included only by external timers; failed first type-membership validation retained separately, not included in successful-run timing"
+  },
+  "retained_repeat_funnel": {
+    "edges_scanned": 782286,
+    "captures": 99092,
+    "views": 224870,
+    "recorded_geometry_plus_exact_view_identity_pairs": 13,
+    "unique_capture_endpoints": 24,
+    "distinct_settings": 12,
+    "qualification_counts_in_source": {
+      "established": 11,
+      "geometric_only": 2
+    },
+    "inherited_quarantine_pairs": {
+      "False|False": 10,
+      "True|True": 3
+    },
+    "split_pairs": {
+      "train|train": 11,
+      "val|val": 2
+    },
+    "self_pair_rows": 0,
+    "a38_rows": 320,
+    "a38_exact_ordered_links": 117,
+    "a38_unmatched": 203,
+    "a38_established_exact_ordered": 4,
+    "followup_complete_external_seconds": 2.59,
+    "followup_complete_peak_rss_bytes": 293396480,
+    "cumulative_original_failed_preflight_followup_logical_upper_bytes": 936042857,
+    "status": "recorded flags and exact identity linkage only; not fresh geometric verification or visit independence"
+  },
+  "limits": [
+    "National temporal imagery was selected near 2022\u20132025 construction using geography and model profiles; it is not an unbiased national validation population.",
+    "All 311 pairs are Apple CAR 2021 versus 2026; only one anchor has any same-month pair. Season and acquisition phase are largely confounded.",
+    "Fourteen type/month-pair strata satisfy a descriptive two-anchor/two-block minimum; the 59 anchors and 37 blocks are not established independent units or a power-qualified sample.",
+    "Current image bytes were stat-checked only. Pose, coverage and stitching claims are recorded metadata, not a fresh pixel verification.",
+    "Mapped camera position does not prove the labelled landscape type is visible.",
+    "A38 and retained geometry matches can be linked without proving distinct campaigns; unequal date strings do not establish temporally independent observations.",
+    "Current protection/exposure eligibility and numerical temporal effects remain unresolved; no new image/feature/prediction/participant outcomes were opened.",
+    "Geographic predicted_place_scores are not observed temporal image features.",
+    "The 29-location review_photo_scope.json is an earlier scope; the verified 84-location panel is bound to the current 311-pair table and 392 receipts."
+  ],
+  "local_evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_temporal_metadata_20261228",
+  "local_funnel_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/repeat_candidate_funnel_20261228",
+  "source_bindings": {
+    "/media/jubooz/EXTERNAL_3/human_study_options_20261009/temporal_places/review_pairs.parquet": {
+      "stat_before": [
+        2128,
+        52700077,
+        117725,
+        1791538195940000000
+      ],
+      "sha256_before": "fbdcb7ed643e966e11a506a0e161b9c6e038b3b93283be0803ee1843998f27f7",
+      "sha256_after": "fbdcb7ed643e966e11a506a0e161b9c6e038b3b93283be0803ee1843998f27f7",
+      "stat_after": [
+        2128,
+        52700077,
+        117725,
+        1791538195940000000
+      ]
+    },
+    "/media/jubooz/EXTERNAL_3/human_study_options_20261009/temporal/endpoints.parquet": {
+      "stat_before": [
+        2128,
+        52695670,
+        8818636,
+        1791533747690000000
+      ],
+      "sha256_before": "ec5e2f357213a92bcc49be66a2dd522b9037b856e894770469842ceba1f5da4e",
+      "sha256_after": "ec5e2f357213a92bcc49be66a2dd522b9037b856e894770469842ceba1f5da4e",
+      "stat_after": [
+        2128,
+        52695670,
+        8818636,
+        1791533747690000000
+      ]
+    },
+    "/media/jubooz/EXTERNAL_3/human_study_options_20261009/temporal/PANORAMA_LOCATION.json": {
+      "stat_before": [
+        2128,
+        52695666,
+        175,
+        1791538195760000000
+      ],
+      "sha256_before": "05d293dc9e95fb4a5e1411f83df021b9e170960b693040030428c1300074e0f2",
+      "sha256_after": "05d293dc9e95fb4a5e1411f83df021b9e170960b693040030428c1300074e0f2",
+      "stat_after": [
+        2128,
+        52695666,
+        175,
+        1791538195760000000
+      ]
+    },
+    "/media/jubooz/EXTERNAL_3/human_study_options_20261009/temporal_places/MENU_EXPANDED.json": {
+      "stat_before": [
+        2128,
+        52700066,
+        350,
+        1791537283090000000
+      ],
+      "sha256_before": "39519c35dc065557ab3d06ad54527aab0e8b3f76ca8046b4372a316f862a2738",
+      "sha256_after": "39519c35dc065557ab3d06ad54527aab0e8b3f76ca8046b4372a316f862a2738",
+      "stat_after": [
+        2128,
+        52700066,
+        350,
+        1791537283090000000
+      ]
+    },
+    "/media/jubooz/EXTERNAL_3/human_study_options_20261009/temporal_places/PANORAMAS_COMPLETE.json": {
+      "stat_before": [
+        2128,
+        52700067,
+        355,
+        1791538537470000000
+      ],
+      "sha256_before": "3a70e2df45c92a1ec486fcfcf7499b65d4f57c2c6b1a6c1dea802bd6c4c505e6",
+      "sha256_after": "3a70e2df45c92a1ec486fcfcf7499b65d4f57c2c6b1a6c1dea802bd6c4c505e6",
+      "stat_after": [
+        2128,
+        52700067,
+        355,
+        1791538537470000000
+      ]
+    },
+    "/media/jubooz/EXTERNAL_3/human_study_options_20261009/temporal_places/INDEPENDENT_REVIEW_VERIFICATION.json": {
+      "stat_before": [
+        2128,
+        52700064,
+        693,
+        1791538870970000000
+      ],
+      "sha256_before": "926c306c157e23b480eb79b6180c82c9d69035a88b00abcab8ac74748dce20e1",
+      "sha256_after": "926c306c157e23b480eb79b6180c82c9d69035a88b00abcab8ac74748dce20e1",
+      "stat_after": [
+        2128,
+        52700064,
+        693,
+        1791538870970000000
+      ]
+    },
+    "/media/jubooz/EXTERNAL_3/human_study_options_20261009/temporal_places/review_photo_scope.json": {
+      "stat_before": [
+        2128,
+        52700078,
+        305,
+        1791534549450000000
+      ],
+      "sha256_before": "db55ab920bb5f5627b5190318c28747cd8d0c16236fe54ed420f0ed179496acc",
+      "sha256_after": "db55ab920bb5f5627b5190318c28747cd8d0c16236fe54ed420f0ed179496acc",
+      "stat_after": [
+        2128,
+        52700078,
+        305,
+        1791534549450000000
+      ]
+    }
+  },
+  "implementation_bindings": {
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_temporal_metadata_20261228/audit.py": "668055ffd548d18986e658f16072427355b1a8af1f94d5d8e15793a1174fabae",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_temporal_metadata_20261228/type_support.py": "dd373a3023f96fc4bac48163d1d00bd075348cf6dfe0fc747ea64392e84d59d2"
+  },
+  "cached_observed_feature_inventory": {
+    "endpoint_score_manifest_path": "/media/jubooz/EXTERNAL_3/human_study_options_20261009/temporal/scores/INPUTS.json",
+    "endpoint_score_manifest_sha256": "bcf80aa6833c0f9e039ea0f1c428a20cbb7cb1efb84a6bad06fa025ebbbbd954",
+    "endpoint_score_model": "9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475",
+    "axes_sha256": "48af656b81e4d8787be900145a847f69847b7abd48b9c8f0944783d48d2d8528",
+    "visual_state_sha256": "d7b004ccc1af18b562300d971c56323b68416317c051e8afbf9223a072245bce",
+    "sae_sha256": "cbefebb697eb2a4f00faeda2333825db54773cccf4aba0a18afcca2aac1ebcca",
+    "tower": {
+      "head": "dinov3_vitl16_dinotxt_vision_head_and_text_encoder-a442d8f5.pth",
+      "backbone": "dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth",
+      "module_sha1": "5d6f068d0be54643b0dd9368d91a5a024387b215"
+    },
+    "precision": "tf32 image tower; int8 token roundtrip; float32 SAE with TF32 disabled; fp16 code roundtrip; native visual score",
+    "coordinates_used": false,
+    "writer_code_path": "/home/jubooz/landscape_signatures/scripts/one_off/score_study_temporal_images_20261009.py",
+    "writer_code_sha256": "437a926ef50859616416e8042f6876a250b62c0c6114b1a4c3da22d36716b3b7",
+    "artifact_pattern": "/media/jubooz/EXTERNAL_3/human_study_options_20261009/temporal/scores/<asset_key>.npz",
+    "artifact_kind": "observed-image visual axis scores; source code applies the frozen image tower and SAE then projects concatenated a/q coefficients into the 2112-axis basis; code declares a 4-row view score array, values not inspected; one receipt reports zero supported views so that endpoint has no usable measured view score",
+    "supported_view_distribution": {
+      "0": 1,
+      "4": 391
+    },
+    "candidate_score_files_present": 392,
+    "candidate_receipt_binding_matches": 392,
+    "endpoints_with_any_supported_image_score": 391,
+    "endpoints_with_no_supported_views": 1,
+    "candidate_npz_total_bytes_by_stat": 13068230,
+    "feature_content_sha256_not_recomputed": true,
+    "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_temporal_metadata_20261228/feature_eligibility_inventory/inventory.json",
+    "receipt_sha256": "74aefc3ff86adeba687e6e933a3de6b6b28368f861b01485030b57608d50161a",
+    "complete_external_seconds": 0.28,
+    "complete_peak_rss_bytes": 161202176,
+    "status": "receipt_and_stat_only; feature payloads unopened; national/city protection and exposure query pending"
+  }
+}

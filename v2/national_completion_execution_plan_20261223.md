@@ -128,6 +128,18 @@ The census found approximately 1.949 TB available across nine data disks. Keep a
 
 The reconciliation is approximately 1.949 TB current free − 0.031 TB on excluded DISK_2 − eight × 40 GiB = **1.574 TB** before changes. Add approximately 0.795 TB verified duplicate retirement = **2.369 TB**, then approximately 0.240 TB conditional reserve release = **2.609 TB**. After the reservation scenario and verified sparse/teacher duplicate retirement, approximately **2.609 TB is usable across eight volumes**, before workspace and analysis outputs. Without the reservation change it is approximately **2.369 TB**. The 137.399 GB cold-graph structural redesign and up to 58.184 GB immutable-file packing offer further candidates, taking the conditional ceiling to about **2.805 TB**; they are not already recovered space. Graph/packing overhead and actual allocated-byte gains must be measured. Compression of the same payload cannot be counted again as a separate whole-payload saving.
 
+**Measured refresh, 28 December 14:33 UTC:** writable mounted data volumes have
+2,741,325,156,352 available bytes; excluding DISK_2's below-floor capacity and
+retaining 40 GiB on each eligible destination leaves **2,366,770,081,792 bytes**.
+The recovered DISK_3 is mounted read-only and is not a new-output destination.
+No reservation change is credited. Core plus one raw layer bank (2.290–2.341 TB)
+plus the 224 GiB work/results reserve therefore exceeds current headroom by about
+164–215 GB. The raw production scenario is not admitted by this snapshot;
+verified additional consolidation, measured lossless framing or a qualified
+different phase order is still needed. This does not constrain the small
+existing-data analyses. Exact mount/capacity/load evidence is retained in
+`/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/gate_b_resource_state_20261228/snapshot.json`.
+
 Keeping every new FP32 layer bank permanently is not the proposed route:
 
 | Additional product scenario | Payload including scene CSR and 1–4 KiB/image metadata | Status |

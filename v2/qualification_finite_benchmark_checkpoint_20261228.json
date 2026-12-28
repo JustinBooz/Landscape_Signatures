@@ -1,0 +1,762 @@
+{
+  "schema": "e3_finite_runtime_checkpoint_20261228_v1",
+  "status": "independently_checked_development_runtime_only",
+  "reviewed_at": "2026-12-28T14:55:08.620881+00:00",
+  "source_path": "scripts/landscape_qualification/national/e3_feasibility_benchmark.py",
+  "implementation_sha256": "8324ce099d7025f53cbab12296585ee4f0410f052aa8a0e09b0f6bf9842c4920",
+  "tests_path": "scripts/landscape_qualification/national/test_e3_feasibility_benchmark.py",
+  "test_count": 13,
+  "population": {
+    "total_cells": 80028,
+    "included_cells": 23991,
+    "excluded_cells": 56037,
+    "directions": 256,
+    "categories": 39,
+    "source_feature": "released unsmoothed 1-km cell means multiplied by sqrt(max(eigenvalue,0)) across256 directions",
+    "metric": "mean squared error in the eigenvalue-weighted explanatory subspace, equal cell weights; not native feature error",
+    "fit_exposure": "global prior exposure; development/runtime only"
+  },
+  "fold_geometry": {
+    "outer_folds": 3,
+    "inner_folds": 2,
+    "block_size_km": 20,
+    "excluded_coordinate_distance_lt_km": 2,
+    "minimum_observed_train_evaluation_km": 2,
+    "no_dense_all_pairs": true
+  },
+  "model_fit_count": 105,
+  "actual_cost": {
+    "complete_external_seconds": 2.5,
+    "complete_peak_rss_bytes": 308817920,
+    "logical_read_forecast_upper_bytes": 914824824,
+    "output_result_bytes": 21577,
+    "actual_target_passes": 1,
+    "cached_inputs": true,
+    "physical_io_bytes_measured": false,
+    "shared_gate_overhead": "entry checks and 300-second settling excluded from child time; gate log retained"
+  },
+  "independent_review": {
+    "source_sha256": "fafc8add3349841ff06c35c81402a6aecdfdf2e6c4f3270276eb211f91fd212e",
+    "result_sha256": "572b062b8c512e75782552e457a75b52ad4bbfb6e0970ee3dccda9ad345f72f8",
+    "method": "separate implementation and augmented least-squares solves; no numerical imports from benchmark/helper",
+    "scope": "all population and outer/inner folds; M0/M1 all outer folds; M2/M3/M4 outer fold0; every inner candidate curve and choice across all outer folds",
+    "maximum_absolute_mse_or_curve_difference": 2.541098841762901e-21,
+    "all_configuration_choices_equal": true,
+    "cost": {
+      "actual_successful_review_passes": 2,
+      "cumulative_logical_read_forecast_upper_bytes": 1829649648,
+      "final_complete_external_seconds": 4.43,
+      "final_complete_peak_rss_bytes": 397844480,
+      "raw_time_path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e3_finite_benchmark_20261228/independent/launcher_time_raw.txt",
+      "raw_time_sha256": "089cdf3b31a4785ddd6d38c36113723413b98fcfaf6ef90137a68f58c97e9812",
+      "first_pass_internal_seconds": 4.161410900996998,
+      "first_pass_peak_rss_bytes": 736399360,
+      "combined_complete_external_seconds": null,
+      "limitation": "The first pass has no full external timing and its original report was overwritten. Preserve this disclosure; 4.43s is the final child only, not total review cost. The final executed script and raw timer are preserved and matched to their original /tmp files."
+    }
+  },
+  "source_sha256": {
+    "count.npy": "77d27781fb3205c2122a06e741ede6d15387bac22f49e2b7fcd6914a9433d1d1",
+    "sums.npy": "6ba422f3e89cd3fa9d3a4b62a2e890617ccbacedab03b538412b6bd6a7c5ea80",
+    "lattice.npz": "51d46fb651480ca7a4cede8ffd8951515cb61fbcc0a00e67515bd00c45a1de94",
+    "membership.npz": "0408b1da9806a9027e2353fb81c63e13a53c466119d35a4875a370c8d72b4345"
+  },
+  "development_results": {
+    "scores": [
+      {
+        "outer_fold": 0,
+        "model": "M0",
+        "mse": 4.494854761828147e-06,
+        "test_cells": 8141,
+        "train_cells": 14289
+      },
+      {
+        "outer_fold": 0,
+        "model": "M1",
+        "mse": 2.8894625015878314e-06,
+        "test_cells": 8141,
+        "train_cells": 14289
+      },
+      {
+        "outer_fold": 0,
+        "model": "M2",
+        "mse": 3.659529048364456e-06,
+        "test_cells": 8141,
+        "train_cells": 14289
+      },
+      {
+        "outer_fold": 0,
+        "model": "M3",
+        "mse": 3.457757856373542e-06,
+        "test_cells": 8141,
+        "train_cells": 14289
+      },
+      {
+        "outer_fold": 0,
+        "model": "M4",
+        "mse": 2.7623217238970154e-06,
+        "test_cells": 8141,
+        "train_cells": 14289
+      },
+      {
+        "outer_fold": 1,
+        "model": "M0",
+        "mse": 4.557275046365647e-06,
+        "test_cells": 7997,
+        "train_cells": 14469
+      },
+      {
+        "outer_fold": 1,
+        "model": "M1",
+        "mse": 2.865287079672868e-06,
+        "test_cells": 7997,
+        "train_cells": 14469
+      },
+      {
+        "outer_fold": 1,
+        "model": "M2",
+        "mse": 3.7098915465809603e-06,
+        "test_cells": 7997,
+        "train_cells": 14469
+      },
+      {
+        "outer_fold": 1,
+        "model": "M3",
+        "mse": 3.4699737144005305e-06,
+        "test_cells": 7997,
+        "train_cells": 14469
+      },
+      {
+        "outer_fold": 1,
+        "model": "M4",
+        "mse": 2.7641885152527763e-06,
+        "test_cells": 7997,
+        "train_cells": 14469
+      },
+      {
+        "outer_fold": 2,
+        "model": "M0",
+        "mse": 4.431559411801871e-06,
+        "test_cells": 7853,
+        "train_cells": 14627
+      },
+      {
+        "outer_fold": 2,
+        "model": "M1",
+        "mse": 2.8386145449296352e-06,
+        "test_cells": 7853,
+        "train_cells": 14627
+      },
+      {
+        "outer_fold": 2,
+        "model": "M2",
+        "mse": 3.4749172521390433e-06,
+        "test_cells": 7853,
+        "train_cells": 14627
+      },
+      {
+        "outer_fold": 2,
+        "model": "M3",
+        "mse": 3.335556027718042e-06,
+        "test_cells": 7853,
+        "train_cells": 14627
+      },
+      {
+        "outer_fold": 2,
+        "model": "M4",
+        "mse": 2.7420412048259767e-06,
+        "test_cells": 7853,
+        "train_cells": 14627
+      }
+    ],
+    "selected": [
+      {
+        "outer_fold": 0,
+        "inner_populations": [
+          {
+            "inner_fold": 0,
+            "train_cells": 6756,
+            "validation_cells": 7193
+          },
+          {
+            "inner_fold": 1,
+            "train_cells": 6853,
+            "validation_cells": 7096
+          }
+        ],
+        "inner_capacity_curves": {
+          "M2": [
+            {
+              "capacity": 8,
+              "ridge": null,
+              "pooled_inner_mse": 3.6396471814585335e-06,
+              "inner_cells": 14289,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 16,
+              "ridge": null,
+              "pooled_inner_mse": 3.557697521595185e-06,
+              "inner_cells": 14289,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 32,
+              "ridge": null,
+              "pooled_inner_mse": 3.7846999280805466e-06,
+              "inner_cells": 14289,
+              "complete_inner_folds": 2
+            }
+          ],
+          "M3": [
+            {
+              "capacity": 8,
+              "ridge": 0.1,
+              "pooled_inner_mse": 3.5338637771208195e-06,
+              "inner_cells": 14289,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 8,
+              "ridge": 10.0,
+              "pooled_inner_mse": 3.5336044940647594e-06,
+              "inner_cells": 14289,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 16,
+              "ridge": 0.1,
+              "pooled_inner_mse": 3.376640323833281e-06,
+              "inner_cells": 14289,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 16,
+              "ridge": 10.0,
+              "pooled_inner_mse": 3.3761983142940187e-06,
+              "inner_cells": 14289,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 32,
+              "ridge": 0.1,
+              "pooled_inner_mse": 3.388556662441338e-06,
+              "inner_cells": 14289,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 32,
+              "ridge": 10.0,
+              "pooled_inner_mse": 3.387150785013295e-06,
+              "inner_cells": 14289,
+              "complete_inner_folds": 2
+            }
+          ],
+          "M4": [
+            {
+              "capacity": 8,
+              "ridge": 0.1,
+              "pooled_inner_mse": 2.8714480700853778e-06,
+              "inner_cells": 14289,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 8,
+              "ridge": 10.0,
+              "pooled_inner_mse": 2.870338949074391e-06,
+              "inner_cells": 14289,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 16,
+              "ridge": 0.1,
+              "pooled_inner_mse": 2.8435089168522927e-06,
+              "inner_cells": 14289,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 16,
+              "ridge": 10.0,
+              "pooled_inner_mse": 2.842235287719849e-06,
+              "inner_cells": 14289,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 32,
+              "ridge": 0.1,
+              "pooled_inner_mse": 2.915898809488027e-06,
+              "inner_cells": 14289,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 32,
+              "ridge": 10.0,
+              "pooled_inner_mse": 2.9137185984968e-06,
+              "inner_cells": 14289,
+              "complete_inner_folds": 2
+            }
+          ]
+        },
+        "inner_selected": {
+          "M2": [
+            16,
+            null
+          ],
+          "M3": [
+            16,
+            10.0
+          ],
+          "M4": [
+            16,
+            10.0
+          ]
+        }
+      },
+      {
+        "outer_fold": 1,
+        "inner_populations": [
+          {
+            "inner_fold": 0,
+            "train_cells": 6932,
+            "validation_cells": 7183
+          },
+          {
+            "inner_fold": 1,
+            "train_cells": 6834,
+            "validation_cells": 7286
+          }
+        ],
+        "inner_capacity_curves": {
+          "M2": [
+            {
+              "capacity": 8,
+              "ridge": null,
+              "pooled_inner_mse": 3.6590008339525885e-06,
+              "inner_cells": 14469,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 16,
+              "ridge": null,
+              "pooled_inner_mse": 3.593490423452619e-06,
+              "inner_cells": 14469,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 32,
+              "ridge": null,
+              "pooled_inner_mse": 3.7552249967070465e-06,
+              "inner_cells": 14469,
+              "complete_inner_folds": 2
+            }
+          ],
+          "M3": [
+            {
+              "capacity": 8,
+              "ridge": 0.1,
+              "pooled_inner_mse": 3.501982692720799e-06,
+              "inner_cells": 14469,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 8,
+              "ridge": 10.0,
+              "pooled_inner_mse": 3.5013574686688154e-06,
+              "inner_cells": 14469,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 16,
+              "ridge": 0.1,
+              "pooled_inner_mse": 3.421219517213285e-06,
+              "inner_cells": 14469,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 16,
+              "ridge": 10.0,
+              "pooled_inner_mse": 3.420364480320462e-06,
+              "inner_cells": 14469,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 32,
+              "ridge": 0.1,
+              "pooled_inner_mse": 3.5185230581861815e-06,
+              "inner_cells": 14469,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 32,
+              "ridge": 10.0,
+              "pooled_inner_mse": 3.517042655069812e-06,
+              "inner_cells": 14469,
+              "complete_inner_folds": 2
+            }
+          ],
+          "M4": [
+            {
+              "capacity": 8,
+              "ridge": 0.1,
+              "pooled_inner_mse": 2.8876204985845134e-06,
+              "inner_cells": 14469,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 8,
+              "ridge": 10.0,
+              "pooled_inner_mse": 2.886330196731127e-06,
+              "inner_cells": 14469,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 16,
+              "ridge": 0.1,
+              "pooled_inner_mse": 2.871864996644428e-06,
+              "inner_cells": 14469,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 16,
+              "ridge": 10.0,
+              "pooled_inner_mse": 2.8709772157092666e-06,
+              "inner_cells": 14469,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 32,
+              "ridge": 0.1,
+              "pooled_inner_mse": 2.934021945664243e-06,
+              "inner_cells": 14469,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 32,
+              "ridge": 10.0,
+              "pooled_inner_mse": 2.931858754347623e-06,
+              "inner_cells": 14469,
+              "complete_inner_folds": 2
+            }
+          ]
+        },
+        "inner_selected": {
+          "M2": [
+            16,
+            null
+          ],
+          "M3": [
+            16,
+            10.0
+          ],
+          "M4": [
+            16,
+            10.0
+          ]
+        }
+      },
+      {
+        "outer_fold": 2,
+        "inner_populations": [
+          {
+            "inner_fold": 0,
+            "train_cells": 6761,
+            "validation_cells": 7507
+          },
+          {
+            "inner_fold": 1,
+            "train_cells": 7148,
+            "validation_cells": 7120
+          }
+        ],
+        "inner_capacity_curves": {
+          "M2": [
+            {
+              "capacity": 8,
+              "ridge": null,
+              "pooled_inner_mse": 3.826068182834808e-06,
+              "inner_cells": 14627,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 16,
+              "ridge": null,
+              "pooled_inner_mse": 3.693108137235691e-06,
+              "inner_cells": 14627,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 32,
+              "ridge": null,
+              "pooled_inner_mse": 3.703848351951601e-06,
+              "inner_cells": 14627,
+              "complete_inner_folds": 2
+            }
+          ],
+          "M3": [
+            {
+              "capacity": 8,
+              "ridge": 0.1,
+              "pooled_inner_mse": 3.583386194478168e-06,
+              "inner_cells": 14627,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 8,
+              "ridge": 10.0,
+              "pooled_inner_mse": 3.582943232336666e-06,
+              "inner_cells": 14627,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 16,
+              "ridge": 0.1,
+              "pooled_inner_mse": 3.501862709165533e-06,
+              "inner_cells": 14627,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 16,
+              "ridge": 10.0,
+              "pooled_inner_mse": 3.5004778461827182e-06,
+              "inner_cells": 14627,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 32,
+              "ridge": 0.1,
+              "pooled_inner_mse": 3.5159343971876587e-06,
+              "inner_cells": 14627,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 32,
+              "ridge": 10.0,
+              "pooled_inner_mse": 3.513885842392268e-06,
+              "inner_cells": 14627,
+              "complete_inner_folds": 2
+            }
+          ],
+          "M4": [
+            {
+              "capacity": 8,
+              "ridge": 0.1,
+              "pooled_inner_mse": 2.8780921271984085e-06,
+              "inner_cells": 14627,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 8,
+              "ridge": 10.0,
+              "pooled_inner_mse": 2.877662998691998e-06,
+              "inner_cells": 14627,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 16,
+              "ridge": 0.1,
+              "pooled_inner_mse": 2.862696330513288e-06,
+              "inner_cells": 14627,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 16,
+              "ridge": 10.0,
+              "pooled_inner_mse": 2.861450880842913e-06,
+              "inner_cells": 14627,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 32,
+              "ridge": 0.1,
+              "pooled_inner_mse": 2.950117544382895e-06,
+              "inner_cells": 14627,
+              "complete_inner_folds": 2
+            },
+            {
+              "capacity": 32,
+              "ridge": 10.0,
+              "pooled_inner_mse": 2.9474755057417744e-06,
+              "inner_cells": 14627,
+              "complete_inner_folds": 2
+            }
+          ]
+        },
+        "inner_selected": {
+          "M2": [
+            16,
+            null
+          ],
+          "M3": [
+            16,
+            10.0
+          ],
+          "M4": [
+            16,
+            10.0
+          ]
+        }
+      }
+    ],
+    "effective_dimension": [
+      {
+        "outer_fold": 0,
+        "model": "M0",
+        "effective_dimension": 1.0,
+        "unseen_category_cells": 0,
+        "unseen_category_policy": "training-population mean",
+        "category_effect_reference": null,
+        "capacity": null,
+        "ridge": null
+      },
+      {
+        "outer_fold": 0,
+        "model": "M1",
+        "effective_dimension": 39.0,
+        "unseen_category_cells": 0,
+        "unseen_category_policy": "unseen official category maps to training-population mean",
+        "category_effect_reference": null,
+        "capacity": null,
+        "ridge": null
+      },
+      {
+        "outer_fold": 0,
+        "model": "M2",
+        "effective_dimension": 16.0,
+        "unseen_category_cells": 0,
+        "unseen_category_policy": "unseen coordinate maps to nearest training-only hard region",
+        "category_effect_reference": null,
+        "capacity": 16,
+        "ridge": null
+      },
+      {
+        "outer_fold": 0,
+        "model": "M3",
+        "effective_dimension": 15.964371910189858,
+        "unseen_category_cells": 0,
+        "unseen_category_policy": "continuous normalized RBF basis evaluated at held-out coordinates",
+        "category_effect_reference": null,
+        "capacity": 16,
+        "ridge": 10.0
+      },
+      {
+        "outer_fold": 0,
+        "model": "M4",
+        "effective_dimension": 53.94088059022933,
+        "unseen_category_cells": 0,
+        "unseen_category_policy": "unseen official category gets prevalence-weighted training category effect; continuous field retained",
+        "category_effect_reference": "prevalence-centered",
+        "capacity": 16,
+        "ridge": 10.0
+      },
+      {
+        "outer_fold": 1,
+        "model": "M0",
+        "effective_dimension": 1.0,
+        "unseen_category_cells": 0,
+        "unseen_category_policy": "training-population mean",
+        "category_effect_reference": null,
+        "capacity": null,
+        "ridge": null
+      },
+      {
+        "outer_fold": 1,
+        "model": "M1",
+        "effective_dimension": 39.0,
+        "unseen_category_cells": 0,
+        "unseen_category_policy": "unseen official category maps to training-population mean",
+        "category_effect_reference": null,
+        "capacity": null,
+        "ridge": null
+      },
+      {
+        "outer_fold": 1,
+        "model": "M2",
+        "effective_dimension": 16.0,
+        "unseen_category_cells": 0,
+        "unseen_category_policy": "unseen coordinate maps to nearest training-only hard region",
+        "category_effect_reference": null,
+        "capacity": 16,
+        "ridge": null
+      },
+      {
+        "outer_fold": 1,
+        "model": "M3",
+        "effective_dimension": 15.974092761850079,
+        "unseen_category_cells": 0,
+        "unseen_category_policy": "continuous normalized RBF basis evaluated at held-out coordinates",
+        "category_effect_reference": null,
+        "capacity": 16,
+        "ridge": 10.0
+      },
+      {
+        "outer_fold": 1,
+        "model": "M4",
+        "effective_dimension": 53.9576153295312,
+        "unseen_category_cells": 0,
+        "unseen_category_policy": "unseen official category gets prevalence-weighted training category effect; continuous field retained",
+        "category_effect_reference": "prevalence-centered",
+        "capacity": 16,
+        "ridge": 10.0
+      },
+      {
+        "outer_fold": 2,
+        "model": "M0",
+        "effective_dimension": 1.0,
+        "unseen_category_cells": 0,
+        "unseen_category_policy": "training-population mean",
+        "category_effect_reference": null,
+        "capacity": null,
+        "ridge": null
+      },
+      {
+        "outer_fold": 2,
+        "model": "M1",
+        "effective_dimension": 39.0,
+        "unseen_category_cells": 0,
+        "unseen_category_policy": "unseen official category maps to training-population mean",
+        "category_effect_reference": null,
+        "capacity": null,
+        "ridge": null
+      },
+      {
+        "outer_fold": 2,
+        "model": "M2",
+        "effective_dimension": 16.0,
+        "unseen_category_cells": 0,
+        "unseen_category_policy": "unseen coordinate maps to nearest training-only hard region",
+        "category_effect_reference": null,
+        "capacity": 16,
+        "ridge": null
+      },
+      {
+        "outer_fold": 2,
+        "model": "M3",
+        "effective_dimension": 15.969189411172094,
+        "unseen_category_cells": 0,
+        "unseen_category_policy": "continuous normalized RBF basis evaluated at held-out coordinates",
+        "category_effect_reference": null,
+        "capacity": 16,
+        "ridge": 10.0
+      },
+      {
+        "outer_fold": 2,
+        "model": "M4",
+        "effective_dimension": 53.95038907842007,
+        "unseen_category_cells": 0,
+        "unseen_category_policy": "unseen official category gets prevalence-weighted training category effect; continuous field retained",
+        "category_effect_reference": "prevalence-centered",
+        "capacity": 16,
+        "ridge": 10.0
+      }
+    ]
+  },
+  "limitations": [
+    "Target is the globally fitted released 256-direction eigenvalue-weighted 1km explanatory profile, not native geometry or independent observations.",
+    "Fixed 8/16/32 candidate capacities do not balance official types (39 effective parameters) against joint model (about54); no scientific ranking or continuity claim is accepted.",
+    "Only one scale, one exposed representation and no acquisition-separated folds; independent encoder/scale/provider replication remains unrun.",
+    "The fixed seed, buffer and support were not tuned using these outer results; further data-dependent design changes belong to development, not confirmation.",
+    "Warm-cache reduced summaries do not forecast full national per-image extraction or fitting costs."
+  ],
+  "receipt_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e3_finite_benchmark_20261228",
+  "claude_static_review_and_root_repairs": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e3_claude_review_20261228/root_disposition.json"
+}
