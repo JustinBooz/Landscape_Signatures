@@ -27,7 +27,12 @@ direct pair contrasts versus aggregated identities for the repeat result, and
 covariance eigendecomposition versus SVD for geographic transfer. They validate
 the calculations at the stated scope, not the study's missing independence.
 No confidence interval, significance test or useful-effect threshold is invented
-for these descriptive measurements. Encoder replication and controlled provider
+for these descriptive measurements. A [finite conditional-Q development supplement](e4_conditional_development_20261228.md)
+is now registered: metadata supports the common-fit block-exclusion comparisons,
+but numerical fits and their complete runtime remain unrun. The [support checkpoint](qualification_e4_conditional_support_checkpoint_20261228.json)
+records actual counts and the method review. Positive residual contrast alone will
+not be reported as information absent from H; held-out prediction error and all
+fixed regularization settings are required. Encoder replication and controlled provider
 comparisons remain required, separate from representation-family coverage.
 
 The [whole-national capture census](qualification_national_capture_availability_checkpoint_20261228.json)

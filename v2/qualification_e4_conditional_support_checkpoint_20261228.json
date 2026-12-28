@@ -1,0 +1,93 @@
+{
+  "schema": "e4_conditional_development_support_checkpoint_v1",
+  "status": "actual_metadata_support_checked_protocol_registered_outcomes_unrun",
+  "protocol": "v2/e4_conditional_development_20261228.md",
+  "protocol_sha256": "e19e7495dd1750614e1e59849115b20707058b1c0fce577f399312c8beda557a",
+  "bindings": {
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e4_conditional_development_20261228/support/support.py": "10968e534cbd586417c17f37940f8cc9d39e9fd5e153a2fb768ee36ac45e316b",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e4_conditional_development_20261228/support/support.json": "889ef2b3151407de9f4ef2cbba17d69c42e1089594d4f895f6ee98d4b569c32d",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e4_conditional_development_20261228/support/receipt.json": "4732df4eda4c595ebe66a096118d9e061cee8a941219dfa39823d7df5006a289",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e4_conditional_development_20261228/support/root_combinatorics.json": "831f7240ecb58550d5fb22f5ccb2f0f8b7412f163535bc9746616f11c390f0ee",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e4_conditional_development_20261228/support/root_endpoint_blocks.json": "86fcb86e193bf3e76502746f08e1b0cf66a7c4f65e479ea6e96340f7212122b9",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e4_conditional_development_20261228/claude_design/prompt.txt": "6c2abee38dc1b88c6363e6a55be70abbf94ae029055c37f1db20ae7a62e08b2a",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e4_conditional_development_20261228/claude_design/stdout.json": "97962de550c322dfd42545a9e6932f2669fb9bce7bc76a9826a6b825224283b3",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e4_conditional_development_20261228/claude_design/session.json": "4e07fbf0b68030caa602c6d9bb89da29e463b335c250db7fb76537cfdbbb8d9a",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e4_conditional_development_20261228/claude_design/exit.json": "07f2999a324f4e5f45b7633d4201251a785b6ecf1daa852504c64ffdf748cade",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e4_conditional_development_20261228/claude_design/root_disposition.json": "cbe7b4e308f980b2e8d44a084a903e07cd4afb7fefc1571ac04b95ffe40b9d0a"
+  },
+  "population": {
+    "places": 54,
+    "endpoints": 108,
+    "original_views": 432,
+    "strata": 13,
+    "blocks": 34,
+    "within_stratum_pairs": 122,
+    "unique_training_sets": 53,
+    "training_places_range": [
+      46,
+      52
+    ],
+    "five_regularization_fit_count": 265,
+    "before_after_block_differences_observed": 0
+  },
+  "fourfold_alternative": {
+    "same_fold_pairs": 43,
+    "supported_strata": 9,
+    "adopted": false,
+    "reason": "Changes pair population; common-fit block-union exclusion preserves all original comparisons"
+  },
+  "metadata_support_cost": {
+    "combined_recorded_cpu_s": 0.03,
+    "note": "Each external timer covers its complete named command; short read-only inspection commands were not timed as a group.",
+    "peak_recorded_rss_bytes": 17027072,
+    "receipt_failed_syntax_attempt": {
+      "exit_status": 1,
+      "peak_rss_kib": 8308,
+      "system_cpu_s": 0.0,
+      "user_cpu_s": 0.0,
+      "wall_hms": "0:00.00"
+    },
+    "receipt_success": {
+      "exit_status": 0,
+      "peak_rss_kib": 15248,
+      "system_cpu_s": 0.0,
+      "user_cpu_s": 0.01,
+      "wall_hms": "0:00.01"
+    },
+    "support": {
+      "exit_status": 0,
+      "peak_rss_kib": 16628,
+      "system_cpu_s": 0.0,
+      "user_cpu_s": 0.02,
+      "wall_hms": "0:00.02"
+    }
+  },
+  "metadata_source_reads": {
+    "current_task_named_read_accounting": "Includes repeated small roster/checkpoint reads, generated support and receipt verification; bounded conservatively because exploratory inspection commands were not instrumented together. No source Parquet body read.",
+    "current_task_named_read_cap_bytes": 16777216,
+    "current_task_named_read_conservative_upper_bytes": 2097152,
+    "historical_bound_source_file_bytes": 3441333,
+    "historical_cached_repeat_logical_input_read_account_bytes": 248490329,
+    "historical_roster_source_read_upper_bytes": 10323999,
+    "new_support_run_named_bytes": 97464,
+    "receipt_additional_named_bytes": 201923,
+    "support_self_script_sha_bytes": 10907
+  },
+  "metadata_outputs_bytes": 142537,
+  "root_review": "Direct combinatorial enumeration from exact-bound roster reproduced counts and weights; both endpoint blocks checked. Root inline checks were not independently timed and are not runtime benchmarks.",
+  "claude_review": {
+    "model": "claude-sonnet-5-6",
+    "scope": "Prompt-only independent review of the finite new method; no code/data validation or authorization",
+    "duration_seconds": 35.433504151995294,
+    "num_turns": 1
+  },
+  "actual_numerical_fits_run": 0,
+  "numerical_cost_forecast_status": "unmeasured; full265-fit generated benchmark and source/readback costs required before admission",
+  "limitations": [
+    "Previously inspected selected Apple CAR development cohort; campaigns, headings and upstream exposure remain unqualified",
+    "Positive residual contrast can reflect shrinkage, repeated prediction error or nonlinear content dependence",
+    "Pair-specific predictors define a fitting-procedure contrast, not one residual embedding",
+    "No p-value, independent sample-size interpretation or primary E4 conclusion",
+    "Block equality in retained recorded coordinates does not impose a spatial buffer or prove independent acquisition"
+  ]
+}
