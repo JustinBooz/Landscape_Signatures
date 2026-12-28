@@ -74,6 +74,14 @@ does not itself give national validation coverage. The final distinct-place rost
 and purpose-specific exclusion rule remain open.
 No new 100 m thinning, alternative normalization or creator weighting is adopted
 from the review. Primary independent E2/E4 remain separate, unrun endpoints.
+A bounded Claude Sonnet review and root disposition now **close further repeat
+metadata preparation**: another matching bound cannot resolve the missing protection
+and view rules. Reopen only after purpose-specific inclusion/exclusion is written,
+the applicable buffer is fixed independently of these counts, and either view
+alignment is verified or pooled four-view support is explicitly justified. Then
+freeze a distinct-place matching rule and support requirements before outcomes.
+This boundary does not stop unrelated admitted national descriptive comparisons;
+primary E4 still requires valid repeat support.
 Source code also shows fixed relative panorama crop directions without a compass
 rotation; absolute view equivalence is unverified. Apple and Google require their
 own provider-specific evidence. Feature/outcome access and protected roles remain
