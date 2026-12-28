@@ -32,6 +32,11 @@ Give each worker exact inputs, one output location, acceptance criteria, an
 exclusive write scope, compute/read/output limits, an ETA and at most one
 targeted retry after a diagnosed failure. Escalate a second failure to the
 coordinator to simplify, defer or change approach; never loop general reviews.
+Resource limits apply cumulatively across attempts unless a new budget is
+explicitly admitted. Before retrying, subtract consumed reads/compute from the
+remaining allowance and reuse verified, unchanged bindings where possible.
+Record a budget breach separately from numerical correctness; never relabel it
+as a fully compliant run because the corrected checks pass.
 
 Start from the existing ledger and valid artifacts, inventory only missing or
 changed evidence, and reuse accepted work. Run cheap qualification checks before

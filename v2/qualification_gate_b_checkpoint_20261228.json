@@ -1,6 +1,6 @@
 {
   "schema": "landscape_qualification_gate_b_checkpoint_v1",
-  "updated_at": "2026-12-28T17:28:10.134868+00:00",
+  "updated_at": "2026-12-28T17:47:53.783249+00:00",
   "decision_target": "2026-12-29",
   "state": "reviewed_decision_draft_national_capture_metadata_complete",
   "decision_document": "v2/gate_b_decision_20261229.md",
@@ -70,8 +70,8 @@
       "sha256": "308d79c522db9b2a05c532f079f5b64890b76970126698b85c97aa4b47184ae8"
     },
     "v2/gate_b_decision_20261229.md": {
-      "bytes": 21032,
-      "sha256": "cc7f2f1f95571477dae5f0748a4e3ab8f6a11a85a7e450342220e5ad2696f9b3"
+      "bytes": 21596,
+      "sha256": "3636f7fc69ee0a4c0b3e96898adcf5bb40c1635f8ced07bdb5a5f73ce222ad02"
     },
     "v2/qualification_city_identity_primitive_checkpoint_20261228.json": {
       "bytes": 2126,
@@ -84,12 +84,17 @@
     "v2/qualification_national_repeat_preflight_checkpoint_20261228.json": {
       "bytes": 9152,
       "sha256": "4977a38b18056f4a28c74d078e085b9a421f04e12e325d8485858950f448b2b4"
+    },
+    "v2/qualification_national_repeat_stream_checkpoint_20261228.json": {
+      "bytes": 22837,
+      "sha256": "06ffc7ff9bdf53188b3cc4c403c1b1d29cf5cf4bfd60a3d64021200c6cd9353e"
     }
   },
   "accepted_metadata_checkpoints": [
     "v2/qualification_city_header_census_checkpoint_20261228.json",
     "v2/qualification_national_capture_availability_checkpoint_20261228.json",
-    "v2/qualification_national_repeat_preflight_checkpoint_20261228.json"
+    "v2/qualification_national_repeat_preflight_checkpoint_20261228.json",
+    "v2/qualification_national_repeat_stream_checkpoint_20261228.json"
   ],
   "city_identity_primitive": {
     "state": "independently_generated_qualified_actual_integration_unrun",
@@ -113,6 +118,13 @@
     "checkpoint": "v2/qualification_national_repeat_preflight_checkpoint_20261228.json",
     "temporal_controls_complete": false,
     "primary_E2_E4_admitted": false,
-    "next": "generated streaming aggregate implementation; no actual launch admission"
+    "next": "Separate stream completed; historical preflight did not perform time/control aggregation."
+  },
+  "national_repeat_stream": {
+    "state": "accepted_metadata_counts_review_budget_deviation_disclosed",
+    "checkpoint": "v2/qualification_national_repeat_stream_checkpoint_20261228.json",
+    "temporal_controls_complete": true,
+    "primary_E2_E4_admitted": false,
+    "next": "generated shared-sequence support implementation; actual admission closed"
   }
 }

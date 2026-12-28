@@ -40,9 +40,12 @@ matched census-basis timestamp bounds and now demonstrates abundant spatial
 overlap. Both bounded pair-bank attempts stopped at their declared edge cap;
 the second retained exact counts. [The preflight checkpoint](qualification_national_repeat_preflight_checkpoint_20261228.json)
 and [RESULTS](RESULTS.md) record those counts and their limited interpretation.
-The next operation changes retention to streamed aggregates and exact eligible
-metadata, preserving the same radii and precision. It must measure temporal and
-acquisition support before an independent repeat population can be frozen.
+The [streamed metadata operation](qualification_national_repeat_stream_checkpoint_20261228.json)
+has now completed at the same radii and precision. At 10 m, 117,604 capture pairs
+are at least a year apart; 4,372 also share recorded creator and calendar month.
+These overlapping pairs are not independent places or shared acquisition groups.
+The next bounded package uses the retained 40 MB capsule to measure shared
+sequence-pair support before an operational repeat population is frozen.
 Source code also shows fixed relative panorama crop directions without a compass
 rotation; absolute view equivalence is unverified. Apple and Google require their
 own provider-specific evidence. Feature/outcome access and protected roles remain
@@ -110,7 +113,8 @@ the linked checkpoints. They are not extrapolations to 16.6 million images.
 | Reconstruction opaque-byte identity | 3.01 s / 103 MB | 77 checks of retained receipts; no second payload scan | 1.20 GB of files read. Only the parameter file and two decoder intervals have historical comparators; other hashes are current baselines. No numerical reconstruction was admitted. |
 | City header/schema census | 7.51 s / 307 MB | Retained digests reconciled; root checked all 1,619 batch/census shard records and recomputed scalar counts | 945 MB scoped logical input; 321 MB sampled aggregate RSS; approximately 49 MB retained run/record output. Metadata only. |
 | Whole-national capture availability | 57.76 s / 146 MB | 39 retained-output checks reconcile denominators, producer totals and completion; no independent source rescan | 978 MB logical reads including full-file identity verification; warm-cache physical reads were zero. All 9,945,391 captures, 19 metadata fields, no numerical outcomes. |
-| Swiss-panorama proximity preflight | 30.51 s / 371 MB, preceded by a 30.56 s cap refusal | Separate generated brute-force oracle; actual retained counts/bindings reconciled, no coordinate rescan | Both attempts exited at the pair-bank cap. Second retained 968 MB scoped logical reads and exact spatial counts; temporal/control aggregation is unrun. |
+| Swiss-panorama proximity preflight | 30.51 s / 371 MB, preceded by a 30.56 s cap refusal | Separate generated brute-force oracle; actual retained counts/bindings reconciled, no coordinate rescan | Both attempts exited at the pair-bank cap. Second retained 968 MB scoped logical reads and exact spatial counts; temporal/control aggregation completed in the separate stream operation below. |
+| Swiss-panorama temporal/control stream | 35.74 s / 377 MB | 35 independent generated oracle cases; 145 retained-output checks; reviewer read-budget overrun disclosed | 1,009 MB scoped reads plus code bindings; 40.58 MB retained. Metadata only, primary E2/E4 unrun. |
 
 The [reconstruction identity checkpoint](qualification_reconstruction_identity_checkpoint_20261228.json)
 binds the byte counts, time and 77 retained-receipt checks. The available GPU

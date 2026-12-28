@@ -1,3 +1,21 @@
+## 2026-12-28 — National panorama temporal overlap measured without a pair bank
+
+The exact streaming operation measured all **6,128,824 distinct-sequence capture pairs within 20 m** among the same 878,456 eligible Swiss-panorama captures, spanning 6,162 recorded sequences. It retained full-precision eligible metadata and aggregate controls, avoiding a global pair bank. The earlier exact spatial counts are reproduced at all three radii.
+
+| Diagnostic radius | Capture pairs at least 365 days apart | Unique participating capture endpoints | Pairs also sharing recorded creator and calendar month |
+|---|---:|---:|---:|
+| 5 m | 35,592 | 36,172 | 1,213 |
+| 10 m | 117,604 | 62,628 | 4,372 |
+| 20 m | 331,554 | 79,635 | 13,675 |
+
+The endpoint column refers to the year-separated pairs before creator/month restrictions. Counts are overlapping capture pairs, not independent places, visits or shared acquisition groups. At 10 m, the looser one-day and 30-day gaps retain 590,918 and 313,936 pairs respectively. All 1/30/365-day diagnostics, role intersections and creator/season marginals remain in the checkpoint. Same month and creator do not establish comparable camera support, direction or independent acquisition errors. No primary E2/E4 effect or protected numerical outcome was evaluated.
+
+The whole command took **35.74 s**, **35.66 CPU s** and **377,233,408 bytes peak RSS**. Scoped reads through output hashing were **1,008,776,942 bytes**, including the full source hash and one output readback; wrapper code binding adds 184,056 bytes. Warm-cache physical reads were zero. Published outputs total **40,576,207 bytes**, including a 40,410,906-byte original-precision metadata capsule. Shared-gate waiting/settling is separate.
+
+An independent brute-force oracle matched 35 generated cases, and 145 retained-output consistency checks passed. The latter checker required a correction and hashed the capsule twice, exceeding its cumulative 64 MiB review allowance: 81,689,061 instrumented bytes, plus small uninstrumented binding rereads. Both attempts and the cost-accounting limitation are retained. The result is accepted as metadata evidence; the review is not labelled budget-compliant. No actual coordinate rescan or third reviewer pass was performed.
+
+**Next:** count shared recorded acquisition pairs and geographic support using the compact capsule, then freeze distinct-place, view and protection rules before numerical outcomes. Sol has one bounded generated implementation package; actual successor admission remains closed. [Exact counts, costs, checks and limitations](qualification_national_repeat_stream_checkpoint_20261228.json).
+
 ## 2026-12-28 — Swiss-panorama proximity preflight: abundant candidates, independent repeats unqualified
 
 A metadata-only scan bound all 9,945,391 capture IDs to the frozen source and identified **878,456 eligible captures** in the nationwide Mapillary Swiss-panorama lane. Of 885,166 captures in that lane, 6,707 lacked supported canonical views and three further captures lacked the required census-basis date. Eligibility requires finite own/census coordinates, a sequence identifier and a matched census timestamp within the original producer's 2000–2 October 2026 bounds. It does not certify the date as an independent visit or admit numerical protected outcomes.
@@ -8,13 +26,13 @@ A metadata-only scan bound all 9,945,391 capture IDs to the frozen source and id
 | 10 m | 7,851,269 | 4,097,792 | 3,753,477 |
 | 20 m | 12,929,138 | 6,800,314 | 6,128,824 |
 
-These are exact recorded-coordinate proximity counts at disclosed exploratory radii, **not independent places, visits or usable repeat pairs**. Their temporal separation, seasonal/provider controls and shared visit-pair support have not been measured. The metadata cohort includes every original role, including protected test captures; no feature values were opened. The producer's `capture_supported` flag requires at least one supported canonical view, not four complete views.
+These are exact recorded-coordinate proximity counts at disclosed exploratory radii, **not independent places, visits or usable repeat pairs**. This preflight did not measure temporal/control support; the completed streaming result above supplies those counts. Shared visit-pair support remains unqualified. The metadata cohort includes every original role, including protected test captures; no feature values were opened. The producer's `capture_supported` flag requires at least one supported canonical view, not four complete views.
 
 The first all-pair attempt stopped at its declared two-million-pair cap after 30.56 s and saved no exact count. One targeted distinct-sequence attempt retained the table above and stopped at the same pair-bank limit after **30.51 s**, with **370,597,888 bytes peak RSS**. Its preflight accounts for **968,366,036 logical input bytes**, including a full source hash. No pair bank, temporal/control summary or completion receipt was produced. The first attempt's logical read total was not retained; it must not be inferred from the second. Shared-gate waiting and settling are separate from these whole-child timings.
 
 The numerical count path passed a separate brute-force generated oracle. Fifty-four retained-result checks reconcile denominator closure, exact receipt binding and resource arithmetic; it does not remeasure the original coordinates. Source inspection also shows that the crop producer makes four nominal level 90°-FOV views in relative directions and does not use `compass_angle`. This does not establish historical crop conformance, absolute headings or view equivalence.
 
-**Decision:** stop the pair-bank approach. A bounded streaming aggregate is being implemented to measure the same radii and acquisition/time diagnostics without retaining every edge, preserving exact eligible metadata for later qualification. No precision reduction, data deletion, primary E2/E4 measurement or third pair-bank retry is authorized. [Counts, costs, verification and source-semantics checkpoint](qualification_national_repeat_preflight_checkpoint_20261228.json).
+**Decision:** stop the pair-bank approach. The subsequent bounded streaming aggregate above completed the same radii and acquisition/time diagnostics without retaining every edge, preserving exact eligible metadata for later qualification. No precision reduction, data deletion, primary E2/E4 measurement or third pair-bank retry is authorized. [Counts, costs, verification and source-semantics checkpoint](qualification_national_repeat_preflight_checkpoint_20261228.json).
 
 ## 2026-12-28 — National capture metadata availability measured across the complete population
 

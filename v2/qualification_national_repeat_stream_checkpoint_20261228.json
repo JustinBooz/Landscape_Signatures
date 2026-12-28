@@ -1,0 +1,624 @@
+{
+  "schema": "landscape_national_repeat_stream_checkpoint/1",
+  "at": "2026-12-28T17:47:53.783249+00:00",
+  "status": "accepted_metadata_counts_review_budget_deviation_disclosed",
+  "source_commit": "7a2781aaa69f9648b5ef96277e3ec8c0539cb70e",
+  "source": {
+    "path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl_multilevel_axes_20261002/captures_partition.parquet",
+    "sha256": "f9bd82240fbb61d2a36ed467c617f552520e749da367220e4fb1aaa7919093cf",
+    "identity": [
+      66309,
+      53357333,
+      723860390,
+      1790944813704923153,
+      1790944813839925466
+    ],
+    "rows": 9945391
+  },
+  "population": {
+    "criteria": {
+      "census_date_basis:fail": 3,
+      "census_date_basis:pass": 885163,
+      "census_matched:pass": 885166,
+      "finite_own_or_census_coords:pass": 885166,
+      "nonempty_sequence:pass": 885166,
+      "plausible_census_timestamp:fail": 3,
+      "plausible_census_timestamp:pass": 885163,
+      "supported:fail": 6707,
+      "supported:pass": 878459
+    },
+    "eligible": 878456,
+    "first_exclusion": {
+      "census_date_basis": 3,
+      "supported": 6707
+    },
+    "outside_source": 9060225,
+    "source_scope": 885166,
+    "total": 9945391
+  },
+  "sequence_categories": 6162,
+  "role_counts": {
+    "all": {
+      "development:false": 9827336,
+      "development:true": 118055,
+      "support:false": 374452,
+      "support:true": 9570939,
+      "track:calibration": 975459,
+      "track:fit": 6973118,
+      "track:selection": 997138,
+      "track:test": 999676
+    },
+    "eligible": {
+      "development:false": 814608,
+      "development:true": 63848,
+      "support:true": 878456,
+      "track:calibration": 80473,
+      "track:fit": 606972,
+      "track:selection": 93289,
+      "track:test": 97722
+    },
+    "source_scope": {
+      "development:false": 819653,
+      "development:true": 65513,
+      "support:false": 6707,
+      "support:true": 878459,
+      "track:calibration": 80671,
+      "track:fit": 612107,
+      "track:selection": 93552,
+      "track:test": 98836
+    }
+  },
+  "pairs": {
+    "by_radius": {
+      "10": {
+        "calendar_month_of_year": {
+          "different": 386947,
+          "same": 3366530
+        },
+        "calendar_year_month": {
+          "different": 397803,
+          "same": 3355674
+        },
+        "creator": {
+          "both_unavailable": 0,
+          "different_available": 131630,
+          "one_unavailable": 0,
+          "same_available": 3621847
+        },
+        "development_pairs": {
+          "false|false": 3613121,
+          "false|true": 125105,
+          "true|true": 15251
+        },
+        "distinct_sequence_time_at_least_days": {
+          "1": 590918,
+          "30": 313936,
+          "365": 117604
+        },
+        "sequence": {
+          "distinct": 3753477,
+          "same": 0
+        },
+        "spatial_pairs": 3753477,
+        "support_pairs": {
+          "true|true": 3753477
+        },
+        "time_at_least_days": {
+          "1": 590918,
+          "30": 313936,
+          "365": 117604
+        },
+        "time_control_joint_at_least_days": {
+          "1": {
+            "both": 219714,
+            "development_pairs": {
+              "false|false": 481442,
+              "false|true": 95921,
+              "true|true": 13555
+            },
+            "same_available_creator": 492436,
+            "same_month_of_year": 231232,
+            "track_pairs": {
+              "calibration|calibration": 13789,
+              "calibration|test": 7290,
+              "fit|calibration": 50637,
+              "fit|fit": 319378,
+              "fit|selection": 71129,
+              "fit|test": 72319,
+              "selection|calibration": 25891,
+              "selection|selection": 6710,
+              "selection|test": 17339,
+              "test|test": 6436
+            }
+          },
+          "30": {
+            "both": 5023,
+            "development_pairs": {
+              "false|false": 233579,
+              "false|true": 74782,
+              "true|true": 5575
+            },
+            "same_available_creator": 223749,
+            "same_month_of_year": 10856,
+            "track_pairs": {
+              "calibration|calibration": 13697,
+              "calibration|test": 5591,
+              "fit|calibration": 41121,
+              "fit|fit": 137146,
+              "fit|selection": 52838,
+              "fit|test": 36506,
+              "selection|calibration": 10187,
+              "selection|selection": 5442,
+              "selection|test": 7199,
+              "test|test": 4209
+            }
+          },
+          "365": {
+            "both": 4372,
+            "development_pairs": {
+              "false|false": 92567,
+              "false|true": 23847,
+              "true|true": 1190
+            },
+            "same_available_creator": 56307,
+            "same_month_of_year": 10205,
+            "track_pairs": {
+              "calibration|calibration": 534,
+              "calibration|test": 3242,
+              "fit|calibration": 9982,
+              "fit|fit": 55899,
+              "fit|selection": 16692,
+              "fit|test": 23026,
+              "selection|calibration": 1154,
+              "selection|selection": 2023,
+              "selection|test": 3806,
+              "test|test": 1246
+            }
+          }
+        },
+        "track_pairs": {
+          "calibration|calibration": 21287,
+          "calibration|test": 25714,
+          "fit|calibration": 410986,
+          "fit|fit": 2046607,
+          "fit|selection": 883432,
+          "fit|test": 214483,
+          "selection|calibration": 44425,
+          "selection|selection": 30410,
+          "selection|test": 45953,
+          "test|test": 30180
+        },
+        "universe": "distinct_sequence_only"
+      },
+      "20": {
+        "calendar_month_of_year": {
+          "different": 1247952,
+          "same": 4880872
+        },
+        "calendar_year_month": {
+          "different": 1282442,
+          "same": 4846382
+        },
+        "creator": {
+          "both_unavailable": 0,
+          "different_available": 365263,
+          "one_unavailable": 0,
+          "same_available": 5763561
+        },
+        "development_pairs": {
+          "false|false": 5657901,
+          "false|true": 394455,
+          "true|true": 76468
+        },
+        "distinct_sequence_time_at_least_days": {
+          "1": 1792868,
+          "30": 972060,
+          "365": 331554
+        },
+        "sequence": {
+          "distinct": 6128824,
+          "same": 0
+        },
+        "spatial_pairs": 6128824,
+        "support_pairs": {
+          "true|true": 6128824
+        },
+        "time_at_least_days": {
+          "1": 1792868,
+          "30": 972060,
+          "365": 331554
+        },
+        "time_control_joint_at_least_days": {
+          "1": {
+            "both": 610569,
+            "development_pairs": {
+              "false|false": 1423424,
+              "false|true": 307997,
+              "true|true": 61447
+            },
+            "same_available_creator": 1497585,
+            "same_month_of_year": 650270,
+            "track_pairs": {
+              "calibration|calibration": 30073,
+              "calibration|test": 18679,
+              "fit|calibration": 158551,
+              "fit|fit": 994883,
+              "fit|selection": 223537,
+              "fit|test": 200280,
+              "selection|calibration": 73156,
+              "selection|selection": 31524,
+              "selection|test": 44071,
+              "test|test": 18114
+            }
+          },
+          "30": {
+            "both": 15353,
+            "development_pairs": {
+              "false|false": 720288,
+              "false|true": 232283,
+              "true|true": 19489
+            },
+            "same_available_creator": 703023,
+            "same_month_of_year": 34490,
+            "track_pairs": {
+              "calibration|calibration": 29645,
+              "calibration|test": 14342,
+              "fit|calibration": 110974,
+              "fit|fit": 452218,
+              "fit|selection": 155464,
+              "fit|test": 108486,
+              "selection|calibration": 40687,
+              "selection|selection": 28690,
+              "selection|test": 19769,
+              "test|test": 11785
+            }
+          },
+          "365": {
+            "both": 13675,
+            "development_pairs": {
+              "false|false": 262875,
+              "false|true": 65556,
+              "true|true": 3123
+            },
+            "same_available_creator": 149383,
+            "same_month_of_year": 32800,
+            "track_pairs": {
+              "calibration|calibration": 1372,
+              "calibration|test": 8736,
+              "fit|calibration": 27190,
+              "fit|fit": 155273,
+              "fit|selection": 46822,
+              "fit|test": 65400,
+              "selection|calibration": 3985,
+              "selection|selection": 5743,
+              "selection|test": 11836,
+              "test|test": 5197
+            }
+          }
+        },
+        "track_pairs": {
+          "calibration|calibration": 48411,
+          "calibration|test": 63556,
+          "fit|calibration": 693333,
+          "fit|fit": 3230390,
+          "fit|selection": 1197356,
+          "fit|test": 516029,
+          "selection|calibration": 123782,
+          "selection|selection": 79273,
+          "selection|test": 110270,
+          "test|test": 66424
+        },
+        "universe": "distinct_sequence_only"
+      },
+      "5": {
+        "calendar_month_of_year": {
+          "different": 128671,
+          "same": 2586936
+        },
+        "calendar_year_month": {
+          "different": 131600,
+          "same": 2584007
+        },
+        "creator": {
+          "both_unavailable": 0,
+          "different_available": 45834,
+          "one_unavailable": 0,
+          "same_available": 2669773
+        },
+        "development_pairs": {
+          "false|false": 2668746,
+          "false|true": 41477,
+          "true|true": 5384
+        },
+        "distinct_sequence_time_at_least_days": {
+          "1": 210957,
+          "30": 99807,
+          "365": 35592
+        },
+        "sequence": {
+          "distinct": 2715607,
+          "same": 0
+        },
+        "spatial_pairs": 2715607,
+        "support_pairs": {
+          "true|true": 2715607
+        },
+        "time_at_least_days": {
+          "1": 210957,
+          "30": 99807,
+          "365": 35592
+        },
+        "time_control_joint_at_least_days": {
+          "1": {
+            "both": 88997,
+            "development_pairs": {
+              "false|false": 174692,
+              "false|true": 30988,
+              "true|true": 5277
+            },
+            "same_available_creator": 179480,
+            "same_month_of_year": 92462,
+            "track_pairs": {
+              "calibration|calibration": 4731,
+              "calibration|test": 2447,
+              "fit|calibration": 16359,
+              "fit|fit": 117389,
+              "fit|selection": 24221,
+              "fit|test": 26247,
+              "selection|calibration": 9629,
+              "selection|selection": 1331,
+              "selection|test": 6217,
+              "test|test": 2386
+            }
+          },
+          "30": {
+            "both": 1407,
+            "development_pairs": {
+              "false|false": 73786,
+              "false|true": 24067,
+              "true|true": 1954
+            },
+            "same_available_creator": 71473,
+            "same_month_of_year": 2929,
+            "track_pairs": {
+              "calibration|calibration": 4719,
+              "calibration|test": 1872,
+              "fit|calibration": 13759,
+              "fit|fit": 41896,
+              "fit|selection": 18418,
+              "fit|test": 12103,
+              "selection|calibration": 2441,
+              "selection|selection": 810,
+              "selection|test": 2191,
+              "test|test": 1598
+            }
+          },
+          "365": {
+            "both": 1213,
+            "development_pairs": {
+              "false|false": 28439,
+              "false|true": 6715,
+              "true|true": 438
+            },
+            "same_available_creator": 17302,
+            "same_month_of_year": 2735,
+            "track_pairs": {
+              "calibration|calibration": 128,
+              "calibration|test": 1057,
+              "fit|calibration": 3069,
+              "fit|fit": 16590,
+              "fit|selection": 5085,
+              "fit|test": 7449,
+              "selection|calibration": 313,
+              "selection|selection": 663,
+              "selection|test": 956,
+              "test|test": 282
+            }
+          }
+        },
+        "track_pairs": {
+          "calibration|calibration": 7738,
+          "calibration|test": 8945,
+          "fit|calibration": 214102,
+          "fit|fit": 1561506,
+          "fit|selection": 771015,
+          "fit|test": 91401,
+          "selection|calibration": 16946,
+          "selection|selection": 11442,
+          "selection|test": 18483,
+          "test|test": 14029
+        },
+        "universe": "distinct_sequence_only"
+      }
+    },
+    "no_pair_bank": true,
+    "processed_distinct_sequence_20m": 6128824,
+    "spatial_unordered_pairs": {
+      "10": {
+        "distinct_sequence": 3753477,
+        "same_sequence": 4097792,
+        "total": 7851269
+      },
+      "20": {
+        "distinct_sequence": 6128824,
+        "same_sequence": 6800314,
+        "total": 12929138
+      },
+      "5": {
+        "distinct_sequence": 2715607,
+        "same_sequence": 2598700,
+        "total": 5314307
+      }
+    },
+    "unique_participating_endpoints_time_at_least_days": {
+      "10": {
+        "1": 179139,
+        "30": 127415,
+        "365": 62628
+      },
+      "20": {
+        "1": 244484,
+        "30": 170298,
+        "365": 79635
+      },
+      "5": {
+        "1": 120977,
+        "30": 84237,
+        "365": 36172
+      }
+    },
+    "universe": "distinct_sequence_only"
+  },
+  "retained_capsule": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/actual_stream_v1_operation/run/eligible_metadata.npz",
+    "bytes": 40410906,
+    "sha256": "865bdad8261bc6a9ce876125f526840225bceba38637aca4841c4373467465a2",
+    "arrays": {
+      "creator": "int64",
+      "dev": "int8",
+      "e": "float64",
+      "id": "int64",
+      "n": "float64",
+      "seq": "int32",
+      "time": "int64",
+      "track": "int8"
+    },
+    "sequence_keys_bytes": 154284,
+    "sequence_keys_sha256": "658f34bfdf734a780976f617d9f162f6398da2ceb9d2b496dda9d2bbec3f0895",
+    "no_precision_reduction": true
+  },
+  "costs": {
+    "complete_main_wall_seconds": 35.73538570199162,
+    "complete_main_cpu_seconds": 35.66,
+    "peak_rss_bytes": 377233408,
+    "through_output_hash": {
+      "combined_bulk_read_bytes": 1008776942,
+      "combined_bulk_read_definition": "full source hash + Parquet logical reads + output SHA readback",
+      "combined_logical_read_bytes": 968366036,
+      "cpu_seconds": 35.504680335,
+      "full_hash_bytes": 723860390,
+      "output_sha_readback_bytes": 40410906,
+      "parquet_logical_read_bytes": 244505646,
+      "peak_decoded_batch_bytes": 1163716,
+      "peak_process_rss_bytes": 377233408,
+      "physical_read_bytes_delta": 0,
+      "wall_seconds": 35.56284854898695
+    },
+    "published_output_bytes": 40576207,
+    "wrapper_code_binding_read_bytes": 184056,
+    "gate_wait_and_settle_excluded": true,
+    "review_accounting": {
+      "aggregate_input_mib": 77.90475940704346,
+      "aggregate_input_read_bytes": 81689061,
+      "attempt1_input_read_bytes": 40846187,
+      "attempt2_input_read_bytes": 40842874,
+      "attempts": 2,
+      "cap_bytes": 67108864,
+      "cap_exceeded": true,
+      "capsule_sha_stream_passes": 2,
+      "cause": "One targeted correction after the initial checker incorrectly interpreted worker admission binding and flattened category maps."
+    },
+    "review_cost_caveat": "Reviewer instrumented counters omit finish() rereads of three small binding files: another 16998 bytes across both passes. Internal review timers exclude final report writes and interpreter startup. No additional capsule or source replay is justified."
+  },
+  "verification": {
+    "independent_generated_cases": 35,
+    "retained_consistency_checks": 145,
+    "source_coordinates_independently_remeasured": false,
+    "actual_source_and_code_unchanged": true,
+    "review_budget_compliant": false
+  },
+  "limitations": [
+    "Capture-pair and endpoint counts are not independent places/visits or sequence-pair group counts.",
+    "Radii and1/30/365day gaps are exploratory feasibility diagnostics, not frozen primary inclusion rules.",
+    "Same month/creator is incomplete acquisition control. Fixed relative crop headings do not establish view equivalence.",
+    "All protection roles were counted as metadata only; no numerical protected outcomes admitted.",
+    "Full shared acquisition intervals, distinct places, exact exposure/view matching and primary E2/E4 remain unqualified."
+  ],
+  "next": "Bounded shared-sequence-pair metadata support from retained capsule; no original source rescan needed. Generated implementation dispatched; actual access awaits independent review/admission.",
+  "supporting_source_reviews": {
+    "native_encoder_manifest_bindings": "Named DINO/AIM/VJEPA2 bank metadata and markers present; marker claims are producer assertions. No shared row order assumed; exact image-ID roster join required.",
+    "claude_operational_visit_review": "Operationally distinct recorded acquisitions can be qualified; stochastic independence remains an assumption/sensitivity. No new inclusion thresholds or numerical outcome access."
+  },
+  "evidence": {
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/actual_stream_v1_operation/admission.json": {
+      "bytes": 4453,
+      "sha256": "0632414cc78aa1a4cc6a0965de24156ec79dc72bd2ccad7d39b042ea862b5eec"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/actual_stream_v1_operation/worker_admission.json": {
+      "bytes": 1140,
+      "sha256": "75d0cea3037e27b89e0b9edab95c83776a3af503c5c21c3c5d9f91e3f62e7b62"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/actual_stream_v1_operation/started.json": {
+      "bytes": 150,
+      "sha256": "0fdc3131beef0a2bf954ae195b6342dba9ca628e70ef7359834c582a21db4912"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/actual_stream_v1_operation/exit.json": {
+      "bytes": 343,
+      "sha256": "a0de00a06d28cd7939a6aa9b473aff68289dd74ed102ea33e52ca06c64fc2fe3"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/actual_stream_v1_operation/whole_command.time.txt": {
+      "bytes": 1411,
+      "sha256": "5fd9798d5eba7b4613d2c64cbb82d58858c839f369ca7726ec67e51674c08dbf"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/actual_stream_v1_operation/run/summary.json": {
+      "bytes": 10102,
+      "sha256": "6b7d454c8ded2bf62a842dcf690afa54f331bc499e0dff4ee78e44a7a81bf458"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/actual_stream_v1_operation/run/completion.json": {
+      "bytes": 915,
+      "sha256": "34cf0f63278984a8108b77c8222a452c5b53cbb8843bca7cde91eacdc57915b0"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/stream_implementation/receipt.json": {
+      "bytes": 6989,
+      "sha256": "f5a99d756d1f979adfef9664013e5dc131dea3bbc0f2ce87d295092d5349fc68"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/stream_independent_review/review.py": {
+      "bytes": 8675,
+      "sha256": "235ce9c047ff368b3d7a94210c5d77b7d5e01371285fab7b0819904ac64f098b"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/stream_independent_review/result.json": {
+      "bytes": 3550,
+      "sha256": "eeaf4399776356fb4b1b471e44f2ec681f55fe0829d851ef2d2c19bd269064bf"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/stream_resource_review/root_admission_review.json": {
+      "bytes": 3475,
+      "sha256": "7214d14b34379e85d0da88dc981af799790e944a30933454e50bcc1370a6735b"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/stream_resource_review/output_cost.json": {
+      "bytes": 537,
+      "sha256": "2a4ab05e176f323ca272cf7b294978877382898c09fb30c442570b9859b675de"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/stream_actual_review/review_stream.py": {
+      "bytes": 14838,
+      "sha256": "3a2d8bb8377f2a97ed76ab437894c7170e7a456f21c86703d033a9fff15ff393"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/stream_actual_review/review.json": {
+      "bytes": 34197,
+      "sha256": "f1e34d71c2065124b5b6e3d39fc78962400779f0c12961a0e9784977a0bfdf7f"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/stream_actual_review/review_initial_attempt.json": {
+      "bytes": 38767,
+      "sha256": "0599ebc5c9fe8c2855ff98b39bffaad37aa912b46348ffaf16f8fa68efb84c5b"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/stream_actual_review/review.md": {
+      "bytes": 991,
+      "sha256": "c501d4ca8c527bc1d47e49d18e5b67a8aac6de54a9c30bca1cb7bfc6a5a5a2ab"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/stream_actual_review/root_disposition.json": {
+      "bytes": 1552,
+      "sha256": "1216b4cab54df5064179c2195c0432dec32fb1d6ee3684fc936368006a785fdc"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/claude_visit_rule/root_disposition.json": {
+      "bytes": 2904,
+      "sha256": "9c839055520f63bf136c024d0e27f32123b899ca3977fd4542c36f7f95dd9a8f"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_scene_bank_bindings_20261228/inventory.json": {
+      "bytes": 13206,
+      "sha256": "ceda1ea6eae67755c3b07308aaa1accb1730ff538c69726ba686d456c2a5ac79"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_scene_bank_bindings_20261228/root_review.json": {
+      "bytes": 3701,
+      "sha256": "9894ea320f5ed969f87b8fbbaba3fc4b83bdd2b52a25d34ca852c0cd8ab59a64"
+    }
+  }
+}
