@@ -1,7 +1,10 @@
 # Gate B: evidence and the next feasible phase
 
-Prepared 28 December 2026 for the 29 December decision. **Qualification is in progress;
-this document does not admit national production.** Accepted measurements live in
+**First decision checkpoint delivered 28 December 2026**, ahead of the 29 December
+target. This qualification phase is closed at the decision boundary. New task
+dispatches and scheduled continuation stop here; national production is not admitted.
+The four primary publication experiments and national five-family completion are
+not complete. Accepted measurements live in
 [RESULTS](RESULTS.md); this page owns the decisions they support. The
 [publication experiment contract](publication_experiments_20261228.md) defines the
 unchanged scientific endpoints. Missing measurements below remain missing.
@@ -11,6 +14,14 @@ independent repeat observations before committing to national attention/relation
 extraction. Keep national completion across all five families as the objective.
 The present evidence supports a narrower first release, not a claim that the full
 objective is finished or impossible on this workstation.
+
+This handoff does not wait for another implementation or review. The remaining
+scorer parity operation is unrun; the saved-measurement graph adapter is an
+untested, unreviewed draft. A final audit checked 19 retained result/receipt files
+against their bound hashes without rerunning the analyses. The [handoff checkpoint](qualification_gate_b_checkpoint_20261228.json)
+binds that audit, the completed evidence and the explicit outstanding work.
+Some elapsed time went into repeated engineering and verification rather than
+scientific computation. That work should not have prolonged the decision phase.
 
 ## What the measurements now establish
 
@@ -114,7 +125,7 @@ coordinates do not replace it.
 | Dense scene and regional features | National scene banks; regional 8×8 measurements with original precision, masks and gaps. | Decode matching sparse coefficients and account for reconstruction/residual energy with frozen capture/geography/block sufficient statistics. Time a complete large-shard pass, including readback. | National existing-data analysis is plausible; whole-pass cost and exact reconstruction lineage still require qualification. |
 | Genuine sparse SAE | National scene CSR and canonical regional flat codes, including original 64-cell positions. | Use the matching dictionary/bias and actual normalization; distinguish valid zero-code rows from missing support. Freeze downstream consumers before choosing retained summaries. | Reuse the authoritative codes. No fresh code bank is required for existing-scale reconstruction. |
 | Dictionary and ordered patterns | Frozen 2,112-coordinate scores for 16,031,413 usable views / 9,570,939 captures, plus existing geography products. | Test recurrence, order/configuration increments and geographic profiles on matched support; share the repeat ledger with E2/E4. | Existing national descriptive inputs are available. This does not establish conditional order effects; local extensions stay paused. |
-| Attention and true intermediate layers | Attention summaries for 243,517 city images; true layers 6/12/18/24 measured on only two exact crops. | Complete the bounded city metadata census, then qualify a finite target/fold/control operation with exact score-generation joins. | City scope only. Final-layer pooled features are not substitutes for true intermediate-layer measurements. |
+| Attention and true intermediate layers | Attention summaries for 243,517 city images; true layers 6/12/18/24 measured only on bounded exact-crop fixtures, including three measured views in the completed fixed-four operation. | City metadata census is complete; qualify a finite target/fold/control operation with exact score-generation joins. | City scope only. Final-layer pooled features are not substitutes for true intermediate-layer measurements. |
 | Spatial relationships and image-derived graphs | The same declared city catalog; no national relation/depth/graph measurement bank. | Qualify the city support and graph validity; design and time compact integrated extraction before national admission. | City mechanism comparisons may be feasible. National coverage and end-to-end throughput remain unrun. |
 
 The [city metadata census](qualification_city_header_census_checkpoint_20261228.json)
@@ -181,9 +192,11 @@ repairs. It applies canonical 64-cell SAE encoding and the frozen 2,112-coordina
 visual solve to already captured aligned patches. Four generated tests pass.
 Seven frozen assets, including the original tower weights and cached reference
 score, match their declared byte hashes; that check read 4.393 GB in 4.38 seconds.
-Actual score parity remains unrun. Its next finite test uses the three retained
-measured views, with no additional vision forward and a tolerance fixed before
-reading outcomes. The original local mask-excluded view remains missing from
+Actual score parity remains unrun. Its runner is independently source-qualified,
+including the repaired crop binding, and generated comparison/admission checks
+pass. The frozen future test uses the three retained measured views, with no
+additional vision forward and a tolerance fixed before reading outcomes. It has
+not been admitted or launched at this handoff. The original local mask-excluded view remains missing from
 this comparison even though the historical national scorer supported it. This
 does not establish common eligibility across families or supply derived graphs.
 
@@ -319,5 +332,7 @@ recommendation is yes: it preserves the original precision and unique data, make
 use of the existing national measurements, and directs the next work at the
 independence and resource questions that can change the conclusions. Until that
 choice and the relevant gates are resolved, expensive post-Gate-B production stays
-closed. The persistent goal remains active while these qualification outputs are
-being completed.
+closed. This completes the finite qualification-to-decision handoff, not the
+national scientific programme. The existing heartbeat is paused at this gate;
+there is no automatic successor package. A next phase needs a concrete scope,
+compute/time ceiling and stopping condition before execution resumes.

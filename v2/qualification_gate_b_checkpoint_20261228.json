@@ -1,8 +1,8 @@
 {
   "schema": "landscape_qualification_gate_b_checkpoint_v1",
-  "updated_at": "2026-12-28T18:15:17.125867+00:00",
+  "updated_at": "2026-12-28T21:51:47.709386+00:00",
   "decision_target": "2026-12-29",
-  "state": "reviewed_decision_draft_repeat_support_and_matched_capacity_measured",
+  "state": "first_decision_handoff_delivered_qualification_phase_closed",
   "decision_document": "v2/gate_b_decision_20261229.md",
   "national_production_admitted": false,
   "national_five_family_complete": false,
@@ -14,7 +14,10 @@
     "v2/qualification_cached_repeat_checkpoint_20261228.json",
     "v2/qualification_finite_benchmark_checkpoint_20261228.json",
     "v2/qualification_reconstruction_identity_checkpoint_20261228.json",
-    "v2/qualification_e3_matched_capacity_checkpoint_20261228.json"
+    "v2/qualification_e3_matched_capacity_checkpoint_20261228.json",
+    "v2/qualification_type_direction_geographic_control_checkpoint_20261228.json",
+    "v2/qualification_e4_conditional_development_checkpoint_20261228.json",
+    "v2/qualification_resource_route_fixed_four_checkpoint_20261228.json"
   ],
   "resource_observations": "344 point samples, 28.549-hour partial window; not continuous GPU availability",
   "figures_directory": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/gate_b_figures_20261228",
@@ -71,8 +74,8 @@
       "sha256": "308d79c522db9b2a05c532f079f5b64890b76970126698b85c97aa4b47184ae8"
     },
     "v2/gate_b_decision_20261229.md": {
-      "bytes": 23219,
-      "sha256": "0e1003a81bdb5094a52fb997790660abf2f8259db1367819f5e6be8d41058033"
+      "bytes": 34751,
+      "sha256": "9ad17ca75d6e0544d3e0680e3282ac80ad1042c73101d4f22afd33f8b12bd685"
     },
     "v2/qualification_city_identity_primitive_checkpoint_20261228.json": {
       "bytes": 2126,
@@ -97,6 +100,58 @@
     "v2/qualification_e3_matched_capacity_checkpoint_20261228.json": {
       "bytes": 9551,
       "sha256": "a97d00f150fe1a6c867387936cdc719f17effbba48f507ea1b64e510a9e8b48f"
+    },
+    "v2/qualification_stl_variance_checkpoint_20261228.json": {
+      "bytes": 2294,
+      "sha256": "e83cf2a57b13310c74291ec1393c0aa2687267f6064711142899b74232419b51"
+    },
+    "v2/qualification_national_mapped_variance_checkpoint_20261228.json": {
+      "bytes": 5521,
+      "sha256": "5c51ea4306f51e0aaec7f085766325dce1753ad6b74297ff411b853e6c520a8e"
+    },
+    "v2/qualification_type_direction_transfer_checkpoint_20261228.json": {
+      "bytes": 5693,
+      "sha256": "52b270e3e120ca4b54559809b4c7cb90fcc4627034241655c5d4faf3cac3f900"
+    },
+    "v2/qualification_cached_repeat_checkpoint_20261228.json": {
+      "bytes": 24429,
+      "sha256": "4ce388a33125b13928045e7a4b0ca8660cdfe2016b6a9f14ffa240bd076820c8"
+    },
+    "v2/qualification_finite_benchmark_checkpoint_20261228.json": {
+      "bytes": 24085,
+      "sha256": "7d6e06653e714f3c2021de43c2128d422a6a5a687784375f0a740eed63ab635b"
+    },
+    "v2/qualification_reconstruction_identity_checkpoint_20261228.json": {
+      "bytes": 3776,
+      "sha256": "c10a6e38181aa40103367caef4df4819669af74e449f930c6e0bcfa90b679b34"
+    },
+    "v2/qualification_type_direction_geographic_control_checkpoint_20261228.json": {
+      "bytes": 21597,
+      "sha256": "d65f4a5188be75008bcada599ce0e8c9fa1a7a4f6506d9fd2a761ee18c896536"
+    },
+    "v2/qualification_e4_conditional_development_checkpoint_20261228.json": {
+      "bytes": 13817,
+      "sha256": "ef32d900c4a173f5fd20a6b6aa9198580fe71efbad448a6e0f2557feecacf07e"
+    },
+    "v2/qualification_resource_route_fixed_four_checkpoint_20261228.json": {
+      "bytes": 36272,
+      "sha256": "594afc4137e6b068c637d58ee17fffcd8d40824356d6671203940cb6a13204ab"
+    },
+    "v2/qualification_city_header_census_checkpoint_20261228.json": {
+      "bytes": 6308,
+      "sha256": "85fcf9f4966cad0d416ef3f25c886813f0a3efabb7ccb602d5524810380c74be"
+    },
+    "v2/qualification_national_repeat_types_checkpoint_20261228.json": {
+      "bytes": 17345,
+      "sha256": "18d0a44e3d1473cdafa45c22f86e76aeef5955c9524589b058fca6e355ff0c3e"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/gate_b_handoff_20261228/audit.json": {
+      "bytes": 10582,
+      "sha256": "5afde94d067c485be8a571fc5fd77ad848977c5751ec9820cb58f4641ec2b691"
+    },
+    "v2/qualification_national_parity_runner_checkpoint_20261228.json": {
+      "bytes": 2357,
+      "sha256": "89fb8b858ed0c5b48a379f3a613848337ea5447002dd50a6be68b205227739a9"
     }
   },
   "accepted_metadata_checkpoints": [
@@ -104,7 +159,8 @@
     "v2/qualification_national_capture_availability_checkpoint_20261228.json",
     "v2/qualification_national_repeat_preflight_checkpoint_20261228.json",
     "v2/qualification_national_repeat_stream_checkpoint_20261228.json",
-    "v2/qualification_national_repeat_shared_support_checkpoint_20261228.json"
+    "v2/qualification_national_repeat_shared_support_checkpoint_20261228.json",
+    "v2/qualification_national_repeat_types_checkpoint_20261228.json"
   ],
   "city_identity_primitive": {
     "state": "independently_generated_qualified_actual_integration_unrun",
@@ -128,25 +184,49 @@
     "checkpoint": "v2/qualification_national_repeat_preflight_checkpoint_20261228.json",
     "temporal_controls_complete": false,
     "primary_E2_E4_admitted": false,
-    "next": "Separate stream completed; historical preflight did not perform time/control aggregation."
+    "next": "Metadata phase closed at Gate B. Primary feature outcomes remain unrun; reopening requires the purpose-specific protections, independent distinct-place matching and comparable-view contract in the decision report."
   },
   "national_repeat_stream": {
     "state": "accepted_metadata_counts_review_budget_deviation_disclosed",
     "checkpoint": "v2/qualification_national_repeat_stream_checkpoint_20261228.json",
     "temporal_controls_complete": true,
     "primary_E2_E4_admitted": false,
-    "next": "Completed shared recorded-sequence support; follow its candidate-role metadata dependency."
+    "next": "Metadata phase closed at Gate B. Primary feature outcomes remain unrun; reopening requires the purpose-specific protections, independent distinct-place matching and comparable-view contract in the decision report."
   },
   "national_repeat_shared_support": {
     "state": "metadata_measured_and_reconciled",
     "checkpoint": "v2/qualification_national_repeat_shared_support_checkpoint_20261228.json",
     "primary_E2_E4_admitted": false,
-    "next": "Exact candidate-ID role/group/territory metadata join; generated implementation running, actual join closed."
+    "next": "Metadata phase closed at Gate B. Primary feature outcomes remain unrun; reopening requires the purpose-specific protections, independent distinct-place matching and comparable-view contract in the decision report."
   },
   "e3_matched_capacity": {
     "state": "development_curves_measured_and_retained_results_reconciled",
     "checkpoint": "v2/qualification_e3_matched_capacity_checkpoint_20261228.json",
     "primary_E3_admitted": false,
     "next": "Independent target/exposure and acquisition/encoder controls, uncertainty; no outcome-driven grid expansion."
-  }
+  },
+  "handoff_date": "2026-12-28",
+  "primary_E1": "native_matched_five_family_comparison_unrun",
+  "new_dispatches_allowed": false,
+  "heartbeat": {
+    "id": "qualify-landscape-signatures",
+    "status": "PAUSED",
+    "reason": "Standing instruction: pause at Gate B decision handoff"
+  },
+  "handoff_audit": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/gate_b_handoff_20261228/audit.json",
+    "bytes": 10582,
+    "sha256": "5afde94d067c485be8a571fc5fd77ad848977c5751ec9820cb58f4641ec2b691",
+    "receipt_count": 19,
+    "bytes_checked": 2853955,
+    "all_matched": true,
+    "analysis_reruns": 0
+  },
+  "national_parity_runner_checkpoint": "v2/qualification_national_parity_runner_checkpoint_20261228.json",
+  "graph_adapter": {
+    "state": "partial_untested_unreviewed_preserved",
+    "path": "scripts/landscape_qualification/national/graph_from_saved_measurements.py",
+    "actual_run": false
+  },
+  "next_decision": "Adopt an existing-data first release with finite repeat-support and complete-operation resource qualification, or choose another explicit scope; do not infer national five-family completion or a demonstrated 3\u20134 week national finish."
 }

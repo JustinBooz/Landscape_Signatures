@@ -1,5 +1,12 @@
 # Execute measurements with economical, bounded agents
 
+**Gate B handoff delivered 28 December 2026.** This finite qualification phase is
+closed at the scientific/resource decision. See the [decision report](gate_b_decision_20261229.md)
+and [bound checkpoint](qualification_gate_b_checkpoint_20261228.json). No new
+package is dispatched automatically; the heartbeat is paused at the handoff.
+The national five-family programme and primary publication tests remain unfinished.
+The execution contract below records the completed phase's objective and limits.
+
 Reformulated at the user's request on 28 December 2026. This replaces the earlier
 engineering-led execution sequence. Scientific endpoints remain in the
 [publication amendment](publication_experiments_20261228.md); preservation and

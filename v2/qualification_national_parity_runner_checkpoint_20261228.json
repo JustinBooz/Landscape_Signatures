@@ -1,0 +1,38 @@
+{
+  "schema": "landscape_qualification_national_parity_runner_checkpoint_v1",
+  "updated_at": "2026-12-28T21:51:47.709386+00:00",
+  "state": "independently_source_qualified_actual_unrun_closed_at_gate_b",
+  "actual_authorized": false,
+  "source": "scripts/landscape_qualification/national/national_ordered_parity.py",
+  "test": "scripts/landscape_qualification/national/test_national_ordered_parity.py",
+  "independent_review_scope": "Runner source and generated-test contracts, exact retained binding, independent generated comparator/admission checks, one targeted crop-link repair inspection. No bridge re-review or actual execution.",
+  "evidence": {
+    "scripts/landscape_qualification/national/national_ordered_parity.py": {
+      "bytes": 22448,
+      "sha256": "f3c774a02137fe03c3a39ea987fa59194f4e45517f193da3ca65ce3f7bdb81d1"
+    },
+    "scripts/landscape_qualification/national/test_national_ordered_parity.py": {
+      "bytes": 8563,
+      "sha256": "b27ef7fb817872e59f27bda11a6e3abd02d862e39b005f216a322def0f5b922e"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_ordered_bridge_20261228/runner_author/receipt.md": {
+      "bytes": 7452,
+      "sha256": "a92524d60842625a9c674fb8261310367e751fb3ec59a89a8e51f89291185850"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_ordered_bridge_20261228/runner_review/receipt.md": {
+      "bytes": 2512,
+      "sha256": "12c968d2a01ff0983748dfda4ab156fb42999fe81901f5b0db43e89bb9a68866"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_ordered_bridge_20261228/runner_review/receipt.json": {
+      "bytes": 3035,
+      "sha256": "f841be5c42ad1ea4cb5e6693c1e6cc10544da21c054b4b4dcb63f71d362d3944"
+    }
+  },
+  "limits": [
+    "Generated comparison/admission checks and targeted crop-binding repair accepted; no actual numerical parity operation.",
+    "Whole-command costs and actual parity remain unmeasured.",
+    "Reviewer filesystem output figure of 152 is raw GNU time blocks, not independently converted bytes; do not use the mislabeled receipt field as bytes.",
+    "Author reported broad cache filename lookup of unmeasured extent; not fully lookup-scope compliant."
+  ],
+  "actual_draft_admission": "Preserved closed draft; predates final source repair, not executable authorization."
+}
