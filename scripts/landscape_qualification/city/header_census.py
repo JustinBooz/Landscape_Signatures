@@ -51,13 +51,18 @@ from .supervisor import (BOOTSTRAP, MAX_JOB_BYTES, MAX_RECORD_BYTES, Supervision
                          bounded_bytes, code_bundle, entry_check, running_breach, validate_profile)
 
 SCHEMA = 'landscape_qualification.city_header_census/1-proposed'
-JOB_SCHEMA = 'landscape_qualification.city_header_census_job/1-proposed'
+JOB_SCHEMA = 'landscape_qualification.city_header_census_job/3-proposed'
 FIXTURE_MARKER = 'GENERATED_FIXTURE.json'
 FIXTURE_SCHEMA = 'landscape_qualification.generated_city_fixture/1'
 GENERATED, ACTUAL = 'generated_fixture', 'actual'
 GRAPH_SCHEMA = 'scene_graph_v2_20260928'
 QUERY_CHECK_STEPS = 1000             # virtual-machine steps between two checks of the ledger query's reads
-MAX_ATTEMPTS = 2                     # the operation and at most one replay
+MAX_ATTEMPTS = 2                     # generated: the operation and at most one replay; actual: exactly one
+#: The ONLY switch for an actual census: the SHA-256 of the one exact job document that root admitted. It is
+#: None, so every actual job is refused. Changing it is a source change that needs its own review; the
+#: supervised worker runs from the verified source bundle, so a value patched into a running parent does not
+#: reach it.
+ADMITTED_ACTUAL_JOB_SHA256 = '24fc2c5bfcc7c09eefb992ebbc7ef354740eeb6d07e1531135181ad5b3dcb949'
 TABLES = ('scenes', 'nodes', 'edges', 'relations')
 PER_OK_IMAGE = {'scenes': 1, 'nodes': 32, 'edges': 112, 'relations': 672}
 #: Columns a later reader would project. The census records their Arrow types and presence, never a value.
@@ -81,7 +86,33 @@ DEFAULT_LIMITS = {'max_json_bytes': 1 << 20, 'max_layout_bytes': 4 << 20, 'max_f
                   'max_directory_bytes': 1 << 20, 'max_npy_header_bytes': 4096, 'max_members': 4096,
                   'max_columns': 4096, 'max_row_groups': 4096, 'max_shards': 4096, 'max_rows': 1 << 22,
                   'max_ledger_bytes': 1 << 30, 'max_read_bytes': 3 << 30, 'max_output_bytes': 16 << 20,
-                  'max_readback_bytes': 48 << 20, 'batch_shards': 100}
+                  'max_readback_bytes': 48 << 20, 'batch_shards': 100,
+                  # whole-file size caps of containers that are only ever read by header ranges; checked on the
+                  # pinned descriptor before the first range
+                  'max_table_bytes': 1 << 32, 'max_store_bytes': 1 << 36,
+                  # everything the operation leaves behind: checkpoints, census, records, reports and logs
+                  'max_retained_bytes': 256 << 20,
+                  # each of the worker log and the outer supervisor log; more is discarded and counted
+                  'max_log_bytes': 64 << 10}
+#: Fixed upper bounds of the small records. Each is enforced on the record itself before it is written.
+CLAIM_MAX, REPORT_MAX, FINAL_MAX, EXTERNAL_MAX, OVERRUN_MAX, WATCHDOG_MAX = 1024, 32 << 10, 4096, 8192, 1024, 4096
+
+
+def reservation(limits, attempts, shards=None):
+    """Everything one complete operation may leave behind, reserved before the first write.
+
+    Checkpoints and census get what remains of ``max_retained_bytes`` after every record and log of every
+    permitted attempt and of the outer launcher and watchdog is set aside (never more than
+    ``max_output_bytes``). A non-positive remainder refuses the operation before anything is created.
+    """
+    batches = -(-(shards or limits['max_shards']) // limits['batch_shards'])
+    closure = 16384 + 256 * (batches + 8)
+    inner = CLAIM_MAX + REPORT_MAX + limits['max_log_bytes'] + closure + FINAL_MAX
+    outer = limits['max_log_bytes'] + EXTERNAL_MAX + OVERRUN_MAX + WATCHDOG_MAX
+    return {'closure_record_bound': closure, 'inner_records_per_attempt': inner, 'attempts': attempts,
+            'outer_records': outer, 'limit': limits['max_retained_bytes'],
+            'checkpoints_and_census': min(limits['max_output_bytes'],
+                                          limits['max_retained_bytes'] - attempts * inner - outer)}
 #: What a separate root admission would have to supply before any actual census. None of it exists here.
 ACTUAL_REQUIREMENTS = (
     'independent root review of this module and its generated evidence',
@@ -98,19 +129,32 @@ _SHA = re.compile(r'[0-9a-f]{64}\Z')
 _MEMBER = re.compile(r'([A-Za-z_][A-Za-z0-9_]*)\.npy\Z')
 _DESCR = re.compile(r'[<>|=]?([biuf])([0-9]{1,2})\Z')
 _JOB_FIELDS = frozenset({'schema', 'kind', 'profile', 'city_root', 'bank_root', 'ledger_path', 'ledger_sha256',
-                         'ledger_bytes', 'run_root', 'limits', 'current_source_sha256'})
+                         'ledger_bytes', 'run_root', 'limits', 'current_source_sha256', 'max_attempts', 'expected',
+                         'external'})
+#: The outer launch a job binds: where its records go and the limits of launcher and watchdog. An actual job
+#: must bind it; a generated job may leave it None and pass the same values as arguments.
+EXTERNAL_KEYS = frozenset({'record_folder', 'wall_s', 'rss_bytes', 'rchar_bytes', 'watchdog_s', 'cleanup_s',
+                           'profile_overrides'})
+#: What the job may bind in advance from reviewed receipts; None means "not bound". A bound value that the
+#: sources contradict stops the census.
+EXPECTED_FIELDS = frozenset({'shards', 'observations', 'verify_complete_sha256', 'bank_complete_sha256',
+                             'bank_layout_sha256'})
 CLAIM_FIELDS = frozenset({'schema', 'attempt', 'claim_wall_s', 'supervisor_pid', 'job_sha256', 'code_bundle_sha256',
                           'prior_charged_wall_s'})
 CLOSURE_FIELDS = frozenset({'schema', 'attempt', 'state', 'charged_wall_s', 'claim_wall_s', 'prior_charged_wall_s',
                             'cumulative_charged_wall_s', 'exit_code', 'job_sha256', 'code_bundle_sha256',
                             'worker_report_sha256', 'census_sha256', 'worker_kernel_accounting', 'sampled',
-                            'supervisor_phases_s', 'supervisor_cpu_s', 'supervisor_io', 'unmeasured_residual'})
+                            'supervisor_phases_s', 'supervisor_cpu_s', 'supervisor_io', 'unmeasured_residual',
+                            'artifacts', 'retained_bytes', 'expected_artifacts', 'retained_reservation'})
 FINAL_FIELDS = frozenset({'schema', 'attempt', 'closure_record_sha256', 'closure_record_bytes',
                           'closure_record_write_s', 'entry_to_closure_record_durable_s', 'claim_wall_s',
                           'recorded_state', 'final_state', 'prior_charged_wall_s', 'cumulative_durable_wall_s',
-                          'unmeasured_residual'})
+                          'unmeasured_residual', 'artifact_verification_s', 'artifacts_verified',
+                          'artifacts_changed', 'retained_inner_bytes_with_closure',
+                          'retained_inner_bound_with_final'})
 COMPONENT_TOLERANCE_S = 1e-6         # same rule and tolerance as the reviewed supervisor ledger (A1r7)
 STATES = ('completed', 'worker_failed', 'killed_wall', 'killed_rss', 'killed_host_memory', 'killed_volume', 'overrun')
+FINAL_STATES = (*STATES, 'publication_changed')     # an artifact was missing or altered after the closure record
 
 
 class CensusRefused(PermissionError):
@@ -133,15 +177,40 @@ def census_actual(*_args, **_kwargs):
 
 # ---------------------------------------------------------------------------------------------- job and paths
 
-def validate_job(job):
+def validate_job(job, job_sha256=None):
     if not isinstance(job, dict) or job.get('schema') != JOB_SCHEMA:
         raise ValueError('Not a header-census job')
-    if job.get('kind') != GENERATED:
+    if job.get('kind') not in (GENERATED, ACTUAL):
         refuse_actual()
+    if job['kind'] == ACTUAL and (ADMITTED_ACTUAL_JOB_SHA256 is None or job_sha256 is None
+                                  or job_sha256 != ADMITTED_ACTUAL_JOB_SHA256):
+        refuse_actual()                               # before any path of the job is looked at
     if set(job) != _JOB_FIELDS:
         raise ValueError('Job fields differ from the header-census job schema')
-    if job['profile'] != 'generated_engineering':
+    if job['profile'] != {GENERATED: 'generated_engineering', ACTUAL: 'actual_admission'}[job['kind']]:
         refuse_actual()
+    if job['max_attempts'] not in ((1,) if job['kind'] == ACTUAL else (1, 2)) or type(job['max_attempts']) is not int:
+        raise ValueError('max_attempts must be 1 for an actual census and 1 or 2 for a generated one')
+    expected = job['expected']
+    if not isinstance(expected, dict) or set(expected) != EXPECTED_FIELDS or any(
+            v is not None and not (type(v) is int and v > 0 if k in ('shards', 'observations')
+                                   else isinstance(v, str) and _SHA.match(v)) for k, v in expected.items()):
+        raise ValueError('expected must bind counts and receipt digests, or None for each')
+    external = job['external']
+    if external is None:
+        if job['kind'] == ACTUAL:
+            raise ValueError('An actual job must bind its outer record folder, launcher limits and watchdog')
+    else:
+        path = external.get('record_folder') if isinstance(external, dict) else None
+        if (not isinstance(external, dict) or set(external) != EXTERNAL_KEYS or not isinstance(path, str)
+                or not os.path.isabs(path) or os.path.normpath(path) != path or any(
+                    type(external[k]) not in (int, float) or not 0 < external[k] < 1e15
+                    for k in EXTERNAL_KEYS - {'record_folder', 'profile_overrides'})
+                or external['watchdog_s'] <= external['wall_s']
+                or not (external['profile_overrides'] is None or isinstance(external['profile_overrides'], dict))):
+            raise ValueError('external must bind record_folder, wall_s, rss_bytes, rchar_bytes, a larger '
+                             'watchdog_s, cleanup_s and profile_overrides (a mapping or None)')
+        validate_profile(job['profile'], external['profile_overrides'])    # a wrong override is refused here
     for key in ('city_root', 'bank_root', 'ledger_path', 'run_root'):
         value = job[key]
         if not isinstance(value, str) or not os.path.isabs(value) or os.path.normpath(value) != value:
@@ -161,7 +230,9 @@ def validate_job(job):
             not isinstance(k, str) or len(k) > 200 or not isinstance(v, str) or not _SHA.match(v)
             for k, v in current.items()):
         raise ValueError('current_source_sha256 must map source names to SHA-256 digests')
-    return {**job, 'limits': merged}
+    reserved = reservation(merged, job['max_attempts'], job['expected']['shards'])
+    return {**job, 'limits': {**merged, 'output_budget_bytes': reserved['checkpoints_and_census']},
+            'reservation': reserved}
 
 
 def _ancestry(path):
@@ -178,7 +249,7 @@ def _ancestry(path):
         here = here.parent
 
 
-def protect(job):
+def protect(job, extra_output=None):
     """Path-level protection, before any source file is opened.
 
     Every source path must be its own real path (no symbolic link in any component), the output must be neither
@@ -190,21 +261,30 @@ def protect(job):
     for key, path in {**sources, 'ledger_path': job['ledger_path']}.items():
         if os.path.realpath(path) != path:
             raise CensusRefused(f'{key} is reached through a symbolic link or is not canonical')
-    run = os.path.realpath(job['run_root'])
-    if run != job['run_root']:
-        raise CensusRefused('run_root is reached through a symbolic link')
-    run_line = _ancestry(run)
+    outputs = {'run_root': job['run_root']}
+    if extra_output is not None:
+        outputs['record_folder'] = os.fspath(extra_output)
     devices = {}
-    for key, path in sources.items():
-        status = os.lstat(path)
-        if not stat.S_ISDIR(status.st_mode):
-            raise CensusRefused(f'{key} is not a directory')
-        identity = (status.st_dev, status.st_ino)
-        devices[key] = status.st_dev
-        inside = run == path or run.startswith(path.rstrip('/') + '/') or path.startswith(run.rstrip('/') + '/')
-        if inside or identity in run_line or (os.path.exists(run) and
-                                             (os.lstat(run).st_dev, os.lstat(run).st_ino) in _ancestry(path)):
-            raise CensusRefused(f'The output directory and {key} are the same tree; a source is never written to')
+    for name, run in outputs.items():
+        if not os.path.isabs(run) or os.path.normpath(run) != run or os.path.realpath(run) != run:
+            raise CensusRefused(f'{name} is reached through a symbolic link or is not canonical')
+        run_line = _ancestry(run)
+        for key, path in sources.items():
+            status = os.lstat(path)
+            if not stat.S_ISDIR(status.st_mode):
+                raise CensusRefused(f'{key} is not a directory')
+            identity = (status.st_dev, status.st_ino)
+            devices[key] = status.st_dev
+            inside = run == path or run.startswith(path.rstrip('/') + '/') or path.startswith(run.rstrip('/') + '/')
+            if inside or identity in run_line or (os.path.exists(run) and (
+                    os.lstat(run).st_dev, os.lstat(run).st_ino) in _ancestry(path)):
+                raise CensusRefused(f'{name} and {key} are the same tree; a source is never written to')
+    if extra_output is not None:
+        a, b = outputs['run_root'].rstrip('/') + '/', outputs['record_folder'].rstrip('/') + '/'
+        if a.startswith(b) or b.startswith(a) or (
+                os.path.exists(outputs['run_root']) and (os.lstat(outputs['run_root']).st_dev, os.lstat(
+                    outputs['run_root']).st_ino) in _ancestry(outputs['record_folder'])):
+            raise CensusRefused('The outer record folder and the run root must be disjoint')
     if len({(os.lstat(p).st_dev, os.lstat(p).st_ino) for p in (job['city_root'], job['bank_root'])}) != 2:
         raise CensusRefused('city_root and bank_root are the same directory')
     return devices
@@ -250,10 +330,19 @@ class Tally(dict):
         self['range_reads'] += 1
 
     def readback(self, counter, size):
-        """Bytes of our own checkpoints and output read back; bounded separately from source input."""
+        """Debit bytes of our own checkpoints and output BEFORE they are read back (size from the pinned file)."""
         spent = self['checkpoint_bytes_read_back'] + self['output_bytes_read_back']
         if spent + size > self.limits['max_readback_bytes']:
             raise ResourceBoundError('Reading back checkpoints and output would exceed max_readback_bytes')
+        self[counter] += size
+
+    def reserve_output(self, counter, size):
+        """Debit checkpoint and census bytes to the one output reservation before they are written."""
+        budget = min(self.limits['max_output_bytes'], self.limits.get('output_budget_bytes', 1 << 62))
+        if self['checkpoint_bytes_written'] + self['output_bytes_written'] + size > budget:
+            raise ResourceBoundError(
+                f'Checkpoints and census together would exceed max_output_bytes or what max_retained_bytes '
+                f'leaves after the reserved records ({budget} bytes)')
         self[counter] += size
 
 
@@ -530,10 +619,31 @@ def store_directory(held, limits):
     cd_end = size - 22
     if comment or disk or first:
         raise MalformedError(f'{held.name}: multi-disk archive or archive comment')
-    if entries == 0xFFFF or cd_size == 0xFFFFFFFF or cd_offset == 0xFFFFFFFF:
-        # ZIP64 end records (archives above 4 GiB or 65,534 members) are not parsed: no generated file
-        # exercises them, so they are refused rather than read by untested code.
-        raise MalformedError(f'{held.name}: ZIP64 end record; refused')
+    classic = (entries, cd_size, cd_offset)
+    if 0xFFFF == entries or 0xFFFFFFFF in (cd_size, cd_offset) or cd_offset + cd_size == size - 98:
+        # ZIP64 end records, exactly as Python's zipfile (the writer behind np.savez) lays them out: a 56-byte
+        # ZIP64 end record without extensible data, a 20-byte locator, then the classic end record. zipfile
+        # writes them once the directory starts beyond 2 GiB - 1 or holds more than 65,535 members, but puts
+        # the 0xFFFFFFFF markers in the classic record only above 4 GiB - 1: between the two thresholds the
+        # classic record holds true values and the only sign is the 76-byte gap after the directory.
+        if size < 98:
+            raise MalformedError(f'{held.name}: truncated ZIP64 end records')
+        locator = held.read(size - 42, 20, 'zip_end')
+        if locator[:4] != b'PK\x06\x07' or struct.unpack('<I', locator[4:8])[0] or struct.unpack(
+                '<I', locator[16:20])[0] != 1:
+            raise MalformedError(f'{held.name}: missing or multi-disk ZIP64 locator')
+        position = struct.unpack('<Q', locator[8:16])[0]
+        if position != size - 98:
+            raise MalformedError(f'{held.name}: ZIP64 end record is not directly before its locator')
+        record = held.read(position, 56, 'zip_end')
+        length, _made, _need, disk64, first64, here, entries, cd_size, cd_offset = struct.unpack(
+            '<QHHIIQQQQ', record[4:56])
+        if record[:4] != b'PK\x06\x06' or length != 44 or disk64 or first64:
+            raise MalformedError(f'{held.name}: unsupported ZIP64 end record')
+        if any(old != limit and old != new for old, new, limit in zip(
+                classic, (entries, cd_size, cd_offset), (0xFFFF, 0xFFFFFFFF, 0xFFFFFFFF))):
+            raise MalformedError(f'{held.name}: classic and ZIP64 end records disagree')
+        cd_end = position
     if here != entries:
         raise MalformedError(f'{held.name}: end record member counts disagree')
     if entries > limits['max_members'] or cd_size > limits['max_directory_bytes']:
@@ -652,8 +762,10 @@ def ledger_identity(job, tally):
     try:
         for pragma in ('query_only=1', 'cache_size=-8192', 'temp_store=2', 'mmap_size=0'):
             db.execute('PRAGMA ' + pragma)
-        if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='generated_fixture'").fetchone():
-            refuse_actual()
+        marked = bool(db.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='generated_fixture'").fetchone())
+        if marked is not (job['kind'] == GENERATED):
+            refuse_actual()                           # a generated ledger for an actual job, or the reverse
         queries = {'shards': 'SELECT stem,sidecar_sha,receipt_sha,row_count FROM shards ORDER BY stem',
                    'observations': 'SELECT embedding_file,array_row,global_index FROM observations '
                                    'ORDER BY embedding_file,array_row'}
@@ -681,6 +793,9 @@ def ledger_identity(job, tally):
             listed.append(index)
         if {s: len(v) for s, v in rows.items()} != {s: v['rows'] for s, v in shards.items()}:
             raise MalformedError('Ledger shard counts differ from its observations')
+        for key, found in (('shards', len(shards)), ('observations', total)):
+            if job['expected'][key] not in (None, found):
+                raise ChangedInputError(f'The ledger holds {found} {key}; the job binds {job["expected"][key]}')
         page = {name: db.execute(f'PRAGMA {name}').fetchone()[0] for name in ('page_size', 'page_count')}
     except sqlite3.OperationalError as error:
         if within():
@@ -755,8 +870,12 @@ def shard_facts(stem, ledger, indices, store, graphs, limits, current):
         'npz_sha256': _scalar(receipt.get('npz_sha256'), (str,)),
         'sidecar_sha256': _scalar(receipt.get('sidecar_sha256'), (str,)),
         'code': _hashes(dependencies.get('code')), 'atom_inputs': _hashes(dependencies.get('atom_inputs'))}
-    check('store_receipt_differs_from_ledger', sha == ledger['receipt_sha256'])
-    check('committed_sidecar_digest_differs_from_ledger', receipt.get('sidecar_sha256') == ledger['sidecar_sha256'])
+    # Source identity, not a finding: the ledger binds these two digests. A difference stops the census.
+    if sha != ledger['receipt_sha256']:
+        raise ChangedInputError(f'{stem}: the store receipt is not the one the ledger binds; nothing is published')
+    if receipt.get('sidecar_sha256') != ledger['sidecar_sha256']:
+        raise ChangedInputError(f'{stem}: the store receipt commits another sidecar than the ledger binds; '
+                                'nothing is published')
     check('store_receipt_incomplete_or_other_schema',
           receipt.get('complete') is True and receipt.get('schema') == GRAPH_SCHEMA)
     check('store_receipt_rows_differ_from_ledger', counts['rows'] == ledger['rows'])
@@ -792,7 +911,7 @@ def shard_facts(stem, ledger, indices, store, graphs, limits, current):
 
     record['tables'] = {}
     for name, folder in (('sidecar', store), *((t, graphs) for t in TABLES)):
-        held = folder.open(f'{stem}.{name}.parquet', 1 << 62)
+        held = folder.open(f'{stem}.{name}.parquet', limits['max_table_bytes'])
         try:
             fact = parquet_footer(held, limits)
         finally:
@@ -821,7 +940,7 @@ def shard_facts(stem, ledger, indices, store, graphs, limits, current):
     else:
         record['relation_rows_below_672_per_ok_image'] = None
 
-    held = store.open(f'{stem}.npz', 1 << 62)
+    held = store.open(f'{stem}.npz', limits['max_store_bytes'])
     try:
         record['store'] = store_directory(held, limits)
     finally:
@@ -861,9 +980,10 @@ def bank_facts(bank, shards, rows, limits):
         problems.append('pointer_array_or_token_count_inconsistent')
     if nnz is None or min(sizes.values()) < 2 * nnz:
         problems.append('flat_member_shorter_than_two_bytes_per_value')
-    if done.get('complete') is not True or done.get('layout_sha256') != sha or any(
-            done.get(k) != layout.get(k) for k in ('rows', 'tokens', 'nnz')):
-        problems.append('completion_receipt_disagrees_with_layout')
+    if done.get('layout_sha256') != sha:              # source identity: the completion receipt binds the layout
+        raise ChangedInputError('layout.json is not the file its completion receipt binds; nothing is published')
+    if done.get('complete') is not True or any(done.get(k) != layout.get(k) for k in ('rows', 'tokens', 'nnz')):
+        problems.append('completion_receipt_counts_disagree_with_layout')
     products = done.get('products') if isinstance(done.get('products'), dict) else {}
     return {'layout_sha256': sha, 'layout_bytes': size, 'layout_keys': sorted(layout)[:64], 'rows': total,
             'tokens': tokens, 'nnz': nnz, 'parts_in_layout': len(parts), 'parts_of_this_generation': len(named),
@@ -886,10 +1006,9 @@ def _batch_name(index):
     return f'batch_{index:04d}.json'
 
 
-def _load_batch(folder, index, stems, binding, tally):
+def _load_batch(folder, index, stems, binding, tally, note=None):
     """A checkpoint read back and validated: self-digest, binding and the exact shard slice it must cover."""
-    data = _read_fd(folder, _batch_name(index))
-    tally.readback('checkpoint_bytes_read_back', len(data))
+    data = _read_fd(folder, _batch_name(index), tally, 'checkpoint_bytes_read_back')
     try:
         batch = json.loads(data)
         body = batch['body']
@@ -901,32 +1020,44 @@ def _load_batch(folder, index, stems, binding, tally):
     if not fine:
         raise ChangedInputError(f'Checkpoint {_batch_name(index)} is malformed or belongs to another operation; '
                                 'nothing is overwritten and the census does not continue')
+    if note is not None:
+        note(_batch_name(index), data)
     return body
 
 
-def _read_fd(folder, name, limit=64 << 20):
+def _read_fd(folder, name, tally, counter):
+    """Read back one of our own files: its pinned size is debited to the read-back allowance before any byte."""
     fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=folder)
     try:
-        if os.fstat(fd).st_size > limit:
-            raise ResourceBoundError(f'{name} is above its bound')
+        size = os.fstat(fd).st_size
+        tally.readback(counter, size)                         # refused here, before the read, if it does not fit
         data = b''
-        while True:
-            part = os.read(fd, 1 << 20)
+        while len(data) < size:
+            part = os.read(fd, size - len(data))
             if not part:
-                return data
+                break
             data += part
+        if len(data) != size or os.read(fd, 1):
+            raise ChangedInputError(f'{name} changed size while it was read back')
+        return data
     finally:
         os.close(fd)
 
 
-def census(job, job_sha256, folder, fault=None, phases=None):
+def census(job, job_sha256, folder, fault=None, phases=None, commit=None):
     """Run or resume the census inside the pinned output directory ``folder`` (a descriptor). Returns the
     accounting of this attempt. ``fault`` is a generated-test hook; it cannot skip a check."""
     phases = {} if phases is None else phases
     limits, mark = job['limits'], time.monotonic()
     devices = protect(job)
     tally = Tally(limits)
-    opened = []
+    opened, published = [], {}
+
+    def note(name, data):
+        """Commit one of our files the moment it has been read back: to the report and, live, to the supervisor."""
+        published[name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+        if commit is not None:
+            commit(name, published[name])
     try:
         city = Folder(job['city_root'], tally, 'city')
         opened.append(city)
@@ -942,8 +1073,14 @@ def census(job, job_sha256, folder, fault=None, phases=None):
             tally['path_identity_checks'] += 1
             if path_identity(job['ledger_path']) != ledger_named:
                 raise ChangedInputError('The ledger is no longer the file at its declared path')
-        for root in (city, bank):                     # generated sources only: both roots must carry the marker
-            try:
+        for root in (city, bank):
+            if job['kind'] == ACTUAL:                 # an admitted actual source must NOT look generated
+                try:
+                    os.stat(FIXTURE_MARKER, dir_fd=root.fd, follow_symlinks=False)
+                except FileNotFoundError:
+                    continue
+                raise CensusRefused(f'{root.label} carries a generated-fixture marker but the job is actual')
+            try:                                      # a generated source must carry the marker in both roots
                 marker, _, _ = read_json(root, FIXTURE_MARKER, limits['max_json_bytes'])
             except FileNotFoundError:
                 refuse_actual()
@@ -962,6 +1099,8 @@ def census(job, job_sha256, folder, fault=None, phases=None):
             if found != set(shards):
                 raise ChangedInputError(f'The {label} receipts on disk differ from the shards the ledger names')
         verified, verified_sha, _ = read_json(city, 'verify_complete.json', limits['max_json_bytes'])
+        if job['expected']['verify_complete_sha256'] not in (None, verified_sha):
+            raise ChangedInputError('verify_complete.json differs from the digest the job binds')
         generation = {'verification_sha256': verified_sha,
                       **{k: _scalar(verified.get(k), (int, bool, str)) for k in (
                           'complete', 'schema', 'scope', 'production_complete', 'all_rows_covered', 'rows_expected',
@@ -969,6 +1108,10 @@ def census(job, job_sha256, folder, fault=None, phases=None):
                           'atom_join_sampled_images', 'sample_per_shard', 'verifier_sha256')},
                       'code': _hashes(verified.get('code'))}
         banked = bank_facts(bank, shards, rows, limits)
+        for key, found in (('bank_complete_sha256', banked['complete_sha256']),
+                           ('bank_layout_sha256', banked['layout_sha256'])):
+            if job['expected'][key] not in (None, found):
+                raise ChangedInputError(f'{key} differs from the digest the job binds')
         phases['inventory_generation_and_bank_s'] = time.monotonic() - mark
         mark = time.monotonic()
         stems, size = sorted(shards), limits['batch_shards']
@@ -978,7 +1121,7 @@ def census(job, job_sha256, folder, fault=None, phases=None):
             raise ChangedInputError('Checkpoints are not a contiguous prefix of this operation')
         bodies = []
         for index in range(len(existing)):            # resume: validate, then prove the sources are unchanged
-            body = _load_batch(folder, index, slices[index], binding, tally)
+            body = _load_batch(folder, index, slices[index], binding, tally, note)
             for key, identity in body['identities'].items():
                 label, _, name = key.rpartition('/')
                 where = {'city/store': store, 'city/graphs': graphs}[label]
@@ -1001,12 +1144,10 @@ def census(job, job_sha256, folder, fault=None, phases=None):
             body = {'schema': SCHEMA, 'batch': index, 'binding': binding, 'shards': records,
                     'identities': {k: tally.snapshot[k] for k in sorted(set(tally.snapshot) - before)}}
             data = _dump({'body': body, 'body_sha256': hashlib.sha256(_dump(body)).hexdigest()})
-            if tally['checkpoint_bytes_written'] + len(data) > limits['max_output_bytes']:
-                raise ResourceBoundError('Checkpoints would exceed the declared output bound')
+            tally.reserve_output('checkpoint_bytes_written', len(data))
             _write_exclusive(folder, _batch_name(index), data)
-            tally['checkpoint_bytes_written'] += len(data)
             tally['checkpoint_files'] += 1
-            bodies.append(_load_batch(folder, index, slices[index], binding, tally))     # read back what is durable
+            bodies.append(_load_batch(folder, index, slices[index], binding, tally, note))     # read back what is durable
             if fault == ('exit_after_batches', index + 1):
                 os._exit(17)
         phases['shard_headers_and_checkpoints_s'] = time.monotonic() - mark
@@ -1026,7 +1167,14 @@ def census(job, job_sha256, folder, fault=None, phases=None):
         records = {stem: record for body in bodies for stem, record in body['shards'].items()}
         tables = [t for r in records.values() for t in r['tables'].values()]
         document = {
-            'schema': SCHEMA, 'kind': GENERATED, 'binding': binding, 'ledger': {
+            'schema': SCHEMA, 'kind': job['kind'], 'binding': binding,
+            'source_qualification': 'none. This is a diagnostic census of metadata. It was published because the '
+                                    'bound source identities held (ledger, shard and observation counts, '
+                                    'verification and bank receipts, each store receipt and its committed '
+                                    'sidecar digest, the layout its completion receipt binds). Structural '
+                                    'findings, including tables with several row groups, are recorded and do '
+                                    'not stop it; a census with findings qualifies no source and no row.',
+            'ledger': {
                 k: ledger[k] for k in ('sha256', 'bytes', 'shards', 'observations', 'page_size', 'page_count')},
             'generation': generation, 'bank': banked, 'shards': records,
             'summary': {
@@ -1034,6 +1182,8 @@ def census(job, job_sha256, folder, fault=None, phases=None):
                 'shards_with_gapped_national_ids': sum(not r['national_ids_contiguous'] for r in records.values()),
                 'tables': len(tables), 'tables_with_one_row_group': sum(len(t['row_groups']) == 1 for t in tables),
                 'tables_with_no_row_group': sum(not t['row_groups'] for t in tables),
+                'tables_with_more_than_one_row_group': sum(len(t['row_groups']) > 1 for t in tables),
+                'bank_structural_discrepancies': len(banked['structural_discrepancies']),
                 'row_groups_spanning_ids_that_are_not_rows_of_the_shard': sum(
                     bool(c and c['not_rows_of_this_shard']) for t in tables for c in t['coverage']),
                 'row_groups_without_global_index_statistics': sum(
@@ -1052,15 +1202,16 @@ def census(job, job_sha256, folder, fault=None, phases=None):
                 'independent visits, purposes, exposure, orientation/support, any feature value',
                 'the scientific-interface questions (final-layer pooled semantic cosine, occludes "none")']}
         data = _dump(document)
-        if len(data) > limits['max_output_bytes']:
-            raise ResourceBoundError('The census document would exceed the declared output bound')
+        tally.reserve_output('output_bytes_written', len(data))
+        if (tally['checkpoint_bytes_read_back'] + tally['output_bytes_read_back'] + len(data)
+                > limits['max_readback_bytes']):
+            raise ResourceBoundError('The census could not be read back within max_readback_bytes; not published')
         sources_still_named()                         # last check; what follows is the publication itself
         _write_exclusive(folder, 'census.json', data)
-        tally['output_bytes_written'] += len(data)
-        back = _read_fd(folder, 'census.json')
-        tally.readback('output_bytes_read_back', len(back))
+        back = _read_fd(folder, 'census.json', tally, 'output_bytes_read_back')
         if back != data:
             raise ChangedInputError('The published census differs from what was written')
+        note('census.json', back)
         phases['assembly_publication_and_readback_s'] = time.monotonic() - mark
         return {'census_sha256': hashlib.sha256(data).hexdigest(), 'census_bytes': len(data),
                 'accounting': dict(tally),
@@ -1073,7 +1224,7 @@ def census(job, job_sha256, folder, fault=None, phases=None):
                                              'checkpoint/output read-back (max_readback_bytes); see process_io'},
                 'range_chain_sha256': tally.chain.hexdigest(),
                 'files_in_final_snapshot': len(tally.snapshot), 'ledger': ledger, 'devices': devices,
-                'batches': len(slices), 'batches_resumed': len(existing),
+                'batches': len(slices), 'batches_resumed': len(existing), 'published': published,
                 'planned_files': planned_files(len(stems))}
     finally:
         for directory in opened:
@@ -1105,19 +1256,27 @@ def main(argv):
     """The supervised worker. ``argv``: job path, job digest, directory descriptor, attempt, launch time, fault."""
     job_path, job_sha256, folder, attempt, launched = argv[0], argv[1], int(argv[2]), int(argv[3]), float(argv[4])
     fault = tuple(json.loads(argv[5])) if len(argv) > 5 and argv[5] else None
+    channel = int(argv[6]) if len(argv) > 6 and argv[6] else None
     entered = time.monotonic()
+
+    def commit(name, entry):
+        """One line per durable file on the supervisor's pipe: an inventory the output folder cannot rewrite."""
+        if channel is not None:
+            os.write(channel, (json.dumps({'name': name, **entry}, sort_keys=True) + '\n').encode())
     loader = globals().get('__loader__')
     report = {'schema': SCHEMA + '/worker', 'attempt': attempt, 'state': 'failed', 'pid': os.getpid(),
               'code_bundle_sha256': getattr(loader, 'bundle_sha256', None),
               'phases_s': {'launch_to_main': entered - launched}}
     code = 3
     try:
+        if fault and fault[0] == 'chatter':            # generated-test hook: output beyond the log bound
+            os.write(2, b'x' * fault[1])
         mark = time.monotonic()
         import pyarrow.parquet  # noqa: F401  (charged here, not hidden in the first footer)
         import sqlite3  # noqa: F401
         report['phases_s']['imports_pyarrow_sqlite'] = time.monotonic() - mark
-        job = validate_job(json.loads(bounded_bytes(job_path, MAX_JOB_BYTES, job_sha256)))
-        report.update(census(job, job_sha256, folder, fault, report['phases_s']))
+        job = validate_job(json.loads(bounded_bytes(job_path, MAX_JOB_BYTES, job_sha256)), job_sha256)
+        report.update(census(job, job_sha256, folder, fault, report['phases_s'], commit))
         report['state'], code = 'completed', 0
     except BaseException as error:
         report['error'] = {'type': type(error).__name__, 'message': str(error)[:2000]}
@@ -1127,7 +1286,13 @@ def main(argv):
         report.update(process_io=process_io(), launch_to_report_s=time.monotonic() - launched,
                       rusage={'user_cpu_s': usage.ru_utime, 'system_cpu_s': usage.ru_stime,
                               'peak_rss_bytes': usage.ru_maxrss * 1024})
-        _write_exclusive(folder, f'worker_{attempt:03d}.json', _dump(report))
+        data = _dump(report)
+        if len(data) > REPORT_MAX:                    # the report has a fixed reservation; never write past it
+            report = {k: report.get(k) for k in ('schema', 'attempt', 'pid', 'code_bundle_sha256')}
+            report.update(state='failed', error={'type': 'ResourceBoundError', 'message': 'worker report above its bound'})
+            data, code = _dump(report), 4
+        _write_exclusive(folder, f'worker_{attempt:03d}.json', data)
+        commit(f'worker_{attempt:03d}.json', {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
     return code
 
 
@@ -1138,7 +1303,7 @@ CENSUS_BOOTSTRAP = BOOTSTRAP[:-len(_TAIL)] + ('from scripts.landscape_qualificat
                                               'raise SystemExit(header_census.main(sys.argv[3:]))\n')
 
 
-def attempts(folder, profile, job_sha256, bundle_sha256, io=None):
+def attempts(folder, profile, job_sha256, bundle_sha256, io=None, max_attempts=MAX_ATTEMPTS):
     """(next attempt index, wall seconds charged so far), from the durable records only.
 
     Three records per attempt, as in the reviewed supervisor ledger: the claim (grant), the closure record
@@ -1191,11 +1356,16 @@ def attempts(folder, profile, job_sha256, bundle_sha256, io=None):
                     final = json.loads(load(final_name))
                     durable = finite_duration(final['entry_to_closure_record_durable_s'], 'final', 0.0, 1e9)
                     written = finite_duration(final['closure_record_write_s'], 'final', 0.0, 1e9)
+                    written += finite_duration(final['artifact_verification_s'], 'final', 0.0, 1e9)
+                    expected_state = ('overrun' if durable > grant else closure['state']
+                                      if final['artifacts_verified'] is True and final['artifacts_changed'] == []
+                                      else 'publication_changed')
                     fine = (set(final) == FINAL_FIELDS and final['schema'] == SCHEMA and final['attempt'] == index
                             and final['closure_record_sha256'] == hashlib.sha256(data).hexdigest()
                             and final['closure_record_bytes'] == len(data) and final['claim_wall_s'] == grant
                             and final['recorded_state'] == closure['state']
-                            and final['final_state'] == ('overrun' if durable > grant else closure['state'])
+                            and final['final_state'] == expected_state
+                            and type(final['artifacts_verified']) is bool
                             and abs(final['prior_charged_wall_s'] - spent) <= 1e-9
                             and durable >= charged and written <= durable
                             # the two measured intervals do not overlap, so the total must cover their sum
@@ -1207,8 +1377,9 @@ def attempts(folder, profile, job_sha256, bundle_sha256, io=None):
             if not fine:
                 raise ChangedInputError(f'{closure_name} or {final_name} is malformed or contradicts its attempt')
         spent += charge
-    if len(claims) >= MAX_ATTEMPTS:
-        raise ResourceBoundError(f'The census and its single replay are used up ({len(claims)} attempts)')
+    if len(claims) >= min(max_attempts, MAX_ATTEMPTS):
+        raise ResourceBoundError(f'The census and its single replay are used up ({len(claims)} attempts; '
+                                 f'{min(max_attempts, MAX_ATTEMPTS)} allowed, no automatic replay)')
     if profile['max_cumulative_wall_s'] - spent <= profile['closure_reserve_s']:
         raise ResourceBoundError('The cumulative wall budget of the census is exhausted')
     return len(claims), spent
@@ -1223,9 +1394,19 @@ def run_census(job_path, job_sha256, *, overrides=None, python=None, _fault=None
     """
     entered, own, phases = time.monotonic(), resource.getrusage(resource.RUSAGE_SELF), {}
     io, io_before = {}, process_io()
-    job = validate_job(json.loads(bounded_bytes(job_path, MAX_JOB_BYTES, job_sha256)))
+    job = validate_job(json.loads(bounded_bytes(job_path, MAX_JOB_BYTES, job_sha256)), job_sha256)
+    if job['external'] is not None:                   # a job that binds its launch binds its profile too
+        if overrides is not None and overrides != job['external']['profile_overrides']:
+            raise CensusRefused('The profile overrides differ from what the job binds')
+        overrides = job['external']['profile_overrides']
     profile = validate_profile(job['profile'], overrides)
     protect(job)
+    reserved = job['reservation']
+    if reserved['checkpoints_and_census'] < 1:        # before anything is created
+        raise ResourceBoundError(
+            f"max_retained_bytes ({reserved['limit']}) cannot hold the reserved records of {reserved['attempts']} "
+            f"attempt(s) ({reserved['inner_records_per_attempt']} bytes each) and of the outer launcher "
+            f"({reserved['outer_records']} bytes); nothing was written")
     bundle, bundle_sha, _ = code_bundle()
     phases['validation_protection_and_bundle_s'] = time.monotonic() - entered
     run_root = Path(job['run_root'])
@@ -1234,18 +1415,76 @@ def run_census(job_path, job_sha256, *, overrides=None, python=None, _fault=None
     try:
         if 'census.json' in folder.names():
             raise ResourceBoundError('This census is already published; a published census is never rerun in place')
-        attempt, spent = attempts(folder, profile, job_sha256, bundle_sha, io)
+        attempt, spent = attempts(folder, profile, job_sha256, bundle_sha, io, job['max_attempts'])
         grant = min(profile['max_attempt_wall_s'], profile['max_cumulative_wall_s'] - spent)
         volume = os.statvfs(run_root)
         entry = {'host_available_bytes': host_available_bytes(), 'volume_free_bytes': volume.f_bavail * volume.f_frsize}
         entry_check(profile, entry['host_available_bytes'], entry['volume_free_bytes'])
-        folder.write(f'claim_{attempt:03d}.json', _dump({
+        retained_limit = job['limits']['max_retained_bytes']
+        if entry['volume_free_bytes'] < profile['min_volume_free_bytes'] + retained_limit + len(bundle):
+            raise ResourceBoundError('The output volume cannot hold the reserved output and the temporary code '
+                                     'bundle above its free-space floor')
+        claim_data = _dump({
             'schema': SCHEMA, 'attempt': attempt, 'claim_wall_s': grant, 'supervisor_pid': os.getpid(),
-            'job_sha256': job_sha256, 'code_bundle_sha256': bundle_sha, 'prior_charged_wall_s': spent}))
+            'job_sha256': job_sha256, 'code_bundle_sha256': bundle_sha, 'prior_charged_wall_s': spent})
+        if len(claim_data) > CLAIM_MAX:
+            raise RuntimeError('Claim record above its reserved size')
+        folder.write(f'claim_{attempt:03d}.json', claim_data)
+        names = {k: f'{k}_{attempt:03d}.{e}' for k, e in (('claim', 'json'), ('worker', 'json'), ('log', 'log'))}
+        names['log'] = f'worker_{attempt:03d}.log'
+        logged, committed, piped = bytearray(), bytearray(), {'log_discarded_bytes': 0, 'commit_overflow': False}
+        log_r, log_w = os.pipe()
+        com_r, com_w = os.pipe()
+        os.set_blocking(log_r, False)
+        os.set_blocking(com_r, False)
+
+        def drain():
+            """Take what the worker wrote: at most max_log_bytes of its output is kept, the rest is counted."""
+            for fd, keep, limit in ((log_r, logged, job['limits']['max_log_bytes']),
+                                    (com_r, committed, 256 * (reserved['closure_record_bound'] // 256))):
+                while True:
+                    try:
+                        part = os.read(fd, 65536)
+                    except BlockingIOError:
+                        break
+                    if not part:
+                        break
+                    room = max(0, limit - len(keep))
+                    keep += part[:room]
+                    if len(part) > room:
+                        if keep is logged:
+                            piped['log_discarded_bytes'] += len(part) - room
+                        else:
+                            piped['commit_overflow'] = True
+
+        def seal_of(name):
+            """File state of one of our files in the pinned directory: any rewrite, replacement or removal changes it."""
+            st = os.stat(name, dir_fd=folder.fd, follow_symlinks=False)
+            return [st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns]
+
+        def bound_kind(name):
+            return name.startswith(('batch_', 'census.json')) or name in (
+                f'claim_{attempt:03d}.json', f'worker_{attempt:03d}.json', f'worker_{attempt:03d}.log')
+
+        def artifacts(seals=None):
+            """Digest and size of everything this attempt must leave behind, read through the pinned directory.
+            With ``seals``, the file state around each read is kept: the seal of exactly the bytes hashed here."""
+            out = {}
+            for name in folder.names():
+                if bound_kind(name):
+                    before = seal_of(name)
+                    size = before[2]
+                    if size > retained_limit:                  # above the whole reservation: sized, not read
+                        out[name] = {'sha256': None, 'bytes': size}
+                        continue
+                    body = folder.read(name, retained_limit)
+                    io['artifact_bytes_read'] = io.get('artifact_bytes_read', 0) + len(body)
+                    out[name] = {'sha256': hashlib.sha256(body).hexdigest(), 'bytes': len(body)}
+                    if seals is not None:
+                        seals[name] = before if seal_of(name) == before else None
+            return out
         deadline = grant - profile['closure_reserve_s']
         scratch = os.open('.', os.O_TMPFILE | os.O_RDWR, 0o600, dir_fd=folder.fd)
-        log = os.open(f'worker_{attempt:03d}.log', os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600,
-                      dir_fd=folder.fd)
         memory = None
         try:
             view = memoryview(bundle)
@@ -1261,17 +1500,20 @@ def run_census(job_path, job_sha256, *, overrides=None, python=None, _fault=None
             launched = time.monotonic()
             process = subprocess.Popen(
                 [python or sys.executable, '-I', '-B', '-c', CENSUS_BOOTSTRAP, str(memory), bundle_sha, str(job_path),
-                 job_sha256, str(folder.fd), str(attempt), repr(launched), json.dumps(_fault) if _fault else ''],
-                stdin=subprocess.DEVNULL, stdout=log, stderr=log, env=environment, cwd='/',
-                pass_fds=(memory, folder.fd), start_new_session=True, preexec_fn=_limits(profile))
+                 job_sha256, str(folder.fd), str(attempt), repr(launched), json.dumps(_fault) if _fault else '',
+                 str(com_w)],
+                stdin=subprocess.DEVNULL, stdout=log_w, stderr=log_w, env=environment, cwd='/',
+                pass_fds=(memory, folder.fd, com_w), start_new_session=True, preexec_fn=_limits(profile))
         finally:
             os.close(scratch if memory is None else memory)
-            os.close(log)
+            os.close(log_w)
+            os.close(com_w)
         phases['ledger_entry_claim_and_launch_s'] = launched - entered - phases['validation_protection_and_bundle_s']
         state, samples, peak, lowest = None, 0, 0, dict(entry)
         try:
             while True:
                 done, status, usage = os.wait4(process.pid, os.WNOHANG)
+                drain()
                 if done:
                     break
                 folder.owned()
@@ -1299,7 +1541,34 @@ def run_census(job_path, job_sha256, *, overrides=None, python=None, _fault=None
             except (ProcessLookupError, ChildProcessError):
                 pass
             process.returncode = -signal.SIGKILL
+            os.close(log_r)
+            os.close(com_r)
             raise
+        drain()
+        os.close(log_r)
+        os.close(com_r)
+        folder.write(names['log'], bytes(logged))              # written here, so its digest is known, not adopted
+        expected, commit_ok = {}, not piped['commit_overflow']
+        for line in bytes(committed).split(b'\n'):
+            if not line:
+                continue
+            try:
+                entry = json.loads(line)
+                fine = (set(entry) == {'name', 'bytes', 'sha256'} and isinstance(entry['name'], str)
+                        and type(entry['bytes']) is int and isinstance(entry['sha256'], str)
+                        and bool(_SHA.match(entry['sha256']))
+                        and (entry['name'] in ('census.json', names['worker']) or bool(
+                            re.fullmatch(r'batch_\d{4}\.json', entry['name'])))
+                        and expected.get(entry['name'], entry) == entry)
+            except (ValueError, TypeError):
+                fine = False
+            if not fine:
+                commit_ok = False
+                continue
+            expected[entry['name']] = entry
+        expected = {n: {'sha256': e['sha256'], 'bytes': e['bytes']} for n, e in expected.items()}
+        expected[names['claim']] = {'sha256': hashlib.sha256(claim_data).hexdigest(), 'bytes': len(claim_data)}
+        expected[names['log']] = {'sha256': hashlib.sha256(bytes(logged)).hexdigest(), 'bytes': len(logged)}
         reaped = time.monotonic()
         process.returncode = os.waitstatus_to_exitcode(status)
         phases['launch_to_reaped_s'] = reaped - launched
@@ -1319,8 +1588,25 @@ def run_census(job_path, job_sha256, *, overrides=None, python=None, _fault=None
         if state is None:
             complete = (process.returncode == 0 and isinstance(report, dict) and report.get('state') == 'completed'
                         and report.get('attempt') == attempt and report.get('code_bundle_sha256') == bundle_sha
-                        and census_sha is not None and report.get('census_sha256') == census_sha)
+                        and census_sha is not None and report.get('census_sha256') == census_sha
+                        # the inventory the worker committed over the pipe while each file became durable
+                        and commit_ok and expected.get(names['worker'], {}).get('sha256') == report_sha
+                        and expected.get('census.json', {}).get('sha256') == census_sha
+                        and report.get('published') == {n: v for n, v in expected.items() if n not in names.values()}
+                        and sum(n.startswith('batch_') for n in expected) == report.get('batches'))
             state = 'completed' if complete else 'worker_failed'
+        try:
+            kept = artifacts()
+            retained = sum(v['bytes'] for v in kept.values()) + sum(
+                os.stat(n, dir_fd=folder.fd, follow_symlinks=False).st_size for n in folder.names() if n not in kept)
+        except (OSError, ResourceBoundError):
+            kept, retained = {}, None
+        # Every committed file must be present and exactly as committed, and nothing else of this kind may exist.
+        consistent = kept == expected
+        inner_limit = retained_limit - reserved['outer_records']
+        fits = retained is not None and retained + reserved['closure_record_bound'] + FINAL_MAX <= inner_limit
+        if state == 'completed' and not (fits and consistent):
+            state = 'worker_failed'                            # above its reservation, or not what was committed
         phases['post_exit_verification_s'] = time.monotonic() - reaped
         after = resource.getrusage(resource.RUSAGE_SELF)
         charged = time.monotonic() - entered
@@ -1343,20 +1629,49 @@ def run_census(job_path, job_sha256, *, overrides=None, python=None, _fault=None
                 k: v - io_before.get(k, 0) for k, v in process_io().items()},
                 'scope': 'this supervisor process from entry until just before this record is written'},
             'unmeasured_residual': 'writing this record: its duration, the durable total and the final state are '
-                                   'in the final record, which is what the ledger charges'}
+                                   'in the final record, which is what the ledger charges',
+            'artifacts': kept, 'retained_bytes': retained, 'expected_artifacts': expected,
+            'retained_reservation': {
+                **reserved, 'before_this_record': retained, 'final_record_bound': FINAL_MAX,
+                'inner_limit': inner_limit, 'fits': fits, **piped,
+                'meaning': 'retained_bytes is the run folder before this record. This record may take up to '
+                           'closure_record_bound and the final record up to final_record_bound; both are checked '
+                           'on the record before it is written. outer_records is set aside for the launcher '
+                           'and watchdog folder.'}}
         if set(closure) != CLOSURE_FIELDS:
             raise RuntimeError('Closure fields differ from the registered schema')
         data = _dump(closure)
+        if len(data) > reserved['closure_record_bound']:
+            raise RuntimeError('Closure record above its reserved size; not written')
         mark = time.monotonic()
         folder.write(f'closure_{attempt:03d}.json', data)
         now = time.monotonic()
-        durable = now - entered                                # entry until the closure record is durable
+        # Every artifact the closure record binds, and the closure record itself, must still be present and
+        # unchanged now that it is durable. The time this takes is measured and inside the durable total.
+        seals, closure_name, final_name = {}, f'closure_{attempt:03d}.json', f'final_{attempt:03d}.json'
+        try:
+            again = artifacts(seals)                           # the seals are taken with this already-priced pass
+            bound = expected if state == 'completed' else kept      # a failed attempt binds what it left
+            changed = sorted(n for n in set(kept) | set(again) | set(bound)
+                             if not kept.get(n) == again.get(n) == bound.get(n))
+            before = seal_of(closure_name)
+            if folder.read(closure_name) != data:
+                changed.append(closure_name)
+            seals[closure_name] = before if seal_of(closure_name) == before else None
+        except (OSError, ResourceBoundError) as error:
+            changed = [f'unreadable: {type(error).__name__}']
+        verified = time.monotonic()
+        durable = verified - entered                           # entry until closure durable and artifacts verified
         final = {
             'schema': SCHEMA, 'attempt': attempt, 'closure_record_sha256': hashlib.sha256(data).hexdigest(),
             'closure_record_bytes': len(data), 'closure_record_write_s': now - mark,
+            'artifact_verification_s': verified - now, 'artifacts_verified': not changed,
+            'artifacts_changed': changed[:16] + ([f'and {len(changed) - 16} more'] if len(changed) > 16 else []),
+            'retained_inner_bytes_with_closure': None if retained is None else retained + len(data),
+            'retained_inner_bound_with_final': None if retained is None else retained + len(data) + FINAL_MAX,
             'entry_to_closure_record_durable_s': durable, 'claim_wall_s': grant, 'recorded_state': state,
-            'final_state': 'overrun' if durable > grant else state, 'prior_charged_wall_s': spent,
-            'cumulative_durable_wall_s': spent + durable,
+            'final_state': 'overrun' if durable > grant else state if not changed else 'publication_changed',
+            'prior_charged_wall_s': spent, 'cumulative_durable_wall_s': spent + durable,
             'unmeasured_residual': 'the write of this final record only: one create-only write and two fsyncs of '
                                    'a record of a few hundred bytes. It is not measured and not bounded here; '
                                    'closure_reserve_s is a scheduling margin, not a limit on any fsync. Without '
@@ -1364,8 +1679,232 @@ def run_census(job_path, job_sha256, *, overrides=None, python=None, _fault=None
                                    'external complete-process timeout must cover this tail.'}
         if set(final) != FINAL_FIELDS:
             raise RuntimeError('Final record fields differ from the registered schema')
-        folder.write(f'final_{attempt:03d}.json', _dump(final))
-        return {**closure, 'state': final['final_state'], 'recorded_state': state, 'final': final,
-                'returned_after_s': time.monotonic() - entered, 'worker_report': report}
+        if len(_dump(final)) > FINAL_MAX:
+            raise RuntimeError('Final record above its reserved size; not written')
+        final_data = _dump(final)
+        folder.write(final_name, final_data)
+        # The last write is now behind us. Before any success is returned: the final record must be exactly what
+        # was written, and every file sealed above (committed artifacts, closure record) must be in the state it
+        # was hashed in, with no other file of these kinds. One small read and one stat per file; no third pass
+        # over contents. Its time is inside the grant and inside the launcher's and the watchdog's wall.
+        mark, late = time.monotonic(), []
+        try:
+            if folder.read(final_name, FINAL_MAX) != final_data:
+                late.append(final_name)
+        except (OSError, ResourceBoundError):
+            late.append(final_name)
+        try:
+            names_now = folder.names()
+        except OSError:
+            names_now, late = [], late + ['unreadable: directory']
+        for name in sorted(set(seals) | {n for n in names_now if bound_kind(n)}):
+            try:
+                current = seal_of(name)
+            except OSError:
+                current = None
+            if seals.get(name) is None or current != seals[name]:
+                late.append(name)
+        returned = time.monotonic() - entered
+        outcome = final['final_state']
+        if outcome == 'completed':
+            outcome = 'publication_changed' if late else 'overrun' if returned > grant else outcome
+        check = {'verified': not late, 'changed': late[:16], 'files_restatted': len(seals), 'seconds': time.monotonic() - mark,
+                 'final_record_sha256': hashlib.sha256(final_data).hexdigest(), 'final_record_bytes': len(final_data),
+                 'meaning': 'state after the last write of this attempt. The final record on disk was written before '
+                            'this check and cannot record it: the state returned here, and recorded by the launcher, '
+                            'decides. Changes after this return are outside any check.'}
+        return {**closure, 'state': outcome, 'recorded_state': state, 'final': final, 'last_write_check': check,
+                'returned_after_s': returned, 'worker_report': report}
     finally:
         folder.close()
+
+
+# ----------------------------------------------------------------------------- external whole-process bound
+
+EXTERNAL_FIELDS = frozenset({'schema', 'state', 'wall_s', 'limits', 'exit_code', 'peak_aggregate_rss_bytes',
+                             'peak_sampled_rchar_bytes', 'samples', 'processes_seen', 'supervisor_result',
+                             'job_sha256', 'covers', 'not_covered', 'record_folder', 'log_discarded_bytes',
+                             'retained'})
+_SUPERVISOR = ('import json, sys\n'
+               'sys.path.insert(0, sys.argv[1])\n'
+               'from scripts.landscape_qualification.city import header_census as H\n'
+               'fault = json.loads(sys.argv[4]) if sys.argv[4] else None\n'
+               'overrides = json.loads(sys.argv[5]) if sys.argv[5] else None\n'
+               'result = H.run_census(sys.argv[2], sys.argv[3], overrides=overrides, _fault=fault)\n'
+               'print(json.dumps({**{k: result.get(k) for k in ("state", "recorded_state", "attempt", "census_sha256")},\n'
+               '                  "last_write_verified": result["last_write_check"]["verified"],\n'
+               '                  "final_record_sha256": result["last_write_check"]["final_record_sha256"]}))\n')
+
+
+def _tree(pid):
+    """``pid`` and its live descendants (the worker runs in its own session, so a process group is not enough)."""
+    seen, queue = [], [pid]
+    while queue:
+        here = queue.pop()
+        seen.append(here)
+        try:
+            for task in os.listdir(f'/proc/{here}/task'):
+                queue += [int(c) for c in Path(f'/proc/{here}/task/{task}/children').read_text().split()]
+        except (OSError, ValueError):
+            pass
+    return seen
+
+
+def launch_bounded(job_path, job_sha256, record_folder=None, *, wall_s=None, rss_bytes=None, rchar_bytes=None,
+                   python=None, overrides=None, _fault=None, interval_s=0.05, ownership_fd=None):
+    """The launcher bound: run the supervisor as a child and kill its whole process tree at ``wall_s``, or when
+    the summed resident memory or the summed read counters exceed their caps.
+
+    Nothing is created before the job has been read under its digest and validated (an actual job that is not
+    admitted is refused here), and before the record folder has been shown canonical, absent or empty, and
+    disjoint from every source and from the run root. Where the job binds ``external``, the folder and limits
+    are taken from it and any argument must repeat it.
+
+    ``wall_s`` runs from entry into this function until the external record is durable. A record that became
+    durable too late is followed by an overrun marker and the call returns ``overrun``. This function cannot
+    bound its own last write or its caller's imports: ``census_watchdog.py`` does, and its verdict decides
+    completion.
+    """
+    began = time.monotonic()
+    job = validate_job(json.loads(bounded_bytes(job_path, MAX_JOB_BYTES, job_sha256)), job_sha256)
+    given = {'record_folder': None if record_folder is None else os.fspath(record_folder), 'wall_s': wall_s,
+             'rss_bytes': rss_bytes, 'rchar_bytes': rchar_bytes, 'profile_overrides': overrides}
+    if job['external'] is not None:
+        if any(v is not None and v != job['external'][k] for k, v in given.items()):
+            raise CensusRefused('The outer record folder, limits or profile overrides differ from what the job binds')
+        given = {k: job['external'][k] for k in given}
+    overrides = given['profile_overrides']
+    record_folder, wall_s, rss_bytes, rchar_bytes = (given[k] for k in ('record_folder', 'wall_s', 'rss_bytes',
+                                                                        'rchar_bytes'))
+    for value in (wall_s, rss_bytes, rchar_bytes):
+        if type(value) not in (int, float) or not 0 < value < 1e15:
+            raise ValueError('External limits must be positive finite numbers')
+    if not isinstance(record_folder, str):
+        raise ValueError('An outer record folder is required')
+    protect(job, record_folder)                       # sources, run root and record folder: before any create
+    reserved = job['reservation']
+    if reserved['checkpoints_and_census'] < 1:
+        raise ResourceBoundError('max_retained_bytes cannot hold the reserved records; nothing was written')
+    if os.path.lexists(record_folder) and (not os.path.isdir(record_folder) or os.path.islink(record_folder)
+                                           or os.listdir(record_folder)):
+        raise ResourceBoundError('An external launch record already exists; one launch only, no automatic replay')
+    if not os.path.isdir(os.path.dirname(record_folder)):
+        raise CensusRefused('The parent of the outer record folder must already exist')
+    os.mkdir(record_folder, 0o700) if not os.path.lexists(record_folder) else None
+    record_folder = Path(record_folder)
+    pinned = Supervision(record_folder)
+    try:
+        if pinned.names():
+            raise ResourceBoundError('An external launch record already exists; one launch only, no automatic replay')
+        if ownership_fd is not None:
+            # The only handoff of the record folder to a caller (the watchdog): written here, after the job was
+            # validated, every path protected, and the folder created or found empty and pinned. Without this
+            # line the caller has no authority over the path the job declares.
+            held = os.fstat(pinned.fd)
+            os.write(ownership_fd, (json.dumps({'job_sha256': job_sha256, 'record_folder': str(record_folder),
+                                                'st_dev': held.st_dev, 'st_ino': held.st_ino}) + '\n').encode())
+        root = str(Path(__file__).resolve().parents[3])
+        log_r, log_w = os.pipe()
+        os.set_blocking(log_r, False)
+        logged, discarded = bytearray(), 0
+
+        def drain():
+            nonlocal discarded
+            while True:
+                try:
+                    part = os.read(log_r, 65536)
+                except BlockingIOError:
+                    return
+                if not part:
+                    return
+                room = max(0, job['limits']['max_log_bytes'] - len(logged))
+                logged.extend(part[:room])
+                discarded += len(part) - min(room, len(part))
+        started = time.monotonic()
+        try:
+            process = subprocess.Popen(
+                [python or sys.executable, '-B', '-c', _SUPERVISOR, root, str(job_path), job_sha256,
+                 json.dumps(_fault) if _fault else '', json.dumps(overrides) if overrides else ''],
+                stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=log_w, cwd='/', start_new_session=True,
+                env={'PATH': '/usr/bin:/bin', 'LC_ALL': 'C.UTF-8', 'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1',
+                     'MKL_NUM_THREADS': '1', 'NUMEXPR_NUM_THREADS': '1', 'CUDA_VISIBLE_DEVICES': '',
+                     'HOME': '/nonexistent', 'TMPDIR': '/nonexistent'})
+        finally:
+            os.close(log_w)
+        state, peak_rss, samples, read, everyone = None, 0, 0, {}, set()
+        while process.poll() is None:
+            drain()
+            tree = _tree(process.pid)
+            everyone.update(tree)
+            rss = 0
+            for pid in tree:
+                seen = _proc(pid)
+                if seen:
+                    rss += seen.get('VmRSS', 0)
+                    read[pid] = max(read.get(pid, 0), seen.get('io', {}).get('rchar', 0))
+            samples += 1
+            peak_rss = max(peak_rss, rss)
+            elapsed = time.monotonic() - began
+            state = ('killed_wall' if elapsed > wall_s else 'killed_rss' if rss > rss_bytes
+                     else 'killed_rchar' if sum(read.values()) > rchar_bytes else None)
+            if state:
+                for pid in sorted(everyone, reverse=True):
+                    try:
+                        os.kill(pid, signal.SIGKILL)
+                    except (ProcessLookupError, PermissionError):
+                        pass
+                break
+            time.sleep(interval_s)
+        output = process.stdout.read(EXTERNAL_MAX)    # one short line; never an unbounded read
+        process.stdout.close()
+        process.wait()
+        drain()
+        os.close(log_r)
+        wall = time.monotonic() - began
+        try:
+            result = json.loads(output.decode().strip().splitlines()[-1])
+        except (ValueError, IndexError):
+            result = None
+        if state is None:
+            state = 'exited' if wall <= wall_s else 'overrun'
+        pinned.write('supervisor.log', bytes(logged))
+        inner = Path(job['run_root']) / 'census'
+        try:
+            inner_bytes = sum(os.lstat(inner / n).st_size for n in os.listdir(inner))
+        except OSError:
+            inner_bytes = 0
+        outer_bound = len(logged) + EXTERNAL_MAX + OVERRUN_MAX + WATCHDOG_MAX
+        retained = {'run_folder_bytes': inner_bytes, 'supervisor_log_bytes': len(logged),
+                    'this_record_bound': EXTERNAL_MAX, 'overrun_marker_bound': OVERRUN_MAX,
+                    'watchdog_record_bound': WATCHDOG_MAX, 'complete_operation_bound': inner_bytes + outer_bound,
+                    'limit': reserved['limit'], 'within_limit': inner_bytes + outer_bound <= reserved['limit']}
+        if state == 'exited' and not retained['within_limit']:
+            state = 'retained_cap_exceeded'
+        record = {'schema': SCHEMA + '/external', 'state': state, 'wall_s': wall,
+                  'limits': {'wall_s': wall_s, 'aggregate_rss_bytes': rss_bytes, 'aggregate_rchar_bytes': rchar_bytes},
+                  'exit_code': process.returncode, 'peak_aggregate_rss_bytes': peak_rss,
+                  'peak_sampled_rchar_bytes': sum(read.values()), 'samples': samples, 'processes_seen': len(everyone),
+                  'supervisor_result': result, 'job_sha256': job_sha256, 'record_folder': str(record_folder),
+                  'log_discarded_bytes': discarded, 'retained': retained,
+                  'covers': 'this launcher from entry: job validation and path protection, supervisor interpreter '
+                            'start and imports, ledger and entry checks, the worker, publication, closure and '
+                            'final-record writes, supervisor exit, the supervisor log write',
+                  'not_covered': 'the caller\'s interpreter start and imports, and writing this record; the '
+                                 'watchdog covers both. Memory and read counters are sampled every '
+                                 f'{interval_s} s: peaks between samples and reads of a process that exits '
+                                 'between samples are missed; this launcher\'s own use is not in them'}
+        if set(record) != EXTERNAL_FIELDS:
+            raise RuntimeError('External record fields differ from the registered schema')
+        data = _dump(record)
+        if len(data) > EXTERNAL_MAX:
+            raise RuntimeError('External record above its reserved size; not written')
+        pinned.write('external_000.json', data)
+        total = time.monotonic() - began
+        if total > wall_s and state == 'exited':      # durable, but too late: say so durably and to the caller
+            pinned.write('external_overrun_000.json', _dump({
+                'schema': SCHEMA + '/external-overrun', 'entry_to_record_durable_s': total, 'wall_s': wall_s,
+                'external_record_sha256': hashlib.sha256(data).hexdigest()}))
+            return {**record, 'state': 'overrun', 'recorded_state': state, 'entry_to_record_durable_s': total}
+        return record
+    finally:
+        pinned.close()

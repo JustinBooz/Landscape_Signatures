@@ -9,6 +9,8 @@ import os
 import shutil
 import sqlite3
 import struct
+import subprocess
+import sys
 import tempfile
 import time
 import unittest
@@ -19,6 +21,7 @@ import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from . import census_watchdog as W
 from . import header_census as H
 from .receipts import ChangedInputError, ResourceBoundError
 
@@ -30,7 +33,67 @@ SHARDS = {  # stem -> (first national row of the embedding file, national ids of
     'native_b-000001': (1200, (0, 1, 2, 3), 'ok', {}, None),                            # contiguous ids
     'native_b-000002': (1300, (5, 6), 'undecodable', {}, None),                          # no decodable image
     'native_c-000001': (1400, (2, 50, 51), 'ok', {}, 'null_column')}
+# Column sets of the ACTUAL producer. Sidecar, scenes and edges: names and Arrow types of the one footer per
+# table that root's C0 inventory recorded (C0_source_metadata.json). Nodes and relations: names from the
+# producer source text (scene_graph_assemble_fast.py, node_geometry, scene_graph_verify.FIELDS); no footer of
+# either was ever inspected, so their types are what pandas/pyarrow derive from the Python values written.
+def _types(text):
+    kinds = {'i32': I32, 'i64': I64, 'i16': pa.int16(), 'u8': pa.uint8(), 'f4': pa.float32(), 'f8': F8, 'b': B,
+             's': LS, 'li': pa.list_(I64), 'lf': pa.list_(F8)}
+    return {name: kinds[kind] for name, kind in (item.split(':') for item in text.split())}
+
+
+SIDECAR_TYPES = _types(
+    'global_index:i32 image_uid:s embedding_file:s row_index_in_file:i32 sample_key:s image_type:s E:u8 U:u8 C:u8 '
+    'E_bits_hex:s place:i32 source:s status:s reason:s support_patches:i64 stream_identity_cos:f4 array_row:i64 '
+    'camera_json:s pixel_sha256:s atom_codes_sha256:s')
+SCENES_TYPES = _types(
+    'global_index:i64 image_uid:s embedding_file:s row_index_in_file:i64 sample_key:s image_type:s source:s '
+    'place:i64 E:i64 U:i64 C:i64 status:s reason:s lv95_easting:f8 lv95_northing:f8 stl_type:i16 capture_date:s '
+    'camera_make:s camera_model:s fov_variant:s context_missing_json:s schema:s provenance_json:s camera_json:s '
+    'pixel_sha256:s atom_codes_sha256:s support_patches:i64 stream_identity_cos:f8 fov_known:b fov_x_out:f8 '
+    'mass_landscape:f8 mass_mixed:f8 mass_capture:f8 mass_weak:f8 mass_tunnel:f8 top_atoms:s reason_missing:s '
+    'extractor_version:s moge:s store_sha256:s mass_total:f8')
+NODES_TYPES = _types(
+    'global_index:i64 layer:i64 depth:i64 heap_id:i64 group_d2:i64 group_d1:i64 exists:b reason_missing:s '
+    'store_ref:s patches:i64 area_share:f8 row_min:i64 row_max:i64 col_min:i64 col_max:i64 centroid_row:f8 '
+    'centroid_col:f8 pieces:i64 largest_piece_share:f8 pieces_8c:i64 largest_piece_share_8c:f8 '
+    'cls_attention_heads:lf head_dispersion_mean:f8 nonE_attention_share:f8 boundary_share:f8 dist_m:f8 '
+    'dist_tier:s logdepth_mad:f8 logdepth_iqr:f8 left_right:s above_below_horizon:s reason_horizon:s '
+    'surface_orientation:s reason_orientation:s orientation_shares:lf orientation_frame:s valid_depth_share:f8 '
+    'normal_valid_share:f8 depth_reason:s cls_removed_heads:lf patch_removed_heads:lf all_atom_count:i64 atoms:s '
+    'mass_landscape:f8 mass_mixed:f8 mass_capture:f8 mass_weak:f8 mass_tunnel:f8 word_reference_count:i64 '
+    'word_reference_underpowered:b distance_zone:s distance_band_m:lf distance_band_interpretation:s '
+    'depth_reliability_json:s ground_geometry_m:f8 ground_moge_m:f8 ground_reason:s terms_measured.templated:s '
+    'term_evidence_measured.templated:s terms_open.bare:s term_evidence_open.bare:s')
+EDGES_TYPES = _types(
+    'global_index:i64 layer:i64 node_a:i64 node_b:i64 both_exist:b reason:s attention_a_to_b:f8 '
+    'attention_a_to_b_head_sd:f8 attention_b_to_a:f8 attention_b_to_a_head_sd:f8 touches:b shared_boundary_4c:i64 '
+    'contact_8c_only:b semantic_cos:f8 shared_top_atoms:i64 shared_atoms:li shared_terms_json:s a_left_of_b:b '
+    'a_above_b_in_image:b above_below_horizon:li horizon_reason:s dist_a_m:f8 dist_b_m:f8 tier_a:s tier_b:s '
+    'relative_depth:s depth_reason:s boundary_pairs:i64 boundary_valid_pairs:i64 boundary_jump_pairs:i64 '
+    'boundary_jump_share:f8 boundary_relation:s boundary_reason:s occludes:s front_behind:s occlusion_reason:s '
+    'boundary_sensitivity_json:s')
+RELATIONS_TYPES = _types(
+    'global_index:i64 layer:i64 node_middle:i64 node_a:i64 node_b:i64 depth_between:b depth_reason:s '
+    'image_segment_t:f8 image_line_residual:f8 interpretation:s')
+#: The observation table exactly as scripts/landscape_qualification/national/identity_join.py creates it
+#: (sha256 534f844f...2c5e, line 692), and its shards table (line 680).
+C0_SHARDS_DDL = 'CREATE TABLE shards(stem TEXT PRIMARY KEY,sidecar_sha TEXT,receipt_sha TEXT,row_count INTEGER)'
+C0_OBSERVATIONS_DDL = (
+    'CREATE TABLE observations(global_index INTEGER PRIMARY KEY,image_uid TEXT UNIQUE NOT NULL,embedding_file TEXT '
+    'NOT NULL,row_index_in_file INTEGER,sample_key TEXT,image_type TEXT,source TEXT,array_row INTEGER,status TEXT,'
+    'pixel_sha256 TEXT,E_bits_hex TEXT,camera_json TEXT,camera_sha256 TEXT,place INTEGER,source_capture_group TEXT,'
+    'source_view_group TEXT,provider TEXT,source_identity_status TEXT,UNIQUE(embedding_file,array_row))')
 CITY_OF = lambda index: 'biel' if index % 2 else 'zurich'                                # mixed inside every shard
+
+
+# Member names np.savez receives in scene_graph_pass.extract_shard besides the four written explicitly below.
+STORE_OTHER_MEMBERS = (
+    'ncut lam al_q al_s raw_q raw_s cls_part pp pp_sd nonE_share cnt boundary_share stream_identity_cos atom_id '
+    'atom_w atom_mass cell_valid node_dist node_logdepth_mad node_logdepth_iqr node_tier node_valid_share '
+    'node_normal_valid_share node_orientation node_orientation_shares node_horizon node_ground_geometry_m '
+    'node_ground_moge_m fov_known fov_x_out cls_removed patch_removed row_ok cell_normals').split()
 
 
 def sha(path):
@@ -43,22 +106,35 @@ def table(rows, types):
     return pa.table({n: pa.array([r.get(n) for r in rows], type=t) for n, t in types.items()})
 
 
-def make_fixture(root, shards=SHARDS):
+def savez(path, zip64=False, **arrays):
+    """np.savez; with ``zip64`` through the same writer with its ZIP64 threshold lowered, so that zipfile itself
+    emits ZIP64 extra fields, the ZIP64 end record and its locator, as it does for archives beyond 2 GiB."""
+    if not zip64:
+        return np.savez(path, **arrays)
+    limit = zipfile.ZIP64_LIMIT
+    zipfile.ZIP64_LIMIT = 64
+    try:
+        np.savez(path, **arrays)
+    finally:
+        zipfile.ZIP64_LIMIT = limit
+
+
+def make_fixture(root, shards=SHARDS, markers=True, zip64=False):
     root = Path(root)
     city, bank, ledger_dir = root / 'src' / 'city', root / 'src' / 'bank', root / 'ledger'
     for folder in (city / 'store', city / 'graphs', bank, ledger_dir):
         folder.mkdir(parents=True)
     marker = json.dumps({'schema': H.FIXTURE_SCHEMA, 'contains_measurements': False})
-    (city / H.FIXTURE_MARKER).write_text(marker)
-    (bank / H.FIXTURE_MARKER).write_text(marker)
+    if markers:
+        (city / H.FIXTURE_MARKER).write_text(marker)
+        (bank / H.FIXTURE_MARKER).write_text(marker)
     code = {'scene_graph_pass.py': 'a' * 64, 'scene_graph_assemble.py': 'b' * 64}
     db = sqlite3.connect(ledger_dir / 'identity.sqlite')
-    db.execute('CREATE TABLE generated_fixture(note TEXT)')
-    db.execute('CREATE TABLE shards(stem TEXT PRIMARY KEY,sidecar_sha TEXT,receipt_sha TEXT,row_count INTEGER)')
-    db.execute('CREATE TABLE observations(global_index INTEGER PRIMARY KEY,image_uid TEXT UNIQUE NOT NULL,'
-               'embedding_file TEXT NOT NULL,row_index_in_file INTEGER,sample_key TEXT,image_type TEXT,source TEXT,'
-               'array_row INTEGER,status TEXT,pixel_sha256 TEXT,E_bits_hex TEXT,camera_json TEXT,camera_sha256 TEXT,'
-               'place INTEGER,UNIQUE(embedding_file,array_row))')
+    if markers:
+        db.execute('CREATE TABLE generated_fixture(note TEXT)')
+    db.execute(C0_SHARDS_DDL)
+    db.execute(C0_OBSERVATIONS_DDL)
+    db.execute('CREATE TABLE manifest(global_index INTEGER PRIMARY KEY, image_uid TEXT)')   # other C0 tables exist
     parts, total = [], 0
     for stem, (first, offsets, status, absent, flag) in shards.items():
         ids, n = [first + o for o in offsets], len(offsets)
@@ -69,11 +145,7 @@ def make_fixture(root, shards=SHARDS):
                               'status': status, 'support_patches': 500 + k}
         sidecar = [{**ident(i, k), 'array_row': k, 'E_bits_hex': f'{i:016x}', 'E': 9, 'place': 77 + i,
                     'source': CITY_OF(i), 'camera_json': json.dumps({'note': SENTINEL})} for k, i in enumerate(ids)]
-        pq.write_table(table(sidecar, {
-            'global_index': I32, 'image_uid': LS, 'embedding_file': LS, 'row_index_in_file': I32, 'sample_key': LS,
-            'image_type': LS, 'E': pa.uint8(), 'E_bits_hex': LS, 'place': I32, 'source': LS, 'status': LS,
-            'support_patches': I64, 'array_row': I64, 'camera_json': LS, 'pixel_sha256': LS,
-            'atom_codes_sha256': LS}), city / 'store' / f'{stem}.sidecar.parquet')
+        pq.write_table(table(sidecar, SIDECAR_TYPES), city / 'store' / f'{stem}.sidecar.parquet')
         scenes = [{**ident(i, k), 'schema': H.GRAPH_SCHEMA, 'lv95_easting': SENTINEL_NUMBER,
                    'provenance_json': SENTINEL} for k, i in enumerate(ids)]
         nodes, edges, relations = [], [], []
@@ -102,47 +174,49 @@ def make_fixture(root, shards=SHARDS):
                             relations.append({'global_index': i, 'layer': layer, 'node_middle': middle + 7,
                                               'node_a': a + 7, 'node_b': b + 7, 'depth_between': True})
         graphs = city / 'graphs'
-        pq.write_table(table(scenes, {
-            'global_index': I64, 'image_uid': LS, 'embedding_file': LS, 'row_index_in_file': I64, 'sample_key': LS,
-            'image_type': LS, 'status': LS, 'lv95_easting': F8, 'schema': LS, 'provenance_json': LS,
-            'pixel_sha256': LS, 'atom_codes_sha256': LS, 'support_patches': I64}), graphs / f'{stem}.scenes.parquet')
-        pq.write_table(table(nodes, {
-            'global_index': I64, 'layer': I64, 'heap_id': I64, 'exists': B, 'area_share': F8, 'patches': I64,
-            'centroid_row': F8, 'cls_attention_heads': pa.list_(F8)}), graphs / f'{stem}.nodes.parquet')
-        pq.write_table(table(edges, {
-            'global_index': I64, 'layer': I64, 'node_a': I64, 'node_b': I64, 'both_exist': B,
-            'attention_a_to_b': F8, 'touches': B, 'semantic_cos': F8, 'occludes': LS,
-            'relative_depth': pa.null() if flag else LS}), graphs / f'{stem}.edges.parquet')
-        pq.write_table(table(relations, {
-            'global_index': I64, 'layer': I64, 'node_middle': I64, 'node_a': I64, 'node_b': I64,
-            'depth_between': B}), graphs / f'{stem}.relations.parquet')
-        np.savez(city / 'store' / f'{stem}.npz', labels=np.full((n, 4, 1089), 86, np.uint8),
-                 global_index=np.asarray(ids, np.int32), support=np.full((n, 137), 0x86, np.uint8),
-                 cell_depth=np.full((n, 33, 33), SENTINEL_NUMBER, np.float32))
+        pq.write_table(table(scenes, SCENES_TYPES), graphs / f'{stem}.scenes.parquet')
+        pq.write_table(table(nodes, NODES_TYPES), graphs / f'{stem}.nodes.parquet')
+        pq.write_table(table(edges, {**EDGES_TYPES, **({'relative_depth': pa.null()} if flag else {})}),
+                       graphs / f'{stem}.edges.parquet')
+        pq.write_table(table(relations, RELATIONS_TYPES), graphs / f'{stem}.relations.parquet')
+        savez(city / 'store' / f'{stem}.npz', zip64, labels=np.full((n, 4, 1089), 86, np.uint8),
+              global_index=np.asarray(ids, np.int32), support=np.full((n, 137), 0x86, np.uint8),
+              cell_depth=np.full((n, 33, 33), SENTINEL_NUMBER, np.float32),
+              **{name: np.full((n, 2), SENTINEL_NUMBER, np.float16) for name in STORE_OTHER_MEMBERS})
         np.savez_compressed(graphs / f'{stem}.part_atoms.npz', act_data=np.full(64, SENTINEL_NUMBER, np.float32))
         ok = n if status == 'ok' else 0
-        store_receipt = {'complete': True, 'schema': H.GRAPH_SCHEMA, 'stem': stem, 'rows': n, 'ok': ok,
-                         'undecodable': n - ok, 'failed': 0, 'missing': 0, 'identity_cos_median': SENTINEL_NUMBER,
-                         'dependencies': {'code': code, 'rule': 'U8E8', 'ledger_rows': 'c' * 64,
-                                          'atom_inputs': {'/generated/primary_bits.npy': 'd' * 64}},
-                         'npz_sha256': sha(city / 'store' / f'{stem}.npz'),
-                         'sidecar_sha256': sha(city / 'store' / f'{stem}.sidecar.parquet')}
+        # key for key what scene_graph_pass.extract_shard saves (line 214 of the source bound in A1r8)
+        store_receipt = {'complete': True, 'schema': H.GRAPH_SCHEMA,
+                         'dependencies': {'schema': H.GRAPH_SCHEMA, 'code': code, 'rule': 'U8E8', 'ledger_rows': 'c' * 64,
+                                          'models': {'dinotxt': {'head_sha256': '5' * 64, 'backbone_sha256': '6' * 64},
+                                                     'moge': {'ckpt_sha256': '7' * 64}, 'moge_config': {'variant': SENTINEL}},
+                                          'atom_inputs': {'/generated/layout.json': '8' * 64,
+                                                          '/generated/primary_bits.npy': 'd' * 64}},
+                         'stem': stem, 'rows': n, 'ok': ok, 'undecodable': n - ok, 'failed': 0, 'missing': 0,
+                         'identity_cos_median': SENTINEL_NUMBER, 'npz_sha256': sha(city / 'store' / f'{stem}.npz'),
+                         'sidecar_sha256': sha(city / 'store' / f'{stem}.sidecar.parquet'),
+                         'version': 'sg_pass_v2_20260928', 'rule': 'U8E8', 'moge': SENTINEL, 'seconds': SENTINEL_NUMBER,
+                         'written': '2026-09-30T06:05:00'}
         (city / 'store' / f'{stem}.receipt.json').write_text(json.dumps(store_receipt, indent=1))
         (graphs / f'{stem}.receipt.json').write_text(json.dumps({
             'complete': True, 'schema': H.GRAPH_SCHEMA, 'stem': stem, 'scenes': n, 'scenes_ok': ok,
             'nodes': len(nodes), 'nodes_existing': sum(r['exists'] for r in nodes), 'edges': len(edges),
-            'relations': len(relations), 'atoms_format': 'part_atom_csr_v1', 'words_joined': True,
+            'relations': len(relations), 'atoms_format': 'part_atom_csr_v1', 'part_atom_rows': 86753,
+            'part_atom_nnz': 86753, 'words_joined': True, 'version': 'sg_assemble_fast_v1_20260929',
+            'seconds': SENTINEL_NUMBER, 'written': '2026-09-30T09:19:00',
             'dependencies': {'code': code, 'fast_assembler': 'e' * 64, 'atoms_format': 'part_atom_csr_v1',
                              'store_sha256': store_receipt['npz_sha256'], 'words_sha256': 'f' * 64,
-                             'sidecar_sha256': store_receipt['sidecar_sha256'], 'context': SENTINEL},
+                             'sidecar_sha256': store_receipt['sidecar_sha256'],
+                             'atom_inputs': {'/generated/layout.json': '8' * 64}, 'context': SENTINEL,
+                             'vocabulary': {'measured.templated': SENTINEL, 'open.bare': SENTINEL}},
             **{f'{t}_sha256': sha(graphs / f'{stem}.{t}.parquet') for t in H.TABLES},
             'part_atoms_sha256': sha(graphs / f'{stem}.part_atoms.npz')}, indent=1))
         db.execute('INSERT INTO shards VALUES (?,?,?,?)', (stem, store_receipt['sidecar_sha256'],
                                                            sha(city / 'store' / f'{stem}.receipt.json'), n))
         for k, i in enumerate(ids):
-            db.execute('INSERT INTO observations VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)', (
+            db.execute('INSERT INTO observations VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', (
                 i, f'uid-{SENTINEL}-{i}', stem + '.pt', i - first, 'k', 'generated', CITY_OF(i), k, status, 'p',
-                'e', json.dumps({'ledger': SENTINEL * 20}), 'h', 77))
+                'e', json.dumps({'ledger': SENTINEL * 20}), 'h', 77, SENTINEL, SENTINEL, 'generated', SENTINEL))
         parts.append({'stem': stem, 'row_start': first, 'row_end': first + 100, 'token_start': first * 64,
                       'token_end': (first + 100) * 64, 'nnz_start': 0, 'nnz_end': 0, 'source_bytes': 1,
                       'source_mtime_ns': 1})
@@ -167,6 +241,9 @@ def make_fixture(root, shards=SHARDS):
     return write_job(root)
 
 
+NO_EXPECTATION = {k: None for k in H.EXPECTED_FIELDS}
+
+
 def write_job(root, name='job.json', run='out', **changes):
     root = Path(root)
     ledger = root / 'ledger' / 'identity.sqlite'
@@ -175,7 +252,12 @@ def write_job(root, name='job.json', run='out', **changes):
            'ledger_path': str(ledger), 'ledger_sha256': sha(ledger), 'ledger_bytes': ledger.stat().st_size,
            'run_root': str(root / run), 'limits': {'batch_shards': 2},
            'current_source_sha256': {'scene_graph_pass.py': 'a' * 64, 'scene_graph_assemble_fast.py': '0' * 64},
-           **changes}
+           'max_attempts': 2, 'expected': NO_EXPECTATION, 'external': None, **changes}
+    if job['kind'] == H.ACTUAL and job['external'] is None:
+        job['external'] = {'record_folder': str(root / (run + '_external')), 'wall_s': 60, 'rss_bytes': 2 << 30,
+                           'rchar_bytes': 4 << 30, 'watchdog_s': 90, 'cleanup_s': 10}
+    if isinstance(job['external'], dict):
+        job['external'].setdefault('profile_overrides', None)
     (root / run).mkdir(exist_ok=True)
     path = root / name
     path.write_text(json.dumps(job))
@@ -262,7 +344,11 @@ class CompleteCensus(Case):
         self.assertEqual(gapped['tables']['relations']['rows'], 6 * 672)
         self.assertEqual(gapped['store']['global_index']['shape'], [6])
         self.assertEqual(gapped['store']['support']['shape'], [6, 137])
-        self.assertEqual(gapped['store']['member_names'], ['cell_depth', 'global_index', 'labels', 'support'])
+        self.assertEqual(gapped['store']['member_names'],
+                         sorted(['cell_depth', 'global_index', 'labels', 'support', *STORE_OTHER_MEMBERS]))
+        self.assertEqual(len(gapped['tables']['nodes']['other_column_names']) + 17, len(NODES_TYPES))
+        self.assertEqual(gapped['tables']['edges']['projected_missing'], [])
+        self.assertEqual(gapped['tables']['nodes']['projected_missing'], [])
         deficit = shards['native_a-000002']
         self.assertEqual(deficit['relation_rows_below_672_per_ok_image'], 63)      # 168 - C(7,2)*5 at one layer
         self.assertEqual(deficit['tables']['nodes']['rows'], 5 * 32)               # absent parts keep a node row
@@ -314,7 +400,7 @@ class CompleteCensus(Case):
         sizes = sum(p.stat().st_size for p in (self.root / 'src' / 'city').glob('*/*.parquet'))
         self.assertLess(acc['footer_tail_bytes'] + acc['footer_bytes'], sizes)
         stores = sum(p.stat().st_size for p in (self.root / 'src' / 'city' / 'store').glob('*.npz'))
-        self.assertLess(acc['zip_end_bytes'] + acc['zip_directory_bytes'] + acc['zip_local_header_bytes'], stores / 20)
+        self.assertLess(acc['zip_end_bytes'] + acc['zip_directory_bytes'] + acc['zip_local_header_bytes'], stores / 5)
         for key in ('launch_to_main', 'imports_pyarrow_sqlite', 'ledger_seal_and_identity_query_s',
                     'final_snapshot_check_s', 'assembly_publication_and_readback_s'):
             self.assertIn(key, report['phases_s'])
@@ -908,6 +994,751 @@ class A1r10Repairs(Case):
         self.failed('max_readback_bytes',
                     write_job(self.root, 'b.json', 'back', limits={'batch_shards': 2, 'max_readback_bytes': 1000}))
         self.assertUnpublished('back')
+
+
+class A1r11Adapter(Case):
+    """The disabled actual adapter, ZIP64, reservations, artifact verification and the external bound."""
+
+    in_process = DriftAndResume.in_process
+
+    # ---- ZIP64 -------------------------------------------------------------------------------------------
+    def test_a1r11_zip64_archives_written_by_the_same_writer_are_read_by_exact_ranges(self):
+        plain, big = self.root / 'plain.npz', self.root / 'big.npz'
+        arrays = dict(global_index=np.arange(7, dtype=np.int32), support=np.full((7, 137), 0x86, np.uint8),
+                      labels=np.full((7, 4, 1089), 86, np.uint8))
+        savez(plain, **arrays)
+        savez(big, zip64=True, **arrays)
+        raw = big.read_bytes()
+        self.assertEqual(raw[-42:-38], b'PK\x06\x07')                      # locator present: genuinely ZIP64
+        self.assertLess(struct.unpack('<I', raw[-6:-2])[0], 0xFFFFFFFF)      # zipfile marks only above 4 GiB - 1
+        marked = raw[:-12] + struct.pack('<HII', 0xFFFF, 0xFFFFFFFF, 0xFFFFFFFF) + raw[-2:]   # as above 4 GiB
+        marked = marked[:-14] + struct.pack('<H', 0xFFFF) + marked[-12:]
+        (self.root / 'marked.npz').write_bytes(marked)
+        tally = H.Tally(H.DEFAULT_LIMITS)
+        folder = H.Folder(str(self.root), tally, 'tmp')
+        self.addCleanup(folder.close)
+        facts = {}
+        for name in ('plain.npz', 'big.npz', 'marked.npz'):
+            held = folder.open(name, 1 << 30)
+            facts[name] = H.store_directory(held, H.DEFAULT_LIMITS)
+            held.close()
+        for key in ('members', 'member_names'):
+            self.assertEqual(facts['big.npz'][key], facts['plain.npz'][key])
+        self.assertEqual({**facts['marked.npz']}, {**facts['big.npz']})
+        for member in ('global_index', 'support'):
+            for key in ('shape', 'descr', 'data_bytes'):
+                self.assertEqual(facts['big.npz'][member][key], facts['plain.npz'][member][key])
+            offset = facts['big.npz'][member]['data_offset']                # the offset really is the array data
+            self.assertEqual(raw[offset:offset + facts['big.npz'][member]['data_bytes']], arrays[member].tobytes())
+        self.assertEqual(tally['zip_end_bytes'], 22 + 2 * (22 + 20 + 56))
+        with zipfile.ZipFile(big) as archive:
+            self.assertEqual(facts['big.npz']['directory_bytes'], len(raw) - 98 - archive.start_dir)
+        patch = lambda at, fmt, value: raw[:at] + struct.pack(fmt, value) + raw[at + struct.calcsize(fmt):]
+        end = len(raw)
+        for bad, why in ((patch(end - 42, '<I', 0), 'ZIP64 locator'), (patch(end - 34, '<Q', end - 99), 'directly before'),
+                         (patch(end - 26, '<I', 2), 'ZIP64 locator'), (patch(end - 98, '<I', 0), 'unsupported ZIP64'),
+                         (patch(end - 94, '<Q', 45), 'unsupported ZIP64'),
+                         (marked[:end - 50] + struct.pack('<Q', 5) + marked[end - 42:], 'does not end at the end record'),
+                         (patch(end - 98 + 48, '<Q', 5), 'classic and ZIP64 end records disagree'),
+                         (patch(end - 98 + 24, '<Q', 2), 'member counts disagree'), (marked[-60:], 'truncated ZIP64'),
+                         (patch(end - 98 + 32, '<Q', 2), 'classic and ZIP64 end records disagree')):
+            (self.root / 'bad.npz').write_bytes(bad)
+            held = folder.open('bad.npz', 1 << 30)
+            with self.assertRaisesRegex(H.MalformedError, why):
+                H.store_directory(held, H.DEFAULT_LIMITS)
+            os.close(held.fd)
+
+    def test_a1r11_whole_census_over_zip64_stores_equals_the_plain_one(self):
+        other = self.root / 'z'
+        job = make_fixture(other, zip64=True)
+        closure = H.run_census(*job)
+        self.assertEqual(closure['state'], 'completed', closure['worker_report'].get('error'))
+        self.run_census()
+        strip = lambda record: {k: v for k, v in record.items() if k not in ('store_receipt', 'graph_receipt')}
+        a, b = self.document()['shards'], json.loads((other / 'out' / 'census' / 'census.json').read_text())['shards']
+        for stem in a:
+            for member in ('global_index', 'support'):
+                for key in ('shape', 'descr', 'data_bytes'):
+                    self.assertEqual(a[stem]['store'][member][key], b[stem]['store'][member][key])
+            self.assertEqual(strip(a[stem])['tables'], strip(b[stem])['tables'])
+
+    # ---- the actual adapter stays disabled ---------------------------------------------------------------
+    def actual_fixture(self, **changes):
+        other = self.root / 'a'
+        if not other.exists():
+            make_fixture(other, markers=False)
+        return write_job(other, changes.pop('name', 'actual.json'), changes.pop('run', 'out_actual'), kind=H.ACTUAL,
+                         profile='actual_admission', max_attempts=1,
+                         expected={**NO_EXPECTATION, 'shards': 5, 'observations': 20}, **changes)
+
+    def admit(self, digest):
+        self.addCleanup(setattr, H, 'ADMITTED_ACTUAL_JOB_SHA256', None)
+        H.ADMITTED_ACTUAL_JOB_SHA256 = digest
+
+    def actual_in_process(self, job):
+        path, digest = job
+        body = H.validate_job(json.loads(path.read_text()), digest)
+        folder = Path(body['run_root']) / 'census'
+        folder.mkdir(exist_ok=True)
+        fd = os.open(folder, os.O_RDONLY | os.O_DIRECTORY)
+        self.addCleanup(os.close, fd)
+        return H.census(body, digest, fd)
+
+    def test_a1r11_the_switch_is_off_and_every_actual_job_is_refused(self):
+        self.assertIsNone(H.ADMITTED_ACTUAL_JOB_SHA256)
+        job = self.actual_fixture()
+        for call in (lambda: H.run_census(*job), lambda: H.validate_job(json.loads(job[0].read_text()), job[1]),
+                     lambda: H.validate_job(json.loads(job[0].read_text())), lambda: H.census_actual(job)):
+            with self.assertRaisesRegex(H.CensusRefused, 'not admitted'):
+                call()
+        self.assertEqual(list((self.root / 'a' / 'out_actual').iterdir()), [])
+        self.admit('0' * 64)                                    # another job is admitted, not this one
+        with self.assertRaisesRegex(H.CensusRefused, 'not admitted'):
+            H.run_census(*job)
+        with self.assertRaisesRegex(H.CensusRefused, 'not admitted'):   # a generated job cannot borrow the profile
+            self.run_census(write_job(self.root, 'g.json', 'og', profile='actual_admission'))
+
+    def test_a1r11_a_parent_patched_to_admit_still_gets_a_worker_that_refuses(self):
+        job = self.actual_fixture()
+        self.admit(job[1])
+        closure = H.run_census(*job)                             # generated files; the worker runs the real source
+        self.assertEqual((closure['state'], closure['exit_code']), ('worker_failed', 5))
+        self.assertIn('not admitted', closure['worker_report']['error']['message'])
+        self.assertFalse((self.root / 'a' / 'out_actual' / 'census' / 'census.json').exists())
+        with self.assertRaisesRegex(ResourceBoundError, 'no automatic replay'):      # one attempt only
+            H.run_census(*job)
+
+    def test_a1r11_actual_branch_on_generated_unmarked_sources_in_process(self):
+        job = self.actual_fixture()
+        self.admit(job[1])
+        report = self.actual_in_process(job)
+        document = json.loads((self.root / 'a' / 'out_actual' / 'census' / 'census.json').read_text())
+        self.assertEqual((document['kind'], document['summary']['shards']), ('actual', 5))
+        self.assertEqual(report['planned_files']['opened']['total'] - 2, report['accounting']['files_opened'])  # no markers
+        for name, change, why in (
+                ('n1', {'expected': {**NO_EXPECTATION, 'shards': 1619}}, 'the job binds 1619'),
+                ('n2', {'expected': {**NO_EXPECTATION, 'observations': 243517}}, 'the job binds 243517'),
+                ('n3', {'expected': {**NO_EXPECTATION, 'verify_complete_sha256': '1' * 64}}, 'verify_complete.json differs'),
+                ('n4', {'expected': {**NO_EXPECTATION, 'bank_layout_sha256': '1' * 64}}, 'bank_layout_sha256 differs'),
+                ('n5', {'expected': {**NO_EXPECTATION, 'bank_complete_sha256': '1' * 64}}, 'bank_complete_sha256 differs')):
+            other = write_job(self.root / 'a', name + '.json', name, kind=H.ACTUAL, profile='actual_admission',
+                              max_attempts=1, **change)
+            H.ADMITTED_ACTUAL_JOB_SHA256 = other[1]
+            with self.assertRaisesRegex(ChangedInputError, why):
+                self.actual_in_process(other)
+            self.assertFalse((self.root / 'a' / name / 'census' / 'census.json').exists())
+        with self.assertRaisesRegex(ValueError, 'max_attempts must be 1'):
+            two = write_job(self.root / 'a', 'two.json', 'two', kind=H.ACTUAL, profile='actual_admission', max_attempts=2)
+            H.ADMITTED_ACTUAL_JOB_SHA256 = two[1]
+            self.actual_in_process(two)
+
+    def test_a1r11_generated_and_actual_sources_cannot_be_mixed(self):
+        marked = write_job(self.root, 'm.json', 'om', kind=H.ACTUAL, profile='actual_admission', max_attempts=1)
+        self.admit(marked[1])
+        with self.assertRaisesRegex(H.CensusRefused, 'generated-fixture marker but the job is actual'):
+            self.actual_in_process(marked)                       # marked roots under an actual job
+        for name in ('city', 'bank'):
+            (self.root / 'src' / name / H.FIXTURE_MARKER).unlink()
+        with self.assertRaisesRegex(H.CensusRefused, 'not admitted'):
+            self.actual_in_process(marked)                       # unmarked roots, but a generated ledger
+        self.actual_fixture()
+        unmarked = write_job(self.root / 'a', 'gen.json', 'og')  # generated job over unmarked sources
+        self.failed('not admitted', unmarked)
+
+    # ---- reservations ------------------------------------------------------------------------------------
+    def test_a1r11_over_cap_containers_are_refused_before_any_range_is_read(self):
+        for limit, needle in (({'max_table_bytes': 100}, 'sidecar.parquet holds'), ({'max_store_bytes': 100}, '.npz holds')):
+            run = 'cap_' + next(iter(limit))
+            closure = self.failed(needle, write_job(self.root, run + '.json', run, limits={'batch_shards': 2, **limit}))
+            self.assertUnpublished(run)
+            self.assertEqual(list(self.out(run).glob('batch_*')), [])
+            self.assertEqual(closure['state'], 'worker_failed')
+
+    def test_a1r11_read_back_is_debited_from_the_pinned_size_before_reading(self):
+        (self.root / 'own').mkdir()
+        (self.root / 'own' / 'file').write_bytes(b'x' * 1000)
+        fd = os.open(self.root / 'own', os.O_RDONLY | os.O_DIRECTORY)
+        self.addCleanup(os.close, fd)
+        tally = H.Tally({**H.DEFAULT_LIMITS, 'max_readback_bytes': 999})
+        original, reads = os.read, []
+        os.read = lambda *a: reads.append(a) or original(*a)
+        self.addCleanup(setattr, os, 'read', original)
+        with self.assertRaisesRegex(ResourceBoundError, 'max_readback_bytes'):
+            H._read_fd(fd, 'file', tally, 'output_bytes_read_back')
+        self.assertEqual((reads, tally['output_bytes_read_back']), ([], 0))
+        tally = H.Tally({**H.DEFAULT_LIMITS, 'max_readback_bytes': 1000})
+        self.assertEqual(len(H._read_fd(fd, 'file', tally, 'output_bytes_read_back')), 1000)
+        self.assertEqual(tally['output_bytes_read_back'], 1000)
+
+    def test_a1r11_checkpoints_and_census_share_one_output_reservation(self):
+        reference = self.run_census(write_job(self.root, 'ref.json', 'ref'))
+        acc = reference['worker_report']['accounting']
+        total = acc['checkpoint_bytes_written'] + acc['output_bytes_written']
+        exact = self.run_census(write_job(self.root, 'e.json', 'exact', limits={'batch_shards': 2, 'max_output_bytes': total}))
+        self.assertEqual(exact['state'], 'completed', exact['worker_report'].get('error'))
+        self.failed('together would exceed max_output_bytes',
+                    write_job(self.root, 's.json', 'short', limits={'batch_shards': 2, 'max_output_bytes': total - 1}))
+        self.assertUnpublished('short')
+        self.assertEqual(len(list(self.out('short').glob('batch_*'))), 3)         # checkpoints fit; the census did not
+        self.assertEqual(reference['retained_bytes'], sum(
+            p.stat().st_size for p in self.out('ref').iterdir() if not p.name.startswith(('closure_', 'final_'))))
+        # the complete reservation: records of both permitted attempts and of the outer launcher come first
+        reserved = H.reservation({**H.DEFAULT_LIMITS, 'batch_shards': 2}, 2)
+        overhead = 2 * reserved['inner_records_per_attempt'] + reserved['outer_records']
+        with self.assertRaisesRegex(ResourceBoundError, 'cannot hold the reserved records'):
+            self.run_census(write_job(self.root, 'r.json', 'ret', limits={'batch_shards': 2, 'max_retained_bytes': overhead}))
+        self.assertEqual(list((self.root / 'ret').iterdir()), [])                 # refused before any write
+        fits = self.run_census(write_job(self.root, 'q.json', 'fit', limits={
+            'batch_shards': 2, 'max_retained_bytes': overhead + total}))
+        self.assertEqual(fits['state'], 'completed', fits['worker_report'].get('error'))
+        self.failed('leaves after the reserved records', write_job(self.root, 'p.json', 'sum', limits={
+            'batch_shards': 2, 'max_retained_bytes': overhead + total - 1}))
+        self.assertUnpublished('sum')
+
+    # ---- artifacts stay present and unchanged through closure ---------------------------------------------
+    def tamper_after_closure(self, action):
+        original = H.Supervision.write
+
+        def write(pinned, name, data):
+            original(pinned, name, data)
+            if name.startswith('closure_'):
+                action(Path(pinned.path))
+        H.Supervision.write = write
+        self.addCleanup(setattr, H.Supervision, 'write', original)
+
+    def test_a1r11_artifacts_changed_or_missing_after_the_closure_record_are_never_completed(self):
+        for run, action, changed in (
+                ('t1', lambda folder: (folder / 'census.json').write_bytes((folder / 'census.json').read_bytes() + b' '),
+                 ['census.json']),
+                ('t2', lambda folder: (folder / 'batch_0001.json').unlink(), ['batch_0001.json']),
+                ('t3', lambda folder: (folder / 'claim_000.json').write_text('{}'), ['claim_000.json']),
+                ('t4', lambda folder: (folder / 'closure_000.json').write_text('{}'), ['closure_000.json'])):
+            with self.subTest(run):
+                self.tamper_after_closure(action)
+                result = self.run_census(write_job(self.root, run + '.json', run))
+                self.doCleanupsOnlyWrite()
+                self.assertEqual((result['state'], result['recorded_state']), ('publication_changed', 'completed'))
+                self.assertEqual(result['final']['artifacts_changed'], changed)
+                self.assertFalse(result['final']['artifacts_verified'])
+        clean = self.run_census()
+        self.assertEqual((clean['state'], clean['final']['artifacts_verified'], clean['final']['artifacts_changed']),
+                         ('completed', True, []))
+        self.assertEqual(sorted(clean['artifacts']), ['batch_0000.json', 'batch_0001.json', 'batch_0002.json',
+                                                      'census.json', 'claim_000.json', 'worker_000.json', 'worker_000.log'])
+        self.assertEqual(clean['artifacts']['census.json']['sha256'], clean['census_sha256'])
+        self.assertGreaterEqual(clean['final']['entry_to_closure_record_durable_s'] + H.COMPONENT_TOLERANCE_S,
+                                clean['charged_wall_s'] + clean['final']['closure_record_write_s']
+                                + clean['final']['artifact_verification_s'])
+
+    def doCleanupsOnlyWrite(self):
+        H.Supervision.write = type(self).plain_write
+
+    plain_write = H.Supervision.write
+
+    # ---- the external whole-process bound ------------------------------------------------------------------
+    def bounded(self, run, **limits):
+        job = write_job(self.root, run + '.json', run)
+        limits = {'wall_s': 60, 'rss_bytes': 2 << 30, 'rchar_bytes': 4 << 30, **limits}
+        return job, H.launch_bounded(*job, self.root / (run + '_external'), **limits)
+
+    def test_a1r11_external_bound_covers_the_whole_supervisor_and_allows_one_launch(self):
+        started = time.monotonic()
+        job, record = self.bounded('x1')
+        elapsed = time.monotonic() - started
+        self.assertEqual((record['state'], record['exit_code'], record['supervisor_result']['state']), ('exited', 0, 'completed'))
+        final = json.loads((self.out('x1') / 'final_000.json').read_text())
+        self.assertGreater(record['wall_s'], final['entry_to_closure_record_durable_s'])   # imports and final write inside
+        self.assertLessEqual(record['wall_s'], elapsed)
+        self.assertGreaterEqual(record['processes_seen'], 2)                              # supervisor and worker
+        self.assertGreater(record['peak_aggregate_rss_bytes'], 0)
+        self.assertEqual(json.loads((self.root / 'x1_external' / 'external_000.json').read_text()), record)
+        with self.assertRaisesRegex(ResourceBoundError, 'one launch only'):
+            H.launch_bounded(*job, self.root / 'x1_external', wall_s=60, rss_bytes=2 << 30, rchar_bytes=4 << 30)
+
+    def test_a1r11_external_bound_kills_the_whole_tree_at_each_cap(self):
+        for run, limits, state in (('k1', {'wall_s': 0.12}, 'killed_wall'), ('k2', {'rss_bytes': 1 << 20}, 'killed_rss'),
+                                   ('k3', {'rchar_bytes': 1000}, 'killed_rchar')):
+            with self.subTest(run):
+                _, record = self.bounded(run, **limits)
+                self.assertEqual(record['state'], state)
+                self.assertIsNone(record['supervisor_result'])
+                self.assertFalse((self.out(run) / 'census.json').exists())
+                self.assertEqual(list(self.out(run).glob('final_*')), [])                # nothing certified it
+                time.sleep(0.2)
+                pids = [int(p) for p in os.listdir('/proc') if p.isdigit()]
+                mine = [p for p in pids if run + '.json' in Path(f'/proc/{p}/cmdline').read_bytes().decode('latin1')]
+                self.assertEqual(mine, [])                                              # no survivor of the tree
+
+    def test_a1r11_external_kill_reaches_a_descendant_in_another_session(self):
+        note = self.root / 'descendant.pid'
+        stand_in = self.root / 'stand_in.sh'                    # stands in for the interpreter: no census runs
+        stand_in.write_text(f'#!/bin/sh\nsetsid sleep 30 &\necho $! > {note}\nsleep 30\n')
+        stand_in.chmod(0o700)
+        job = write_job(self.root, 'd.json', 'd')
+        record = H.launch_bounded(*job, self.root / 'd_external', wall_s=0.4, rss_bytes=2 << 30,
+                                  rchar_bytes=4 << 30, python=str(stand_in))
+        self.assertEqual((record['state'], record['supervisor_result']), ('killed_wall', None))
+        self.assertGreaterEqual(record['processes_seen'], 2)
+        self.assertLess(record['wall_s'], 5)                   # did not wait for the descendant to end by itself
+        time.sleep(0.2)
+        pid = int(note.read_text())
+        alive = os.path.exists(f'/proc/{pid}') and 'Z' not in Path(f'/proc/{pid}/stat').read_text().split(')')[-1].split()[0]
+        if alive:
+            os.kill(pid, 9)
+        self.assertFalse(alive, 'a descendant in its own session survived the external kill')
+
+
+class A1r12Repairs(Case):
+    """The five contract repairs of the A1r11 review, on generated sources only."""
+
+    def after_worker_report(self, action):
+        """Run ``action(folder)`` once, right after the supervisor first read the worker report."""
+        original, done = H.Supervision.read, []
+
+        def read(folder, name, limit=H.MAX_RECORD_BYTES):
+            data = original(folder, name, limit)
+            if name == 'worker_000.json' and not done:
+                done.append(1)
+                action(self.out())
+            return data
+        H.Supervision.read = read
+        self.addCleanup(setattr, H.Supervision, 'read', original)
+
+    # ---- 1. the worker's live commitment ---------------------------------------------------------------------
+    def test_a1r12_every_committed_file_must_survive_until_closure(self):
+        for name, action in (
+                ('deleted batch', lambda f: (f / 'batch_0001.json').unlink()),
+                ('replaced batch', lambda f: (f / 'batch_0001.json').write_text('{}')),
+                ('deleted log', lambda f: (f / 'worker_000.log').unlink()),
+                ('changed log', lambda f: (f / 'worker_000.log').write_text('x')),
+                ('extra batch', lambda f: (f / 'batch_0007.json').write_text('{}')),
+                ('changed claim', lambda f: (f / 'claim_000.json').write_text('{}'))):
+            with self.subTest(name):
+                shutil.rmtree(self.root / 'out')
+                (self.root / 'out').mkdir()
+                self.after_worker_report(action)
+                result = self.run_census()
+                self.doCleanups_read()
+                self.assertEqual((result['state'], result['recorded_state']), ('worker_failed', 'worker_failed'))
+                self.assertNotEqual(result['artifacts'], result['expected_artifacts'])
+
+    def doCleanups_read(self):
+        H.Supervision.read = type(self).plain_read
+
+    plain_read = H.Supervision.read
+
+    def test_a1r12_commitment_is_the_workers_and_covers_every_file(self):
+        result = self.run_census()
+        self.assertEqual(result['state'], 'completed')
+        expected = result['expected_artifacts']
+        self.assertEqual(sorted(expected), ['batch_0000.json', 'batch_0001.json', 'batch_0002.json', 'census.json',
+                                            'claim_000.json', 'worker_000.json', 'worker_000.log'])
+        self.assertEqual(result['artifacts'], expected)
+        for name, entry in expected.items():
+            data = (self.out() / name).read_bytes()
+            self.assertEqual(entry, {'sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data)})
+        published = result['worker_report']['published']
+        self.assertEqual(sorted(published), ['batch_0000.json', 'batch_0001.json', 'batch_0002.json', 'census.json'])
+        self.assertEqual(published, {n: expected[n] for n in published})
+
+    def test_a1r12_a_report_that_disagrees_with_the_commitment_is_not_completed(self):
+        # the worker's report is replaced after it committed its digest over the pipe: digest no longer matches
+        original = H.Supervision.write
+
+        def write(folder, name, data):
+            if name == 'worker_000.log':                       # after the worker exited, before the report is read
+                path = self.out() / 'worker_000.json'
+                report = json.loads(path.read_text())
+                report['published'].pop('batch_0001.json')
+                path.write_text(json.dumps(report))
+            return original(folder, name, data)
+        H.Supervision.write = write
+        self.addCleanup(setattr, H.Supervision, 'write', original)
+        result = self.run_census()
+        self.assertEqual(result['state'], 'worker_failed')
+
+    # ---- 2. the complete retained reservation ----------------------------------------------------------------
+    def test_a1r12_records_are_reserved_before_the_first_write(self):
+        baseline = self.run_census()
+        cap = baseline['retained_bytes'] + 256                 # the review's cap: holds the survivors only
+        with self.assertRaisesRegex(ResourceBoundError, 'cannot hold the reserved records'):
+            self.run_census(write_job(self.root, 'b.json', 'bounded', limits={'batch_shards': 2, 'max_retained_bytes': cap}))
+        self.assertEqual(list((self.root / 'bounded').iterdir()), [])
+        with self.assertRaisesRegex(ResourceBoundError, 'cannot hold the reserved records'):
+            H.launch_bounded(*write_job(self.root, 'c.json', 'bounded2', limits={
+                'batch_shards': 2, 'max_retained_bytes': cap}), self.root / 'bounded2_external', wall_s=60,
+                rss_bytes=2 << 30, rchar_bytes=4 << 30)
+        self.assertFalse((self.root / 'bounded2_external').exists())
+
+    def test_a1r12_everything_left_behind_is_inside_the_reserved_bounds(self):
+        limits = {'batch_shards': 2}
+        reserved = H.reservation({**H.DEFAULT_LIMITS, **limits}, 1)
+        acc = self.run_census()['worker_report']['accounting']
+        cap = reserved['inner_records_per_attempt'] + reserved['outer_records'] + acc['checkpoint_bytes_written'] \
+            + acc['output_bytes_written']
+        job = write_job(self.root, 'w.json', 'w', max_attempts=1, limits={**limits, 'max_retained_bytes': cap}, external={
+            'record_folder': str(self.root / 'w_external'), 'wall_s': 60, 'rss_bytes': 2 << 30,
+            'rchar_bytes': 4 << 30, 'watchdog_s': 90, 'cleanup_s': 10})
+        done = subprocess.run([sys.executable, '-I', '-B', W.__file__, str(job[0]), job[1]], capture_output=True, timeout=120)
+        self.assertEqual(done.returncode, 0, done.stdout)
+        sizes = {p.name: p.stat().st_size for folder in (self.out('w'), self.root / 'w_external') for p in folder.iterdir()}
+        self.assertEqual(sorted(n for n in sizes if not n.startswith('batch_')), [
+            'census.json', 'claim_000.json', 'closure_000.json', 'external_000.json', 'final_000.json',
+            'supervisor.log', 'watchdog_000.json', 'worker_000.json', 'worker_000.log'])
+        self.assertLessEqual(sum(sizes.values()), cap)
+        external = json.loads((self.root / 'w_external' / 'external_000.json').read_text())
+        self.assertTrue(external['retained']['within_limit'])
+        self.assertGreaterEqual(external['retained']['complete_operation_bound'], sum(sizes.values()))
+        closure = json.loads((self.out('w') / 'closure_000.json').read_text())
+        final = json.loads((self.out('w') / 'final_000.json').read_text())
+        self.assertEqual(final['retained_inner_bytes_with_closure'], sum(
+            p.stat().st_size for p in self.out('w').iterdir() if p.name != 'final_000.json'))
+        for name, bound in (('claim_000.json', H.CLAIM_MAX), ('worker_000.json', H.REPORT_MAX),
+                            ('worker_000.log', H.DEFAULT_LIMITS['max_log_bytes']), ('final_000.json', H.FINAL_MAX),
+                            ('closure_000.json', closure['retained_reservation']['closure_record_bound']),
+                            ('external_000.json', H.EXTERNAL_MAX), ('watchdog_000.json', H.WATCHDOG_MAX),
+                            ('supervisor.log', H.DEFAULT_LIMITS['max_log_bytes'])):
+            self.assertLessEqual(sizes[name], bound, name)
+
+    def test_a1r12_reservation_arithmetic_and_log_bound(self):
+        limits = {**H.DEFAULT_LIMITS, 'batch_shards': 100}
+        r = H.reservation(limits, 1, 1619)
+        self.assertEqual(r['closure_record_bound'], 16384 + 256 * (17 + 8))
+        self.assertEqual(r['inner_records_per_attempt'], H.CLAIM_MAX + H.REPORT_MAX + limits['max_log_bytes']
+                         + r['closure_record_bound'] + H.FINAL_MAX)
+        self.assertEqual(r['outer_records'], limits['max_log_bytes'] + H.EXTERNAL_MAX + H.OVERRUN_MAX + H.WATCHDOG_MAX)
+        self.assertEqual(r['checkpoints_and_census'], limits['max_output_bytes'])
+        tight = H.reservation({**limits, 'max_retained_bytes': r['inner_records_per_attempt'] + r['outer_records'] + 5}, 1, 1619)
+        self.assertEqual(tight['checkpoints_and_census'], 5)
+        self.assertEqual(H.reservation(limits, 2, 1619)['attempts'], 2)
+        # a worker that writes more than the log bound: the excess is counted, never stored
+        result = self.run_census(write_job(self.root, 'l.json', 'l', limits={'batch_shards': 2, 'max_log_bytes': 100}),
+                                 _fault=['chatter', 5000])
+        self.assertEqual((self.out('l') / 'worker_000.log').stat().st_size, 100)
+        self.assertEqual(result['retained_reservation']['log_discarded_bytes'], 4900)
+        self.assertEqual(result['state'], 'completed')
+
+    # ---- 3. the outer record folder --------------------------------------------------------------------------
+    def test_a1r12_nothing_is_created_for_a_refused_or_overlapping_launch(self):
+        limits = {'wall_s': 30, 'rss_bytes': 2 << 30, 'rchar_bytes': 4 << 30}
+        before = sorted(str(p) for p in self.root.rglob('*'))
+        for folder, error, why in (
+                (self.root / 'src' / 'city' / 'new_external', H.CensusRefused, 'record_folder and city_root'),
+                (self.root / 'src' / 'bank' / 'x', H.CensusRefused, 'record_folder and bank_root'),
+                (self.root / 'ledger' / 'x', H.CensusRefused, 'record_folder and ledger_parent'),
+                (self.root / 'out' / 'external', H.CensusRefused, 'must be disjoint'),
+                (self.root / 'out', H.CensusRefused, 'must be disjoint'),
+                (self.root / 'missing' / 'x', H.CensusRefused, 'parent of the outer record folder'),
+                (self.root / 'src', H.CensusRefused, 'same tree'),
+                (Path('relative'), H.CensusRefused, 'not canonical')):
+            with self.subTest(str(folder)), self.assertRaisesRegex(error, why):
+                H.launch_bounded(self.job, self.job_sha, folder, **limits)
+        with self.assertRaisesRegex(ChangedInputError, ''):
+            H.launch_bounded(self.job, '0' * 64, self.root / 'e1', **limits)               # not the bound job
+        (self.root / 'link').symlink_to(self.root / 'src' / 'city')
+        with self.assertRaisesRegex(H.CensusRefused, 'symbolic link'):
+            H.launch_bounded(self.job, self.job_sha, self.root / 'link' / 'x', **limits)
+        (self.root / 'link').unlink()
+        actual = write_job(self.root, 'actual.json', 'out', kind=H.ACTUAL, profile='actual_admission', max_attempts=1)
+        os.rmdir(self.root / 'out') if not any((self.root / 'out').iterdir()) else None
+        (self.root / 'out').mkdir(exist_ok=True)
+        with self.assertRaisesRegex(H.CensusRefused, 'not admitted'):
+            H.launch_bounded(*actual, **limits)                                             # refused job: no folder
+        self.assertFalse((self.root / 'out_external').exists())
+        actual[0].unlink()
+        self.assertEqual(sorted(str(p) for p in self.root.rglob('*')), before)
+
+    def test_a1r12_a_job_that_binds_its_outer_launch_accepts_no_other(self):
+        external = {'record_folder': str(self.root / 'bound_external'), 'wall_s': 60, 'rss_bytes': 2 << 30,
+                    'rchar_bytes': 4 << 30, 'watchdog_s': 90, 'cleanup_s': 10}
+        job = write_job(self.root, 'x.json', 'x', external=external)
+        for change in ({'record_folder': self.root / 'elsewhere'}, {'wall_s': 61}, {'rss_bytes': 3 << 30},
+                       {'rchar_bytes': 5 << 30}, {'overrides': {'max_attempt_wall_s': 99.0}}):
+            with self.subTest(change), self.assertRaisesRegex(H.CensusRefused, 'differ from what the job binds'):
+                H.launch_bounded(*job, **change)
+        with self.assertRaisesRegex(H.CensusRefused, 'profile overrides differ'):
+            self.run_census(job, overrides={'max_attempt_wall_s': 99.0})
+        bound = write_job(self.root, 'o.json', 'o', external={**external, 'record_folder': str(self.root / 'o_external'),
+                                                              'profile_overrides': {'max_attempt_wall_s': 33.0}})
+        self.assertEqual(H.launch_bounded(*bound)['supervisor_result']['state'], 'completed')
+        self.assertEqual(json.loads((self.out('o') / 'closure_000.json').read_text())['claim_wall_s'], 33.0)
+        direct = write_job(self.root, 'dr.json', 'dr', external={**external, 'record_folder': str(self.root / 'dr_external'),
+                                                                 'profile_overrides': {'max_attempt_wall_s': 44.0}})
+        self.assertEqual(self.run_census(direct)['claim_wall_s'], 44.0)       # the supervisor applies them on its own
+        with self.assertRaisesRegex(ValueError, ''):
+            self.run_census(write_job(self.root, 'ob.json', 'ob', external={**external, 'profile_overrides': {'no_such': 1}}))
+        self.assertFalse((self.root / 'elsewhere').exists() or (self.root / 'bound_external').exists())
+        record = H.launch_bounded(*job)
+        self.assertEqual((record['state'], record['record_folder'], record['limits']['wall_s']),
+                         ('exited', external['record_folder'], 60))
+        for bad in ({**external, 'watchdog_s': 60}, {**external, 'cleanup_s': 0}, {**external, 'extra': 1},
+                    {**external, 'record_folder': 'relative'}, {k: v for k, v in external.items() if k != 'cleanup_s'}):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, 'external must bind'):
+                self.run_census(write_job(self.root, 'bad.json', 'bad', external=bad))
+        with self.assertRaisesRegex(ValueError, 'An actual job must bind'):
+            path = self.root / 'unbound.json'
+            path.write_text(json.dumps({**json.loads(job[0].read_text()), 'kind': H.ACTUAL, 'external': None,
+                                        'profile': 'actual_admission', 'max_attempts': 1}))
+            self.addCleanup(setattr, H, 'ADMITTED_ACTUAL_JOB_SHA256', None)
+            H.ADMITTED_ACTUAL_JOB_SHA256 = sha(path)           # even an admitted digest cannot be unbound
+            H.launch_bounded(path, sha(path), self.root / 'u', wall_s=5, rss_bytes=1 << 30, rchar_bytes=1 << 30)
+
+    # ---- 4. the launcher ceiling and the whole-command watchdog ----------------------------------------------
+    def test_a1r12_a_late_external_record_is_an_overrun(self):
+        original = H.Supervision.write
+
+        def write(folder, name, data):
+            if name == 'external_000.json':
+                time.sleep(1.6)
+            return original(folder, name, data)
+        H.Supervision.write = write
+        self.addCleanup(setattr, H.Supervision, 'write', original)
+        started = time.monotonic()
+        record = H.launch_bounded(self.job, self.job_sha, self.root / 'late', wall_s=1.5, rss_bytes=2 << 30,
+                                  rchar_bytes=4 << 30)
+        self.assertGreater(time.monotonic() - started, 1.5)
+        self.assertEqual((record['state'], record['recorded_state']), ('overrun', 'exited'))
+        self.assertGreater(record['entry_to_record_durable_s'], 1.5)
+        marker = json.loads((self.root / 'late' / 'external_overrun_000.json').read_text())
+        self.assertEqual(marker['external_record_sha256'], sha(self.root / 'late' / 'external_000.json'))
+        self.assertLessEqual((self.root / 'late' / 'external_overrun_000.json').stat().st_size, H.OVERRUN_MAX)
+
+    def watchdog(self, run, child=None, **external):
+        external = {'record_folder': str(self.root / (run + '_external')), 'wall_s': 60, 'rss_bytes': 2 << 30,
+                    'rchar_bytes': 4 << 30, 'watchdog_s': 90, 'cleanup_s': 10, **external}
+        job = write_job(self.root, run + '.json', run, max_attempts=1, external=external)
+        code = ('import runpy, sys\nmodule = runpy.run_path(sys.argv[1])\n'
+                + (f'module["main"].__globals__["CHILD"] = {child!r}\n' if child else '')
+                + 'raise SystemExit(module["main"](sys.argv[2:]))\n')
+        started = time.monotonic()
+        done = subprocess.run([sys.executable, '-I', '-B', '-c', code, W.__file__, str(job[0]), job[1]],
+                              capture_output=True, timeout=120)
+        return done.returncode, json.loads(done.stdout), time.monotonic() - started, Path(external['record_folder'])
+
+    def test_a1r12_watchdog_completes_only_on_a_complete_operation(self):
+        code, record, _, folder = self.watchdog('wd')
+        self.assertEqual((code, record['verdict'], record['launcher_result']),
+                         (0, 'completed', {'state': 'exited', 'supervisor': 'completed', 'last_write_verified': True}))
+        self.assertEqual(record['record_folder_ownership'], 'handed over by the launcher')
+        self.assertEqual(json.loads((folder / 'watchdog_000.json').read_text()), record)
+        self.assertEqual(record['charged_wall_s'], record['elapsed_s'])
+        external = json.loads((folder / 'external_000.json').read_text())
+        self.assertLess(external['wall_s'], record['elapsed_s'])     # imports and last write are outside the launcher's
+        # a second run of the same command is refused by the launcher and is not completed
+        code, again, _, _ = self.watchdog('wd')
+        self.assertEqual((code, again['verdict']), (7, 'launcher_failed'))
+        self.assertTrue(again['record_folder_ownership'].startswith('not established'))
+        self.assertEqual(json.loads((folder / 'watchdog_000.json').read_text()), record)   # the refused run left it alone
+        self.assertEqual(sorted(p.name for p in folder.iterdir()), ['external_000.json', 'supervisor.log', 'watchdog_000.json'])
+        self.assertGreaterEqual(again['charged_wall_s'], 90)
+        # the launcher's own ceiling reached: failed, charged at least the full watchdog time
+        code, record, _, _ = self.watchdog('wk', wall_s=0.2, watchdog_s=30)
+        self.assertEqual((code, record['verdict'], record['launcher_result']['state']), (7, 'launcher_failed', 'killed_wall'))
+        self.assertEqual(record['charged_wall_s'], 30)
+        # A fast worker may publish before the 0.2 s launcher kill; the failed outer verdict is decisive.
+        self.assertNotEqual(record['launcher_result']['state'], 'exited')
+        # not the bound job, or a job without an outer binding: refused, nothing launched or written
+        job = write_job(self.root, 'n.json', 'n')
+        bound = write_job(self.root, 'nb.json', 'nb', max_attempts=1, external={
+            'record_folder': str(self.root / 'nb_external'), 'wall_s': 60, 'rss_bytes': 2 << 30, 'rchar_bytes': 4 << 30,
+            'watchdog_s': 90, 'cleanup_s': 10})
+        for arguments in ([str(job[0]), job[1]], [str(bound[0]), '0' * 64]):
+            done = subprocess.run([sys.executable, '-I', '-B', W.__file__, *arguments], capture_output=True, timeout=60)
+            self.assertEqual((done.returncode, json.loads(done.stdout)['verdict']), (7, 'refused'))
+        self.assertEqual(list((self.root / 'n').iterdir()), [])
+
+    def test_a1r12_watchdog_ends_a_command_blocked_in_imports_or_in_its_last_write(self):
+        marker = self.root / 'pids'
+        blocked_import = f'import os, time\nopen({str(marker)!r}, "a").write(str(os.getpid()) + "\\n")\ntime.sleep(300)\n'
+        code, record, elapsed, folder = self.watchdog('wi', child=blocked_import, wall_s=1, watchdog_s=1.5, cleanup_s=5)
+        self.assertEqual((code, record['verdict'], record['launcher_result']), (7, 'killed_watchdog', None))
+        self.assertLess(elapsed, 10)
+        self.assertFalse(folder.exists())                             # nothing was created; no record is forged
+        # the launcher finishes the whole census, then blocks after its record: still not completed
+        nap = f'300.{os.getpid()}'                                    # unique to this test process
+        blocked_end = W.CHILD.replace('print(', f'import os, subprocess, time\n'
+                                      f'subprocess.Popen(["/bin/sleep", "{nap}"], start_new_session=True)\n'
+                                      f'open({str(marker)!r}, "a").write(str(os.getpid()) + "\\n")\ntime.sleep(300)\nprint(', 1)
+        code, record, elapsed, folder = self.watchdog('wl', child=blocked_end, wall_s=20, watchdog_s=25, cleanup_s=5)
+        self.assertEqual((code, record['verdict']), (7, 'killed_watchdog'))
+        self.assertGreaterEqual(record['charged_wall_s'], 25)
+        self.assertLess(elapsed, 40)
+        self.assertEqual(json.loads((folder / 'external_000.json').read_text())['state'], 'exited')
+        self.assertEqual(json.loads((folder / 'watchdog_000.json').read_text())['verdict'], 'killed_watchdog')
+        time.sleep(0.2)
+        for pid in marker.read_text().split():
+            self.assertFalse(os.path.exists(f'/proc/{pid}') and 'Z' not in open(f'/proc/{pid}/stat').read().split()[2])
+        sleepers = subprocess.run(['pgrep', '-f', f'^/bin/sleep {nap}$'], capture_output=True).stdout.split()
+        self.assertEqual(sleepers, [], 'a descendant in its own session survived the watchdog')
+
+    # ---- 5. source identity stops; structure is recorded -----------------------------------------------------
+    def test_a1r12_source_identity_contradictions_publish_nothing(self):
+        stem = sorted(SHARDS)[0]
+        receipt = self.root / 'src' / 'city' / 'store' / f'{stem}.receipt.json'
+        original = receipt.read_bytes()
+        receipt.write_bytes(original + b' ')
+        self.failed('store receipt is not the one the ledger binds', write_job(self.root, 'i1.json', 'i1'))
+        self.assertUnpublished('i1')
+        receipt.write_bytes(original)
+        # the receipt the ledger binds commits another sidecar than the ledger does
+        ledger = self.root / 'ledger' / 'identity.sqlite'
+        with sqlite3.connect(ledger) as connection:
+            connection.execute('UPDATE shards SET sidecar_sha=? WHERE stem=?', ('5' * 64, stem))
+        self.failed('commits another sidecar than the ledger binds', write_job(self.root, 'i2.json', 'i2'))
+        self.assertUnpublished('i2')
+
+    def test_a1r12_layout_not_bound_by_its_completion_receipt_publishes_nothing(self):
+        layout = self.root / 'src' / 'bank' / 'layout.json'
+        layout.write_bytes(layout.read_bytes() + b' ')
+        self.failed('layout.json is not the file its completion receipt binds', write_job(self.root, 'i3.json', 'i3'))
+        self.assertUnpublished('i3')
+        self.assertEqual(list(self.out('i3').glob('batch_*')), [])       # the bank is checked before any shard
+
+    def test_a1r12_several_row_groups_are_recorded_and_qualify_nothing(self):
+        stem = sorted(SHARDS)[0]
+        path = next((self.root / 'src' / 'city').rglob(f'*{stem}*nodes*.parquet'))
+        table = pq.read_table(path)
+        pq.write_table(table, path, row_group_size=max(1, table.num_rows // 4))
+        result = self.run_census()
+        self.assertEqual(result['state'], 'completed', result['worker_report'].get('error'))
+        document = self.document()
+        groups = len(document['shards'][stem]['tables']['nodes']['row_groups'])
+        self.assertGreater(groups, 1)
+        self.assertEqual(document['summary']['tables_with_more_than_one_row_group'], 1)
+        self.assertTrue(document['source_qualification'].startswith('none.'))
+        self.assertIn('several row groups', document['source_qualification'])
+        clean = json.loads((self.out() / 'census.json').read_text())['shards'][sorted(SHARDS)[1]]
+        self.assertEqual(len(clean['tables']['nodes']['row_groups']), 1)
+
+
+class A1r13Repairs(A1r12Repairs):
+    """R1 (watchdog output ownership) and R2 (closure through the last write) of the A1r12 review."""
+    test_a1r12_every_committed_file_must_survive_until_closure = None      # inherited helpers only; the A1r12 tests run once
+    locals().update({n: None for n in dir(A1r12Repairs) if n.startswith('test_')})
+
+    # ---- R1 --------------------------------------------------------------------------------------------------
+    def test_a1r13_watchdog_never_touches_a_folder_the_launcher_did_not_hand_over(self):
+        source = self.root / 'src' / 'city'
+        external = {'record_folder': str(source), 'wall_s': 3, 'watchdog_s': 5, 'cleanup_s': 1, 'rss_bytes': 2 << 30,
+                    'rchar_bytes': 4 << 30, 'profile_overrides': None}
+        for kind, changes in (('generated job, record folder is a source', {}),
+                              ('unadmitted actual job, record folder is a source',
+                               dict(kind=H.ACTUAL, profile='actual_admission', max_attempts=1))):
+            with self.subTest(kind):
+                raw = {**json.loads(self.job.read_text()), 'external': external, **changes}
+                path = self.root / 'r1.json'
+                path.write_text(json.dumps(raw))
+                before = {p.name: (p.stat().st_mtime_ns, p.stat().st_size) for p in source.iterdir()}
+                done = subprocess.run([sys.executable, '-I', '-B', W.__file__, str(path), sha(path)], capture_output=True, timeout=30)
+                record = json.loads(done.stdout)
+                self.assertEqual((done.returncode, record['verdict']), (7, 'launcher_failed'))
+                self.assertTrue(record['record_folder_ownership'].startswith('not established'))
+                self.assertEqual({p.name: (p.stat().st_mtime_ns, p.stat().st_size) for p in source.iterdir()}, before)
+                self.assertLessEqual(len(done.stdout), 4096)
+                self.assertFalse((self.root / 'out' / 'census').exists())
+        # an existing, unrelated, non-empty directory named as record folder: refused by the launcher, left alone
+        other = self.root / 'occupied'
+        other.mkdir()
+        (other / 'keep.txt').write_text('x')
+        code, record, _, _ = self.watchdog('occ', record_folder=str(other))
+        self.assertEqual((code, record['verdict']), (7, 'launcher_failed'))
+        self.assertEqual([p.name for p in other.iterdir()], ['keep.txt'])
+
+    def test_a1r13_handoff_is_bound_to_the_directory_the_launcher_pinned(self):
+        # the launcher completes; then the path is given to another directory before the watchdog looks
+        swapped = W.CHILD.replace('print(', 'import os\nfolder = record["record_folder"]\nos.rename(folder, folder + "_moved")\n'
+                                  'os.mkdir(folder)\nprint(', 1)
+        code, record, _, folder = self.watchdog('sw', child=swapped)
+        self.assertEqual((code, record['verdict']), (7, 'launcher_failed'))
+        self.assertTrue(record['record_folder_ownership'].startswith('not established'))
+        self.assertEqual(list(folder.iterdir()), [])                               # the impostor directory is untouched
+        self.assertEqual(sorted(p.name for p in Path(str(folder) + '_moved').iterdir()), ['external_000.json', 'supervisor.log'])
+        # a handoff line for another job or folder is no handoff
+        for name, forged in (('f1', 'import os\nos.write(int(sys.argv[4]), b\'{"job_sha256": "0", "record_folder": "/", "st_dev": 0, "st_ino": 0}\\n\')\n'),
+                             ('f2', 'import os\nos.write(int(sys.argv[4]), b"not json\\n")\n')):
+            target = self.root / (name + '_external')
+            target.mkdir()
+            code, record, _, _ = self.watchdog(name, child='import sys\n' + forged + 'print("{}")\n')
+            self.assertEqual((code, record['verdict'], list(target.iterdir())), (7, 'launcher_failed', []))
+
+    def test_a1r13_watchdog_needs_the_supervisors_last_write_check(self):
+        unverified = W.CHILD.replace('inner.get("last_write_verified")', 'False')
+        self.assertNotEqual(unverified, W.CHILD)
+        code, record, _, folder = self.watchdog('lw', child=unverified)
+        self.assertEqual((code, record['verdict']), (7, 'launcher_failed'))
+        self.assertEqual(json.loads((folder / 'watchdog_000.json').read_text()), record)   # owned: the failure is recorded there
+
+    # ---- R2 --------------------------------------------------------------------------------------------------
+    def at_final_write(self, before=None, after=None):
+        original, fired = H.Supervision.write, []
+
+        def write(folder, name, data):
+            if name == 'final_000.json' and before:
+                fired.append(1)
+                before(Path(folder.path))
+            result = original(folder, name, data)
+            if name == 'final_000.json' and after:
+                fired.append(1)
+                after(Path(folder.path))
+            return result
+        H.Supervision.write = write
+        self.addCleanup(setattr, H.Supervision, 'write', original)
+        return fired, original
+
+    def test_a1r13_nothing_committed_may_change_through_the_last_write(self):
+        for name, kind, action, changed in (
+                ('batch deleted during the final write', 'before', lambda f: (f / 'batch_0001.json').unlink(), ['batch_0001.json']),
+                ('batch replaced during the final write', 'before', lambda f: (f / 'batch_0001.json').write_text('{}'), ['batch_0001.json']),
+                ('same bytes rewritten', 'before', lambda f: (f / 'census.json').write_bytes((f / 'census.json').read_bytes()), ['census.json']),
+                ('closure record replaced', 'before', lambda f: (f / 'closure_000.json').write_text('{}'), ['closure_000.json']),
+                ('worker log removed', 'before', lambda f: (f / 'worker_000.log').unlink(), ['worker_000.log']),
+                ('uncommitted batch added', 'before', lambda f: (f / 'batch_0009.json').write_text('{}'), ['batch_0009.json']),
+                ('final record deleted after its write', 'after', lambda f: (f / 'final_000.json').unlink(), ['final_000.json']),
+                ('final record replaced after its write', 'after', lambda f: (f / 'final_000.json').write_text('{}'), ['final_000.json'])):
+            with self.subTest(name):
+                shutil.rmtree(self.root / 'out')
+                (self.root / 'out').mkdir()
+                fired, original = self.at_final_write(**{kind: action})
+                result = self.run_census()
+                H.Supervision.write = original
+                self.assertTrue(fired)
+                self.assertEqual((result['state'], result['recorded_state']), ('publication_changed', 'completed'))
+                self.assertEqual((result['last_write_check']['verified'], result['last_write_check']['changed']), (False, changed))
+
+    def test_a1r13_clean_and_failed_runs_keep_their_states(self):
+        clean = self.run_census()
+        check = clean['last_write_check']
+        self.assertEqual((clean['state'], check['verified'], check['changed'], check['files_restatted']), ('completed', True, [], 8))
+        self.assertEqual(check['final_record_sha256'], sha(self.out() / 'final_000.json'))
+        self.assertEqual(check['final_record_bytes'], (self.out() / 'final_000.json').stat().st_size)
+        self.assertLess(check['seconds'], 1.0)
+        with self.assertRaisesRegex(ResourceBoundError, 'already published'):
+            self.run_census()                                                      # replay of a published census: unchanged
+        # an interrupted attempt stays worker_failed, its replay completes and is checked the same way
+        job = write_job(self.root, 'i.json', 'i')
+        first = self.run_census(job, _fault=['exit_after_batches', 1])
+        self.assertEqual((first['state'], first['last_write_check']['verified']), ('worker_failed', True))
+        second = self.run_census(job)
+        self.assertEqual((second['state'], second['last_write_check']['verified'], second['worker_report']['batches_resumed']),
+                         ('completed', True, 1))
+        # a failed attempt whose files change during the final write is still failed, and the change is reported
+        job = write_job(self.root, 'j.json', 'j')
+        original = H.Supervision.write
+
+        def write(folder, name, data):
+            if name == 'final_000.json':
+                (Path(folder.path) / 'batch_0000.json').write_text('{}')
+            return original(folder, name, data)
+        H.Supervision.write = write
+        self.addCleanup(setattr, H.Supervision, 'write', original)
+        failed = self.run_census(job, _fault=['exit_after_batches', 1])
+        self.assertEqual((failed['state'], failed['last_write_check']['changed']), ('worker_failed', ['batch_0000.json']))
+
+    def test_a1r13_launcher_reports_the_last_write_check(self):
+        record = H.launch_bounded(self.job, self.job_sha, self.root / 'lr', wall_s=60, rss_bytes=2 << 30, rchar_bytes=4 << 30)
+        inner = record['supervisor_result']
+        self.assertEqual((inner['state'], inner['last_write_verified']), ('completed', True))
+        self.assertEqual(inner['final_record_sha256'], sha(self.out() / 'final_000.json'))
 
 
 if __name__ == '__main__':

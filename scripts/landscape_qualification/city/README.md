@@ -328,3 +328,93 @@ and allows the operation plus one replay. Tests: `test_header_census.py`.
 - **One input envelope.** Header ranges, the ledger seal and the ledger query are debited to `max_read_bytes`
   before they are read; seal plus one worst-case pass of the query must fit before the first ledger byte.
   Counters stay separate; read-back of checkpoints and output has its own `max_readback_bytes`.
+
+## A1r11: actual header-census adapter (disabled) and its supports
+
+`header_census.py` now carries the path an admitted actual census would take. It is off:
+`ADMITTED_ACTUAL_JOB_SHA256 = None`, and `validate_job` refuses every job of kind `actual` unless that constant
+equals the SHA-256 of the exact job document, before any path in the job is looked at. The supervised worker
+runs from the verified source bundle, so a value patched into a running parent does not reach it. Admitting a
+census is therefore a reviewed one-line source change bound to one job document, not a flag.
+
+What changed, all exercised on generated files only:
+
+- **Job schema 2**: `kind` (`generated_fixture` | `actual`), `max_attempts` (must be 1 for `actual`), and
+  `expected` (shard and observation counts, `verify_complete.json`, bank `complete.json` and `layout.json`
+  digests, each either bound or `None`). A bound value the sources contradict stops the census.
+- **Source authentication by kind**: a generated job needs the fixture marker in both roots and the
+  `generated_fixture` ledger table; an actual job must have neither. The ledger is authenticated by its bound
+  size and full SHA-256.
+- **C0 compatibility**: the queries use only `shards(stem, sidecar_sha, receipt_sha, row_count)` and
+  `observations(embedding_file, array_row, global_index)`, served by the primary key of `shards` and the
+  automatic index of `UNIQUE(embedding_file,array_row)`; the fixture ledger is created with the DDL text of
+  `identity_join.py`.
+- **ZIP64**: end record and locator as Python's `zipfile` writes them, including the form between 2 GiB and
+  4 GiB where the classic record keeps true values; per-member ZIP64 extra fields were already read.
+- **Reservations**: `max_table_bytes` / `max_store_bytes` refuse an over-cap container before its first
+  range; read-back debits the pinned size before reading; checkpoints and census share `max_output_bytes`;
+  everything left in the run folder is bound by `max_retained_bytes`.
+- **Publication**: the closure record binds digest and size of every retained artifact; after it is durable
+  they and the closure record are read again, and any difference makes the final state
+  `publication_changed`. The verification time is inside the durable total.
+- **External bound**: `launch_bounded` runs the supervisor as a child, kills the whole process tree at a wall,
+  summed-RSS or summed-read cap, and allows one launch per record folder. Its wall time covers interpreter
+  start, imports, bookkeeping and the final-record write. Memory and read counters are sampled.
+
+The generated fixture now uses the producer's column sets (sidecar/scenes/edges from the recorded C0 footer
+inventory; nodes/relations from producer source text, their types unobserved), the producer's receipt keys
+and the store archive's member names. Scientific interfaces are unchanged.
+
+## A1r12 — five contract repairs of the header census (generated scope; actual path still disabled)
+
+Root's A1r11 review reproduced five gaps with nine probes. The repairs, all in `header_census.py` and the new
+`census_watchdog.py`:
+
+1. **Commitment while durable.** The worker sends one line (name, size, SHA-256) over a pipe to the supervisor
+   each time a checkpoint, the census or its report has been written and read back. The supervisor itself
+   writes the worker log (bounded by `max_log_bytes`) and the claim, so it knows their digests. `completed`
+   requires the files in the run folder after worker exit to equal that commitment exactly — none missing,
+   changed or extra — and again after the closure record is durable.
+2. **Complete output reservation.** `reservation()` sets aside fixed bounds for every record and log of every
+   permitted attempt and of the launcher and watchdog. Checkpoints and census get the remainder
+   (`output_budget_bytes`), debited before each write. Each record is checked against its bound before it is
+   written. A cap that cannot hold the records is refused before anything is created.
+3. **Outer record folder.** `launch_bounded` reads and validates the job first (an unadmitted actual job is
+   refused there), then requires the record folder to be canonical, absent or empty, with an existing parent,
+   disjoint from every source and from the run root. Only then is it created. An actual job must bind
+   `external` (record folder, launcher limits, watchdog, cleanup, profile overrides); arguments that differ
+   are refused.
+4. **Whole-command watchdog.** `python -I -B census_watchdog.py JOB SHA256` (standard library only) starts
+   the launcher in a child and ends the whole tree at `external.watchdog_s`, counted from its first statement,
+   then waits at most `cleanup_s`. Completion is its verdict and exit status 0. Any other verdict is charged at
+   least the full watchdog time. The launcher's own `wall_s` now runs from its entry to its durable record; a
+   late record gets an overrun marker and the state `overrun`. Not bounded by anything here: the start of the
+   watchdog's interpreter and its last write.
+5. **Identity stops, structure is recorded.** A store receipt that is not the one the ledger binds, a receipt
+   committing another sidecar digest than the ledger, and a `layout.json` that is not the file its completion
+   receipt binds stop the census with nothing published. Several row groups in a table are inventoried and
+   counted in `summary.tables_with_more_than_one_row_group`; they do not stop it. The census document says in
+   `source_qualification` that it qualifies no source and no row.
+
+Job schema is now `…city_header_census_job/3-proposed` (new field `external`, new limit `max_log_bytes`).
+Not tested by a failing case: the launcher's `retained_cap_exceeded` state and the size checks on the closure,
+final and external records (defence behind the reservation; no generated case reaches them).
+
+## A1r13 — two repairs from the A1r12 review (generated scope; actual path still disabled)
+
+- **R1, watchdog output ownership.** `census_watchdog.py` no longer looks at or writes into the record folder a
+  job declares unless the launcher handed it over. `launch_bounded(..., ownership_fd=...)` writes one line to
+  a private pipe after it validated the job, protected every path and created or pinned the empty folder:
+  job digest, folder, device and inode. The watchdog opens the folder without following links and requires
+  that same directory. Without a valid handoff the verdict goes to standard output only (at most 4096 bytes).
+  `completed` additionally requires that ownership.
+- **R2, closure through the last write.** While the supervisor re-hashes the committed files after the closure
+  record (the pass it already did), it keeps each file's state (device, inode, size, modification and change
+  time) around the read. After writing the final record it reads that record back and compares it byte for
+  byte, re-stats every sealed file and looks for uncommitted files of the bound kinds. Any difference returns
+  `publication_changed`. One small read and one stat per file; no third pass over contents. The result is
+  `last_write_check` in the return value and `last_write_verified` in the launcher's record; the watchdog
+  requires it. The final record on disk is written before the check and cannot record it.
+
+Unchanged: the job schema, the output reservation, the layout digest semantics, the admission switch (off).
+Still outside every check: changes after `run_census` returns, and the watchdog's own start and last write.
