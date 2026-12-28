@@ -58,8 +58,10 @@ count concerns a special panel-associated flag and does not rule out a developme
 cohort. The [exact group/territory join](qualification_national_repeat_roles_checkpoint_20261228.json)
 now retains every candidate and distinguishes fit tracks from geographic training
 roles. Its intersections are recorded in RESULTS; they do not select or authorize
-an outcome population. Explicit distinct-place and comparable-view eligibility,
-including exact native-encoder identity, remain the next dependencies.
+an outcome population. The [candidate view/native-manifest join](qualification_national_repeat_views_checkpoint_20261228.json)
+now retains exact support accounting and UID matches in all three native encoder
+banks; its measured cost and coverage are in RESULTS. Explicit distinct-place
+and comparable pixel/crop eligibility remain the next dependencies.
 Source code also shows fixed relative panorama crop directions without a compass
 rotation; absolute view equivalence is unverified. Apple and Google require their
 own provider-specific evidence. Feature/outcome access and protected roles remain

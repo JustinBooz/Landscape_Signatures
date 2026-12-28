@@ -1,0 +1,139 @@
+{
+  "schema": "national_repeat_candidate_views_checkpoint_v1",
+  "status": "actual_metadata_measured_independent_retained_reconciliation_passed",
+  "source_commit": "f92624b1e1325455e5fe8ee6910ef17320a97510",
+  "source": {
+    "path": "scripts/landscape_qualification/national/repeat_candidate_views.py",
+    "sha256": "c810624ef9f33d8d77d8a0fa8613a1f92756e96ef9e7c487efc3e581e9cdb29b"
+  },
+  "bindings": {
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_views_actual_v1_operation/admission.json": "d890b5c8c33930b871a89217a1dfb2d8173d656d96d6bdfb4db9562ac44f667f",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_views_actual_v1_operation/worker_admission.json": "bbc0d927184b64c0989a7b2e16a0e65f8592d1ee5d90b2ffbb49eb1529d407af",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_views_actual_v1_operation/run_once.py": "a34dac11f315ef32e3b8ca753b8c616f83df6fc2204149cf29cd05efdedcc29f",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_views_actual_v1_operation/exit.json": "7c0c5d47f29451bdc67720251df745de7c94341a983d5c59261e7988598d6464",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_views_actual_v1_operation/whole_command.time.txt": "90bcde9b7eb4209c76d009d3a88bb7dc4f3feeb7a1d82b9db2e51cf0c609074e",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_views_actual_v1_operation/run/completion.json": "9dc78b252e1cb51fc3296f694bced6eb533527476d95670b464d5740ccde4ff3",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_views_actual_review/receipt.json": "f5542dfd0182e3ff3f4cda9544b07d1f807782cc9d6eb8063d2272dd403ec386",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_views_actual_review/report.json": "b3ef79bcf23230ccf818b8bffd29e47c7f1ce1f59ee82a8ce1c52597ef1453a4",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_views_actual_review/reconcile.py": "d080de280c012b9911e22e72e5ecbc743d4caba3b21d3d6733278ee559e7a514",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_views_actual_review/findings.md": "82d454c61623130f7a314ee1774ac25d7ab4754ccd6bd8bcc6f69ac519c8fcde",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_views_implementation/repair_receipt.json": "f4b292a4a29fa3db22b2a9d2073453f8d04eccbecc950f8a557bd3e326ae5784",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_views_independent_review/delta_receipt.json": "a3cad3a18fdc520fc000bcc4bf3e90bdd198e1c4e400dbd0abb8a48706f01fcc"
+  },
+  "source_sha256": {
+    "7b": "45ec2f52906ae6f710ed3315f07531a69f9a62074adb1eb1aa0263b3fd50dfe4",
+    "aim": "c6ff8207e8d138bde6a3a7528d73d0fd35430ed79103e6f0dbe3e48757bd0f44",
+    "captures": "f9bd82240fbb61d2a36ed467c617f552520e749da367220e4fb1aaa7919093cf",
+    "original": "45ec2f52906ae6f710ed3315f07531a69f9a62074adb1eb1aa0263b3fd50dfe4",
+    "rows": "fcd6ae9002663823bf9f127322b9e18fb516e19554113f1da22f0daefeaa56c9",
+    "views": "b147a1e7bfa4982ca285c3d4c591c0824c37af9c866143135a0ca9d873bbf5a7",
+    "vjepa2": "d2ed5c2b7d12298aa0ab8f7b09b640bf9370d6aca5eaf0c86455de4696beaae9"
+  },
+  "native_sha_qualification": "current pinned bytes, not historical producer SHA",
+  "output_sha256": {
+    "candidate_rows.jsonl.gz": "cbfffd52547c7f1d59e33a04ffc230b5aeb25abde0ecd98a565b4c975bf4d796",
+    "candidate_views.jsonl.gz": "855b4a9efcbe3a3fcf31b63da2b1a385ec75bc42effd5e209f2cb5b45c10a935"
+  },
+  "counts": {
+    "archive_rows": 26532,
+    "candidate_captures": 6633,
+    "candidate_edges": 13675,
+    "duplicate_export_rows": 0,
+    "native_match_counts": {
+      "7b": 26523,
+      "aim": 26523,
+      "vjepa2": 26523
+    },
+    "native_missing_counts": {},
+    "original_metadata_counts": {
+      "camera_type": {
+        "equirectangular": 20744,
+        "spherical": 5788
+      },
+      "fov": {
+        "90.0": 26532
+      },
+      "image_type": {
+        "img1": 13266,
+        "img2": 13266
+      },
+      "source": {
+        "mapillary_pano_ch": 26532
+      }
+    },
+    "row_role_support_status": {
+      "0:0": 26523,
+      "0:1": 9
+    },
+    "supported_views": 26523,
+    "supported_views_per_capture": {
+      "1": 1,
+      "2": 2,
+      "3": 2,
+      "4": 6628
+    },
+    "unsupported_canonical_rows": 9
+  },
+  "whole_operation": {
+    "wall_seconds": 35.7076861289097,
+    "cpu_seconds": 33.25,
+    "peak_rss_bytes": 468533248,
+    "scoped_cost": {
+      "combined_logical_read_bytes": 13079961848,
+      "cpu_seconds": 33.054760781999995,
+      "full_hash_bytes": 9194648447,
+      "output_sha_readback_bytes": 3883333,
+      "parquet_logical_read_bytes": 3885313401,
+      "peak_decoded_batch_bytes": 9703321,
+      "peak_process_rss_bytes": 468533248,
+      "physical_read_bytes_delta": 5621415936,
+      "wall_seconds": 35.498933612019755
+    },
+    "wrapper_binding_logical_read_bytes": 433132,
+    "output_bytes_including_completion": 3886650,
+    "all_pre_post_bindings_unchanged": true,
+    "gate_wait_and_settle_included": false,
+    "gate_exec_session_id": 90929,
+    "gate_exit_code": 0,
+    "limits": {
+      "max_batch_bytes": 67108864,
+      "max_cpu_seconds": 900,
+      "max_output_bytes": 67108864,
+      "max_read_bytes": 17179869184,
+      "max_rss_bytes": 4294967296,
+      "max_wall_seconds": 1800
+    }
+  },
+  "independent_review": {
+    "scope": "retained-output consistency only; not independent replay of original source joins or pixel/crop/heading equivalence",
+    "generated_base_and_delta_passed": true,
+    "author_generated_tests": 8,
+    "actual_reconciliation_runs": [
+      {
+        "max_rss_kib": "402944",
+        "system_seconds": "0.11",
+        "user_seconds": "0.79",
+        "wall": "0:00.91"
+      },
+      {
+        "max_rss_kib": "402548",
+        "system_seconds": "0.12",
+        "user_seconds": "0.81",
+        "wall": "0:00.94"
+      }
+    ],
+    "actual_reconciliation_metered_read_bytes": 116540970,
+    "additional_small_source_text_and_own_receipt_reads_not_metered_as_group": true,
+    "review_read_cap_bytes": 268435456,
+    "second_successful_run_reason": "Root-requested descriptive marginals from already authorized retained outputs; no original source replay"
+  },
+  "interpretation": [
+    "All shared-support candidate captures have retained supported canonical views, with exact UID matches in each native bank.",
+    "Five captures have fewer than four supported views; unsupported rows remain in the archive.",
+    "Recorded metadata is Mapillary panorama source only, all 90-degree FOV, with two recorded camera-type values.",
+    "Exact UID lineage and current manifest hashes do not certify historical pixel/crop or calibrated heading equivalence.",
+    "Metadata completeness does not grant numerical outcome permission, prove independent visits or define distinct places.",
+    "No encoder feature values, images or outcomes were read. These three encoder banks are not the five representation families.",
+    "Observed storage and runtime apply to this bounded metadata join and cache conditions, not national feature extraction."
+  ]
+}

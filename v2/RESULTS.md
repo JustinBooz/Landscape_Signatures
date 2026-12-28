@@ -1,3 +1,30 @@
+## 2026-12-28 — Candidate views and native encoder identities measured
+
+All **6,633 candidate captures** from the shared-support edge bank have retained
+supported canonical views. Their **26,532 archive rows** contain **26,523 supported
+views** and nine fully masked canonical rows; no duplicate exports occur in this
+candidate population. There are four supported views for 6,628 captures, three
+for two, two for two and one for one. The incomplete captures remain explicit.
+
+Every supported image UID matches exactly one row in each DINOv3-7B, AIM and
+V-JEPA2 native manifest: **26,523 matches per bank, zero missing or ambiguous
+UIDs**. Each bank's own row index is retained. These are three encoder banks,
+not the five representation families. All archive rows record the Mapillary
+panorama source and 90-degree FOV; camera-type metadata records 20,744
+equirectangular and 5,788 spherical rows. Metadata lineage does not establish
+pixel/crop equivalence, calibrated headings, independent visits or an admitted
+outcome population. No feature values or images were read.
+
+The complete command took **35.71 s**, **33.25 CPU s** and **468,533,248 bytes
+peak RSS**. Scoped reads total **13,079,961,848 bytes**, including source hashes,
+projected metadata and compressed-output readback; wrapper bindings add 433,132
+bytes. Losslessly compressed outputs, including completion, occupy **3,886,650
+bytes**. These measurements reflect the observed cache conditions. Independent
+generated checks and retained-output reconciliation passed, including all exact
+IDs, support bits, ordinals, group/track flags and native row uniqueness. The
+review did not replay the original source joins. [Bindings, counts, costs and
+review scope](qualification_national_repeat_views_checkpoint_20261228.json).
+
 ## 2026-12-28 — Candidate partition and geographic-role overlap measured
 
 The exact metadata join retained all **13,675 candidate edges and 6,633 unique
@@ -19,8 +46,9 @@ No group has an unknown-coordinate flag in these three intersections. No edge ha
 both endpoints in the ranked development sample or both in the panel-associated
 `development_only` set. This does not exclude a separately admitted development
 cohort. No geographic exclusion-distance threshold or numerical permission was
-applied. Comparable views, exact native-encoder identity and distinct-place rules
-remain unresolved before a primary E2/E4 outcome calculation.
+applied. Exact native-encoder UID mapping is now measured above; comparable
+pixel/crop support and distinct-place rules remain unresolved before a primary
+E2/E4 outcome calculation.
 
 The full command took **1.72 s**, **1.69 CPU s** and **231,014,400 bytes peak RSS**.
 Scoped reads were **1,039,152,867 bytes**, including complete source hashes and
