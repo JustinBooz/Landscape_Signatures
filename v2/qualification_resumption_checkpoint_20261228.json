@@ -1,0 +1,49 @@
+{
+  "schema": "qualification_resumption_checkpoint_v1",
+  "at": "2026-12-28T12:16:05.881082+00:00",
+  "user_resumed": true,
+  "pause_dates": [
+    "2026-12-24",
+    "2026-12-28"
+  ],
+  "source_hashes": {
+    "scripts/landscape_qualification/national/reconstruction_integrity.py": "b3ecbe786be6cabaa050e349699c5ad6708a92ef03e4927a348d779ca33c2206",
+    "scripts/landscape_qualification/national/test_reconstruction_integrity.py": "b1597cafa550ad406f92a39104037683627039a1b7e4bdb2497bdc9bbc6c991e"
+  },
+  "P0": {
+    "review": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/integrity_baseline_v1_independent/review_receipt.json",
+    "review_sha256": "4110a328cacbbce76641cb49188962f2cef042d36d6bb80d4b18cea6ecfe790c",
+    "state": "generated_opaque_integrity_engine_accepted",
+    "tests_passed": 51,
+    "actual_entry": "preparing_default_closed_successor",
+    "actual_access": false
+  },
+  "R2": {
+    "prepared_receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R2_provenance/acquisition_actual_operation_v1/receipt.json",
+    "receipt_sha256": "00c39eb23401949c2a6f9dd2471350490abb8a5069294cc0f62b88a73b96c550",
+    "state": "external_launcher_and_exact_disabled_admission_under_independent_review",
+    "actual_launch": false
+  },
+  "R4": {
+    "state": "original_manifest_roster_independent_review_then_generated_header_worker",
+    "actual_header_access": false
+  },
+  "city": {
+    "review": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/A1r12_review/receipt.json",
+    "sha256": "53aad9a6cba440a4e48170fc971cd56d11eab2c7f460328d6384aca5bd2ed1f1",
+    "state": "two_exact_repairs_assigned_A1r13_in_canonical_Claude_session"
+  },
+  "G2": {
+    "root_review": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/G2_root_review_20261228/receipt.json",
+    "sha256": "12b57e2bf7615d2e8f92fbcda699fda3ce9c54f5c4a699ff74a5d5ab00e58dd3",
+    "state": "two_source_design_omissions_require_correction_before_metadata_operation"
+  },
+  "resources": {
+    "fresh_snapshot": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/resume_20261228/resource_snapshot.json",
+    "prior_observer": "incomplete342sample_segment_not_completed48hour_record",
+    "snapshot_is_admission": false
+  },
+  "target_gate_B": "2026-12-29",
+  "target_qualification": "decision_checkpoint_only; incomplete measurements remain unrun",
+  "gate_B_complete": false
+}
