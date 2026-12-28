@@ -1,5 +1,7 @@
 # What the next four weeks would establish about Landscape Signatures
 
+**28 December amendment:** the [publication experiments](publication_experiments_20261228.md) now specify complete mapped-type variance accounting, independent repeat-place contrasts, a finite continuous/discrete prediction comparison and conditional configuration persistence. Repeat feasibility takes first priority. This amendment owns those endpoints and the dependency-based schedule after the token pause; the historical daily calendar below is not a record of completed work. Resource ceilings and production admission remain with the workstation campaign.
+
 **Proposed execution design, 23 December 2026.** Storage cleanup is authorized today. This document does not launch the scientific production campaign or claim its measurements are complete. It explains the questions, proposed tests, deliverables and daily work. The [workstation campaign](workstation_completion_campaign_20261223.md) is the sole authority for resource budgets, operational admission, recovery and protected verification time. The [national execution plan](national_completion_execution_plan_20261223.md) owns longer-term five-family completion and storage placement. New comparisons require their applicable registrations and checks before production.
 
 ## The return on the work

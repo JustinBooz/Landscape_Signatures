@@ -1,3 +1,7 @@
+## 2026-12-28 — Publication experiment proposals
+
+The four user-supplied experiments have moved into the [publication design amendment](publication_experiments_20261228.md). Their qualification and execution states belong in CAMPAIGN_STATUS. Wider repeat acquisition, unrestricted nonlinear residual models and national attention/true-layer expansion remain conditional future work; none is admitted by the publication design.
+
 ## 2026-12-23 — Deadline-bound scientific release
 
 The three-to-four-week schedule is now a [designed campaign](workstation_completion_campaign_20261223.md), linked to the national completion/storage contract below. Its implementation and measured state belong in CAMPAIGN_STATUS. Extra covariance/solver sweeps, wider true-layer coverage and later national expansion only enter the deadline after their named consumer, full cost and storage gates pass; no new broad search is implied. Completing all national families remains the objective, not an already feasible four-week promise.

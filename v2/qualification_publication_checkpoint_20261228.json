@@ -1,0 +1,46 @@
+{
+  "schema": "landscape_qualification.publication_checkpoint.v1",
+  "created_at": "2026-12-28T13:23:17.132586+00:00",
+  "scope": "Publication design and existing-aggregate forensic correction; no new empirical E1\u2013E4 outcomes",
+  "design": "v2/publication_experiments_20261228.md",
+  "design_sha256": "90703e3b5de559a3f4c1a99afa10a91e8d8b799caf637dd4dab9f0b24bb1ca1d",
+  "receipts": [
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/publication_alignment_20261228/root_variance_review.json",
+      "sha256": "6495bc9e83c484171c8233d87208e5e0212429e96029cfab69038a99678ead41"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/publication_alignment_20261228/root_source_concentration_review.json",
+      "sha256": "9f818bcc639873ec0f1d2ddbae7dd6e3c01c5c2bc923e3eaf094b15792cf1eaf"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/publication_alignment_20261228/integration_receipt.json",
+      "sha256": "52a1ac4793f8cbb6f9e906859aeb2cd079227d0c57b21f0ec53fdedb4ddeb5b0"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/publication_alignment_20261228/hq/receipt.json",
+      "sha256": "149eaa1daa044d54f15eb5fbb51a52208d3a07cd2a4bc3def5114262bc9fcb1e"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R2_provenance/acquisition_actual_operation_v2_independent/review_receipt.json",
+      "sha256": "4bdf5d5ee36d57cd40a44fb0ef5f12ff53e6795146ce5771887d28787b49a36e"
+    }
+  ],
+  "claude_review": "Draft scientifically challenged by canonical Claude session; root integrated qualified corrections, rejecting unsupported current-coverage and noise-component inferences",
+  "variance_correction": "Fine-layer Q4 sums omit small categories; report partial contributions. Current shared-centering source is not historically hash-bound. No complete-decomposition or independent-reproduction claim.",
+  "source_concentration": {
+    "same_source": 243,
+    "query_panel": 256,
+    "interpretation": "source/coverage sensitivity, not camera causality"
+  },
+  "repeat_feasibility": "Historical candidate, extraction and alignment populations differ; independent campaigns remain unqualified; metadata-only census design under independent review",
+  "R2_launcher": "Narrow publication repair independently accepted; changed authority bindings and fresh allocation require new admission preparation",
+  "active_successors": [
+    "Independent review of repeat-block metadata census design",
+    "Claude G2 protection-query source-design corrections"
+  ],
+  "data_deletion": false,
+  "production_admitted": false,
+  "new_feature_access": false,
+  "new_numerical_observation_analysis": false
+}

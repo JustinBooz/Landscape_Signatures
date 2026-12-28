@@ -7,6 +7,17 @@ owns resource ceilings; this document owns execution responsibilities and check-
 Gate B is targeted for **29 December**, earlier if its evidence is complete. This
 is a target, not a reason to invent missing evidence or weaken verification.
 
+## Publication priority amendment, 28 December
+
+The [publication experiment design](publication_experiments_20261228.md) now owns
+E1–E4 endpoints and the dependency-based schedule after the token pause. Prioritize
+independent-repeat feasibility, with complete mapped-type accounting in parallel.
+R1 reconstruction and R3 city engineering remain bounded supporting work; neither
+substitutes for repeat-place evidence. The original resource caps and production
+decision gate remain unchanged. Gate B must distinguish verified evidence from
+unmeasured support or cost rather than equating an implemented reader with a
+scientific finding.
+
 ## Codex's persistent goal
 
 Deliver an independently checked Gate B package that determines which Landscape
