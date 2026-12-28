@@ -677,7 +677,7 @@
     "failed_before_payload_access": true,
     "corrected_retry_authorized": 1,
     "complete_process_timer": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_temporal_metadata_20261228/actual_repeat_v1/independent/retry1_time.txt",
-    "gate_wrapper": "settling; no numerical process running",
+    "gate_wrapper": "completed_exit_0",
     "successful_child_named_artifact_reads_corrected_bytes": 80741872,
     "named_artifact_counter_correction_bytes": 10332,
     "counter_correction": "Final self-script SHA read added; runtime/import/system reads are outside this named-artifact account.",
@@ -685,7 +685,9 @@
     "out_of_gate_preflight_named_artifact_read_bytes": 36460887,
     "out_of_gate_preflight_axes_hash_read_bytes": 35752718,
     "combined_main_and_independent_attempts_and_preflight_named_artifact_read_bytes": 366970497,
-    "cost_scope": "Successful complete child 0.15s plus failed child 0.05s; preflight has no complete external timer. Shared gate wait/settling is separate. No complete-total elapsed-cost claim."
+    "cost_scope": "Successful complete child 0.15s plus failed child 0.05s; preflight has no complete external timer. Shared gate wait/settling is separate. No complete-total elapsed-cost claim.",
+    "final_cost_and_exit_receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_temporal_metadata_20261228/actual_repeat_v1/independent/final_receipt.md",
+    "final_cost_and_exit_receipt_sha256": "6ba16e4177259491772feb1b8f9ec68f3d95c197a8344b6253b37917bd979229"
   },
   "precision_addendum": {
     "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_temporal_metadata_20261228/actual_repeat_v1/storage_error_propagation.json",
