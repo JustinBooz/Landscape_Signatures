@@ -61,11 +61,21 @@ CLI; preserve the canonical session and avoid that unsupported migration route.
 
 ## Model routing and limits
 
-- Codex routine implementation, inventory and test workers: **GPT-6 Luna, medium
-  effort**, fresh narrow contexts. At most two such workers concurrently.
-- Claude routine extraction, arithmetic and artifact checks: **Haiku**. Use
-  **Sonnet** for a bounded implementation/review when Haiku is insufficient.
-  One Claude child at a time while the two Codex workers are active.
+- Codex coordinator: **Astra Ultra**, reserved for scientific direction, experiment
+  design, methodological decisions, contradictions and synthesis.
+- Codex experiment implementation, analysis, tests and independent method review:
+  **Sol Medium**; escalate a concrete difficult task to **Sol High** when justified.
+- Codex bounded documentation, inventory, metric extraction and log/evidence scans:
+  **Luna High**, with fresh narrow inputs. Extraction is not method validation.
+- This host advertises `gpt-6-astra`, `gpt-6-sol` and `gpt-6-luna`; the versioned
+  Astra/Sol identifiers in the user's example were not listed. Project defaults
+  are in [`.codex/config.toml`](../.codex/config.toml), verified through the desktop
+  runtime's effective configuration read. Standard service is the project default.
+- At most **three workers concurrently**, including any brokered Claude worker;
+  no recursive delegation. Already-running workers finish their bounded package
+  on the model with which they started; do not duplicate them to change routing.
+- Claude routine evidence checks: **Haiku**. Use **Sonnet** for a bounded
+  implementation/review when Haiku is insufficient; one Claude child at a time.
 - Root retains scientific decisions, protection/resource admission and final
   integration. Stronger-model review is reserved for concrete ambiguity, a failed
   correctness check or a consequential scientific decision. Escalate a specific
@@ -76,8 +86,9 @@ CLI; preserve the canonical session and avoid that unsupported migration route.
 - One independent review per changed numerical path; rerun it only after a
   material change or demonstrated failure. Mechanical publication corrections
   are fixed locally and checked without opening another general review chain.
-- Two failed repair attempts trigger a narrow root decision to simplify, defer
-  or change approach. They do not authorize weakening scientific safeguards.
+- After a diagnosed failure, permit at most one targeted retry within the
+  existing limits. A second failure triggers a narrow root decision to simplify, defer
+  or change approach. Neither failure authorizes weakening scientific safeguards.
 - No whole-chat forks for routine workers, repeated unchanged log reads, broad
   repository rediscovery or overlapping ownership. Reports contain results,
   changed paths, measured costs and remaining blockers.

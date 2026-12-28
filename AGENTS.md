@@ -9,6 +9,47 @@ Guidance for working in this repository. Keep it current as the project evolves.
 > The v1 pipeline and finding (7,215,142 frames; the valid finding until v2 validates) are frozen in
 > [`v1/README.md`](v1/README.md). **The main website migration to v2 is authorized (user 2026-10-08); preserve the complete v1 site in the archive.**
 
+## Scientific coordination and agent budgets (user, 2026-12-28)
+
+Act as principal investigator and coordinator. Keep each campaign finite: a
+scientific question, a dependency-aware plan and verifiable acceptance criteria.
+Reserve Astra Ultra for scientific direction, experiment design, methodological
+decisions, contradictions and synthesis. Delegate independent bounded work:
+
+- **Sol Medium** for implementation, analysis, tests and independent methodological
+  review. Escalate a specific difficult task to Sol High when justified.
+- **Luna High** for documentation checks, inventories, metric extraction and bounded
+  log/evidence scans. Evidence extraction is not scientific validation.
+- Use this host's advertised IDs (`gpt-6-astra`, `gpt-6-sol`, `gpt-6-luna`); do not
+  assume versioned aliases are available or silently substitute model generations.
+  Project defaults live in [`.codex/config.toml`](.codex/config.toml). Prefer
+  Standard service. Explicitly set worker model and effort when the active tool
+  requires it; avoid full-history inheritance of Astra Ultra.
+
+Run at most **three workers concurrently**, counting brokered Claude workers;
+the coordinator is separate. No recursive delegation or duplicate workers.
+Give each worker exact inputs, one output location, acceptance criteria, an
+exclusive write scope, compute/read/output limits, an ETA and at most one
+targeted retry after a diagnosed failure. Escalate a second failure to the
+coordinator to simplify, defer or change approach; never loop general reviews.
+
+Start from the existing ledger and valid artifacts, inventory only missing or
+changed evidence, and reuse accepted work. Run cheap qualification checks before
+expensive experiments. Preserve registered hypotheses, controls, populations,
+precision and evaluation criteria; never silently revise them after outcomes.
+No unbudgeted full-scale runs. Verify changed numerical paths independently;
+do not treat worker summaries, generated tests or scheduling as empirical results.
+
+Maintain one persistent campaign ledger with status, dependencies, model/effort,
+run configuration, seeds, measured runtime/resources, results, evidence paths,
+retry history and blockers. Use completion/ETA checks and the existing adaptive
+heartbeat, not duplicate polling. Continue through unblocked authorized work;
+interrupt the user only for consequential scientific choices, required authority
+or budget overruns. At the defined handoff, distinguish established findings,
+inconclusive evidence and outstanding tests. A blocked task must not keep an
+unrelated runnable task idle. The qualification campaign's ledger and stopping
+conditions are in [`v2/qualification_execution_20261223.md`](v2/qualification_execution_20261223.md).
+
 ## What this project is
 
 **Swiss Landscape Signatures** derives a data-driven visual typology of Switzerland from street-level

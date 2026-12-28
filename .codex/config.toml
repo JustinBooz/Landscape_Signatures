@@ -1,0 +1,11 @@
+# Project defaults for the current desktop Codex runtime (verified 2026-12-28).
+# This host advertises unversioned family IDs, not gpt-6.3-astra/gpt-6.2-sol.
+model = "gpt-6-astra"
+model_reasoning_effort = "ultra"
+service_tier = "default"
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 3
+default_subagent_model = "gpt-6-sol"
+default_subagent_reasoning_effort = "medium"
