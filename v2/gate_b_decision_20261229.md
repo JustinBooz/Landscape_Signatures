@@ -181,6 +181,18 @@ planned passes, controls, writes, re-reads and retries. Those complete forecasts
 are still missing. A fresh national extraction schedule cannot be admitted from
 the small-kernel timings.
 
+A separate [development-cohort source check](qualification_development_resource_fixture_checkpoint_20261228.json)
+has established retained image references for a possible finite resource fixture.
+The existing score and crop receipts bind the same selected observations, but
+their instrument is the DINO.txt/SAE/HQ scorer, not a complete five-family
+decode-to-output route. No image content was opened or newly hashed. Root can
+issue a separate engineering-purpose admission within the user's standing
+authorization once executable, weight, decoder, retention and whole-command
+resource bindings are complete. The existing cached-score scope does not provide
+those bindings. This source result is neither an end-to-end timing measurement nor
+a national/provider throughput forecast, and does not reopen repeat-metadata
+counting or the older C1 population review.
+
 ## Storage and retention decision
 
 The 28 December snapshot gives **2.367 TB of writable headroom after the named

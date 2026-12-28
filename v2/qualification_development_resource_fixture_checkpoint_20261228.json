@@ -1,0 +1,73 @@
+{
+  "schema": "development_resource_fixture_source_checkpoint_v1",
+  "at": "2026-12-28T20:04:20.618312+00:00",
+  "status": "exact_retained_reference_chain_verified_no_five_family_timing",
+  "scope": "Previously measured Apple development cohort; source references and stat only, not new image inference or scientific evidence",
+  "population": {
+    "places": 54,
+    "endpoints": 108,
+    "views": 432,
+    "basis": "roster selected pairs whose type/before_month/after_month stratum has descriptive_support=true; same subset as temporal_repeat_actual.py lines 53-58"
+  },
+  "identity_chain": {
+    "cached_checkpoint_sha256": "4ce388a33125b13928045e7a4b0ca8660cdfe2016b6a9f14ffa240bd076820c8",
+    "e4_checkpoint_sha256": "ef32d900c4a173f5fd20a6b6aa9198580fe71efbad448a6e0f2557feecacf07e",
+    "cached_admission_sha256": "2bd63a00a26f6e394cc83518dbb66d6394ae3c4b83182028fb224c5c40d246ff",
+    "roster_sha256": "48403adf124c75e731ba2fb64519f037b09ad87c50f3171e0ebe8263ae9965a5",
+    "inventory_sha256": "74aefc3ff86adeba687e6e933a3de6b6b28368f861b01485030b57608d50161a",
+    "score_manifest_sha256": "bcf80aa6833c0f9e039ea0f1c428a20cbb7cb1efb84a6bad06fa025ebbbbd954",
+    "crop_preparation_source_sha256": "d644dc4e109c672f192f3270d9ef5994f8f19d804045620eb8bb43147f5511b9",
+    "observed_score_source_sha256": "437a926ef50859616416e8042f6876a250b62c0c6114b1a4c3da22d36716b3b7",
+    "selected_identity_record_sha256": "0b276dd883b5ef442b1d9a318549564c2a3e9b52b062e046c4646893ba9c2042",
+    "selected_identity_record_definition": "SHA256 of compact JSON sorted by endpoint ID, one record per face: [endpoint_id,face,absolute_raw_path,receipt_raw_sha256,current_raw_stat_bytes,absolute_crop_path,receipt_crop_sha256,current_crop_stat_bytes]",
+    "score_receipts_verified": 108,
+    "crop_receipts_verified_by_score_receipt_sha": 108,
+    "ordered_faces_per_endpoint": 4,
+    "heading_harmonized": false,
+    "raw_heic_files_present_by_stat": 432,
+    "crop_jpeg_files_present_by_stat": 432,
+    "fresh_image_content_hashes_verified": false
+  },
+  "resource_lower_bounds": {
+    "raw_heic_bytes_by_stat": 49533336,
+    "crop_jpeg_bytes_by_stat": 30352475,
+    "crop_rgb_decoded_bytes_at_518x518x3": 347747904,
+    "jpeg_hash_then_decode_minimum_logical_file_reads_bytes": 60704950,
+    "selected_small_score_and_crop_receipt_bytes_read": 256315,
+    "roster_and_inventory_bytes_read_for_identity_check": 421731,
+    "full_operation_cpu_wall_rss_vram_output": "unknown; no admitted whole-family executable/weights/output contract",
+    "national_pipeline_cost": "unmeasured; this selected Apple cohort would be only a provider/crop-shape fixture"
+  },
+  "source_review_cost_scope": "Receipt checker reports0.01s failed attempt and0.02CPU seconds targeted correction; these are not full source-inspection wall costs. No payload bytes were opened.",
+  "root_disposition": "The user has authorized bounded resource qualification. A new root-issued engineering-purpose scope can be written after the exact model/decoder/executable/output bindings and service-safe complete budget are supplied. The existing cached-score and E4 scopes do not themselves bind that operation. This is an implementation/admission dependency, not a request for fresh user permission.",
+  "missing_execution_evidence": [
+    {
+      "owner": "representation-family implementation owner",
+      "evidence": "frozen executable source/weight/dictionary/checkpoint bindings and one complete 432-view decode-to-output route for each proposed family, including true intermediate attention and relations",
+      "path": "not present in the named checkpoint/admission/score/crop receipts",
+      "why": "the bound score_study_temporal_images_20261009.py route scores a DINO.txt tower/SAE/HQ instrument; it is not the five-family production route or a whole-operation timing receipt"
+    },
+    {
+      "owner": "root resource gate",
+      "evidence": "measured whole-command read/decode/model/output/hash/readback forecast and service-safe GPU/VRAM/RSS/storage cap for the frozen route",
+      "path": "not yet produced for this fixture",
+      "why": "JPEG byte counts and kernel-only timing cannot price model loading, all five operators, retention and verification"
+    }
+  ],
+  "review": "Root checked the new report and identity/source/cost distinctions; no repeated image receipt scan or payload replay.",
+  "bindings": {
+    "findings.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/development_resource_fixture_20261228/findings.json",
+      "sha256": "5510765c70864911550b2d723a7cdfafc903df5d69c117d62c656ede14129224",
+      "bytes": 4647
+    },
+    "findings.md": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/development_resource_fixture_20261228/findings.md",
+      "sha256": "91e621e5e8b8d450f73edb406e6197056ae4cac7f271f69028c290fa958dd309",
+      "bytes": 3810
+    }
+  },
+  "actual_image_feature_weight_access": false,
+  "complete_operation_forecast": "unmeasured",
+  "national_feasibility_established": false
+}
