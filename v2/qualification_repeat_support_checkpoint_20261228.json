@@ -142,7 +142,8 @@
     "A38 and retained geometry matches can be linked without proving distinct campaigns; unequal date strings do not establish temporally independent observations.",
     "Current protection/exposure eligibility and numerical temporal effects remain unresolved; no new image/feature/prediction/participant outcomes were opened.",
     "Geographic predicted_place_scores are not observed temporal image features.",
-    "The 29-location review_photo_scope.json is an earlier scope; the verified 84-location panel is bound to the current 311-pair table and 392 receipts."
+    "The 29-location review_photo_scope.json is an earlier scope; the verified 84-location panel is bound to the current 311-pair table and 392 receipts.",
+    "Cached observed scores were computed on four earlier crop files with heading_harmonized=False. The stitched panorama pose/coverage receipts do not certify the score viewing recipe or direction matching."
   ],
   "local_evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_temporal_metadata_20261228",
   "local_funnel_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/repeat_candidate_funnel_20261228",
@@ -296,6 +297,9 @@
     "receipt_sha256": "74aefc3ff86adeba687e6e933a3de6b6b28368f861b01485030b57608d50161a",
     "complete_external_seconds": 0.28,
     "complete_peak_rss_bytes": 161202176,
-    "status": "receipt_and_stat_only; feature payloads unopened; national/city protection and exposure query pending"
+    "status": "receipt_and_stat_only; feature payloads unopened; national/city protection and exposure query pending",
+    "score_view_recipe": "four original endpoint crops referenced by temporal/receipts/<asset_key>.json, not the separately stitched north-centred panorama",
+    "heading_harmonized": false,
+    "stored_score_dtype_by_writer": "float32 per view, after FP64 scene rotation; value/header verification still unopened"
   }
 }
