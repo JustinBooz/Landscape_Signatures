@@ -1,0 +1,46 @@
+{
+  "schema": "landscape_qualification.city_identity_primitive_checkpoint/1",
+  "date": "2026-12-28",
+  "status": "built_generated_qualified_independently_reviewed",
+  "scope": "Exact projected global_index membership primitive, not actual feature-read admission",
+  "sources": {
+    "scripts/landscape_qualification/city/row_group_identity.py": "728c8759a610f7b377f80fc858312e0d04a8293b2a3aa6d362454f5a968aeb35",
+    "scripts/landscape_qualification/city/test_row_group_identity.py": "1d64967f36a52bc7d3dae25b1c51c366722737a17851f7bd8c949aa3d0d37d9f"
+  },
+  "independent_review": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/A2_row_group_identity_20261228/independent/review.json",
+    "sha256": "3fe52a72e43cbafb9256f869eace798e5b324c2d938dc72b8e730e1e22cca0d8"
+  },
+  "tests": [
+    {
+      "stage": "initial existing suite",
+      "tests": 5,
+      "passed": 5,
+      "wall_seconds": 0.19,
+      "peak_rss_kib": 111948
+    },
+    {
+      "stage": "after budget and cost fixes",
+      "tests": 6,
+      "passed": 6,
+      "wall_seconds": 0.19,
+      "peak_rss_kib": 112256
+    },
+    {
+      "stage": "focused rejected-ID digest counterexample",
+      "tests": 1,
+      "passed": 1,
+      "wall_seconds": 0.19,
+      "peak_rss_kib": 111436
+    }
+  ],
+  "limitations": [
+    "No actual Parquet rows or producer receipts were read; generated tests are engineering qualification only.",
+    "The five-field file state is not a content digest and is not carried into a later feature read.",
+    "No BoundedShardSource integration, independently frozen allowed metadata set, or priced actual projected-column operation exists here.",
+    "The RAM ceiling is a conservative projected-work preflight, not a hard whole-process RSS cap; caller-owned input collections and PyArrow runtime are outside it."
+  ],
+  "actual_source_rows_read": false,
+  "actual_feature_access_admitted": false,
+  "root_review": "Reviewed final source and fixture assertions, verified source/test/log digests. No unchanged test replay. No successor city framework work while primary repeat support remains unresolved."
+}
