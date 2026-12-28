@@ -35,12 +35,18 @@ DAYS = (1,30,365)
 SOURCE_CODE = S.SOURCE_CODE['mapillary_pano_ch']
 SCOPE = 'national_mapillary_pano_ch_repeat_overlap_metadata_only'
 BATCH_ROWS = 16384
+QUERY_ROWS = 4096
 HARD = dict(max_wall_seconds=600,max_cpu_seconds=120,max_rss_bytes=2<<30,
             max_read_bytes=5<<28,max_output_bytes=64<<20,
             max_scratch_bytes=128<<20,max_pairs=2_000_000,
             max_batch_bytes=64<<20)
 
 Refusal = A.Refusal
+
+class PairRefusal(Refusal):
+    def __init__(self,message,spatial):
+        super().__init__(message)
+        self.spatial=spatial
 
 @dataclass(frozen=True)
 class Limits:
@@ -172,7 +178,7 @@ def _scan_batch(batch,state,guard,limits):
 
 
 def _empty_pair_summary():
-    return {str(r):dict(spatial_pairs=0,sequence={'same':0,'distinct':0},
+    return {str(r):dict(universe='distinct_sequence_only',spatial_pairs=0,sequence={'same':0,'distinct':0},
                         time_at_least_days={str(d):0 for d in DAYS},
                         distinct_sequence_time_at_least_days={str(d):0 for d in DAYS},
                         calendar_year_month={'same':0,'different':0},
@@ -285,33 +291,95 @@ def _sequence_pair_proxy(index_pairs,data,limits,guard):
                 interpretation='Route-overlap proxy only; not verified campaigns or independent places')
 
 
+def _spatial_counts(tree,data,guard):
+    n=len(data['id'])
+    if n<2:return {str(r):dict(total=0,same_sequence=0,distinct_sequence=0) for r in RADII}
+    total_ordered=tree.count_neighbors(tree,np.asarray(RADII,dtype=np.float64),cumulative=True)
+    if np.any((total_ordered-n)%2):raise Refusal('Spatial self-count parity differs')
+    total=(total_ordered-n)//2
+    same=np.zeros(len(RADII),dtype=np.int64)
+    order=np.argsort(data['seq'],kind='stable')
+    _,starts,counts=np.unique(data['seq'][order],return_index=True,return_counts=True)
+    for group_number,(start,count) in enumerate(zip(starts,counts)):
+        if count<2:continue
+        positions=data['pos'][order[start:start+count]]
+        group_tree=cKDTree(positions,balanced_tree=True,compact_nodes=True)
+        ordered=group_tree.count_neighbors(group_tree,np.asarray(RADII,dtype=np.float64),cumulative=True)
+        if np.any((ordered-count)%2):raise Refusal('Same-sequence self-count parity differs')
+        same+=(ordered-count)//2
+        if group_number%256==0:guard.check()
+    guard.check()
+    if np.any(same>total):raise Refusal('Same-sequence count exceeds total')
+    return {str(r):dict(total=int(total[k]),same_sequence=int(same[k]),
+                        distinct_sequence=int(total[k]-same[k])) for k,r in enumerate(RADII)}
+
+
 def _pairs(data,guard,limits):
     n=len(data['id'])
     if n<2:
         empty=np.empty((0,2),np.int64)
-        return empty,_empty_pair_summary(),0,_sequence_pair_proxy(empty,data,limits,guard)
+        return empty,_empty_pair_summary(),_spatial_counts(None,data,guard),_sequence_pair_proxy(empty,data,limits,guard)
     tree=cKDTree(data['pos'],balanced_tree=True,compact_nodes=True)
     guard.check()
-    lengths=tree.query_ball_point(data['pos'],r=20,p=2,eps=0,workers=1,return_length=True)
-    unordered=(int(np.sum(lengths,dtype=np.int64))-n)//2
-    del lengths
-    if unordered>limits.max_pairs:raise Refusal('20 m unordered pair cap exceeded before edge materialization')
-    guard.check()
-    index_pairs=tree.query_pairs(r=20,p=2,eps=0,output_type='ndarray')
-    if len(index_pairs)!=unordered:raise Refusal('Neighbor-length guard and exact edge count differ')
-    if len(index_pairs):
-        order=np.lexsort((data['id'][index_pairs[:,1]],data['id'][index_pairs[:,0]]))
-        scratch=2*index_pairs.nbytes+order.nbytes+unordered*2*8
-        if scratch>limits.max_scratch_bytes:raise Refusal('Edge sort and retained-pair scratch cap exceeded')
-        index_pairs=index_pairs[order]
-        del order
-    id_pairs=data['id'][index_pairs]
-    if index_pairs.nbytes+id_pairs.nbytes>limits.max_scratch_bytes:
-        raise Refusal('Retained pair scratch cap exceeded')
-    guard.check()
-    summary=_pair_summary(index_pairs,data,guard)
-    proxy=_sequence_pair_proxy(index_pairs,data,limits,guard)
-    return id_pairs,summary,unordered,proxy
+    spatial=_spatial_counts(tree,data,guard)
+    retained_count=spatial['20']['distinct_sequence']
+    if retained_count>limits.max_pairs:
+        raise PairRefusal('Distinct-sequence 20 m pair cap exceeded before edge materialization',spatial)
+    retained=np.empty((retained_count,2),dtype=np.int64)
+    write=0
+    for start in range(0,n,QUERY_ROWS):
+        stop=min(start+QUERY_ROWS,n)
+        query=data['pos'][start:stop]
+        lengths=tree.query_ball_point(query,r=20,p=2,eps=0,workers=1,return_length=True)
+        # Python neighbor lists have substantial overhead. This conservative
+        # estimate bounds one batch plus the retained index array.
+        batch_scratch=retained.nbytes+int(np.sum(lengths,dtype=np.int64))*64+(stop-start)*128
+        if batch_scratch>limits.max_scratch_bytes:
+            raise PairRefusal('Dense query-batch scratch cap exceeded before neighbor materialization',spatial)
+        del lengths
+        guard.check()
+        neighbors=tree.query_ball_point(query,r=20,p=2,eps=0,workers=1,return_sorted=True)
+        for local,indices in enumerate(neighbors):
+            i=start+local
+            for j in indices:
+                if j<=i or data['seq'][i]==data['seq'][j]:continue
+                if write>=retained_count:raise Refusal('Enumerated distinct-sequence edges exceed exact count')
+                retained[write,0]=i;retained[write,1]=j;write+=1
+        del neighbors
+        guard.check()
+    if write!=retained_count:raise Refusal('Enumerated distinct-sequence edges differ from exact count')
+    summary=_pair_summary(retained,data,guard)
+    for r in RADII:
+        if summary[str(r)]['spatial_pairs']!=spatial[str(r)]['distinct_sequence']:
+            raise Refusal('Retained radius count differs from exact spatial count')
+    proxy=_sequence_pair_proxy(retained,data,limits,guard)
+    retained[:,0]=data['id'][retained[:,0]]
+    retained[:,1]=data['id'][retained[:,1]]
+    return retained,summary,spatial,proxy
+
+
+def _publish_pair_refusal(output_dir,exc,state,source,identity,digest,admission_sha,limits,guard):
+    diagnostic=dict(schema='national_mapillary_ch_repeat_overlap_preflight_refusal/2',
+                    status='refused_before_retained_pair_publication',reason=str(exc),
+                    scope=SCOPE,source=str(source.absolute()),output_dir=str(output_dir.absolute()),
+                    expected_rows=state['rows'],source_identity=identity,
+                    source_sha256=digest,code_sha256=_sha(__file__),admission_sha256=admission_sha,
+                    counted_rows=state['rows'],source_scope_rows=state['source_rows'],
+                    eligible=state['eligible'],
+                    criteria=dict(sorted(state['criteria'].items())),
+                    first_exclusion=dict(sorted(state['first_exclusion'].items())),
+                    role_counts={name:dict(sorted(state[key].items())) for name,key in
+                                 (('all','roles_all'),('source_scope','roles_source'),('eligible','roles_eligible'))},
+                    spatial_unordered_pairs=exc.spatial,limits=vars(limits),
+                    cost=_bulk_cost(guard,0),
+                    interpretation='Metadata preflight only; no repeat or independent visit qualification')
+    payload=(json.dumps(diagnostic,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n').encode()
+    if len(payload)>limits.max_output_bytes:raise Refusal('Preflight diagnostic output cap exceeded')
+    output_dir.mkdir(mode=0o700)
+    tmp=output_dir/'preflight_refusal.json.tmp'
+    with tmp.open('xb') as handle:
+        handle.write(payload);handle.flush();os.fsync(handle.fileno())
+    os.replace(tmp,output_dir/'preflight_refusal.json')
 
 
 def run(source,expected_sha256,expected_rows,output_dir,admission,limits=Limits()):
@@ -367,11 +435,17 @@ def run(source,expected_sha256,expected_rows,output_dir,admission,limits=Limits(
         if state['rows']!=expected_rows:raise Refusal('Complete global capture count differs')
         check()
         data=_arrays(state['data']);state['data'].clear()
-        id_pairs,pair_summary,neighbor_count,sequence_proxy=_pairs(data,guard,limits)
-        if len(id_pairs)!=neighbor_count:raise Refusal('Retained pair count differs')
+        try:
+            id_pairs,pair_summary,spatial,sequence_proxy=_pairs(data,guard,limits)
+        except PairRefusal as exc:
+            check()
+            _publish_pair_refusal(output_dir,exc,state,source,identity,digest.hexdigest(),admission_sha,limits,guard)
+            raise
+        retained_count=spatial['20']['distinct_sequence']
+        if len(id_pairs)!=retained_count:raise Refusal('Retained pair count differs')
         cost=_bulk_cost(guard,0);cost['parquet_footer_logical_bytes']=reader.footer_bytes
         cost['parquet_projected_logical_bytes']=guard.parquet_bytes-reader.footer_bytes
-        result=dict(schema='national_mapillary_ch_repeat_overlap/1',scope=SCOPE,
+        result=dict(schema='national_mapillary_ch_repeat_overlap/2',scope=SCOPE,
                     interpretation='Exploratory recorded-metadata overlap; month-of-year is a seasonal-match diagnostic, not equal acquisition conditions or an E2 inclusion criterion',
                     source=str(source),source_identity=identity,source_sha256=digest.hexdigest(),
                     admission_sha256=admission_sha,expected_rows=expected_rows,counted_rows=state['rows'],
@@ -384,7 +458,10 @@ def run(source,expected_sha256,expected_rows,output_dir,admission,limits=Limits(
                     role_counts={name:dict(sorted(state[key].items())) for name,key in
                                  (('all','roles_all'),('source_scope','roles_source'),('eligible','roles_eligible'))},
                     sequence_categories=len(state['seq_codes']),sequence_category_rule='nonblank trim; first capture-ID occurrence',
-                    pairs=dict(unordered_20m=neighbor_count,by_radius=pair_summary,
+                    pairs=dict(retained_universe='distinct_sequence_only',
+                               unordered_spatial_pairs=spatial,
+                               retained_distinct_sequence_20m=retained_count,by_radius=pair_summary,
+                               by_radius_universe='distinct-sequence pairs only; all/same/distinct spatial denominators are in unordered_spatial_pairs',
                                retained_order='ascending (capture_id_1,capture_id_2), each ID exact int64',
                                retained_file='pair_ids.npy',sequence_pair_proxy=sequence_proxy),limits=vars(limits),
                     cost=cost,cost_scope='through scan and pair aggregation, before output publication')
@@ -416,7 +493,7 @@ def run(source,expected_sha256,expected_rows,output_dir,admission,limits=Limits(
         readback=[0]
         pair_sha=_sha_output_capped(pair_path,guard,readback)
         lookup_sha=_sha_output_capped(lookup_path,guard,readback)
-        completion=dict(schema='national_mapillary_ch_repeat_overlap_completion/1',
+        completion=dict(schema='national_mapillary_ch_repeat_overlap_completion/2',
                         pair_ids_sha256=pair_sha,summary_sha256=hashlib.sha256(summary).hexdigest(),
                         pair_ids_bytes=pair_path.stat().st_size,summary_bytes=len(summary),
                         eligible_sequence_sha256=lookup_sha,eligible_sequence_bytes=lookup_path.stat().st_size,
@@ -444,6 +521,7 @@ def main(argv=None):
     limits=Limits(**{name:getattr(a,name) for name in HARD})
     result=run(a.source,a.expected_sha256,a.expected_rows,a.output_dir,a.admission,limits)
     print(json.dumps(dict(output_dir=a.output_dir,counted_rows=result['counted_rows'],
-                          eligible=result['eligibility']['eligible'],pairs_20m=result['pairs']['unordered_20m'])))
+                          eligible=result['eligibility']['eligible'],
+                          retained_distinct_sequence_pairs_20m=result['pairs']['retained_distinct_sequence_20m'])))
 
 if __name__=='__main__':main()

@@ -98,14 +98,21 @@ class RepeatOverlapTests(unittest.TestCase):
                          result['pairs']['by_radius']['20']['spatial_pairs'])
         got=np.load(self.out/'pair_ids.npy',allow_pickle=False)
         eligible=rows[:6]
-        pairs=[]
+        all_pairs=[]
         for a,b in combinations(eligible,2):
             d=math.hypot(a['capture_e']-b['capture_e'],a['capture_n']-b['capture_n'])
-            if d<=20:pairs.append((a,b,d))
+            if d<=20:all_pairs.append((a,b,d))
+        pairs=[(a,b,d) for a,b,d in all_pairs if a['sequence_id']!=b['sequence_id']]
         self.assertEqual(got.tolist(),[[a['capture_id'],b['capture_id']] for a,b,_ in pairs])
         for radius in R.RADII:
             p=[(a,b) for a,b,d in pairs if d<=radius]
             out=result['pairs']['by_radius'][str(radius)]
+            all_at_radius=[(a,b) for a,b,d in all_pairs if d<=radius]
+            spatial=result['pairs']['unordered_spatial_pairs'][str(radius)]
+            self.assertEqual(spatial['total'],len(all_at_radius))
+            self.assertEqual(spatial['same_sequence'],sum(a['sequence_id']==b['sequence_id'] for a,b in all_at_radius))
+            self.assertEqual(spatial['distinct_sequence'],len(p))
+            self.assertEqual(out['universe'],'distinct_sequence_only')
             self.assertEqual(out['spatial_pairs'],len(p))
             self.assertEqual(out['sequence']['same'],sum(a['sequence_id']==b['sequence_id'] for a,b in p))
             self.assertEqual(out['sequence']['distinct'],sum(a['sequence_id']!=b['sequence_id'] for a,b in p))
@@ -134,7 +141,7 @@ class RepeatOverlapTests(unittest.TestCase):
         self.assertIn((4,5),[(a['capture_id'],b['capture_id']) for a,b,_ in pairs])  # Jan versus Feb
         self.assertGreater(result['pairs']['by_radius']['20']['calendar_month_of_year']['same'],
                            result['pairs']['by_radius']['20']['calendar_year_month']['same'])
-        self.assertEqual(result['pairs']['unordered_20m'],len(pairs))
+        self.assertEqual(result['pairs']['retained_distinct_sequence_20m'],len(pairs))
         # Independently derive the route-overlap proxy from literal fixture keys.
         route={}
         for a,b,_ in pairs:
@@ -184,7 +191,7 @@ class RepeatOverlapTests(unittest.TestCase):
         sha=self.write(rows)
         result=self.run_it(sha,len(rows))
         self.assertEqual(result['eligibility']['eligible'],0)
-        self.assertEqual(result['pairs']['unordered_20m'],0)
+        self.assertEqual(result['pairs']['retained_distinct_sequence_20m'],0)
         self.assertEqual(np.load(self.out/'pair_ids.npy',allow_pickle=False).shape,(0,2))
 
     def test_null_and_noncontiguous_ids_refuse(self):
@@ -195,22 +202,44 @@ class RepeatOverlapTests(unittest.TestCase):
                 self.run_it(sha,len(rows))
             self.assertFalse(self.out.exists())
 
-    def test_pair_cap_refuses_before_query_pairs_and_scratch_cap(self):
+    def test_distinct_pair_cap_refuses_before_enumeration_and_dense_scratch_cap(self):
         rows=self.rows()[:4]
         for row in rows:row['capture_e']=0.0;row['capture_n']=0.0
         sha=self.write(rows)
         original=R.cKDTree
         class Tree:
             def __init__(self,*args,**kwargs):self.t=original(*args,**kwargs)
-            def query_ball_point(self,*args,**kwargs):return self.t.query_ball_point(*args,**kwargs)
-            def query_pairs(self,*args,**kwargs):raise AssertionError('Edges materialized before count guard')
+            def count_neighbors(self,*args,**kwargs):
+                other=args[0]
+                return self.t.count_neighbors(other.t if isinstance(other,Tree) else other,*args[1:],**kwargs)
+            def query_ball_point(self,*args,**kwargs):raise AssertionError('Edges materialized before distinct count guard')
         with patch.object(R,'cKDTree',Tree):
             with self.assertRaisesRegex(R.Refusal,'pair cap'):
                 self.run_it(sha,len(rows),R.Limits(max_pairs=1))
-        self.assertFalse(self.out.exists())
+        diagnostic=json.loads((self.out/'preflight_refusal.json').read_text())
+        self.assertEqual(diagnostic['spatial_unordered_pairs']['20']['total'],6)
+        self.assertEqual(diagnostic['spatial_unordered_pairs']['20']['distinct_sequence'],4)
+        self.assertFalse((self.out/'completion.json').exists())
+        self.out=self.root/'dense_out'
+        for row in rows:row['sequence_id']='one'
+        sha=self.write(rows)
         with self.assertRaisesRegex(R.Refusal,'scratch cap'):
             self.run_it(sha,len(rows),R.Limits(max_scratch_bytes=1))
-        self.assertFalse(self.out.exists())
+        diagnostic=json.loads((self.out/'preflight_refusal.json').read_text())
+        self.assertEqual(diagnostic['spatial_unordered_pairs']['20']['total'],6)
+        self.assertEqual(diagnostic['spatial_unordered_pairs']['20']['distinct_sequence'],0)
+
+    def test_all_pairs_can_exceed_retained_cap_when_sequences_same(self):
+        rows=self.rows()[:5]
+        for row in rows:row['capture_e']=0.0;row['capture_n']=0.0;row['sequence_id']='a'
+        rows[-1]['sequence_id']='b'
+        sha=self.write(rows)
+        result=self.run_it(sha,len(rows),R.Limits(max_pairs=4))
+        self.assertEqual(result['pairs']['unordered_spatial_pairs']['20'],
+                         {'total':10,'same_sequence':6,'distinct_sequence':4})
+        self.assertEqual(result['pairs']['retained_distinct_sequence_20m'],4)
+        self.assertEqual(np.load(self.out/'pair_ids.npy',allow_pickle=False).tolist(),
+                         [[0,4],[1,4],[2,4],[3,4]])
 
     def test_bad_hash_read_budget_schema_and_admission_refuse(self):
         rows=self.rows();sha=self.write(rows)
