@@ -1,0 +1,302 @@
+{
+  "schema": "qualification_national_ordered_bridge_checkpoint_v1",
+  "at": "2026-12-28T21:37:29.766976+00:00",
+  "status": "source_qualified_asset_bytes_bound_actual_score_parity_unrun",
+  "new_scientific_finding": false,
+  "actual_inference_authorized": false,
+  "source_sha256": {
+    "scripts/landscape_qualification/national/national_ordered_from_tokens.py": "f3d8b45be2cde079773cf899e4e07117f7729fe4acb49971a40e9c38a0f07491",
+    "scripts/landscape_qualification/national/test_national_ordered_from_tokens.py": "2f16b99142ff6c3d1477de4c798ce705ef357b5c7c7234fcd31c95e70751c2ef"
+  },
+  "workers": {
+    "implementation": {
+      "agent": "/root/e3_matched_capacity",
+      "model": "gpt-6-sol",
+      "effort": "medium"
+    },
+    "independent_source_review": {
+      "agent": "/root/national_bridge_review",
+      "model": "gpt-6-sol",
+      "effort": "medium"
+    },
+    "opaque_asset_byte_binding": {
+      "agent": "/root/routing_rules_check",
+      "model": "gpt-6-luna",
+      "effort": "high"
+    }
+  },
+  "contract": "Canonical pool and quantization, national SAE, role evidence/full token norm, support mask, kappa visual solve and full2112 projection from already-retained aligned FP32 tokens; no tower forward or asset loads inside bridge.",
+  "source_review": {
+    "at": "2026-12-28T21:35:58.567888+00:00",
+    "worker": "/root/national_bridge_review",
+    "verdict": "source_qualified_actual_parity_pending",
+    "initial_findings": [
+      {
+        "issue": "pooling inherited caller precision",
+        "status": "resolved_source_sha_f3d8b45b"
+      },
+      {
+        "issue": "precision restoration could override prior matmul flag",
+        "status": "resolved_source_sha_f3d8b45b"
+      }
+    ],
+    "remaining_source_defects": [],
+    "actual_parity": "not_tested",
+    "hashes": {
+      "bridge": "f3d8b45be2cde079773cf899e4e07117f7729fe4acb49971a40e9c38a0f07491",
+      "tests": "2f16b99142ff6c3d1477de4c798ce705ef357b5c7c7234fcd31c95e70751c2ef",
+      "frozen_scorer": "437a926ef50859616416e8042f6876a250b62c0c6114b1a4c3da22d36716b3b7"
+    },
+    "costs": {
+      "source_read_conservative_upper_bound_bytes": 400000,
+      "source_read_cap_bytes": 2097152,
+      "generated_test_runs": 0,
+      "generated_read_bytes": 0,
+      "generated_write_bytes": 0,
+      "gpu_calls": 0,
+      "budget_breach": false
+    },
+    "receipt_md": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_ordered_bridge_20261228/review/receipt.md"
+  },
+  "generated_qualification": {
+    "tests_passed_final": 4,
+    "command_runs": 3,
+    "cumulative_cpu_seconds": 6.64,
+    "cumulative_wall_seconds": 6.97,
+    "peak_rss_kib": 1000388,
+    "scope": "Generated mock encoder/solve with actual canonical pooling/quantization/mask; stage precision and restoration-on-exception tested. No real models, features or outcomes decoded.",
+    "repair": "Make historical TF32 pool precision explicit and restore prior precision before exact flags; original source receipt retains initial versions."
+  },
+  "asset_byte_binding": {
+    "file_count": 7,
+    "logical_bytes_read": 4392605662,
+    "one_pass": true,
+    "status": "complete_all_match",
+    "wall_seconds": 4.38,
+    "cpu_seconds": 1.6,
+    "peak_rss_kib": 24268,
+    "filesystem_input_blocks_512": 8054720,
+    "entries": [
+      {
+        "bytes_read": 621040793,
+        "declared_bytes": 621040793,
+        "declared_sha256": "d7b004ccc1af18b562300d971c56323b68416317c051e8afbf9223a072245bce",
+        "match": true,
+        "observed_sha256": "d7b004ccc1af18b562300d971c56323b68416317c051e8afbf9223a072245bce",
+        "path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl_multilevel_axes_20261002/production/axes/9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475/patch_state.pt",
+        "post_stat": {
+          "ctime_ns": 1791116521086244803,
+          "inode": 53480362,
+          "mtime_ns": 1791116520979242787,
+          "resolved_path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl_multilevel_axes_20261002/production/axes/9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475/patch_state.pt",
+          "size": 621040793
+        },
+        "pre_stat": {
+          "ctime_ns": 1791116521086244803,
+          "inode": 53480362,
+          "mtime_ns": 1791116520979242787,
+          "resolved_path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl_multilevel_axes_20261002/production/axes/9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475/patch_state.pt",
+          "size": 621040793
+        },
+        "purpose": "canonical_visual_axes_sae_or_roles",
+        "resolved_path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl_multilevel_axes_20261002/production/axes/9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475/patch_state.pt"
+      },
+      {
+        "bytes_read": 35752718,
+        "declared_bytes": 35752718,
+        "declared_sha256": "48af656b81e4d8787be900145a847f69847b7abd48b9c8f0944783d48d2d8528",
+        "match": true,
+        "observed_sha256": "48af656b81e4d8787be900145a847f69847b7abd48b9c8f0944783d48d2d8528",
+        "path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl_multilevel_axes_20261002/production/axes/9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475/axes.npz",
+        "post_stat": {
+          "ctime_ns": 1791276803051365006,
+          "inode": 53477380,
+          "mtime_ns": 1791276803040364801,
+          "resolved_path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl_multilevel_axes_20261002/production/axes/9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475/axes.npz",
+          "size": 35752718
+        },
+        "pre_stat": {
+          "ctime_ns": 1791276803051365006,
+          "inode": 53477380,
+          "mtime_ns": 1791276803040364801,
+          "resolved_path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl_multilevel_axes_20261002/production/axes/9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475/axes.npz",
+          "size": 35752718
+        },
+        "purpose": "canonical_visual_axes_sae_or_roles",
+        "resolved_path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl_multilevel_axes_20261002/production/axes/9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475/axes.npz"
+      },
+      {
+        "bytes_read": 268572883,
+        "declared_bytes": 268572883,
+        "declared_sha256": "cbefebb697eb2a4f00faeda2333825db54773cccf4aba0a18afcca2aac1ebcca",
+        "match": true,
+        "observed_sha256": "cbefebb697eb2a4f00faeda2333825db54773cccf4aba0a18afcca2aac1ebcca",
+        "path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl/region_sae/lattice8_vitl_m32768_k64_s0_conv/params.pt",
+        "post_stat": {
+          "ctime_ns": 1789652545234677700,
+          "inode": 583872,
+          "mtime_ns": 1789652545234677700,
+          "resolved_path": "/media/jubooz/DISK_1/v2_region_sae_conv/lattice8_vitl_m32768_k64_s0_conv/params.pt",
+          "size": 268572883
+        },
+        "pre_stat": {
+          "ctime_ns": 1789652545234677700,
+          "inode": 583872,
+          "mtime_ns": 1789652545234677700,
+          "resolved_path": "/media/jubooz/DISK_1/v2_region_sae_conv/lattice8_vitl_m32768_k64_s0_conv/params.pt",
+          "size": 268572883
+        },
+        "purpose": "canonical_visual_axes_sae_or_roles",
+        "resolved_path": "/media/jubooz/DISK_1/v2_region_sae_conv/lattice8_vitl_m32768_k64_s0_conv/params.pt"
+      },
+      {
+        "bytes_read": 218509,
+        "declared_bytes": 218509,
+        "declared_sha256": "5e7c96b5df95f8ad5a243545ad96de8871ad6ea7fcf7523c7095570ab9498ee6",
+        "match": true,
+        "observed_sha256": "5e7c96b5df95f8ad5a243545ad96de8871ad6ea7fcf7523c7095570ab9498ee6",
+        "path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl_tunnel_filtered_20260924/atom_roles.parquet",
+        "post_stat": {
+          "ctime_ns": 1790255562890267415,
+          "inode": 53489375,
+          "mtime_ns": 1790255562890267415,
+          "resolved_path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl_tunnel_filtered_20260924/atom_roles.parquet",
+          "size": 218509
+        },
+        "pre_stat": {
+          "ctime_ns": 1790255562890267415,
+          "inode": 53489375,
+          "mtime_ns": 1790255562890267415,
+          "resolved_path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl_tunnel_filtered_20260924/atom_roles.parquet",
+          "size": 218509
+        },
+        "purpose": "canonical_visual_axes_sae_or_roles",
+        "resolved_path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl_tunnel_filtered_20260924/atom_roles.parquet"
+      },
+      {
+        "bytes_read": 2253936683,
+        "declared_bytes": 2253936683,
+        "declared_sha256": "a442d8f52a3a7ad715bf6b7d8117fb3a84d54249389b0a13f6956cd0d2eca4f0",
+        "match": true,
+        "observed_sha256": "a442d8f52a3a7ad715bf6b7d8117fb3a84d54249389b0a13f6956cd0d2eca4f0",
+        "path": "/media/jubooz/DISK_2/hf_cache/hub/models--PIA-SPACE-LAB--dinov3_vitl16_dinotxt_vision_head_and_text_encoder/snapshots/182463bf05a7b7ecb3bd9b4bf2a026ccb4054931/dinov3_vitl16_dinotxt_vision_head_and_text_encoder-a442d8f5.pth",
+        "post_stat": {
+          "ctime_ns": 1787900477107428469,
+          "inode": 124125246,
+          "mtime_ns": 1787900476996864810,
+          "resolved_path": "/media/jubooz/DISK_2/hf_cache/hub/models--PIA-SPACE-LAB--dinov3_vitl16_dinotxt_vision_head_and_text_encoder/blobs/a442d8f52a3a7ad715bf6b7d8117fb3a84d54249389b0a13f6956cd0d2eca4f0",
+          "size": 2253936683
+        },
+        "pre_stat": {
+          "ctime_ns": 1787900477107428469,
+          "inode": 124125246,
+          "mtime_ns": 1787900476996864810,
+          "resolved_path": "/media/jubooz/DISK_2/hf_cache/hub/models--PIA-SPACE-LAB--dinov3_vitl16_dinotxt_vision_head_and_text_encoder/blobs/a442d8f52a3a7ad715bf6b7d8117fb3a84d54249389b0a13f6956cd0d2eca4f0",
+          "size": 2253936683
+        },
+        "purpose": "current_original_tower_weight_vs_certified_teacher_copy",
+        "resolved_path": "/media/jubooz/DISK_2/hf_cache/hub/models--PIA-SPACE-LAB--dinov3_vitl16_dinotxt_vision_head_and_text_encoder/blobs/a442d8f52a3a7ad715bf6b7d8117fb3a84d54249389b0a13f6956cd0d2eca4f0"
+      },
+      {
+        "bytes_read": 1213050671,
+        "declared_bytes": 1213050671,
+        "declared_sha256": "8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035",
+        "match": true,
+        "observed_sha256": "8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035",
+        "path": "/media/jubooz/DISK_2/hf_cache/hub/models--PIA-SPACE-LAB--dinov3_vitl16_dinotxt_vision_head_and_text_encoder/snapshots/182463bf05a7b7ecb3bd9b4bf2a026ccb4054931/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth",
+        "post_stat": {
+          "ctime_ns": 1787900471072049349,
+          "inode": 124125243,
+          "mtime_ns": 1787900470929752304,
+          "resolved_path": "/media/jubooz/DISK_2/hf_cache/hub/models--PIA-SPACE-LAB--dinov3_vitl16_dinotxt_vision_head_and_text_encoder/blobs/8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035",
+          "size": 1213050671
+        },
+        "pre_stat": {
+          "ctime_ns": 1787900471072049349,
+          "inode": 124125243,
+          "mtime_ns": 1787900470929752304,
+          "resolved_path": "/media/jubooz/DISK_2/hf_cache/hub/models--PIA-SPACE-LAB--dinov3_vitl16_dinotxt_vision_head_and_text_encoder/blobs/8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035",
+          "size": 1213050671
+        },
+        "purpose": "current_original_tower_weight_vs_certified_teacher_copy",
+        "resolved_path": "/media/jubooz/DISK_2/hf_cache/hub/models--PIA-SPACE-LAB--dinov3_vitl16_dinotxt_vision_head_and_text_encoder/blobs/8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035"
+      },
+      {
+        "bytes_read": 33405,
+        "declared_bytes": 33405,
+        "declared_sha256": "47b8a832819f5a200f21083d4e1c0c37324704b9aaa76cebdb90acd2584ae2e4",
+        "match": true,
+        "observed_sha256": "47b8a832819f5a200f21083d4e1c0c37324704b9aaa76cebdb90acd2584ae2e4",
+        "path": "/media/jubooz/EXTERNAL_3/human_study_options_20261009/temporal/scores/7e510b2a45cec97fef45cd56.npz",
+        "post_stat": {
+          "ctime_ns": 1792411852856684574,
+          "inode": 52699631,
+          "mtime_ns": 1791623798030000000,
+          "resolved_path": "/media/jubooz/EXTERNAL_3/human_study_options_20261009/temporal/scores/7e510b2a45cec97fef45cd56.npz",
+          "size": 33405
+        },
+        "pre_stat": {
+          "ctime_ns": 1792411852856684574,
+          "inode": 52699631,
+          "mtime_ns": 1791623798030000000,
+          "resolved_path": "/media/jubooz/EXTERNAL_3/human_study_options_20261009/temporal/scores/7e510b2a45cec97fef45cd56.npz",
+          "size": 33405
+        },
+        "purpose": "opaque_cached_score_integrity_only_no_array_decode",
+        "resolved_path": "/media/jubooz/EXTERNAL_3/human_study_options_20261009/temporal/scores/7e510b2a45cec97fef45cd56.npz"
+      }
+    ],
+    "scope": "Opaque byte hashes with pre/post stable stat identity. No array decode or inference. Cached reference scores remain unexamined numerically."
+  },
+  "receipts": {
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_ordered_bridge_20261228/author/receipt.md": "68a109c6932706b55c708639ce5ff91aeddd8ce8434c669957b5d2844bf7a62a",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_ordered_bridge_20261228/review/receipt.json": "4c1b713a5f741b3ea0cb574b4033cf41a646fa04ba2fab3c8785b6308131bcee",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_ordered_bridge_20261228/review/receipt.md": "2f467fea5c2ea84dcadc4c29ccb599966f13bc5e042649a2cb41d775cc5363b8",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_ordered_bridge_20261228/asset_binding/receipt.json": "34bd7bda26847528e4fd9d9ea79ddd0067a437364af6933cb3b0edea9637107f",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_ordered_bridge_20261228/asset_binding/resource_usage.txt": "aa089e614f1e5640f202c182f26f02e7baf278a2cab8683a4bdb875722822db1",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_ordered_bridge_20261228/parity_design.json": "86c9cb874f50f2b32b79534495cf997c9d1ce7f08cf105b7d4396abd40307286",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_ordered_bridge_20261228/parity_input_binding.json": "3cea55004a3b43df2642c7d273a480a85177537fada4fa7f8fe1c9a7eee968ae"
+  },
+  "next_test": {
+    "at": "2026-12-28T21:29:42.476272+00:00",
+    "status": "design_before_actual_scores",
+    "question": "Does the national canonical scorer, consuming retained same-forward aligned tokens, reproduce the cached national scores of these exact original images?",
+    "scope": "All three measured members1,2,3 of the fixed-four engineering fixture. Original excludedview0 is retained as a missing bridge input; no replacement. No place/repeat/predictive outcomes.",
+    "input_route": "Retained verification_pt_al_fp32 [1089,1024], canonical pool/quantize/SAE/mask/full-token norm, canonical direct view_solve, frozen scene_mean and scene_V projection. No image decode, Tower construction or additional vision forward.",
+    "reference": "Same endpoint cached scores and support bits, source-bound by score/crop/binding receipts; compare corresponding exact face indices1,2,3.",
+    "predeclared_checks": [
+      "Exact input observation IDs/pixel hashes and completion hashes",
+      "Canonical assets freshly hash-bound once and stat-checked on load; current original tower weights match teacher certified digest",
+      "Exact support bits, supported status and finite pattern against cached scores",
+      "Report bitwise equality, maximum absolute error, reference magnitude, relative L2 for each view; do not infer scientific significance",
+      "Strict engineering numerical gate: per-view maxabs_error <= 1e-6 * max(1,maxabs_reference_score); fixed before outcomes. This adopts the canonical scorer cached-table tolerance as a new end-to-end engineering criterion, not as empirical uncertainty or proof of byte-identical regeneration.",
+      "Preserve mismatch outputs and stop at disposition; no tolerance adjustment or new images after results"
+    ],
+    "planned_caps": {
+      "wall_seconds": 240,
+      "cpu_seconds": 600,
+      "rss_bytes": 17179869184,
+      "vram_bytes": 12884901888,
+      "syscall_read_bytes": 8589934592,
+      "output_and_cache_bytes": 134217728,
+      "cpu_affinity_count": 4,
+      "numerical_library_threads": 2,
+      "host_free_floor_bytes": 25769803776,
+      "disk_free_floor_bytes": 42949672960
+    },
+    "attempt_limit": 1,
+    "actual_authorized": false,
+    "remaining_requirements": [
+      "Independent bridge source/known-answer review",
+      "Exact canonical asset byte binding and retained-input/source bindings",
+      "Root-admitted runner with shared RAM gate/UUID lock and whole-command monitor",
+      "Independent recomputation/check of retained comparisons"
+    ]
+  },
+  "limitations": [
+    "No actual score parity, measured-row numerical replay, complete integrated five-family cost, derived graph consumer or national throughput established.",
+    "Historical cached score INPUTS binds tower basenames and loader source but lacks full historical tower digests and role-table digest; current assets and certified teacher sources match declared hashes.",
+    "Cached national score supports all4 faces; local teacher excludes face0. Only predeclared measured faces1,2,3 enter next engineering parity test; no substitution or general common-eligibility inference.",
+    "No unique data deleted, precision reduced, extra vision pass or paid compute."
+  ]
+}

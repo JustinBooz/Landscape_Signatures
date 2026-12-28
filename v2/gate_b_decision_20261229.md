@@ -175,11 +175,17 @@ of one exact output layout, not a national storage rate or deletion clearance.
 It reinforces the need to define the national consumers and their durable
 products before selecting a storage layout. Existing measurements remain intact.
 
-The source reconciliation in that checkpoint identifies a possible in-process
-national ordered-score consumer: canonical 64-cell SAE encoding and the frozen
-2,112-coordinate visual solve can use the captured aligned patches. This is a
-route to test, not established asset or numerical parity. It does not substitute
-the Biel dictionary for the national instrument or yet supply derived graphs.
+The [national ordered-score bridge](qualification_national_ordered_bridge_checkpoint_20261228.json)
+is now implemented and independently source-reviewed after two precision-setting
+repairs. It applies canonical 64-cell SAE encoding and the frozen 2,112-coordinate
+visual solve to already captured aligned patches. Four generated tests pass.
+Seven frozen assets, including the original tower weights and cached reference
+score, match their declared byte hashes; that check read 4.393 GB in 4.38 seconds.
+Actual score parity remains unrun. Its next finite test uses the three retained
+measured views, with no additional vision forward and a tolerance fixed before
+reading outcomes. The original local mask-excluded view remains missing from
+this comparison even though the historical national scorer supported it. This
+does not establish common eligibility across families or supply derived graphs.
 
 The [bounded identity primitive](qualification_city_identity_primitive_checkpoint_20261228.json)
 checks exact `global_index` membership and passed independent generated-fixture
