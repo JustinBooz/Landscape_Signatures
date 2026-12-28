@@ -1,0 +1,506 @@
+{
+  "schema": "national_repeat_candidate_types_checkpoint/1",
+  "date": "2026-12-28",
+  "status": "measured_independently_replayed_metadata_only",
+  "source_commit": "24cbbf5adbd6baf10864204838928733a3c72611",
+  "source": {
+    "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/repeat_candidate_types.py",
+    "sha256": "07571804ba86c4ade40c0d31467a67f29bdef6d6e9cd2d66327819b7ab784294"
+  },
+  "tests": {
+    "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_repeat_candidate_types.py",
+    "sha256": "e1f10fb716baf1a98998585d293c994f57b8c841111cad9cb2730be944077ebb"
+  },
+  "generated_tests": 6,
+  "actual_operation": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_types/actual_v2_operation",
+  "admission": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_types/actual_v2_operation/admission.json",
+    "sha256": "bb6bbe9008a73060dc24234685ab3bb8680fda49e177a704af8bf2d01caca899"
+  },
+  "completion": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_types/actual_v2_operation/run/completion.json",
+    "sha256": "e3adfd83e2b15345ec8e8d779c0ec40e8fe127c7c23303ee6326a0b1cd557523"
+  },
+  "input_bindings": {
+    "candidate_edge_roles.parquet": {
+      "bytes": 165547,
+      "sha256": "06ed98d02ad76da187e7f464c7889b889d6c116809ba39947a1bde25c4f85df5"
+    },
+    "candidate_edges.npy": {
+      "bytes": 602020,
+      "sha256": "120ec627e0a1b2ba575e76d14b96f7388840515cfdaf22304ec7d34c16dd6f38"
+    },
+    "candidate_endpoints.parquet": {
+      "bytes": 149056,
+      "sha256": "a2099cc2d5b77d199b3766e298127bc257dc9bfc75ae15605352b6ed2888afb5"
+    },
+    "capsule_completion": {
+      "bytes": 915,
+      "sha256": "34cf0f63278984a8108b77c8222a452c5b53cbb8843bca7cde91eacdc57915b0"
+    },
+    "corrected_funnel": {
+      "bytes": 459051,
+      "sha256": "53a55dafade91f935e82a6bcfb7e9a3c57d3d4c857f1b59381e1354459b9f625"
+    },
+    "corrected_funnel_completion": {
+      "bytes": 1633,
+      "sha256": "8135bec2268277d919370aed7cb57e68d59da4622e7ab0a27c56e7f285375dcf"
+    },
+    "edges_completion": {
+      "bytes": 1152,
+      "sha256": "3d2517b948290d70e3c317de080230f6868229ca2516f8c0ea87183ac2d60a6b"
+    },
+    "eligible_metadata.npz": {
+      "bytes": 40410906,
+      "sha256": "865bdad8261bc6a9ce876125f526840225bceba38637aca4841c4373467465a2"
+    },
+    "official_polygon.dbf": {
+      "bytes": 165066,
+      "sha256": "322b79822c23c114052e6ff8bf1947ba3263071e908ffb0821e107b0faebe3aa"
+    },
+    "official_polygon.prj": {
+      "bytes": 467,
+      "sha256": "3f1c2ed42e93ed4dd07ec5dc835719a9e53392290cbb2aad6f38ff0b0170c137"
+    },
+    "official_polygon.shp": {
+      "bytes": 2518372,
+      "sha256": "ed3e1e1390d97246bf256eea78defd962a17777afc52394d2dbbc66a1ef13e17"
+    },
+    "official_polygon.shx": {
+      "bytes": 3748,
+      "sha256": "dfd7b92d4b153e80fcf5b8b391ee9bad174f2a13567ff38948baea39857f9525"
+    },
+    "roles_completion": {
+      "bytes": 792,
+      "sha256": "f6d91582054ef784fb8047f4850308c7e109c94926c84a9ec25bec827dbcddf5"
+    }
+  },
+  "output_bindings": {
+    "edges.jsonl.gz": {
+      "bytes": 312357,
+      "sha256": "ad7bd727525711058e6ef6bd0834015ce2c51d5034619875014784257ebac818"
+    },
+    "endpoints.jsonl.gz": {
+      "bytes": 179321,
+      "sha256": "3a5e1f3a0a291326156b78e3750ae49c211928950081e88e610b5971f0deef94"
+    },
+    "summary.json": {
+      "bytes": 2251,
+      "sha256": "3a5b5dbdf6fd9af1e325f58ce9599710044610bf5e3a3edb04b10fbb8b7076ea"
+    }
+  },
+  "summary": {
+    "b_geo_status": "unselected_descriptive_buffer_grid",
+    "edges": 13675,
+    "endpoints": 6633,
+    "polygon_provenance": {
+      "invalid_bbox_affected_capture_count": 0,
+      "invalid_polygons": [
+        {
+          "bounds_2056": [
+            2718210.0,
+            1078709.2000000027,
+            2728090.1999999997,
+            1095608.5000000035
+          ],
+          "feature_index": 233,
+          "row_id": 234,
+          "source_reason": "Ring Self-intersection[718571.5 91319.5]",
+          "source_valid": false,
+          "transformed_reason": "Ring Self-intersection[2718571.5 1091319.5]",
+          "transformed_valid": false,
+          "type_nr": 26
+        }
+      ],
+      "proj_version": "9.7.1",
+      "pyogrio_version": "0.10.0",
+      "pyproj_version": "3.7.2",
+      "shapely_version": "2.1.2",
+      "source_crs": "EPSG:21781",
+      "target_crs": "EPSG:2056",
+      "transformer_definition": "proj=pipeline step inv proj=somerc lat_0=46.9524055555556 lon_0=7.43958333333333 k_0=1 x_0=600000 y_0=200000 ellps=bessel step proj=somerc lat_0=46.9524055555556 lon_0=7.43958333333333 k_0=1 x_0=2600000 y_0=1200000 ellps=bessel",
+      "transformer_description": "Inverse of Swiss Oblique Mercator 1903M + CH1903 to ETRS89 (1) + Inverse of CH1903+ to ETRS89 (1) + Swiss Oblique Mercator 1995",
+      "valid_polygon_count": 455
+    },
+    "radii": {
+      "10": {
+        "both_unique_type": 4372,
+        "edges": 4372,
+        "in_scope": 1380,
+        "reserved_distance_status_counts": {
+          "available_in_scope": 1380,
+          "available_out_of_scope": 2992
+        },
+        "same_unique_type": 4371,
+        "same_unique_type_strict_buffer_pass": {
+          "0": 1380,
+          "1000": 1380,
+          "10000": 290,
+          "20000": 290,
+          "2500": 1229,
+          "5000": 655
+        },
+        "strict_buffer_pass": {
+          "0": 1380,
+          "1000": 1380,
+          "10000": 290,
+          "20000": 290,
+          "2500": 1229,
+          "5000": 655
+        }
+      },
+      "20": {
+        "both_unique_type": 13675,
+        "edges": 13675,
+        "in_scope": 4562,
+        "reserved_distance_status_counts": {
+          "available_in_scope": 4562,
+          "available_out_of_scope": 9113
+        },
+        "same_unique_type": 13668,
+        "same_unique_type_strict_buffer_pass": {
+          "0": 4561,
+          "1000": 4561,
+          "10000": 832,
+          "20000": 832,
+          "2500": 4209,
+          "5000": 2755
+        },
+        "strict_buffer_pass": {
+          "0": 4562,
+          "1000": 4562,
+          "10000": 832,
+          "20000": 832,
+          "2500": 4210,
+          "5000": 2755
+        }
+      },
+      "5": {
+        "both_unique_type": 1213,
+        "edges": 1213,
+        "in_scope": 403,
+        "reserved_distance_status_counts": {
+          "available_in_scope": 403,
+          "available_out_of_scope": 810
+        },
+        "same_unique_type": 1212,
+        "same_unique_type_strict_buffer_pass": {
+          "0": 403,
+          "1000": 403,
+          "10000": 85,
+          "20000": 85,
+          "2500": 349,
+          "5000": 154
+        },
+        "strict_buffer_pass": {
+          "0": 403,
+          "1000": 403,
+          "10000": 85,
+          "20000": 85,
+          "2500": 349,
+          "5000": 154
+        }
+      }
+    },
+    "scope_status": "measured",
+    "type_status_counts": {
+      "unique": 6633
+    }
+  },
+  "per_type_support": {
+    "10": {
+      "same_unique_in_scope": {
+        "12": 19,
+        "14": 26,
+        "33": 1014,
+        "34": 293,
+        "35": 28
+      },
+      "same_unique_strict_buffer": {
+        "0": {
+          "12": 19,
+          "14": 26,
+          "33": 1014,
+          "34": 293,
+          "35": 28
+        },
+        "1000": {
+          "12": 19,
+          "14": 26,
+          "33": 1014,
+          "34": 293,
+          "35": 28
+        },
+        "10000": {
+          "12": 19,
+          "14": 26,
+          "34": 217,
+          "35": 28
+        },
+        "20000": {
+          "12": 19,
+          "14": 26,
+          "34": 217,
+          "35": 28
+        },
+        "2500": {
+          "12": 19,
+          "14": 26,
+          "33": 880,
+          "34": 276,
+          "35": 28
+        },
+        "5000": {
+          "12": 19,
+          "14": 26,
+          "33": 365,
+          "34": 217,
+          "35": 28
+        }
+      }
+    },
+    "20": {
+      "same_unique_in_scope": {
+        "12": 52,
+        "14": 63,
+        "33": 3529,
+        "34": 848,
+        "35": 69
+      },
+      "same_unique_strict_buffer": {
+        "0": {
+          "12": 52,
+          "14": 63,
+          "33": 3529,
+          "34": 848,
+          "35": 69
+        },
+        "1000": {
+          "12": 52,
+          "14": 63,
+          "33": 3529,
+          "34": 848,
+          "35": 69
+        },
+        "10000": {
+          "12": 52,
+          "14": 63,
+          "34": 648,
+          "35": 69
+        },
+        "20000": {
+          "12": 52,
+          "14": 63,
+          "34": 648,
+          "35": 69
+        },
+        "2500": {
+          "12": 52,
+          "14": 63,
+          "33": 3232,
+          "34": 793,
+          "35": 69
+        },
+        "5000": {
+          "12": 52,
+          "14": 63,
+          "33": 1923,
+          "34": 648,
+          "35": 69
+        }
+      }
+    },
+    "5": {
+      "same_unique_in_scope": {
+        "12": 10,
+        "14": 15,
+        "33": 291,
+        "34": 81,
+        "35": 6
+      },
+      "same_unique_strict_buffer": {
+        "0": {
+          "12": 10,
+          "14": 15,
+          "33": 291,
+          "34": 81,
+          "35": 6
+        },
+        "1000": {
+          "12": 10,
+          "14": 15,
+          "33": 291,
+          "34": 81,
+          "35": 6
+        },
+        "10000": {
+          "12": 10,
+          "14": 15,
+          "34": 54,
+          "35": 6
+        },
+        "20000": {
+          "12": 10,
+          "14": 15,
+          "34": 54,
+          "35": 6
+        },
+        "2500": {
+          "12": 10,
+          "14": 15,
+          "33": 244,
+          "34": 74,
+          "35": 6
+        },
+        "5000": {
+          "12": 10,
+          "14": 15,
+          "33": 69,
+          "34": 54,
+          "35": 6
+        }
+      }
+    }
+  },
+  "main_cost": {
+    "wall_seconds": 0.9175007629673928,
+    "cpu_seconds": 0.9,
+    "peak_rss_bytes": 374943744,
+    "logical_read_bytes": 89267012,
+    "output_bytes_before_completion": 493929
+  },
+  "independent_review": {
+    "source": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_types/independent_review_v2/verify_actual.py",
+      "sha256": "d22a7bdf1e5c2daffa238c7d25ef209818325c96ccd1b1f69e4b2a06e95e119d"
+    },
+    "executed_source": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_types/actual_review_operation/verify_actual_admitted.py",
+      "sha256": "255f6ea87a1472d14733caf7b130dca26600e956fd7d923f7dff6a31aabeb45e"
+    },
+    "change": "Only reviewer read cap changed80MiB to112MiB before any replay; validation algorithm unchanged.",
+    "admission": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_types/actual_review_operation/admission.json",
+      "sha256": "6c2d30d7331d0de61f2a619e4406db832a9ffb378eb0d25e60d25bfff0cdfd22"
+    },
+    "report": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_types/actual_review_operation/report.json",
+      "sha256": "2b93084e469537d6fa15916547d6bb0ce51ea500c7f3227228b6795fc0e03796"
+    },
+    "method": "Full original capsule ID/E/N reread plus literal all-valid-polygons-per-point intersections; no production imports; all endpoint records, edge predicates and aggregate summaries reconstructed. Prior role/view sources are retained accepted outputs, not a repeated full national manifest scan.",
+    "wall_seconds": 9.39413188805338,
+    "cpu_seconds": 9.35,
+    "peak_rss_bytes": 389455872,
+    "logical_read_bytes": 97396055
+  },
+  "root_tally": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_types/actual_review_operation/root_per_type_tally.json",
+    "sha256": "1088670d086e9a094519530ef4faaf8cad69a869552c99c9e1e864ed63139fed"
+  },
+  "failure_and_correction": {
+    "first_attempt": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_types/actual_v1_operation/disposition.json",
+      "sha256": "06905334fae57a7221bf331494719f429b50f0b3df643cfae53821daebe4303c"
+    },
+    "geometry_diagnostic": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_types/geometry_diagnostic_v1/report.json",
+      "sha256": "4b5510f1d4d31c3a2252c201080f04d5004b15c2652a578a5de789ef8ab3d284"
+    },
+    "source_repair": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_types/repair_v1/receipt.md",
+      "sha256": "d972255eb631690c9dc1ab318a84dd199c35c11484b9f28b362bf20a781753e6"
+    },
+    "failed_original_source": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_types/repair_v1/failed_attempt_repeat_candidate_types.py",
+      "sha256": "73536675288a9c3799f231ee86b3b5955895313932a3af118fecfad31c43181d"
+    },
+    "failed_original_test": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_types/repair_v1/failed_attempt_test_repeat_candidate_types.py",
+      "sha256": "755be3bccb23d300c52c1ca85cc5f41c443a8db7a5844fa67602af533d49bb94"
+    },
+    "attempts": 2,
+    "invalid_geometry_policy": "Preserve official polygon; any point within inclusive bounding box of a source-invalid or transformed-invalid polygon remains unresolved. No candidate is affected in this population.",
+    "proj_warning": "GDAL PROJ database-open warning remains in stderr. CRS and exact pyproj pipeline retained; original self-intersection independently confirmed before projection. No silent environment repair or output suppression."
+  },
+  "cost_accounting": {
+    "cumulative_read_cap_bytes": 301989888,
+    "first_failed_attempt_reconstructed_reads": 70477924,
+    "polygon_diagnostic_reads": 5375306,
+    "corrected_main_reads": 89267012,
+    "independent_review_reads": 97396055,
+    "root_per_type_tally_reads": 6448596,
+    "sum_above_bytes": 275408008,
+    "limitations": "First-failure reads reconstructed from executed path and fixed sizes; GDAL logical costs use full-bundle equivalents, not physical I/O. Small source/doc/receipt inspections and wrapper bindings are additional; no claim that every filesystem read is metered. Main/replay/failure full-command timing retained; polygon diagnostic internal timing separately recorded. Generated qualification separate.",
+    "revisions": "Initial192MiB admitted before failure; root revised to288MiB cumulatively before single targeted retry. Reviewer subcap80MiB increased to112MiB before replay when gzip sizes became known, within unchanged288MiB cumulative cap. CPU120s, wall300s, RSS2GiB, output16MiB unchanged.",
+    "root_all_screen_tally_reads": 6443115
+  },
+  "interpretation": {
+    "population": "Overlapping recorded same-creator, same-calendar-month, >=365-day panorama candidate edges. Training/group/four-view intersections further restricted to same unique official point-type.",
+    "same_type_training_support_types": [
+      12,
+      14,
+      33,
+      34,
+      35
+    ],
+    "no_type_selection": "All456official polygons accounted for, including1explicit invalid source; no eligible mapped type intentionally excluded.",
+    "not_independent_places": true,
+    "b_geo": "Unselected. Existing0/1/2.5/5/10/20km values are descriptive sensitivity grid only.",
+    "matching": "Unrun; no final place-disjoint roster or radius selected.",
+    "primary_E2_E4": "Unrun. Neither campaign independence nor historical view comparability follows from metadata identity.",
+    "features_images_outcomes_read": false,
+    "national_five_family_completion": false
+  },
+  "root_all_screen_tally": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_types/actual_review_operation/root_all_screen_tally.json",
+    "sha256": "59888bf66ecdd7ec04fd9decb9bb12d8f1e4b37e087caadd4cfa56dc9ddab811",
+    "qualification": "Root deterministic aggregation of independently replayed complete edge records."
+  },
+  "all_screen_type_support": {
+    "5": {
+      "all_screen_same_type_edges": 1212,
+      "type_count": 9,
+      "per_type": {
+        "33": 746,
+        "34": 219,
+        "14": 54,
+        "16": 39,
+        "15": 23,
+        "28": 41,
+        "35": 6,
+        "37": 24,
+        "12": 60
+      }
+    },
+    "10": {
+      "all_screen_same_type_edges": 4371,
+      "type_count": 9,
+      "per_type": {
+        "33": 2982,
+        "34": 707,
+        "14": 123,
+        "16": 120,
+        "15": 108,
+        "28": 106,
+        "35": 28,
+        "37": 81,
+        "12": 116
+      }
+    },
+    "20": {
+      "all_screen_same_type_edges": 13668,
+      "type_count": 9,
+      "per_type": {
+        "33": 9935,
+        "34": 1940,
+        "14": 267,
+        "15": 381,
+        "16": 330,
+        "28": 234,
+        "35": 69,
+        "37": 301,
+        "12": 211
+      }
+    }
+  }
+}

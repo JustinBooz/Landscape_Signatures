@@ -67,8 +67,11 @@ Different encoder preprocessing does not require identical pixel bytes; exact so
 UIDs, intended views, masking and row bindings remain required, with effective field
 of view and historical provenance disclosed. The [candidate-only metadata funnel](qualification_national_repeat_funnel_checkpoint_20261228.json)
 now measures the existing 5/10/20 m training/group/four-view intersections;
-RESULTS owns those counts. Candidate point-type membership is the next measurement,
-and the final distinct-place roster and purpose-specific exclusion rule remain open.
+RESULTS owns those counts. The [official point-type join](qualification_national_repeat_types_checkpoint_20261228.json)
+now passes independent coordinate/polygon replay. Same-type training support spans
+only five mapped types and is strongly concentrated, so a national metadata search
+does not itself give national validation coverage. The final distinct-place roster
+and purpose-specific exclusion rule remain open.
 No new 100 m thinning, alternative normalization or creator weighting is adopted
 from the review. Primary independent E2/E4 remain separate, unrun endpoints.
 Source code also shows fixed relative panorama crop directions without a compass

@@ -1,3 +1,21 @@
+## 2026-12-28 — Official types and buffer sensitivity measured for repeat candidates
+
+The exact official-map join assigns an unambiguous type to all **6,633** retained candidate captures. It accounts for all 456 polygon features, including one original self-intersection. The first attempt refused that polygon; the single targeted correction preserves it and marks any point in its bounding box unresolved. **No candidate falls in that box.** No source geometry was repaired, no candidate was silently dropped, and exact int64 identities and FP64 coordinates were retained.
+
+The table adds same-type membership to the accepted training/group/four-view predicate. Distances are the inherited minimum distance of either complete dependence group to reserved observations. Every buffer comparison is strict; these are descriptive thresholds, not a selected or authorized `b_geo`.
+
+| Candidate radius | Same-type training edges | Mapped types represented | >1 km | >2.5 km | >5 km | >10 km | >20 km |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 5 m | 403 | 5 | 403 | 349 | 154 | 85 | 85 |
+| 10 m | 1,380 | 5 | 1,380 | 1,229 | 655 | 290 | 290 |
+| 20 m | 4,561 | 5 | 4,561 | 4,209 | 2,755 | 832 | 832 |
+
+Before the training/group/view restriction, same-type screen edges span nine type codes at every radius. The five supported training type codes are **12, 14, 33, 34 and 35**. At 10 m, codes 33 and 34 account for 1,014 and 293 edges respectively; the other three account for 73. Thus the national metadata search does **not** produce nationally broad mapped-type validation. These remain overlapping candidate edges, not independent places, campaign replications or an effective sample size. The strict 20 km screen retains four types at each radius. No matching or thinning rule is selected from these counts.
+
+An independent implementation reread the original ID/E/N capsule and checked every point against every valid polygon, using a different search route from the producer. It reproduced all coordinates, polygon hits, endpoint records, edge predicates, buffer summaries and per-type support. A separate root tally agreed. The corrected command took **0.92 s / 375 MB RSS** and **89.27 MB** scoped logical reads; the independent replay took **9.39 s / 389 MB RSS** and **97.40 MB** reads. Including the failed attempt, polygon diagnostic and both root tallies gives **275.41 MB** accounted reads, plus small source/receipt inspections and wrapper bindings. The [checkpoint](qualification_national_repeat_types_checkpoint_20261228.json) records exact hashes, original/repaired source snapshots, the read-budget revisions, retained PROJ warning and complete timing scope.
+
+**Primary E2/E4 remain unrun.** A purpose-specific geographic cutoff, final distinct-place roster, acquisition independence and comparable historical view support remain unresolved. This metadata result does not authorize protected outcomes or national five-family production.
+
 ## 2026-12-28 — Joint training and four-view repeat-candidate support measured
 
 The corrected candidate-only join retains every 20 m screen edge and combines exact capture-track, territory, whole-dependence-group and view metadata. The joint predicate requires both captures in the **fit** track and **train** territory, both complete dependence groups in training with known coordinates, and all four supported canonical views with exact UID correspondence in each of DINOv3-7B, AIM and V-JEPA2. It applies no new geographic buffer or place-matching rule.
@@ -12,7 +30,7 @@ At 20 m the four-view condition removes none of the previously measured 4,562 fi
 
 Independent reconstruction of every edge predicate from the retained role and supported-view sources matched the corrected result, with 874,047 identity, value and accounting checks. It did not rescan the original national manifests. The [checkpoint](qualification_national_repeat_funnel_checkpoint_20261228.json) binds outputs and the full failure/correction history. The first attempt failed on string view slots; the single initial retry produced invalid training counts through a track-code mismatch. Those outputs remain invalid. A different worker repaired schema handling before the root-authorized corrected run. The corrected command took **0.99 s / 468 MB RSS**, reading **58.70 MB** including decoded JSON and readback; the independent check took **0.73 s / 390 MB RSS**, reading **55.13 MB**. Earlier failed/invalid attempts and small schema checks are additional costs, explicitly retained.
 
-**Official point-type membership, a purpose-specific geographic buffer and a final place-disjoint comparison roster remain unrun.** The inherited buffer table is descriptive; its values are not an established `b_geo` cutoff. No feature values or images were read, and independent national E2/E4 is not established by these intersections.
+**A purpose-specific geographic buffer and final place-disjoint comparison roster remain unrun.** Official point-type membership is now measured in the accepted result above. The inherited buffer table is descriptive; its values are not an established `b_geo` cutoff. No feature values or images were read, and independent national E2/E4 is not established by these intersections.
 
 ## 2026-12-28 — Conditional configuration measured in the fixed development cohort
 
