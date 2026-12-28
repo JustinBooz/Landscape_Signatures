@@ -37,6 +37,10 @@ explicitly admitted. Before retrying, subtract consumed reads/compute from the
 remaining allowance and reuse verified, unchanged bindings where possible.
 Record a budget breach separately from numerical correctness; never relabel it
 as a fully compliant run because the corrected checks pass.
+For bounded source lookups, whitelist named files and check their sizes before
+reading. Search those files only; do not recursively search all of `v2/` or a
+data tree under a small read budget. Output truncation does not limit bytes
+searched. Record uncertain or exceeded read costs explicitly and stop expansion.
 
 Start from the existing ledger and valid artifacts, inventory only missing or
 changed evidence, and reuse accepted work. Run cheap qualification checks before
