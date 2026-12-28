@@ -1,0 +1,245 @@
+{
+  "schema": "national_repeat_candidate_roles_checkpoint_v1",
+  "date": "2026-12-28",
+  "status": "accepted_metadata_only_actual_and_retained_checks_complete",
+  "scope": "repeat_candidate_partition_group_territory_metadata_only",
+  "source_commit": "b268ed3",
+  "actual_operation": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_roles_actual_v1_operation",
+  "source_scan": {
+    "capture_territory": {
+      "projected_footer_bytes": 48550234,
+      "rows": 9945391,
+      "source_identity": [
+        66309,
+        53359422,
+        48555592,
+        1790972790632539842,
+        1790972790644540065
+      ],
+      "source_sha256": "a9f50b6941a004f78df7396f4f51693d311c1ee35caea3a1798d8792b8ba37b5"
+    },
+    "group_territory": {
+      "projected_footer_bytes": 17385058,
+      "rows": 1690883,
+      "source_identity": [
+        66309,
+        53359423,
+        17390148,
+        1790972790800542952,
+        1790972790805543044
+      ],
+      "source_sha256": "f874112434629014df15d08f4d24d3859572a0ebdfe1a365fe70a96921523403"
+    },
+    "partition": {
+      "projected_footer_bytes": 182155401,
+      "rows": 9945391,
+      "source_identity": [
+        66309,
+        53357333,
+        723860390,
+        1790944813704923153,
+        1790944813839925466
+      ],
+      "source_sha256": "f9bd82240fbb61d2a36ed467c617f552520e749da367220e4fb1aaa7919093cf"
+    }
+  },
+  "source_bindings": {
+    "capture_territory": {
+      "bytes": 48555592,
+      "columns": [
+        "capture_id",
+        "territory",
+        "role"
+      ],
+      "mtime_ns": 1790972790632539842,
+      "path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl_multilevel_axes_20261002/territories/capture_territory.parquet",
+      "rows": 9945391,
+      "sha256": "a9f50b6941a004f78df7396f4f51693d311c1ee35caea3a1798d8792b8ba37b5"
+    },
+    "group_territory": {
+      "bytes": 17390148,
+      "columns": [
+        "group_id",
+        "territory_mask",
+        "all_in_train",
+        "unknown_member_coordinate",
+        "min_dist_reserved_m",
+        "n_territories",
+        "capture_track"
+      ],
+      "mtime_ns": 1790972790800542952,
+      "path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl_multilevel_axes_20261002/territories/group_territory.parquet",
+      "rows": 1690883,
+      "sha256": "f874112434629014df15d08f4d24d3859572a0ebdfe1a365fe70a96921523403"
+    },
+    "partition": {
+      "bytes": 723860390,
+      "columns": [
+        "capture_id",
+        "capture_key",
+        "group_id",
+        "population",
+        "capture_supported",
+        "capture_track",
+        "development_only",
+        "panel",
+        "dev_sample",
+        "dev_sample_rank",
+        "half",
+        "track_hash",
+        "identity_stratum",
+        "source_code",
+        "coord_basis",
+        "n_supported_views",
+        "sequence_id",
+        "creator_id"
+      ],
+      "mtime_ns": 1790944813704923153,
+      "path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl_multilevel_axes_20261002/captures_partition.parquet",
+      "rows": 9945391,
+      "sha256": "f9bd82240fbb61d2a36ed467c617f552520e749da367220e4fb1aaa7919093cf"
+    },
+    "territories_json": {
+      "bytes": 10386,
+      "mtime_ns": 1790972790976350717,
+      "path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl_multilevel_axes_20261002/territories/territories.json",
+      "sha256": "2fe5f0e7e205a72c886307b030ec7ab6fd47b92d18c1d116f3d6edb788dc3ca0"
+    }
+  },
+  "candidate_counts": {
+    "candidate_edges": 13675,
+    "capture_track_pairs_chronological": {
+      "calibration|fit": 1449,
+      "calibration|test": 159,
+      "fit|calibration": 2085,
+      "fit|fit": 5187,
+      "fit|selection": 442,
+      "fit|test": 1705,
+      "selection|calibration": 274,
+      "selection|fit": 486,
+      "test|calibration": 133,
+      "test|fit": 1113,
+      "test|selection": 90,
+      "test|test": 552
+    },
+    "dependence_group_by_capture_track": {
+      "different|calibration|fit": 1449,
+      "different|calibration|test": 159,
+      "different|fit|calibration": 2085,
+      "different|fit|fit": 5187,
+      "different|fit|selection": 442,
+      "different|fit|test": 1705,
+      "different|selection|calibration": 274,
+      "different|selection|fit": 486,
+      "different|test|calibration": 133,
+      "different|test|fit": 1113,
+      "different|test|selection": 90,
+      "different|test|test": 552
+    },
+    "dependence_group_by_dev_sample_flags": {
+      "different|0|0": 13452,
+      "different|0|1": 88,
+      "different|1|0": 135
+    },
+    "dependence_group_by_panel_flags": {
+      "different|0|0": 11758,
+      "different|0|1": 1490,
+      "different|1|0": 427
+    },
+    "dependence_group_relation": {
+      "different": 13675
+    },
+    "dev_sample_both": 0,
+    "development_only_both": 0,
+    "panel_both": 0,
+    "territory_role_pairs_chronological": {
+      "challenge|challenge": 301,
+      "train|train": 11766,
+      "validation|validation": 1608
+    },
+    "unique_endpoints": 6633
+  },
+  "operation_cost": {
+    "whole_command_wall_seconds": 1.7182347350753844,
+    "whole_command_cpu_seconds": 1.69,
+    "whole_command_peak_rss_bytes": 231014400,
+    "scoped_worker": {
+      "combined_logical_read_bytes": 1039152867,
+      "cpu_seconds": 1.528763121,
+      "full_hash_bytes": 790865566,
+      "parquet_logical_read_bytes": 248287301,
+      "peak_decoded_batch_bytes": 6311229,
+      "peak_process_rss_bytes": 231014400,
+      "physical_read_bytes_delta": 1310720,
+      "wall_seconds": 1.5416673549916595
+    },
+    "wrapper_code_binding_bytes": 303158,
+    "output_bytes_excluding_completion": 318825,
+    "output_bytes_including_completion": 319617,
+    "gate_wait_and_settle_separate": true
+  },
+  "bindings": {
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_roles_actual_v1_operation/admission.json": "15094624974fa3cc346c46093bd55fc1489ca45dfa82711480d0e6b827f8dc94",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_roles_actual_v1_operation/worker_admission.json": "bfdeb27ee26f002006e6ad0210c710b79f4fdbcf13c5bbe172b0a7c0686e91f1",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_roles_actual_v1_operation/exit.json": "eec859e114e85fb52fda7197d35f597701537cd6177d1c65d5136fd6ba6266e1",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_roles_actual_v1_operation/run/completion.json": "f6d91582054ef784fb8047f4850308c7e109c94926c84a9ec25bec827dbcddf5",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_roles_independent_review/receipt.json": "c254c472809fe9a330566cc2dfcc97430a1dd49c1da71976de32d5a82a7c18e8"
+  },
+  "output_sha256": {
+    "candidate_edge_roles.parquet": "06ed98d02ad76da187e7f464c7889b889d6c116809ba39947a1bde25c4f85df5",
+    "candidate_endpoints.parquet": "a2099cc2d5b77d199b3766e298127bc257dc9bfc75ae15605352b6ed2888afb5",
+    "summary.json": "d09a2fd7034de3ab2c07a5b79c6789fde7773810d9cfd50f1e485e475042a109"
+  },
+  "generated_review": {
+    "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_roles_independent_review/receipt.json",
+    "status": "generated_independent_review_complete_corrected_source_qualified_actual_join_unrun",
+    "author_tests_passed": 15,
+    "independent_refusal_checks": 18,
+    "exact_int64_above_2pow53": true,
+    "cpu_seconds_cumulative": 21.99,
+    "peak_rss_bytes": 147419136,
+    "actual_source_rows_read": 0
+  },
+  "actual_retained_review": {
+    "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_roles_actual_review/receipt.json",
+    "receipt_sha256": "7a6d8dafd257971ee7712333f61c88c4088e2b88f88431ef09da1b1f6130f4b2",
+    "report": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/candidate_roles_actual_review/report.json",
+    "report_sha256": "97c54fdec0c7de89e1643c0982c518c345e3af09bc58612da7aa663489646ff7",
+    "status": "passed_retained_output_reconciliation",
+    "whole_command": {
+      "wall_seconds": 0.39,
+      "user_cpu_seconds": 0.35,
+      "system_cpu_seconds": 0.04,
+      "peak_rss_bytes": 151449600
+    },
+    "cumulative_file_content_read_bytes": 1077663,
+    "evidence_bytes": 21694,
+    "actual_source_parquet_rowgroups_reopened": 0,
+    "actual_capsule_or_feature_reads": 0,
+    "source_hash_claims_match_admission_but_not_independently_rehashed": true
+  },
+  "limits": [
+    "All observations retained at metadata scope; no numerical feature values, E2/E4 outcome or permission inferred",
+    "Different stored dependence groups do not establish independent visits, campaigns or places",
+    "Capture track, panel, development sample and geographic role remain separate purpose-specific fields",
+    "Comparable view support, exact native-encoder binding and deterministic distinct-place selection remain unqualified",
+    "half, track_hash and sequence relationships are carried without independent producer-relationship validation",
+    "Selected dev_sample requires nonnegative rank; exact sample-size cutoff was not independently reconstructed",
+    "Decoded batch/RSS guards run after Arrow materialization; output-size refusal may leave incomplete directory; completion withheld on refusal",
+    "Warm-cache measured times do not forecast cold-disk or feature extraction throughput",
+    "No geographic exclusion-distance threshold or purpose-specific numerical permission was applied"
+  ],
+  "next_package": "candidate capture/view support and exact per-native-manifest identity qualification; no feature/outcome access",
+  "accepted_at": "2026-12-28T18:33:02.907859+00:00",
+  "fit_fit_joint_metadata_counts": {
+    "train|train|both_all_in_train=1|either_group_unknown=0": 4562,
+    "train|train|both_all_in_train=0|either_group_unknown=0": 8,
+    "validation|validation|both_all_in_train=0|either_group_unknown=0": 617
+  },
+  "gate_wrapper": {
+    "state": "complete",
+    "session_id": 3471,
+    "exit_code": 0,
+    "wait_and_settle_excluded_from_command_cost": true
+  }
+}

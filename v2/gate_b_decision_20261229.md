@@ -50,8 +50,11 @@ creators at 20 m, with nonoverlapping retained timestamp intervals. This makes
 shared-acquisition support concrete without certifying independent campaigns.
 At 20 m, 5,187 candidate pairs are `fit|fit`; the zero both-`development_only`
 count concerns a special panel-associated flag and does not rule out a development
-cohort. The next dependency is an exact candidate-ID group/territory metadata
-join, followed by explicit distinct-place and view eligibility.
+cohort. The [exact group/territory join](qualification_national_repeat_roles_checkpoint_20261228.json)
+now retains every candidate and distinguishes fit tracks from geographic training
+roles. Its intersections are recorded in RESULTS; they do not select or authorize
+an outcome population. Explicit distinct-place and comparable-view eligibility,
+including exact native-encoder identity, remain the next dependencies.
 Source code also shows fixed relative panorama crop directions without a compass
 rotation; absolute view equivalence is unverified. Apple and Google require their
 own provider-specific evidence. Feature/outcome access and protected roles remain
@@ -119,6 +122,7 @@ the linked checkpoints. They are not extrapolations to 16.6 million images.
 | Finite prediction benchmark | 2.50 s / 309 MB | Final complete review process 4.43 s / 398 MB at the model/fold scope stated above; earlier internal-only timing disclosed | Mechanics/runtime qualification only, not a fair primary model ranking. |
 | Matched-capacity development supplement | 2.87 s / 259 MB; 111 fits; source-read forecast 915 MB, not measured logical reads | Independent generated numerical oracle plus actual retained-result reconciliation; whole-process cost of the latter checker was not captured | Capacity curves are measured; target exposure, primary E3, uncertainty and acquisition/encoder controls remain unresolved. |
 | Shared recorded acquisition support | 6.11 s / 211 MB; 41.3 MB scoped reads, 0.65 MB output | Independent generated pair oracle and retained reconciliation, 0.44 CPU s across two bounded reporting passes | Recorded sequence-pair support only; exact purpose roles, distinct places and comparable views still need qualification. |
+| Candidate group/territory join | 1.72 s / 231 MB; 1.04 GB scoped reads, about 320 KB output | Independent exact-ID generated oracle and all-edge retained reconciliation, 0.39 s / 151 MB | Metadata intersections only; no numerical permission, geographic distance cutoff or independent-place claim. |
 | Reconstruction opaque-byte identity | 3.01 s / 103 MB | 77 checks of retained receipts; no second payload scan | 1.20 GB of files read. Only the parameter file and two decoder intervals have historical comparators; other hashes are current baselines. No numerical reconstruction was admitted. |
 | City header/schema census | 7.51 s / 307 MB | Retained digests reconciled; root checked all 1,619 batch/census shard records and recomputed scalar counts | 945 MB scoped logical input; 321 MB sampled aggregate RSS; approximately 49 MB retained run/record output. Metadata only. |
 | Whole-national capture availability | 57.76 s / 146 MB | 39 retained-output checks reconcile denominators, producer totals and completion; no independent source rescan | 978 MB logical reads including full-file identity verification; warm-cache physical reads were zero. All 9,945,391 captures, 19 metadata fields, no numerical outcomes. |

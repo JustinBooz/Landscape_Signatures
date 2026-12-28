@@ -1,3 +1,37 @@
+## 2026-12-28 — Candidate partition and geographic-role overlap measured
+
+The exact metadata join retained all **13,675 candidate edges and 6,633 unique
+endpoints** from the shared recorded-acquisition support calculation. Every edge
+crosses the stored dependence groups. This does not establish independent visits
+or separated places. Geographic endpoint roles are train/train for 11,766 edges,
+validation/validation for 1,608 and challenge/challenge for 301.
+
+The **5,187 fit|fit edges** separate as follows. Capture tracks and geographic
+roles serve different purposes; neither is general permission for outcomes.
+
+| Geographic endpoint roles | Both entire dependence groups in training territories | Edges |
+|---|---|---:|
+| train/train | Yes | 4,562 |
+| train/train | No: the joint predicate fails | 8 |
+| validation/validation | No | 617 |
+
+No group has an unknown-coordinate flag in these three intersections. No edge has
+both endpoints in the ranked development sample or both in the panel-associated
+`development_only` set. This does not exclude a separately admitted development
+cohort. No geographic exclusion-distance threshold or numerical permission was
+applied. Comparable views, exact native-encoder identity and distinct-place rules
+remain unresolved before a primary E2/E4 outcome calculation.
+
+The full command took **1.72 s**, **1.69 CPU s** and **231,014,400 bytes peak RSS**.
+Scoped reads were **1,039,152,867 bytes**, including complete source hashes and
+output readback; wrapper bindings add 303,158 bytes. Outputs occupy about 320 KB.
+These are warm-cache costs. Fifteen generated tests and an independent exact-ID
+oracle with 18 refusal probes passed after two missing validation checks were
+repaired. Independent retained-output reconciliation checked every edge/base field,
+endpoint set, summary counter and bound output hash in 0.39 s. It did not rehash
+or reread the original source Parquets. [Exact counts, bindings, costs and review
+scope](qualification_national_repeat_roles_checkpoint_20261228.json).
+
 ## 2026-12-28 — Matched-capacity geographic development comparison measured
 
 The frozen supplement completed **111 fits** on the same 23,991 eligible 1-km
@@ -59,9 +93,9 @@ diagnostics, not counts of independent visits or separated places.
 
 No candidate has `development_only=true` at both endpoints. The producer defines
 this as a panel-associated group marker forced to `fit`, not the flag for every
-development-use capture. There are **5,187 `fit|fit` pairs at 20 m**. Their broader
-dependence groups and purpose-specific geographic restrictions still need checking;
-neither the zero panel flag nor the fit intersection decides outcome eligibility.
+development-use capture. There are **5,187 `fit|fit` pairs at 20 m**. The exact group/territory join above now reports the broader
+metadata intersections; neither the zero panel flag nor the fit intersection
+decides outcome eligibility.
 No protected numerical outcomes or primary E2/E4 effects were opened.
 
 The whole child took **6.11 s**, **6.09 CPU s** and **210,747,392 bytes peak RSS**.
@@ -73,8 +107,9 @@ then reconciled exact hashes, all edge/group counts and exclusion totals within
 its cumulative budget. It did not replay source geometry or recompute actual
 grid occupancy. Gate waiting and settling are separate from command costs.
 
-**Next:** join exact candidate IDs to their group and purpose-specific territory
-metadata, then freeze place/view eligibility before any numerical repeat test.
+**Successor completed:** the exact candidate-ID group/territory join above reports
+the metadata intersections. Place/view eligibility must be frozen before any
+numerical repeat test.
 [Counts, exact bindings, reviews and flag semantics](qualification_national_repeat_shared_support_checkpoint_20261228.json).
 
 ## 2026-12-28 — National panorama temporal overlap measured without a pair bank
