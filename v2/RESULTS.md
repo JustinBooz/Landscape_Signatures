@@ -1,3 +1,18 @@
+## 2026-12-28 — Complete STL variance accounting in the released cell summaries
+
+A new calculation includes **all 39 official STL types and 23,991 eligible 1-km cells**, including the smallest category with 19 cells. It uses the released 256 leading sparse-atom explanatory directions, the original eigenvalue weighting, and mapped type at each cell centre. The target is variation among cell-mean visual profiles, not variation among individual photographs or native full-feature geometry.
+
+| Weighting of eligible cell means | Within-type share | Between-type share |
+|---|---:|---:|
+| Equal cell weight | 61.9228% | 38.0772% |
+| Cell image-count weight | 64.7893% | 35.2107% |
+
+Every category contributes, with no category-size cutoff. Of the full 80,028-cell lattice, 50,776 cells have fewer than 20 images and 5,261 supported cells are unknown/uncovered by this layer; there are no overlapping-category or nonfinite eligible cells. The image-count weights sum to 14,324,246 frames. They weight cell means by photographic support; they do not count independent captures or recover within-cell photographic variation.
+
+A separate implementation recomputed the actual arrays, reproduced the population and every category count, and matched both decompositions to floating-point precision. Total equals between plus within to relative error below 4 × 10⁻¹⁶. Full source hashes remained unchanged. This validates the arithmetic and complete category accounting; it does not establish independent-visit persistence, geographic transfer, encoder robustness or a causal share attributable to landscape. It replaces the earlier incomplete fine-type interpretation with a newly bound calculation, rather than authenticating the unavailable historical producer bytes.
+
+The analysis subprocess took 0.32 seconds and 170,590,208 bytes peak RSS; that timing excludes source-hash passes. The independently implemented complete verification process, including imports and hashes, took 0.28 seconds and 238,379,008 bytes peak RSS with local cached inputs. Queue-to-gate-completion elapsed 390 seconds, including the shared gate’s startup and settling periods. These are bounded local measurements, not national per-image throughput estimates. [Source, numerical review and cost scope](qualification_stl_variance_checkpoint_20261228.json).
+
 ## 2026-12-28 — Complete recorded campaign-evidence census
 
 A bounded read of the four campaign-evidence columns in the retained m6 capture manifest counted **99,092 rows and 99,092 distinct nonblank capture keys**, with no duplicate or conflicting keys. All 99,092 verification flags are false, all campaign identities are blank, and every row has a nonblank evidence-description field. There are **zero documented verified campaign identities in this manifest**. This measures the state of the derived metadata; it does not establish that independent visits are absent from the original provider records, and it does not qualify or reject a repeat-place population. No images, feature outcomes or protected evaluation results were read.

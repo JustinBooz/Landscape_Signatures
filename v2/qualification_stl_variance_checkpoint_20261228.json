@@ -1,0 +1,32 @@
+{
+  "schema": "qualification_stl_variance_checkpoint_v1",
+  "date": "2026-12-28T14:16:01.138460+00:00",
+  "status": "accept_descriptive_1km_256_direction_STL_accounting",
+  "implementation": "scripts/landscape_qualification/national/type_variance_complete.py",
+  "implementation_sha256": "11dbf390b1e8e45103d7f33332b92906f4136c0198efe78aa55b3a839f2c94d1",
+  "generated_tests": 6,
+  "actual_result": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/variance_fast_20261228/actual_stl_v1/aggregate.json",
+  "actual_result_sha256": "586834a30731cd2bb059a8451ce86464b477919e696c345cb093e6acfa2fdf6b",
+  "independent_result": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/variance_actual_independent_20261228/review.json",
+  "independent_result_sha256": "c0a6e2310a49b1c2b2a839480ecd2488ba81f1402c333c9b39f13c21b113c353",
+  "independent_executable": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/variance_actual_independent_20261228/audit.py",
+  "independent_executable_sha256": "074f25717d061ee86451f8b4da35f2337f5af83b5d5cb361d36ac10de798694c",
+  "root_review": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/publication_alignment_20261228/root_stl_result_review.json",
+  "root_review_sha256": "24b471e5b476774922448ee50fd64a34d208d494ef0d22a902a8af41fff587d6",
+  "categories": 39,
+  "eligible_cells": 23991,
+  "equal_cell_within_share": 0.6192283766428378,
+  "image_count_weighted_cell_within_share": 0.6478928452537591,
+  "scope": "All39 cell-centre STL categories among23991 eligible1km mean profiles; not image-level variance, native geometry, independent observations or five-family completion",
+  "cost_scope": {
+    "analysis_only_seconds": 0.32,
+    "analysis_peak_rss_bytes": 170590208,
+    "independent_complete_process_seconds": 0.28,
+    "independent_peak_rss_bytes": 238379008,
+    "original_gate_queue_to_end_seconds": 390,
+    "original_complete_hash_plus_analysis_subprocess_timing": "not separately recorded; do not label 0.32 seconds end-to-end",
+    "read_forecast": "Original receipt omits second weight-mode scan; erratum requested, corrected total remains below2GiB. Logical estimates are not measured physical I/O."
+  },
+  "new_native_or_five_family_analysis": false,
+  "new_E2_E3_E4_outcomes": false
+}

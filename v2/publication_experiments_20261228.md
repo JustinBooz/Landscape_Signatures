@@ -1,6 +1,6 @@
 # Publication experiments: variation, place, continuity and configuration
 
-Status: **design amendment, 28 December 2026; empirical execution not admitted**.
+Status: **design amendment, 28 December 2026. Bounded descriptive E1 accounting has run on the released 1-km summaries; primary cross-representation E1 and E2–E4 outcomes remain unrun.** See [RESULTS](RESULTS.md) and individual operation receipts; this document does not authorize general production.
 This amends priorities and scientific endpoints in the
 [scientific workplan](scientific_workplan_20261223.md), within the existing
 [resource campaign](workstation_completion_campaign_20261223.md) and
