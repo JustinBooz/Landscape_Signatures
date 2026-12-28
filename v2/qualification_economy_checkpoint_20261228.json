@@ -1,0 +1,54 @@
+{
+  "schema": "qualification_economy_checkpoint_v1",
+  "time": "2026-12-28T13:55:16.884943+00:00",
+  "goal_document": "v2/qualification_execution_20261223.md",
+  "goal_state": "active working goal; native card remains old paused objective because exposed API cannot rewrite/resume",
+  "routing": {
+    "codex_worker_model": "gpt-6-luna",
+    "codex_effort": "medium",
+    "codex_max_workers": 2,
+    "claude_actual_review_model": "claude-haiku-5-5",
+    "claude_coordinator_actual_model": "claude-fable-5-2",
+    "claude_max_review_workers": 1,
+    "fallback_to_expensive_model": false
+  },
+  "claude_review": {
+    "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/economy_review_20261228/receipt.json",
+    "sha256": "9790c365d4e6e78dadd2fd6f50be8ded5ddd70d533744a91ea281fa27b162dbc",
+    "state": "finished; concrete repairs in progress",
+    "actual_data_read": false
+  },
+  "header_preflight": {
+    "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/publication_alignment_20261228/metadata_preflight_v1/receipt.json",
+    "sha256": "79d15f654fc49210349cc0c673bb18d32070328bf230bafb734c6f9f854184b0",
+    "tables": 28,
+    "header_footer_bytes": 406532,
+    "wall_seconds": 0.1,
+    "peak_rss_bytes": 71946240
+  },
+  "disk3": {
+    "uuid": "7d9ab5e0-5082-4acc-80d2-fbd3ab132ea1",
+    "mount_options_requested": [
+      "ro",
+      "noload"
+    ],
+    "mount_success": true,
+    "exact_store_verification": "underway"
+  },
+  "heartbeat": {
+    "id": "qualify-landscape-signatures",
+    "state": "ACTIVE",
+    "hours": 2,
+    "prompt_updated_to_reformulated_goal": true
+  },
+  "source_sha256": {
+    "v2/qualification_execution_20261223.md": "73f6d6410130b599cb16ca7780b18d5eb8f30597495584d6da5e46afb1b2c8ce",
+    "v2/DECISIONS.md": "a88d704f1c532dcd55abc39d6663cb9049c7d16bc0548f037034919bd21048dd",
+    "v2/README.md": "aa13e2aea54a5392becdc75b3c3c7338609d2f79b90946e0108f36cad98cee32",
+    "v2/CAMPAIGN_STATUS.md": "b1f540eef1caf15c3e41977241961f9b57b5d8f8be4d01735c0a1dadbbe5e3da"
+  },
+  "new_scientific_outcomes": false,
+  "national_production_launched": false,
+  "bulk_data_deleted": false,
+  "unreviewed_implementations_excluded_from_this_checkpoint": true
+}
