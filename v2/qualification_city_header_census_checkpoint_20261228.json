@@ -1,0 +1,110 @@
+{
+  "schema": "qualification_city_header_census_checkpoint_v1",
+  "at": "2026-12-28T16:22:05.271000+00:00",
+  "status": "actual_metadata_census_complete_reconciled",
+  "source_commit": "e892a4bdf19c6e371a082054fd3deb94f4ec78bb",
+  "job_sha256": "24fc2c5bfcc7c09eefb992ebbc7ef354740eeb6d07e1531135181ad5b3dcb949",
+  "gate_exec_session_id": 31926,
+  "gate_exit_code": 0,
+  "attempts": 1,
+  "scope": "Pinned C0 identity ledger and bounded receipts/headers only. No feature payload, images, model interpretation, targets or numerical city qualification.",
+  "counts": {
+    "shards": 1619,
+    "ledger_rows": 243517,
+    "shards_with_gapped_national_ids": 1617,
+    "tables": 8095,
+    "tables_with_one_row_group": 8079,
+    "tables_with_no_row_group": 0,
+    "tables_with_more_than_one_row_group": 16,
+    "bank_structural_discrepancies": 1,
+    "row_groups_spanning_ids_that_are_not_rows_of_the_shard": 8140,
+    "row_groups_without_global_index_statistics": 0,
+    "shards_with_relation_rows_below_672_per_ok_image": 12,
+    "tables_missing_projected_columns": 0,
+    "shards_with_structural_discrepancies": 0,
+    "shards_with_source_identity_differences": 0
+  },
+  "bank_structural_discrepancies": [
+    "layout_keys_differ_from_producer_source"
+  ],
+  "dictionary_binding": "unavailable: the layout, completion receipt and store receipts commit no dictionary digest; cells and dictionary size are consumer constants",
+  "not_established": [
+    "which images or primary layers (12, 18) are complete: row counts cover four stored layers",
+    "equality of the support mask with the ledger mask: a digest over non-empty cells cannot show it",
+    "content of any container: committed digests are reported, not recomputed",
+    "independent visits, purposes, exposure, orientation/support, any feature value",
+    "the scientific-interface questions (final-layer pooled semantic cosine, occludes \"none\")"
+  ],
+  "cost": {
+    "whole_command_wall_s": 7.510371492942795,
+    "whole_command_user_cpu_s": 4.58,
+    "whole_command_system_cpu_s": 0.8,
+    "whole_command_max_rss_bytes": 306528256,
+    "sampled_aggregate_peak_rss_bytes": 320593920,
+    "sampled_aggregate_peak_rchar_bytes": 2328631082,
+    "worker_input_envelope_bytes": 945272347,
+    "worker_kernel_read_bytes": 212799488,
+    "inner_plus_records_retained_bytes": 48858150,
+    "sampling_scope": "50-ms sampled aggregate excludes launcher use and may miss between-sample peaks; logical envelope and process counters have distinct scopes; no cold-throughput claim",
+    "gate_wait_and_settle_separate": true
+  },
+  "census": {
+    "path": "/home/jubooz/landscape_signatures/v2_data/landscape_qualification_20261223/claude/actual_header_census_run/census/census.json",
+    "sha256": "1af31381d2f16069f920b6b3e654882800147fe499a9f5d587cca2df628c5525",
+    "bytes": 22741326
+  },
+  "verification": {
+    "independent": "Luna retained-receipt digest/completion reconciliation; class counts and batch cross-sums omitted in that first pass",
+    "targeted_root_completion": "One additional 48,839,302-byte retained-output pass; all 1,619 shard records compared across batches/census, all scalar summary counts recomputed and agreed",
+    "root_wall_s": 0.43903667700942606,
+    "root_peak_rss_bytes": 119775232,
+    "review_cpu_label_correction": "Luna worker CPU values came from later closure timing. worker_000.json itself reports 4.380971 user + 0.71973 system; use whole-command CPU above for full child scope."
+  },
+  "next": "Generated-only exact global_index row-group membership primitive; no feature access or admission changes. Resolve dictionary binding, support equality and per-layer completeness separately.",
+  "evidence": {
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/A1r13_actual_operation/admission.json": {
+      "bytes": 2323,
+      "sha256": "30a75483a9b7127f36f973f780ac0d7d26dd50331f78ae1e16f1c9179fcf3235"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/A1r13_actual_operation/exit.json": {
+      "bytes": 768,
+      "sha256": "5fe30a25c4ce1b39e748dd752245964d616ed8bbcd1ee198b1683db429990139"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/A1r13_actual_operation/watchdog.stdout.json": {
+      "bytes": 718,
+      "sha256": "4e62b67a6b92928033ad15dc4303471a0a132be4291d6c75946d8b896215c698"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/A1r13_actual_operation/whole_command.time.txt": {
+      "bytes": 1086,
+      "sha256": "4d710b1514062c6d304a56d23eaac8a3127bd43f604988b7cd8f0b9b7b135756"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/A1r13_actual_operation/independent_review.json": {
+      "bytes": 4782,
+      "sha256": "9cd0c39a12850d4ca6d8b58b70556341ed440e015fc33091608fb47753ae1f8e"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/A1r13_actual_operation/root_summary_review.json": {
+      "bytes": 2174,
+      "sha256": "97167c7858d926dadd23bfc55251e590e736ecf44db25d1a1994c1116caa4f8f"
+    },
+    "/home/jubooz/landscape_signatures/v2_data/landscape_qualification_20261223/claude/actual_header_census_run/census/worker_000.json": {
+      "bytes": 6694,
+      "sha256": "6ead2f3f33d8db719bae917b1cc72e5e7f6063ab38e73444e9274827678a4251"
+    },
+    "/home/jubooz/landscape_signatures/v2_data/landscape_qualification_20261223/claude/actual_header_census_run/census/closure_000.json": {
+      "bytes": 8306,
+      "sha256": "27d9af1df83927bd6739508426759be0514ef875bf64cfcb95e93beed6783196"
+    },
+    "/home/jubooz/landscape_signatures/v2_data/landscape_qualification_20261223/claude/actual_header_census_run/census/final_000.json": {
+      "bytes": 1067,
+      "sha256": "370e10982602a52185c98514cefb30076bd7f4f75a4f5164ac1dd1e9056a63b0"
+    },
+    "/home/jubooz/landscape_signatures/v2_data/landscape_qualification_20261223/claude/actual_header_census_records/external_000.json": {
+      "bytes": 1720,
+      "sha256": "edeebebe8d67091964effdfb01686a489d574c71460f24ddb90a17deae53fdfd"
+    },
+    "/home/jubooz/landscape_signatures/v2_data/landscape_qualification_20261223/claude/actual_header_census_records/watchdog_000.json": {
+      "bytes": 718,
+      "sha256": "4e62b67a6b92928033ad15dc4303471a0a132be4291d6c75946d8b896215c698"
+    }
+  }
+}

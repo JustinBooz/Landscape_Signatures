@@ -1,13 +1,18 @@
-# City attention/relationship comparison instrument (A1r7)
+# City attention/relationship comparison instrument
 
 Engineering instrument for R3 of `v2/scientific_workplan_20261223.md`: does adding
 attention or relationship descriptors to content + position improve a held-out
 same-place-versus-matched-other-place margin, beyond an identical-capacity
 reassigned control?
 
-**Status: provisional, synthetically qualified only, real rows refused.** No real
-row has been read. No parameter is frozen. No interval, threshold or scientific
-result is produced. A1r2 repaired the findings of the independent A1 review; A1r4 repairs the
+**Current status, 28 December 2026:** numerical rows remain refused and the
+comparison instrument is synthetically qualified only. The separately admitted
+metadata-only header census has now completed; its
+[checkpoint](../../../v2/qualification_city_header_census_checkpoint_20261228.json)
+records counts, structural findings and measured cost. It does not authorize
+feature payloads or scientific comparisons. No parameter is frozen and no
+interval, threshold or scientific result is produced. Historical implementation
+notes follow. A1r2 repaired the findings of the independent A1 review; A1r4 repairs the
 engineering findings E1–E4 and the bounded-worker gaps of the independent A1r2 review. The
 scientific interfaces (estimand proposal, roster, controls, withheld intervals) are unchanged.
 

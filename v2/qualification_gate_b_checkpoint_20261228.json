@@ -1,0 +1,73 @@
+{
+  "schema": "landscape_qualification_gate_b_checkpoint_v1",
+  "updated_at": "2026-12-28T16:22:05.271000+00:00",
+  "decision_target": "2026-12-29",
+  "state": "reviewed_decision_draft_city_metadata_complete",
+  "decision_document": "v2/gate_b_decision_20261229.md",
+  "national_production_admitted": false,
+  "national_five_family_complete": false,
+  "primary_E2_E3_E4": "unrun",
+  "accepted_result_checkpoints": [
+    "v2/qualification_stl_variance_checkpoint_20261228.json",
+    "v2/qualification_national_mapped_variance_checkpoint_20261228.json",
+    "v2/qualification_type_direction_transfer_checkpoint_20261228.json",
+    "v2/qualification_cached_repeat_checkpoint_20261228.json",
+    "v2/qualification_finite_benchmark_checkpoint_20261228.json",
+    "v2/qualification_reconstruction_identity_checkpoint_20261228.json"
+  ],
+  "resource_observations": "344 point samples, 28.549-hour partial window; not continuous GPU availability",
+  "figures_directory": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/gate_b_figures_20261228",
+  "figures_root_visual_review": "all three PNGs inspected; labels, scopes, rank-64 negative sensitivity and selected-repeat limitations legible",
+  "city_operation": {
+    "gate_exec_session_id": 31926,
+    "source_commit": "e892a4b",
+    "status": "complete_reconciled",
+    "attempt_limit": 1,
+    "numerical_inference": false,
+    "child_wall_s": 7.510371492942795,
+    "gate_exit_code": 0,
+    "checkpoint": "v2/qualification_city_header_census_checkpoint_20261228.json"
+  },
+  "evidence": {
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/gate_b_resource_observations_20261228/metrics.json": {
+      "bytes": 13038,
+      "sha256": "945567625b711b2d9b1c60843e8288a0846ed9be7001cc35945a47ddfe3c740a"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/gate_b_resource_observations_20261228/root_review.json": {
+      "bytes": 1483,
+      "sha256": "e5126e8b01e7d4abc16aebf118f3d4c2ac24452a9c085cbc5f8b84957b9a8bb3"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/gate_b_five_family_costs_20261228/root_timing_unit_correction.json": {
+      "bytes": 776,
+      "sha256": "698e7cb5140fdc0d2056661f886aee0e78aad8dc11aab90a3c5b9c6ded58e0fa"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/gate_b_figures_20261228/receipt.json": {
+      "bytes": 2343,
+      "sha256": "97940a850d533e754a8e64d3f51b138228a4d2dc56a97784eac360013a6a36bd"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/A1r13_final_review_20261228/review.json": {
+      "bytes": 7572,
+      "sha256": "3d81b267daf344e1ce0c39352cf1b2434a290effb8631a80d06a950e5a760006"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/A1r13_actual_operation/admission.json": {
+      "bytes": 2323,
+      "sha256": "30a75483a9b7127f36f973f780ac0d7d26dd50331f78ae1e16f1c9179fcf3235"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/gate_b_five_family_costs_20261228/table_v2.md": {
+      "bytes": 11632,
+      "sha256": "127455bd49931dd1096df3dd4295720678abdb2bc61759130a1f590b4be20eba"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/gate_b_five_family_costs_20261228/table_v2.json": {
+      "bytes": 7918,
+      "sha256": "fdfdf7a93fd90a582be6db495ac38fbccce4f1c58a64ec5b4a8cd870f2158eee"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/gate_b_resource_observations_20261228/decision_consistency_review.json": {
+      "bytes": 11812,
+      "sha256": "81676870837689dc711f3a66e2332df41ad62ef061b32fb3d327259cc0ab0059"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/gate_b_resource_observations_20261228/decision_root_disposition.json": {
+      "bytes": 1636,
+      "sha256": "308d79c522db9b2a05c532f079f5b64890b76970126698b85c97aa4b47184ae8"
+    }
+  }
+}
