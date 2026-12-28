@@ -93,6 +93,9 @@ CLI; preserve the canonical session and avoid that unsupported migration route.
   repository rediscovery or overlapping ownership. Reports contain results,
   changed paths, measured costs and remaining blockers.
 
+This routing supersedes the older Luna-for-routine-work wording retained in the
+native goal objective; the active goal and its stopping conditions remain unchanged.
+
 The model choices above are operational routing, not a guaranteed currency or
 subscription-token saving. Record observed usage when available; do not invent
 cost estimates. No extra API billing or paid compute is authorized.

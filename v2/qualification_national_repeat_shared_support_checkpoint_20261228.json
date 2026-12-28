@@ -1,0 +1,283 @@
+{
+  "schema": "national_repeat_shared_recorded_support_checkpoint/1",
+  "at": "2026-12-28T18:09:39.213923+00:00",
+  "status": "actual_metadata_measured_generated_numerical_review_and_retained_output_reconciliation_passed",
+  "actual_operation": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/shared_support_actual_v1_operation",
+  "source_commit": "ec613af",
+  "primary_E2_E4_outcomes_admitted": false,
+  "producer_capsule": {
+    "sha256": "865bdad8261bc6a9ce876125f526840225bceba38637aca4841c4373467465a2",
+    "rows": 878456,
+    "sequence_categories": 6162
+  },
+  "rules": {
+    "interval_rule": "strictly nonoverlapping min/max timestamps among retained capsule captures only",
+    "candidate_rule": "distinct sequences; within 20m; >=365 days; same positive creator; same month of year; nonoverlapping retained intervals",
+    "grid_rule": "A endpoint floor(E/50),floor(N/50) in EPSG:2056; support indicator only"
+  },
+  "actual_evidence": {
+    "eligible_rows": 878456,
+    "by_radius": {
+      "5": {
+        "spatial_distinct": 2715607,
+        "candidate_all_roles": 1213,
+        "development_true_at_both": 0,
+        "active_sequence_pair_groups": 115,
+        "creator_groups": 8
+      },
+      "10": {
+        "spatial_distinct": 3753477,
+        "candidate_all_roles": 4372,
+        "development_true_at_both": 0,
+        "active_sequence_pair_groups": 134,
+        "creator_groups": 8
+      },
+      "20": {
+        "spatial_distinct": 6128824,
+        "candidate_all_roles": 13675,
+        "development_true_at_both": 0,
+        "active_sequence_pair_groups": 156,
+        "creator_groups": 10
+      }
+    },
+    "active_sequence_pair_groups": 156,
+    "creator_groups": 10,
+    "unique_endpoints_a": 3422,
+    "unique_endpoints_b": 3284,
+    "groups_with_2plus_a_endpoints": 147,
+    "groups_with_2plus_a_grid_cells": 131,
+    "distribution_path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/shared_support_actual_review/retained_review.json"
+  },
+  "all_radius_counts": {
+    "10": {
+      "candidate_all_roles": 4372,
+      "candidate_development_true_at_both": 0,
+      "development_pairs": {
+        "false|false": 3916,
+        "false|true": 227,
+        "true|false": 229
+      },
+      "excluded_creator": 61297,
+      "excluded_month": 51935,
+      "excluded_overlap": 409823,
+      "excluded_under_365_days": 3226050,
+      "spatial_distinct": 3753477,
+      "track_pairs_all": {
+        "calibration|fit": 452,
+        "calibration|selection": 18,
+        "calibration|test": 69,
+        "fit|calibration": 614,
+        "fit|fit": 1650,
+        "fit|selection": 148,
+        "fit|test": 453,
+        "selection|calibration": 25,
+        "selection|fit": 124,
+        "selection|test": 19,
+        "test|calibration": 77,
+        "test|fit": 484,
+        "test|selection": 11,
+        "test|test": 228
+      },
+      "track_pairs_development_true_at_both": {}
+    },
+    "20": {
+      "candidate_all_roles": 13675,
+      "candidate_development_true_at_both": 0,
+      "development_pairs": {
+        "false|false": 11758,
+        "false|true": 965,
+        "true|false": 952
+      },
+      "excluded_creator": 182171,
+      "excluded_month": 135708,
+      "excluded_overlap": 815014,
+      "excluded_under_365_days": 4982256,
+      "spatial_distinct": 6128824,
+      "track_pairs_all": {
+        "calibration|fit": 1612,
+        "calibration|selection": 113,
+        "calibration|test": 133,
+        "fit|calibration": 1922,
+        "fit|fit": 5187,
+        "fit|selection": 453,
+        "fit|test": 1383,
+        "selection|calibration": 161,
+        "selection|fit": 475,
+        "selection|test": 61,
+        "test|calibration": 159,
+        "test|fit": 1435,
+        "test|selection": 29,
+        "test|test": 552
+      },
+      "track_pairs_development_true_at_both": {}
+    },
+    "5": {
+      "candidate_all_roles": 1213,
+      "candidate_development_true_at_both": 0,
+      "development_pairs": {
+        "false|false": 1132,
+        "false|true": 43,
+        "true|false": 38
+      },
+      "excluded_creator": 18290,
+      "excluded_month": 16089,
+      "excluded_overlap": 189839,
+      "excluded_under_365_days": 2490176,
+      "spatial_distinct": 2715607,
+      "track_pairs_all": {
+        "calibration|fit": 113,
+        "calibration|selection": 2,
+        "calibration|test": 33,
+        "fit|calibration": 118,
+        "fit|fit": 494,
+        "fit|selection": 43,
+        "fit|test": 126,
+        "selection|calibration": 5,
+        "selection|fit": 28,
+        "test|calibration": 33,
+        "test|fit": 154,
+        "test|selection": 5,
+        "test|test": 59
+      },
+      "track_pairs_development_true_at_both": {}
+    }
+  },
+  "fit_fit_candidate_pairs_at_20m": 5187,
+  "operation_cost": {
+    "child_cpu_seconds": 5.938672584,
+    "child_wall_seconds": 5.948093630024232,
+    "whole_command_wall_seconds": 6.109906453057192,
+    "external_user_cpu_seconds": 6.0,
+    "external_system_cpu_seconds": 0.09,
+    "external_total_cpu_seconds": 6.09,
+    "child_peak_rss_bytes": 210747392,
+    "external_peak_rss_bytes": 210747392,
+    "combined_bulk_read_bytes": 41318146,
+    "output_bytes": 650793,
+    "wrapper_code_binding_read_bytes": 225714,
+    "published_bytes_including_completion": 651945,
+    "warm_cache_physical_reads": 0,
+    "gate_wait_settle_included": false
+  },
+  "output_sha256": {
+    "candidate_edges.npy": "120ec627e0a1b2ba575e76d14b96f7388840515cfdaf22304ec7d34c16dd6f38",
+    "sequence_pair_groups.npy": "e68bf5fd41514c921fa2d08297437f92dd4f324b5a0e341ee9f66309111556d2",
+    "summary.json": "f49e175f68ff6c3a2e6e131a40978ce4228f613a34fefe3e312d94f2212e6993"
+  },
+  "review_cost": {
+    "command": "OPENBLAS_NUM_THREADS=OMP_NUM_THREADS=MKL_NUM_THREADS=1 python shared_support_actual_review/reconcile_outputs.py",
+    "passes": 2,
+    "failed_attempts": 0,
+    "targeted_retries": 0,
+    "pass_1": {
+      "user_cpu_seconds": 0.2,
+      "system_cpu_seconds": 0.02,
+      "wall_seconds": 0.22,
+      "peak_rss_bytes": 94064640
+    },
+    "pass_2_followup_extension": {
+      "user_cpu_seconds": 0.2,
+      "system_cpu_seconds": 0.02,
+      "wall_seconds": 0.23,
+      "peak_rss_bytes": 94044160
+    },
+    "cumulative_cpu_seconds": 0.44,
+    "cumulative_wall_seconds": 0.45,
+    "peak_rss_bytes": 94064640,
+    "conservative_pass_1_logical_read_upper_bytes": 3102310,
+    "conservative_pass_2_logical_read_upper_bytes": 3102964,
+    "conservative_cumulative_logical_read_upper_bytes": 6205274,
+    "cumulative_output_write_upper_bytes": 52708,
+    "raw_timer_paths": [
+      "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/shared_support_actual_review/reconcile_time.txt",
+      "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/shared_support_actual_review/reconcile_time_final.txt"
+    ]
+  },
+  "review_limits": [
+    "No original capsule read; source preflight and A-camera grid occupancy were not independently recomputed.",
+    "Global by-radius track/development buckets are in capture-ID order; saved edges/groups are in chronological A/B order. Only symmetrized global intersections were compared.",
+    "Multiple earlier endpoints or grid cells are route-overlap diagnostics, not independent places or visits."
+  ],
+  "evidence": [
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/shared_support_actual_v1_operation/admission.json",
+      "bytes": 5436,
+      "sha256": "2a8be49839840a5c6e624cf94d01416239c34edca880f18baf2f14be97299ddb"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/shared_support_actual_v1_operation/worker_admission.json",
+      "bytes": 1462,
+      "sha256": "a3c05a89fe4591d4e14126cd97f5e30b84778b77024a72b4d41fabce56113f30"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/shared_support_actual_v1_operation/run_once.py",
+      "bytes": 3579,
+      "sha256": "225c4c71f2ea7f555f57aafb934eb96aefec6d1f66312d286d7aff8d19b395b9"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/shared_support_actual_v1_operation/exit.json",
+      "bytes": 341,
+      "sha256": "662a0e836876d029a1f56a15afcd29499f1affa23c231185cdb50900e854f3ae"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/shared_support_actual_v1_operation/run/summary.json",
+      "bytes": 4085,
+      "sha256": "f49e175f68ff6c3a2e6e131a40978ce4228f613a34fefe3e312d94f2212e6993"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/shared_support_actual_v1_operation/run/completion.json",
+      "bytes": 1152,
+      "sha256": "3d2517b948290d70e3c317de080230f6868229ca2516f8c0ea87183ac2d60a6b"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/shared_support_implementation/receipt.json",
+      "bytes": 3662,
+      "sha256": "594cfb2146701a3644f1de04cb0c554832441b5b4d1fe208e5f4398a70b4b98b"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/shared_support_independent_review/independent_review_receipt.json",
+      "bytes": 3443,
+      "sha256": "2f5e80d7f3c4e2e8f9ba29775a25ce068b4e0a029137f19050307cf60a39064b"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/shared_support_actual_review/review_receipt.json",
+      "bytes": 4856,
+      "sha256": "250c694605f04fae930f8a69dfe93d77243ee2aa5331b8212f9c8eeed103589f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/shared_support_actual_review/retained_review.json",
+      "bytes": 7038,
+      "sha256": "e672dbf39c44e1bc4bc30ba6581a3ab35b2b63bacb7889a1d27c04ccf00ebcaa"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/development_flag_semantics/receipt.json",
+      "bytes": 2043,
+      "sha256": "364daf372ccb0112b7c0a22e3323e19a12451fe683f3d14c3b33941a8adb956f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/development_flag_semantics/notes.md",
+      "bytes": 4419,
+      "sha256": "e33183c99e6dcc2ee19c676a3f85446d395c8ca057f0f77c2858e4d255513aaf"
+    }
+  ],
+  "root_disposition": {
+    "accept": "Metadata support counts with exact published edges, no independent-visit effect or outcome claim.",
+    "development_flag": "Panel-associated groups forced to fit; zero both-true does not imply no development-use cohort.",
+    "fit_fit": "5187 candidate pairs at20m; eligibility still requires purpose-specific group and territory metadata and acquisition/view rules.",
+    "role_sources_independently_spot_checked": [
+      "identity.py:1414-1425",
+      "identity.py:1440-1450",
+      "identity.py:1504-1518",
+      "multilevel_axis_amendment_20261002.md:179-193"
+    ],
+    "next": "Candidate-ID-only partition/group/territory metadata join with explicit purpose rules before numerical outcomes. No blanket development-only filter or protected read permission."
+  },
+  "limitations": [
+    "Recorded sequence min/max are limited to eligible capsule captures, not complete acquisition campaigns.",
+    "Candidates overlap; multiple endpoints and occupied50m cells do not establish independent/separated places.",
+    "Same creator/month does not harmonize camera support or absolute panorama directions.",
+    "All roles are represented in metadata only; no feature outcome read.",
+    "Generated numerical oracle and retained-result reconciliation are different checks; actual source geometry was not independently replayed."
+  ],
+  "gate_wrapper_status": "exit0"
+}

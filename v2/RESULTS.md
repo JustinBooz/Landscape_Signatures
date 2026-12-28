@@ -1,3 +1,82 @@
+## 2026-12-28 — Matched-capacity geographic development comparison measured
+
+The frozen supplement completed **111 fits** on the same 23,991 eligible 1-km
+cells, 39 official types and 256 eigenvalue-weighted explanatory directions.
+M1–M4 use identical total effective degrees of freedom, including the intercept,
+at each registered value. Three outer and two inner spatial folds retain the
+20-km blocks and 2-km buffer. Values below are test-cell-weighted outer mean
+squared errors **×10⁻⁶**, with equal cell weights; smaller is better.
+
+| Model | EDF 8 | EDF 16 | EDF 32 |
+|---|---:|---:|---:|
+| M1: official landscape types | 3.925810 | 3.427560 | 2.902577 |
+| M2: hard coordinate-based regions | 4.227694 | 3.970214 | 3.608915 |
+| M3: continuous spatial field | 3.843028 | 3.481012 | 3.251828 |
+| M4: field plus official types | 3.874129 | 3.446102 | 3.011609 |
+
+The M0 training-mean baseline has EDF 1 and error 4.494943 ×10⁻⁶. Every nested
+selection chose the prespecified upper value, EDF 32. M3 beats this M2 comparator
+at all three capacities, but beats M1 only at EDF 8; official types have lower
+pooled error at EDF 16 and 32. Thus this development calculation does not show a
+consistent continuous-over-official-type advantage. The boundary selections do
+not authorize expanding the grid after observing these results.
+
+This is **development evidence**, with globally fitted target directions, one
+representation and scale, no independent repeated observations or acquisition
+controls, and no confidence intervals or significance claim. Equal linear-smoother
+EDF does not equate every aspect of model complexity. These specific models do
+not exhaust possible regions or fields, and blocked spatial interpolation is not
+the separately protected geographic-transfer confirmation. Primary E3 remains unrun.
+
+The full command took **2.87 s**, **2.86 CPU s** and **258,605,056 bytes peak RSS**;
+the result is 59,227 bytes. The 914,824,824-byte source-read figure is a conservative
+forecast, not measured logical throughput; source hashes and identities matched
+before and after. An independent generated numerical oracle matched all twelve
+model/capacity combinations to 2.85×10⁻¹⁴. Separate actual JSON reconciliation
+checked every fit record, support count, EDF/rank and nested choice without
+replaying predictions or reading source arrays. Its whole-process costs were not
+captured; the checkpoint distinguishes that limitation from the measured run cost.
+[Specification, results, costs and independent checks](qualification_e3_matched_capacity_checkpoint_20261228.json).
+
+## 2026-12-28 — Shared recorded acquisition support measured
+
+The capsule-only operation finds the following candidate support among the same
+878,456 eligible Swiss-panorama captures. Candidates share a positive recorded
+creator and calendar month, are at least 365 days apart, and belong to sequences
+whose observed timestamp intervals do not overlap. Intervals use all eligible
+captures retained in the capsule, not complete externally verified campaigns.
+
+| Diagnostic radius | Candidate capture pairs | Active recorded sequence pairs | Creators |
+|---|---:|---:|---:|
+| 5 m | 1,213 | 115 | 8 |
+| 10 m | 4,372 | 134 | 8 |
+| 20 m | 13,675 | 156 | 10 |
+
+At 20 m there are 3,422 distinct earlier and 3,284 distinct later endpoints;
+147 sequence pairs contain multiple earlier endpoints and 131 span multiple
+50 m cells at the earlier camera positions. These are overlapping route-support
+diagnostics, not counts of independent visits or separated places.
+
+No candidate has `development_only=true` at both endpoints. The producer defines
+this as a panel-associated group marker forced to `fit`, not the flag for every
+development-use capture. There are **5,187 `fit|fit` pairs at 20 m**. Their broader
+dependence groups and purpose-specific geographic restrictions still need checking;
+neither the zero panel flag nor the fit intersection decides outcome eligibility.
+No protected numerical outcomes or primary E2/E4 effects were opened.
+
+The whole child took **6.11 s**, **6.09 CPU s** and **210,747,392 bytes peak RSS**.
+Scoped reads were 41,318,146 bytes including output hashes; wrapper code binding
+adds 225,714 bytes. Outputs including completion total 651,945 bytes. The original
+Parquet was not reread and the full-precision metadata remained unchanged.
+An independent generated-pair oracle passed; the actual retained-output review
+then reconciled exact hashes, all edge/group counts and exclusion totals within
+its cumulative budget. It did not replay source geometry or recompute actual
+grid occupancy. Gate waiting and settling are separate from command costs.
+
+**Next:** join exact candidate IDs to their group and purpose-specific territory
+metadata, then freeze place/view eligibility before any numerical repeat test.
+[Counts, exact bindings, reviews and flag semantics](qualification_national_repeat_shared_support_checkpoint_20261228.json).
+
 ## 2026-12-28 — National panorama temporal overlap measured without a pair bank
 
 The exact streaming operation measured all **6,128,824 distinct-sequence capture pairs within 20 m** among the same 878,456 eligible Swiss-panorama captures, spanning 6,162 recorded sequences. It retained full-precision eligible metadata and aggregate controls, avoiding a global pair bank. The earlier exact spatial counts are reproduced at all three radii.
@@ -14,7 +93,7 @@ The whole command took **35.74 s**, **35.66 CPU s** and **377,233,408 bytes peak
 
 An independent brute-force oracle matched 35 generated cases, and 145 retained-output consistency checks passed. The latter checker required a correction and hashed the capsule twice, exceeding its cumulative 64 MiB review allowance: 81,689,061 instrumented bytes, plus small uninstrumented binding rereads. Both attempts and the cost-accounting limitation are retained. The result is accepted as metadata evidence; the review is not labelled budget-compliant. No actual coordinate rescan or third reviewer pass was performed.
 
-**Next:** count shared recorded acquisition pairs and geographic support using the compact capsule, then freeze distinct-place, view and protection rules before numerical outcomes. Sol has one bounded generated implementation package; actual successor admission remains closed. [Exact counts, costs, checks and limitations](qualification_national_repeat_stream_checkpoint_20261228.json).
+The subsequent shared-support measurement above uses the compact capsule; distinct-place, view and protection rules remain unresolved before numerical outcomes. [Exact stream counts, costs, checks and limitations](qualification_national_repeat_stream_checkpoint_20261228.json).
 
 ## 2026-12-28 — Swiss-panorama proximity preflight: abundant candidates, independent repeats unqualified
 

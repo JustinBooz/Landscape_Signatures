@@ -1,8 +1,8 @@
 {
   "schema": "landscape_qualification_gate_b_checkpoint_v1",
-  "updated_at": "2026-12-28T17:47:53.783249+00:00",
+  "updated_at": "2026-12-28T18:15:17.125867+00:00",
   "decision_target": "2026-12-29",
-  "state": "reviewed_decision_draft_national_capture_metadata_complete",
+  "state": "reviewed_decision_draft_repeat_support_and_matched_capacity_measured",
   "decision_document": "v2/gate_b_decision_20261229.md",
   "national_production_admitted": false,
   "national_five_family_complete": false,
@@ -13,7 +13,8 @@
     "v2/qualification_type_direction_transfer_checkpoint_20261228.json",
     "v2/qualification_cached_repeat_checkpoint_20261228.json",
     "v2/qualification_finite_benchmark_checkpoint_20261228.json",
-    "v2/qualification_reconstruction_identity_checkpoint_20261228.json"
+    "v2/qualification_reconstruction_identity_checkpoint_20261228.json",
+    "v2/qualification_e3_matched_capacity_checkpoint_20261228.json"
   ],
   "resource_observations": "344 point samples, 28.549-hour partial window; not continuous GPU availability",
   "figures_directory": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/gate_b_figures_20261228",
@@ -70,8 +71,8 @@
       "sha256": "308d79c522db9b2a05c532f079f5b64890b76970126698b85c97aa4b47184ae8"
     },
     "v2/gate_b_decision_20261229.md": {
-      "bytes": 21596,
-      "sha256": "3636f7fc69ee0a4c0b3e96898adcf5bb40c1635f8ced07bdb5a5f73ce222ad02"
+      "bytes": 23219,
+      "sha256": "0e1003a81bdb5094a52fb997790660abf2f8259db1367819f5e6be8d41058033"
     },
     "v2/qualification_city_identity_primitive_checkpoint_20261228.json": {
       "bytes": 2126,
@@ -88,13 +89,22 @@
     "v2/qualification_national_repeat_stream_checkpoint_20261228.json": {
       "bytes": 22837,
       "sha256": "06ffc7ff9bdf53188b3cc4c403c1b1d29cf5cf4bfd60a3d64021200c6cd9353e"
+    },
+    "v2/qualification_national_repeat_shared_support_checkpoint_20261228.json": {
+      "bytes": 12185,
+      "sha256": "b74dffb2de680cc768c11d68f6cf90d74e6c011cba36ce65cbbff573ffb2923d"
+    },
+    "v2/qualification_e3_matched_capacity_checkpoint_20261228.json": {
+      "bytes": 9551,
+      "sha256": "a97d00f150fe1a6c867387936cdc719f17effbba48f507ea1b64e510a9e8b48f"
     }
   },
   "accepted_metadata_checkpoints": [
     "v2/qualification_city_header_census_checkpoint_20261228.json",
     "v2/qualification_national_capture_availability_checkpoint_20261228.json",
     "v2/qualification_national_repeat_preflight_checkpoint_20261228.json",
-    "v2/qualification_national_repeat_stream_checkpoint_20261228.json"
+    "v2/qualification_national_repeat_stream_checkpoint_20261228.json",
+    "v2/qualification_national_repeat_shared_support_checkpoint_20261228.json"
   ],
   "city_identity_primitive": {
     "state": "independently_generated_qualified_actual_integration_unrun",
@@ -125,6 +135,18 @@
     "checkpoint": "v2/qualification_national_repeat_stream_checkpoint_20261228.json",
     "temporal_controls_complete": true,
     "primary_E2_E4_admitted": false,
-    "next": "generated shared-sequence support implementation; actual admission closed"
+    "next": "Completed shared recorded-sequence support; follow its candidate-role metadata dependency."
+  },
+  "national_repeat_shared_support": {
+    "state": "metadata_measured_and_reconciled",
+    "checkpoint": "v2/qualification_national_repeat_shared_support_checkpoint_20261228.json",
+    "primary_E2_E4_admitted": false,
+    "next": "Exact candidate-ID role/group/territory metadata join; generated implementation running, actual join closed."
+  },
+  "e3_matched_capacity": {
+    "state": "development_curves_measured_and_retained_results_reconciled",
+    "checkpoint": "v2/qualification_e3_matched_capacity_checkpoint_20261228.json",
+    "primary_E3_admitted": false,
+    "next": "Independent target/exposure and acquisition/encoder controls, uncertainty; no outcome-driven grid expansion."
   }
 }

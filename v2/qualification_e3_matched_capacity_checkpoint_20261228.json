@@ -1,0 +1,279 @@
+{
+  "schema": "e3_matched_capacity_development_checkpoint/1",
+  "at": "2026-12-28T18:14:01.960019+00:00",
+  "status": "actual_development_curves_measured_generated_numerical_oracle_and_retained_output_reconciliation_passed",
+  "source_commit": "b4a7999",
+  "protocol": "v2/e3_matched_capacity_development_20261228.md",
+  "actual_operation": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e3_matched_capacity_20261228/actual_v1_operation",
+  "primary_E3_admitted": false,
+  "population": {
+    "total_cells": 80028,
+    "included_cells": 23991,
+    "excluded_cells": 56037,
+    "directions": 256,
+    "categories": 39,
+    "source_feature": "released unsmoothed 1-km cell means multiplied by sqrt(max(eigenvalue,0)) across256 directions",
+    "metric": "mean squared error in the eigenvalue-weighted explanatory subspace, equal cell weights; not native feature error",
+    "fit_exposure": "global prior exposure; development/runtime only"
+  },
+  "fit_records": {
+    "fit_count": 111,
+    "fixed_outer": 36,
+    "inner": 72,
+    "m0": 3,
+    "selected_copies": 12
+  },
+  "per_fold": [
+    {
+      "outer_fold": 0,
+      "selected_edf": {
+        "M1": 32,
+        "M2": 32,
+        "M3": 32,
+        "M4": 32
+      },
+      "test_cells": 8141,
+      "train_cells": 14289
+    },
+    {
+      "outer_fold": 1,
+      "selected_edf": {
+        "M1": 32,
+        "M2": 32,
+        "M3": 32,
+        "M4": 32
+      },
+      "test_cells": 7997,
+      "train_cells": 14469
+    },
+    {
+      "outer_fold": 2,
+      "selected_edf": {
+        "M1": 32,
+        "M2": 32,
+        "M3": 32,
+        "M4": 32
+      },
+      "test_cells": 7853,
+      "train_cells": 14627
+    }
+  ],
+  "pooled_fixed_edf": [
+    {
+      "edf": 1,
+      "model": "M0",
+      "pooled_outer_mse": 4.494942987900009e-06,
+      "test_cells": 23991
+    },
+    {
+      "edf": 8,
+      "model": "M1",
+      "pooled_outer_mse": 3.925809843140312e-06,
+      "test_cells": 23991
+    },
+    {
+      "edf": 16,
+      "model": "M1",
+      "pooled_outer_mse": 3.427559587260248e-06,
+      "test_cells": 23991
+    },
+    {
+      "edf": 32,
+      "model": "M1",
+      "pooled_outer_mse": 2.902577190452269e-06,
+      "test_cells": 23991
+    },
+    {
+      "edf": 8,
+      "model": "M2",
+      "pooled_outer_mse": 4.227694128738418e-06,
+      "test_cells": 23991
+    },
+    {
+      "edf": 16,
+      "model": "M2",
+      "pooled_outer_mse": 3.970213809626039e-06,
+      "test_cells": 23991
+    },
+    {
+      "edf": 32,
+      "model": "M2",
+      "pooled_outer_mse": 3.608915163472272e-06,
+      "test_cells": 23991
+    },
+    {
+      "edf": 8,
+      "model": "M3",
+      "pooled_outer_mse": 3.843028231261945e-06,
+      "test_cells": 23991
+    },
+    {
+      "edf": 16,
+      "model": "M3",
+      "pooled_outer_mse": 3.481011670543598e-06,
+      "test_cells": 23991
+    },
+    {
+      "edf": 32,
+      "model": "M3",
+      "pooled_outer_mse": 3.251827996277909e-06,
+      "test_cells": 23991
+    },
+    {
+      "edf": 8,
+      "model": "M4",
+      "pooled_outer_mse": 3.874129407429336e-06,
+      "test_cells": 23991
+    },
+    {
+      "edf": 16,
+      "model": "M4",
+      "pooled_outer_mse": 3.4461020551989255e-06,
+      "test_cells": 23991
+    },
+    {
+      "edf": 32,
+      "model": "M4",
+      "pooled_outer_mse": 3.0116092379067425e-06,
+      "test_cells": 23991
+    }
+  ],
+  "pooled_nested_selected": [
+    {
+      "edf_by_fold": [
+        32,
+        32,
+        32
+      ],
+      "model": "M1",
+      "pooled_outer_mse": 2.902577190452269e-06
+    },
+    {
+      "edf_by_fold": [
+        32,
+        32,
+        32
+      ],
+      "model": "M2",
+      "pooled_outer_mse": 3.608915163472272e-06
+    },
+    {
+      "edf_by_fold": [
+        32,
+        32,
+        32
+      ],
+      "model": "M3",
+      "pooled_outer_mse": 3.251827996277909e-06
+    },
+    {
+      "edf_by_fold": [
+        32,
+        32,
+        32
+      ],
+      "model": "M4",
+      "pooled_outer_mse": 3.0116092379067425e-06
+    }
+  ],
+  "source_sha256": {
+    "count.npy": "77d27781fb3205c2122a06e741ede6d15387bac22f49e2b7fcd6914a9433d1d1",
+    "sums.npy": "6ba422f3e89cd3fa9d3a4b62a2e890617ccbacedab03b538412b6bd6a7c5ea80",
+    "lattice.npz": "51d46fb651480ca7a4cede8ffd8951515cb61fbcc0a00e67515bd00c45a1de94",
+    "membership.npz": "0408b1da9806a9027e2353fb81c63e13a53c466119d35a4875a370c8d72b4345"
+  },
+  "implementation_sha256": "64e3f2f008dd69794ad3d6474e8988874079c81894d72cd9f365f12470029210",
+  "operation_cost": {
+    "complete_command_wall_seconds": 2.8715956769883633,
+    "whole_cpu_seconds": 2.86,
+    "peak_rss_bytes": 258605056,
+    "result_bytes": 59227,
+    "source_read_forecast_bytes": 914824824,
+    "source_runtime_logical_reads_measured": false,
+    "warm_cache_filesystem_input_bytes": 0,
+    "wrapper_code_binding_read_bytes": 138576,
+    "gate_wait_and_settle_included": false
+  },
+  "numerical_review": {
+    "scope": "Independent generated augmented least squares, SVD and explicit hat trace; no actual prediction replay",
+    "cases": 12,
+    "max_prediction_error": 2.842170943040401e-14,
+    "max_hat_trace_error": 2.842170943040401e-14,
+    "whole_cpu_seconds": 0.15,
+    "peak_rss_bytes": 57958400
+  },
+  "actual_review": {
+    "scope": "Independent retained JSON bindings, record/support closure, achieved EDF/rank and nested-selection arithmetic",
+    "original_source_array_reads": 0,
+    "internal_check_cpu_seconds": 0.0008347309999999983,
+    "approx_distinct_input_bytes": 138397,
+    "whole_review_cpu_wall_rss_measured": false,
+    "cost_limit": "Retained checker did not capture whole-process startup/publication/RSS or cumulative read operations; do not present its internal timer and distinct bytes as complete costs."
+  },
+  "evidence": [
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e3_matched_capacity_20261228/actual_v1_operation/admission.json",
+      "bytes": 5039,
+      "sha256": "ea0b9ac754fba979a2b615ab07cb091e95cf5946ff2d2329488d1a752c945fbc"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e3_matched_capacity_20261228/actual_v1_operation/run_once.py",
+      "bytes": 3256,
+      "sha256": "711e557b50174981db225949027cb1a40cc14518d0a91945417d3c8c26b87374"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e3_matched_capacity_20261228/actual_v1_operation/exit.json",
+      "bytes": 342,
+      "sha256": "d7f9d60b9889ec3e8012aa72a4c0d03b2b7c07bb94b142b99c5f25cc515bcf35"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e3_matched_capacity_20261228/actual_v1_operation/whole_command.time.txt",
+      "bytes": 1359,
+      "sha256": "376490ebd95571ebc8c30b285822b5048733713189b64429e3320c380d70b1e0"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e3_matched_capacity_20261228/actual_v1_operation/run/result.json",
+      "bytes": 59227,
+      "sha256": "dd087f3207e8c2606d90b124789ce94c101be34b75819d499c0c5c92eb2c7183"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e3_matched_capacity_20261228/implementation/implementation_receipt.json",
+      "bytes": 4666,
+      "sha256": "4c3ac5ef3aceb5e947a762e6ee1edde00bc58b961c8c149ede47b9bfc6aec776"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e3_matched_capacity_20261228/independent_review/receipt.json",
+      "bytes": 3142,
+      "sha256": "ce6f7fb3ea868775fce11a9bd160580b62cf2212b1ea10b9120155d972409ecb"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e3_matched_capacity_20261228/actual_review/receipt.json",
+      "bytes": 2836,
+      "sha256": "8cd7e50e412f3f1d7ac7f7f0dcd76bbdcd5675c0018315df1d0529485380ee3e"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e3_matched_capacity_20261228/actual_review/reconciliation.json",
+      "bytes": 5914,
+      "sha256": "bd2b64da057430e231e03985a08a8873deca8939a24d55baeed31fac99f4f2e5"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e3_matched_capacity_20261228/actual_review/findings.md",
+      "bytes": 2834,
+      "sha256": "28b612b414e9bc6435b69b5283e727333bbcc987853ca268abc720adf09f903d"
+    }
+  ],
+  "root_disposition": {
+    "accept": "Descriptive development capacity curves and operation costs at the same released target/population only.",
+    "pattern": "M3 has lower pooled error than M1 at EDF8, but M1 is lower at EDF16 and32; M3 beats this M2 baseline at all three.",
+    "selection": "Every nested selection chooses the largest prespecified EDF32; no outcome-driven grid expansion admitted.",
+    "interpretation": "No consistent continuous-over-official-type advantage across the tested capacity grid. No universal continuum or discrete-type claim follows."
+  },
+  "limitations": [
+    "Target directions fitted globally before spatial withholding; this is development evidence.",
+    "One explanatory representation and1km scale; native-encoder replication/acquisition controls/independent observations remain missing.",
+    "Matched linear-smoother EDF does not equal every model-class complexity, or compare every possible regionalization/field.",
+    "No significance test, CI, useful-effect threshold or actual prediction replay in the retained audit.",
+    "Spatial block interpolation is not the separate protected-territory geographic confirmation."
+  ],
+  "gate_wrapper_status": "exit0"
+}
