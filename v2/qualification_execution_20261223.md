@@ -7,6 +7,58 @@ package is dispatched automatically; the heartbeat is paused at the handoff.
 The national five-family programme and primary publication tests remain unfinished.
 The execution contract below records the completed phase's objective and limits.
 
+## Rules for the next phase: deliver results before expanding work
+
+Added after the user's request to avoid engineering and repeated verification.
+These rules govern subsequent work; this amendment does not restart the paused
+heartbeat or admit national production. Choose the next finite scientific scope
+before starting its clock. The full five-family objective is unchanged.
+
+- Freeze one primary numerical deliverable, its estimand/population, exact existing
+  inputs, controls, output table/figure and stopping time before dispatch. A
+  result may be negative or inconclusive. An engineering receipt is not that result.
+- Use a maximum 48-hour elapsed phase, with a first numerical-result target at
+  six hours and a mandatory handoff at 48 hours. Record the absolute deadlines
+  when it starts. At six hours, report either the new result or the exact failed
+  prerequisite; do not silently move the deadline. No automatic phase extension.
+- Limit prerequisite investigation/repair to 30 minutes per obstacle and two
+  cumulative agent-hours of engineering across the phase, including Codex and
+  Claude workers. These are work ceilings, not scientific compute estimates.
+  Existing per-operation compute/read/write limits still apply. After the
+  allowance, use a predeclared valid fallback or leave the test unrun. Never
+  weaken protections, precision or scientific controls to meet a deadline.
+- Reuse accepted code, results and provenance. No new orchestration framework,
+  general loader, storage migration, repeated inventory or broad review unless
+  an observed failure makes it necessary for the chosen numerical deliverable.
+  National extraction engineering is a separately scoped phase, not a hidden
+  dependency of an existing-data result.
+- Use one implementation worker and, when the numerical output is ready, one
+  independent reviewer. Claude may fill that reviewer role; do not add a second
+  parallel review of the same result. Sol Medium handles numerical work; Luna
+  High may extract bounded evidence. No recursive delegation or review of reviews.
+- One independent check per changed numerical path: check the estimand, eligible
+  population/denominators, exposure and numerical calculation against a distinct
+  implementation or known answer as appropriate. Reopen only for changed inputs,
+  changed estimators, a concrete discrepancy or material new methodological
+  evidence. A failed check permits one targeted repair/recheck; otherwise label
+  the result unvalidated and hand it over. The deadline never certifies validity.
+- Progress reports state the new estimate or result, population, uncertainty or
+  its absence, checks, elapsed/compute cost and remaining obstacle. Count scripts,
+  receipts and tests as support work. No completed task automatically authorizes
+  a successor. At the deadline deliver the achieved findings and explicit gaps,
+  stop dispatches and pause the existing scheduler if it was resumed.
+
+The next scientific recommendation is to strengthen the existing national E1
+account with a predeclared geographic uncertainty/replication analysis on its
+actual released-summary estimand, then make one finite E2/E4 eligibility decision
+from already collected repeat evidence. Any eligible repeat calculation must
+freeze its place/view/protection and acquisition contract before outcomes. If
+those conditions cannot be established within the allowance, independent place
+persistence remains unrun; do not launch another metadata census. Preserve the
+completed E3 comparison, including its lack of a consistent continuous advantage.
+This recommendation is not a claim that these steps complete native five-family
+replication or establish a national extraction schedule.
+
 Reformulated at the user's request on 28 December 2026. This replaces the earlier
 engineering-led execution sequence. Scientific endpoints remain in the
 [publication amendment](publication_experiments_20261228.md); preservation and
