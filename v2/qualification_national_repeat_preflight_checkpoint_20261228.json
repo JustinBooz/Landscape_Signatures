@@ -1,0 +1,203 @@
+{
+  "schema": "landscape_national_repeat_preflight_checkpoint/1",
+  "at": "2026-12-28T17:28:10.134868+00:00",
+  "status": "accepted_spatial_metadata_counts_from_cap_refused_operation",
+  "source_commit": "9027bad0f952de92d35e398e19d21ef3e630ce1e",
+  "source": {
+    "path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl_multilevel_axes_20261002/captures_partition.parquet",
+    "sha256": "f9bd82240fbb61d2a36ed467c617f552520e749da367220e4fb1aaa7919093cf",
+    "identity": [
+      66309,
+      53357333,
+      723860390,
+      1790944813704923153,
+      1790944813839925466
+    ],
+    "rows": 9945391
+  },
+  "scope": "national_mapillary_pano_ch_repeat_overlap_metadata_only",
+  "population": {
+    "source_scope": 885166,
+    "eligible": 878456,
+    "first_exclusion": {
+      "census_date_basis": 3,
+      "supported": 6707
+    },
+    "criteria": {
+      "census_date_basis:fail": 3,
+      "census_date_basis:pass": 885163,
+      "census_matched:pass": 885166,
+      "finite_own_or_census_coords:pass": 885166,
+      "nonempty_sequence:pass": 885166,
+      "plausible_census_timestamp:fail": 3,
+      "plausible_census_timestamp:pass": 885163,
+      "supported:fail": 6707,
+      "supported:pass": 878459
+    },
+    "role_counts": {
+      "all": {
+        "development:false": 9827336,
+        "development:true": 118055,
+        "support:false": 374452,
+        "support:true": 9570939,
+        "track:calibration": 975459,
+        "track:fit": 6973118,
+        "track:selection": 997138,
+        "track:test": 999676
+      },
+      "eligible": {
+        "development:false": 814608,
+        "development:true": 63848,
+        "support:true": 878456,
+        "track:calibration": 80473,
+        "track:fit": 606972,
+        "track:selection": 93289,
+        "track:test": 97722
+      },
+      "source_scope": {
+        "development:false": 819653,
+        "development:true": 65513,
+        "support:false": 6707,
+        "support:true": 878459,
+        "track:calibration": 80671,
+        "track:fit": 612107,
+        "track:selection": 93552,
+        "track:test": 98836
+      }
+    }
+  },
+  "unordered_spatial_pairs": {
+    "10": {
+      "distinct_sequence": 3753477,
+      "same_sequence": 4097792,
+      "total": 7851269
+    },
+    "20": {
+      "distinct_sequence": 6128824,
+      "same_sequence": 6800314,
+      "total": 12929138
+    },
+    "5": {
+      "distinct_sequence": 2715607,
+      "same_sequence": 2598700,
+      "total": 5314307
+    }
+  },
+  "costs": {
+    "v1_main_wall_seconds": 30.563746897969395,
+    "v1_logical_total": "not retained on failure path",
+    "v2_main_wall_seconds": 30.512843605014496,
+    "v2_peak_rss_bytes": 370597888,
+    "v2_prepublication": {
+      "combined_bulk_read_bytes": 968366036,
+      "combined_bulk_read_definition": "full source hash + Parquet logical reads + output SHA readback",
+      "combined_logical_read_bytes": 968366036,
+      "cpu_seconds": 30.336045192,
+      "full_hash_bytes": 723860390,
+      "output_sha_readback_bytes": 0,
+      "parquet_logical_read_bytes": 244505646,
+      "peak_decoded_batch_bytes": 1163716,
+      "peak_process_rss_bytes": 370597888,
+      "physical_read_bytes_delta": 0,
+      "wall_seconds": 30.343829048913904
+    },
+    "gate_wait_and_settle_excluded": true,
+    "v2_wrapper_code_binding_read_bytes": 151774
+  },
+  "verification": {
+    "author_generated_tests": 8,
+    "root_independent_brute_force_generated_cases": 3,
+    "retained_count_binding_checks": 54,
+    "actual_spatial_source_remeasured": false,
+    "reviewer_checker_correction": "Preserved initial outer-versus-worker-admission hash mistake; correct worker binding passes."
+  },
+  "unrun": [
+    "time/control pair summaries",
+    "unique independent places and shared visit-pair support",
+    "actual view comparability",
+    "primary E2/E4 outcomes"
+  ],
+  "root_disposition": "Second pair-bank failure closes that approach. Build a bounded exact streaming aggregate and full-precision eligible metadata capsule; actual stream admission awaits reviewed implementation/complete forecast. No radius reduction, precision loss or pair-bank retry.",
+  "evidence": {
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/v1_failure_disposition.json": {
+      "bytes": 1833,
+      "sha256": "f106181faec09fdda6dcca4b5ba4fdd51c6a07651ed55a9270bc8e75a12cf544"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/actual_v1_operation/exit.json": {
+      "bytes": 344,
+      "sha256": "8e74937d62ef486ca70ed1111205643d9d5379536a7e9581b32b002c4e092e09"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/actual_v1_operation/whole_command.time.txt": {
+      "bytes": 1431,
+      "sha256": "abee53f5877a5d72d77b16ea2167fb0183f86d5118ca7fc88a91ec35db61af54"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/implementation_v2/receipt.json": {
+      "bytes": 4074,
+      "sha256": "12b5d2651f92aa35bc993be2d3d09f14d571cf4a3d47660b1f0cb744fa43a14f"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/implementation_v2/test-output.txt": {
+      "bytes": 2528,
+      "sha256": "02d01ae21858476aadd155b3b1fad23d852f0950a93e80452aafa3376a0ae581"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/root_v2_oracle.json": {
+      "bytes": 901,
+      "sha256": "6d9aeed4130683b88fdf652a2d378eab4a8cb0dd8c68a96c83d9f8a402fc9112"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/root_v2_review.json": {
+      "bytes": 1826,
+      "sha256": "9f145b0f7218525940df913e92cb8736fe3b31d9261e5f237260b173148f9363"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/root_actual_preflight_review.json": {
+      "bytes": 868,
+      "sha256": "94f6509c03b5345d2add7fd7f6f38b9c89e55ef60db9ac3cba50db666df6c2e7"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/preflight_independent_review/review.json": {
+      "bytes": 19199,
+      "sha256": "bc968cd07ff8d5a329658d1cc223856fa8a9751a2220176cab1e0d3a775a93a7"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/preflight_independent_review/checks.py": {
+      "bytes": 9290,
+      "sha256": "d61251383042cb2f9e4482fd5a97229ba5df213e5c8e5e2eef5e61d24df7b9d9"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_view_metadata_20261228/root_review.json": {
+      "bytes": 1924,
+      "sha256": "50368bc217c93c3950e9cb8e1b78def638ca413126f7d8c7baac7feab58a86e1"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_view_metadata_20261228/inventory.json": {
+      "bytes": 8653,
+      "sha256": "fbd40bcaca72e99406fca45a6898f10247213d4fe09b5d881d735c8f640452d3"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_view_metadata_20261228/crop_semantics/inventory.json": {
+      "bytes": 6363,
+      "sha256": "8e48dbbe5c2c19aa7b7d16edf2f5295b4e1f30f7a509c5ceb0fc1b82a7579037"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_view_metadata_20261228/crop_semantics/root_review.json": {
+      "bytes": 1160,
+      "sha256": "9285bcb186b2ef6a0b0433ff5a64b1aaf23860bf6765386d2562610345f4c95f"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/actual_v2_operation/admission.json": {
+      "bytes": 4089,
+      "sha256": "a36d0facc96cb8b4f894b840aa9112157cfbc5f8b7388dbb3fb41a2ea3437e27"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/actual_v2_operation/worker_admission.json": {
+      "bytes": 838,
+      "sha256": "bb1811270f180b98f8045237a51ab89a064a758c3f517109904a9a75cfcc20ad"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/actual_v2_operation/started.json": {
+      "bytes": 150,
+      "sha256": "4fdb3455c7662a05db083db35e4a9c1db566f6eb09537371840447a77cad699e"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/actual_v2_operation/exit.json": {
+      "bytes": 343,
+      "sha256": "34f57618ac750d121e7294c4a115a8c7979e2469900a17551b504ea3dad76a7d"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/actual_v2_operation/whole_command.time.txt": {
+      "bytes": 1433,
+      "sha256": "32dcf7804a2216c494b32f40f3a7a2fbee9dce36adc4e5df1205e05e88bcbe4d"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/actual_v2_operation/run/preflight_refusal.json": {
+      "bytes": 2906,
+      "sha256": "58efd74f9923ac3e322c0e6a77d713fc83fd3c9cb8ad524025af051d7efccdbb"
+    }
+  }
+}
