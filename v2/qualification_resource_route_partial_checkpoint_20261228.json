@@ -1,0 +1,326 @@
+{
+  "schema": "qualification_resource_route_partial_checkpoint_v1",
+  "at": "2026-12-28T21:06:02.029050+00:00",
+  "status": "corrected_monitor_terminal_one_excluded_row_no_measured_view",
+  "root_decision": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_corrected_monitor_20261228/root_decision.json",
+    "bytes": 1802,
+    "sha256": "e9c7996b3731d25567ba43b94f02d4da742b6bd8141d744facb4fc0493590c2c"
+  },
+  "admission": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_corrected_monitor_20261228/admission.json",
+    "bytes": 8281,
+    "sha256": "d4e9404505ae8526e256696fe257191a41e38946367d07cf613a817235f57295"
+  },
+  "source_sha256_at_execution": "51a5a6a5daee08a6473f716d9e94d185adc781478ebd782c4411dfda0bff183d",
+  "wrapper_sha256": "25fc9ab4571220e14526184dde7c8f1a274c8ee4bb431da0e0e25f7aff7fd8cc",
+  "preceding_attempts": "qualification_resource_route_startup_checkpoint_20261228.json",
+  "operation_terminal_receipt": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_corrected_monitor_20261228/operation/end.json",
+    "bytes": 1932,
+    "sha256": "71c5fcfb9a678522342d85c5b739bd023036c57b3cf0abaef81e4f694144ee49"
+  },
+  "whole_child_metrics": {
+    "at": "2026-12-28T20:56:17.098273+00:00",
+    "exit_code": 1,
+    "stop_reason": null,
+    "wall_seconds": 18.32100683497265,
+    "child_cpu_seconds": 13.682947,
+    "child_rusage_peak_rss_bytes": 6512996352,
+    "sampled_tree_peak_rss_bytes": 6175617024,
+    "sampled_tree_peak_vram_bytes": 4771020800,
+    "child_filesystem_input_blocks_512": 12343424,
+    "child_filesystem_output_blocks_512": 15600,
+    "sampled_syscall_io_high_water": {
+      "rchar": 7528123319,
+      "wchar": 7345695,
+      "read_bytes": 6130716672,
+      "write_bytes": 7983104
+    },
+    "sample_count": 9,
+    "output_and_cache_bytes": 4970920,
+    "output_accounting": {
+      "owned_bytes": 4970920,
+      "regular_file_bytes": 4970647,
+      "symlink_entry_bytes": 273,
+      "other_entry_bytes": 0,
+      "symlink_count": 3,
+      "linked_target_apparent_bytes_per_link": 4680038025,
+      "directory_symlink_count": 0,
+      "broken_symlink_count": 0
+    },
+    "sampled_owned_bytes_high_water": 4969597,
+    "sampling_limit": "2 second process-tree samples may miss brief peaks or already-exited grandchildren; rusage includes reaped child descendants. rchar is syscall input incl libraries, not exact model/image logical reads and excludes mmap reads. Output/cache owned bytes are apparent regular-file, symlink-entry and other nondirectory entry sizes; directory inodes and allocated block usage are excluded. Linked-target apparent sizes are metadata-only per-link diagnostics, may count the same target repeatedly, and are never included in owned bytes. CUDA allocator peak belongs in child receipt.",
+    "caps": {
+      "wall_seconds": 570,
+      "cpu_seconds": 1700,
+      "rss_bytes": 34359738368,
+      "vram_bytes": 21474836480,
+      "syscall_read_bytes": 33285996544,
+      "output_and_cache_bytes": 2146435072,
+      "cpu_affinity_count": 4,
+      "numerical_library_threads": 2,
+      "host_free_floor_bytes": 25769803776,
+      "disk_free_floor_bytes": 42949672960
+    },
+    "complete_command_measured": true
+  },
+  "operation_completed": false,
+  "first_view": {
+    "array_count": 7,
+    "arrays": {
+      "C": {
+        "dtype": "bool",
+        "shape": [
+          64
+        ],
+        "sum": 1
+      },
+      "E": {
+        "dtype": "bool",
+        "shape": [
+          64
+        ],
+        "sum": 49
+      },
+      "U": {
+        "dtype": "bool",
+        "shape": [
+          64
+        ],
+        "sum": 14
+      },
+      "invalid": {
+        "dtype": "bool",
+        "shape": [
+          64
+        ],
+        "sum": 0
+      },
+      "mask_atom_ids": {
+        "dtype": "int32",
+        "shape": [
+          64,
+          256
+        ]
+      },
+      "mask_atom_values": {
+        "dtype": "float16",
+        "shape": [
+          64,
+          256
+        ]
+      },
+      "recomputed_mask_scores": {
+        "dtype": "float16",
+        "shape": [
+          64,
+          2
+        ]
+      }
+    },
+    "completion_schema": "resource_route_row_v1",
+    "engineering_missing": "no partition, true-layer or spatial graph measurements",
+    "exclusion": [
+      "more_than_8_uncertain_8x8_cells"
+    ],
+    "file_hashes_match_completion": true,
+    "hook_errors_all_finite_below_1e-4": true,
+    "hook_rel_error_by_layer": {
+      "12": 2.400860241873491e-06,
+      "18": 2.7878142861683924e-06,
+      "24": 3.880656981857989e-06,
+      "6": 2.269243038694286e-06
+    },
+    "l24_vs_raw_maxabs": 0.0,
+    "national_five_family_qualification": false,
+    "observation_id": "apple:10373530999037468135:2147486411:face0",
+    "pixel_sha256": "47785fbd40849d1a9f6ffa2a37d4975cf8a95e952d8b9dcef25efb15f935502a",
+    "present_families": 0,
+    "summary_family_status": {
+      "attention_true_layers": "missing",
+      "dense_scene_regional": "missing",
+      "genuine_sparse_sae": "missing",
+      "ordered_content_configuration": "missing_national_2112_coordinate_consumer",
+      "spatial_relationships_graphs": "missing"
+    },
+    "true_layer_check": null
+  },
+  "completed_rows": 1,
+  "measured_views": 0,
+  "replay_completed": false,
+  "independent_partial_review": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_corrected_monitor_20261228/independent_partial_review.json",
+    "bytes": 4556,
+    "sha256": "016196cffd002e68bfe0dd49b1c39d34d6d135ee92aa09b5fa357b9ae0d85843"
+  },
+  "verification_scope": "Hash/schema and mask/hook consistency on the single retained excluded row. First fixed row cannot support direct-gather verification. No alternative view was selected.",
+  "failure_source_diagnosis": {
+    "observed_view1_tensors": false,
+    "proof": "teacher_core.reduce_attention builds FP32 members and sums them to FP32 counts (lines 127-130); teacher_engine stacks per-layer attention counts into the measured result (line 238). true_layer_pooling._partitions requires integer counts, so the adapter call refuses before retention. Stderr confirms this validation path, but no view1 labels/counts arrays were saved.",
+    "teacher_core_sha256": "a14aa5deee494043a9684b3ef97bf3aa5bbfd9c4d838718339ee60b4772912fd",
+    "teacher_engine_sha256": "e35943b8747c6d7854b6e3e6e252eb3aad12285ce8896d3417cdf9fdb2e866b2",
+    "true_layer_pooling_sha256": "f78ec54525e0ee5cfb9b52ff5d7c76a3d7e471ed848147dfecb935168e8711fb"
+  },
+  "repair": {
+    "state": "count adapter independently accepted;7 focused generated tests in author and reviewer runs; actual corrected route unrun",
+    "precision_rule": "Temporary integer adapter argument only after exact finite integral validation; original producer FP32 counts remain unchanged",
+    "current_source": {
+      "path": "scripts/landscape_qualification/national/resource_route.py",
+      "bytes": 27760,
+      "sha256": "e24f48a7cb78451bfeec7261614887a1722117485c78c1cd0972a5e91e810d5f"
+    },
+    "current_tests": {
+      "path": "scripts/landscape_qualification/national/test_resource_route.py",
+      "bytes": 10498,
+      "sha256": "c6317b741b31f0b22bec0316c7bfabf7e78b686a49e4da51b1aa766682cb6736"
+    },
+    "author_receipt": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_count_adapter_20261228/author/receipt.md",
+      "bytes": 2602,
+      "sha256": "39aaa30aec3fe375df2c9758d5bb6d8fc3882ac11bee0979f270bd4bff1893f2"
+    },
+    "independent_review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_count_adapter_20261228/independent_review.json",
+      "bytes": 3059,
+      "sha256": "93edcff8d2c6267298799027dd69805f7f00f3c92ca9ca874f1cbe60898c548b"
+    },
+    "author_wall_seconds": 0.89,
+    "review_wall_seconds": 0.89,
+    "review_cpu_seconds": 0.79,
+    "review_peak_rss_bytes": 701624320
+  },
+  "national_ordered_consumer_source": {
+    "findings": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_ordered_consumer_source_20261228/findings.json",
+      "bytes": 2792,
+      "sha256": "1d120df884f01a8d022ea66f21bba08ea651aec02a6f9a8a2c49377242127071"
+    },
+    "report": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_ordered_consumer_source_20261228/findings.md",
+      "bytes": 6379,
+      "sha256": "f12ea1c2b4ccc01880379e605ee00685ac2748493a61c5220af4418bcd8dfe7e"
+    },
+    "disposition": "Source inspection identifies an in-process canonical SAE plus frozen visual solve using captured aligned patches. This may avoid an extra vision forward; exact weight/pooling/normalization/code parity remains unverified. No local dictionary substitution accepted.",
+    "contract": {
+      "kind": "source_only_contract_reconciliation",
+      "verdict": "same_in_memory_forward_can_supply_aligned_patch_input; saved_teacher_route_records_do_not_supply_complete_national_2112_scores_or_per_cell_canonical_codes",
+      "additional_vision_forward_required": false,
+      "additional_numerical_work_required": [
+        "33x33_to_8x8_aligned_pooling_from_captured_fp32_pt_al",
+        "registered_int8_region_token_roundtrip",
+        "canonical_national_32768_atom_SAE_encode_or_proven_parity_to_teacher_national_codes",
+        "fp16_code_roundtrip_full_token_norm_primary_mask_and_ViewBatch",
+        "frozen_multilevel_visual_state_2048_plus_64_solve",
+        "scene_mean_and_scene_V_projection_to_2112_coordinates"
+      ],
+      "missing_from_current_teacher_load": [
+        "release primary-model binding",
+        "frozen multilevel visual checkpoint",
+        "scene axes NPZ"
+      ],
+      "not_interchangeable": [
+        "Biel native dictionary",
+        "part means",
+        "33x33 Biel sparse code",
+        "same tensor dimension without asset binding"
+      ],
+      "required_asset_bindings": {
+        "national_sae": "graph_pipeline/outputs_v2_vitl/region_sae/lattice8_vitl_m32768_k64_s0_conv/params.pt versus teacher weights/national_mask_atoms.pt",
+        "role_table": "graph_pipeline/outputs_v2_vitl_tunnel_filtered_20260924/atom_roles.parquet versus teacher weights/national_atom_roles.parquet",
+        "release": "/media/jubooz/EXTERNAL_1/mlaxes_local2048_release_20261007/release/freeze.json and production/final.json",
+        "checkpoint_axes": "production/final.json selected model axes.visual_state and axes.axes",
+        "vision": "teacher weights/dinotxt.pth and weights/vitl.pth versus national scorer frozen tower weights"
+      },
+      "literal_asset_sha256_present_in_inspected_source": false,
+      "precision_contract": "TF32 image tower; int8 region token roundtrip; FP32 SAE with TF32 disabled; FP16 code roundtrip; FP64 visual state/axis arithmetic; FP32 saved 2112 scores",
+      "identity_checks": [
+        "crop byte hash before decode",
+        "518x518 RGB and CHW pixel SHA",
+        "face and endpoint identity",
+        "exact frozen model/SAE/role/checkpoint/axes hashes",
+        "canonical 64-cell mask, counts and cell identities"
+      ],
+      "outputs": "four 2112-coordinate face scores with NaN on unsupported faces, support bits, evidence and supported face indices",
+      "limits": "No actual assets, release records, scores, imagery or model forward were read; mathematical equality of separately loaded weights and numerical outputs remains unverified.",
+      "source_lines": {
+        "score_study_temporal_images_20261009.py": [
+          20,
+          23,
+          34,
+          63,
+          92,
+          113,
+          134
+        ],
+        "teacher_engine.py": [
+          63,
+          119,
+          164,
+          236
+        ],
+        "teacher_core.py": [
+          83,
+          114
+        ],
+        "resource_route.py": [
+          68,
+          117
+        ],
+        "extract_vitl_patch_stream.py": [
+          106,
+          128,
+          370,
+          440
+        ],
+        "corpus_pass.py": [
+          1331,
+          1371
+        ],
+        "explanatory_axes/multilevel/model.py": [
+          824,
+          895
+        ]
+      }
+    }
+  },
+  "next_decision": {
+    "actual_inference_authorized": false,
+    "unresolved": [
+      "Original first-view-only verification is unavailable because that fixed view is excluded; any new verification design must retain fixed-input selection and disclose its altered retention scope",
+      "Actual complete fixed-view write/readback/replay operation",
+      "Canonical national ordered-score asset/parity bindings and graph consumers",
+      "National/provider/encoder/scale forecasts"
+    ],
+    "resource_limits": "Existing limits and storage floors remain controlling; no expansion, deletion, precision reduction or paid compute",
+    "root_successor": "Decide explicit fixed-four-view retention/verification scope after the excluded first row; preserve all four identities and statuses. Count adapter and standalone verifier are source-ready. Any further inference requires separate recorded admission with remaining cumulative budget; no automatic retry of either closed package."
+  },
+  "retained_verifier_repair": {
+    "source": {
+      "path": "scripts/landscape_qualification/national/verify_resource_route.py",
+      "bytes": 8356,
+      "sha256": "ed8a85e385d3d59e112e1143a7071b0684b9dd4f0f3794621de101ef01b57023"
+    },
+    "tests": {
+      "path": "scripts/landscape_qualification/national/test_verify_resource_route.py",
+      "bytes": 3388,
+      "sha256": "c41f52a4f50823268c0524e577f4e9f13fc1e19bf4fd7ddc14711fd7e9eefa1c"
+    },
+    "author_receipt": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_count_adapter_20261228/verifier_author/receipt.md",
+      "bytes": 3376,
+      "sha256": "ec42698d239e6b1bcbfb4f4a52c7a3f92a78d8cbb22ee1938ec1822fa56e2d81"
+    },
+    "numerical_state": "Generated standalone direct-gather check passed with authentic-producer FP32 counts;36 nonempty means; no actual measured-row check",
+    "budget_state": "Probable cumulative generated-read budget breach: two full test executions estimated approximately260MiB versus256MiB allowance. Not claimed fully budget-compliant. No actual payload accesses.",
+    "independent_state": "Changed-source review and tiny-array refusal check accepted; direct-gather arithmetic unchanged; full archive test not repeated",
+    "independent_review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_count_adapter_20261228/verifier_independent_review.json",
+      "bytes": 2532,
+      "sha256": "4fb1b4e214a10c82d1a7f8fb20bc4f7e173e32466d5d00da0a52988eedb195a8"
+    },
+    "independent_wall_seconds": 0.06,
+    "independent_cpu_seconds": 0.06,
+    "independent_peak_rss_bytes": 38195200
+  }
+}

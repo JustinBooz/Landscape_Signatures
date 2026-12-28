@@ -145,6 +145,23 @@ review runs; no third inference is admitted within this package.
 Actual same-forward verification, completed-operation timing, the national
 ordered-pattern consumer and derived graph consumers remain unrun.
 
+A separately admitted corrected-monitor attempt then reached the actual teacher
+and retained one valid **mask-excluded** row. Its next fixed view stopped at a
+count-type interface: the producer returns exact counts as FP32, whereas the pure
+pooling helper requires integers. The [partial-operation checkpoint](qualification_resource_route_partial_checkpoint_20261228.json)
+records the independently checked exclusion, failed operation costs and count
+adapter repair. The repair preserves the original FP32 archive and uses a test
+against the real producer count routine. The original first-view verification
+is unavailable because that view is excluded; no favorable replacement is chosen.
+Any further measurement needs an explicit retention/verification design and
+fresh resource admission, with the same scientific and protection constraints.
+
+The source reconciliation in that checkpoint identifies a possible in-process
+national ordered-score consumer: canonical 64-cell SAE encoding and the frozen
+2,112-coordinate visual solve can use the captured aligned patches. This is a
+route to test, not established asset or numerical parity. It does not substitute
+the Biel dictionary for the national instrument or yet supply derived graphs.
+
 The [bounded identity primitive](qualification_city_identity_primitive_checkpoint_20261228.json)
 checks exact `global_index` membership and passed independent generated-fixture
 review. It has not been integrated into actual feature reads; producer binding
@@ -161,6 +178,7 @@ the linked checkpoints. They are not extrapolations to 16.6 million images.
 
 | Operation | Main wall time / peak RSS | Independent verification | Qualification |
 |---|---|---|---|
+| Corrected-monitor teacher startup, partial | 18.32 s / 6.513 GB; sampled GPU peak 4.771 GB | One retained excluded row independently hash/schema/mask checked; count-interface diagnosis checked against producer source | Failed before the second view completed; no complete four-view/replay throughput or national forecast. [Checkpoint](qualification_resource_route_partial_checkpoint_20261228.json). |
 | Six additional mapped variance layers | 7.38 s / 179 MB | Unchanged kernel independently checked on STL; six-layer counts, identities and source bindings reviewed | Released cell summaries only; STL has its separate timing receipt. |
 | Within-type geographic direction transfer | 2.07 s / 299 MB | 2.79 s / 248 MB; all 389 supported type/fold/rank records and 2,677 block-energy records checked | Per-library thread limits did not establish a combined eight-thread process cap. Costs retain that deviation. |
 | Geographic direction controls, 39/64 groups | 5.78 s / 316 MB | 4.98 s / 280 MB; all 936 records, exact common cells and 4,930 block-energy records independently replayed | One CPU per child; warm cache, zero filesystem input blocks. Eight-source-traversal bound 1.830 GB plus small-read reserve, not measured I/O throughput. [Checkpoint](qualification_type_direction_geographic_control_checkpoint_20261228.json). |

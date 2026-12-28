@@ -64,6 +64,21 @@ def _fp32_dense(fw, labels):
     return out
 
 
+def _counts_for_pool(original):
+    """Losslessly adapt TeacherEngine's FP32 attention counts for pure pooling.
+
+    The original producer array is retained in the result; only this temporary
+    adapter argument is integral. ``pool_forward`` verifies it against labels.
+    """
+    counts=np.asarray(original)
+    if counts.shape!=(4,8) or counts.dtype.kind not in 'iuf':
+        raise ValueError('teacher counts must be numeric (4,8)')
+    if (not np.isfinite(counts).all() or np.any(counts<0) or np.any(counts>1089)
+            or not np.array_equal(counts,np.floor(counts))):
+        raise ValueError('teacher counts must be finite exact integers in [0,1089]')
+    return counts.astype(np.uint16)
+
+
 def run_one(engine, chw, row, *, retain_verification_tokens=False):
     """One engine batch/one Tower.forward; return unchanged teacher fields plus FP32 supplements."""
     chw=np.asarray(chw)
@@ -102,7 +117,7 @@ def run_one(engine, chw, row, *, retain_verification_tokens=False):
                     engineering_exclusion_reasons=reasons)
     labels=np.asarray(result.get('labels'))
     counts=np.asarray(result.get('counts'))
-    true=pool_forward(captured[0],labels,counts)
+    true=pool_forward(captured[0],labels,_counts_for_pool(counts))
     dense=_fp32_dense(captured[0],labels)
     supplemental={'true_layer_'+key:value for key,value in true.items()}
     supplemental.update(dense)

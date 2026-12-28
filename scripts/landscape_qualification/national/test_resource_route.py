@@ -1,5 +1,6 @@
 """Generated-only integration tests. No model, image source, weights or GPU."""
 import hashlib
+import importlib.util
 import tempfile
 from pathlib import Path
 import unittest
@@ -17,7 +18,8 @@ class FakeTower:
 
 
 class FakeEngine:
-    def __init__(self,fw,measured=True): self.tower=FakeTower(fw);self.measured=measured;self.calls=0
+    def __init__(self,fw,measured=True,counts_override=None):
+        self.tower=FakeTower(fw);self.measured=measured;self.calls=0;self.counts_override=counts_override
     def batch(self,chws,rows,check_hooks=False):
         self.calls+=1
         assert check_hooks is True
@@ -29,6 +31,7 @@ class FakeEngine:
         labels=np.full((4,1089),255,np.uint8)
         for i in range(4): labels[i,:24]=(np.arange(24)+i)%3
         counts=np.stack([np.count_nonzero(labels==j,axis=1) for j in range(8)],axis=1).astype(np.uint16)
+        if self.counts_override is not None: counts=self.counts_override
         return [{'status':'measured','observation_id':rows[0]['observation_id'],
                  'pixel_sha256':rows[0]['pixel_sha256'],'labels':labels,'counts':counts,
                  'pp':np.ones((4,8,8),np.float32)/8,
@@ -58,6 +61,40 @@ def fixture():
 
 
 class ResourceRouteTest(unittest.TestCase):
+    def test_authentic_attention_counts_adapter_and_refusals(self):
+        import torch
+        torch.set_num_threads(1)
+        path=Path(__file__).resolve().parents[2]/'cloud/biel/teacher_core.py'
+        spec=importlib.util.spec_from_file_location('teacher_core_count_fixture',path)
+        core=importlib.util.module_from_spec(spec);spec.loader.exec_module(core)
+        chw,row,fw=fixture()
+        labels=FakeEngine(fw).batch(chw[None],[row],check_hooks=True)[0]['labels']
+        qk=torch.zeros((1,5+1089,1),dtype=torch.float32)
+        produced=np.stack([
+            core.reduce_attention(qk,qk,1.0,np.where(lab==255,-1,lab.astype(np.int64)))['counts'].numpy()
+            for lab in labels
+        ])
+        self.assertEqual(produced.dtype,np.float32)
+        original_bytes=produced.tobytes()
+        expected=np.stack([np.count_nonzero(labels==j,axis=1) for j in range(8)],axis=1)
+        np.testing.assert_array_equal(produced,expected)
+        result=run_one(FakeEngine(fw,counts_override=produced),chw,row)
+        self.assertEqual(result['counts'].dtype,np.float32)
+        self.assertEqual(result['counts'].tobytes(),original_bytes)
+        np.testing.assert_array_equal(result['true_layer_counts'],expected)
+        with tempfile.TemporaryDirectory() as tmp:
+            dest=Path(tmp)/'authentic-counts';write_one(result,dest)
+            with np.load(dest/'arrays.npz',allow_pickle=False) as z:
+                self.assertEqual(z['counts'].dtype,np.float32)
+                self.assertEqual(z['counts'].tobytes(),original_bytes)
+        for bad,pattern in (
+            (lambda x: x.__setitem__((0,0),8.5),'exact integers'),
+            (lambda x: x.__setitem__((0,0),np.nan),'finite exact integers'),
+            (lambda x: x.__setitem__((0,0),x[0,0]+1),'Part counts disagree'),
+        ):
+            changed=produced.copy();bad(changed)
+            with self.assertRaisesRegex(ValueError,pattern):
+                run_one(FakeEngine(fw,counts_override=changed),chw,row)
     def test_one_forward_all_products_and_closed_file_family_check(self):
         chw,row,fw=fixture();engine=FakeEngine(fw)
         result=run_one(engine,chw,row)
