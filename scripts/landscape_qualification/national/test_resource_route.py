@@ -1,13 +1,14 @@
 """Generated-only integration tests. No model, image source, weights or GPU."""
 import hashlib
 import importlib.util
+import json
 import tempfile
 from pathlib import Path
 import unittest
 
 import numpy as np
 
-from resource_route import FAMILIES, _decode_bound_crop, _replay_differences, _row_from_manifest, read_one, run_one, write_one
+from resource_route import FAMILIES, _admission_has_exact_binding, _decode_bound_crop, _replay_differences, _retain_verification, _row_from_manifest, digest, main, read_one, run_one, write_one
 
 
 class FakeTower:
@@ -61,6 +62,42 @@ def fixture():
 
 
 class ResourceRouteTest(unittest.TestCase):
+    def test_fixed_four_verification_selection_and_exact_admission(self):
+        indices=(0,1,2,3)
+        self.assertEqual([_retain_verification(i,0,False) for i in indices],
+                         [True,False,False,False])
+        self.assertEqual([_retain_verification(i,0,True) for i in indices],
+                         [True,True,True,True])
+        chw,row,fw=fixture()
+        excluded=run_one(FakeEngine(fw,measured=False),chw,row,retain_verification_tokens=True)
+        self.assertFalse(any(k.startswith('verification_') for k in excluded))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);admission_path=root/'admission.json'
+            asset=root/'assets';receipt=root/'assets_receipt.json'
+            cache=root/'cache';manifest=root/'manifest.jsonl';output=root/'output'
+            bound={'schema':'resource_route_startup_admission_v1',
+                   'implementation_sha256':digest(Path(__file__).with_name('resource_route.py')),
+                   'asset_root':str(asset),'assets_receipt':str(receipt),
+                   'cache_root':str(cache),'manifest':str(manifest),
+                   'card':1,'indices':list(indices),'row_limit':4,
+                   'retain_verification_index':0,'retain_verification_all':True,
+                   'replay_index':0,'output':str(output)}
+            self.assertTrue(_admission_has_exact_binding(bound,bound))
+            old=dict(bound);old.pop('retain_verification_all')
+            self.assertFalse(_admission_has_exact_binding(old,bound))
+            self.assertFalse(_admission_has_exact_binding(dict(bound,retain_verification_all=1),bound))
+            admission_path.write_text(json.dumps(old))
+            args=['--run','--card','1','--admission',str(admission_path),
+                  '--asset-root',str(asset),'--assets-receipt',str(receipt),
+                  '--cache-root',str(cache),'--manifest',str(manifest),
+                  '--indices','0,1,2,3','--row-limit','4',
+                  '--retain-verification-all','--output',str(output)]
+            with self.assertRaisesRegex(SystemExit,'admission binding mismatch'):main(args)
+            self.assertFalse(output.exists())
+            admission_path.write_text(json.dumps(bound))
+            self.assertFalse(_admission_has_exact_binding(bound,dict(bound,retain_verification_all=False)))
+            args[args.index('0,1,2,3')]='0,1,3,2'
+            with self.assertRaisesRegex(SystemExit,'fixed indices'):main(args)
     def test_authentic_attention_counts_adapter_and_refusals(self):
         import torch
         torch.set_num_threads(1)

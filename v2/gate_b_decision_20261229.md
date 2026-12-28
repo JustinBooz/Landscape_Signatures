@@ -142,8 +142,9 @@ The retained terminal costs describe that aborted startup, not extraction
 throughput. Independent failure reconciliation and generated accounting repair are complete.
 The corrected wrapper passed two focused tests in both author and independent
 review runs; no third inference is admitted within this package.
-Actual same-forward verification, completed-operation timing, the national
-ordered-pattern consumer and derived graph consumers remain unrun.
+At that point, actual same-forward verification and completed-operation timing
+were still unrun. The national ordered-pattern and derived graph consumers
+remain unfinished.
 
 A separately admitted corrected-monitor attempt then reached the actual teacher
 and retained one valid **mask-excluded** row. Its next fixed view stopped at a
@@ -153,8 +154,26 @@ records the independently checked exclusion, failed operation costs and count
 adapter repair. The repair preserves the original FP32 archive and uses a test
 against the real producer count routine. The original first-view verification
 is unavailable because that view is excluded; no favorable replacement is chosen.
-Any further measurement needs an explicit retention/verification design and
-fresh resource admission, with the same scientific and protection constraints.
+The subsequent measurement used the explicit fixed-four amendment and fresh
+resource admission below, with the same scientific and protection constraints.
+
+The [fixed-four operation](qualification_resource_route_fixed_four_checkpoint_20261228.json)
+is now complete: three measured views and the original excluded view, with no
+replacement. An independent CPU direct-gather implementation exactly reproduced
+all 288 saved true-layer/aligned/raw pooled vectors from their retained FP32
+tensors. The whole child took 14.27 seconds, peaked at 6.526 GB host RSS and
+retained 91.954 MB of output/private cache. Independent verification consumed
+0.32 seconds summed child wall time and 174.27 MB conservative reads. These are
+startup costs for one Apple endpoint on a warm cache, not national throughput.
+Replay retained the original excluded input and therefore does not establish
+measured-row numerical replay stability. New operation attempts are closed.
+
+The retained verification tensors account for 26.764 MB of each 28.957 MB
+measured-row archive. The remaining 2.185 MB of NPY members include full native
+quantized patches, local Biel codes and pooled products. This is an inspection
+of one exact output layout, not a national storage rate or deletion clearance.
+It reinforces the need to define the national consumers and their durable
+products before selecting a storage layout. Existing measurements remain intact.
 
 The source reconciliation in that checkpoint identifies a possible in-process
 national ordered-score consumer: canonical 64-cell SAE encoding and the frozen
@@ -178,6 +197,7 @@ the linked checkpoints. They are not extrapolations to 16.6 million images.
 
 | Operation | Main wall time / peak RSS | Independent verification | Qualification |
 |---|---|---|---|
+| Fixed-four teacher route, complete admitted operation | 14.27 s / 6.526 GB; sampled GPU peak 4.775 GB | Three measured rows: 288 pooled vectors match direct gather exactly; excluded replay arrays match. Four checker children total 0.32 s wall / 77.75 MB maximum RSS | One Apple endpoint, warm cache, 91.954 MB owned output/cache including validation tensors. National ordered scorer and derived graph consumer absent. [Checkpoint](qualification_resource_route_fixed_four_checkpoint_20261228.json). |
 | Corrected-monitor teacher startup, partial | 18.32 s / 6.513 GB; sampled GPU peak 4.771 GB | One retained excluded row independently hash/schema/mask checked; count-interface diagnosis checked against producer source | Failed before the second view completed; no complete four-view/replay throughput or national forecast. [Checkpoint](qualification_resource_route_partial_checkpoint_20261228.json). |
 | Six additional mapped variance layers | 7.38 s / 179 MB | Unchanged kernel independently checked on STL; six-layer counts, identities and source bindings reviewed | Released cell summaries only; STL has its separate timing receipt. |
 | Within-type geographic direction transfer | 2.07 s / 299 MB | 2.79 s / 248 MB; all 389 supported type/fold/rank records and 2,677 block-energy records checked | Per-library thread limits did not establish a combined eight-thread process cap. Costs retain that deviation. |

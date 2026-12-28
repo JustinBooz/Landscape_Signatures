@@ -300,6 +300,16 @@ def _replay_differences(first,again):
     return diagnostics
 
 
+def _retain_verification(index, retain_index, retain_all):
+    return bool(retain_all or index==retain_index)
+
+
+def _admission_has_exact_binding(admission, expected):
+    return all(k in admission and admission[k]==v
+               and (not isinstance(v,bool) or type(admission[k]) is bool)
+               for k,v in expected.items())
+
+
 def main(argv=None):
     command_start=time.monotonic()
     command_cpu_start=time.process_time()
@@ -314,11 +324,12 @@ def main(argv=None):
     p.add_argument('--indices',default='0,1,2,3')
     p.add_argument('--row-limit',type=int,default=4)
     p.add_argument('--retain-verification-index',type=int,default=0)
+    p.add_argument('--retain-verification-all',action='store_true')
     p.add_argument('--replay-index',type=int,default=0)
     p.add_argument('--output',type=Path)
     a=p.parse_args(argv)
     if not a.run:
-        print(json.dumps({'status':'actual_closed','cli':'--run --card 1 --admission JSON --asset-root DIR --assets-receipt JSON --cache-root PRIVATE_DIR --manifest JSONL --indices 0,1,2,3 --row-limit 4 --retain-verification-index 0 --replay-index 0 --output NEW_DIR',
+        print(json.dumps({'status':'actual_closed','cli':'--run --card 1 --admission JSON --asset-root DIR --assets-receipt JSON --cache-root PRIVATE_DIR --manifest JSONL --indices 0,1,2,3 --row-limit 4 --retain-verification-index 0 [--retain-verification-all] --replay-index 0 --output NEW_DIR',
                           'row_count_cap':4,'ordinary_row_output_cap_bytes':OUTPUT_CAP,
                           'verification_row_output_cap_bytes':MAX_ROW_CAP,'families':FAMILIES},indent=2));return 0
     if not all((a.admission,a.asset_root,a.assets_receipt,a.cache_root,a.manifest,a.output)):
@@ -327,7 +338,8 @@ def main(argv=None):
     indices=tuple(int(v) for v in a.indices.split(','))
     if (not 1<=len(indices)<=4 or len(set(indices))!=len(indices)
             or a.row_limit!=len(indices) or a.retain_verification_index not in indices
-            or a.replay_index not in indices):
+            or a.replay_index not in indices
+            or (a.retain_verification_all and indices!=(0,1,2,3))):
         raise SystemExit('actual route refused: fixed indices/row limit mismatch')
     admission=json.loads(a.admission.read_text())
     expected={'schema':'resource_route_startup_admission_v1','implementation_sha256':digest(__file__),
@@ -335,8 +347,9 @@ def main(argv=None):
               'cache_root':str(a.cache_root),'manifest':str(a.manifest),
               'card':a.card,'indices':list(indices),'row_limit':a.row_limit,
               'retain_verification_index':a.retain_verification_index,
+              'retain_verification_all':a.retain_verification_all,
               'replay_index':a.replay_index,'output':str(a.output)}
-    if any(admission.get(k)!=v for k,v in expected.items()):
+    if not _admission_has_exact_binding(admission,expected):
         raise SystemExit('actual route refused: admission binding mismatch')
     if (admission.get('manifest_sha256')!=digest(a.manifest) or
             admission.get('assets_receipt_sha256')!=digest(a.assets_receipt) or
@@ -395,7 +408,8 @@ def main(argv=None):
             phase_seconds+=decode_seconds
             torch.cuda.reset_peak_memory_stats()
             engine_start=time.monotonic()
-            result=run_one(engine,chw,row,retain_verification_tokens=index==a.retain_verification_index)
+            retain=_retain_verification(index,a.retain_verification_index,a.retain_verification_all)
+            result=run_one(engine,chw,row,retain_verification_tokens=retain)
             torch.cuda.synchronize()
             engine_seconds=time.monotonic()-engine_start
             phase_seconds+=engine_seconds
@@ -406,7 +420,7 @@ def main(argv=None):
             result['engineering_elapsed_seconds']=engine_seconds
             result['engineering_gpu_peak_allocated_bytes']=gpu_allocated
             result['engineering_gpu_peak_reserved_bytes']=gpu_reserved
-            cap=MAX_ROW_CAP if index==a.retain_verification_index else OUTPUT_CAP
+            cap=MAX_ROW_CAP if retain and result['status']=='measured' else OUTPUT_CAP
             dest=a.output/f'view_{index}'
             writer_start=time.monotonic()
             write_one(result,dest,cap=cap)

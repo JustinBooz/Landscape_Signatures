@@ -1,0 +1,835 @@
+{
+  "schema": "resource_route_fixed_four_checkpoint_v1",
+  "at": "2026-12-28T21:22:26.344714+00:00",
+  "status": "completed_local_engineering_independently_verified",
+  "protocol": "v2/resource_route_fixed_four_20261228.md",
+  "fixed_input_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "completed_inputs": 4,
+  "measured_inputs": 3,
+  "excluded_inputs": 1,
+  "independent_checked_pooled_vectors": 288,
+  "maximum_absolute_direct_gather_error": 0.0,
+  "source_sha256": {
+    "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/resource_route.py": "931e6493e90a1678e47d5f1e3fd41ff6c01cb5164444e674648e8162fab439a9",
+    "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_resource_route.py": "54afeea857cca84afd4873a8509662405fd826b1388a2bad8cf3909d6c5a1e06",
+    "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/resource_route_bounded.py": "25fc9ab4571220e14526184dde7c8f1a274c8ee4bb431da0e0e25f7aff7fd8cc",
+    "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/true_layer_pooling.py": "f78ec54525e0ee5cfb9b52ff5d7c76a3d7e471ed848147dfecb935168e8711fb",
+    "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/verify_resource_route.py": "ed8a85e385d3d59e112e1143a7071b0684b9dd4f0f3794621de101ef01b57023",
+    "/home/jubooz/landscape_signatures/scripts/biel_visual_graph/teacher_local.py": "eda2c52303fa158982ca4ddb4faaa57334f7907caa9684892a60cd49607ad5f7",
+    "/home/jubooz/landscape_signatures/scripts/cloud/biel/teacher_engine.py": "e35943b8747c6d7854b6e3e6e252eb3aad12285ce8896d3417cdf9fdb2e866b2",
+    "/home/jubooz/landscape_signatures/scripts/cloud/biel/teacher_core.py": "a14aa5deee494043a9684b3ef97bf3aa5bbfd9c4d838718339ee60b4772912fd",
+    "/home/jubooz/landscape_signatures/scripts/cloud/biel/common.py": "e4c9980560562e27dce88114681214ea1aecb71b39d1346489dd7c873c9f60c9",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_integration_20261228/bindings/binding_receipt.json": "113d528d09bfff6b87a52e3abfa0d5568ed4c723b7451e640cb1e001f730706f",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_integration_20261228/protection_binding_refresh.json": "c8cdc8a14d4dd16be7075b032d19057e1ac692a66680617be4cdca3ca8dd4c6e",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_integration_20261228/runtime_metadata.json": "162df6bb25f540aaf190c286a0a80ac9a0ce9cb6a420092272a708f546a8f7b9",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_integration_20261228/independent_review/admission_review_frozen.md": "80a049055d88d21b0485be3d82810a171a2a1e330d27c03fc03be69962698c7e",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_integration_20261228/independent_review/accounting_repair_review.json": "d9db228ebd92eb70b8a1013fee2fbcf7623d143cafdfb9efdc0076c6c9ba4cf4",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_count_adapter_20261228/independent_review.json": "93edcff8d2c6267298799027dd69805f7f00f3c92ca9ca874f1cbe60898c548b",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_count_adapter_20261228/verifier_independent_review.json": "4fb1b4e214a10c82d1a7f8fb20bc4f7e173e32466d5d00da0a52988eedb195a8",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_fixed_four_20261228/root_decision.json": "3a1a4fd29867db494bd7da0931c8b89c77360d6d1f00390a76da39951ae7fdb6",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_fixed_four_20261228/preflight.json": "295a15684b57d188c3b2dd926b9880afd9e7e65f7f09668c8040f5fabe3b7f36",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_fixed_four_20261228/retention_review.json": "723d0e93d535cc257fc35273b1a36096b2b24955a9cf588e567623cc538e242b"
+  },
+  "actual_cost": {
+    "at": "2026-12-28T21:17:21.341738+00:00",
+    "exit_code": 0,
+    "stop_reason": null,
+    "wall_seconds": 14.270606354926713,
+    "child_cpu_seconds": 14.296454999999998,
+    "child_rusage_peak_rss_bytes": 6526087168,
+    "sampled_tree_peak_rss_bytes": 5798047744,
+    "sampled_tree_peak_vram_bytes": 4775215104,
+    "child_filesystem_input_blocks_512": 1160,
+    "child_filesystem_output_blocks_512": 185592,
+    "sampled_syscall_io_high_water": {
+      "rchar": 7964049476,
+      "wchar": 94342960,
+      "read_bytes": 593920,
+      "write_bytes": 95023104
+    },
+    "sample_count": 7,
+    "output_and_cache_bytes": 91953948,
+    "output_accounting": {
+      "owned_bytes": 91953948,
+      "regular_file_bytes": 91953675,
+      "symlink_entry_bytes": 273,
+      "other_entry_bytes": 0,
+      "symlink_count": 3,
+      "linked_target_apparent_bytes_per_link": 4680038025,
+      "directory_symlink_count": 0,
+      "broken_symlink_count": 0
+    },
+    "sampled_owned_bytes_high_water": 91953943,
+    "sampling_limit": "2 second process-tree samples may miss brief peaks or already-exited grandchildren; rusage includes reaped child descendants. rchar is syscall input incl libraries, not exact model/image logical reads and excludes mmap reads. Output/cache owned bytes are apparent regular-file, symlink-entry and other nondirectory entry sizes; directory inodes and allocated block usage are excluded. Linked-target apparent sizes are metadata-only per-link diagnostics, may count the same target repeatedly, and are never included in owned bytes. CUDA allocator peak belongs in child receipt.",
+    "caps": {
+      "wall_seconds": 540,
+      "cpu_seconds": 1600,
+      "rss_bytes": 34359738368,
+      "vram_bytes": 21474836480,
+      "syscall_read_bytes": 23622320128,
+      "output_and_cache_bytes": 1073741824,
+      "cpu_affinity_count": 4,
+      "numerical_library_threads": 2,
+      "host_free_floor_bytes": 25769803776,
+      "disk_free_floor_bytes": 42949672960
+    },
+    "complete_command_measured": true
+  },
+  "in_process_phases": {
+    "classified_phase_seconds": 12.11857628414873,
+    "command_cpu_before_completion_seconds": 12.379046749999999,
+    "command_elapsed_before_completion_seconds": 12.123829015996307,
+    "engine_close_seconds": 0.00024625298101454973,
+    "load_assets_seconds": 7.02638533199206,
+    "runtime_setup_seconds": 0.6758501790463924,
+    "scope": "in-process timer excludes final completion write/print; root whole-command wrapper is authoritative",
+    "unclassified_python_overhead_seconds": 0.005252731847576797
+  },
+  "gpu_allocator_peaks": {
+    "load_peak_allocated_bytes": 3338982400,
+    "load_peak_reserved_bytes": 3357540352,
+    "overall_max_phase_peak_allocated_bytes": 3855759360,
+    "overall_max_phase_peak_reserved_bytes": 4242538496
+  },
+  "row_costs_and_identity": [
+    {
+      "completion_sha256": "145f56f573266e67a67688b8ca5769c681ae1c32a1bfaa39cc6ee3e451a32e13",
+      "gpu_peak_allocated_bytes": 3607007232,
+      "gpu_peak_reserved_bytes": 3688890368,
+      "index": 0,
+      "observation_id": "apple:10373530999037468135:2147486411:face0",
+      "phase_seconds": {
+        "decode": 0.00746378896292299,
+        "engine": 0.17772675398737192,
+        "separate_consumer_read_one": 0.00046462099999189377,
+        "writer_and_first_closed_file_check": 0.006363900029100478
+      },
+      "pixel_sha256": "47785fbd40849d1a9f6ffa2a37d4975cf8a95e952d8b9dcef25efb15f935502a",
+      "status": "mask_excluded"
+    },
+    {
+      "completion_sha256": "0a53aa8c748712f5495bc7937f0b08a13f9d3e9f5ad496143d53b3a89846c8c4",
+      "gpu_peak_allocated_bytes": 3855098880,
+      "gpu_peak_reserved_bytes": 4240441344,
+      "index": 1,
+      "observation_id": "apple:10373530999037468135:2147486411:face1",
+      "phase_seconds": {
+        "decode": 0.001239081029780209,
+        "engine": 3.1383558050729334,
+        "separate_consumer_read_one": 0.019126364029943943,
+        "writer_and_first_closed_file_check": 0.08833391009829938
+      },
+      "pixel_sha256": "b3c04305937f74f4bfc0c81490fdf41c3a4683fa969cdecc0338cff007d48d1a",
+      "status": "measured"
+    },
+    {
+      "completion_sha256": "5e73fb2fc09de44a78f4213a654a288b96a96ea2e1ada9c01befd87588c40cf5",
+      "gpu_peak_allocated_bytes": 3855759360,
+      "gpu_peak_reserved_bytes": 4242538496,
+      "index": 2,
+      "observation_id": "apple:10373530999037468135:2147486411:face2",
+      "phase_seconds": {
+        "decode": 0.10410817502997816,
+        "engine": 0.24317899998277426,
+        "separate_consumer_read_one": 0.01943353796377778,
+        "writer_and_first_closed_file_check": 0.08337032899726182
+      },
+      "pixel_sha256": "88bc481244f9973ac2fefe6542f2d0f607d900f48e040384b5cfb639ca738e91",
+      "status": "measured"
+    },
+    {
+      "completion_sha256": "995da3d6b704de6cbc7194e05ceec78fc88b661c1f2f0052d134b3df791375ec",
+      "gpu_peak_allocated_bytes": 3855759360,
+      "gpu_peak_reserved_bytes": 4242538496,
+      "index": 3,
+      "observation_id": "apple:10373530999037468135:2147486411:face3",
+      "phase_seconds": {
+        "decode": 0.10330042499117553,
+        "engine": 0.2813122710213065,
+        "separate_consumer_read_one": 0.01937409001402557,
+        "writer_and_first_closed_file_check": 0.08490781392902136
+      },
+      "pixel_sha256": "ca54740f8f6180009f359475b09cc0e2eb4ad269a64d38e98da88353538854bc",
+      "status": "measured"
+    }
+  ],
+  "independent_review": {
+    "admission_sha256": "f8a096610d89cf8d4b9bc6173ccef4e5bb35077a9bbf0235cfcdbb0a0fec79c9",
+    "excluded_replay": {
+      "array_count": 7,
+      "bitwise_identical": true,
+      "limit": "Replay of index0 is excluded and does not establish measured-row model stability.",
+      "logical_read_bytes": 412332,
+      "mask_counts": {
+        "C": 1,
+        "E": 49,
+        "U": 14,
+        "invalid": 0
+      },
+      "result_sha256": "0e87ba0d4faa65f28e084484a8ab64c9f54611d3fbaf8ece06d66f3ad78e3665"
+    },
+    "measured_rows": {
+      "1": {
+        "compared_nonempty_means": 96,
+        "completion_sha256": "0a53aa8c748712f5495bc7937f0b08a13f9d3e9f5ad496143d53b3a89846c8c4",
+        "empty_parts": 0,
+        "family_status": {
+          "attention_true_layers": "local_attention_and_true_parts_available",
+          "dense_scene_regional": "local_teacher_dense_fp32_available",
+          "genuine_sparse_sae": "local_national_mask_and_biel_native_codes_available_dictionary_limits",
+          "ordered_content_configuration": "missing_national_2112_coordinate_consumer",
+          "spatial_relationships_graphs": "local_depth_node_primitives_graph_consumer_missing"
+        },
+        "logical_read_bytes": 57918604,
+        "max_abs_error": 0.0,
+        "observation_id": "apple:10373530999037468135:2147486411:face1",
+        "result_sha256": "9dfec7207170fce2ae8c5137f9e00359f8ad6670743cf570f9ac09e4ab70fda9",
+        "valid_parts": 32
+      },
+      "2": {
+        "compared_nonempty_means": 96,
+        "completion_sha256": "5e73fb2fc09de44a78f4213a654a288b96a96ea2e1ada9c01befd87588c40cf5",
+        "empty_parts": 0,
+        "family_status": {
+          "attention_true_layers": "local_attention_and_true_parts_available",
+          "dense_scene_regional": "local_teacher_dense_fp32_available",
+          "genuine_sparse_sae": "local_national_mask_and_biel_native_codes_available_dictionary_limits",
+          "ordered_content_configuration": "missing_national_2112_coordinate_consumer",
+          "spatial_relationships_graphs": "local_depth_node_primitives_graph_consumer_missing"
+        },
+        "logical_read_bytes": 57918612,
+        "max_abs_error": 0.0,
+        "observation_id": "apple:10373530999037468135:2147486411:face2",
+        "result_sha256": "4a12766cf452591d43c63298c1dd1805a5ce70bc27e932b6d266d075d7f778fa",
+        "valid_parts": 32
+      },
+      "3": {
+        "compared_nonempty_means": 96,
+        "completion_sha256": "995da3d6b704de6cbc7194e05ceec78fc88b661c1f2f0052d134b3df791375ec",
+        "empty_parts": 0,
+        "family_status": {
+          "attention_true_layers": "local_attention_and_true_parts_available",
+          "dense_scene_regional": "local_teacher_dense_fp32_available",
+          "genuine_sparse_sae": "local_national_mask_and_biel_native_codes_available_dictionary_limits",
+          "ordered_content_configuration": "missing_national_2112_coordinate_consumer",
+          "spatial_relationships_graphs": "local_depth_node_primitives_graph_consumer_missing"
+        },
+        "logical_read_bytes": 57918604,
+        "max_abs_error": 0.0,
+        "observation_id": "apple:10373530999037468135:2147486411:face3",
+        "result_sha256": "e36b6d3ca46e06f1e1789331d52eca1a75b794c9f166ca63aa170cec8c12668e",
+        "valid_parts": 32
+      }
+    },
+    "operation_child_cpu_seconds": 14.296454999999998,
+    "operation_exit_code": 0,
+    "operation_owned_output_cache_bytes": 91953948,
+    "operation_peak_rss_bytes": 6526087168,
+    "operation_sampled_vram_bytes": 4775215104,
+    "operation_wall_seconds": 14.270606354926713,
+    "review_cost": {
+      "auxiliary_small_admission_completion_summary_result_reads_bytes_upper_bound": 100000,
+      "combined_read_upper_bound_bytes": 174268152,
+      "declared_conservative_payload_read_bytes": 174168152,
+      "four_verification_processes": {
+        "excluded_replay": {
+          "peak_rss_kib": 35300,
+          "sha256": "4a8942d3e2057b87639fc3fab5a9641e3efa2ea03027a16c643a268918b30170",
+          "system_seconds": 0.0,
+          "user_seconds": 0.04,
+          "whole_wall": "0:00.05"
+        },
+        "view_1": {
+          "peak_rss_kib": 75612,
+          "sha256": "f92c5db9d564d306e382f4511ed571051c14473baabbcff96f03eae01a036d25",
+          "system_seconds": 0.01,
+          "user_seconds": 0.07,
+          "whole_wall": "0:00.09"
+        },
+        "view_2": {
+          "peak_rss_kib": 75320,
+          "sha256": "5d2bd1db354fd38a0f1355fc7edb2d78013240e867518049541f2b51f5cb766f",
+          "system_seconds": 0.02,
+          "user_seconds": 0.06,
+          "whole_wall": "0:00.09"
+        },
+        "view_3": {
+          "peak_rss_kib": 75928,
+          "sha256": "a8156917a39016dbb52b6c358faeffc15195d1ebe25ac27f67ae181408437e01",
+          "system_seconds": 0.02,
+          "user_seconds": 0.07,
+          "whole_wall": "0:00.09"
+        }
+      },
+      "max_process_peak_rss_kib": 75928,
+      "output_file_bytes": 9147,
+      "payload_read_cap_bytes": 201326592,
+      "sum_process_system_cpu_seconds": 0.05,
+      "sum_process_user_cpu_seconds": 0.24000000000000002
+    },
+    "run_completion_sha256": "ed2de3d9e5549e3b4284478154a48105d36ba3a4f23d861b4459a93402de9105",
+    "run_implementation_sha256": "931e6493e90a1678e47d5f1e3fd41ff6c01cb5164444e674648e8162fab439a9",
+    "schema": "resource_route_fixed_four_independent_retained_review_v1",
+    "scientific_limits": [
+      "Three measured views belong to one Apple endpoint; no independent place/capture inference.",
+      "Dense, fitted sparse and true-layer local primitives are retained; national ordered 2,112-coordinate consumer is absent.",
+      "Spatial graph family is only local depth/node primitives; derived graph consumer is absent.",
+      "Four-view startup does not measure 432-view or national throughput.",
+      "Index0 replay is mask-excluded; measured-row numerical replay stability remains untested.",
+      "Prior failed attempts and any budget breaches remain separate."
+    ],
+    "scope": "Retained output only. No original images, teacher assets, GPU, inference or model replay. Direct means are checked from saved FP32 tensors and labels; not a national representation or outcome validation.",
+    "verdict": "three_local_measured_rows_direct_gather_pass; excluded_replay_bitwise_pass",
+    "verifier_sha256": "ed8a85e385d3d59e112e1143a7071b0684b9dd4f0f3794621de101ef01b57023"
+  },
+  "storage_profile": {
+    "scope": "Central-directory metadata only for measured view1; no array payload reread",
+    "archive_bytes": 28956848,
+    "members": [
+      {
+        "member": "E.npy",
+        "npy_member_bytes": 192,
+        "zip_payload_bytes": 192,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "U.npy",
+        "npy_member_bytes": 192,
+        "zip_payload_bytes": 192,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "C.npy",
+        "npy_member_bytes": 192,
+        "zip_payload_bytes": 192,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "invalid.npy",
+        "npy_member_bytes": 192,
+        "zip_payload_bytes": 192,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "recomputed_mask_scores.npy",
+        "npy_member_bytes": 384,
+        "zip_payload_bytes": 384,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "mask_atom_ids.npy",
+        "npy_member_bytes": 65664,
+        "zip_payload_bytes": 65664,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "mask_atom_values.npy",
+        "npy_member_bytes": 32896,
+        "zip_payload_bytes": 32896,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "al_q.npy",
+        "npy_member_bytes": 1115264,
+        "zip_payload_bytes": 1115264,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "al_s.npy",
+        "npy_member_bytes": 2306,
+        "zip_payload_bytes": 2306,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "biel_atom_ids.npy",
+        "npy_member_bytes": 278912,
+        "zip_payload_bytes": 278912,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "biel_atom_values.npy",
+        "npy_member_bytes": 139520,
+        "zip_payload_bytes": 139520,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "support33.npy",
+        "npy_member_bytes": 4484,
+        "zip_payload_bytes": 4484,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "global_al.npy",
+        "npy_member_bytes": 4224,
+        "zip_payload_bytes": 4224,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "cls_raw.npy",
+        "npy_member_bytes": 2176,
+        "zip_payload_bytes": 2176,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "part_al_q.npy",
+        "npy_member_bytes": 32896,
+        "zip_payload_bytes": 32896,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "part_al_s.npy",
+        "npy_member_bytes": 192,
+        "zip_payload_bytes": 192,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "part_raw_q.npy",
+        "npy_member_bytes": 32896,
+        "zip_payload_bytes": 32896,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "part_raw_s.npy",
+        "npy_member_bytes": 192,
+        "zip_payload_bytes": 192,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "labels.npy",
+        "npy_member_bytes": 4484,
+        "zip_payload_bytes": 4484,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "ncut.npy",
+        "npy_member_bytes": 240,
+        "zip_payload_bytes": 240,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "lam.npy",
+        "npy_member_bytes": 240,
+        "zip_payload_bytes": 240,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "node_dist.npy",
+        "npy_member_bytes": 256,
+        "zip_payload_bytes": 256,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "node_logdepth_mad.npy",
+        "npy_member_bytes": 256,
+        "zip_payload_bytes": 256,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "node_logdepth_iqr.npy",
+        "npy_member_bytes": 256,
+        "zip_payload_bytes": 256,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "node_valid_share.npy",
+        "npy_member_bytes": 256,
+        "zip_payload_bytes": 256,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "node_normal_valid_share.npy",
+        "npy_member_bytes": 256,
+        "zip_payload_bytes": 256,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "node_ground_geometry_m.npy",
+        "npy_member_bytes": 256,
+        "zip_payload_bytes": 256,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "node_ground_moge_m.npy",
+        "npy_member_bytes": 256,
+        "zip_payload_bytes": 256,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "node_tier.npy",
+        "npy_member_bytes": 160,
+        "zip_payload_bytes": 160,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "node_orientation_shares.npy",
+        "npy_member_bytes": 640,
+        "zip_payload_bytes": 640,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "node_orientation.npy",
+        "npy_member_bytes": 160,
+        "zip_payload_bytes": 160,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "node_horizon.npy",
+        "npy_member_bytes": 160,
+        "zip_payload_bytes": 160,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "cell_depth.npy",
+        "npy_member_bytes": 4484,
+        "zip_payload_bytes": 4484,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "cell_valid.npy",
+        "npy_member_bytes": 4484,
+        "zip_payload_bytes": 4484,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "cell_normals.npy",
+        "npy_member_bytes": 13196,
+        "zip_payload_bytes": 13196,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "pp_heads.npy",
+        "npy_member_bytes": 16512,
+        "zip_payload_bytes": 16512,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "pp.npy",
+        "npy_member_bytes": 1152,
+        "zip_payload_bytes": 1152,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "pp_sd.npy",
+        "npy_member_bytes": 1152,
+        "zip_payload_bytes": 1152,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "nonE_heads.npy",
+        "npy_member_bytes": 2176,
+        "zip_payload_bytes": 2176,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "removed_prefix_heads.npy",
+        "npy_member_bytes": 4224,
+        "zip_payload_bytes": 4224,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "cls_removed_heads.npy",
+        "npy_member_bytes": 640,
+        "zip_payload_bytes": 640,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "cls_part_heads.npy",
+        "npy_member_bytes": 2176,
+        "zip_payload_bytes": 2176,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "counts.npy",
+        "npy_member_bytes": 256,
+        "zip_payload_bytes": 256,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "true_layer_layers.npy",
+        "npy_member_bytes": 136,
+        "zip_payload_bytes": 136,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "true_layer_part_means.npy",
+        "npy_member_bytes": 131200,
+        "zip_payload_bytes": 131200,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "true_layer_counts.npy",
+        "npy_member_bytes": 192,
+        "zip_payload_bytes": 192,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "true_layer_valid.npy",
+        "npy_member_bytes": 160,
+        "zip_payload_bytes": 160,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "true_layer_part_status.npy",
+        "npy_member_bytes": 2176,
+        "zip_payload_bytes": 2176,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "true_layer_excluded_mask.npy",
+        "npy_member_bytes": 4484,
+        "zip_payload_bytes": 4484,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "true_layer_excluded_patch_counts.npy",
+        "npy_member_bytes": 136,
+        "zip_payload_bytes": 136,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "true_layer_hook_rel_err.npy",
+        "npy_member_bytes": 160,
+        "zip_payload_bytes": 160,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "dense_global_al_fp32.npy",
+        "npy_member_bytes": 8320,
+        "zip_payload_bytes": 8320,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "dense_cls_raw_fp32.npy",
+        "npy_member_bytes": 4224,
+        "zip_payload_bytes": 4224,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "dense_aligned_part_fp32.npy",
+        "npy_member_bytes": 131200,
+        "zip_payload_bytes": 131200,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "dense_raw_part_fp32.npy",
+        "npy_member_bytes": 131200,
+        "zip_payload_bytes": 131200,
+        "zip_compression_method": 0,
+        "verification_tensor": false
+      },
+      {
+        "member": "verification_tokens_l6_fp32.npy",
+        "npy_member_bytes": 4460672,
+        "zip_payload_bytes": 4460672,
+        "zip_compression_method": 0,
+        "verification_tensor": true
+      },
+      {
+        "member": "verification_tokens_l12_fp32.npy",
+        "npy_member_bytes": 4460672,
+        "zip_payload_bytes": 4460672,
+        "zip_compression_method": 0,
+        "verification_tensor": true
+      },
+      {
+        "member": "verification_tokens_l18_fp32.npy",
+        "npy_member_bytes": 4460672,
+        "zip_payload_bytes": 4460672,
+        "zip_compression_method": 0,
+        "verification_tensor": true
+      },
+      {
+        "member": "verification_tokens_l24_fp32.npy",
+        "npy_member_bytes": 4460672,
+        "zip_payload_bytes": 4460672,
+        "zip_compression_method": 0,
+        "verification_tensor": true
+      },
+      {
+        "member": "verification_pt_raw_fp32.npy",
+        "npy_member_bytes": 4460672,
+        "zip_payload_bytes": 4460672,
+        "zip_compression_method": 0,
+        "verification_tensor": true
+      },
+      {
+        "member": "verification_pt_al_fp32.npy",
+        "npy_member_bytes": 4460672,
+        "zip_payload_bytes": 4460672,
+        "zip_compression_method": 0,
+        "verification_tensor": true
+      }
+    ],
+    "verification_npy_member_bytes": 26764032,
+    "ordinary_npy_member_bytes": 2184690,
+    "limits": "Member sizes include NPY headers. This row is not a national storage/compression rate; local Biel-native SAE codes differ from national instrument."
+  },
+  "gate_exit_code": 0,
+  "whole_scope": "Complete admitted model child including startup/serialization/readback/excluded replay, with independent retained-output CPU checks separately measured. Shared RAM gate waiting/settling and orchestration are excluded from child runtime. Warm cache, not cold-disk throughput.",
+  "scientific_limits": [
+    "Three measured views belong to one Apple endpoint; no independent place/capture inference.",
+    "Dense, fitted sparse and true-layer local primitives are retained; national ordered 2,112-coordinate consumer is absent.",
+    "Spatial graph family is only local depth/node primitives; derived graph consumer is absent.",
+    "Four-view startup does not measure 432-view or national throughput.",
+    "Index0 replay is mask-excluded; measured-row numerical replay stability remains untested.",
+    "Prior failed attempts and any budget breaches remain separate."
+  ],
+  "new_authorization": {
+    "national_production": false,
+    "scientific_endpoint_evaluation": false,
+    "automatic_inference_retry": false
+  },
+  "next_step": "Bind canonical national ordered scorer and frozen assets, then qualify exact token/score parity before complete five-family operation. A representative steady-state resource pilot must include missing consumers; this four-view result cannot admit national production.",
+  "evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_fixed_four_20261228",
+  "receipt_sha256": {
+    "admission.json": "7860b0cc21abdcdeebec9e12d949b31ab32cb639d6f80d218b004ad6f9b438b0",
+    "root_decision.json": "3a1a4fd29867db494bd7da0931c8b89c77360d6d1f00390a76da39951ae7fdb6",
+    "preflight.json": "295a15684b57d188c3b2dd926b9880afd9e7e65f7f09668c8040f5fabe3b7f36",
+    "retention_review.json": "723d0e93d535cc257fc35273b1a36096b2b24955a9cf588e567623cc538e242b",
+    "operation/end.json": "a52c8d85ef78589992eb5295df6e7928f413c84ffb31eccf04e9aab2828ef6a4",
+    "operation/run/completion.json": "ed2de3d9e5549e3b4284478154a48105d36ba3a4f23d861b4459a93402de9105",
+    "operation/run/replay_comparison.json": "08d2180ab2ab029ef4ee61502550f6108aa6dffd8e6705949a39f981e49babce",
+    "actual_review/receipt.json": "10c14b6c1393b1751f361ce05344204820a38e89457ab6ab3ea29ee807a35a5f",
+    "storage_member_profile.json": "4391a5e3dd90dcc2915ca044dd725edf25b539f7382786553bfcfc7874831f9a"
+  },
+  "canonical_consumer_metadata_inventory": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_ordered_consumer_source_20261228/asset_inventory.json",
+    "sha256": "3bfbe5ece6972d3176d6382ec51542be621f6e8606a101c1a3906bb3277a63c6",
+    "primary_model": {
+      "key": "9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475",
+      "freeze_primary": "9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475",
+      "final_primary": "9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475",
+      "declared_visual_state_path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl_multilevel_axes_20261002/production/axes/9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475/patch_state.pt",
+      "declared_axes_path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl_multilevel_axes_20261002/production/axes/9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475/axes.npz",
+      "declared_hashes": {
+        "visual_state_sha256": "d7b004ccc1af18b562300d971c56323b68416317c051e8afbf9223a072245bce",
+        "axes_sha256": "48af656b81e4d8787be900145a847f69847b7abd48b9c8f0944783d48d2d8528",
+        "source": "/media/jubooz/EXTERNAL_3/human_study_options_20261009/temporal/scores/INPUTS.json"
+      },
+      "stat_only_assets": [
+        {
+          "path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl_multilevel_axes_20261002/production/axes/9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475/patch_state.pt",
+          "bytes": 621040793,
+          "mtime_epoch_s": 1791116520,
+          "declared_sha256": "d7b004ccc1af18b562300d971c56323b68416317c051e8afbf9223a072245bce",
+          "payload_hash_computed": false
+        },
+        {
+          "path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl_multilevel_axes_20261002/production/axes/9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475/axes.npz",
+          "bytes": 35752718,
+          "mtime_epoch_s": 1791276803,
+          "declared_sha256": "48af656b81e4d8787be900145a847f69847b7abd48b9c8f0944783d48d2d8528",
+          "payload_hash_computed": false
+        },
+        {
+          "path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl/region_sae/lattice8_vitl_m32768_k64_s0_conv/params.pt",
+          "bytes": 268572883,
+          "mtime_epoch_s": 1789652545,
+          "declared_sha256": "cbefebb697eb2a4f00faeda2333825db54773cccf4aba0a18afcca2aac1ebcca",
+          "declared_hash_source": "scores/INPUTS.json",
+          "payload_hash_computed": false
+        },
+        {
+          "path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl_tunnel_filtered_20260924/atom_roles.parquet",
+          "bytes": 218509,
+          "mtime_epoch_s": 1790255562,
+          "declared_sha256": null,
+          "payload_hash_computed": false
+        }
+      ]
+    },
+    "cached_endpoint_score": {
+      "endpoint_id": "apple:10373530999037468135:2147486411",
+      "asset_key": "7e510b2a45cec97fef45cd56",
+      "face_rows_read": 4,
+      "score_receipt_path": "/media/jubooz/EXTERNAL_3/human_study_options_20261009/temporal/scores/7e510b2a45cec97fef45cd56.json",
+      "score_receipt_sha256": "324067c6cabb76beedd0436d0934001ddf090c3e7e1792d959161bb40efc017a",
+      "binding_sha256": "bcf80aa6833c0f9e039ea0f1c428a20cbb7cb1efb84a6bad06fa025ebbbbd954",
+      "crop_receipt_sha256": "a5abb00c6b3ff73963422241bce2972183ddd949e3e503bde50b2840b2da670f",
+      "scores_sha256_declared": "47b8a832819f5a200f21083d4e1c0c37324704b9aaa76cebdb90acd2584ae2e4",
+      "saved_score_path_stat_only": {
+        "path": "/media/jubooz/EXTERNAL_3/human_study_options_20261009/temporal/scores/7e510b2a45cec97fef45cd56.npz",
+        "bytes": 33405,
+        "mtime_epoch_s": 1791623798,
+        "payload_hash_computed": false
+      },
+      "score_inputs": {
+        "path": "/media/jubooz/EXTERNAL_3/human_study_options_20261009/temporal/scores/INPUTS.json",
+        "model": "9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475",
+        "axes_sha256": "48af656b81e4d8787be900145a847f69847b7abd48b9c8f0944783d48d2d8528",
+        "visual_state_sha256": "d7b004ccc1af18b562300d971c56323b68416317c051e8afbf9223a072245bce",
+        "sae_sha256": "cbefebb697eb2a4f00faeda2333825db54773cccf4aba0a18afcca2aac1ebcca",
+        "code_sha256": "437a926ef50859616416e8042f6876a250b62c0c6114b1a4c3da22d36716b3b7",
+        "crop_recipe_sha256": "02f68bdf5a38c567c0a2081854eba69f8cd2a8643399ebd0cb3e941106696e1a",
+        "primary_mask_sha256": "bd448301988edd8fd2679bc7ad81cba75eed327b6066104f43960dfaa3dc7e50"
+      }
+    },
+    "root_disposition": {
+      "at": "2026-12-28T21:24:45.889377+00:00",
+      "primary_model_linkage_and_current_sizes_checked": true,
+      "named_model_sae_roles_asset_bytes": 925584903,
+      "declared_hashes_are_not_current_payload_verification": true,
+      "pixel_note": "The inventory itself did not read crop pixels. The separate accepted fixed-four actual route freshly bound and decoded all four crops; its pixel hashes are in the operation checkpoint.",
+      "next_operation_candidate": "Reuse retained exact aligned tokens for a bounded canonical national-score parity operation after weight/role lineage and source bridge are bound. No new vision extraction is authorized by this inventory."
+    }
+  }
+}
