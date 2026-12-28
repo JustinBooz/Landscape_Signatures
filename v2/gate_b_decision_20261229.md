@@ -65,8 +65,10 @@ A bounded Claude methods review supports a descriptive training-only recorded-re
 measurement once the type, matching and inherited protection joins are fixed.
 Different encoder preprocessing does not require identical pixel bytes; exact source
 UIDs, intended views, masking and row bindings remain required, with effective field
-of view and historical provenance disclosed. The candidate-only metadata funnel
-will measure the existing 5/10/20 m intersections before choosing a final roster.
+of view and historical provenance disclosed. The [candidate-only metadata funnel](qualification_national_repeat_funnel_checkpoint_20261228.json)
+now measures the existing 5/10/20 m training/group/four-view intersections;
+RESULTS owns those counts. Candidate point-type membership is the next measurement,
+and the final distinct-place roster and purpose-specific exclusion rule remain open.
 No new 100 m thinning, alternative normalization or creator weighting is adopted
 from the review. Primary independent E2/E4 remain separate, unrun endpoints.
 Source code also shows fixed relative panorama crop directions without a compass

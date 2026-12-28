@@ -1,3 +1,19 @@
+## 2026-12-28 — Joint training and four-view repeat-candidate support measured
+
+The corrected candidate-only join retains every 20 m screen edge and combines exact capture-track, territory, whole-dependence-group and view metadata. The joint predicate requires both captures in the **fit** track and **train** territory, both complete dependence groups in training with known coordinates, and all four supported canonical views with exact UID correspondence in each of DINOv3-7B, AIM and V-JEPA2. It applies no new geographic buffer or place-matching rule.
+
+| Candidate radius | All recorded screen edges | Both fit-track | Both complete four-view/native-UID support | Joint training/group/view predicate |
+|---|---:|---:|---:|---:|
+| 5 m | 1,213 | 494 | 1,213 | **403** |
+| 10 m | 4,372 | 1,650 | 4,369 | **1,380** |
+| 20 m | 13,675 | 5,187 | 13,668 | **4,562** |
+
+At 20 m the four-view condition removes none of the previously measured 4,562 fit/train/whole-group candidate edges. The conditions retain recorded dates at least 365 days apart in the same calendar month. These are overlapping edges: in the complete 10 m screen, 3,570 edges share an endpoint with another edge, and one endpoint occurs 36 times. No count in this table is an independent-place or effective-sample-size estimate.
+
+Independent reconstruction of every edge predicate from the retained role and supported-view sources matched the corrected result, with 874,047 identity, value and accounting checks. It did not rescan the original national manifests. The [checkpoint](qualification_national_repeat_funnel_checkpoint_20261228.json) binds outputs and the full failure/correction history. The first attempt failed on string view slots; the single initial retry produced invalid training counts through a track-code mismatch. Those outputs remain invalid. A different worker repaired schema handling before the root-authorized corrected run. The corrected command took **0.99 s / 468 MB RSS**, reading **58.70 MB** including decoded JSON and readback; the independent check took **0.73 s / 390 MB RSS**, reading **55.13 MB**. Earlier failed/invalid attempts and small schema checks are additional costs, explicitly retained.
+
+**Official point-type membership, a purpose-specific geographic buffer and a final place-disjoint comparison roster remain unrun.** The inherited buffer table is descriptive; its values are not an established `b_geo` cutoff. No feature values or images were read, and independent national E2/E4 is not established by these intersections.
+
 ## 2026-12-28 — Conditional configuration measured in the fixed development cohort
 
 The [finite conditional supplement](e4_conditional_development_20261228.md) completed all **265 fits**, with 53 training sets and all 122 within-stratum place comparisons at each fixed ridge setting. It retains the previously inspected 54 places, 108 endpoints, 432 views and 13 strata. Both visits of every place in either compared 10 km block are excluded from the common predictor's training set. There is no spatial buffer. Training-only year-month adjustment precedes the H2048-to-Q64 ridge prediction; no individual H coordinate is rescaled. Every fit and comparison was supported.

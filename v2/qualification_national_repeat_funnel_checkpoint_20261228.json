@@ -1,0 +1,133 @@
+{
+  "schema": "national_repeat_candidate_funnel_checkpoint/1",
+  "status": "measured_corrected_independently_checked_metadata_only",
+  "date": "2026-12-28",
+  "source_commit": "d2f6a1c23b13c44ab72cd9b6344a7cb072c6afa3",
+  "source": {
+    "path": "scripts/landscape_qualification/national/repeat_candidate_funnel.py",
+    "sha256": "61b3b23ad836492d8b3e6dde17845673099c58fce3d494c26adddc63b597b7db"
+  },
+  "actual_operation": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/next_metadata_scope/funnel/corrected_v1",
+  "root_admission_sha256": "ad089a46cb59a976b7516530107da9cb23ada310f2485b8a3955c87ab94afa78",
+  "completion_sha256": "8135bec2268277d919370aed7cb57e68d59da4622e7ab0a27c56e7f285375dcf",
+  "output_sha256": {
+    "all_edges.jsonl.gz": "53a55dafade91f935e82a6bcfb7e9a3c57d3d4c857f1b59381e1354459b9f625",
+    "summary.json": "923ce79376de97b67aa4df0dd1a2babb5b35041e918a63f449ce111f03e2b715"
+  },
+  "counts": {
+    "edges": 13675,
+    "captures": 6633,
+    "archive_rows": 26532,
+    "supported_views": 26523,
+    "radii": {
+      "10": {
+        "active_sequence_pairs": 134,
+        "chronological_date_match": 4372,
+        "creators": 8,
+        "dev_sample_both": 0,
+        "development_only_both": 0,
+        "edges": 4372,
+        "edges_with_reused_endpoint": 3570,
+        "four_views_native_exact_both": 4369,
+        "group_coordinates_known_both": 4372,
+        "group_train_both": 3693,
+        "max_endpoint_reuse": 36,
+        "measured_intersection": 1380,
+        "panel_both": 0,
+        "same_dependence_group": 0,
+        "train_territory_both": 3695,
+        "train_track_both": 1650,
+        "unique_endpoints": 4379
+      },
+      "20": {
+        "active_sequence_pairs": 156,
+        "chronological_date_match": 13675,
+        "creators": 10,
+        "dev_sample_both": 0,
+        "development_only_both": 0,
+        "edges": 13675,
+        "edges_with_reused_endpoint": 13406,
+        "four_views_native_exact_both": 13668,
+        "group_coordinates_known_both": 13675,
+        "group_train_both": 11758,
+        "max_endpoint_reuse": 84,
+        "measured_intersection": 4562,
+        "panel_both": 0,
+        "same_dependence_group": 0,
+        "train_territory_both": 11766,
+        "train_track_both": 5187,
+        "unique_endpoints": 6633
+      },
+      "5": {
+        "active_sequence_pairs": 115,
+        "chronological_date_match": 1213,
+        "creators": 8,
+        "dev_sample_both": 0,
+        "development_only_both": 0,
+        "edges": 1213,
+        "edges_with_reused_endpoint": 654,
+        "four_views_native_exact_both": 1213,
+        "group_coordinates_known_both": 1213,
+        "group_train_both": 998,
+        "max_endpoint_reuse": 12,
+        "measured_intersection": 403,
+        "panel_both": 0,
+        "same_dependence_group": 0,
+        "train_territory_both": 998,
+        "train_track_both": 494,
+        "unique_endpoints": 1776
+      }
+    },
+    "independent_role_joint_closure": {
+      "fit_fit_20m": 5187,
+      "fit_fit_train_train_whole_group_known_20m": 4562
+    }
+  },
+  "stages": {
+    "matching": "unrun_no_registered_rule_selected",
+    "official_type": "unrun_no_bound_candidate_type_mapping",
+    "protection_cutoff": "unrun_no_bound_cutoff"
+  },
+  "main_cost": {
+    "wall_seconds": 0.9891106850700453,
+    "cpu_seconds": 0.97,
+    "rss_bytes": 468062208,
+    "logical_read_bytes": 58704791,
+    "wrapper_binding_read_bytes": 89100
+  },
+  "independent_review": {
+    "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/next_metadata_scope/funnel/root_independent_review/receipt.json",
+    "receipt_sha256": "43727f31780260ba68684bcb6e8f112fd74cf6de6114fbaa462164d5b4946c92",
+    "checks": 874047,
+    "method": "Rebuild all retained edge predicates from authenticated role Parquet and per-capture supported native-UID records; no production-funnel import.",
+    "cost": {
+      "wall_seconds": 0.73,
+      "cpu_seconds": 0.73,
+      "rss_bytes": 389775360,
+      "logical_read_bytes": 55126783
+    },
+    "limits": [
+      "Archive four-row coverage relies on previously independently reconciled candidate-view output.",
+      "Official type, inherited exclusion cutoff and final place matching remain unrun."
+    ]
+  },
+  "repair_history": {
+    "first_attempt": "Failed literal string view-slot cast before output",
+    "second_attempt": "Completed file but invalid string-vs-integer track predicate; all eligibility claims void",
+    "root_escalation": "Different Sol worker fixed schemas; six generated tests and small actual-schema probe; root admitted one corrected pass and checked every retained edge independently",
+    "defect_receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228/next_metadata_scope/funnel/defect_receipt.md",
+    "repair_receipt_sha256": "138c9e2be9bb9d54e7e77f53115388744133b48e758f98ce4c49c6fb06b18165",
+    "cumulative_cost_qualification": "Prior actual attempts estimated116947401logicalB,1.56CPU s and1.58wall s; schema repair measured0.43CPU s and bounded8MiB reads. Small coordinator inspections not exhaustively metered. Corrected pass + replay113831574B; wrapper89100B separate. Root explicitly admitted256MiB cumulative before corrected execution."
+  },
+  "limits": [
+    "All counts are overlapping candidate edges, not disjoint places or independent captures.",
+    "No official point-type eligibility, active b_geo cutoff or final matching is admitted by this result.",
+    "Same recorded creator/month and separated sequence metadata do not prove independent campaigns, stable viewpoints or invariant hardware.",
+    "Current UID bindings do not establish historical pixel identity; encoder-specific preprocessing remains distinct.",
+    "No feature/image outcomes read; primaryE2/E4 and national five-family analyses remain incomplete."
+  ],
+  "next": "Candidate-only original-coordinate/official-type join and descriptive protection-distance support; final roster/feature admission separate.",
+  "excluded_nonmeasurement_fields": {
+    "summary.source_discovery": "Not accepted as a complete inventory. In particular candidate_coordinates_in_retained_artifacts=false is restricted to the five funnel inputs: the separate accepted eligible_metadata.npz DOES retain original coordinates and is bound for the successor. No result/permission relies on this hard-coded source-discovery field."
+  }
+}
