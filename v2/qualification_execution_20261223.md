@@ -7,59 +7,85 @@ package is dispatched automatically; the heartbeat is paused at the handoff.
 The national five-family programme and primary publication tests remain unfinished.
 The execution contract below records the completed phase's objective and limits.
 
-## Rules for the next phase: deliver results before expanding work
+## Manual task roadmap (user-managed, 28 December)
 
-Added after the user's request to avoid engineering and repeated verification.
-These rules govern subsequent work; this amendment does not restart the paused
-heartbeat or admit national production. Choose the next finite scientific scope
-before starting its clock. The full five-family objective is unchanged.
+The user rejected a 48-hour unattended phase because of limited credits and asked
+for a discrete roadmap they can manage. This replaces the coordinator's 48-hour
+proposal. The completed Gate B goal stays complete; its heartbeat stays paused.
+No worker, Claude session, experiment or automatic successor is started by this
+roadmap. National five-family completion remains the long-term objective.
 
-- Freeze one primary numerical deliverable, its estimand/population, exact existing
-  inputs, controls, output table/figure and stopping time before dispatch. A
-  result may be negative or inconclusive. An engineering receipt is not that result.
-- Use a maximum 48-hour elapsed phase, with a first numerical-result target at
-  six hours and a mandatory handoff at 48 hours. Record the absolute deadlines
-  when it starts. At six hours, report either the new result or the exact failed
-  prerequisite; do not silently move the deadline. No automatic phase extension.
-- Limit prerequisite investigation/repair to 30 minutes per obstacle and two
-  cumulative agent-hours of engineering across the phase, including Codex and
-  Claude workers. These are work ceilings, not scientific compute estimates.
-  Existing per-operation compute/read/write limits still apply. After the
-  allowance, use a predeclared valid fallback or leave the test unrun. Never
-  weaken protections, precision or scientific controls to meet a deadline.
-- Reuse accepted code, results and provenance. No new orchestration framework,
-  general loader, storage migration, repeated inventory or broad review unless
-  an observed failure makes it necessary for the chosen numerical deliverable.
-  National extraction engineering is a separately scoped phase, not a hidden
-  dependency of an existing-data result.
-- Use one implementation worker and, when the numerical output is ready, one
-  independent reviewer. Claude may fill that reviewer role; do not add a second
-  parallel review of the same result. Sol Medium handles numerical work; Luna
-  High may extract bounded evidence. No recursive delegation or review of reviews.
-- One independent check per changed numerical path: check the estimand, eligible
-  population/denominators, exposure and numerical calculation against a distinct
-  implementation or known answer as appropriate. Reopen only for changed inputs,
-  changed estimators, a concrete discrepancy or material new methodological
-  evidence. A failed check permits one targeted repair/recheck; otherwise label
-  the result unvalidated and hand it over. The deadline never certifies validity.
-- Progress reports state the new estimate or result, population, uncertainty or
-  its absence, checks, elapsed/compute cost and remaining obstacle. Count scripts,
-  receipts and tests as support work. No completed task automatically authorizes
-  a successor. At the deadline deliver the achieved findings and explicit gaps,
-  stop dispatches and pause the existing scheduler if it was resumed.
+### How to use the queue
 
-The next scientific recommendation is to strengthen the existing national E1
-account with a predeclared geographic uncertainty/replication analysis on its
-actual released-summary estimand, then make one finite E2/E4 eligibility decision
-from already collected repeat evidence. Any eligible repeat calculation must
-freeze its place/view/protection and acquisition contract before outcomes. If
-those conditions cannot be established within the allowance, independent place
-persistence remains unrun; do not launch another metadata census. Preserve the
-completed E3 comparison, including its lack of a consistent continuous advantage.
-This recommendation is not a claim that these steps complete native five-family
-replication or establish a national extraction schedule.
+Say **“Do Task 1 only”**, then separately **“Review Task 1 only”** if it produced
+a new numerical result. Each request ends with its own handoff. A task's output
+cannot authorize the next task. You can skip a blocked branch and choose another
+item whose dependencies are satisfied. No automatic fallback task or new goal.
 
-Reformulated at the user's request on 28 December 2026. This replaces the earlier
+Operational defaults, chosen to conserve credits:
+
+- One worker at a time, no recursive delegation or duplicate coordinator. Use
+  Sol Medium for implementation, analysis and numerical review; Luna High only
+  for bounded extraction or formatting. Reserve Astra for a specific scientific
+  decision. Claude can replace the independent reviewer; do not use both.
+- Target 10–20 minutes of active agent work per selected item; stop at 20 minutes
+  with an honest handoff if unfinished. These are planning ceilings, not measured
+  task durations, guaranteed completion or enforceable credit prices. No automatic
+  retry or model escalation. A repair is a separate user-selected task.
+- Permit at most 10 minutes of prerequisite investigation within that allowance.
+  Reuse the named retained inputs and accepted code. If an essential dependency
+  is absent, identify it and stop; do not build a general framework or launch a
+  fresh inventory. Never remove scientific controls to meet a time allowance.
+- Any numerical run must have explicit input/protection scope and existing
+  CPU/GPU/RAM/read/write/wall limits before launch. Machine runtime is separate
+  from active agent work. A longer approved bounded script may return a job ID
+  and expected finish time; do not keep an agent polling, schedule a check-in or
+  launch its successor. The user requests collection when ready.
+- New numerical results are **unreviewed** until a separately requested review
+  checks eligibility/denominators, exposure, estimand and arithmetic. One
+  independent review per changed numerical path, within the same 20-minute
+  planning ceiling. Reopen only for changed relevant inputs/estimator, a concrete
+  discrepancy or material methodological evidence. If validation does not fit,
+  report the missing check; do not call it validated.
+- Each handoff contains: result or exact obstacle; output paths; measured runtime
+  and agent usage if available; review status; suggested next task. No broad
+  rereading of completed receipts. Preserve precision, unique data, protection
+  boundaries, existing disks and live services. No paid compute or new storage.
+
+### Numbered sequence
+
+All items below are **not started**. Tasks 1–6 use existing scientific inputs;
+7–11 address the missing families and feasibility; 12–14 are conditional national
+execution and synthesis. Scientific definitions remain in the existing
+[publication contract](publication_experiments_20261228.md); this queue does not
+silently change preregistered endpoints or classify a designed test as built.
+
+| Task | Work and scientific purpose | Required output / stopping condition | Depends on |
+|---|---|---|---|
+| **1. E1: geographic stability of within-type variation** | Use the existing 1-km, 256-direction summaries and complete mapped-category accounting. Freeze a geographic block/weighting rule before new outcomes, then estimate how the within/between split changes across geographic subsets. Distinguish finite-corpus descriptive stability from a generalization confidence interval. | One table and figure with denominators, geographic variability and the declared estimand. No native/five-family claim. If the existing reader cannot supply the required blocks within the allowance, return the exact missing input. | Existing E1 results; no new image extraction. |
+| **2. Decide whether a valid repeat experiment can run** | Use already collected evidence to settle distinct places, independent visits, comparable views, purpose-specific protection/buffer rules and acquisition controls. A scientific decision, not another metadata census. | A frozen eligible-observation list and protocol, or a concise no-go specifying which evidence is absent. Never select places from their feature contrasts. | Existing repeat audit and Gate B reopening conditions. |
+| **3. E2: measure persistent differences between places** | For the eligible population, measure the cross-visit place-difference contrast against the frozen matched controls; report geographic uncertainty and source/acquisition support. | One effect/control table and figure, with exact place/visit counts. If Task 2 fails, this task stays blocked; do not relabel the selected 54-place development result as independent validation. | Task 2 pass, frozen outcomes/protection and executable resource bounds. |
+| **4. E4: measure configuration remaining after content** | Use the same admissible repeat population. Predict configuration from content and acquisition conditions without evaluation leakage, then measure cross-visit residual differences under the frozen settings. | Raw versus conditional repeat contrast and held-out prediction-error table. Retain all fixed settings; residual alignment alone is not proof of content-independent information. | Task 2 pass and Task 3 population; existing development implementation. |
+| **5. E3: continuous versus discrete prediction with independent targets** | Reuse the five-model instrument and finite complexity grid. Establish target fitting within permitted training folds before executing the same held-out comparison. Preserve acquisition controls and report uncertainty; do not expand the grid in response to results. | Leakage-controlled comparison table, or a specific statement that independent targets/control inputs cannot currently be obtained. Keep the existing 111-fit development result intact. | Existing E3 code; an admissible independent-target and exposure contract. |
+| **6. Replicate one completed finding across encoders and providers** | Select one finding from Tasks 1, 3, 4 or 5. Compare frozen encoders on identical eligible observations and controlled provider strata. Run one declared comparison per request. | Cross-encoder effect table plus provider sensitivity. State missing cells and distinguish encoder replication from representation-family coverage. | Selected result and its review; verified common observation/crop support. |
+| **7. Test the retained national ordered-score runner** | Execute the already source-qualified comparison on the three retained measured views, with no new vision forward. Refresh only changed bindings and retain the predeclared tolerance. | Actual parity pass/fail plus complete operation costs. This is an engineering test, not a new scientific finding. One attempt, no automatic repair. | Existing frozen runner, retained views and a current bounded admission. |
+| **8. Complete the saved-measurement graph consumer** | Finish the existing partial adapter to the existing graph instrument, using the saved measured arrays. No replacement graph design or image extraction. | One checked graph output against the original instrument, or the exact blocker. If the source repair exceeds the allowance, preserve the draft and stop. | Saved fixture/schema; current graph code. Task 7 is useful but not a reason to repeat vision inference. |
+| **9. Compare all five families on existing city observations** | Use the intersection of eligible city measurements for one frozen comparison of differentiation/configuration across the five families, with explicit geographic and capture controls. | One matched-family scientific result and support table at city scope. Missing dictionary/provenance/identity joins leave the affected comparison unrun; no substitute population is silently introduced. | Existing city census; exact dictionary/producer binding and qualified family consumers. |
+| **10. Time one complete extraction/analysis pilot batch** | Run one declared representative source/support batch through the needed extraction, consumers, lossless writes and readback. Include setup and actual storage peaks. Further source regimes or resume tests are separately selected requests. | Measured images/s, RAM/VRAM, disk reads/writes and retained bytes for that batch. Do not extrapolate a single easy cached fixture to the national corpus. | Tasks 7–8 accepted where used; exact inputs, instruments, per-drive limits and resource admission. |
+| **11. Decide the national production scope** | Combine accepted pilot measurements with the national source/support mix, missing regimes, remaining capacity, existing-data reuse and downstream passes. | Costed per-drive execution plan and explicit run/narrow/unrun options. List missing forecasts. User selects the production scope; this task launches nothing. | Task 10 plus enough representative, complete-operation evidence; existing storage plan. |
+| **12. Execute one approved national batch** | Run a single named resumable batch within the approved production scope, preserving full precision and unique measurements. Fused streaming consumers are allowed only when their retained statistics and later uses were specified. | Batch outputs, coverage/cost receipt and resume point. No automatic next batch, destructive retirement or hidden model-dependent polling. Repeat this task only when the user requests the next named batch. | User's Task 11 decision and exact batch resource/retention admission. |
+| **13. Run one national matched-family analysis at one declared scale** | On completed common support, run one selected E1/E2/E3/E4 analysis for the named family comparison and scale, with its acquisition and encoder controls. Account explicitly for missing geography/observations. | One scientific table/figure, uncertainty and coverage statement. Record unrun combinations. Further family/scale combinations are separately selected batches, not an open-ended loop. | Required Task 12 outputs or equivalent existing banks; applicable scientific protocol and reviewed consumer. |
+| **14. Assemble the scientific release** | Consolidate accepted estimates, geographic/encoder/provider sensitivity, methods and limitations. Reuse accepted checks; only investigate contradictions. | Claim-by-evidence table, final figures, methods/results text and explicit unfinished tests. No claim of national five-family completion unless the required coverage/scale matrix is actually complete. | Reviewed results at the achieved scope; can produce an interim release before national expansion. |
+
+Suggested starting sequence: **Task 1 → Review Task 1 → Task 2**. If Task 2 is
+blocked, skip Tasks 3–4; do not keep trying to manufacture independent repeats.
+Task 5 is the next existing-data question to assess. Tasks 7–11 can be selected
+later to price national expansion without allowing engineering to consume the
+entire scientific programme. You do not have to fund the full queue at once.
+
+## Archived Gate B execution contract (completed 28 December)
+
+Reformulated at the user's request on 28 December 2026. This replaced the earlier
 engineering-led execution sequence. Scientific endpoints remain in the
 [publication amendment](publication_experiments_20261228.md); preservation and
 resource limits remain in the [workstation campaign](workstation_completion_campaign_20261223.md).
