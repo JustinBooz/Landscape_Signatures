@@ -1,3 +1,26 @@
+## 2026-12-28 — National capture metadata availability measured across the complete population
+
+The admitted metadata-only census processed all **9,945,391 captures**, verified their complete contiguous identity sequence and retained 9,570,939 supported versus 374,452 unsupported captures. Summed image/support counts agree with the producer's 16,576,564 image rows and 16,031,413 supported canonical views. Agreement of totals is not proof of exact identity equality with a numerical score bank.
+
+Across all captures, 9,172,787 have recorded day-or-finer date resolution; 8,249,102 have a sequence identifier. A joint recorded-field predicate identifies **7,876,522 supported Mapillary captures** with finite own/census coordinates, a positive year, day-or-finer resolution and a sequence identifier. It does not validate original dates, require a positive census timestamp or establish repeated visits.
+
+| Source family | Supported captures | Joint recorded-field availability |
+|---|---:|---:|
+| Mapillary expansion | 6,296,426 | 6,296,426 |
+| Mapillary panorama | 37,539 | 23,643 |
+| Mapillary Swiss panorama | 878,459 | 878,456 |
+| Mapillary sequence | 802,718 | 677,997 |
+| Apple | 485,269 | 0 |
+| Google | 771,180 | 0 |
+| Commons | 58,947 | 0 |
+| Flickr | 240,401 | 0 |
+
+The zero values reflect this specific predicate. In this table Apple lacks sequence identifiers, while Google dates have month precision; neither observation establishes an absence of repeat imagery. The expansion year histogram includes 14,335 manifest-basis records labelled 1970 and six labelled 1994/1999. Flickr includes four future labels, 2040/2098. These require original provenance checks; old labels alone are not proved erroneous and no records were deleted or silently excluded.
+
+The complete command took **57.76 seconds**, with 145,747,968 bytes peak RSS. Logical reads were 978,457,615 bytes, including the full input-file hash; physical reads were zero from warm cache. Thirty-nine independent retained-output reconciliations passed, including historical producer totals and denominator closure. This review did not independently rescan the source. No features, images, model outcomes or spatial pairs were read. Comparable views, independent visits/campaigns, exact protection roles and primary E2/E4 remain unresolved.
+
+**Provenance:** [national capture availability checkpoint](qualification_national_capture_availability_checkpoint_20261228.json), including exact source/code identity, complete operation cost, retained result, independent scope and root review. This is new national metadata evidence supporting a broader repeat-candidate investigation, not a completed repeatability experiment.
+
 ## 2026-12-28 — Within-type directions transfer across geographic subsets in released summaries
 
 Directions fitted separately within STL types capture more held-out energy than equally many pooled-national directions at low ranks. The fixed diagnostic uses all 23,991 eligible 1-km cells and accounts for all 39 types in three 20-km-block folds with a 2-km training/evaluation buffer. Both bases evaluate identical held-out rows after subtracting the same type **training** mean. The energy includes displacement from that mean; it is not freshly centered evaluation covariance.

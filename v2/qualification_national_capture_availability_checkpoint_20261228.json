@@ -1,0 +1,258 @@
+{
+  "schema": "national_capture_availability_checkpoint/1",
+  "updated_at": "2026-12-28T16:54:19.183459+00:00",
+  "status": "actual_complete_root_reviewed_metadata_only",
+  "source_commit": "de84e8ee1d1505d0c9560e86bf9c3bce46e948d9",
+  "source": {
+    "path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl_multilevel_axes_20261002/captures_partition.parquet",
+    "bytes": 723860390,
+    "sha256": "f9bd82240fbb61d2a36ed467c617f552520e749da367220e4fb1aaa7919093cf",
+    "rows": 9945391,
+    "projected_columns": [
+      "capture_id",
+      "source_code",
+      "capture_track",
+      "development_only",
+      "capture_supported",
+      "coord_basis",
+      "capture_e",
+      "capture_n",
+      "date_resolution",
+      "date_basis",
+      "year",
+      "season",
+      "census_captured_at",
+      "census_matched",
+      "sequence_id",
+      "creator_id",
+      "identity_stratum",
+      "n_rows",
+      "n_supported_views"
+    ]
+  },
+  "measured_totals": {
+    "captures": 9945391,
+    "date_resolution_day_or_finer": 9172787,
+    "date_resolution_ms": 8859262,
+    "finite_coords": 9945391,
+    "finite_coords_basis_own_manifest": 9573946,
+    "positive_year": 9944427,
+    "sum_n_rows": 16576564,
+    "sum_n_supported_views": 16031413,
+    "date_resolution_s": 291312,
+    "date_resolution_day": 14997,
+    "date_resolution_min": 7216,
+    "date_resolution_missing": 964,
+    "date_resolution_month": 771563,
+    "date_resolution_year": 77,
+    "year_null_or_nonpositive": 964,
+    "census_matched": 8249102,
+    "nonempty_sequence": 8249102,
+    "positive_census_timestamp": 8234681,
+    "positive_creator": 8249102,
+    "joint_recorded_field_availability": 7876522,
+    "finite_coords_basis_census": 313549,
+    "finite_coords_basis_pair_anchor": 57896
+  },
+  "supported_captures": 9570939,
+  "unsupported_captures": 374452,
+  "by_provider": {
+    "apple": {
+      "all_captures": 485302,
+      "supported_captures": 485269,
+      "joint_recorded_field_availability": 0
+    },
+    "commons": {
+      "all_captures": 59104,
+      "supported_captures": 58947,
+      "joint_recorded_field_availability": 0
+    },
+    "flickr": {
+      "all_captures": 240825,
+      "supported_captures": 240401,
+      "joint_recorded_field_availability": 0
+    },
+    "google": {
+      "all_captures": 771280,
+      "supported_captures": 771180,
+      "joint_recorded_field_availability": 0
+    },
+    "mapillary_expansion": {
+      "all_captures": 6646667,
+      "supported_captures": 6296426,
+      "joint_recorded_field_availability": 6296426
+    },
+    "mapillary_pano": {
+      "all_captures": 37669,
+      "supported_captures": 37539,
+      "joint_recorded_field_availability": 23643
+    },
+    "mapillary_pano_ch": {
+      "all_captures": 885166,
+      "supported_captures": 878459,
+      "joint_recorded_field_availability": 878456
+    },
+    "mapillary_sequence": {
+      "all_captures": 819378,
+      "supported_captures": 802718,
+      "joint_recorded_field_availability": 677997
+    }
+  },
+  "date_resolution": {
+    "day": 14997,
+    "min": 7216,
+    "missing": 964,
+    "month": 771563,
+    "ms": 8859262,
+    "s": 291312,
+    "year": 77
+  },
+  "coordinate_basis": {
+    "census": 313549,
+    "own_manifest": 9573946,
+    "pair_anchor": 57896
+  },
+  "track_counts": {
+    "calibration": 975459,
+    "fit": 6973118,
+    "selection": 997138,
+    "test": 999676
+  },
+  "year_provenance_examples": [
+    {
+      "captures": 3,
+      "date_basis": "manifest",
+      "source_code": "flickr",
+      "year": "2040"
+    },
+    {
+      "captures": 1,
+      "date_basis": "manifest",
+      "source_code": "flickr",
+      "year": "2098"
+    },
+    {
+      "captures": 14335,
+      "date_basis": "manifest",
+      "source_code": "mapillary_expansion",
+      "year": "1970"
+    },
+    {
+      "captures": 3,
+      "date_basis": "manifest",
+      "source_code": "mapillary_expansion",
+      "year": "1994"
+    },
+    {
+      "captures": 3,
+      "date_basis": "manifest",
+      "source_code": "mapillary_expansion",
+      "year": "1999"
+    }
+  ],
+  "joint_availability_definition": "The joint predicate checks supported status, own/census finite coordinates, positive year, day-or-finer date resolution and nonempty sequence; it does not require a positive census timestamp or validate original dates.",
+  "cost": {
+    "complete_main_wall_seconds": 57.75996020901948,
+    "gnu_cpu_seconds": 57.72,
+    "peak_rss_bytes": 145747968,
+    "logical_read_bytes": 978457615,
+    "physical_read_bytes": 0,
+    "result_bytes": 50451,
+    "completion_bytes": 602
+  },
+  "cost_internal_completion": {
+    "combined_logical_read_bytes": 978457615,
+    "cpu_seconds": 57.647173575,
+    "full_hash_bytes": 723860390,
+    "parquet_footer_logical_bytes": 65536,
+    "parquet_logical_read_bytes": 254597225,
+    "parquet_projected_logical_bytes": 254531689,
+    "peak_decoded_batch_bytes": 1294788,
+    "peak_process_rss_bytes": 145747968,
+    "physical_read_bytes_delta": 0,
+    "wall_seconds": 57.67129415005911
+  },
+  "independent_reconciliation": {
+    "all_checks_pass": true,
+    "check_count": 39,
+    "discrepancy_count": 0
+  },
+  "independent_scope": "Independent reconciliation of retained admission/exit/time/result and producer-reference JSON only. No source Parquet or source data remeasured.",
+  "independent_review_resources": {
+    "accounted_total_input_bytes_across_retained_source_reads": 404517,
+    "final_reconciliation_pass_cpu_seconds": 0.001462607999999999,
+    "final_reconciliation_pass_input_bytes": 63291,
+    "final_reconciliation_pass_wall_seconds": 0.0014650090597569942,
+    "max_observed_rss_bytes_across_review_processes": 856522752,
+    "note": "Final deterministic pass is instrumented directly; total-byte count includes the earlier retained-file structure inspections in this bounded review. No original source table was opened."
+  },
+  "main_and_gate_exit_codes": {
+    "main": 0,
+    "gate": 0
+  },
+  "attempts": 1,
+  "limits": [
+    "This is a metadata availability census, not a repeated-place effect or independent-visit population.",
+    "Count agreement with retained producer records does not establish exact membership equality with numerical score banks.",
+    "The joint predicate checks supported status, own/census finite coordinates, positive year, day-or-finer date resolution and nonempty sequence; it does not require a positive census timestamp or validate original dates.",
+    "The 7,876,522 jointly recorded captures are all Mapillary. Apple/Google require provider-specific evidence; zero joint counts do not mean no repeat observations exist.",
+    "No visit/campaign independence, comparable direction, family intersection, original date validity or protection clearance is inferred.",
+    "Protected-role metadata counts were allowed; no features, images, model outcomes, spatial pairs or protected numerical tests were read.",
+    "Physical input was warm-cache; this is not a cold-disk or full national extraction throughput measurement.",
+    "RSS/time guards sample batch/read boundaries; they do not constitute hard instantaneous RSS enforcement.",
+    "The inventory generation binding flags refer to historical preflight declarations and must not be read as the later actual operation history."
+  ],
+  "primary_E2_E4": "unrun",
+  "national_production_admitted": false,
+  "root_review": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_capture_availability_20261228/root_review.json",
+  "evidence": {
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_capture_availability_20261228/implementation/receipt.json": {
+      "bytes": 3155,
+      "sha256": "21f52e35083f04f05dbd839fdb24f43f5697e1e44f3de7abc2e983d56d11efe0"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_capture_availability_20261228/implementation/test-output.txt": {
+      "bytes": 2228,
+      "sha256": "d2d5b93e48c64450cfc9b8e0f7e6c462b1b95d62e8943a2bc6d5a359ce8c229e"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_capture_availability_20261228/actual_v1_operation/admission.json": {
+      "bytes": 2327,
+      "sha256": "910caa11c4d46e9d70a663f8a04153d967c44f7264edb63d8d212ea4889353f6"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_capture_availability_20261228/actual_v1_operation/exit.json": {
+      "bytes": 153,
+      "sha256": "8d30f0d59e02be5c8e4a1d4eb79f94e200c697aa1edbc2b61dd54d6181acb8b5"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_capture_availability_20261228/actual_v1_operation/run/result.json": {
+      "bytes": 50451,
+      "sha256": "85daca565fb0b0cc3129a0add84236db9de9dc36b267deb4720f05260e07f504"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_capture_availability_20261228/actual_v1_operation/run/completion.json": {
+      "bytes": 602,
+      "sha256": "d7f402e7afaa8e594d1e9f4bf45ecb3c9b290c3bc5adb35c90d61839cb411b5e"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_capture_availability_20261228/actual_v1_operation/whole_command.time.txt": {
+      "bytes": 1255,
+      "sha256": "0cfe531eed784191f306c69f757ccc2b906e906a2962e2160f7ae35ad8457f21"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_capture_availability_20261228/independent_review.json": {
+      "bytes": 73606,
+      "sha256": "db6d9ae042063db5f10cde4f835bc887e1e62959739f33bc8eb4f9bb9fa6ee62"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_capture_availability_20261228/producer_reference.json": {
+      "bytes": 8480,
+      "sha256": "1cf7b019fa280a4b4b82fa308fc6eee25c8fc7d884598d2baae18d7703356289"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_capture_availability_20261228/producer_reference_root_check.json": {
+      "bytes": 625,
+      "sha256": "1fa5e57475124272e07e93861f6f90879d65c8e37baa90eb00b50c72bb3ade9f"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_capture_availability_20261228/root_review.json": {
+      "bytes": 3041,
+      "sha256": "852170b228a6658b4697869f380677bcfe9541bd8fafb557df6232e777d3de88"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_capture_availability_20261228/claude_interpretation/root_disposition.json": {
+      "bytes": 2462,
+      "sha256": "888216dfa53bdd1ab8bc6a36937b6d591d8e7e85f9ddc6bda59a917a91474066"
+    }
+  }
+}
