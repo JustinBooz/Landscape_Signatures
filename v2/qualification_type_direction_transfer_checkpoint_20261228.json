@@ -1,0 +1,113 @@
+{
+  "status": "numerically_verified_partial_E1_with_resource_qualification",
+  "candidate_sha256": "b63b56c82cb15a99d609b56aa6f2bcf3eb72a49eba0667bbac083da8fa263688",
+  "records_checked": 468,
+  "supported": 389,
+  "unsupported": 79,
+  "block_energy_records_checked": 2677,
+  "max_absolute_difference": 1.4210854715202004e-14,
+  "source_hashes_unchanged": true,
+  "main_complete_child_seconds": 2.07,
+  "main_peak_rss_bytes": 298729472,
+  "main_cpu_seconds": 15.24,
+  "independent_complete_child_seconds": 2.79,
+  "independent_peak_rss_bytes": 247963648,
+  "independent_cpu_seconds": 39.28,
+  "thread_limit_exception": "Eight threads were set per BLAS library, but independent whole-child CPU/wall ratio was about 14.1. This does not demonstrate a combined process-wide eight-thread cap. Do not certify that cap; future verification should constrain combined pools or CPU affinity. Time/CPU/RSS/read ceilings were met; no numerical replay needed for this resource-accounting qualification.",
+  "limitations": [
+    "Globally fitted released 256-direction target, one scale, no native/five-family inference.",
+    "No acquisition balance, independent visits or matched contiguous arbitrary partitions.",
+    "No confidence intervals or p-values; positive projection advantage alone does not establish category-specific landscape meaning.",
+    "Different ranks have different supported rows; large-rank differences are not a pure capacity comparison."
+  ],
+  "bindings": {
+    "admission.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e1_spatial_transfer_20261228/actual_v1/admission.json",
+      "sha256": "b098e9db8daf7deb1b844346b1affab82d099d95840f95257aa7729fee1b1f60"
+    },
+    "start.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e1_spatial_transfer_20261228/actual_v1/start.json",
+      "sha256": "0235080f4b8b99a79d558e2bd60196cff95b8bd17a71b72b4c8e9a44212c2841"
+    },
+    "end.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e1_spatial_transfer_20261228/actual_v1/end.json",
+      "sha256": "c6e285e98849bd0fb2f1d14d51f3a7170765e8e8db7dbbf9d0020d009d9fa8ea"
+    },
+    "main/result.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e1_spatial_transfer_20261228/actual_v1/main/result.json",
+      "sha256": "b63b56c82cb15a99d609b56aa6f2bcf3eb72a49eba0667bbac083da8fa263688"
+    },
+    "independent/result.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e1_spatial_transfer_20261228/actual_v1/independent/result.json",
+      "sha256": "209760bf29177d075e45af572f78965643b45130c5fd0096337b8e38e3e8cf54"
+    },
+    "main.time.txt": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e1_spatial_transfer_20261228/actual_v1/main.time.txt",
+      "sha256": "7c1498fa1591d8227536a8dfd98d7ac27663b59715945b8cc06ac8e2e47f3f66"
+    },
+    "independent.time.txt": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e1_spatial_transfer_20261228/actual_v1/independent.time.txt",
+      "sha256": "509e5d20e99905c63f10c2390aeb16a7a8cbf2f015d0ea72aab1ca45269b0415"
+    }
+  },
+  "summary": [
+    {
+      "rank": 1,
+      "supported_type_fold_pairs": 99,
+      "supported_cells": 23508,
+      "supported_types": 35,
+      "complete_three_fold_types": 31,
+      "type_local_energy_fraction": 0.3314558706853892,
+      "national_energy_fraction": 0.15101845166657185,
+      "excess_fraction": 0.18043741901881735,
+      "equal_type_excess_fraction": 0.1907980273983623,
+      "positive_type_fold_pairs": 96
+    },
+    {
+      "rank": 4,
+      "supported_type_fold_pairs": 99,
+      "supported_cells": 23508,
+      "supported_types": 35,
+      "complete_three_fold_types": 31,
+      "type_local_energy_fraction": 0.7725105646767874,
+      "national_energy_fraction": 0.6680152967054582,
+      "excess_fraction": 0.10449526797132909,
+      "equal_type_excess_fraction": 0.11636367886927357,
+      "positive_type_fold_pairs": 94
+    },
+    {
+      "rank": 16,
+      "supported_type_fold_pairs": 98,
+      "supported_cells": 23494,
+      "supported_types": 35,
+      "complete_three_fold_types": 31,
+      "type_local_energy_fraction": 0.9709221046642506,
+      "national_energy_fraction": 0.9646168120328091,
+      "excess_fraction": 0.006305292631441403,
+      "equal_type_excess_fraction": 0.006117891138955889,
+      "positive_type_fold_pairs": 78
+    },
+    {
+      "rank": 64,
+      "supported_type_fold_pairs": 93,
+      "supported_cells": 23281,
+      "supported_types": 32,
+      "complete_three_fold_types": 30,
+      "type_local_energy_fraction": 0.9978865053339298,
+      "national_energy_fraction": 0.9978786996591379,
+      "excess_fraction": 7.80567479191137e-06,
+      "equal_type_excess_fraction": -0.0004915285085758114,
+      "positive_type_fold_pairs": 47
+    }
+  ],
+  "protocol": "v2/type_direction_transfer_20261228.md",
+  "code": "scripts/landscape_qualification/national/type_direction_transfer.py",
+  "tests": "5 generated known-answer/support/centering/aggregation checks passed before outcomes",
+  "verification_code": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/e1_spatial_transfer_20261228/independent_verify.py",
+  "verification_code_sha256": "f0e9a0dddea3f19d7a3349985761e6b7bcf0ec6ebe3ba140efad2c5a467b3b53",
+  "combined_named_source_read_bound_bytes": 1600943442,
+  "at": "2026-12-28T15:59:14.774228+00:00",
+  "gate_wrapper": "completed_exit_zero",
+  "gate_wrapper_exit_code": 0,
+  "verification_code_committed": "scripts/landscape_qualification/national/verify_type_direction_transfer.py"
+}

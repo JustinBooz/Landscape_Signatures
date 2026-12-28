@@ -1,3 +1,20 @@
+## 2026-12-28 — Within-type directions transfer across geographic subsets in released summaries
+
+Directions fitted separately within STL types capture more held-out energy than equally many pooled-national directions at low ranks. The fixed diagnostic uses all 23,991 eligible 1-km cells and accounts for all 39 types in three 20-km-block folds with a 2-km training/evaluation buffer. Both bases evaluate identical held-out rows after subtracting the same type **training** mean. The energy includes displacement from that mean; it is not freshly centered evaluation covariance.
+
+| Directions | Supported types / 39 | Supported evaluation cells | Type-specific energy captured | National energy captured | Difference, percentage points |
+|---|---:|---:|---:|---:|---:|
+| 1 | 35 | 23,508 | 33.1456% | 15.1018% | +18.0437 |
+| 4 | 35 | 23,508 | 77.2511% | 66.8015% | +10.4495 |
+| 16 | 35 | 23,494 | 97.0922% | 96.4617% | +0.6305 |
+| 64 | 32 | 23,281 | 99.7887% | 99.7879% | +0.0008 |
+
+These are ratios of pooled projection energies to the same pooled total energy. Equal-type differences, pooling supported folds within each type first, are +19.0798, +11.6364, +0.6118 and **−0.0492** percentage points respectively. The small negative rank-64 equal-type result is retained. Thirty-one types support all three folds at ranks 1/4/16; thirty do at rank 64. All 468 type/fold/rank cases remain recorded: 389 supported, 79 unsupported. No rank was selected after outcomes.
+
+This provides a partial E1 result: low-dimensional directions of within-type variation transfer geographically in this fixed explanatory space. The representation was fitted globally, and acquisition balance, independent visits, matched arbitrary contiguous partitions, other families/encoders and other scales are absent. Generic geographic covariance can contribute to the advantage. No p-value, confidence interval, national signature certification or primary continuum conclusion follows.
+
+A separate covariance-eigendecomposition implementation verified every case, 2,677 block-energy records and the pooled/equal-type summaries; maximum numerical difference was 1.43 × 10⁻¹⁴. The complete main child took 2.07 s with 298,729,472 bytes peak RSS; verification took 2.79 s with 247,963,648 bytes. The combined named-source read bound is 1,600,943,442 bytes, not measured cold throughput. Verification set eight threads per BLAS library but its combined CPU/wall ratio exceeded eight; this operation does not certify a process-wide eight-thread cap. Other admitted time/CPU/RSS/read ceilings were met. [Frozen protocol](type_direction_transfer_20261228.md); [outputs, costs and independent verification](qualification_type_direction_transfer_checkpoint_20261228.json).
+
 ## 2026-12-28 — First cached repeat-place measurement: development cohort
 
 The frozen, outcome-blind roster retains **54 places, 108 endpoints and 432 original image views**, in 13 type × earlier-month × later-month strata spanning 34 earlier-camera 10 km blocks. One before/after pair per 15 m connected place component prevents nearby alternatives from being counted as separate places. The exact city protection reconstruction excluded one whole component containing four protected endpoints before score access. All used views have finite, complete 2,112-coordinate observed-image scores; the full saved transformation recovers 2,048 content (H) and 64 configuration (Q) coefficients before averaging the four views per endpoint in FP64.

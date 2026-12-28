@@ -1,0 +1,87 @@
+{
+  "status": "actual_byte_integrity_complete_retained_receipt_review_passed",
+  "at": "2026-12-28T15:54:36.254702+00:00",
+  "bindings": {
+    "admission.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/integrity_actual_v1/admission.json",
+      "sha256": "4c19b7daaf085684e0303e40cacaa77c70a3a70853ea29aafc77d066283bf003"
+    },
+    "root_admission_review_20261228.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/integrity_actual_v1/root_admission_review_20261228.json",
+      "sha256": "3a3a365cfd55d98c8693803d77993bac8a0726dce5c681976ae276216c9b2fae"
+    },
+    "run/worker/result.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/integrity_actual_v1/run/worker/result.json",
+      "sha256": "585e4c1d9645c878c6dcff34c39a5cf35d53a547ecf97eff1515dcf5ffd48627"
+    },
+    "run/external/end.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/integrity_actual_v1/run/external/end.json",
+      "sha256": "bf6f02e8687d17a038c097ed2be15d770e7d5f338e613b204b1d63a7696583be"
+    },
+    "whole_process_time_captured.txt": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/integrity_actual_v1/whole_process_time_captured.txt",
+      "sha256": "7595397e98d99f57724a273fc7d3448f0d49454097b523160a1dfa99705e7ff8"
+    }
+  },
+  "scope": "Opaque complete-file digest and stored-member interval consistency. No unpickling, tensor mapping, reconstruction or numerical analysis.",
+  "files": 7,
+  "counts": {
+    "member_bytes": 934690244,
+    "members": 42,
+    "source_bytes": 1199926111
+  },
+  "whole_child_wall_seconds": 3.01,
+  "whole_child_cpu_seconds": 1.66,
+  "whole_child_peak_rss_bytes": 102764544,
+  "worker_logical_source_read_bytes": 1199926111,
+  "worker_kernel_read_bytes": 1063362560,
+  "cost_limit": "Not a cold sustained-I/O benchmark; whole-child startup and output included, shared-gate delays separate.",
+  "shared_gate_exit_code": 0,
+  "historical_matches": [
+    {
+      "id": "parameters",
+      "comparisons": {
+        "member_byte_reference_matches": {
+          "December_W_dec_tensor_byte_certificate": [
+            "params/data/2"
+          ],
+          "December_b_dec_tensor_byte_certificate": [
+            "params/data/3"
+          ]
+        },
+        "whole_sha1_prefix_matches": true,
+        "whole_sha256_matches": true
+      }
+    }
+  ],
+  "limits": [
+    "Historical comparison binds the parameter file and two decoder intervals; other files have a new current baseline, not historical authentication.",
+    "Stored bytes do not prove historical scorer-memory identity, tensor mapping or sparse reconstruction accuracy.",
+    "No numerical access or new deletion admitted."
+  ],
+  "camera_metadata_clearance": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/clearance_20261228/final_disposition.json",
+    "sha256": "4ad3429d158cbe69f6724c24cd92dab5a1df11e7c97b124aa54e1057cd2102fd",
+    "hold": [
+      7919,
+      7966
+    ],
+    "camera_clear_candidates_only": [
+      8757823,
+      8939180,
+      9931737
+    ],
+    "original_biel_tests_still_excluded": [
+      8939186,
+      9931434
+    ],
+    "remaining": "source-transfer/language/local-extension and settings-purpose correspondence unresolved; camera clearance alone not numerical admission"
+  },
+  "independent_review": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/C1/integrity_actual_v1/independent_receipt_review.json",
+    "sha256": "20c959933f474e3ba78875d3f6152e267404b78b89a862106e9ce542ad4d8e99",
+    "checks": 77,
+    "failed": 0,
+    "scope": "retained-output reconciliation; original payload not re-read"
+  }
+}
