@@ -1,17 +1,22 @@
-## 2026-12-28 — Complete STL variance accounting in the released cell summaries
+## 2026-12-28 — Complete mapped-type variance in the released cell summaries
 
-A new calculation includes **all 39 official STL types and 23,991 eligible 1-km cells**, including the smallest category with 19 cells. It uses the released 256 leading sparse-atom explanatory directions, the original eigenvalue weighting, and mapped type at each cell centre. The target is variation among cell-mean visual profiles, not variation among individual photographs or native full-feature geometry.
+The fresh calculation includes every category in seven national reference layers, without a category-size cutoff. It uses the released 256 leading sparse-atom explanatory directions, original eigenvalue weighting and mapped type at each 1-km cell centre. The target is variation among cell-mean visual profiles, not among individual photographs or in native full-feature geometry.
 
-| Weighting of eligible cell means | Within-type share | Between-type share |
-|---|---:|---:|
-| Equal cell weight | 61.9228% | 38.0772% |
-| Cell image-count weight | 64.7893% | 35.2107% |
+| Mapped reference | Categories present / total | Eligible cells | Within, equal cell weight | Between, equal cell weight | Within, image-count weight |
+|---|---:|---:|---:|---:|---:|
+| STL categories | 39/39 | 23,991 | 61.9228% | 38.0772% | 64.7893% |
+| Agroscope agricultural landscapes | 55/55 | 24,000 | 60.6936% | 39.3064% | 61.9588% |
+| OPAL subtypes | 24/24 | 23,999 | 68.3645% | 31.6355% | 69.6291% |
+| OPAL main types | 5/5 | 23,999 | 75.7813% | 24.2187% | 80.6064% |
+| STL natural regions | 5/5 | 23,991 | 75.1649% | 24.8351% | 78.5183% |
+| Biogeographic regions (12) | 12/12 | 24,002 | 72.4718% | 27.5282% | 72.7246% |
+| Biogeographic regions (6) | 6/6 | 24,002 | 75.7394% | 24.2606% | 78.2911% |
 
-Every category contributes, with no category-size cutoff. Of the full 80,028-cell lattice, 50,776 cells have fewer than 20 images and 5,261 supported cells are unknown/uncovered by this layer; there are no overlapping-category or nonfinite eligible cells. The image-count weights sum to 14,324,246 frames. They weight cell means by photographic support; they do not count independent captures or recover within-cell photographic variation.
+All seven layers retain every category, with no overlapping-category or nonfinite eligible rows. Of the 80,028-cell lattice, 50,776 cells have fewer than 20 images; another 5,250–5,261 supported cells are unknown or uncovered, depending on the reference. The smallest categories contain 12 cells for Agroscope and 19 for STL. Image-count weights weight cell means by photographic support; they do not count independent captures or recover within-cell photographic variation. The layers differ slightly in coverage, so this table is not a comparison on identical observations.
 
-A separate implementation recomputed the actual arrays, reproduced the population and every category count, and matched both decompositions to floating-point precision. Total equals between plus within to relative error below 4 × 10⁻¹⁶. Full source hashes remained unchanged. This validates the arithmetic and complete category accounting; it does not establish independent-visit persistence, geographic transfer, encoder robustness or a causal share attributable to landscape. It replaces the earlier incomplete fine-type interpretation with a newly bound calculation, rather than authenticating the unavailable historical producer bytes.
+A separate implementation recomputed the actual STL arrays, reproduced every population/category count and matched both decompositions to floating-point precision. The six additional layers use that unchanged numerical kernel; root review separately checked every aggregate identity, count, exclusion and source binding, without rerunning all six calculations. Total equals between plus within to relative error below 4 × 10⁻¹⁶ throughout; complete before/after source hashes agree. This validates the arithmetic and complete category accounting, not independent-visit persistence, geographic transfer, encoder robustness or variation attributable solely to landscape. The new fine-type calculations supersede the earlier partial sums; they do not authenticate unavailable historical producer bytes.
 
-The analysis subprocess took 0.32 seconds and 170,590,208 bytes peak RSS; that timing excludes source-hash passes. The independently implemented complete verification process, including imports and hashes, took 0.28 seconds and 238,379,008 bytes peak RSS with local cached inputs. Queue-to-gate-completion elapsed 390 seconds, including the shared gate’s startup and settling periods. These are bounded local measurements, not national per-image throughput estimates. [Source, numerical review and cost scope](qualification_stl_variance_checkpoint_20261228.json).
+The complete six-layer child, including imports and source-hash passes, took 7.38 seconds and 179,257,344 bytes peak RSS. The STL analysis alone took 0.32 seconds and 170,590,208 bytes peak RSS; independent complete STL verification took 0.28 seconds and 238,379,008 bytes peak RSS with cached inputs. The shared gate adds startup/settling time. These are bounded local measurements, not national per-image throughput. The six-layer logical-read forecast is 6.568 GB plus small metadata; GNU time’s filesystem-input counter is retained without the erroneous page-size-to-bytes conversion in the worker receipt. [STL independent review](qualification_stl_variance_checkpoint_20261228.json); [six-layer results, source bindings and corrected cost scope](qualification_national_mapped_variance_checkpoint_20261228.json).
 
 ## 2026-12-28 — Complete recorded campaign-evidence census
 

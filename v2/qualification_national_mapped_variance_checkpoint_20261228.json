@@ -1,0 +1,128 @@
+{
+  "schema": "qualification_national_mapped_variance_checkpoint_v1",
+  "at": "2026-12-28T14:27:49.433734+00:00",
+  "status": "accept descriptive cell-mean accounting for six additional national mapped layers",
+  "STL_checkpoint": "v2/qualification_stl_variance_checkpoint_20261228.json",
+  "root_review": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/variance_fast_20261228/actual_national_maps_v1/root_review.json",
+  "root_review_sha256": "9a404ede0972530e79a782362629cad1b9c32b4d8e0895e81326f103b7e161bf",
+  "implementation_sha256": "11dbf390b1e8e45103d7f33332b92906f4136c0198efe78aa55b3a839f2c94d1",
+  "layers": [
+    {
+      "layer": "agroscope_agri",
+      "categories": 55,
+      "cells": 24000,
+      "minimum_category_cells": 12,
+      "equal_cell_within_share": 0.6069359378989718,
+      "equal_cell_between_share": 0.39306406210102823,
+      "image_count_within_share": 0.6195883466864589,
+      "excluded": {
+        "overlap": 0,
+        "unknown_or_uncovered": 5252,
+        "nonfinite": 0,
+        "under_20_images": 50776
+      },
+      "result_path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/variance_fast_20261228/actual_national_maps_v1/agroscope_agri.json",
+      "sha256": "2f15906e8783b76b94a042ceff474187b6ad8f2ce75472179d81a99da1706c08"
+    },
+    {
+      "layer": "opal_sub",
+      "categories": 24,
+      "cells": 23999,
+      "minimum_category_cells": 132,
+      "equal_cell_within_share": 0.6836452089839055,
+      "equal_cell_between_share": 0.31635479101609415,
+      "image_count_within_share": 0.6962907123383926,
+      "excluded": {
+        "overlap": 0,
+        "unknown_or_uncovered": 5253,
+        "nonfinite": 0,
+        "under_20_images": 50776
+      },
+      "result_path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/variance_fast_20261228/actual_national_maps_v1/opal_sub.json",
+      "sha256": "bc6894900088b8a73d8c3cfbfebd2257f0ee5ac266e4507f1479b6e55e591a52"
+    },
+    {
+      "layer": "opal_main",
+      "categories": 5,
+      "cells": 23999,
+      "minimum_category_cells": 887,
+      "equal_cell_within_share": 0.7578134359460326,
+      "equal_cell_between_share": 0.2421865640539677,
+      "image_count_within_share": 0.8060637389437565,
+      "excluded": {
+        "overlap": 0,
+        "unknown_or_uncovered": 5253,
+        "nonfinite": 0,
+        "under_20_images": 50776
+      },
+      "result_path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/variance_fast_20261228/actual_national_maps_v1/opal_main.json",
+      "sha256": "a5df4846d1b146c4c051acaee13489e00b4bdcc0d89cb574a72bb88b7ef3507b"
+    },
+    {
+      "layer": "stl_naturraum",
+      "categories": 5,
+      "cells": 23991,
+      "minimum_category_cells": 956,
+      "equal_cell_within_share": 0.7516494498707367,
+      "equal_cell_between_share": 0.24835055012926316,
+      "image_count_within_share": 0.7851834098478363,
+      "excluded": {
+        "overlap": 0,
+        "unknown_or_uncovered": 5261,
+        "nonfinite": 0,
+        "under_20_images": 50776
+      },
+      "result_path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/variance_fast_20261228/actual_national_maps_v1/stl_naturraum.json",
+      "sha256": "d1cd7659cb84dde0d110f2b0ddd7c35839f7f15952f26dacc4464e2719ab9856"
+    },
+    {
+      "layer": "biogeo_12",
+      "categories": 12,
+      "cells": 24002,
+      "minimum_category_cells": 476,
+      "equal_cell_within_share": 0.72471800420761,
+      "equal_cell_between_share": 0.2752819957923901,
+      "image_count_within_share": 0.7272463111348363,
+      "excluded": {
+        "overlap": 0,
+        "unknown_or_uncovered": 5250,
+        "nonfinite": 0,
+        "under_20_images": 50776
+      },
+      "result_path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/variance_fast_20261228/actual_national_maps_v1/biogeo_12.json",
+      "sha256": "cba0886522956af8511ba186d71523f77210146faf459eef4dcf20c58472acc1"
+    },
+    {
+      "layer": "biogeo_6",
+      "categories": 6,
+      "cells": 24002,
+      "minimum_category_cells": 1464,
+      "equal_cell_within_share": 0.7573942610217178,
+      "equal_cell_between_share": 0.24260573897828208,
+      "image_count_within_share": 0.78291129135477,
+      "excluded": {
+        "overlap": 0,
+        "unknown_or_uncovered": 5250,
+        "nonfinite": 0,
+        "under_20_images": 50776
+      },
+      "result_path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/variance_fast_20261228/actual_national_maps_v1/biogeo_6.json",
+      "sha256": "19b6a5512039e0768a016b4af387bbddfebeebf5a61672fe207325455cf7766d"
+    }
+  ],
+  "cost": {
+    "complete_child_seconds": 7.38,
+    "peak_rss_bytes": 179257344,
+    "filesystem_inputs_raw": 1565280,
+    "filesystem_input_bytes": null,
+    "logical_read_forecast_bytes": 6568368391,
+    "cost_correction": "Reject page-size multiplication in original receipt/README and worker completion. GNU time filesystem-input counter is not a page count. Preserve raw counter; no physical-byte measurement admitted. Logical read forecast is separate."
+  },
+  "limits": [
+    "released globally fitted sparse-atom 256-direction summaries only",
+    "1-km mapped cell-centre membership; target is cell mean, not individual-image variance",
+    "image_count weights are frame support, not independent capture counts",
+    "layers differ in coverage; no matched-population map ranking",
+    "no new native, five-family, acquisition-control or geographic-replication result"
+  ]
+}
