@@ -101,10 +101,11 @@ two hours for active engineering/short jobs, four for stable long jobs, eight to
 twelve when no useful work is runnable. Update that same heartbeat, never add a
 second polling loop. Scheduling setup is not scientific completion.
 
-The native goal card cannot currently be rewritten or resumed through the exposed
-goal tools; it still records the earlier paused objective. The user's explicit
-resume remains controlling. This document, the active heartbeat and the shared
-ledger carry the reformulated working goal without creating a duplicate goal.
+An active native persistent goal was created on 28 December after a fresh status
+check returned no existing goal. It carries this same scientific objective and
+decision milestone. The native goal, this document, the existing heartbeat and
+the shared ledger refer to one programme; do not create duplicate workers or
+schedulers. The earlier paused native-card limitation is resolved.
 
 ## Admission, preservation and completion
 
