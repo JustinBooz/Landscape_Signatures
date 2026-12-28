@@ -1,0 +1,156 @@
+{
+  "schema": "qualification_resource_route_startup_checkpoint_v1",
+  "recorded_at": "2026-12-28T20:52:12.520523+00:00",
+  "status": "two_attempts_closed_no_measured_views",
+  "purpose": "Four fixed development views and first-view replay; integration correctness and completed-operation engineering costs only",
+  "protocol": {
+    "path": "v2/resource_route_startup_20261228.md",
+    "bytes": 5290,
+    "sha256": "a1c83186fbdd9ff8de69ab4348442cf2e2d5ed93a0694b359ca4f798d3810105"
+  },
+  "frozen_source": {
+    "resource_route": {
+      "path": "scripts/landscape_qualification/national/resource_route.py",
+      "bytes": 27039,
+      "sha256": "51a5a6a5daee08a6473f716d9e94d185adc781478ebd782c4411dfda0bff183d"
+    },
+    "wrapper": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_integration_20261228/run_bounded.py",
+      "bytes": 5468,
+      "sha256": "0ac5e668f2957da6e59958cc514e64b7aad374ea2d199f0aff969d768ddf8d79"
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "admission": {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_integration_20261228/actual_v1_admission.json",
+        "bytes": 7418,
+        "sha256": "ce29a669a8cebd393f02642b528f61947fd67d9b317ac160760d65f74d197c00"
+      },
+      "failure_receipt": {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_integration_20261228/actual_v1_preflight_failure.json",
+        "bytes": 611,
+        "sha256": "78415d5af5bf3b548bd108f0abb47c2fcca105cf111ee59d279adc19cee939e9"
+      },
+      "scope": "Admission source hash mismatch for mutable independent_review/review.md before operation mkdir/Popen",
+      "child_payload_started": false,
+      "terminal_exit_code": 1,
+      "wall_cpu_cost": "Not captured for preflight Python; no model child was created"
+    },
+    {
+      "attempt": 2,
+      "admission": {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_integration_20261228/actual_v2_admission.json",
+        "bytes": 7897,
+        "sha256": "82cc8560b3b923f6da89723029b527b765fa422e05ba3333c9f21c02cab5db76"
+      },
+      "terminal_receipt": {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_integration_20261228/actual_v2_operation/end.json",
+        "bytes": 1276,
+        "sha256": "42f72866fb8ca3545b478200886604cf8764b80faa00d4ba7cee08016d9e4e7a"
+      },
+      "disposition": {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_integration_20261228/actual_v2_failure_disposition.json",
+        "bytes": 2424,
+        "sha256": "6ed978f1c6da5ccdb9a5705ac19f8b0fab58bdb98cb164942949f23c7f65bc42"
+      },
+      "terminal_exit_code": 241,
+      "whole_child_metrics": {
+        "at": "2026-12-28T20:47:57.142187+00:00",
+        "exit_code": -15,
+        "stop_reason": "output/cache cap",
+        "wall_seconds": 6.110598169034347,
+        "child_cpu_seconds": 2.181346,
+        "child_rusage_peak_rss_bytes": 2019008512,
+        "sampled_tree_peak_rss_bytes": 1991090176,
+        "sampled_tree_peak_vram_bytes": 0,
+        "child_filesystem_input_blocks_512": 1053696,
+        "child_filesystem_output_blocks_512": 0,
+        "sampled_syscall_io_high_water": {
+          "rchar": 84778260,
+          "wchar": 6886,
+          "read_bytes": 512229376,
+          "write_bytes": 0
+        },
+        "sample_count": 3,
+        "output_and_cache_bytes": 4680040160,
+        "sampling_limit": "2 second process-tree samples may miss brief peaks or already-exited grandchildren; rusage includes reaped child descendants. rchar is syscall input incl libraries, not exact model/image logical reads and excludes mmap reads. CUDA allocator peak belongs in child receipt.",
+        "caps": {
+          "wall_seconds": 600,
+          "cpu_seconds": 1800,
+          "rss_bytes": 34359738368,
+          "vram_bytes": 21474836480,
+          "syscall_read_bytes": 34359738368,
+          "output_and_cache_bytes": 2147483648,
+          "cpu_affinity_count": 4,
+          "numerical_library_threads": 2,
+          "host_free_floor_bytes": 25769803776,
+          "disk_free_floor_bytes": 42949672960
+        },
+        "complete_command_measured": true
+      },
+      "interpretation": "Aborted startup costs only; frozen output_and_cache_bytes erroneously includes retained asset symlink targets; not completed extraction throughput"
+    }
+  ],
+  "actual_completed_views": 0,
+  "actual_replay_completed": false,
+  "actual_tensor_verifier_run": false,
+  "post_stop_storage": {
+    "regular_file_bytes": 3411,
+    "symlink_entry_bytes": 273,
+    "owned_logical_bytes": 3684,
+    "referenced_target_apparent_bytes_counted_by_old_wrapper": 4680038025,
+    "interpretation": "Metadata sums, not allocated disk blocks. Existing ViT-L target counted twice by old wrapper; model files were linked, not copied."
+  },
+  "retention": "Both attempts and admissions retained; original data/assets unchanged; no deletion authorized",
+  "current_disposition": "No third inference within this package. Correct generated-only storage accounting, retain independent failure review, then return to explicit root scope/resource admission. No national production.",
+  "unrun": [
+    "Actual same-forward true-layer direct-gather verification",
+    "Completed four-view write/readback/replay costs",
+    "National ordered 2112-coordinate consumer integration",
+    "Derived graph consumer integration",
+    "National/provider/encoder throughput and scientific comparisons"
+  ],
+  "repair_status": "Independently accepted; two generated tests pass in each implementation/review run; corrected wrapper has not run inference",
+  "independent_failure_review": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_integration_20261228/independent_review/startup_failure_review.json",
+    "bytes": 6379,
+    "sha256": "1458c7f1211975d174f66dadf261f848c0960a47ceba6506790be61b1767dadd",
+    "classification": "faulty_output_counter_no_scoped_storage_cap_breach",
+    "logical_owned_bytes": 3684,
+    "allocated_file_and_link_blocks_bytes": 28672,
+    "directory_blocks_excluded": true,
+    "independent_tensor_verification": false
+  },
+  "accounting_repair": {
+    "source": {
+      "path": "scripts/landscape_qualification/national/resource_route_bounded.py",
+      "bytes": 7396,
+      "sha256": "25fc9ab4571220e14526184dde7c8f1a274c8ee4bb431da0e0e25f7aff7fd8cc"
+    },
+    "tests": {
+      "path": "scripts/landscape_qualification/national/test_resource_route_bounded.py",
+      "bytes": 2672,
+      "sha256": "c15e38441e0937d1de52227be704d539757bb6965c43403280b2c3c3bade2aeb"
+    },
+    "author_receipt": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_integration_20261228/accounting_repair_author/receipt.md",
+      "bytes": 2393,
+      "sha256": "fba7ef1077ff45e04e021b87fbe23c931c80148f1641b180016516744023341e"
+    },
+    "test_count": 2,
+    "author_wall_seconds": 0.03,
+    "author_cpu_seconds": 0.02,
+    "author_peak_rss_bytes": 20410368,
+    "scope": "Count owned entry lengths with lstat; referenced-target apparent sizes separate; do not traverse directory symlinks; filesystem block allocation/directory metadata outside apparent-byte cap",
+    "independent_review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_integration_20261228/independent_review/accounting_repair_review.json",
+      "bytes": 2591,
+      "sha256": "d9db228ebd92eb70b8a1013fee2fbcf7623d143cafdfb9efdc0076c6c9ba4cf4",
+      "wall_seconds": 0.03,
+      "cpu_seconds": 0.02,
+      "peak_rss_bytes": 20570112
+    }
+  }
+}

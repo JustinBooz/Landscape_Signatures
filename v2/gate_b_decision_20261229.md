@@ -132,8 +132,18 @@ now passes independent generated checks for true blocks 6/12/18/24 on their own
 partitions, with FP64 accumulation and FP32 means. It does not add a second model
 forward. The current producer disables the hook checks this adapter requires, so
 integration must enable those checks on the same forward and measure that work.
-Producer integration, the compact writer/consumers and whole-operation timing
-remain unrun; this arithmetic component does not establish national feasibility.
+A [bounded producer integration](resource_route_startup_20261228.md) is now built
+and passes six generated tests, including lossless writer/readback checks. Its
+[two startup attempts](qualification_resource_route_startup_checkpoint_20261228.json)
+produced no measured views. The first refused a changed review-record hash before
+creating a model child. The second stopped during initialization because the
+wrapper counted existing model-weight symlink targets as new output/cache bytes.
+The retained terminal costs describe that aborted startup, not extraction
+throughput. Independent failure reconciliation and generated accounting repair are complete.
+The corrected wrapper passed two focused tests in both author and independent
+review runs; no third inference is admitted within this package.
+Actual same-forward verification, completed-operation timing, the national
+ordered-pattern consumer and derived graph consumers remain unrun.
 
 The [bounded identity primitive](qualification_city_identity_primitive_checkpoint_20261228.json)
 checks exact `global_index` membership and passed independent generated-fixture
