@@ -1,3 +1,10 @@
+## 2026-12-29 — Recurring local visual differences across three native encoders
+
+The frozen 135 disjoint contrasts on 270 participating repeat places show positive cross-visit alignment in DINOv3-7B (**0.4680**), AIM-7B (**0.3714**) and V-JEPA2 (**0.4207**). Their within-acquisition shuffled diagnostics are centred near zero. Alignment remains positive in all three creator/components, after omitting each component, and after excluding development-panel/dev-sample contacts. The [complete Step 3 report](task3_native_repeat_20261229.md) retains all type, acquisition and exposure sensitivities, raw numerators/denominators, table and figure.
+
+Claude Fable independently reconstructed the selected-row means and reproduced every C/D/E contrast and all 199 shuffled controls: **92 checks, zero failures**, maximum difference 2.8e-17. [Numerical review checkpoint](qualification_task3_fable_review_checkpoint_20261229.json); [execution checkpoint](qualification_task3_native_repeat_checkpoint_20261229.json). This is accepted descriptive evidence for recurring within-type local visual differentiation in this selected panorama cohort, not national inference, independent acquisition campaigns or all-five-family validation. Most comparisons are about 100–130 m apart; four STL types and three creators contribute, with unknown camera hardware and type/creator confounding. Type35 has only two contrasts and does not support a separate control-separation claim. No p-values or population confidence intervals are claimed.
+
+
 ## 2026-12-29 — Expert-category assignments correspond to visual structure beyond local shuffles
 
 Accepted at descriptive scope after Claude Fable independently replayed all

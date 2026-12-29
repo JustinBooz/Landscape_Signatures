@@ -1,6 +1,6 @@
 # Step 3: do visual differences between places persist across visits?
 
-**Status: computed and delivered, with author checks; independent numerical review remains unrun.**
+**Status: accepted at descriptive scope after Claude Fable’s independent numerical review.**
 
 Local visual differences show positive average recurrence across recorded visits in all three frozen native encoders. This is evidence for persistent visual differentiation **within the selected mapped types**, beyond the particular photograph at one visit. It supports the place-linked part of the landscape-signature argument at this cohort’s scope. It does not establish national representativeness, landscape meaning independent of capture characteristics, or a choice between continuous gradients and discrete classes.
 
@@ -67,9 +67,11 @@ This is one provider’s selected panorama population, four participating types 
 
 The result strengthens a specific proposition: **some visual differences within official types recur at the same places across recorded visits, across three image encoders**. It does not by itself show which landscape elements produce those differences, that configuration adds information beyond content, that human observers perceive the same distinctions, or that all five representation families have national coverage.
 
-Author checks covered input bindings, the disjoint comparison graph, arithmetic bounds, denominators, shared permutation mappings and output hashes. The coordinator reconciled retained C/D/E sums and inspected the figure; this is not an independent feature-level replay. New numbers remain outside the accepted RESULTS ledger until a separately requested numerical review.
+Author checks covered input bindings, the disjoint comparison graph, arithmetic bounds, denominators, shared permutation mappings and output hashes. The coordinator reconciled retained C/D/E sums and inspected the figure. The separately requested **Claude Fable 5.2 review now independently reproduces selected-row means, all contrasts and all 199 shuffled controls: 92 checks passed, zero failed.** Means and C/D/E agree exactly; shuffled summaries differ by at most 2.8e-17. [Review checkpoint](qualification_task3_fable_review_checkpoint_20261229.json). The result is recorded in [RESULTS](RESULTS.md).
 
-The selected Step 3 computation is complete. **No Step 4 or automatic successor is running; the heartbeat remains paused.** The next finite action is an independent review of the saved Step 3 means, contrasts and controls. It can reuse this small evidence bundle rather than re-extracting images or scanning the national banks.
+Fable notes that type 35 has only two contrasts and is only narrowly above its shuffled extremes; it must not be presented as independently separated from its control. The primary pooled claim is unchanged. The numerical replay took 2.33 s whole-command wall / 3.98 CPU s, read 112.34 MB including 52.83 MB selected feature rows, and peaked at 470 MB RSS. The entire review invocation took 190 s; the CLI estimated $1.821, not an account-credit measurement.
+
+Step 3 and its requested numerical review are complete. The user has now selected the separate [Step 4 configuration calculation](task4_configuration_repeat_protocol_20261229.json). The heartbeat remains paused; no further successor is authorized.
 
 ## Resources and reproducibility
 

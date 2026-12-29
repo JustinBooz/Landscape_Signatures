@@ -1,0 +1,50 @@
+{
+  "schema": "qualification_task3_fable_review_checkpoint/1",
+  "at": "2026-12-29T11:29:09.709767+00:00",
+  "status": "accepted_descriptive_native_repeat_measurement",
+  "reviewer": "claude-fable-5-2",
+  "session": "8e31abf9-ef23-4664-a0a0-a6be74c7d9a6",
+  "checks_total": 92,
+  "checks_failed": 0,
+  "max_absolute_difference": 2.7755575615628914e-17,
+  "review_files": {
+    "review.md": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task3_fable_review_20261229/review.md",
+      "bytes": 5091,
+      "sha256": "75c4e7ed4ea386b237be75f79259ddfcd862b3c323571978a6a5a053e3c8a9d9"
+    },
+    "receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task3_fable_review_20261229/receipt.json",
+      "bytes": 4491,
+      "sha256": "09600fb386252735ce8dbcbb320538afd631d581529ba689a763ce7f61fd1d4f"
+    },
+    "fable_task3_replay.py": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task3_fable_review_20261229/fable_task3_replay.py",
+      "bytes": 18914,
+      "sha256": "ab3d5c83f4dcf17bdd51aab06e0a4a00d5c7616beb56e62d8ce6d255ef16b2a7"
+    },
+    "replay_results.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task3_fable_review_20261229/replay_results.json",
+      "bytes": 28189,
+      "sha256": "25edb0e4734a32c71567f539c042e862a78cc392ac5d278690d6553aa08f1639"
+    },
+    "replay_time.txt": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task3_fable_review_20261229/replay_time.txt",
+      "bytes": 796,
+      "sha256": "6a67735beca17a05e090550790cd52be43dc4342aa647817a8f8990ed5c53b31"
+    },
+    "session.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task3_fable_review_20261229/session.json",
+      "bytes": 327,
+      "sha256": "b329ce9a99e17ec0707ab37a3f822d2392a7adf639275b305ea24355dff971ce"
+    },
+    "exit.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task3_fable_review_20261229/exit.json",
+      "bytes": 102,
+      "sha256": "d0fa57766e4302c8bb44160b4e21a2294dfa3b339f903b288156de20908ecdcd"
+    }
+  },
+  "scope": "Exact selected-row means/contrasts and independent199-permutation replay. Metadata selection/lineage inherits accepted sources and stats, no national or acquisition-independent inference.",
+  "review_invocation_seconds": 190.2461952349404,
+  "CLI_estimated_USD_not_account_credit_counter": 1.8214884000000002
+}

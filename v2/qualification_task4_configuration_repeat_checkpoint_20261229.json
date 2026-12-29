@@ -1,0 +1,151 @@
+{
+  "schema": "qualification_task4_configuration_repeat_checkpoint/1",
+  "at": "2026-12-29T11:39:02.845859+00:00",
+  "status": "computed_author_coordinator_checked_independent_review_unrun",
+  "report": "v2/task4_configuration_repeat_20261229.md",
+  "source": {
+    "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/task4_configuration_repeat.py",
+    "bytes": 21541,
+    "sha256": "35670888976663d6b8125bbb4a4a3681e58330148e9df11f4454e5788f4e97ce"
+  },
+  "support_source": {
+    "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/task4_repeat_score_support.py",
+    "bytes": 6111,
+    "sha256": "734124345d4aed96256beb51bf29ffefba0333381a1f96d836d1c83b5099a25c"
+  },
+  "protocol": {
+    "path": "/home/jubooz/landscape_signatures/v2/task4_configuration_repeat_protocol_20261229.json",
+    "bytes": 7932,
+    "sha256": "c700523757d1d4f77c8e81d40b1cd87f9982cfb8679cb1ecfc8884c86f6bbebd"
+  },
+  "files": {
+    "result.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_configuration_repeat_20261229/result.json",
+      "bytes": 506658,
+      "sha256": "6af8e604ccb37abbf3ff49e5c9275657db9a5c84bd8f83470c64a9febbc2f6ce"
+    },
+    "contrast_metrics.csv": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_configuration_repeat_20261229/contrast_metrics.csv",
+      "bytes": 342073,
+      "sha256": "dece6b218daf136d16c927d3bdda773d3c624d5350aeafda02843da52e2c0abc"
+    },
+    "endpoint_hq_means_and_storage_bounds.npz": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_configuration_repeat_20261229/endpoint_hq_means_and_storage_bounds.npz",
+      "bytes": 22646784,
+      "sha256": "9e0abe8fbc89411845fb21317284f3f82ea3cb91e9799859ca7a4dbfbe04b015"
+    },
+    "support.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_configuration_repeat_20261229/support.json",
+      "bytes": 1360172,
+      "sha256": "3560dd6ecab622fb05caa98c57c6191817be62bc48b6033da392c4c2628ea7a3"
+    },
+    "preflight.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_configuration_repeat_20261229/preflight.json",
+      "bytes": 1980,
+      "sha256": "ce70bd3b95354d2a52d6dd43c4e32022fdfcf50b6a117450409334c7e1d11849"
+    },
+    "root_GO.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_configuration_repeat_20261229/root_GO.json",
+      "bytes": 944,
+      "sha256": "a3123e22cf5fb32a21446862ae78abec919a725c18b383de177eb84fab320bc8"
+    },
+    "root_output_check.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_configuration_repeat_20261229/root_output_check.json",
+      "bytes": 364,
+      "sha256": "5ab0bcce187ce7ead3aaacb667636da3ecab6b09402e88e939dae319fe9c0b05"
+    },
+    "operation_receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_configuration_repeat_20261229/operation_receipt.json",
+      "bytes": 4786,
+      "sha256": "042482b3ae036103bd9bb05664eb5e94504a6492c4cc1ac60bff1ef84d8b82d3"
+    },
+    "step4_repeat_figure.png": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_configuration_repeat_20261229/step4_repeat_figure.png",
+      "bytes": 106702,
+      "sha256": "68d31b6149ffe1e06a7d1ee9e40bdba492647166ce42c7aeb36e3060eb2485f1"
+    },
+    "step4_repeat_figure.svg": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_configuration_repeat_20261229/step4_repeat_figure.svg",
+      "bytes": 73305,
+      "sha256": "08f1eca977a472e010484e207ab17d950004fed36176ec369566c7d1ea86b007"
+    },
+    "render_figure.py": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_configuration_repeat_20261229/render_figure.py",
+      "bytes": 1408,
+      "sha256": "b0674bacb400d20450b45e4f0cf610d3116d241e9d0a4f377b76bbb4b2483aad"
+    }
+  },
+  "population": {
+    "places": 335,
+    "endpoints": 670,
+    "selected_views": 2680,
+    "contrasts": 135,
+    "components": 3,
+    "exclusion": "all roster places and both visits in each held-out component"
+  },
+  "selected_results": {
+    "0.01": {
+      "raw_H_C_over_D": 0.4888695211487773,
+      "raw_C_over_D": 0.5151482937627859,
+      "residual_C_over_D": 0.38319814516605055,
+      "residual_C_over_raw_D": 0.31113410210851467,
+      "residual_sq_A_over_raw": 0.8239324838012883,
+      "residual_sq_B_over_raw": 0.800146174920015
+    },
+    "0.1": {
+      "raw_H_C_over_D": 0.4888695211487773,
+      "raw_C_over_D": 0.5151482937627859,
+      "residual_C_over_D": 0.38138238448076006,
+      "residual_C_over_raw_D": 0.25486133660998583,
+      "residual_sq_A_over_raw": 0.6717403842997658,
+      "residual_sq_B_over_raw": 0.6648304381366266
+    },
+    "1.0": {
+      "raw_H_C_over_D": 0.4888695211487773,
+      "raw_C_over_D": 0.5151482937627859,
+      "residual_C_over_D": 0.39201487466372165,
+      "residual_C_over_raw_D": 0.25727570374912234,
+      "residual_sq_A_over_raw": 0.6545349644636457,
+      "residual_sq_B_over_raw": 0.6580174384259819
+    },
+    "10.0": {
+      "raw_H_C_over_D": 0.4888695211487773,
+      "raw_C_over_D": 0.5151482937627859,
+      "residual_C_over_D": 0.4410992273990241,
+      "residual_C_over_raw_D": 0.3449800946411449,
+      "residual_sq_A_over_raw": 0.7800139572672932,
+      "residual_sq_B_over_raw": 0.7841354287453507
+    },
+    "100.0": {
+      "raw_H_C_over_D": 0.4888695211487773,
+      "raw_C_over_D": 0.5151482937627859,
+      "residual_C_over_D": 0.493203056594287,
+      "residual_C_over_raw_D": 0.45850890681268336,
+      "residual_sq_A_over_raw": 0.9283503324561697,
+      "residual_sq_B_over_raw": 0.9309390497669443
+    }
+  },
+  "resources": {
+    "selected_feature_bytes_read": 11320320,
+    "conservative_logical_input_upper_bytes": 150408319,
+    "logical_input_accounting": "conservative upper bound, not exact metering; excludes filesystem stat metadata I/O",
+    "wall_seconds": 2.5206886660307646,
+    "cpu_seconds": 2.34535677,
+    "peak_rss_bytes": 270577664,
+    "output_bytes": 23495485
+  },
+  "final_output_directory_bytes": 25045176,
+  "feature_attempts": 1,
+  "review_scope": "Author generated checks; coordinator source review, saved675row reconciliation and figure inspection; no independent Step4 replay.",
+  "limitations": [
+    "Final-storage residual sign bounds fail at r0.01 and0.1; all bounds conditional on fittedB; training quantization perturbation unbounded.",
+    "Exposed visual model; sameprovider4types3creator/components, missing camera hardware, concentrated support.",
+    "Finite linear adjustment cannot establish content-independent information; national primary E4 incomplete."
+  ],
+  "operational_deviations": [
+    "Worker omitted instructed OS timeout/CPU-limit wrapper; code checks resource caps after completion. Actual measured operation stayed within all numerical caps.",
+    "Exact whole-command wall time unavailable; nearest-second gate intervals and numerical core times retained."
+  ],
+  "heartbeat": "PAUSED",
+  "successor_authorized": false
+}

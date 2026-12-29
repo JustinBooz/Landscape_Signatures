@@ -1,0 +1,93 @@
+{
+  "schema": "task4_configuration_repeat_protocol/1",
+  "frozen_at": "2026-12-29T11:28:14.625064+00:00",
+  "authorization": "User: Review with Claude fable and move on to step4. One finite descriptive conditional calculation; no successor or independent Step4 review.",
+  "pre_outcome": "No Step4 scores or H/Q outcomes read before this protocol. Native Step3 outcomes and separate54-place development E4 outcomes are already known. All fixed penalties reported without selection. Numerical SVD cutoff specified during preparation before any score access.",
+  "scope": "Descriptive conditional persistence in the exposed frozen visual model on the exact335-place Step2 roster and135contrast graph. This does not admit independent national primaryE4, unseen-representation generalization or broad content-independent interpretation.",
+  "prerequisites": {
+    "step3_review": "Claude Fable5.2 actual independent replay accepted92checks0fails, maxabs2.7755575615628914e-17",
+    "score_support": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_configuration_repeat_20261229/support.json",
+      "bytes": 1360172,
+      "sha256": "3560dd6ecab622fb05caa98c57c6191817be62bc48b6033da392c4c2628ea7a3"
+    },
+    "support_source": {
+      "path": "scripts/landscape_qualification/national/task4_repeat_score_support.py",
+      "bytes": 6111,
+      "sha256": "734124345d4aed96256beb51bf29ffefba0333381a1f96d836d1c83b5099a25c"
+    },
+    "model": "9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475",
+    "axes_sha256": "48af656b81e4d8787be900145a847f69847b7abd48b9c8f0944783d48d2d8528",
+    "full_inverse": "Reuse qualified FrozenHQTransform: theta=z@scene_V.T+scene_mean; H=theta[:2048],Q=theta[2048:]. No slicing mixed scene coordinates.",
+    "producer_lineage": "Bound release/scores.json producer score.py and model/axes identity, exact canonical view/capture/support/observed-cell joins. Attached state has geographic head but production/final.json records unchanged visual W/B and visual-only scorer. No new state/tower inference.",
+    "storage": "Archived per-view float16 scores, FP64 complete inverse and equal4-view means. Inherited precision, no further reduction; retain propagated single-cast bounds.",
+    "source_integrity": "Per-selected-shard pre/post stat identity, bound release manifest and selected-row hashes. Historical sampled hashes retained but not recomputed (64MiB per shard); no claim whole-shard fresh content verification."
+  },
+  "protection": "Every original Step2 whole-group capture-fit/train rule persists. Read numerical bytes only for2680exact selected score rows using ZIP_STORED direct offsets; no decoding protected/unselected scores. No protected row use, local extension, new extraction, source modification or storage retirement.",
+  "folds": {
+    "unit": "Three participating conservative connected components from frozen Step2; sharing original groups, any sequence, creator or10km block connects places.",
+    "training": "For each tested component, exclude all its selected places including unpaired and BOTH visits; train all remaining roster places.335total with heldout full-component sizes57,241,35; trainingplaces278,94,300.",
+    "testing": "Original135fixed disjoint comparisons; one trained slope shared by bothplaces/bothvisits of each contrast. No rematching or fit using heldout component.",
+    "limits": "Underlying H/Q visual model was already fitted on capture-fit observations. New residual fit exclusion cannot undo that exposure. Components do not establish independent geographic populations."
+  },
+  "fitting": {
+    "acquisition": "Training-only exact original sequence_id groups across visits. Subtract each traininggroup H and Q means (equalendpoint weights); equivalent projection on sequence indicator columnspace. No officialtype regressors.",
+    "model": "min_B ||Q0-H0 B||_F^2 + alpha||B||_F^2; no individualH scaling.",
+    "alpha": "r*trace(H0 H0.T)/n_training_endpoints for summedloss",
+    "r": [
+      0.01,
+      0.1,
+      1,
+      10,
+      100
+    ],
+    "solver": "Reuse certified finite E4 prepare_fit/fit_at_r kernels if compatible, or equivalent SVD; no corpusallpairs matrix or2048square inverse.",
+    "unknown_acquisition": "Heldout sequence intercepts are not estimable; absoluteendpoint predictions are not evaluated. Contrastedplaces share sequence at eachvisit so additiveintercepts cancel. H differences timesB predict Q differences.",
+    "selection": "All15fixedfits and all135contrasts at everyr; report unsupportedfits explicitly, no threshold/model selection or silent population drop.",
+    "numerical_rank": "For thin SVD H0=U diag(s) Vt retain s > eps64*max(H0.shape)*max(s); zero residual scale is unsupported. Groupmean projection has rank equal to nonempty training sequence groups. Ridge coefficients use retained singular directions and all fivefixedr."
+  },
+  "metrics": {
+    "raw": "H and Q C=dot(deltaA,deltaB); D=.5*(norm(deltaA)^2+norm(deltaB)^2). Equal fixedcontrastweights; sumC/sumD.",
+    "residual": "P_v=deltaH_v@B; R_v=deltaQ_v-P_v; report sumR_A dotR_B, sumDres, C_res/Dres and C_res/DrawQ.",
+    "prediction_adequacy": "For A and B separately sum||R_v||^2/sum||deltaQ_v||^2; below1 means finite linear predictor improves heldout matched differences, not contentindependence. Retain prediction C and two cross terms verifying C_res=C_Q-cross1-cross2+C_P.",
+    "denominator": "128*float64epsilon*sumE with E=.5*sum4endpoint squared norms. Residualendpoint for numeric scale only is Q-H@B; unestimated intercept cancels in differences. Null ratio if denominator does not exceed threshold; preserve signed C.",
+    "summary": [
+      "pooled",
+      "type",
+      "creator/component",
+      "leave-one-component-out",
+      "fixed panel-contact removal",
+      "fixed dev_sample-contact removal",
+      "combined exposure removal"
+    ],
+    "inference": "Descriptive only, no pvalues/CIs or new permutation null. Frozen linear-control diagnostic does not replace content/nuisance-distance-matched incremental tests, positional reassignment or nonlinear adequacy analysis."
+  },
+  "precision": {
+    "bounds": "Use perview single-rounding coordinatebounds propagated through abs(scene_V.T), then mean bounds. Pairdifference bounds addendpointbounds. Bound Cerror by ||deltaA||*||errorB||+||deltaB||*||errorA||+||errorA||||errorB||; Derror by sum_v(||deltav||||errorv||+.5||errorv||^2).",
+    "residual": "Conditional on fittedB only, endpoint bound=Qbound+Hbound@abs(B). Does not bound changes to B from quantized trainingH/Q.",
+    "limits": "These are final archivalfloat16 cast bounds only; upstream int8/fp16 inference and model arithmetic are separate. Report unresolvedprecision as a limitation; never reinterpret bound failure as evidence of absent landscape signal."
+  },
+  "resources": {
+    "cpu_seconds": 180,
+    "wall_seconds": 300,
+    "rss_bytes": 2147483648,
+    "logical_input_bytes": 536870912,
+    "output_bytes": 100663296,
+    "feature_attempts": 1,
+    "threads": 1,
+    "GPU": false,
+    "paid_compute": false,
+    "active_work_stop_by": "2026-12-29T11:41:51Z"
+  },
+  "deliverables": [
+    "original-row binding and source/protocol/operation receipts",
+    "FP64 H/Q endpointmeans and propagatedstoragebounds",
+    "fit ranks/EDF/alpha/trainingcounts",
+    "all percontrast raw/residual/prediction terms",
+    "full r-grid result and heldoutdifference-error table",
+    "figure and scientific report with explicit limits"
+  ],
+  "review": "Before featureGO: author generated checks for training-only acquisitionpartialling, heldout exclusion, knownleast-squares solution, B=0 and contrastidentities. IndependentStep4 numericalreview requires separate userselection.",
+  "stop": "Deliver Step4 result or exact blockingdependency and stop; heartbeatPAUSED, no Task5.",
+  "final_pre_read_definition_at": "2026-12-29T11:29:46.989843+00:00"
+}

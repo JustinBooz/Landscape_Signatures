@@ -1,7 +1,7 @@
 {
   "schema": "qualification_task3_native_repeat_checkpoint/1",
   "at": "2026-12-29T11:16:57.575977+00:00",
-  "status": "computed_author_checked_independent_numerical_review_unrun",
+  "status": "accepted_after_Fable_independent_numerical_replay",
   "report": "v2/task3_native_repeat_20261229.md",
   "source": {
     "path": "scripts/landscape_qualification/national/task3_native_repeat.py",
@@ -167,7 +167,12 @@
     "GPU": false,
     "paid_compute": false
   },
-  "review_scope": "Fable independently replayed Step2; Sol author checked Step3 and coordinator reconciled retained aggregates/figure. No independent Step3 feature arithmetic replay.",
-  "next_step": "User-selected independent review may reuse retained FP64 means and mappings; no automatic successor.",
-  "heartbeat": "PAUSED"
+  "review_scope": "Fable independently recovered selected-row FP64 means and reproduced all135C/D/E contrasts and199control mappings/ratios.92checks0fails; numerical agreement within2.8e-17. Population and upstream-lineage limits persist.",
+  "next_step": "User selected Step4 configuration-beyond-content calculation; separate report/checkpoint.",
+  "heartbeat": "PAUSED",
+  "independent_review_checkpoint": {
+    "path": "v2/qualification_task3_fable_review_checkpoint_20261229.json",
+    "bytes": 2510,
+    "sha256": "d3d7681cd2c1d5442f31efab07be8e351866e717deced475f630403e57447d35"
+  }
 }
