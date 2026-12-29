@@ -1,6 +1,6 @@
 {
   "schema": "qualification_panorama_repeat_expansion_checkpoint_v1",
-  "status": "completed_descriptive_result_independent_replay_accepted",
+  "status": "scientific_interpretation_withdrawn_pending_image_based_orientation_qualification",
   "completed_at": "2026-12-29T16:12:38.661628+00:00",
   "question": "Do within-category visual differences between nearby places recur across visits?",
   "report": "v2/panorama_repeat_expansion_20261229.md",
@@ -3031,7 +3031,7 @@
     ]
   },
   "scientific_disposition": {
-    "admit": "Descriptive recurrence of relative visual place differences in the sampled within-category cohort",
+    "admit": null,
     "not_established": [
       "National representativeness or validation",
       "Source or seasonal invariance",
@@ -3179,11 +3179,23 @@
   ],
   "report_binding": {
     "path": "/home/jubooz/landscape_signatures/v2/panorama_repeat_expansion_20261229.md",
-    "bytes": 17583,
-    "sha256": "4596aa51b9540dda991b03e498c90381dbb9bde8f5e13d73c0ac4440dde4e18e"
+    "bytes": 549,
+    "sha256": "6edce78764b28d2b07fee79f2522908edfbd60993541508b2e8065909ba01b7a"
   },
   "automatic_successor": false,
   "heartbeat_restarted": false,
   "unique_data_deleted": false,
-  "paid_cloud_compute_started": false
+  "paid_cloud_compute_started": false,
+  "orientation_withdrawal": {
+    "at": "2026-12-29T17:47:11.313917+00:00",
+    "notice": "v2/panorama_repeat_orientation_withdrawal_20261229.md",
+    "original_checkpoint": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_repeat_expansion_20261229/orientation_withdrawal/qualification_panorama_repeat_expansion_checkpoint_20261229.json",
+      "bytes": 110113,
+      "sha256": "cab394c8664e40ba7daa5976aae76ee111d13049cce6f4d2e1921c47a35cc8fa"
+    },
+    "numerical_replay_only_still_reproducible": true,
+    "corrected_result_exists": false,
+    "heading_metadata_is_not_alignment_ground_truth": true
+  }
 }
