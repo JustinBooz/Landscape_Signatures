@@ -2,8 +2,8 @@
 
 **Step 2 complete: GO for the frozen, descriptive native-encoder E2 comparison.**
 There are **335 repeat locations** and **135 disjoint place-to-place contrasts**.
-This is not admission for independent national inference or E4. No repeat effects
-have been calculated; Step 3 remains a separately selected task.
+This is not admission for independent national inference or E4. Step 2 itself
+read no feature values. The subsequently selected [Step 3 calculation](task3_native_repeat_20261229.md) is now complete; independent numerical review remains unrun.
 
 ## Concrete deliverable
 
@@ -141,13 +141,44 @@ excluding its receipt. Main-body timing excludes startup/imports and final recei
 writing. The [complete successful command](/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_roster_20261229/launch_receipt.json) took **1.85 s wall / 5.20 CPU s**; the failed import used 0.07 CPU s. Root's
 output checks read another 8.82 MB. No GPU, image or embedding-value reads occurred.
 
-The first launch mistakenly used system Python and failed importing NumPy before
-input access. One explicit root-authorized startup correction used the required
-conda environment within cumulative limits. This is a disclosed exception to the
-one-launch protocol, not a successful first attempt; the
+The first launch mistakenly used system Python and failed at the SciPy import before
+input access. Before the corrected conda launch, the selector was also aligned with
+the frozen protocol: unregistered panel/dev-sample exclusions were removed, unknown
+camera values were canonicalized, and accounting assertions were added. These changes
+preceded selector input access; the pre-edit source was not retained. This was a
+root-authorized startup and source correction, not a compliant first launch; the
 [startup disposition](/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_startup_20261229/root_authorization.json)
 preserves it. There was no threshold change or rerun after inspecting feature effects.
 
-The finite next task is Step 3: calculate the registered recurring-difference
-statistics on these 135 comparisons using the common view manifest. It has not
-started. No new census, matching search, automatic successor or heartbeat is needed.
+The user selected Step 3 on 29 December. Its [execution protocol](task3_native_repeat_protocol_20261229.json) freezes the existing 135 contrasts, bank-specific row reads, denominator rule, correspondence diagnostic and exposure sensitivities. No new census or matching search is needed.
+
+## Independent Fable review, 29 December
+
+The subsequently requested **Claude Fable 5.2** review inspected source and metadata
+and independently replayed the seven retained input tables without importing the
+selector. It reproduced all selected places, comparison pairs, strata, components,
+exclusions and view bindings with **zero mismatches**. No Step 2 rerun was needed.
+The [review checkpoint](qualification_task2_fable_review_checkpoint_20261229.json)
+binds the actual model, independent script, outputs, review and coordinator disposition.
+
+Fable identified qualifications carried into Step 3 before feature access. Among
+selected places, 37 have a development-panel endpoint (26 participating) and seven
+have a dev-sample endpoint (five participating); these are fit-only observations,
+not held-out evaluation. Step 3 therefore includes fixed-matching removal
+sensitivities. The median comparison separation is 113.8 m, with 75% at or below
+132.8 m. Each participating dependence component corresponds to one creator;
+type 33 occurs only in the largest component and type 14 only in the smallest.
+These observations do not separate creator effects from type effects.
+
+The independent replay reused accepted protection/type/source flags and did not
+rederive national polygon assignments, inspect feature values or validate bank
+contents. The coordinator traced the sequence-interval rule to the upstream
+`repeat_shared_support.py`: intervals cover retained capsule observations only.
+The downstream `measured_intersection` flag means joint fit/train/group/view
+support; it is not itself the interval predicate. This is a source clarification,
+not a new national replay.
+
+The review's numerical replay took 1.14 s whole-command wall and 2.81 CPU s,
+with about 557 MB peak RSS and 79.22 MB logical source reads. The complete Fable
+invocation took 188 s; its CLI reported an estimated $1.954 model cost, not an
+account-credit charge. Step 3 numerical validation remains a separate task.

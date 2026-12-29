@@ -74,8 +74,8 @@ successor authorized by this clarification. Proposed extensions live in FUTURE_W
 
 **Task 1 and its independent review are complete and accepted at descriptive scope.**
 See its [table, figure and limitations](task1_geographic_stability_20261229.md).
-**[Task 2](task2_repeat_eligibility_20261229.md) is complete: 335 repeat locations and 135 frozen contrasts, with Claude methods review.** GO is descriptive native E2 only; national inference and E4 are not admitted.
-Task 3 is ready for a separately selected bounded numerical run; Task 4 retains its H/Q lineage and fold-safe fitting prerequisites; Tasks 5–14 have not started. Tasks 1–6 use existing scientific inputs;
+**[Task 2](task2_repeat_eligibility_20261229.md) is complete and independently replayed by Claude Fable: 335 repeat locations and 135 frozen contrasts.** GO is descriptive native E2 only; national inference and E4 are not admitted.
+**[Task 3](task3_native_repeat_20261229.md) is computed and delivered; independent numerical review remains unrun.** Its fixed table/figure and sensitivities are complete. Task 4 retains its H/Q lineage and fold-safe fitting prerequisites; Tasks 5–14 have not started. Tasks 1–6 use existing scientific inputs;
 7–11 address the missing families and feasibility; 12–14 are conditional national
 execution and synthesis. Scientific definitions remain in the existing
 [publication contract](publication_experiments_20261228.md); this queue does not
@@ -98,9 +98,7 @@ silently change preregistered endpoints or classify a designed test as built.
 | **13. Run one national matched-family analysis at one declared scale** | On completed common support, run one selected E1/E2/E3/E4 analysis for the named family comparison and scale, with its acquisition and encoder controls. Account explicitly for missing geography/observations. | One scientific table/figure, uncertainty and coverage statement. Record unrun combinations. Further family/scale combinations are separately selected batches, not an open-ended loop. | Required Task 12 outputs or equivalent existing banks; applicable scientific protocol and reviewed consumer. |
 | **14. Assemble the scientific release** | Consolidate accepted estimates, geographic/encoder/provider sensitivity, methods and limitations. Reuse accepted checks; only investigate contradictions. | Claim-by-evidence table, final figures, methods/results text and explicit unfinished tests. No claim of national five-family completion unless the required coverage/scale matrix is actually complete. | Reviewed results at the achieved scope; can produce an interim release before national expansion. |
 
-Task 1 and its review are complete. Task 2 has frozen the panorama roster and
-protocol. Step 3 can compute the 135 descriptive contrasts on a separate request;
-no new candidate census or matching search is needed. Task 5 is an independently
+Task 1 and its review are complete. Task 2 has frozen and independently checked the panorama roster and protocol. Step 3 has computed the 135 descriptive contrasts; a separately selected review can use the saved small FP64 evidence bundle without a new candidate census, matching search or image extraction. Task 5 is an independently
 selectable existing-data question. Tasks 7–11 can be selected
 later to price national expansion without allowing engineering to consume the
 entire scientific programme. You do not have to fund the full queue at once.

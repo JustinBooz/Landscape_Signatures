@@ -1,0 +1,173 @@
+{
+  "schema": "qualification_task3_native_repeat_checkpoint/1",
+  "at": "2026-12-29T11:16:57.575977+00:00",
+  "status": "computed_author_checked_independent_numerical_review_unrun",
+  "report": "v2/task3_native_repeat_20261229.md",
+  "source": {
+    "path": "scripts/landscape_qualification/national/task3_native_repeat.py",
+    "bytes": 25303,
+    "sha256": "1f25f9c22a29151b08d4e2ea45af576e2640ef0e691bfc2911eb575b736a667d"
+  },
+  "protocol": {
+    "path": "v2/task3_native_repeat_protocol_20261229.json",
+    "bytes": 7676,
+    "sha256": "4bdb3503a8ff094a350bf12dc6aa5643b2466d9fe36198d8c73c612ce01c1fbe"
+  },
+  "step2_independent_review_checkpoint": {
+    "path": "v2/qualification_task2_fable_review_checkpoint_20261229.json",
+    "bytes": 2739,
+    "sha256": "b3706282d91b2a1f62c3ad3c6a280eea3c0e748166aa124c564f69321bf1d866"
+  },
+  "bindings": {
+    "completion.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task3_native_repeat_20261229/completion.json",
+      "bytes": 3222,
+      "sha256": "70ce2aebf71b41052d36772038eb6559287600c4e17f15b3538ace684a8866dc"
+    },
+    "launch_receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task3_native_repeat_20261229/launch_receipt.json",
+      "bytes": 1508,
+      "sha256": "1271f6eeebec48b66f7c1938ff810f3f80c1daceac72c3af8fc104021385860b"
+    },
+    "preflight.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task3_native_repeat_20261229/preflight.json",
+      "bytes": 6249,
+      "sha256": "aa0721e7c1bc24ef69f8f70bcc5d683a6f4a97b81b7a3c2ba5d57a32978dee7c"
+    },
+    "preflight_before_presentation.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task3_native_repeat_20261229/preflight_before_presentation.json",
+      "bytes": 6249,
+      "sha256": "19fb4227e8f4525e9b9173e188c03ea9531fd66a5b6e30bcb76c4298a46d6415"
+    },
+    "root_GO.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task3_native_repeat_20261229/root_GO.json",
+      "bytes": 838,
+      "sha256": "15fb3091da6999b5d2c126f6d3173bf60544897ddd66f93dcb0a9236c6a81ede"
+    },
+    "root_GO_final.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task3_native_repeat_20261229/root_GO_final.json",
+      "bytes": 1027,
+      "sha256": "7c9989eaf5c4498e9b5399c21f47b3979f1db1c30dfd8bd8d71348bf70093de2"
+    },
+    "root_handoff_checks.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task3_native_repeat_20261229/root_handoff_checks.json",
+      "bytes": 702,
+      "sha256": "58d8d384ce7746f05f01c8498da7b6824b963a8a9565c110b79d03c61c6a548c"
+    }
+  },
+  "declared_outputs_from_author_receipt": {
+    "7b_contrasts.jsonl": {
+      "bytes": 40466,
+      "sha256": "342c4a8e6be65d8f50a91563bf93d3d5a753baf81fa42342252c0661fd7e8e0c"
+    },
+    "7b_panorama_means.npy": {
+      "bytes": 21954688,
+      "sha256": "4e20f6083e3cc18cadeaa8c79eaf344d6377a2c49a3d54e8feec53db531a94c5"
+    },
+    "7b_summary.json": {
+      "bytes": 109626,
+      "sha256": "70a1341fb743ef6dbcb0fd7cde2b66029826bf3a6e1ab69be0c27bcef4609db9"
+    },
+    "aim_contrasts.jsonl": {
+      "bytes": 41144,
+      "sha256": "db952f028ab5fb7c891393b2c5de809c9713e3ba7e99e27f70581a22c2ebc73f"
+    },
+    "aim_panorama_means.npy": {
+      "bytes": 21954688,
+      "sha256": "735f7c7d8298f3b4e31630a05110f971afd5af5042cc72863517fc72e63b60fc"
+    },
+    "aim_summary.json": {
+      "bytes": 109396,
+      "sha256": "b37d71feb26a0587e8eb450d99dfabb3b662322eabc75c7ce732d0b84816770c"
+    },
+    "effect_control_table.csv": {
+      "bytes": 664,
+      "sha256": "7e9753b2195da9adb11eece4d3e9701e4b608a77f491c90c442542a3adfe5e57"
+    },
+    "effect_control_table.json": {
+      "bytes": 1547,
+      "sha256": "c4fc7a418c65f5cb503cee456fa8e22090a3b4d8fd0f587b81c92a49cac0d6dd"
+    },
+    "permutation_indices.json": {
+      "bytes": 2935779,
+      "sha256": "ba2b83efcf9c958b3b3f40ffb50ee1c48dffb4993e5b919ec2969ff047620050"
+    },
+    "permutation_support.json": {
+      "bytes": 19962,
+      "sha256": "77491a0e9a4aaaa498f5353300c8b0e632860061caace23c6a78a8ba3bbd8adc"
+    },
+    "pooled_alignment.png": {
+      "bytes": 59389,
+      "sha256": "18351cd8553f3fbef6299481ef61634b8e1aaab6eb15e40f64b36f3ea5dea1ea"
+    },
+    "pooled_alignment.svg": {
+      "bytes": 52273,
+      "sha256": "cdf128e96df1e45d6eaa5966b63b27382f49223640d103c13dc48bd877fe5c23"
+    },
+    "vjepa2_contrasts.jsonl": {
+      "bytes": 40645,
+      "sha256": "42cd3fbb60d67c2e2a469e452d6b888c5d60c69e732ee54172241f389c99f672"
+    },
+    "vjepa2_panorama_means.npy": {
+      "bytes": 8919168,
+      "sha256": "2750ec4239616c5ef960307141a4fd58091312069963a9263e4d917d5f85dc5f"
+    },
+    "vjepa2_summary.json": {
+      "bytes": 109492,
+      "sha256": "770642cce84d746b0c67f9e11e2d0296622b295cf1e5a5f07ec8659a9f52a870"
+    }
+  },
+  "counts": {
+    "roster_places": 335,
+    "roster_visits": 670,
+    "view_images": 2680,
+    "participating_places": 270,
+    "participating_visits": 540,
+    "disjoint_contrasts": 135,
+    "creators_and_conservative_components": 3,
+    "participating_STL_types": 4
+  },
+  "primary_effects": {
+    "7b": {
+      "alignment": 0.46800230515286584,
+      "n": 135,
+      "nearzero_threshold": 4.390841921122447e-12,
+      "status": "supported",
+      "sum_C": 18.211748752943702,
+      "sum_D": 38.91380139034809,
+      "sum_E": 154.4890159360141
+    },
+    "aim": {
+      "alignment": 0.3714201464888064,
+      "n": 135,
+      "nearzero_threshold": 7.66401382718138e-12,
+      "status": "supported",
+      "sum_C": 0.03588237766504476,
+      "sum_D": 0.09660859273320588,
+      "sum_E": 269.6535141895031
+    },
+    "vjepa2": {
+      "alignment": 0.42070775916898573,
+      "n": 135,
+      "nearzero_threshold": 6.6533360953481715e-12,
+      "status": "supported",
+      "sum_C": 3.4558017328531165,
+      "sum_D": 8.214257183369476,
+      "sum_E": 234.0934528107867
+    }
+  },
+  "cost": {
+    "feature_attempts": 1,
+    "whole_command_wall_seconds": 2.57,
+    "whole_command_cpu_seconds": 4.1,
+    "peak_RSS_bytes": 165175296,
+    "logical_selected_feature_bytes": 52828160,
+    "declared_output_bytes": 56348927,
+    "OS_filesystem_input_bytes_reported": 312262656,
+    "GPU": false,
+    "paid_compute": false
+  },
+  "review_scope": "Fable independently replayed Step2; Sol author checked Step3 and coordinator reconciled retained aggregates/figure. No independent Step3 feature arithmetic replay.",
+  "next_step": "User-selected independent review may reuse retained FP64 means and mappings; no automatic successor.",
+  "heartbeat": "PAUSED"
+}

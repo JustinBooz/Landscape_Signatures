@@ -1,0 +1,53 @@
+{
+  "schema": "qualification_task2_fable_review_checkpoint/1",
+  "at": "2026-12-29T11:12:41.569577+00:00",
+  "status": "accepted_descriptive_native_E2_roster",
+  "model": "claude-fable-5-2",
+  "session_id": "93cf56bf-0894-4fa7-a7c4-4a4070f0f34b",
+  "independent_replay_mismatches": 0,
+  "task2_checkpoint": "v2/qualification_task2_repeat_eligibility_checkpoint_20261229.json",
+  "review_files": {
+    "review.md": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_fable_review_20261229/review.md",
+      "bytes": 7866,
+      "sha256": "ff1d4931d614e1238c58738c1f9eb2e0aa66cc366837e61a13f962e46323add3"
+    },
+    "receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_fable_review_20261229/receipt.json",
+      "bytes": 3765,
+      "sha256": "1891bc2eb59ec1f7317d324db05f14fb0b9d13dcc6d21464ee42f76d5cb575ee"
+    },
+    "audit_result.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_fable_review_20261229/audit_result.json",
+      "bytes": 8521,
+      "sha256": "fec5ac2c8949497e03b8f07c4dd8ef17f1ab7fc022531e8c5ce4388c8229ea6f"
+    },
+    "independent_metadata_audit.py": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_fable_review_20261229/independent_metadata_audit.py",
+      "bytes": 16081,
+      "sha256": "6f86cb692a640db3d55230fcb9042dcf6dfebe550d131983c1109303579963a0"
+    },
+    "audit_time.txt": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_fable_review_20261229/audit_time.txt",
+      "bytes": 910,
+      "sha256": "bfee6531fd84beb4a2155bd559af9b23106c3dd51b7bcb9b39fd2d022ed19709"
+    },
+    "root_disposition.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_fable_review_20261229/root_disposition.json",
+      "bytes": 1512,
+      "sha256": "9454cb5630b0e1c6297284972983d5a3f668b3682568e6495f944e9c3736ab73"
+    },
+    "session.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_fable_review_20261229/session.json",
+      "bytes": 371,
+      "sha256": "22fedd18fb95ad734fc141f0415c4845b7f0dd249feaef831a6e46aeaf8308a7"
+    },
+    "exit.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_fable_review_20261229/exit.json",
+      "bytes": 103,
+      "sha256": "97cd24424e17008342237c0ae9a2fb6f93e2521f2f58072c9a7151f064cd1049"
+    }
+  },
+  "review_limits": "Reuses accepted protection/type/sequence source evidence; no features or national source re-derivation. No Task3 independent numerical review.",
+  "step3_pre_read_conditions": "v2/task3_native_repeat_protocol_20261229.json"
+}

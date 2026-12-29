@@ -1,0 +1,110 @@
+{
+  "schema": "task3_native_repeat_protocol/1",
+  "frozen_at": "2026-12-29T11:10:57.442460+00:00",
+  "authorization": "User 29 December: Work with Claude fable to review step 2 and conduct step 3. No automatic successor or independent Task3 numerical review.",
+  "pre_outcome": "Frozen before any Task3 feature access. Task2 cohort counts known; prior separate development results known. No outcome-dependent tuning or cohort expansion. Selected-byte arithmetic corrected during preparation, before feature access: 2680*2*(4096+4096+1664)=52828160.",
+  "task2_protocol": {
+    "path": "v2/task2_panorama_protocol_20261229.json",
+    "sha256": "d91261429d34b029ddbf3185b78b1a782cdd696f6a807dd930f68fddb883867f"
+  },
+  "task2_outputs": {
+    "roster.jsonl": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_roster_20261229/roster.jsonl",
+      "sha256": "d308b1d7e372d9b0058e758220b78dd088932b3636310b90fab6a9a598253904"
+    },
+    "common_view_manifest.jsonl": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_roster_20261229/common_view_manifest.jsonl",
+      "sha256": "421dd0c3253dcaa960a72ed08207e58ea1d7a0f672e7c4edd6cb1af62a1f06bb"
+    },
+    "contrast_graph.jsonl": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_roster_20261229/contrast_graph.jsonl",
+      "sha256": "9dafdca545eeab7463f009462181f8a24eb29963cf09d38917f2de80e83067a3"
+    },
+    "strata.jsonl": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_roster_20261229/strata.jsonl",
+      "sha256": "a0a9a6759c58dbd6a54cf35790d9318f4a8dac4bef8d9f3856583fe42a4d33d8"
+    },
+    "summary.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_roster_20261229/summary.json",
+      "sha256": "920f01181167ded7db7be95650f01b658564aa7d291edcb7eb1741821763c4dd"
+    },
+    "receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_roster_20261229/receipt.json",
+      "sha256": "b7c7e44e30310616721f065d83f072bc48683ba66460cd4675ba782064314baa"
+    }
+  },
+  "review_gate": "Claude Fable 5.2 accepted Step2 with zero independent metadata replay mismatches; root disposition binds pre-read conditions. One feature run only after frozen source/preflight and root GO.",
+  "population": {
+    "places": 335,
+    "visits": 670,
+    "views": 2680,
+    "participating_places": 270,
+    "fixed_disjoint_contrasts": 135,
+    "protection": "Inherit every Task2 whole-group/fit/train criterion and fixed cohort; no additional searches or rematching."
+  },
+  "representation": {
+    "encoders": [
+      "7b",
+      "aim",
+      "vjepa2"
+    ],
+    "banks": "Existing normalized float16 native encoder banks; distinct bank-specific global indices in common manifest. This is inherited stored precision, not original float32 features.",
+    "aggregation": "FP64 arithmetic mean of four retained views per visit; preserve producer scaling, no renormalization, centering, dimensional reduction or fit.",
+    "row_access": "Selected 2680 rows per bank only, 52828160 logical feature bytes total. Pre/post bank stat and small shape/producer-marker bindings; no full-bank checksum. Retain selected-row hashes and FP64 visit means."
+  },
+  "estimand": {
+    "C": "dot(X_i_A-X_j_A, X_i_B-X_j_B)",
+    "D": "0.5*(squared_norm(X_i_A-X_j_A)+squared_norm(X_i_B-X_j_B))",
+    "E": "0.5*(squared_norm(X_i_A)+squared_norm(X_j_A)+squared_norm(X_i_B)+squared_norm(X_j_B))",
+    "aggregation": "Equal fixed contrast weights. Report sum C, sum D and sum C / sum D; ratios are energy weighted, not mean of individual ratios. Negative effects retained.",
+    "denominator": "For each pooled/subgroup/permuted result, sum D must exceed 128 * float64 epsilon * sum E for its actual endpoints, else ratio null with explicit unsupported flag.",
+    "invariant": "abs(sum C) <= sum D + 128 * float64 epsilon * sum E"
+  },
+  "correspondence_diagnostic": {
+    "replicates": 199,
+    "rng": "numpy.random.Generator(numpy.random.PCG64(20261229))",
+    "units": "Whole B panorama vectors, all selected places within each exact ordered sequence-A/sequence-B/creator/type/camera-signatures/view-geometry stratum. Fixed 135 contrast graph. Only participating strata affect statistics.",
+    "ordering": "Stable sorted strata and stable place IDs; same permutation arrays across all three encoders.",
+    "small_support": "Include one-contrast strata without rematching; disclose number of places and n! possible permutations including two-place sign flips.",
+    "report": "Mean, median and 2.5/97.5 empirical percentiles of valid permuted alignment ratios; descriptive diagnostic only, no significance count, p value or population confidence interval.",
+    "qualification": "Spatial exchangeability is not established. Permutation does not isolate landscape meaning from stable capture structure."
+  },
+  "summaries": [
+    "pooled",
+    "mapped type",
+    "creator",
+    "conservative dependence component",
+    "leave one component out",
+    "known hardware subset, explicitly unavailable if empty",
+    "correspondence diagnostic for primary pooled/type/creator/component/leave-one-component-out summaries; development-exclusion and small-stratum sensitivities raw only"
+  ],
+  "deliverables": [
+    "FP64 panorama means",
+    "per-contrast C D E",
+    "permutation indices and results",
+    "effect/control table",
+    "scientific figure",
+    "plain-language report and machine-readable checkpoint",
+    "complete command cost and hashes"
+  ],
+  "interpretation": "Descriptive within-type local recurring visual differentiation in selected same-creator/season repeated panoramas; not national population inference, independently established acquisition campaigns, provider replication or full five-family completion. Absolute heading/pitch and make/model remain unknown. Native backbone pretraining exposure is not assumed absent.",
+  "resources": {
+    "cpu_seconds": 180,
+    "wall_seconds": 300,
+    "rss_bytes": 2147483648,
+    "logical_selected_input_bytes": 536870912,
+    "output_bytes": 67108864,
+    "gpu": false,
+    "feature_attempts": 1,
+    "metadata_preparation_bytes": 33554432,
+    "active_worker_minutes": 12,
+    "task_active_planning_ceiling_minutes": 20
+  },
+  "stop": "Produce Task3 handoff and stop; independent numerical review and Task4 need separate selection. Heartbeat remains paused. Never alter protected partitions, unique data, existing services or paused extensions.",
+  "review_required_sensitivities": {
+    "development_exposure": "Raw fixed-matching contrast summaries after dropping any contrast touching a place with panel_A/B or dev_sample_A/B true; no rematching. Show separate panel and dev_sample removals and combined removal. Do not characterize full-pool permuted controls as development-excluded because B donor pool still includes flagged places. Sensitivity is raw only; this is declared before reads.",
+    "small_strata": "Separately report raw 3 contrasts in strata with exactly 2 participating places and remaining 132. Permutation support uses ALL selected places; report participating counts separately; sign-flip-only means exactly 2 ALL places, not 2 participants if unpaired donors exist.",
+    "UID_binding": "Raw mmap has no embedded UIDs. Assert exact UID and bank-specific row mapping in already-checked common manifest; bind native manifest stat plus producer attestation. No claim of rereading all large native manifests."
+  },
+  "finalized_before_feature_read_at": "2026-12-29T11:11:54.506650+00:00"
+}
