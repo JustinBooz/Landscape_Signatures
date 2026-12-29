@@ -220,8 +220,8 @@ quantified directly, rather than inferred from residual variance alone.
 
 The two remaining qualifications are now separated in the
 [gap-resolution checkpoint](gradient_qualification_resolution_20261229.md).
-The newly computed Step3 supplies provisional three-encoder evidence of
-within-category recurrence, pending independent numerical review. Existing
+Step3 now supplies independently replayed three-encoder evidence of
+within-category recurrence in the selected cohort (92 Fable checks passed). Existing
 spatial-baseline comparisons supply narrower evidence than a morphology-matched
 map test. Incremental prediction of resident reports and coherent-map controls
 remain distinct unrun tests, specified in FUTURE_WORK. No new analysis,

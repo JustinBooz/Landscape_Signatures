@@ -6,14 +6,16 @@ spatial coherence. They need different evidence; no one result answers all three
 
 ## What existing work now establishes
 
-**Within-category recurrence has a measured, provisional answer.** The new
+**Within-category recurrence now has an independently checked answer.** The new
 [Step 3 calculation](task3_native_repeat_20261229.md) compares 135 disjoint pairs
 of nearby places belonging to the same expert category, across recorded visits
 at least a year apart. Pooled difference-vector alignments are **0.4680 DINO,
 0.3714 AIM and 0.4207 V-JEPA2**, compared with shuffled medians near zero. Fixed
 creator and development-exposure sensitivities remain positive. This is evidence
-for recurring differentiation at these places, subject to independent numerical
-review. The cohort covers four categories and three creators; camera hardware
+for recurring differentiation at these places. The separately authorized
+Fable replay in **Scientific tasks** passed 92 checks with zero failures; exact
+selected means/contrasts and 199 shuffled results were reproduced (largest floating
+difference 2.78×10⁻¹⁷). The cohort covers four categories and three creators; camera hardware
 and absolute heading remain unresolved. Alignment is not percent variance
 explained, and these results do not validate 61.9% of national variation.
 
@@ -48,7 +50,7 @@ other accepted September analyses.
 
 | Claim | Finite evidence required | Current position |
 |---|---|---|
-| Some differences within expert categories recur at places | Independent numerical replay of Step 3 | Computed; replay remains unrun |
+| Some differences within expert categories recur at places | Independent numerical replay of Step 3 | Resolved descriptively for the selected cohort; 92 replay checks pass |
 | Gradients add human-relevant information beyond category summaries and geography | Paired held-out LABES prediction with and without gradients | Existing inputs identified; incremental comparison unrun |
 | Expert map alignment exceeds comparable spatial coherence | Outcome-blind qualification of coherent alternative assignments, then fixed-support comparison | Shape-matched alternatives unbuilt; local shuffles do not qualify |
 
@@ -76,10 +78,13 @@ credits are not measured. **Zero numerical checks were completed** by that
 attempt. No native rows were read. No automatic retry or replacement reviewer
 was launched here. The separately user-authorized **Scientific tasks** thread
 owns the actual Step3 review and Step4; coordination was sent to prevent duplicate
-reviews. Step3 remains unreviewed at this checkpoint. The methods advice supports
+reviews. That separate review subsequently completed and accepted Step3 at
+descriptive scope, with 92 checks passed and zero failures. This acceptance is
+from that completed replay, not from the stopped attempt in this thread. The methods advice supports
 the distinction between external relevance and map-shape specificity; it does
 not validate the numbers.
 
+[Accepted Step3 review](qualification_task3_fable_review_checkpoint_20261229.json) ·
 [Evidence receipt](/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/qualification_gap_resolution_20261229/evidence.json) ·
 [Fable disposition](/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task3_fable_gap_review_20261229/root_disposition.json).
 No new numerical experiment, extraction, paid compute or automation was started.
