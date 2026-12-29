@@ -19,18 +19,29 @@ ROOT = Path('/media/jubooz/EXTERNAL_2/landscape_model_cache')
 URL = f'https://huggingface.co/apple/AIM/resolve/{REVISION}/{NAME}'
 
 
-def resume_ranges():
+def resume_ranges(recover_ssl=False):
     """One diagnosed resume; four disjoint ranges share one authoritative file."""
     dest = ROOT / NAME
     part = ROOT / (NAME + '.part')
     old_path = ROOT / (NAME + '.receipt.json')
     old = json.loads(old_path.read_text())
-    prefix = part.stat().st_size
-    if dest.exists() or old.get('range_resume') or not 0 < prefix < SIZE:
+    prefix = old['prefix_bytes'] if recover_ssl else part.stat().st_size
+    if dest.exists() or not 0 < prefix < SIZE:
+        raise RuntimeError('Invalid existing checkpoint state')
+    if recover_ssl:
+        if (old.get('status') != 'failed' or old.get('error_type') != 'SSLError'
+                or not old.get('range_resume') or old.get('ssl_recovery_used')
+                or old.get('expected_sha256') != SHA256):
+            raise RuntimeError('Only one recovery of the recorded TLS failure is allowed')
+        saved_failure = ROOT / (NAME + '.failed_ranges_receipt.json')
+        with saved_failure.open('x') as handle:
+            json.dump(old, handle, indent=2)
+            handle.write('\n')
+    elif old.get('range_resume'):
         raise RuntimeError('Resume requires the stopped contiguous first attempt')
     if shutil.disk_usage(ROOT).free - (SIZE-prefix) < 40 * 2**30:
         raise RuntimeError('Insufficient disk headroom')
-    start = time.time()
+    start = old['started_unix'] if recover_ssl else time.time()
     ranges = []
     for i in range(4):
         lo = prefix + (SIZE-prefix)*i//4
@@ -40,6 +51,20 @@ def resume_ranges():
                  expected_sha256=SHA256, range_resume=True, prefix_bytes=prefix,
                  first_attempt=old, reason='Measured single-stream 11.3 MB/s would exceed original 20-minute ceiling.',
                  started_unix=start, wall_limit_s=2700, status='running', ranges=ranges)
+    if recover_ssl:
+        ranges = old['ranges']
+        expected_start = prefix
+        for r in ranges:
+            if r['start'] != expected_start or not 0 <= r['received_bytes'] <= r['end']-r['start']+1:
+                raise RuntimeError('Invalid saved range ledger')
+            expected_start = r['end']+1
+        if expected_start != SIZE or time.time()-start >= 2700:
+            raise RuntimeError('Incomplete range coverage or original deadline exhausted')
+        state = dict(old, status='running', ranges=ranges, ssl_recovery_used=True,
+                     ssl_recovery_started_unix=time.time(),
+                     previous_failure_receipt=str(saved_failure),
+                     recovery_reason='First actual transfer failure: fresh TLS connections for missing ranges only; original 2700s deadline retained.')
+        state.pop('error_type', None)
     lock = threading.Lock()
     stop = threading.Event()
     fd = os.open(part, os.O_RDWR)
@@ -53,7 +78,9 @@ def resume_ranges():
             os.replace(tmp, old_path)
 
     def fetch(r):
-        lo, hi = r['start'], r['end']
+        lo, hi = r['start']+r['received_bytes'], r['end']
+        if lo == hi+1:
+            return
         with requests.get(URL, headers={'Range': f'bytes={lo}-{hi}'},
                           stream=True, timeout=(20,40)) as response:
             if response.status_code != 206 or response.headers.get('content-range') != f'bytes {lo}-{hi}/{SIZE}':
@@ -70,7 +97,7 @@ def resume_ranges():
                     if written <= 0: raise RuntimeError('Short disk write')
                     pos += written
                     view = view[written:]
-                r['received_bytes'] = pos-lo
+                r['received_bytes'] = pos-r['start']
                 if time.time()-last > 20:
                     save(); last=time.time()
             if pos != hi+1: raise RuntimeError('Incomplete range')
@@ -166,5 +193,8 @@ def main():
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--resume-ranges', action='store_true')
+    parser.add_argument('--recover-ssl-ranges', action='store_true')
     args = parser.parse_args()
-    resume_ranges() if args.resume_ranges else main()
+    if args.resume_ranges and args.recover_ssl_ranges:
+        parser.error('Choose one resume operation')
+    resume_ranges(recover_ssl=args.recover_ssl_ranges) if args.resume_ranges or args.recover_ssl_ranges else main()

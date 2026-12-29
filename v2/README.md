@@ -1,4 +1,4 @@
-**29 December: quantity-first repeat collection.** The expanded repeat experiment has an independently checked descriptive result. The user-selected harvest now prioritizes more places and visits at matched comparison resolutions; a finite 196-capture batch is running with a 45-minute hard stop. [Collection report](panorama_harvest_20261229.md) distinguishes candidates, downloaded inputs and analysis readiness.
+**29 December: new panorama repeat experiment completed.** Three frozen encoders show positive repeat contrasts at all 19 selected comparisons, using 59 of 206 collected captures. Independent numerical replay passed. The [report](new_panorama_repeat_20261229.md) records the tunnel/geographic audit, matched-resolution rule, measured costs and sparse/shared sampling support. This is descriptive evidence alongside the earlier analyses; national repeat validation remains open. Automation stays paused.
 
 # Swiss Landscape Signatures: the v2 programme
 

@@ -35,9 +35,11 @@ budget. Original data, unsupported candidates and failures remain retained.
 Before any feature-effect calculation, the completed five-source metadata
 search additionally nominated two disjoint Mapillary contrasts (eight captures)
 in STL33, sharing the same September 2017 and February 2026 acquisition sequences.
-The exact eight IDs may enter a separate provider arm only if their original
-spherical images meet the same 3,328 × 1,664 input floor. Retrieval is capped at
-24 requests, 128 MiB and eight minutes; no thumbnail upsampling substitution.
+The exact eight IDs were admitted under an initial 3,328 × 1,664 input floor;
+all eight originals were obtained above that floor. The user subsequently
+clarified that resolution is a matching condition, not capture eligibility.
+That clarification supersedes the floor for future acquisition. Retrieval was
+capped at 24 requests, 128 MiB and eight minutes.
 Use the identical equirectangular projection, phase control and pixel-corruption
 rule. Shared sequences remain one acquisition group. This extension is selected
 from metadata before any effects, not from encoder agreement. The finite cohort
@@ -60,21 +62,42 @@ and camera metadata before feature outcomes; it is not a rule that landscape
 content must remain unchanged. Real crop, vegetation, building and weather
 changes remain eligible. Unknown viewpoint status stays explicit.
 
+Before inspecting any new feature effects, the user additionally required an
+audit of tunnel interiors and other applicable exclusions. Audit all 206
+captures visually, retain the evidence and uncertainty, and exclude confirmed
+tunnel interiors from the primary landscape-repeat graph. Ambiguous enclosed
+locations require review before inclusion. Preserve the pre-clarification r2
+graph and all photographs; freeze a new graph incorporating this audit. Native
+feature extraction may continue unread because its inputs remain unchanged.
+
 Apply the existing `reproject_fix.py::crop_qc_flags` magenta-corruption rule to
 all rendered captures before reading encoder effects. Exclude affected capture
 memberships from the measurement graph while retaining original bytes, flags
 and images. Darkness, uniformity and black-border flags remain descriptive;
-they must not exclude legitimate forest, shade or tunnel observations. This is
-the existing source-corruption rule, not a new scene-content quality ranking.
+those pixel flags alone must not exclude forest, shade or other dark scenes.
+Confirmed tunnel interiors are excluded by the separate visual eligibility
+rule above. This is the existing source-corruption rule, not a new ranking of
+photographic quality.
 
 ## Image measurement
 
-Use the existing calibrated projection, common 518 × 518 RGB outputs and a
-common 3,328 × 1,664 angular canvas. The standard FOV is 64°. Three Apple cameras
+Use the existing calibrated projection and common 518 × 518 RGB model inputs.
+The already acquired cohort uses a common 3,328 × 1,664 angular canvas. For
+future comparisons, lower source resolution does not exclude a capture: reduce
+all members of a comparison to the common supported angular resolution before
+projection. Keep that resolution fixed within each reported comparison stratum
+and record it. Equal output dimensions alone do not establish equal effective
+resolution. Do not unnecessarily rerender the current already-matched cohort.
+The standard FOV is 64°. Three Apple cameras
 support only narrower views; their 38° comparisons and identically rendered
 partners form a separate sensitivity. Preserve native source bytes. The same
 JPEG output settings and resampling apply throughout; equal output pixels do
 not remove differences in sensor, exposure or provider compression.
+
+Each encoder retains its production preprocessing. The common rendered views
+are the input contract; native input sizes and the V-JEPA centre crop differ
+between encoders. Each within-encoder comparison uses identical preprocessing,
+but cross-encoder differences do not isolate architecture from preprocessing.
 
 The primary capture vector is the FP64 mean of four native L2-normalized view
 descriptors, without re-normalizing the mean. This retains the previous repeat

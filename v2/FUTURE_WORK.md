@@ -1,3 +1,17 @@
+## 2026-12-29 — Broader independent repeat contrasts
+
+The [new panorama experiment](new_panorama_repeat_20261229.md) has 206 captures
+but only 19 selected contrast records, with shared places/campaigns and sparse
+same-calendar-month support. A larger publication test would first identify
+multiple places with comparable repeat visits within each source/category,
+then collect the images. Spread support across independent acquisition campaigns
+and geographic regions, retain the hard 10 m displacement limit, and match
+effective resolution by downsampling comparison members when needed. Set the
+target precision and campaign-level sample allocation before selecting a final
+sample size; a raw panorama-count target is inadequate. This expansion is
+discussed, not designed or launched. The current finite package closes with its
+measured descriptive results and limitations; automation remains paused.
+
 ## 2026-12-29 — Incremental validity of visual gradients
 
 The visual gradients are the proposed landscape representation. The 39 STL types

@@ -64,8 +64,11 @@ def preprocess(name,blob,mod,device):
         if im.size!=(518,518):raise ValueError(f'expected caller-rendered 518x518 view, got {im.size}')
         if name=='dino':return mod.adaptive_transform(im)
     if name=='aim':
-        u=mod.aim_transform(blob).to(device=device,non_blocking=True)
-        return (u.float().div_(255.0)-mod.IMAGENET_MEAN.to(device))/mod.IMAGENET_STD.to(device)
+        # Match extract_aim_embeddings.py's production gpu_normalize path:
+        # uint8 resize/crop -> BF16 cast -> /255 and ImageNet normalization
+        # in BF16. The model is loaded with BF16 weights and no autocast.
+        u=mod.aim_transform(blob).unsqueeze(0)
+        return mod.gpu_normalize(u,device,torch.bfloat16)[0]
     u=mod.fast_draft_transform(blob).unsqueeze(0)
     return mod.gpu_normalize(u,device)[0]
 

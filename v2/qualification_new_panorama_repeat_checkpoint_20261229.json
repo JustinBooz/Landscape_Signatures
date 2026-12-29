@@ -1,0 +1,424 @@
+{
+  "schema": "new_panorama_repeat_checkpoint_v1",
+  "completed_at": "2026-12-29T14:51:34.755689+00:00",
+  "status": "completed_and_accepted_descriptive_finite_package",
+  "report": "v2/new_panorama_repeat_20261229.md",
+  "scope": {
+    "collection_captures": 206,
+    "tunnel_captures_excluded": 18,
+    "selected_tunnel_captures": 0,
+    "geographic_checks_passed": 206,
+    "selected_contrast_records": 19,
+    "selected_distinct_captures": 59,
+    "selected_STL_types": 8,
+    "between_place_distance_m": [
+      100,
+      500
+    ],
+    "max_repeat_offset_m": 10,
+    "model_views_each": 1356,
+    "models": [
+      "dino",
+      "aim",
+      "vjepa2"
+    ],
+    "new_HQ_analysis": "unrun; no qualified new-image adapter",
+    "national_validation": "not_established"
+  },
+  "resolution_rule": "Match supported angular resolution and FOV within comparisons, downsampling allowed; no source-resolution eligibility floor for future acquisition. Existing matched cohort retained.",
+  "source_bindings": [
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/fetch_frozen_aim_checkpoint.py",
+      "bytes": 9263,
+      "sha256": "45497c07e7c37a62af20518c3f625e89ba442291db970d73449f496d8828adf3"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/panorama_frozen_encoder_extract.py",
+      "bytes": 10292,
+      "sha256": "816df11959e7a36eaceeedb526b870a08caed2cac0f4952c6a61a43606c9947d"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/panorama_repeat_analysis.py",
+      "bytes": 40360,
+      "sha256": "c6136b7de1aaa83d0240321232cd5e0d9fc8cb1061f360f65a1e6080407585e8"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/panorama_repeat_figure.py",
+      "bytes": 3777,
+      "sha256": "5226dfb549c1e5f83c8ceb8047e19f0f915890135951ce87cc2e032e1f9b28ac"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/panorama_repeat_independent_replay.py",
+      "bytes": 22599,
+      "sha256": "c3ce81539c361632c395fa982074d49dcf1c538dc3b69428bf712f5e74c845a9"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/mapillary_eight_originals_executed_r1.py",
+      "bytes": 13154,
+      "sha256": "5524bbf5bb3a5d9ea6803da04fa834de353eef8a7661e17855dc7bb6de14d4e3"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/mapillary_equirectangular_correction_executed_r2.py",
+      "bytes": 8090,
+      "sha256": "15e91a5247c3cc2ebb77ecb18715b84e41489d258b7571c439dec787e9626cac"
+    }
+  ],
+  "prior_extractor_source": {
+    "git_commit": "25e678a",
+    "path": "scripts/landscape_qualification/national/panorama_frozen_encoder_extract.py",
+    "sha256": "93847553b70bb2b6b1de4f3fe7df5076dcd2d2e659c6ab0607d50bfdf09d0b3e",
+    "scope": "DINO, VJ and zero-output failed AIM attempt; current producer repairs AIM input normalization only"
+  },
+  "protocol": {
+    "path": "/home/jubooz/landscape_signatures/v2/new_panorama_repeat_protocol_20261229.md",
+    "bytes": 11183,
+    "sha256": "e207fad050f308f43fafa7ad58099aece31a1c823e9fad99bfb247bdcd847804"
+  },
+  "report_binding": {
+    "path": "/home/jubooz/landscape_signatures/v2/new_panorama_repeat_20261229.md",
+    "bytes": 12051,
+    "sha256": "3a1c98357aaec9b690ea656f8b7d4375a1f2580cfbcdfa60a97810adf77fcb52"
+  },
+  "artifact_bindings": [
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/plan.json",
+      "bytes": 1993317,
+      "sha256": "fc5414f1d69f4050d89c2f799237d9540a69079c5808a17cd483ac4ef7e992f4"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/receipt.json",
+      "bytes": 8318,
+      "sha256": "62f1be7c851783ee077c13b9f4dc1934a96ebb54269ac4df195ffd4bbe3614a6"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/camera_calibration.json",
+      "bytes": 321858,
+      "sha256": "66a0eb6f8c128282a654151a15062549c8a6a888cf74a49308666710c50d69f3"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/targeted_images_r1/final.json",
+      "bytes": 3401,
+      "sha256": "7019d9225efe66fd29a37613858b929438773ae72edbfe3c58fdf34cb7938ea3"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/mapillary_images_r2/combined_receipt.json",
+      "bytes": 3874,
+      "sha256": "3e4087582c6c66792499be2e264b8f2b88b6ed67444997f6e3287b509df75ec5"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/pre_effect_exclusion_audit_v1.json",
+      "bytes": 575875,
+      "sha256": "8f392063b47ec6095cf371515871f3852552ce05b47d908959ab76068a4f7715"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/root_graph_r3_review.json",
+      "bytes": 923,
+      "sha256": "041cf4b23a29389ae547bf586bd89491d8af7febff47140bca31b36104a3411c"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/root_exclusion_closure_v1.json",
+      "bytes": 1111,
+      "sha256": "6b7d1273666b0c6a86d62ba92f261e2d5ee4c8d10cf45b1e5b97cb3402cf35f4"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/geographic_exclusion_review_v1.json",
+      "bytes": 275705,
+      "sha256": "2ab20f826be7341e927320b3e520aa24f807b365c181c2d6cb3df00f17d9d7bc"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/panorama_repeat_analysis_final_r3/graph.json",
+      "bytes": 562661,
+      "sha256": "d96256fcbfa6e6f5b66edc10c447778bc229a564fd2a4f71de0fb42e5dea70d6"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/panorama_repeat_analysis_final_r3/combined_results_r3.json",
+      "bytes": 25381,
+      "sha256": "8fc87be12b91fcb46bc8c18d77a700b8324c4826c37e76c338207c0e4e3dc006"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/panorama_repeat_analysis_final_r3/results_r3_dino_vjepa2/results.json",
+      "bytes": 1864871,
+      "sha256": "77850e063b71600595a19742dcea39074da21f396f706026982e970752930b93"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/panorama_repeat_analysis_final_r3/results_r3_aim/results.json",
+      "bytes": 934658,
+      "sha256": "daf6aa54ee0df10b174894cca4cac060a558bffa3209b26d870d3d37fa3730fd"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/panorama_repeat_analysis_final_r3/results_r3_all_models_display.json",
+      "bytes": 1894182,
+      "sha256": "469aa8f9ec53616d151ad19b9a8b287ac7b8bdc042d45f37f713e3eea3aa2588"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/native_extraction_v1/fixed_manifest_v1.json",
+      "bytes": 746670,
+      "sha256": "3d791790f4e0f71568544bfc0269eed2129c5047dc2fada43dce0bf0affc219c"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/native_extraction_v1/features_flat_native_v1.json",
+      "bytes": 4731676,
+      "sha256": "ab6f3697d295b8db875e8743e962f487553a37dccf56697dae12d046e79a610b"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/native_extraction_v1/execution_receipt_v1.json",
+      "bytes": 2310,
+      "sha256": "789d5f0139901aacee7efd7c6e78448f33ac39265637cd420c31dc6726756d89"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/native_extraction_v1/aim_failed_attempt_v1.receipt.json",
+      "bytes": 1253,
+      "sha256": "112b503ba9431a9c3e7c0ae804061d350f4e417d58562f1b107c7330a7358f85"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/native_extraction_aim_v2/features_flat_aim_v1.json",
+      "bytes": 2371147,
+      "sha256": "67404b01314c7aac3701bb29f533a7e65faf73381d4f997827925ef4f90c725f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/native_extraction_aim_v2/execution_receipt_v1.json",
+      "bytes": 3124,
+      "sha256": "7c9cae0b284080aff61f66a02c832028cedf38a9f308cedaaa6e676000a312eb"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/fable_graph_review/review.json",
+      "bytes": 9953,
+      "sha256": "b22062468d74b06fdb7c4c9c517c75d256e42f3d87970b482e4c5f63a0d8a656"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/fable_graph_review/root_disposition.json",
+      "bytes": 611,
+      "sha256": "503fbba6aa3c8dcd37e94c9831ac8f28276083b79d5fb350fdc6b61cd7be89af"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/fable_numerical_review_r3/review.json",
+      "bytes": 12166,
+      "sha256": "59b2dd8583ed856099fd21102d884fd49637939d93748dbcb9bfd6f610ce6960"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/fable_numerical_review_r3/replay_aim.json",
+      "bytes": 9016,
+      "sha256": "2bd3a3e5f9590a44dc17b2bc4c267c6abe965bb7e6dc334f46e95dca03bf4ad2"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/root_final_acceptance.json",
+      "bytes": 1514,
+      "sha256": "732757b688b019ac1072197e94e62aca9a0f5c0207c10c534e25ba4d67c90c3d"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/measured_costs_v3.json",
+      "bytes": 18879,
+      "sha256": "e5770cba28e6c6440d4b36c294098d6cf9e2f91d3114d1f3479a140feb6a9fad"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/figures_r3/repeat_alignment.png",
+      "bytes": 175775,
+      "sha256": "ca4a8c83d6ed6ea0b7e2f3de42cec15ca2f79551787b6361c2ef1350e0b152d4"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/figures_r3/repeat_alignment.svg",
+      "bytes": 98262,
+      "sha256": "ea2a796fc6f73bb8d62df4760f23c1f32f1574ee738291c594cfa21c3cdc15ee"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/figures_r3/plotted_values.json",
+      "bytes": 2442,
+      "sha256": "c13e96001fe62f9bdf500c11d3f914c7854f21ad119ba598c1c95d9556f919a5"
+    }
+  ],
+  "accepted_primary_aggregates": [
+    {
+      "model": "dino",
+      "arm": "apple_same_road",
+      "variant": "narrow38",
+      "measured_edges": 1,
+      "sum_C": 0.11409198263927811,
+      "sum_D": 0.25313937938283537,
+      "alignment": 0.45070815499919153,
+      "distinct_captures": 4,
+      "distinct_dependency_components": 2
+    },
+    {
+      "model": "dino",
+      "arm": "crossprovider",
+      "variant": "standard64",
+      "measured_edges": 5,
+      "sum_C": 0.7539990564772787,
+      "sum_D": 1.2864161248826496,
+      "alignment": 0.5861237603392608,
+      "distinct_captures": 20,
+      "distinct_dependency_components": 10
+    },
+    {
+      "model": "dino",
+      "arm": "google_other_month",
+      "variant": "standard64",
+      "measured_edges": 10,
+      "sum_C": 1.545656962957155,
+      "sum_D": 3.03366748418291,
+      "alignment": 0.5095011140858318,
+      "distinct_captures": 28,
+      "distinct_dependency_components": 12
+    },
+    {
+      "model": "dino",
+      "arm": "google_same_month",
+      "variant": "standard64",
+      "measured_edges": 1,
+      "sum_C": 0.06019914898334616,
+      "sum_D": 0.17380002906032674,
+      "alignment": 0.3463701893999729,
+      "distinct_captures": 4,
+      "distinct_dependency_components": 2
+    },
+    {
+      "model": "dino",
+      "arm": "mapillary_other_month",
+      "variant": "standard64",
+      "measured_edges": 2,
+      "sum_C": 0.16515209549927967,
+      "sum_D": 0.6197531790645564,
+      "alignment": 0.2664804329822996,
+      "distinct_captures": 8,
+      "distinct_dependency_components": 4
+    },
+    {
+      "model": "vjepa2",
+      "arm": "apple_same_road",
+      "variant": "narrow38",
+      "measured_edges": 1,
+      "sum_C": 0.026375496575528574,
+      "sum_D": 0.04545248137065479,
+      "alignment": 0.5802872754172059,
+      "distinct_captures": 4,
+      "distinct_dependency_components": 2
+    },
+    {
+      "model": "vjepa2",
+      "arm": "crossprovider",
+      "variant": "standard64",
+      "measured_edges": 5,
+      "sum_C": 0.1213174997098719,
+      "sum_D": 0.27198652758651115,
+      "alignment": 0.4460423124130083,
+      "distinct_captures": 20,
+      "distinct_dependency_components": 10
+    },
+    {
+      "model": "vjepa2",
+      "arm": "google_other_month",
+      "variant": "standard64",
+      "measured_edges": 10,
+      "sum_C": 0.28283460998798404,
+      "sum_D": 0.5535002991743958,
+      "alignment": 0.5109926957760669,
+      "distinct_captures": 28,
+      "distinct_dependency_components": 12
+    },
+    {
+      "model": "vjepa2",
+      "arm": "google_same_month",
+      "variant": "standard64",
+      "measured_edges": 1,
+      "sum_C": 0.015930001237543862,
+      "sum_D": 0.03340764601522462,
+      "alignment": 0.4768369860685246,
+      "distinct_captures": 4,
+      "distinct_dependency_components": 2
+    },
+    {
+      "model": "vjepa2",
+      "arm": "mapillary_other_month",
+      "variant": "standard64",
+      "measured_edges": 2,
+      "sum_C": 0.03849692150208944,
+      "sum_D": 0.19049808319790318,
+      "alignment": 0.2020856108147611,
+      "distinct_captures": 8,
+      "distinct_dependency_components": 4
+    },
+    {
+      "model": "aim",
+      "arm": "apple_same_road",
+      "variant": "narrow38",
+      "measured_edges": 1,
+      "sum_C": 0.0002553958582878778,
+      "sum_D": 0.0005066849655234185,
+      "alignment": 0.5040525684910492,
+      "distinct_captures": 4,
+      "distinct_dependency_components": 2
+    },
+    {
+      "model": "aim",
+      "arm": "crossprovider",
+      "variant": "standard64",
+      "measured_edges": 5,
+      "sum_C": 0.0015648621116316726,
+      "sum_D": 0.003465941646325298,
+      "alignment": 0.4514969584934557,
+      "distinct_captures": 20,
+      "distinct_dependency_components": 10
+    },
+    {
+      "model": "aim",
+      "arm": "google_other_month",
+      "variant": "standard64",
+      "measured_edges": 10,
+      "sum_C": 0.004759797590279976,
+      "sum_D": 0.009192424017248686,
+      "alignment": 0.517795695819588,
+      "distinct_captures": 28,
+      "distinct_dependency_components": 12
+    },
+    {
+      "model": "aim",
+      "arm": "google_same_month",
+      "variant": "standard64",
+      "measured_edges": 1,
+      "sum_C": 0.00036200238617627465,
+      "sum_D": 0.0006846584157829403,
+      "alignment": 0.528734297032349,
+      "distinct_captures": 4,
+      "distinct_dependency_components": 2
+    },
+    {
+      "model": "aim",
+      "arm": "mapillary_other_month",
+      "variant": "standard64",
+      "measured_edges": 2,
+      "sum_C": 0.0008384482912480531,
+      "sum_D": 0.0034655984698395374,
+      "alignment": 0.2419346322272801,
+      "distinct_captures": 8,
+      "distinct_dependency_components": 4
+    }
+  ],
+  "independent_review": {
+    "DINO_VJ": "Fable authored and executed independent implementation",
+    "AIM": "Root executed unchanged Fable implementation on separately bound AIM results",
+    "numerical_edge_rows_across_view_summaries": 174,
+    "aggregate_rows_including_empty": 144,
+    "zero_unresolved_numerical_discrepancies": true,
+    "max_absolute_error": 8.881784197001252e-16
+  },
+  "limitations": [
+    "Shared captures and acquisition campaigns; contrast count is not independent N.",
+    "Only one strict Google month and one Apple38-degree contrast.",
+    "Two Mapillary contrasts share one acquisition sequence pair.",
+    "No supported500m-20km comparisons in this new collection.",
+    "Positive differences do not establish invariant place recognition; visit shifts can dominate.",
+    "No population p-values/CIs, national generalization, configuration-content independence or new five-family completion."
+  ],
+  "operational_failures_preserved": [
+    "partial five-source metadata search exceeded wall cap14.43s",
+    "Mapillary camera-type semantics correction after initial metadata rejection",
+    "AIM TLS failure recovered missing ranges under unchanged45min range deadline and exact whole checksum",
+    "AIM zero-output dtype failure, single repair to existing production input normalization",
+    "VJ model child0 with wrapper143 after completion; no rerun",
+    "Fable graph review wrote review before cumulative budget stop; numerical Fable review completed",
+    "Fable numerical replay used one reviewer-only retry to include auxiliary norm files"
+  ],
+  "next_automatic_successor": false,
+  "heartbeat": "PAUSED",
+  "source_publication": "commit and push checkpoint receipt stored separately after publication"
+}
