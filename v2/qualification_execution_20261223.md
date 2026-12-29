@@ -25,9 +25,11 @@ item whose dependencies are satisfied. No automatic fallback task or new goal.
 Operational defaults, chosen to conserve credits:
 
 - One worker at a time by default, no recursive delegation or duplicate coordinator.
-  The 29 December instruction “Use multiple fable workers” permits parallel, disjoint
-  Fable tasks when selected, with at most three campaign workers in total and the
-  same finite budgets and manual handoffs. Use
+  The 29 December instructions “Use multiple fable workers” and “You can use multiple
+  fable workers” give standing permission for parallel, disjoint Fable assignments
+  within a selected task, with at most three campaign workers in total and the
+  same finite budgets and manual handoffs. No further concurrency confirmation is
+  needed; this does not select a successor or duplicate numerical review. Use
   Sol Medium for implementation, analysis and numerical review; Luna High only
   for bounded extraction or formatting. Reserve Astra for a specific scientific
   decision. Claude can replace the independent reviewer; do not use both.

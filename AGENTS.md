@@ -28,6 +28,11 @@ decisions, contradictions and synthesis. Delegate independent bounded work:
 
 Run at most **three workers concurrently**, counting brokered Claude workers;
 the coordinator is separate. No recursive delegation or duplicate workers.
+The user explicitly permits multiple Fable workers (2026-12-29). Within an
+already selected task, use parallel Fable workers for disjoint, budgeted work
+when useful; no additional concurrency permission is needed. Preserve the
+three-worker campaign cap and user-managed task handoffs. This permission does
+not start a successor, duplicate a numerical replay or restart the heartbeat.
 Give each worker exact inputs, one output location, acceptance criteria, an
 exclusive write scope, compute/read/output limits, an ETA and at most one
 targeted retry after a diagnosed failure. Escalate a second failure to the
