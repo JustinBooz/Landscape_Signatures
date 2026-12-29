@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "status": "two_parallel_fable_consultations_completed",
+  "created_utc": "2026-12-29T12:14:18.447772+00:00",
+  "report": "v2/fable_parallel_spatial_decision_20261229.md",
+  "output_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/fable_parallel_spatial_decision_20261229",
+  "user_instruction": "Use multiple fable workers",
+  "concurrency": {
+    "this_thread_workers": 2,
+    "other_thread_workers": 1,
+    "campaign_peak": 3,
+    "workers_stopped": true
+  },
+  "workers": {
+    "constructive": {
+      "session_id": "7c09be2c-b7e7-426b-9a96-ef886811d822",
+      "requested_model": "fable",
+      "effort": "medium",
+      "budget_usd": 0.45,
+      "timeout_seconds": 100,
+      "status": "finished",
+      "started_utc": "2026-12-29T12:12:11.578918+00:00",
+      "wall_seconds": 38.6619387549581,
+      "actual_models": [
+        "claude-fable-5-2"
+      ],
+      "cli_list_price_estimate_usd": 0.160792,
+      "is_error": false,
+      "prompt_sha256": "0e86d9ae3050d56e7c0360398e437ccf3284352ab49865dc2176ad93712d8889",
+      "recommendation_sha256": "57f4420456d94d3533abb427f1b2fbfd4dde2732e0c1d91205b8039b9815c9f6"
+    },
+    "claim_decision": {
+      "session_id": "a7104872-9e96-4329-88f3-0cdb6089534c",
+      "requested_model": "fable",
+      "effort": "medium",
+      "budget_usd": 0.45,
+      "timeout_seconds": 100,
+      "status": "finished",
+      "started_utc": "2026-12-29T12:12:11.605873+00:00",
+      "wall_seconds": 23.378875680966303,
+      "actual_models": [
+        "claude-fable-5-2"
+      ],
+      "cli_list_price_estimate_usd": 0.112488,
+      "is_error": false,
+      "prompt_sha256": "40854f1a2f08f446b05a0948c11371fb3b4d639b57eb5bfdc3e06113b5a33def",
+      "recommendation_sha256": "d81ea6e755e70a1e1aa5022ae5747770973a6363321368c1c6a1880563157bdb"
+    }
+  },
+  "decision": "Retain qualification and accepted boundary evidence; no new boundary run or sampler repair; other thread continues separately selected repeat/configuration experiment.",
+  "corrections": [
+    "same-lag focal matching does not cancel directional anisotropy",
+    "train-only rescaling would change frozen weighted geometry",
+    "existing boundary evidence overlaps proposal",
+    "category means predict visual profiles; reverse direction in second recommendation is incorrect",
+    "qualified convergent evidence remains legitimate",
+    "future work remains user-selectable; no permanent closure imposed"
+  ],
+  "new_empirical_result": null,
+  "numerical_runs": 0,
+  "retries": 0,
+  "automatic_successor": false,
+  "heartbeat_restarted": false,
+  "total_cli_list_price_estimate_usd": 0.27328,
+  "publication": "Included by Step4 coordinating thread in reviewed shared checkpoint; commit bound in shared ledger/publication receipt."
+}

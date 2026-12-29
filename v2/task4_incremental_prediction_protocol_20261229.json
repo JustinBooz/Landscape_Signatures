@@ -1,0 +1,177 @@
+{
+  "schema": "task4_incremental_prediction_protocol/1",
+  "frozen_at": "2026-12-29T12:11:25.489547+00:00",
+  "authorization": "User: either improve Step4 or move on to Step5 with Fable. Choose one bounded Step4 extension; stop after result. No automatic successor/review.",
+  "pre_outcome": "Existing Steps3/4 outcomes known; new cross-visit prediction loss has not been computed.",
+  "question": "Does allocating fixed linear predictive capacity to Q as well as H reduce cross-visit native-encoder contrast prediction error on held-out components?",
+  "inputs": {
+    "roster.jsonl": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_roster_20261229/roster.jsonl",
+      "bytes": 357285,
+      "sha256": "d308b1d7e372d9b0058e758220b78dd088932b3636310b90fab6a9a598253904"
+    },
+    "contrast_graph.jsonl": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_roster_20261229/contrast_graph.jsonl",
+      "bytes": 17274,
+      "sha256": "9dafdca545eeab7463f009462181f8a24eb29963cf09d38917f2de80e83067a3"
+    },
+    "7b_panorama_means.npy": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task3_native_repeat_20261229/7b_panorama_means.npy",
+      "bytes": 21954688,
+      "sha256": "4e20f6083e3cc18cadeaa8c79eaf344d6377a2c49a3d54e8feec53db531a94c5"
+    },
+    "7b_summary.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task3_native_repeat_20261229/7b_summary.json",
+      "bytes": 109626,
+      "sha256": "70a1341fb743ef6dbcb0fd7cde2b66029826bf3a6e1ab69be0c27bcef4609db9"
+    },
+    "aim_panorama_means.npy": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task3_native_repeat_20261229/aim_panorama_means.npy",
+      "bytes": 21954688,
+      "sha256": "735f7c7d8298f3b4e31630a05110f971afd5af5042cc72863517fc72e63b60fc"
+    },
+    "aim_summary.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task3_native_repeat_20261229/aim_summary.json",
+      "bytes": 109396,
+      "sha256": "b37d71feb26a0587e8eb450d99dfabb3b662322eabc75c7ce732d0b84816770c"
+    },
+    "vjepa2_panorama_means.npy": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task3_native_repeat_20261229/vjepa2_panorama_means.npy",
+      "bytes": 8919168,
+      "sha256": "2750ec4239616c5ef960307141a4fd58091312069963a9263e4d917d5f85dc5f"
+    },
+    "vjepa2_summary.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task3_native_repeat_20261229/vjepa2_summary.json",
+      "bytes": 109492,
+      "sha256": "770642cce84d746b0c67f9e11e2d0296622b295cf1e5a5f07ec8659a9f52a870"
+    },
+    "endpoint_hq_means_and_storage_bounds.npz": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_configuration_repeat_20261229/endpoint_hq_means_and_storage_bounds.npz",
+      "bytes": 22646784,
+      "sha256": "9e0abe8fbc89411845fb21317284f3f82ea3cb91e9799859ca7a4dbfbe04b015"
+    }
+  },
+  "coordinate_system": {
+    "model": "9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475",
+    "axes_sha256": "48af656b81e4d8787be900145a847f69847b7abd48b9c8f0944783d48d2d8528",
+    "inherited_independent_inverse_review": "v2/qualification_task4_fable_review_checkpoint_20261229.json",
+    "producer": "DINOv3 ViT-L regional SAE codes; single frozen H2048/Q64 visual coordinate system",
+    "target_lineage": {
+      "7b": "different backbone, same DINOv3 family; not independent lineage",
+      "aim": "cross-family AIM",
+      "vjepa2": "cross-family V-JEPA2"
+    },
+    "recorded_lineage_files": [
+      {
+        "path": "/media/jubooz/EXTERNAL_1/mlaxes_local2048_release_20261007/inputs.json",
+        "sha256": "42dd381919c921f8ba259e298c0988b55c519b61c5262c89a00354bc2f0b277d",
+        "bytes": 7124
+      },
+      {
+        "path": "/media/jubooz/DISK_1/v2_region_sae_conv/lattice8_vitl_m32768_k64_s0_conv/summary.json",
+        "sha256": "7adf1d2d286ed2fbd63a1cc019c9f8a080864db22f42752fe6009feaed57a8d6",
+        "bytes": 726
+      }
+    ]
+  },
+  "cohort": {
+    "places": 335,
+    "captures": 670,
+    "contrasts": 135,
+    "components": 3,
+    "counts": [
+      27,
+      93,
+      15
+    ],
+    "orientation": "Retain stored place1-minus-place2 and A/B assignments; assert earlier A date < B date. Both directions share observations and are not independent replications.",
+    "guards": [
+      "same exact capture ID ordering across means",
+      "all 670 capture IDs unique",
+      "135 disjoint place pairs",
+      "each pair within one component and same type",
+      "same recorded sequence at each visit within pair",
+      "no tested component in training",
+      "nonzero training block energy and numerical rank",
+      "positive target zero energy"
+    ],
+    "training": "Only paired contrast edges in other components, equal edge weights; 42/108/120 training edges. No unpaired endpoints in fit."
+  },
+  "fitting": {
+    "designs": [
+      "H/cH",
+      "concatenate(H/cH,Q/cQ)"
+    ],
+    "block_scale": "training-only sqrt(sum(X_block**2)/n_training_edges), equal total block energy; fixed 1:1 weighting, not dimension-proportional",
+    "intercept": false,
+    "targets": "Opposite-visit differences of native FP64 four-view means; concatenate 4096+4096+1664 for linear algebra only; separate encoder losses, no target normalization or PCA",
+    "directions": [
+      "A_to_B",
+      "B_to_A"
+    ],
+    "edf_fractions": [
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9
+    ],
+    "edf_target": "fraction*min(training numerical ranks of H and HQ), separately fold/direction",
+    "rank_cutoff": "eps64*max(X.shape)*largest singular value",
+    "solver": "Thin SVD; log-alpha bisection from training singular values until abs EDF error <=1e-10; fixed maximum iterations; factors only, no N by N distance/Gram or full coefficient matrix",
+    "Q_share": "sum_k shrinkage_k*sum(Vt[k,2048:]**2)/sum(shrinkage)",
+    "fit_count": 60
+  },
+  "summaries": {
+    "loss": "Per-edge squared Euclidean error summed over encoder columns; target high-variance coordinates have greater weight",
+    "ratios": "Ratio of sums: gain=(lossH-lossHQ)/lossH; Hskill=1-lossH/zero; HQskill analogous",
+    "denominators": "positive finite target zero-energy and Hloss; do not silently drop unsupported cells",
+    "strata": [
+      "pooled edges",
+      "each component",
+      "equal mean of component ratios",
+      "each type",
+      "omit each component from summaries",
+      "exclude panel",
+      "exclude dev sample",
+      "exclude either panel or dev sample"
+    ],
+    "selection": "Print all five capacities and both directions for every encoder. No outcome-selected pooled average. Mark Hskill<=0 as failed baseline transfer but retain measured gains, including negative values. No pooled cross-encoder metric. No extra fits for sensitivities.",
+    "inference": "Descriptive only; no p-values, CIs, population generalization or null-probability claim",
+    "labels": "Describe consistency or mixed outcomes from full table; no claim of statistical independence, causal arrangement or human perception. Same-family and cross-family targets separately."
+  },
+  "preflight": [
+    "generated per-edge random sign reversal loss invariance",
+    "training-only fit parameters unchanged by test inputs/targets",
+    "EDF equality accuracy",
+    "known synthetic incremental signal fixture"
+  ],
+  "resources": {
+    "actual_runs": 1,
+    "cpu_seconds": 180,
+    "child_wall_seconds": 300,
+    "rss_bytes": 2147483648,
+    "logical_input_bytes": 268435456,
+    "output_bytes": 33554432,
+    "threads": 1,
+    "shared_gate_GiB": 28,
+    "gate_settle_seconds": 2,
+    "active_work_stop_UTC": "2026-12-29T12:22:37Z",
+    "enforcement": "Explicit thread env, timeout and CPU prlimit, memory watchdog for RSS (not RLIMIT_AS), /usr/bin/time -v, exact byte accounting and output checks; no rerun."
+  },
+  "limitations": [
+    "H/Q learned on capture-fit photographs; new fold exclusion does not undo this exposure",
+    "three creator/type-confounded components, incomplete hardware and heading controls",
+    "same-capacity HQ reallocates predictive capacity; not nested augmentation at fixed H fit",
+    "fixed block energy weighting influences results; matched EDF not matched target-relevant complexity",
+    "stored quantization is input error; no certification of ideal full-precision outcome",
+    "no independent numerical replay of this new path yet"
+  ],
+  "fable": {
+    "model": "claude-fable-5-2",
+    "session_id": "415b6196-fa41-4711-97f2-342b2cec5d81",
+    "receipt_directory": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_incremental_choice_20261229",
+    "root_disposition": "Adopt fixed extension, lineage and Q-capacity diagnostics; reject supported-cell-only headline averages because eligibility depends on outcomes. Retain full grid and baseline skill flags. Higher EDF is not a proof of conditional independence. 1:1 block normalization has variable per-column effects, not a literal universal 32x coefficient weight."
+  },
+  "stop": "Stop after one bounded result or disclosed failure. Step5 and independent replay remain user-selected; heartbeat PAUSED."
+}

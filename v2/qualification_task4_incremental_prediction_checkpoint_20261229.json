@@ -1,0 +1,130 @@
+{
+  "schema": "task4_incremental_prediction_checkpoint/1",
+  "at": "2026-12-29T12:17:15.197948+00:00",
+  "status": "computed_descriptive_unreviewed_mixed",
+  "report": "v2/task4_incremental_prediction_20261229.md",
+  "protocol": {
+    "path": "v2/task4_incremental_prediction_protocol_20261229.json",
+    "bytes": 9310,
+    "sha256": "e0ae3366ef71bd36e95c618e2695d5a5690d958b776d1dd0d85ed5d25c90f3e5"
+  },
+  "source": {
+    "path": "scripts/landscape_qualification/national/task4_incremental_prediction.py",
+    "bytes": 13901,
+    "sha256": "7e6792ac9e2b4495b4d64c8870aed54e3fd3fce994f1763f49037e48e04fd533"
+  },
+  "files": {
+    "summary.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_incremental_prediction_20261229/summary.json",
+      "bytes": 117410,
+      "sha256": "c9243be03b6ec49faf7a33b081a771cbf5e43d4c99856cc1adaab80e8208a94a"
+    },
+    "per_edge.jsonl": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_incremental_prediction_20261229/per_edge.jsonl",
+      "bytes": 1168823,
+      "sha256": "5a0756f07579e25cdfe3517fe2889cf6d56ead96373622e2f90294c22aa12ba5"
+    },
+    "fits.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_incremental_prediction_20261229/fits.json",
+      "bytes": 17581,
+      "sha256": "925dc54d5ffa1647cfa88f0313d682a845fd3232f601a2ab63b17aa108736a97"
+    },
+    "preflight.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_incremental_prediction_20261229/preflight.json",
+      "bytes": 217,
+      "sha256": "93109598cc1333b1ca5c15a86334b6af8b413e9a774fdd0136f9a22e1e6d0bcc"
+    },
+    "root_GO.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_incremental_prediction_20261229/root_GO.json",
+      "bytes": 826,
+      "sha256": "7e304d33e691a78e7a447a9bdc3c6540f36ed26a7d036ba8618f32011619506d"
+    },
+    "root_output_check.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_incremental_prediction_20261229/root_output_check.json",
+      "bytes": 721,
+      "sha256": "04397306f77c19fa7aa9b32c42714d2534112d5369ee3f6390a1ebb9bdd6d3e3"
+    },
+    "operation_receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_incremental_prediction_20261229/operation_receipt.json",
+      "bytes": 1223,
+      "sha256": "918e230d32fdac12c5b423a56a6af4cf249984181da3d56428062b0b0ef46655"
+    },
+    "command.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_incremental_prediction_20261229/command.json",
+      "bytes": 963,
+      "sha256": "14fe333aa5ce85acdba6d6faed6524c0c8fa9ed48117b7339148dc71bc59d480"
+    },
+    "launch.py": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_incremental_prediction_20261229/launch.py",
+      "bytes": 2938,
+      "sha256": "665e7273f7f973b9ac264cabd920c99a5bcece04ff219d9b5187da282a0bb243"
+    },
+    "time_v.txt": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_incremental_prediction_20261229/time_v.txt",
+      "bytes": 884,
+      "sha256": "97be3f1ee61cfd4ac688dfd58b833e957837bb43a8a0876fe64a75fd27881e90"
+    },
+    "render_result.py": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_incremental_prediction_20261229/render_result.py",
+      "bytes": 1837,
+      "sha256": "e31bddf5e422921b90ce9c9afd25c2340ed16abccee6e2878dafbc77aa3d364e"
+    },
+    "incremental_prediction.png": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_incremental_prediction_20261229/incremental_prediction.png",
+      "bytes": 295924,
+      "sha256": "9d3d11ea71e367cd85bd8681e6f741d72f43bed84c37b95042a1eac9805c2b86"
+    },
+    "incremental_prediction.svg": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_incremental_prediction_20261229/incremental_prediction.svg",
+      "bytes": 134232,
+      "sha256": "6c8a00a8b1f9c18fba5de9a8ed14a654a590e2b70d0d066c5a4d2e4a2c2b42b8"
+    }
+  },
+  "fable": {
+    "actual_model": "claude-fable-5-2",
+    "session_id": "415b6196-fa41-4711-97f2-342b2cec5d81",
+    "opinion": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_incremental_choice_20261229/methods_opinion.json",
+      "bytes": 8784,
+      "sha256": "c8173d96c9f661bc84e55801969afb16bf018791f5820874433e8aa43a4c7da8"
+    },
+    "exit": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_incremental_choice_20261229/exit.json",
+      "bytes": 137,
+      "sha256": "b6d3d8364d1e29d478d2f57fd0bf75194dfd6339864c695a56d8140d17d4d677"
+    },
+    "CLI_list_price_estimate_USD_not_account_credits": 0.4323538,
+    "role": "pre-outcome methods advice, not numerical replay"
+  },
+  "counts": {
+    "contrasts": 135,
+    "components": 3,
+    "fits": 60,
+    "per_edge_loss_records": 4050
+  },
+  "measured_cost": {
+    "logical_input_bytes": 76178401,
+    "elapsed_wall_s": 1.2082150819478557,
+    "process_cpu_s": 1.208858151,
+    "maxrss_bytes": 197419008
+  },
+  "whole_numerical_command_wall_seconds": 1.26,
+  "gate_plus_command_wall_seconds": 92.06418999901507,
+  "output_bytes_before_checkpoint": 1743579,
+  "protocol_departure": "The RSS watchdog sampled the launch process group, but GNU timeout creates another process group. It did not enforce the intended numerical-child RSS limit; its 5.77 MB sample is not job RSS. GNU time and the child independently measured 197,419,008 bytes, below the2GiB cap. CPU/wall limits and explicit thread environment were applied. No rerun.",
+  "root_checks": {
+    "status": "output_accounting_pass_not_independent_replay",
+    "per_edge_rows": 4050,
+    "fits": 60,
+    "pooled_loss_and_skill_checks": 120,
+    "edf_check_count": 60,
+    "source_protocol_unchanged": true,
+    "numerical_child_RSS_bytes": 197419008,
+    "within_declared_actual_CPU_wall_read_RSS_write_limits": true,
+    "protocol_departure": "The RSS watchdog sampled the launch process group, but GNU timeout creates another process group. It did not enforce the intended numerical-child RSS limit; its 5.77 MB sample is not job RSS. GNU time and the child independently measured 197,419,008 bytes, below the2GiB cap. CPU/wall limits and explicit thread environment were applied. No rerun.",
+    "no_second_numerical_run": true
+  },
+  "independent_review": "not_run_new_numerical_path",
+  "successor_authorized": false,
+  "heartbeat": "PAUSED"
+}
