@@ -1,9 +1,9 @@
 {
   "schema": "manual_task1_geographic_stability_checkpoint_v1",
-  "at": "2026-12-29T10:01:02.076924+00:00",
-  "status": "computed_author_checks_passed_independent_review_unrun",
+  "at": "2026-12-29T10:44:44.970680+00:00",
+  "status": "accepted_descriptive_result_independently_recomputed",
   "task": 1,
-  "independent_review_run": false,
+  "independent_review_run": true,
   "successor_authorized": false,
   "new_native_or_five_family_analysis": false,
   "subsets": 112,
@@ -19,8 +19,8 @@
       "sha256": "bbc4866585bf3a9f277e74430b49d94cfcce21be6414971b484b88609007e314"
     },
     "v2/task1_geographic_stability_20261229.md": {
-      "bytes": 7634,
-      "sha256": "10f830f491c720fdf06520ed944af66ba8171b6610aa19d260e2a86d3b0bc7af"
+      "bytes": 8590,
+      "sha256": "d084193a4c375a85f6a5f5c61e2afccf00b9a9db4abc9ea139c4bfb37713b8ee"
     },
     "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task1_geographic_stability_20261229/protocol.json": {
       "bytes": 3260,
@@ -57,9 +57,47 @@
   },
   "cost_scope": "4.10s main-body timer, not complete launch-to-exit; peakRSS316866560B; logicalread estimate1123075062B; physicalIO unavailable. Startup failure and approved correction disclosed.",
   "review_limits": [
-    "No independent review or source numerical replay by root.",
-    "No complete pre/post input-stat stability certificate.",
-    "Receipt identity_max_relative_error covers subset checks only, not national checks.",
+    "Independent actual numerical review completed; original startup protocol deviation retained.",
+    "Independent review verified its own pre/post input stability, not the original run retrospectively.",
+    "Author main-body timing is not complete end-to-end; independent complete-command timing is recorded.",
     "Globally fitted released1km256direction cell summaries; fixed20/40km block subsets are descriptive, not confidence intervals."
-  ]
+  ],
+  "reviewed_report_before_status_update": {
+    "bytes": 7634,
+    "sha256": "10f830f491c720fdf06520ed944af66ba8171b6610aa19d260e2a86d3b0bc7af"
+  },
+  "independent_review": {
+    "decision": "accept",
+    "model": "gpt-6-sol",
+    "reasoning_effort": "medium",
+    "subsets": 112,
+    "national_references": 14,
+    "max_absolute_share_difference": 0.0,
+    "max_absolute_ss_difference": 0.0,
+    "input_hashes_verified": 15,
+    "input_pre_post_stat_stable": true,
+    "complete_command_wall_seconds": 3.52,
+    "complete_command_cpu_seconds": 3.51,
+    "peak_rss_bytes": 316362752,
+    "conservative_logical_read_bytes": 1612789019,
+    "independent_scope": "Released arrays replay with distinct implementation; no original producer pipeline rerun; no confirmation of independent visits or native/five-family scope.",
+    "evidence": {
+      "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task1_geographic_stability_review_20261229/review.md": {
+        "bytes": 4003,
+        "sha256": "b6012dff1014e232ff4889ba8a2f466ed72587c121ccfc49f9f494ff52e3b0ab"
+      },
+      "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task1_geographic_stability_review_20261229/receipt.json": {
+        "bytes": 821,
+        "sha256": "fa1e6988961918d382ae77d76027392a5abe2e6f2bc1c4a13f165cd61ba6ed1e"
+      },
+      "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task1_geographic_stability_review_20261229/review.py": {
+        "bytes": 10950,
+        "sha256": "1155cdc56e0fba1838b3299f3029ccc62a15ce58cb719e8ac4aeb277e82d9858"
+      },
+      "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task1_geographic_stability_review_20261229/timing.txt": {
+        "bytes": 399,
+        "sha256": "1ace9ff57086193945d9d808fda4ace522410606cc8d0b93fbe907943fcb2bd9"
+      }
+    }
+  }
 }

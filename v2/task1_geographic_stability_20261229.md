@@ -1,8 +1,7 @@
 # Task 1: geographic stability of within-type variation
 
-Status: **computed; author checks passed; independent review not requested or run.**
-User authorized Task 1 only on 29 December 2026.
-The independent review and all successor tasks are separate requests.
+Status: **accepted as a descriptive result after the separately authorized independent review.**
+Task 1 and its review are complete. The user subsequently authorized Task 2 only.
 
 ## Question and fixed calculation
 
@@ -91,9 +90,18 @@ imputed, and its absence is retained in the output:
 All eligible cells were assigned exactly once per block scale. The unchanged
 variance kernel's arithmetic checks passed. The 14 national references agree
 with their accepted baselines to a maximum share difference of 1.56e-15.
-These are **author checks**, not an independent numerical review. The plot was
-visually inspected for readable labels and complete panels. New results are
-not yet promoted to the accepted-results register.
+These original checks were author checks. The separately requested independent
+review has now reproduced all 112 subset decompositions and 14 national references
+from the released arrays with a separate implementation, without importing either
+author kernel. It checked eligibility, denominators, all category absences, block
+assignment, CSV values and figure sources. No critical defect was found. The result
+is now recorded in [RESULTS](RESULTS.md).
+
+The [independent review](/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task1_geographic_stability_review_20261229/review.md) and [receipt](/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task1_geographic_stability_review_20261229/receipt.json) retain exact checks and limitations. Its single complete command took
+3.52 seconds and 316.4 MB peak RSS, with 1.613 GB conservative logical reads.
+Physical I/O is unmeasured. Inputs matched the original hashes and remained
+stat-stable during this replay; that is not a retrospective certificate for
+the original run.
 
 The successful script's main body, including input hashes, computation and plot
 writing, took **4.10 seconds**, with **316.9 MB peak process RSS**, one CPU thread
@@ -109,4 +117,5 @@ recorded in [startup_repair.json](/media/jubooz/EXTERNAL_2/landscape_qualificati
 successor was launched. Input hashes are retained; a separate complete pre/post
 file-stat stability certificate was not produced by this lightweight consumer.
 
-Task 1 ends with this handoff. Review Task 1 and Task 2 remain separate user choices.
+Task 1 and its independent review are closed. [Task 2](task2_repeat_eligibility_20261229.md)
+supports panorama repeat candidates; its final roster and protocol remain unfinished. No numerical successor starts automatically.

@@ -1,3 +1,41 @@
+## 2026-12-29 — Within-type majority persists across fixed geographic subsets
+
+Task 1 is accepted at its descriptive scope after one independent replay of all
+**112 subset decompositions and 14 national references**. Across seven mapped
+classifications, four disjoint geographic subsets at each of 20/40-km block
+widths, and equal-cell/image-count weighting, every subset retains more than
+half its variation within mapped categories (overall range **53.33–87.78%**).
+The target remains the released globally fitted **1-km, 256-direction cell means**;
+block width changes the geographic partition, not the feature resolution.
+
+| Classification | Eligible cells | National within % | 20-km subset within % | 40-km subset within % |
+|---|---:|---:|---:|---:|
+| STL landscape types | 23,991 | 61.92 | 58.95–62.43 | 56.97–63.60 |
+| Agroscope agricultural types | 24,000 | 60.69 | 57.93–59.65 | 55.19–62.29 |
+| OPAL subtypes | 23,999 | 68.36 | 64.36–68.73 | 63.27–70.24 |
+| OPAL main types | 23,999 | 75.78 | 72.23–78.16 | 72.65–80.13 |
+| STL natural regions | 23,991 | 75.16 | 73.58–77.49 | 71.23–78.30 |
+| Biogeographic regions (12) | 24,002 | 72.47 | 69.09–73.45 | 66.42–74.79 |
+| Biogeographic regions (6) | 24,002 | 75.74 | 73.02–78.07 | 69.91–77.31 |
+
+This table uses equal-cell weights. Image-count weighting retains the majority
+but changes magnitudes; STL's corresponding ranges are 55.64–61.01% and
+55.15–63.35%, versus its national 64.79%. Subsets contain different category and
+acquisition mixes; some rare categories are absent. These ranges are **not
+confidence intervals**, the subsets are not proven independent, and this is not
+a fully matched null or native/five-family replication. The ratios cannot be
+averaged to reconstruct the national decomposition. The result concerns aggregate
+within-category variation, not every individual category's heterogeneity.
+
+The [report, full table and figure](task1_geographic_stability_20261229.md) retains
+support/absence counts and the interpretation. The [checkpoint](qualification_task1_geographic_stability_checkpoint_20261229.json)
+binds the distinct numerical replay, original hashes and review pre/post stability.
+The replay reproduced stored sums/shares exactly; national shares differ from
+previous accepted references by at most 1.56e-15. It took **3.52 seconds complete
+command time / 316.4 MB peak RSS**, with 1.613 GB conservative logical reads and
+no measured physical-I/O bytes. Original main-body timing and the syntax-only
+startup retry remain explicitly qualified; no new inference or representation fit ran.
+
 ## 2026-12-28 — Type directions retain an advantage over fixed geographic controls
 
 The [registered geographic supplement](type_direction_geographic_control_20261228.md)

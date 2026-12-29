@@ -1,0 +1,31 @@
+{
+  "schema": "manual_task2_repeat_eligibility_checkpoint_v1",
+  "at": "2026-12-29T10:44:44.970680+00:00",
+  "status": "panorama_candidates_supported_final_protocol_and_roster_unfinished",
+  "report": "v2/task2_repeat_eligibility_20261229.md",
+  "decision": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_repeat_eligibility_20261229/decision.json",
+  "bindings": {
+    "v2/task2_repeat_eligibility_20261229.md": {
+      "bytes": 5072,
+      "sha256": "3de524026f1756a29682bb16fe09d6af434bf2478ab1b2a58f376636c88708ae"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_repeat_eligibility_20261229/decision.json": {
+      "bytes": 6951,
+      "sha256": "630da90fe7caf2ea0f6195697c4371bc419eb69338e39cc4b6dad199cb64af95"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_repeat_eligibility_20261229/superseded_no_go_decision.json": {
+      "bytes": 6561,
+      "sha256": "d69d6a5b64f9a7a14916e4288fdcbe8a741e6e79e65adce763282e12a2fa08ac"
+    }
+  },
+  "primary_E2_admitted": false,
+  "primary_E4_admitted": false,
+  "eligible_roster_status": "final_roster_and_protocol_unfinished",
+  "no_new_metadata_or_feature_analysis": true,
+  "new_claude_worker": false,
+  "successor_authorized": false,
+  "unique_bound_evidence_document_bytes": 94682,
+  "candidate_basis_supported": true,
+  "task2_complete": false,
+  "blanket_crop_heading_no_go_withdrawn": true
+}
