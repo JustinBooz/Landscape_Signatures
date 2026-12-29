@@ -1,0 +1,140 @@
+{
+  "schema": "task2_panorama_protocol/1",
+  "frozen_at": "2026-12-29T10:52:13.564045+00:00",
+  "purpose": "Freeze metadata roster for descriptive native-encoder E2 repeat-place contrasts. No feature outcomes in Task 2.",
+  "pre_outcome_disclosure": "Existing 1380 candidate-edge count, five-type concentration and buffer-grid counts were already known. These choices precede final roster counts and all new feature outcomes. No cutoff relaxation if support is sparse or empty.",
+  "candidate_input_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_repeat_overlap_20261228",
+  "representation_scope": {
+    "encoders": [
+      "7b",
+      "aim",
+      "vjepa2"
+    ],
+    "value_operation": "FP64 arithmetic mean of the four stored view descriptors; retain producer scaling; no new L2 normalization, fitted centering, PCA or training. Use identical captures/views across encoders.",
+    "outcome_access_this_task": false,
+    "H_Q_or_other_family_admitted": false,
+    "exposure": "Frozen pretrained native backbones; pretraining exposure not assumed absent. No locally trained landscape representation is admitted by native UID support."
+  },
+  "repeat_screen": {
+    "max_displacement_m": 10.0,
+    "minimum_recorded_gap_days": 365,
+    "same_creator": true,
+    "same_calendar_month": true,
+    "distinct_capture_ids": true,
+    "distinct_sequences": true,
+    "nonoverlapping_recorded_sequence_intervals": "Reuse accepted shared-support predicate; sequence ID is operational acquisition grouping, not proof of independent campaign.",
+    "chronological_A_B": true,
+    "same_unique_STL_type": true
+  },
+  "protection": {
+    "capture_track": "fit",
+    "territory_role": "train",
+    "whole_dependence_group_all_in_train": true,
+    "unknown_member_coordinate": false,
+    "minimum_group_distance_to_reserved_m_strictly_greater_than": 0.0,
+    "basis": "multilevel_axis_amendment_20261002.md section 4.4 separates geographic-refit b_geo from capture-track work and allows descriptive zero-buffer scope. Here no fitting, donor use, spatial generalization or geographic holdout claim. Zero is not an estimated independence range.",
+    "scope_limit": "Only existing native capture-fit/train population; no selection/calibration/test/validation/challenge or paused local study outcomes. Future fitted or H/Q analyses require their own exposure closure; cannot inherit this scope."
+  },
+  "views": {
+    "number": 4,
+    "expected_suffix_image_type_set": [
+      [
+        "0_180",
+        "img1"
+      ],
+      [
+        "0_180",
+        "img2"
+      ],
+      [
+        "90_270",
+        "img1"
+      ],
+      [
+        "90_270",
+        "img2"
+      ]
+    ],
+    "fov_degrees": 90.0,
+    "fov_tolerance": 0.0,
+    "require_supported_population": true,
+    "native_UID_exact_all_encoders": true,
+    "relative_geometry": "Match the exact retained suffix/image_type set, FOV and FOV variant within and between visits. Explicit pitch metadata is absent; retained producer-slot correspondence is the available support evidence, not independently recovered absolute directions.",
+    "preprocessing": "Use existing bank-specific row bindings for the same intended original views, without cross-encoder byte equality or new preprocessing. Historical pixel/pitch limitations remain explicit.",
+    "absolute_crop_heading_required": false
+  },
+  "acquisition_strata": {
+    "keys": [
+      "ordered_sequence_A",
+      "ordered_sequence_B",
+      "creator",
+      "STL_type",
+      "camera_signature_A",
+      "camera_signature_B",
+      "view_geometry_signature"
+    ],
+    "camera_signature_fields": [
+      "original_camera_type",
+      "original_camera_make",
+      "original_camera_model"
+    ],
+    "unknown_policy": "Explicit unknown equals unknown only; never equate unknown with known. Carry known-hardware flag for a predeclared known-only sensitivity. A shared camera change A to B is allowed.",
+    "matching": "Same signature between contrasted places separately at A and B; not necessarily across A and B."
+  },
+  "places": {
+    "sort": [
+      "repeat_displacement_m",
+      "id_A",
+      "id_B"
+    ],
+    "selection": "Global deterministic greedy; reject reused capture or midpoint within 20m inclusive of any retained midpoint. Midpoint is arithmetic mean of EPSG:2056 endpoint coordinates.",
+    "minimum_midpoint_spacing_m_strict": 20.0,
+    "rationale": "Two 10m uncertainty neighborhoods do not overlap. This is distinct-location deduplication, not an independence or biological scale claim.",
+    "retain_unpaired_places": true
+  },
+  "contrasts": {
+    "minimum_separation_m": 100.0,
+    "maximum_separation_m": 1000.0,
+    "rationale": "Local road/landscape differentiation at 0.1\u20131km, lower bound ten times allowed repeat displacement; not selected from feature effects.",
+    "within_acquisition_stratum": true,
+    "sort": [
+      "midpoint_separation_m",
+      "stable_place_id_1",
+      "stable_place_id_2"
+    ],
+    "selection": "Global sorted feasible edges, greedily accept only if neither place used; one contrast per place. Use spatial neighbor queries, never dense all-pairs matrices.",
+    "maximum_feasible_edges": 50000,
+    "weights": "Equal weight per disjoint contrast (hence equal participating-place weight); report by type as well as pooled. No creator reweighting."
+  },
+  "dependence": {
+    "spatial_block_m": 10000,
+    "origin_E_N": [
+      0,
+      0
+    ],
+    "components": "Connect selected places sharing an original capture-dependence group, any sequence ID, creator, or midpoint 10km spatial block. Report connected-component sizes, largest share and effective counts. These are conservative descriptive grouping, not certified independence.",
+    "inference_status": "descriptive_only",
+    "population_confidence_intervals": false,
+    "p_values": false,
+    "reason": "Recorded sequences do not establish independent campaigns; effective creator/spatial support may be sparse. No invented correlation range."
+  },
+  "later_E2_estimand": {
+    "C": "dot(X_i_A-X_j_A, X_i_B-X_j_B)",
+    "D": "0.5*(squared_norm(X_i_A-X_j_A)+squared_norm(X_i_B-X_j_B))",
+    "alignment": "sum(C)/sum(D), retaining negative C; nonpositive/near-zero denominator reported unsupported. Never compare raw C scales across encoders.",
+    "controls": "A separately selected Task 3 may compute a correspondence diagnostic by permuting whole B panorama vectors only within the exact ordered sequence-pair/type/signature stratum, holding contrast pairs fixed. Preserve underlying grouping and report spatial-exchangeability limitations; no permutation p-value. No across-campaign permutation.",
+    "control_support": "Report exact number of places and factorial permutation cardinality per usable stratum, including singleton/one-contrast limits.",
+    "camera_sensitivity": "Known make/model subset with original matching fixed, reported alongside all supported matched-camera strata; no rematching to improve results."
+  },
+  "step2_resources": {
+    "cpu_seconds": 60,
+    "rss_bytes": 2147483648,
+    "logical_reads_bytes": 134217728,
+    "output_bytes": 16777216,
+    "wall_seconds": 180,
+    "gpu": false,
+    "attempts": 1,
+    "active_worker_minutes": 12
+  },
+  "handoff": "Roster/view manifest/contrast graph/exclusion accounting and hashes only. Task 3 numerical execution and independent review are separately requested. E4 remains unadmitted pending H/Q lineage and fold-safe fitting."
+}

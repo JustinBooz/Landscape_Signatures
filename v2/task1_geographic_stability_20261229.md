@@ -118,4 +118,4 @@ successor was launched. Input hashes are retained; a separate complete pre/post
 file-stat stability certificate was not produced by this lightweight consumer.
 
 Task 1 and its independent review are closed. [Task 2](task2_repeat_eligibility_20261229.md)
-supports panorama repeat candidates; its final roster and protocol remain unfinished. No numerical successor starts automatically.
+records the subsequent repeat-cohort decision. No numerical successor starts automatically.

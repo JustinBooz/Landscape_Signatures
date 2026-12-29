@@ -1,31 +1,190 @@
 {
-  "schema": "manual_task2_repeat_eligibility_checkpoint_v1",
-  "at": "2026-12-29T10:44:44.970680+00:00",
-  "status": "panorama_candidates_supported_final_protocol_and_roster_unfinished",
+  "schema": "manual_task2_repeat_eligibility_checkpoint_v2",
+  "at": "2026-12-29T10:59:47.784004+00:00",
+  "status": "complete_admit_descriptive_native_E2_roster",
+  "task2_complete": true,
   "report": "v2/task2_repeat_eligibility_20261229.md",
-  "decision": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_repeat_eligibility_20261229/decision.json",
+  "protocol": "v2/task2_panorama_protocol_20261229.json",
+  "decision": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_decision_20261229.json",
   "bindings": {
     "v2/task2_repeat_eligibility_20261229.md": {
-      "bytes": 5072,
-      "sha256": "3de524026f1756a29682bb16fe09d6af434bf2478ab1b2a58f376636c88708ae"
+      "bytes": 9924,
+      "sha256": "49a2ef7c0b0d7d43a993a6c7ace0a0a91ae1c046f51d367a0fd3efa2a3918dfa"
     },
-    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_repeat_eligibility_20261229/decision.json": {
-      "bytes": 6951,
-      "sha256": "630da90fe7caf2ea0f6195697c4371bc419eb69338e39cc4b6dad199cb64af95"
+    "v2/task2_panorama_protocol_20261229.json": {
+      "bytes": 7462,
+      "sha256": "d91261429d34b029ddbf3185b78b1a782cdd696f6a807dd930f68fddb883867f"
     },
-    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_repeat_eligibility_20261229/superseded_no_go_decision.json": {
-      "bytes": 6561,
-      "sha256": "d69d6a5b64f9a7a14916e4288fdcbe8a741e6e79e65adce763282e12a2fa08ac"
+    "scripts/landscape_qualification/national/task2_panorama_roster.py": {
+      "bytes": 17215,
+      "sha256": "359093889cbed1103ec3084af8b4c9607a748b2ed150c75f3d9a961defa5fc9d"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_decision_20261229.json": {
+      "bytes": 1486,
+      "sha256": "7b60c03e85b29a9a23c6ce73f79df74c7c558a752fa2eb0e8c2f520ccc25791b"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_root_accounting_20261229.json": {
+      "bytes": 608,
+      "sha256": "aa576d565bd9b2e3ecaaace4043b6d418c3cc7fcc099a676e55df05bed6ed841"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_startup_20261229/root_authorization.json": {
+      "bytes": 716,
+      "sha256": "325e1d6cc891a3bdc7d5b4941b8e5904cb5dec13f700be1e7a8bc636a33559f5"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_roster_20261229/roster.jsonl": {
+      "bytes": 357285,
+      "sha256": "d308b1d7e372d9b0058e758220b78dd088932b3636310b90fab6a9a598253904"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_roster_20261229/common_view_manifest.jsonl": {
+      "bytes": 2694784,
+      "sha256": "421dd0c3253dcaa960a72ed08207e58ea1d7a0f672e7c4edd6cb1af62a1f06bb"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_roster_20261229/contrast_graph.jsonl": {
+      "bytes": 17274,
+      "sha256": "9dafdca545eeab7463f009462181f8a24eb29963cf09d38917f2de80e83067a3"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_roster_20261229/exclusion_ledger.jsonl": {
+      "bytes": 1317025,
+      "sha256": "8001ff44e198a3c836def2c9fc78f65706566417389fd366bef71d68efe0cc24"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_roster_20261229/strata.jsonl": {
+      "bytes": 20613,
+      "sha256": "a0a9a6759c58dbd6a54cf35790d9318f4a8dac4bef8d9f3856583fe42a4d33d8"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_roster_20261229/summary.json": {
+      "bytes": 1840,
+      "sha256": "920f01181167ded7db7be95650f01b658564aa7d291edcb7eb1741821763c4dd"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_roster_20261229/receipt.json": {
+      "bytes": 3032,
+      "sha256": "b7c7e44e30310616721f065d83f072bc48683ba66460cd4675ba782064314baa"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_roster_20261229/launch_receipt.json": {
+      "bytes": 1999,
+      "sha256": "94d797bc0608a011bdac0c73791cf331d13fb5d2937f3631944b157bc09418c9"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_roster_20261229/launch_timing.txt": {
+      "bytes": 1882,
+      "sha256": "cb7afe44aad98c6ea2c9559f64081b579014612893e4b2433d6301a8aed4b8b7"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_roster_20261229/failed_import.txt": {
+      "bytes": 1387,
+      "sha256": "79205ddee23f01d39a161f1877892b4133c7508cf8f167808eac66ad8c7bc75f"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_claude_20261229/prompt.txt": {
+      "bytes": 4351,
+      "sha256": "6b6d3246cf457d372017226426121337d3ec3e02114fb875eb141a24163fad86"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_claude_20261229/session.json": {
+      "bytes": 344,
+      "sha256": "caf84e6a3ce994e6cbf38c33f253a208657906e4303dbbf84edce12f9ded9b16"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_claude_20261229/stdout.json": {
+      "bytes": 5949,
+      "sha256": "55f7c19ba4fabd45f83a5d16118e51ebd715955a96311ba5ff9d075aa6f81e74"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_claude_20261229/exit.json": {
+      "bytes": 103,
+      "sha256": "c197d1759a6dcf008ff4b370e2dc193428e33763b3de58655a972e575deececa"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_claude_20261229/review.md": {
+      "bytes": 4218,
+      "sha256": "0c864329477b38517a65eb05775cc68b0260777fec3ad678f23fe1c66c9e0c7c"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_claude_20261229/root_disposition.json": {
+      "bytes": 1271,
+      "sha256": "81500546f3c485aac3359de733980d6930075b07c9798546f0d41f357655529a"
     }
   },
-  "primary_E2_admitted": false,
+  "counts": {
+    "component_sizes": [
+      241,
+      57,
+      35,
+      2
+    ],
+    "components": 4,
+    "contrasts": 135,
+    "creators": 6,
+    "effective_component_count_kish": 1.7939065522147093,
+    "feasible_contrast_edges": 1831,
+    "input_edges": 13675,
+    "largest_component_share": 0.7194029850746269,
+    "participating_creators": 3,
+    "participating_places": 270,
+    "participating_types": {
+      "14": 20,
+      "33": 152,
+      "34": 94,
+      "35": 4
+    },
+    "rejection_reasons": {
+      "capture_reuse": 309,
+      "place_neighborhood_overlap": 736,
+      "protection": 9113,
+      "repeat_screen": 12295,
+      "type_or_scope": 9114,
+      "views": 7
+    },
+    "screened_edges": 1380,
+    "selected_places": 335,
+    "strata": 44,
+    "types": {
+      "12": 2,
+      "14": 22,
+      "33": 204,
+      "34": 101,
+      "35": 6
+    },
+    "unpaired_places": 65,
+    "within_1000m_pairs_before_100m_screen": 2406
+  },
+  "panoramas": 670,
+  "view_rows": 2680,
+  "participating_component_sizes": [
+    186,
+    54,
+    30
+  ],
+  "participating_effective_component_count": 1.8978444236176195,
+  "complete_camera_hardware_places": 0,
+  "descriptive_native_E2_roster_admitted": true,
+  "primary_population_inference_admitted": false,
   "primary_E4_admitted": false,
-  "eligible_roster_status": "final_roster_and_protocol_unfinished",
-  "no_new_metadata_or_feature_analysis": true,
-  "new_claude_worker": false,
+  "eligible_roster_status": "frozen",
+  "metadata_selection_run": true,
+  "new_metadata_census": false,
+  "feature_or_image_values_read": false,
+  "new_claude_worker": "One bounded no-tools opinion, explicitly requested; canonical coordinator checked blocked with no PID before dispatch.",
+  "claude": {
+    "session_id": "b8f74256-222e-467c-ab88-7f8b2c7a682b",
+    "actual_models": [
+      "claude-sonnet-5-6"
+    ],
+    "effort": "medium",
+    "wall_seconds": 26.754633388016373,
+    "reported_list_cost_usd": 0.1025729,
+    "billing_qualification": "CLI list-price estimate, not measured purchased credits or evidence of additional API billing.",
+    "review_scope": "Methods description only, not independent selector replay."
+  },
   "successor_authorized": false,
-  "unique_bound_evidence_document_bytes": 94682,
-  "candidate_basis_supported": true,
-  "task2_complete": false,
-  "blanket_crop_heading_no_go_withdrawn": true
+  "numerical_effects_run": false,
+  "costs": {
+    "successful_command_wall_seconds": 1.85,
+    "successful_command_cpu_seconds": 5.2,
+    "failed_import_cpu_seconds": 0.07,
+    "peak_rss_bytes": 563326976,
+    "worker_logical_input_bytes": 79216897,
+    "root_output_accounting_read_bytes": 8815802,
+    "main_output_bytes_excluding_receipt": 4408821,
+    "physical_disk_io": "not measured",
+    "total_turn_tokens": "not available"
+  },
+  "protocol_deviation": "First launch used system Python and failed NumPy import before inputs; one root-authorized corrected conda startup, retained in receipts. Not a fully compliant first launch.",
+  "review_status": "Claude methods opinion, author assertions and root output reconciliation; no independent selector replay.",
+  "previous_candidate_assessment": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task2_panorama_startup_20261229/prior_candidate_assessment_checkpoint.json",
+    "bytes": 1438,
+    "sha256": "3ef23d54a80c6204ae39374f4d491a10f2d82209292f54d4e45c4848593b0218"
+  }
 }
