@@ -1,0 +1,1904 @@
+{
+  "schema": "step5_native_prediction_checkpoint/1",
+  "status": "complete_at_conditional_scope",
+  "completed_at": "2026-12-29T21:41:20.557764+00:00",
+  "scope": "Native unit-mean blocked interpolation wholly in original fit-track training territories; no reserved-territory confirmation",
+  "protocol": "v2/task5_native_conditional_protocol_20261229.json",
+  "protocol_sha256": "69eeb4dee6ffcd6f46cc573556ca5c90135362345b0c0831edf57811ea997314",
+  "evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step5_native_comparison_20261229",
+  "source_checkpoint": "4ca8f89",
+  "source_files": {
+    "scripts/landscape_qualification/national/step5_native_compare.py": "e3e3cb51d69ccfabb1e80b9033563426869763ce60312d4dabc56faac54bef40",
+    "scripts/landscape_qualification/national/step5_native_units.py": "69afe04222ff4ad2c612ebd16e3714cf7cab4d3cac10bdd5c54b9e8d7d7f9f8d",
+    "scripts/landscape_qualification/national/step5_native_summary.py": "6819125b5c8a24c74596999620a7c9f2b9b69d1b75f7888ae0df6e300126fb66",
+    "scripts/landscape_qualification/national/step5_native_independent_check.py": "8084b477af566607624cbdcc2dd7937b9da5c96b002e08f212b1ddba4bd960eb",
+    "scripts/landscape_qualification/national/test_step5_native_compare.py": "f95085b6f1ec3c55d46d5f8888cfc03877a211865bfd2fba1831a674ac1449d0",
+    "scripts/landscape_qualification/national/test_step5_native_units.py": "2192171512a2ab41d2ee03966649dcd5c6f76b10ace29ad363e3fe3402b77413",
+    "scripts/landscape_qualification/national/e3_matched_capacity.py": "64e3f2f008dd69794ad3d6474e8988874079c81894d72cd9f365f12470029210",
+    "scripts/landscape_qualification/national/e3_feasibility_benchmark.py": "8324ce099d7025f53cbab12296585ee4f0410f052aa8a0e09b0f6bf9842c4920"
+  },
+  "evidence_files": {
+    "feature_admission.json": {
+      "sha256": "ea2bdf95eb160b2dedbf09580d6803399ecbf1e8363890cd47d19b6e00de3fec",
+      "bytes": 2578
+    },
+    "compute_rank_qualification.json": {
+      "sha256": "9e3d97c8a582904ec87c9645295fb6235856183a3792dcb9af7388d974ea6dd7",
+      "bytes": 5500
+    },
+    "compute_independent_review.json": {
+      "sha256": "6d14038d58136d0aff6f2042ede9eea855446fa5b144e274328c1d462a0a16e0",
+      "bytes": 4533
+    },
+    "independent_result_check.json": {
+      "sha256": "b3dc0ee4c1b26c0453f24b3febcfa1561e2cf77bfe3283587e8eeffdb1cfd994",
+      "bytes": 6525
+    },
+    "native_operation_receipt.json": {
+      "sha256": "4860de26eb0ac6d6666960b3e1d1e371edb5efb459959096e029cc1f8807d4aa",
+      "bytes": 897
+    },
+    "fable_scope/receipt.json": {
+      "sha256": "941c13d075ba9979fae236c3433441c6fcfd447ac3c236b74f46699e2690ffe8",
+      "bytes": 1010
+    },
+    "fable_result_review/receipt.json": {
+      "sha256": "07b45627f2ee606e576e0c054372a21ea63b002903dd1b7ddf31e3373b997a85",
+      "bytes": 985
+    },
+    "fable_result_review/opinion.md": {
+      "sha256": "555dd3db98fe055969a8f912ade931dcc526043c46c47c083908452e5f307523",
+      "bytes": 5050
+    },
+    "report/summary.json": {
+      "sha256": "f799d7a364eff92d952d3e1d5619faee0179b34d1588a66cc8df803d24428582",
+      "bytes": 641772
+    },
+    "report/provider_diagnostics.json": {
+      "sha256": "a898ba736510a235d1b0c1ae0229b915dc9ba323315723f5eb6a404b17504ad4",
+      "bytes": 10740
+    },
+    "report/season_diagnostics.json": {
+      "sha256": "e87233923a871dea2771a4a1c441024595766de2c08032e32a254270ef91c2c1",
+      "bytes": 6525
+    },
+    "report/native_prediction.png": {
+      "sha256": "63cc23b61f4c3dcfeebc48aa27695902e98ab5e052065af4a1c94a5450512ea3",
+      "bytes": 64991
+    },
+    "report/summary_acceptance.json": {
+      "sha256": "5b35691a0fd890443dd8cb76e2ff3eb025920c98d603905ac5287f10944b9aad",
+      "bytes": 195
+    },
+    "units/completion.json": {
+      "sha256": "edbe7753728797a448824c0712d43490282ad9fd620ca80514fc69666871d138",
+      "bytes": 1212
+    }
+  },
+  "population": {
+    "all_cell_type_units": 24949,
+    "ambiguous_captures": 16,
+    "below20_units": 10722,
+    "captures": 3865750,
+    "eligible_captures": 3593078,
+    "eligible_cells": 12582,
+    "eligible_units": 14227,
+    "invalid_bbox_captures": 0,
+    "no_match_captures": 197229,
+    "typed_unique_captures": 3668505,
+    "types": 31
+  },
+  "views": 5883367,
+  "encoders": [
+    "7b",
+    "aim",
+    "vjepa2"
+  ],
+  "buffers_m": [
+    2000,
+    5000
+  ],
+  "common_supported_edf": [
+    8,
+    16
+  ],
+  "edf32": "excluded becauseM1 fails rank; M2\u2013M4 individually support32",
+  "pooled_results": [
+    {
+      "bank": "7b",
+      "buffer_m": 2000,
+      "selection": "nested_selected",
+      "model": "M0",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 5.0889339666321145e-05,
+      "skill_vs_m0": 0.0,
+      "skill_by_fold": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.0
+      }
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 2000,
+      "selection": "nested_selected",
+      "model": "M1",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 4.301744359821816e-05,
+      "skill_vs_m0": 0.15468654377751045,
+      "skill_by_fold": {
+        "0": 0.16244553309330478,
+        "1": 0.14876307490532836,
+        "2": 0.15215870809661947
+      }
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 2000,
+      "selection": "nested_selected",
+      "model": "M2",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 4.822026598497527e-05,
+      "skill_vs_m0": 0.05244858154668264,
+      "skill_by_fold": {
+        "0": 0.0533104907528702,
+        "1": 0.05177909078307341,
+        "2": 0.05218067623811817
+      }
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 2000,
+      "selection": "nested_selected",
+      "model": "M3",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 4.610362318318426e-05,
+      "skill_vs_m0": 0.09404163061491055,
+      "skill_by_fold": {
+        "0": 0.09812804109943296,
+        "1": 0.08715953729157866,
+        "2": 0.09693776234333507
+      }
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 2000,
+      "selection": "nested_selected",
+      "model": "M4",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 4.469598441224418e-05,
+      "skill_vs_m0": 0.12170240947684685,
+      "skill_by_fold": {
+        "0": 0.12894582556809342,
+        "1": 0.11384234848685315,
+        "2": 0.12196077804107708
+      }
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 8,
+      "model": "M1",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.638694966350665e-05,
+      "skill_vs_m0": 0.08847412900887375
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 8,
+      "model": "M2",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.9459402170900344e-05,
+      "skill_vs_m0": 0.028098959522698252
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 8,
+      "model": "M3",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.777539923574929e-05,
+      "skill_vs_m0": 0.06119042713051126
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 8,
+      "model": "M4",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.7265421887464954e-05,
+      "skill_vs_m0": 0.07121172730119985
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 16,
+      "model": "M1",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.301744359821816e-05,
+      "skill_vs_m0": 0.15468654377751045
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 16,
+      "model": "M2",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.822026598497527e-05,
+      "skill_vs_m0": 0.05244858154668264
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 16,
+      "model": "M3",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.610362318318426e-05,
+      "skill_vs_m0": 0.09404163061491055
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 16,
+      "model": "M4",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.469598441224418e-05,
+      "skill_vs_m0": 0.12170240947684685
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 32,
+      "model": "M1",
+      "units": 0,
+      "folds": 0,
+      "status": "not_in_common_supported_grid",
+      "native_mse": null,
+      "skill_vs_m0": null
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 32,
+      "model": "M2",
+      "units": 0,
+      "folds": 0,
+      "status": "not_in_common_supported_grid",
+      "native_mse": null,
+      "skill_vs_m0": null
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 32,
+      "model": "M3",
+      "units": 0,
+      "folds": 0,
+      "status": "not_in_common_supported_grid",
+      "native_mse": null,
+      "skill_vs_m0": null
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 32,
+      "model": "M4",
+      "units": 0,
+      "folds": 0,
+      "status": "not_in_common_supported_grid",
+      "native_mse": null,
+      "skill_vs_m0": null
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 5000,
+      "selection": "nested_selected",
+      "model": "M0",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 5.124653176358151e-05,
+      "skill_vs_m0": 0.0,
+      "skill_by_fold": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.0
+      }
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 5000,
+      "selection": "nested_selected",
+      "model": "M1",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 4.375648082316987e-05,
+      "skill_vs_m0": 0.14615722630686323,
+      "skill_by_fold": {
+        "0": 0.14580140244458162,
+        "1": 0.14344269307831936,
+        "2": 0.14964391987167425
+      }
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 5000,
+      "selection": "nested_selected",
+      "model": "M2",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 4.9159631203929566e-05,
+      "skill_vs_m0": 0.04072276674799302,
+      "skill_by_fold": {
+        "0": 0.045931628380277756,
+        "1": 0.03761883716911518,
+        "2": 0.03804581760782877
+      }
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 5000,
+      "selection": "nested_selected",
+      "model": "M3",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 4.7449197255551885e-05,
+      "skill_vs_m0": 0.07409934638207483,
+      "skill_by_fold": {
+        "0": 0.08019332891237985,
+        "1": 0.06777432932271632,
+        "2": 0.07400839935273928
+      }
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 5000,
+      "selection": "nested_selected",
+      "model": "M4",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 4.574514899551909e-05,
+      "skill_vs_m0": 0.10735131878664983,
+      "skill_by_fold": {
+        "0": 0.11163710188398557,
+        "1": 0.10181850927572844,
+        "2": 0.10851170932921461
+      }
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 8,
+      "model": "M1",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.6807103548210805e-05,
+      "skill_vs_m0": 0.08662885199434311
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 8,
+      "model": "M2",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 5.005971154022878e-05,
+      "skill_vs_m0": 0.023159035011929285
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 8,
+      "model": "M3",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.868569378032946e-05,
+      "skill_vs_m0": 0.04997095208444746
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 8,
+      "model": "M4",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.800163495915974e-05,
+      "skill_vs_m0": 0.06331934460251154
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 16,
+      "model": "M1",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.375648082316987e-05,
+      "skill_vs_m0": 0.14615722630686323
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 16,
+      "model": "M2",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.9159631203929566e-05,
+      "skill_vs_m0": 0.04072276674799302
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 16,
+      "model": "M3",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.7449197255551885e-05,
+      "skill_vs_m0": 0.07409934638207483
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 16,
+      "model": "M4",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.574514899551909e-05,
+      "skill_vs_m0": 0.10735131878664983
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 32,
+      "model": "M1",
+      "units": 0,
+      "folds": 0,
+      "status": "not_in_common_supported_grid",
+      "native_mse": null,
+      "skill_vs_m0": null
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 32,
+      "model": "M2",
+      "units": 0,
+      "folds": 0,
+      "status": "not_in_common_supported_grid",
+      "native_mse": null,
+      "skill_vs_m0": null
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 32,
+      "model": "M3",
+      "units": 0,
+      "folds": 0,
+      "status": "not_in_common_supported_grid",
+      "native_mse": null,
+      "skill_vs_m0": null
+    },
+    {
+      "bank": "7b",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 32,
+      "model": "M4",
+      "units": 0,
+      "folds": 0,
+      "status": "not_in_common_supported_grid",
+      "native_mse": null,
+      "skill_vs_m0": null
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 2000,
+      "selection": "nested_selected",
+      "model": "M0",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 3.0208522638119264e-07,
+      "skill_vs_m0": 0.0,
+      "skill_by_fold": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.0
+      }
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 2000,
+      "selection": "nested_selected",
+      "model": "M1",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 2.7310848873246344e-07,
+      "skill_vs_m0": 0.09592239248457746,
+      "skill_by_fold": {
+        "0": 0.09774636747176824,
+        "1": 0.09500781784595147,
+        "2": 0.0947698062992357
+      }
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 2000,
+      "selection": "nested_selected",
+      "model": "M2",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 2.9479164393266966e-07,
+      "skill_vs_m0": 0.02414412163049451,
+      "skill_by_fold": {
+        "0": 0.022609071827323524,
+        "1": 0.021435893838521958,
+        "2": 0.029018438851460826
+      }
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 2000,
+      "selection": "nested_selected",
+      "model": "M3",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 2.90020371486955e-07,
+      "skill_vs_m0": 0.03993857971396908,
+      "skill_by_fold": {
+        "0": 0.03975212457978072,
+        "1": 0.03201750080435217,
+        "2": 0.0490535164353294
+      }
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 2000,
+      "selection": "nested_selected",
+      "model": "M4",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 2.816008088596115e-07,
+      "skill_vs_m0": 0.06781006064736328,
+      "skill_by_fold": {
+        "0": 0.06923833465430618,
+        "1": 0.06187263566511103,
+        "2": 0.07276888209345955
+      }
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 8,
+      "model": "M1",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 2.8542100994841086e-07,
+      "skill_vs_m0": 0.05516395698131127
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 8,
+      "model": "M2",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 2.979330009175011e-07,
+      "skill_vs_m0": 0.013745211950391578
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 8,
+      "model": "M3",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 2.937071665345411e-07,
+      "skill_vs_m0": 0.02773409327895937
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 8,
+      "model": "M4",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 2.9041448416400943e-07,
+      "skill_vs_m0": 0.03863393902771084
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 16,
+      "model": "M1",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 2.7310848873246344e-07,
+      "skill_vs_m0": 0.09592239248457746
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 16,
+      "model": "M2",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 2.9479164393266966e-07,
+      "skill_vs_m0": 0.02414412163049451
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 16,
+      "model": "M3",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 2.90020371486955e-07,
+      "skill_vs_m0": 0.03993857971396908
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 16,
+      "model": "M4",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 2.816008088596115e-07,
+      "skill_vs_m0": 0.06781006064736328
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 32,
+      "model": "M1",
+      "units": 0,
+      "folds": 0,
+      "status": "not_in_common_supported_grid",
+      "native_mse": null,
+      "skill_vs_m0": null
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 32,
+      "model": "M2",
+      "units": 0,
+      "folds": 0,
+      "status": "not_in_common_supported_grid",
+      "native_mse": null,
+      "skill_vs_m0": null
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 32,
+      "model": "M3",
+      "units": 0,
+      "folds": 0,
+      "status": "not_in_common_supported_grid",
+      "native_mse": null,
+      "skill_vs_m0": null
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 32,
+      "model": "M4",
+      "units": 0,
+      "folds": 0,
+      "status": "not_in_common_supported_grid",
+      "native_mse": null,
+      "skill_vs_m0": null
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 5000,
+      "selection": "nested_selected",
+      "model": "M0",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 3.071432433262249e-07,
+      "skill_vs_m0": 0.0,
+      "skill_by_fold": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.0
+      }
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 5000,
+      "selection": "nested_selected",
+      "model": "M1",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 2.8035792513434286e-07,
+      "skill_vs_m0": 0.08720790306766613,
+      "skill_by_fold": {
+        "0": 0.08412219468752136,
+        "1": 0.08392596667094177,
+        "2": 0.09463892955107955
+      }
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 5000,
+      "selection": "nested_selected",
+      "model": "M2",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 3.043739938944373e-07,
+      "skill_vs_m0": 0.009016149604327395,
+      "skill_by_fold": {
+        "0": 0.012168728246472527,
+        "1": 0.0014604017608340625,
+        "2": 0.013806404167138853
+      }
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 5000,
+      "selection": "nested_selected",
+      "model": "M3",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 3.002020492716899e-07,
+      "skill_vs_m0": 0.022599208041710228,
+      "skill_by_fold": {
+        "0": 0.02654108600758409,
+        "1": 0.018174231362223625,
+        "2": 0.022887892295324175
+      }
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 5000,
+      "selection": "nested_selected",
+      "model": "M4",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 2.9023247481409353e-07,
+      "skill_vs_m0": 0.055058246859007065,
+      "skill_by_fold": {
+        "0": 0.05491002268094114,
+        "1": 0.04994928872536686,
+        "2": 0.06103530941894186
+      }
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 8,
+      "model": "M1",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 2.910231049262503e-07,
+      "skill_vs_m0": 0.052484105544372994
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 8,
+      "model": "M2",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 3.0491499356097304e-07,
+      "skill_vs_m0": 0.007254757555858582
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 8,
+      "model": "M3",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 3.0103471596905074e-07,
+      "skill_vs_m0": 0.019888203598495302
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 8,
+      "model": "M4",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 2.971899951074376e-07,
+      "skill_vs_m0": 0.03240588368800823
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 16,
+      "model": "M1",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 2.8035792513434286e-07,
+      "skill_vs_m0": 0.08720790306766613
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 16,
+      "model": "M2",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 3.043739938944373e-07,
+      "skill_vs_m0": 0.009016149604327395
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 16,
+      "model": "M3",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 2.9966653611230446e-07,
+      "skill_vs_m0": 0.024342737066103126
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 16,
+      "model": "M4",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 2.9023247481409353e-07,
+      "skill_vs_m0": 0.055058246859007065
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 32,
+      "model": "M1",
+      "units": 0,
+      "folds": 0,
+      "status": "not_in_common_supported_grid",
+      "native_mse": null,
+      "skill_vs_m0": null
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 32,
+      "model": "M2",
+      "units": 0,
+      "folds": 0,
+      "status": "not_in_common_supported_grid",
+      "native_mse": null,
+      "skill_vs_m0": null
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 32,
+      "model": "M3",
+      "units": 0,
+      "folds": 0,
+      "status": "not_in_common_supported_grid",
+      "native_mse": null,
+      "skill_vs_m0": null
+    },
+    {
+      "bank": "aim",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 32,
+      "model": "M4",
+      "units": 0,
+      "folds": 0,
+      "status": "not_in_common_supported_grid",
+      "native_mse": null,
+      "skill_vs_m0": null
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 2000,
+      "selection": "nested_selected",
+      "model": "M0",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 5.1155425194765174e-05,
+      "skill_vs_m0": 0.0,
+      "skill_by_fold": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.0
+      }
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 2000,
+      "selection": "nested_selected",
+      "model": "M1",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 4.6117352942331745e-05,
+      "skill_vs_m0": 0.09848559039929516,
+      "skill_by_fold": {
+        "0": 0.10239270982915671,
+        "1": 0.09015044942523132,
+        "2": 0.10350132605165341
+      }
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 2000,
+      "selection": "nested_selected",
+      "model": "M2",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 4.95452329641877e-05,
+      "skill_vs_m0": 0.031476470471058504,
+      "skill_by_fold": {
+        "0": 0.03231054107375375,
+        "1": 0.02798225827423284,
+        "2": 0.03452788098448323
+      }
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 2000,
+      "selection": "nested_selected",
+      "model": "M3",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 4.8472635172483924e-05,
+      "skill_vs_m0": 0.05244390036964808,
+      "skill_by_fold": {
+        "0": 0.05239731162329386,
+        "1": 0.04492302636572487,
+        "2": 0.061185503923796625
+      }
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 2000,
+      "selection": "nested_selected",
+      "model": "M4",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 4.726516771241764e-05,
+      "skill_vs_m0": 0.07604779879232892,
+      "skill_by_fold": {
+        "0": 0.07921402784855602,
+        "1": 0.06714347340472182,
+        "2": 0.0825953757252712
+      }
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 8,
+      "model": "M1",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.8222297344462644e-05,
+      "skill_vs_m0": 0.057337571511431484
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 8,
+      "model": "M2",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 5.0247344430680966e-05,
+      "skill_vs_m0": 0.017751406827855587
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 8,
+      "model": "M3",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.930013086044087e-05,
+      "skill_vs_m0": 0.036267792267596244
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 8,
+      "model": "M4",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.8868207823693564e-05,
+      "skill_vs_m0": 0.04471113987154707
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 16,
+      "model": "M1",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.6117352942331745e-05,
+      "skill_vs_m0": 0.09848559039929516
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 16,
+      "model": "M2",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.95452329641877e-05,
+      "skill_vs_m0": 0.031476470471058504
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 16,
+      "model": "M3",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.8472635172483924e-05,
+      "skill_vs_m0": 0.05244390036964808
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 16,
+      "model": "M4",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.726516771241764e-05,
+      "skill_vs_m0": 0.07604779879232892
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 32,
+      "model": "M1",
+      "units": 0,
+      "folds": 0,
+      "status": "not_in_common_supported_grid",
+      "native_mse": null,
+      "skill_vs_m0": null
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 32,
+      "model": "M2",
+      "units": 0,
+      "folds": 0,
+      "status": "not_in_common_supported_grid",
+      "native_mse": null,
+      "skill_vs_m0": null
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 32,
+      "model": "M3",
+      "units": 0,
+      "folds": 0,
+      "status": "not_in_common_supported_grid",
+      "native_mse": null,
+      "skill_vs_m0": null
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 2000,
+      "selection": "fixed_edf",
+      "edf": 32,
+      "model": "M4",
+      "units": 0,
+      "folds": 0,
+      "status": "not_in_common_supported_grid",
+      "native_mse": null,
+      "skill_vs_m0": null
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 5000,
+      "selection": "nested_selected",
+      "model": "M0",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 5.1778085664093845e-05,
+      "skill_vs_m0": 0.0,
+      "skill_by_fold": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.0
+      }
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 5000,
+      "selection": "nested_selected",
+      "model": "M1",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 4.7101315793088174e-05,
+      "skill_vs_m0": 0.09032334453895874,
+      "skill_by_fold": {
+        "0": 0.09227956584151598,
+        "1": 0.07852540444655431,
+        "2": 0.10174026426388816
+      }
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 5000,
+      "selection": "nested_selected",
+      "model": "M2",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 5.080099545203722e-05,
+      "skill_vs_m0": 0.018870728794328495,
+      "skill_by_fold": {
+        "0": 0.024993371606966353,
+        "1": 0.011722171657080338,
+        "2": 0.01992443970379032
+      }
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 5000,
+      "selection": "nested_selected",
+      "model": "M3",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 4.990359161865931e-05,
+      "skill_vs_m0": 0.03620245942646794,
+      "skill_by_fold": {
+        "0": 0.03937516058092916,
+        "1": 0.02845557526396225,
+        "2": 0.04145659093972687
+      }
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 5000,
+      "selection": "nested_selected",
+      "model": "M4",
+      "units": 14227,
+      "folds": 3,
+      "native_mse": 4.846097960515703e-05,
+      "skill_vs_m0": 0.0640638991649145,
+      "skill_by_fold": {
+        "0": 0.06720905824330503,
+        "1": 0.055041082615576165,
+        "2": 0.07083673649770406
+      }
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 8,
+      "model": "M1",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.889950639550239e-05,
+      "skill_vs_m0": 0.0555945479959612
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 8,
+      "model": "M2",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 5.113258321380958e-05,
+      "skill_vs_m0": 0.012466711389677698
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 8,
+      "model": "M3",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 5.0338573393808825e-05,
+      "skill_vs_m0": 0.027801573809115743
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 8,
+      "model": "M4",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.977823745541445e-05,
+      "skill_vs_m0": 0.03862344818333463
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 16,
+      "model": "M1",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.7101315793088174e-05,
+      "skill_vs_m0": 0.09032334453895874
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 16,
+      "model": "M2",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 5.080099545203722e-05,
+      "skill_vs_m0": 0.018870728794328495
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 16,
+      "model": "M3",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.990359161865931e-05,
+      "skill_vs_m0": 0.03620245942646794
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 16,
+      "model": "M4",
+      "units": 14227,
+      "folds": 3,
+      "status": "complete",
+      "native_mse": 4.846097960515703e-05,
+      "skill_vs_m0": 0.0640638991649145
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 32,
+      "model": "M1",
+      "units": 0,
+      "folds": 0,
+      "status": "not_in_common_supported_grid",
+      "native_mse": null,
+      "skill_vs_m0": null
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 32,
+      "model": "M2",
+      "units": 0,
+      "folds": 0,
+      "status": "not_in_common_supported_grid",
+      "native_mse": null,
+      "skill_vs_m0": null
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 32,
+      "model": "M3",
+      "units": 0,
+      "folds": 0,
+      "status": "not_in_common_supported_grid",
+      "native_mse": null,
+      "skill_vs_m0": null
+    },
+    {
+      "bank": "vjepa2",
+      "buffer_m": 5000,
+      "selection": "fixed_edf",
+      "edf": 32,
+      "model": "M4",
+      "units": 0,
+      "folds": 0,
+      "status": "not_in_common_supported_grid",
+      "native_mse": null,
+      "skill_vs_m0": null
+    }
+  ],
+  "bank_completions": {
+    "7b": {
+      "schema": "step5_native_compare/1",
+      "status": "complete",
+      "bank": "7b",
+      "input_sha256": {
+        "units": "759f29bdc869e3e45e48465da14c9870d5b69264dab3b47bfab542acb9bbf362",
+        "contributions": "f755e6557265332aeaad1be742b237ce3858e5ab9c42b890bde8288cf6f48192",
+        "folds": "230edd405a85e465eb98b5f2cfebfadee610b510ca687f36c7dce139154b7d08"
+      },
+      "bank_identity": {
+        "resolved_path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_7b/embeddings_normed.mmap",
+        "device": 66309,
+        "inode": 51531405,
+        "size": 135795212288,
+        "mtime_ns": 1785846111489163479,
+        "shape": [
+          16576564,
+          4096
+        ],
+        "dtype": "<f2"
+      },
+      "protocol_sha256": "69eeb4dee6ffcd6f46cc573556ca5c90135362345b0c0831edf57811ea997314",
+      "source_sha256": {
+        "runner_sha256": "e3e3cb51d69ccfabb1e80b9033563426869763ce60312d4dabc56faac54bef40",
+        "e3_matched_capacity_sha256": "64e3f2f008dd69794ad3d6474e8988874079c81894d72cd9f365f12470029210",
+        "e3_feasibility_benchmark_sha256": "8324ce099d7025f53cbab12296585ee4f0410f052aa8a0e09b0f6bf9842c4920"
+      },
+      "selected_payload_sha256": "3dd795c022585401da1035590c429eb05fa9f4442d652105b4268104199d31f9",
+      "outputs": {
+        "7b.targets.npy": {
+          "bytes": 466190464,
+          "sha256": "8150328f7a8bdd8bcc0b3fe55720804db302079401ef074f961062332953da9d"
+        },
+        "7b.strata.parquet": {
+          "bytes": 1473857193,
+          "sha256": "7e15d62a65b263a17d312735a398581aed812ebdb40cd50022765e43b6c00220"
+        },
+        "7b.unit_moments.parquet": {
+          "bytes": 298447899,
+          "sha256": "521bdba69e906e9b4c57c53171e1c9edcb4f41df576849de42a70c74ad89c686"
+        },
+        "7b.unit_errors.parquet": {
+          "bytes": 2690326,
+          "sha256": "c2910bb2fade44a24b1e08ff0f2b958319b53344d4ff237799267c3551a97f2b"
+        },
+        "7b.stratum_errors.parquet": {
+          "bytes": 7957652,
+          "sha256": "d1dcd42df25c9ad17a1c61ea494af4580f59ef82bee0a3f1da8821afcf401b65"
+        },
+        "7b.scores.json": {
+          "bytes": 51832,
+          "sha256": "89c965c40280b5aa645ecebc70e0fa768e6a333296a0a5261355b32c4b590d70"
+        }
+      },
+      "aggregation": {
+        "bank": "7b",
+        "target_shape": [
+          14227,
+          4096
+        ],
+        "views": 5883367,
+        "units": 14227,
+        "strata_rows": 91665,
+        "selected_native_logical_bytes": 48196542464,
+        "selected_payload_sha256": "3dd795c022585401da1035590c429eb05fa9f4442d652105b4268104199d31f9",
+        "selected_payload_hash_layout": "domain step5_selected_fp16/1:7b:4096:; each 2048-view contribution-order batch hashes all <i8 row indices then contiguous <f2 source vectors",
+        "physical_read_bytes": 144362004480
+      },
+      "wall_seconds": 471.0043699820526,
+      "cpu_seconds": 348.29467972699996,
+      "maxrss_kib": 73961280,
+      "native_metric": "squared Euclidean error divided by actual native dimension",
+      "claim_scope": "blocked fit-track territory development; no independent-campaign or national-area inference"
+    },
+    "aim": {
+      "schema": "step5_native_compare/1",
+      "status": "complete",
+      "bank": "aim",
+      "input_sha256": {
+        "units": "759f29bdc869e3e45e48465da14c9870d5b69264dab3b47bfab542acb9bbf362",
+        "contributions": "f755e6557265332aeaad1be742b237ce3858e5ab9c42b890bde8288cf6f48192",
+        "folds": "230edd405a85e465eb98b5f2cfebfadee610b510ca687f36c7dce139154b7d08"
+      },
+      "bank_identity": {
+        "resolved_path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_aim/embeddings_normed.mmap",
+        "device": 66309,
+        "inode": 51511986,
+        "size": 135795212288,
+        "mtime_ns": 1785872697769518768,
+        "shape": [
+          16576564,
+          4096
+        ],
+        "dtype": "<f2"
+      },
+      "protocol_sha256": "69eeb4dee6ffcd6f46cc573556ca5c90135362345b0c0831edf57811ea997314",
+      "source_sha256": {
+        "runner_sha256": "e3e3cb51d69ccfabb1e80b9033563426869763ce60312d4dabc56faac54bef40",
+        "e3_matched_capacity_sha256": "64e3f2f008dd69794ad3d6474e8988874079c81894d72cd9f365f12470029210",
+        "e3_feasibility_benchmark_sha256": "8324ce099d7025f53cbab12296585ee4f0410f052aa8a0e09b0f6bf9842c4920"
+      },
+      "selected_payload_sha256": "f9cbb6ce795532024347d0d59c10a53af2f57a77af67eab528b33140d80382a3",
+      "outputs": {
+        "aim.targets.npy": {
+          "bytes": 466190464,
+          "sha256": "693d7a8adc9c53c0bc1eac4cd5f78d7da643d1ab0824fabc0aae8e959c918360"
+        },
+        "aim.strata.parquet": {
+          "bytes": 1306631794,
+          "sha256": "ec333619f2c0af43add3c10280c886871a3b4963694aeb6d02e3a740a86a1a0f"
+        },
+        "aim.unit_moments.parquet": {
+          "bytes": 258599002,
+          "sha256": "3db1f9d47eb935eb09f64d509dad74b1cd4263828bdf30c57aa3389321f17ce6"
+        },
+        "aim.unit_errors.parquet": {
+          "bytes": 2664566,
+          "sha256": "50dfee766395fe4c4ffca141be6cd21f22a96add8bf72deec0dcd9c3a14e141e"
+        },
+        "aim.stratum_errors.parquet": {
+          "bytes": 7849562,
+          "sha256": "0262baef24f517fb702799d38b434512fb9f001039022572e53be3cf013452e5"
+        },
+        "aim.scores.json": {
+          "bytes": 51955,
+          "sha256": "729e2326cb3aac22abbd66b4c9daeca8e628f1ca32cff3d508eaf8327c4a2a44"
+        }
+      },
+      "aggregation": {
+        "bank": "aim",
+        "target_shape": [
+          14227,
+          4096
+        ],
+        "views": 5883367,
+        "units": 14227,
+        "strata_rows": 91665,
+        "selected_native_logical_bytes": 48196542464,
+        "selected_payload_sha256": "f9cbb6ce795532024347d0d59c10a53af2f57a77af67eab528b33140d80382a3",
+        "selected_payload_hash_layout": "domain step5_selected_fp16/1:aim:4096:; each 2048-view contribution-order batch hashes all <i8 row indices then contiguous <f2 source vectors",
+        "physical_read_bytes": 120663699456
+      },
+      "wall_seconds": 384.37988488399424,
+      "cpu_seconds": 254.243825995,
+      "maxrss_kib": 76156724,
+      "native_metric": "squared Euclidean error divided by actual native dimension",
+      "claim_scope": "blocked fit-track territory development; no independent-campaign or national-area inference"
+    },
+    "vjepa2": {
+      "schema": "step5_native_compare/1",
+      "status": "complete",
+      "bank": "vjepa2",
+      "input_sha256": {
+        "units": "759f29bdc869e3e45e48465da14c9870d5b69264dab3b47bfab542acb9bbf362",
+        "contributions": "f755e6557265332aeaad1be742b237ce3858e5ab9c42b890bde8288cf6f48192",
+        "folds": "230edd405a85e465eb98b5f2cfebfadee610b510ca687f36c7dce139154b7d08"
+      },
+      "bank_identity": {
+        "resolved_path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vjepa2/embeddings_normed.mmap",
+        "device": 66309,
+        "inode": 51512001,
+        "size": 55166804992,
+        "mtime_ns": 1785874342153533187,
+        "shape": [
+          16576564,
+          1664
+        ],
+        "dtype": "<f2"
+      },
+      "protocol_sha256": "69eeb4dee6ffcd6f46cc573556ca5c90135362345b0c0831edf57811ea997314",
+      "source_sha256": {
+        "runner_sha256": "e3e3cb51d69ccfabb1e80b9033563426869763ce60312d4dabc56faac54bef40",
+        "e3_matched_capacity_sha256": "64e3f2f008dd69794ad3d6474e8988874079c81894d72cd9f365f12470029210",
+        "e3_feasibility_benchmark_sha256": "8324ce099d7025f53cbab12296585ee4f0410f052aa8a0e09b0f6bf9842c4920"
+      },
+      "selected_payload_sha256": "fc4d4b713a959fc0072f59c6c33090c7be7671ef21927e132622cb00c00ede25",
+      "outputs": {
+        "vjepa2.targets.npy": {
+          "bytes": 189389952,
+          "sha256": "4c754f5facf8c4d53c7311b29e1da81e16c106964a5618325ffb950da8eb1018"
+        },
+        "vjepa2.strata.parquet": {
+          "bytes": 576165395,
+          "sha256": "1ffcc8bfe749ed1ffd93a238ebfae7624b9c9be976e4f43ecd818f3aadbac686"
+        },
+        "vjepa2.unit_moments.parquet": {
+          "bytes": 119316371,
+          "sha256": "cd70781fc0dab880fa3a2fe223cea71dc987c4aeaa1a4925638c7bfba62fbd8c"
+        },
+        "vjepa2.unit_errors.parquet": {
+          "bytes": 2689910,
+          "sha256": "76a66629cceb00768f571fce4cbdf729303b47290d893bf43d71e2e16a7d1093"
+        },
+        "vjepa2.stratum_errors.parquet": {
+          "bytes": 7971080,
+          "sha256": "28c5a180af9a93986889d6edc55804ba5581e806b39fc1ae2b70b6e83f9e5ca5"
+        },
+        "vjepa2.scores.json": {
+          "bytes": 52176,
+          "sha256": "98b7287f06ca7a0be739b23587a92a8c5b0d6ca7dc2b6ae3155e54b293b57839"
+        }
+      },
+      "aggregation": {
+        "bank": "vjepa2",
+        "target_shape": [
+          14227,
+          1664
+        ],
+        "views": 5883367,
+        "units": 14227,
+        "strata_rows": 91665,
+        "selected_native_logical_bytes": 19579845376,
+        "selected_payload_sha256": "fc4d4b713a959fc0072f59c6c33090c7be7671ef21927e132622cb00c00ede25",
+        "selected_payload_hash_layout": "domain step5_selected_fp16/1:vjepa2:1664:; each 2048-view contribution-order batch hashes all <i8 row indices then contiguous <f2 source vectors",
+        "physical_read_bytes": 46168420352
+      },
+      "wall_seconds": 127.00709168997128,
+      "cpu_seconds": 108.49162363900007,
+      "maxrss_kib": 76156724,
+      "native_metric": "squared Euclidean error divided by actual native dimension",
+      "claim_scope": "blocked fit-track territory development; no independent-campaign or national-area inference"
+    }
+  },
+  "actual_cost": {
+    "pid": 1986898,
+    "at": "2026-12-29T21:19:15.517369+00:00",
+    "command": [
+      "/home/jubooz/anaconda3/envs/baukultur_vpr/bin/python",
+      "-u",
+      "-m",
+      "scripts.landscape_qualification.national.step5_native_compare",
+      "--run",
+      "--admission",
+      "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step5_native_comparison_20261229/feature_admission.json"
+    ],
+    "attempt": 1,
+    "arbitrary_runtime_limit": null,
+    "exit_code": 0,
+    "stop_reason": null,
+    "wall_seconds": 985.0895840409212,
+    "cpu_seconds": 715.413641,
+    "maxrss_kib": 76156724,
+    "min_available_memory_bytes": 104333713408,
+    "min_output_free_bytes": 819615703040,
+    "last_live_io": {
+      "rchar": 16018448333,
+      "wchar": 4054309025,
+      "syscr": 10911,
+      "syscw": 18144,
+      "read_bytes": 316065476608,
+      "write_bytes": 5180215296,
+      "cancelled_write_bytes": 0
+    },
+    "status": "complete"
+  },
+  "independent_numerical_review": {
+    "aggregate": {
+      "all_m4_error_checks_pass": true,
+      "all_sample_target_and_moment_checks_pass": true,
+      "banks_checked": 3,
+      "feature_source_scope": "only listed contributor bank rows for three sampled units per bank; direct ridge used saved 7b targets",
+      "m4_recorded_unit_errors_checked": 4940,
+      "sample_units_per_bank": 3,
+      "selected_source_payload_bytes_total": 26808320,
+      "source_rows_read_total": 4080
+    },
+    "checks": {
+      "7b": {
+        "bank": "7b",
+        "completion_path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step5_native_comparison_20261229/compute/7b.complete.json",
+        "completion_sha256": "2d7bbc75630b8ee5ff06cc018905fcb79305ce4881670585a5d6b920a6e1e2d8",
+        "cpu_seconds": 1.530724922,
+        "m4_direct_ridge": {
+          "bank": "7b",
+          "buffer_m": 2000,
+          "evaluation_units": 4940,
+          "fold": "outer_0",
+          "independent_method": "farthest-point centers, Gaussian bases, training-only standardization, Gram normal-equation solve; no production fit/predict calls",
+          "max_abs_native_mse_difference": 5.421010862427522e-20,
+          "max_relative_native_mse_difference": 1.4300581710065312e-15,
+          "model": "M4",
+          "rank": 93,
+          "ridge_lambda": 25581.826521592615,
+          "selected_edf": 16,
+          "target_values_read_bytes": 348258304,
+          "train_units": 5688,
+          "unit_errors_checked": 4940
+        },
+        "no_production_fit_predict_calls": true,
+        "no_unlisted_native_source_rows_read": true,
+        "peak_rss_kib": 1357284,
+        "proc_io_delta": {
+          "rchar": 61651467,
+          "read_bytes": 58269696,
+          "wchar": 0,
+          "write_bytes": 0
+        },
+        "selected_unit_ids": [
+          3,
+          12907,
+          24945
+        ],
+        "source_payload_bytes_total": 11141120,
+        "source_rows_read_total": 1360,
+        "units": [
+          {
+            "captures": 263,
+            "source_payload_bytes": 8273920,
+            "source_rows_read": 1010,
+            "strata": 7,
+            "stratum_sum_max_abs_difference": 0.0,
+            "target_max_abs_difference": 0.0,
+            "unit_id": 3,
+            "views": 1010
+          },
+          {
+            "captures": 37,
+            "source_payload_bytes": 352256,
+            "source_rows_read": 43,
+            "strata": 6,
+            "stratum_sum_max_abs_difference": 0.0,
+            "target_max_abs_difference": 0.0,
+            "unit_id": 12907,
+            "views": 43
+          },
+          {
+            "captures": 280,
+            "source_payload_bytes": 2514944,
+            "source_rows_read": 307,
+            "strata": 3,
+            "stratum_sum_max_abs_difference": 0.0,
+            "target_max_abs_difference": 0.0,
+            "unit_id": 24945,
+            "views": 307
+          }
+        ],
+        "wall_seconds": 1.64442115300335
+      },
+      "aim": {
+        "bank": "aim",
+        "completion_path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step5_native_comparison_20261229/compute/aim.complete.json",
+        "completion_sha256": "2939c55279d0b43a96125212c5b3047f40efef13655f27e735a688295d1e7d76",
+        "cpu_seconds": 0.27693544699999995,
+        "m4_direct_ridge": null,
+        "no_production_fit_predict_calls": true,
+        "no_unlisted_native_source_rows_read": true,
+        "peak_rss_kib": 271736,
+        "proc_io_delta": {
+          "rchar": 53824333,
+          "read_bytes": 28295168,
+          "wchar": 0,
+          "write_bytes": 0
+        },
+        "selected_unit_ids": [
+          3,
+          12907,
+          24945
+        ],
+        "source_payload_bytes_total": 11141120,
+        "source_rows_read_total": 1360,
+        "units": [
+          {
+            "captures": 263,
+            "source_payload_bytes": 8273920,
+            "source_rows_read": 1010,
+            "strata": 7,
+            "stratum_sum_max_abs_difference": 0.0,
+            "target_max_abs_difference": 0.0,
+            "unit_id": 3,
+            "views": 1010
+          },
+          {
+            "captures": 37,
+            "source_payload_bytes": 352256,
+            "source_rows_read": 43,
+            "strata": 6,
+            "stratum_sum_max_abs_difference": 0.0,
+            "target_max_abs_difference": 0.0,
+            "unit_id": 12907,
+            "views": 43
+          },
+          {
+            "captures": 280,
+            "source_payload_bytes": 2514944,
+            "source_rows_read": 307,
+            "strata": 3,
+            "stratum_sum_max_abs_difference": 0.0,
+            "target_max_abs_difference": 0.0,
+            "unit_id": 24945,
+            "views": 307
+          }
+        ],
+        "wall_seconds": 0.3149202159838751
+      },
+      "vjepa2": {
+        "bank": "vjepa2",
+        "completion_path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step5_native_comparison_20261229/compute/vjepa2.complete.json",
+        "completion_sha256": "053b1b315633c52f342477d5567c9e6205b3fc18003ff0d2728bcc5d7becf287",
+        "cpu_seconds": 0.18953530200000002,
+        "m4_direct_ridge": null,
+        "no_production_fit_predict_calls": true,
+        "no_unlisted_native_source_rows_read": true,
+        "peak_rss_kib": 213176,
+        "proc_io_delta": {
+          "rchar": 36099349,
+          "read_bytes": 266240,
+          "wchar": 0,
+          "write_bytes": 0
+        },
+        "selected_unit_ids": [
+          3,
+          12907,
+          24945
+        ],
+        "source_payload_bytes_total": 4526080,
+        "source_rows_read_total": 1360,
+        "units": [
+          {
+            "captures": 263,
+            "source_payload_bytes": 3361280,
+            "source_rows_read": 1010,
+            "strata": 7,
+            "stratum_sum_max_abs_difference": 0.0,
+            "target_max_abs_difference": 0.0,
+            "unit_id": 3,
+            "views": 1010
+          },
+          {
+            "captures": 37,
+            "source_payload_bytes": 143104,
+            "source_rows_read": 43,
+            "strata": 6,
+            "stratum_sum_max_abs_difference": 0.0,
+            "target_max_abs_difference": 0.0,
+            "unit_id": 12907,
+            "views": 43
+          },
+          {
+            "captures": 280,
+            "source_payload_bytes": 1021696,
+            "source_rows_read": 307,
+            "strata": 3,
+            "stratum_sum_max_abs_difference": 0.0,
+            "target_max_abs_difference": 0.0,
+            "unit_id": 24945,
+            "views": 307
+          }
+        ],
+        "wall_seconds": 0.1919631629716605
+      }
+    },
+    "protocol_sha256": "69eeb4dee6ffcd6f46cc573556ca5c90135362345b0c0831edf57811ea997314",
+    "schema": "step5_independent_result_check/1",
+    "script_sha256": "8084b477af566607624cbdcc2dd7937b9da5c96b002e08f212b1ddba4bd960eb",
+    "status": "complete_pass"
+  },
+  "fable_review": {
+    "scope": "scientific scope and final interpretation; not independent numerical certification",
+    "session_id": "090d0bd4-c85b-4ed6-bc8e-20a8430388f4",
+    "verdict": "accept scoped headline with explicit capacity, acquisition, geographic limits",
+    "final_reported_list_usd": 1.5956952,
+    "requested_cli_ceiling_usd": 1.5,
+    "ceiling_exceeded_usd": 0.0956952,
+    "note": "CLI did not enforce precise per-response cost; no further review launched"
+  },
+  "unchanged": [
+    "original native banks",
+    "prior metadata flags",
+    "reserved outcomes excluded from analysis",
+    "original observations",
+    "model precision",
+    "live services"
+  ],
+  "unrun": [
+    "reserved-territory confirmation",
+    "higher-capacity model comparison",
+    "independent provider-heldout transfer",
+    "national five-family multiscale completion"
+  ],
+  "automatic_successor": false,
+  "heartbeat": "remains_paused"
+}

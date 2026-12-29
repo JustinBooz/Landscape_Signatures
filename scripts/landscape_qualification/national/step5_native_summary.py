@@ -15,6 +15,19 @@ NAMES = {'7b': 'DINOv3', 'aim': 'AIM', 'vjepa2': 'V-JEPA2'}
 COMPARISONS = [('M3', 'M1'), ('M3', 'M2'), ('M4', 'M3'), ('M4', 'M1')]
 
 
+def marginal_capture_skill(strata, dimension):
+    """Pool already evaluated capture losses; these are not adjusted fits."""
+    df = pd.DataFrame(strata)
+    df['error_sum'] = df.equal_capture_mse * df.captures
+    grouped = df.groupby(['bank','buffer_m',dimension,'model'],as_index=False).agg(
+        error_sum=('error_sum','sum'),captures=('captures','sum'))
+    grouped['mse'] = grouped.error_sum/grouped.captures
+    wide = grouped.pivot(index=['bank','buffer_m',dimension,'captures'],columns='model',values='mse').reset_index()
+    for model in MODELS[1:]:
+        wide[model] = 100*(1-wide[model]/wide.M0)
+    return wide.drop(columns='M0').to_dict(orient='records')
+
+
 def digest(path):
     h = hashlib.sha256()
     with path.open('rb') as f:
@@ -79,7 +92,10 @@ def summarize(root):
                 equal_capture_mse=float(np.average(g.capture_native_mse,weights=g.capture_count))))
     return dict(schema='step5_native_summary/1',scope='conditional blocked interpolation in original fit-track training territories',
         inference='unresolved; descriptive paired losses only, no confidence intervals or p-values',
-        pooled=pooled,paired=paired,strata=strata,selections=selections,input_sha256=bindings)
+        pooled=pooled,paired=paired,strata=strata,selections=selections,input_sha256=bindings,
+        marginal_metric='percent reduction in capture-weighted native MSE against the same M0 predictions; no nuisance adjustment',
+        provider_marginals=marginal_capture_skill(strata,'provider'),
+        season_marginals=marginal_capture_skill(strata,'season'))
 
 
 def figure(summary, path):
@@ -110,6 +126,8 @@ def main():
     args=p.parse_args();args.output.mkdir(parents=True,exist_ok=True)
     result=summarize(args.compute)
     (args.output/'summary.json').write_text(json.dumps(result,indent=2)+'\n')
+    (args.output/'provider_diagnostics.json').write_text(json.dumps(result['provider_marginals'],indent=2)+'\n')
+    (args.output/'season_diagnostics.json').write_text(json.dumps(result['season_marginals'],indent=2)+'\n')
     figure(result,args.output/'native_prediction.png')
     print(json.dumps({'pooled':[r for r in result['pooled'] if r['selection']=='nested_selected'],
         'paired':[{k:v for k,v in r.items() if k!='block_differences'} for r in result['paired']]},indent=2))
