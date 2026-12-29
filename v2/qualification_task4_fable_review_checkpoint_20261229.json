@@ -1,0 +1,255 @@
+{
+  "schema": "qualification_task4_fable_review_checkpoint/1",
+  "at": "2026-12-29T11:56:35.694184+00:00",
+  "status": "accepted_descriptive_conditional_recurrence",
+  "reviewer": "claude-fable-5-2",
+  "session_id": "d4e3055a-7c3f-4f36-8474-f266098965c2",
+  "checks": 32,
+  "failures": 0,
+  "feature_attempts": 1,
+  "verified": [
+    "All2680selectedrow bytehashes and shard pre/poststat identity",
+    "Full2112coordinate inverse; all670endpoint means/storagebounds identical",
+    "All15componentheldoutfits, exact train/group/rank counts, ridge normal equations",
+    "All675contrast-setting rows and22numericcolumns identical",
+    "All3570summaryleaves; maxrelative discrepancy2.368e-16",
+    "Final-storage norm bounds and conditional-only sign-certification limits"
+  ],
+  "numerical_discrepancies": {
+    "capsule_means": {
+      "name": "capsule_means",
+      "ok": true,
+      "max_abs": 0.0,
+      "scale": 0.31021084075845196,
+      "tol": 3.1021084075845197e-13,
+      "max_rel_elem": 0.0
+    },
+    "capsule_bounds": {
+      "name": "capsule_bounds",
+      "ok": true,
+      "max_abs": 0.0,
+      "scale": 0.00020624493497185513,
+      "tol": 2.0624493497185512e-16
+    },
+    "csv_all_numeric_columns": {
+      "name": "csv_all_numeric_columns",
+      "ok": true,
+      "tolerance": "abs<=1e-9*column max abs",
+      "max_abs_over_scale": 0.0,
+      "worst_column": "raw_C",
+      "per_column": {
+        "raw_C": {
+          "max_abs": 0.0,
+          "scale": 0.02649973746058406,
+          "max_rel_elem": 0.0
+        },
+        "raw_D": {
+          "max_abs": 0.0,
+          "scale": 0.03802402231545976,
+          "max_rel_elem": 0.0
+        },
+        "residual_C": {
+          "max_abs": 0.0,
+          "scale": 0.020327937207624734,
+          "max_rel_elem": 0.0
+        },
+        "residual_D": {
+          "max_abs": 0.0,
+          "scale": 0.03146472927605429,
+          "max_rel_elem": 0.0
+        },
+        "prediction_C": {
+          "max_abs": 0.0,
+          "scale": 0.019816245353008678,
+          "max_rel_elem": 0.0
+        },
+        "raw_prediction_AB": {
+          "max_abs": 0.0,
+          "scale": 0.021962299731427166,
+          "max_rel_elem": 0.0
+        },
+        "prediction_raw_AB": {
+          "max_abs": 0.0,
+          "scale": 0.020955492232239206,
+          "max_rel_elem": 0.0
+        },
+        "raw_sq_A": {
+          "max_abs": 0.0,
+          "scale": 0.03830676072036114,
+          "max_rel_elem": 0.0
+        },
+        "raw_sq_B": {
+          "max_abs": 0.0,
+          "scale": 0.039497929379261,
+          "max_rel_elem": 0.0
+        },
+        "residual_sq_A": {
+          "max_abs": 0.0,
+          "scale": 0.03324853595301021,
+          "max_rel_elem": 0.0
+        },
+        "residual_sq_B": {
+          "max_abs": 0.0,
+          "scale": 0.033632077500154,
+          "max_rel_elem": 0.0
+        },
+        "raw_C_storage_bound": {
+          "max_abs": 0.0,
+          "scale": 0.0006835421680060213,
+          "max_rel_elem": 0.0
+        },
+        "raw_D_storage_bound": {
+          "max_abs": 0.0,
+          "scale": 0.0006828170658441984,
+          "max_rel_elem": 0.0
+        },
+        "residual_C_storage_bound_conditional_B": {
+          "max_abs": 0.0,
+          "scale": 0.0196220572967315,
+          "max_rel_elem": 0.0
+        },
+        "residual_D_storage_bound_conditional_B": {
+          "max_abs": 0.0,
+          "scale": 0.019821531401672317,
+          "max_rel_elem": 0.0
+        },
+        "raw_H_C": {
+          "max_abs": 0.0,
+          "scale": 0.09096096664060138,
+          "max_rel_elem": 0.0
+        },
+        "raw_H_D": {
+          "max_abs": 0.0,
+          "scale": 0.12421971243080446,
+          "max_rel_elem": 0.0
+        },
+        "raw_H_C_storage_bound": {
+          "max_abs": 0.0,
+          "scale": 0.003732910568693048,
+          "max_rel_elem": 0.0
+        },
+        "raw_H_D_storage_bound": {
+          "max_abs": 0.0,
+          "scale": 0.003734901554301317,
+          "max_rel_elem": 0.0
+        },
+        "raw_H_endpoint_energy": {
+          "max_abs": 0.0,
+          "scale": 0.32534287036865794,
+          "max_rel_elem": 0.0
+        },
+        "raw_Q_endpoint_energy": {
+          "max_abs": 0.0,
+          "scale": 0.08886192210261079,
+          "max_rel_elem": 0.0
+        },
+        "residual_endpoint_energy": {
+          "max_abs": 0.0,
+          "scale": 0.08565690776664307,
+          "max_rel_elem": 0.0
+        }
+      }
+    },
+    "summaries_all_panels": {
+      "name": "summaries_all_panels",
+      "ok": true,
+      "leaves": 3570,
+      "max_rel": 2.368405244857301e-16,
+      "none_ratios": 0,
+      "failures": [],
+      "tolerance": "rel 1e-9"
+    },
+    "normal_equations": {
+      "name": "normal_equations",
+      "ok": true,
+      "max_rel": 3.0851566039336305e-15
+    },
+    "cross_term_identity": {
+      "name": "cross_term_identity",
+      "ok": true,
+      "max_abs": 1.0408340855860843e-17
+    }
+  },
+  "review_files": {
+    "review.md": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_fable_review_20261229/review.md",
+      "bytes": 8379,
+      "sha256": "58a592015d6845965079767a4cc83113df73529c4ccdafd711be26c582ac9162"
+    },
+    "receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_fable_review_20261229/receipt.json",
+      "bytes": 2060,
+      "sha256": "87f92ad9ed308bea411a6dd17bb90dd2a1ba305be28f1977cb214ee631d62eda"
+    },
+    "replay.py": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_fable_review_20261229/replay.py",
+      "bytes": 19363,
+      "sha256": "d47629ff72c2ee9c303e188bf7923eedabc0d48301be4bd2bca7182dfcf793a5"
+    },
+    "replay_results.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_fable_review_20261229/replay_results.json",
+      "bytes": 22023,
+      "sha256": "32cc043c33276dd5ddaaa9d4b2c37d7b83e6a90b8d68b0c104702f8a6c5551a6"
+    },
+    "time_v.txt": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_fable_review_20261229/time_v.txt",
+      "bytes": 907,
+      "sha256": "96a6fac8d2cc278998b9f7b4fbd9f5d2121dd4c4a03591e0c890dd1502a4b75d"
+    },
+    "session.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_fable_review_20261229/session.json",
+      "bytes": 453,
+      "sha256": "93e1d74162e54cddb2cdc812e9f8add383e7d32e20efcd616dc7521cf6a56698"
+    },
+    "exit.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_fable_review_20261229/exit.json",
+      "bytes": 135,
+      "sha256": "b3e4d7a7a8e662074aea337d3289a58622f0d431885d9f545345f338514ca4a4"
+    },
+    "stdout.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_fable_review_20261229/stdout.json",
+      "bytes": 6889,
+      "sha256": "521c16ece7659085309a68a5c92e98d39db88c21ec8fba50c8e2d92ccb2c7bec"
+    },
+    "prompt.txt": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_fable_review_20261229/prompt.txt",
+      "bytes": 5718,
+      "sha256": "7f424bf8b72f3842622a68a805935d170539b92480725b153def44a32615c2a2"
+    },
+    "command.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_fable_review_20261229/command.json",
+      "bytes": 461,
+      "sha256": "1c9f060c931ea8d0b47c514e192a33f4e99d4a308741ba0e6aa356e2bba16f7c"
+    },
+    "review_contract.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task4_fable_review_20261229/review_contract.json",
+      "bytes": 1073,
+      "sha256": "33821ec68489d0b24f6f25ed0aaccf6866603c656d98eed006ceb19d09672478"
+    }
+  },
+  "cost": {
+    "numerical_wall_seconds": 2.4818087570602074,
+    "whole_numerical_command_wall_seconds": 2.54,
+    "numerical_CPU_seconds": 2.53152313,
+    "peak_RSS_bytes": 395591680,
+    "logical_numerical_read_bytes": 72334737,
+    "selected_feature_bytes": 11320320,
+    "CLI_invocation_wall_seconds": 265.0345267499797,
+    "CLI_list_price_USD_not_account_credit_measurement": 1.6836304000000002,
+    "final_review_directory_bytes": 74163,
+    "not_metered": "Agent tool-level document reads, complete coordinator cost, physical device bytes and account-credit charge."
+  },
+  "inherited_not_independently_revalidated": [
+    "Accepted Step2selection/eligibility and originalUID-to-score-row lineage",
+    "Fullsource-shard hashes and upstreammodel/inference precision",
+    "Image-level H/Q semantic validity; root inspected static model definitions only"
+  ],
+  "root_disposition": "Accept arithmetic and descriptive conditional recurrence; no extra content-independent or primary national E4 claim. Original precision/model-exposure/acquisition/support limitations remain. No numerical correction or rerun required.",
+  "review_wording_qualification": "Review sentence saying one component falls with r is only locally true: its values decrease throughr1 then increase. Use the retained nonmonotonic grid and fullrange; no monotonic claim adopted. Individual certified-sign counts include both positive and negative signs, not counts of certified-positive contrasts.",
+  "operational_notes": [
+    "Review used a stricter400souter command wrapper inside420sCLI ceiling; no resource breach.",
+    "Original production hard-limit wrapper omission remains disclosed; independent review does not erase it."
+  ],
+  "heartbeat": "PAUSED",
+  "successor_started": false
+}

@@ -1,7 +1,7 @@
 {
   "schema": "qualification_task4_configuration_repeat_checkpoint/1",
   "at": "2026-12-29T11:39:02.845859+00:00",
-  "status": "computed_author_coordinator_checked_independent_review_unrun",
+  "status": "accepted_after_Fable_independent_numerical_replay_at_descriptive_scope",
   "report": "v2/task4_configuration_repeat_20261229.md",
   "source": {
     "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/task4_configuration_repeat.py",
@@ -136,7 +136,7 @@
   },
   "final_output_directory_bytes": 25045176,
   "feature_attempts": 1,
-  "review_scope": "Author generated checks; coordinator source review, saved675row reconciliation and figure inspection; no independent Step4 replay.",
+  "review_scope": "Original selected-score recovery and all15fits/675rows/3570summaryleaves independently reproduced by Fable;32checkgroups passed. Upstream row identity/selection inherited; no primary E4 or content-independence claim.",
   "limitations": [
     "Final-storage residual sign bounds fail at r0.01 and0.1; all bounds conditional on fittedB; training quantization perturbation unbounded.",
     "Exposed visual model; sameprovider4types3creator/components, missing camera hardware, concentrated support.",
@@ -147,5 +147,10 @@
     "Exact whole-command wall time unavailable; nearest-second gate intervals and numerical core times retained."
   ],
   "heartbeat": "PAUSED",
-  "successor_authorized": false
+  "successor_authorized": false,
+  "independent_review_checkpoint": {
+    "path": "/home/jubooz/landscape_signatures/v2/qualification_task4_fable_review_checkpoint_20261229.json",
+    "bytes": 9541,
+    "sha256": "f2663b0081c7a0fa2f43f5d0e37b49ac080d1d9c13aa57933d38aa68f0ddf2bd"
+  }
 }
