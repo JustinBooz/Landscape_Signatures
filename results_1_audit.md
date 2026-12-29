@@ -1413,3 +1413,8 @@ The accepted RESULTS paragraph now gives the supported counts and partial contri
 Withdrawn paragraph, preserved for forensics:
 
 > **Within-category structure.** After each category's mean, 58–76 % of the cell variance stays inside categories (sum over categories: STL 0.60, Agroscope 0.58, OPAL sub 0.68, biogeo-12 0.73, Naturraum 0.75, biogeo-6 0.76, OPAL main 0.76). The leading within-category direction carries 0.33–0.39 of a category's variance (medians), and the within-category top-4 subspaces reproduce across spatial halves with median principal angles of 4.5–10.8° (maximum 25° for one OPAL subregion; 2 of 24 Fribourg categories and no Zug category have enough cells for a split): reproducible visual structure inside every reference category. Our 5-km / K = 50 regions lying ≥ 80 % inside one category: 2 for each 5–6-category layer, 0 for every finer layer.
+
+
+### 2026-12-29 — Qualify the September Q2 isolated-category-increment interpretation
+
+The STL saved Q2 JSON retains spatial R²0.35994156 and joint R²0.39988237. The difference remains a reported model comparison, but attributing all of it specifically to expert categories was not established. The current producer also learns a multivariate calibration of spatial predictions in the joint arm, with self-including training spatial predictions; its source hash does not match the historical result receipt. This is not proof of the historical executed code. The isolated-increment wording in RESULTS was withdrawn, numerical values and artifacts preserved, and no unrelated analysis rerun. Current-source and historical-result hashes plus the scope of the finding are bound in `/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/qualification_gap_resolution_20261229/evidence.json`.

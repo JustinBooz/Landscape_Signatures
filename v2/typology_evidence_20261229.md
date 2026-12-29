@@ -218,7 +218,11 @@ within mapped types.** This supports its convergent validity as a landscape
 representation. Meaningful added value beyond category summaries remains to be
 quantified directly, rather than inferred from residual variance alone.
 
-The remaining substantive question is whether the gradients add human-relevant
-information beyond these expert-defined category summaries. The proposed existing-
-data comparison is recorded in [FUTURE_WORK](FUTURE_WORK.md#2026-12-29--incremental-validity-of-visual-gradients).
-No new analysis, extraction, automatic successor or heartbeat is started here.
+The two remaining qualifications are now separated in the
+[gap-resolution checkpoint](gradient_qualification_resolution_20261229.md).
+The newly computed Step3 supplies provisional three-encoder evidence of
+within-category recurrence, pending independent numerical review. Existing
+spatial-baseline comparisons supply narrower evidence than a morphology-matched
+map test. Incremental prediction of resident reports and coherent-map controls
+remain distinct unrun tests, specified in FUTURE_WORK. No new analysis,
+extraction, automatic successor or heartbeat is started by this synthesis.

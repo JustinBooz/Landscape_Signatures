@@ -7,14 +7,64 @@ on 29 December. Existing category correspondence, boundary contrasts, continuous
 structure fields and resident-report predictions support different parts of its
 convergent validity; see the [comprehensive synthesis](typology_evidence_20261229.md).
 
-The most informative proposed next comparison uses existing LABES data to assess
-**added human relevance beyond category summaries**: compare held-out prediction
-of resident-reported landscape elements from type composition and geographic
-controls with the same model plus visual gradients. Preserve the existing item
-panel, respondents, folds, weighting and support thresholds; inspect whether the
-required model comparison already exists before implementing anything. A gain
-would quantify incremental relevance; a null result would delimit that claim.
-This is proposed, not built, registered or authorized for execution by the review.
+The [29 December gap-resolution checkpoint](gradient_qualification_resolution_20261229.md)
+separates the existing repeat evidence from the following **unbuilt, unrun** tests.
+The current request authorizes assessing how to resolve the two qualifications;
+it does not restart unattended execution. Each comparison is a discrete task.
+
+**A. Added human relevance using existing LABES data.** Reuse
+`graph_pipeline/outputs_v2_vitl_sparse_atom_gram_20260925/external_evidence/labes_2020/municipal.parquet`,
+`weights_sqrt_lambda.npy`, `item_labels.json` and the original
+`external_evidence_labes.py` instrument. The 20-item panel, municipal identities,
+original 10-km spatial folds, survey/capture weights and respondent support strata
+must be bound before outcome calculation. Primary reporting retains the existing
+≥3-respondent population (221 municipalities); ≥1/≥5 are fixed sensitivities.
+Construct expert-type composition over the same image/cell support used for each
+visual profile, rather than assigning a heterogeneous municipality one type.
+Reconcile 2020 municipality IDs and the existing boundary vintage before fitting.
+
+Compare (1) type composition plus geography and available acquisition/support
+controls with (2) the same predictors plus visual gradients. Both arms receive
+the same spatial basis/calibration, weights, observations and evaluation folds.
+Fit scaling, residualization and hyperparameters inside training folds, with
+spatial inner validation; never residualize using the full dataset. Bind the
+finite capacity/penalty grid before new outcomes. Use paired held-out losses for
+all 20 items, including weak ones, plus fold/block support and fixed support
+sensitivities. Do not select only the five previously successful outcomes. Record
+missing acquisition covariates explicitly; do not manufacture them or claim they
+were controlled. The existing global visual fit makes this development/convergent
+evidence, not untouched validation. Estimate paired spatial uncertainty only where
+block support permits it, with a prespecified finite bootstrap rather than a
+significance search. Success is a complete positive/null/negative increment table,
+not a requirement that gradients win. This tests municipal reported content, not
+fine-scale perceptual geometry or the meaningful fraction of national variance.
+
+**B. Correspondence beyond comparable spatial coherence.** First perform a
+labels/coordinates-only feasibility check, without feature scores. Alternatives
+must match category sizes, connected-component structure, perimeter/cross-edge
+counts, geographic prevalence and spatial label agreement at prespecified
+separations on a common observed footprint. The 39 types are not 39 connected
+polygons: preserve or diagnose their multiple components. Simple cell shuffles,
+wrapped translations over an irregular national mask, or one contiguous region
+per category do not automatically satisfy this control. Choose and freeze exact
+matching tolerances and movement requirements before scoring; use geometry-only
+acceptance, multiple starts and mixing diagnostics. If the constraints freeze the
+map or require unacceptable support loss, report infeasibility and stop; do not
+loosen them after seeing visual effects. Only admitted alternatives enter the
+same fixed-support, same-fold category-to-visual-profile comparison, with paired
+block losses and all geometry diagnostics. No general superiority claim follows
+from a finite null family, and no natural-type claim is intended.
+
+**Budget/stopping contract for each selected task:** 10 minutes maximum prerequisite
+inspection within a 20-minute active-agent handoff; reuse named cached summaries,
+no corpus scan or feature extraction, no GPU, no new storage. Before any actual
+run, bind source sizes and a concrete CPU/RAM/read/output budget from those inputs;
+a planning ceiling is not an execution admission. Start with a maximum 60-second
+CPU geometry preflight for B. Stop with the specific missing input or failed control
+if the qualification does not fit; no framework construction, sweep expansion,
+automatic reviewer or successor. Independent review of new numerical paths is
+separately selected. Exact source/input bindings and remaining acquisition gaps
+are prerequisites, not reasons to discard controls for speed.
 
 Other conditional extensions remain subordinate to a specific unanswered claim:
 
