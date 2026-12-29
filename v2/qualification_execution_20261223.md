@@ -54,7 +54,9 @@ Operational defaults, chosen to conserve credits:
 
 ### Numbered sequence
 
-All items below are **not started**. Tasks 1–6 use existing scientific inputs;
+**Task 1 is computed and delivered (29 December), with independent review unrun.**
+See its [table, figure and limitations](task1_geographic_stability_20261229.md).
+Tasks 2–14 are not started. Tasks 1–6 use existing scientific inputs;
 7–11 address the missing families and feasibility; 12–14 are conditional national
 execution and synthesis. Scientific definitions remain in the existing
 [publication contract](publication_experiments_20261228.md); this queue does not
@@ -77,7 +79,7 @@ silently change preregistered endpoints or classify a designed test as built.
 | **13. Run one national matched-family analysis at one declared scale** | On completed common support, run one selected E1/E2/E3/E4 analysis for the named family comparison and scale, with its acquisition and encoder controls. Account explicitly for missing geography/observations. | One scientific table/figure, uncertainty and coverage statement. Record unrun combinations. Further family/scale combinations are separately selected batches, not an open-ended loop. | Required Task 12 outputs or equivalent existing banks; applicable scientific protocol and reviewed consumer. |
 | **14. Assemble the scientific release** | Consolidate accepted estimates, geographic/encoder/provider sensitivity, methods and limitations. Reuse accepted checks; only investigate contradictions. | Claim-by-evidence table, final figures, methods/results text and explicit unfinished tests. No claim of national five-family completion unless the required coverage/scale matrix is actually complete. | Reviewed results at the achieved scope; can produce an interim release before national expansion. |
 
-Suggested starting sequence: **Task 1 → Review Task 1 → Task 2**. If Task 2 is
+Task 1 has been delivered. The next optional selections are **Review Task 1 → Task 2**. If Task 2 is
 blocked, skip Tasks 3–4; do not keep trying to manufacture independent repeats.
 Task 5 is the next existing-data question to assess. Tasks 7–11 can be selected
 later to price national expansion without allowing engineering to consume the

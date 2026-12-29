@@ -1,0 +1,65 @@
+{
+  "schema": "manual_task1_geographic_stability_checkpoint_v1",
+  "at": "2026-12-29T10:01:02.076924+00:00",
+  "status": "computed_author_checks_passed_independent_review_unrun",
+  "task": 1,
+  "independent_review_run": false,
+  "successor_authorized": false,
+  "new_native_or_five_family_analysis": false,
+  "subsets": 112,
+  "all_subset_within_shares_above_half": true,
+  "subset_within_percent_range": [
+    53.3337828698908,
+    87.78050263427129
+  ],
+  "report": "v2/task1_geographic_stability_20261229.md",
+  "source_and_artifacts": {
+    "scripts/landscape_qualification/national/type_variance_geographic_stability.py": {
+      "bytes": 14288,
+      "sha256": "bbc4866585bf3a9f277e74430b49d94cfcce21be6414971b484b88609007e314"
+    },
+    "v2/task1_geographic_stability_20261229.md": {
+      "bytes": 7634,
+      "sha256": "10f830f491c720fdf06520ed944af66ba8171b6610aa19d260e2a86d3b0bc7af"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task1_geographic_stability_20261229/protocol.json": {
+      "bytes": 3260,
+      "sha256": "956c9e28f6e1fa6ce4ccc1a394c1ef4de90f113f8ffc95e92cb665fd05591e3f"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task1_geographic_stability_20261229/startup_repair.json": {
+      "bytes": 705,
+      "sha256": "349b5d7a1c5b87eb8027cec3750d89808ca3e9c2689b9fd1899a9ae56170fe07"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task1_geographic_stability_20261229/receipt.json": {
+      "bytes": 7147,
+      "sha256": "62e7084d74ad7c3bfcb717b947dfb6d033f46da2002677be335ac06f3612d812"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task1_geographic_stability_20261229/summary.md": {
+      "bytes": 2170,
+      "sha256": "0f48cb0d805b63c86142fa1da424259173cdb36c2134ed91a1f042f012d195cb"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task1_geographic_stability_20261229/summary.csv": {
+      "bytes": 13638,
+      "sha256": "388d58806038cfb7746b3b6db3b53db433b3b94b45d67169d024492d9296244d"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task1_geographic_stability_20261229/subset_results.json": {
+      "bytes": 181285,
+      "sha256": "6f745c2516f94e49a2ca4b5407e1d43d8314595ad56188f3ef2d064d7ef8618d"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task1_geographic_stability_20261229/geographic_stability.png": {
+      "bytes": 132324,
+      "sha256": "880b719372b974e76fb41ecd2fa82ab6ae4b1b70b2cfde6b3a5f16acaf3c7409"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task1_geographic_stability_20261229/geographic_stability.pdf": {
+      "bytes": 27689,
+      "sha256": "c91ad17b8710af3e8d2f6676d05906461872064ee5218fd49d2c18625c89a491"
+    }
+  },
+  "cost_scope": "4.10s main-body timer, not complete launch-to-exit; peakRSS316866560B; logicalread estimate1123075062B; physicalIO unavailable. Startup failure and approved correction disclosed.",
+  "review_limits": [
+    "No independent review or source numerical replay by root.",
+    "No complete pre/post input-stat stability certificate.",
+    "Receipt identity_max_relative_error covers subset checks only, not national checks.",
+    "Globally fitted released1km256direction cell summaries; fixed20/40km block subsets are descriptive, not confidence intervals."
+  ]
+}
