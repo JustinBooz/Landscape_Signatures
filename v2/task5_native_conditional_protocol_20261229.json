@@ -1,5 +1,5 @@
 {
-  "schema": "step5_native_conditional_comparison/1",
+  "schema": "step5_native_conditional_comparison/2",
   "frozen_at": "2026-12-29T21:08:28.121722+00:00",
   "status": "prospective_before_native_outcomes",
   "user_authorization": "Just please finish what we\u2019ve set out to do; use concrete workstation capacity",
@@ -128,7 +128,7 @@
     "general continuum superiority",
     "new feature learning or panorama orientation qualification"
   ],
-  "feature_admission": "requires exact source/bank/unit/fold hashes, support pass, generated correctness checks and coordinator signed JSON; no separate user interruption",
+  "feature_admission": "requires exact runner/core/input/unit/fold hashes, bank-identity-manifest SHA256 over resolvedpath/dev/inode/size/mtime_ns/shape/dtype, support pass, generated correctness checks and coordinator JSON. During admitted read compute selected-payload SHA256 over source row indices and original FP16 bytes in deterministic contribution order; verify source stat unchanged afterwards. No separate user interruption.",
   "resource_policy": {
     "memory": "available physical capacity with16GiB service headroom",
     "disk": "existing mounted drives with40GiB free floor on output volume",
@@ -143,5 +143,12 @@
     "coordinator_adjustment": "common nested candidate set and EDF8 requirement include M1, not only M2-M4; historical4096m range is context, not evidence of native residual range"
   },
   "heartbeat": "paused",
-  "unrelated_automatic_successors": false
+  "unrelated_automatic_successors": false,
+  "provenance_clarification": {
+    "at": "2026-12-29T21:15:25.128959+00:00",
+    "parent_protocol_sha256": "27a9b3aa0856fa36d326a1cd15a6f08262017d929f5437fa2f7b8d665ff22a44",
+    "before_feature_outcomes": true,
+    "unchanged": "All populations, folds, buffers, targets, models, seeds, capacities, selection rules, inference limits and numerical acceptance criteria unchanged; metadata v1 outputs remain valid.",
+    "reason": "No retained authoritative full-bank payload digest is available. Do not scan reserved outcomes or introduce a separate326GB integrity pass. Bind the bank identity manifest and compute exact selected-payload digest during the authorized single pass; this is provenance from this run, not independent historical whole-bank integrity certification."
+  }
 }
