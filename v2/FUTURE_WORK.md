@@ -1,16 +1,6 @@
-## 2026-12-29 — Broader independent repeat contrasts
+## 2026-12-29 — Matched-control temporal replication
 
-The [new panorama experiment](new_panorama_repeat_20261229.md) has 206 captures
-but only 19 selected contrast records, with shared places/campaigns and sparse
-same-calendar-month support. A larger publication test would first identify
-multiple places with comparable repeat visits within each source/category,
-then collect the images. Spread support across independent acquisition campaigns
-and geographic regions, retain the hard 10 m displacement limit, and match
-effective resolution by downsampling comparison members when needed. Set the
-target precision and campaign-level sample allocation before selecting a final
-sample size; a raw panorama-count target is inadequate. This expansion is
-discussed, not designed or launched. The current finite package closes with its
-measured descriptive results and limitations; automation remains paused.
+**Discussed, not built, launched or power-qualified.** The completed [83-comparison expansion](panorama_repeat_expansion_20261229.md) broadens descriptive recurrence but leaves exact matched cross-component controls sparse. The next useful acquisition design would select metadata strata containing multiple geographically separated quartets with the same provider, expert category, ordered acquisition months and distance band, then match their angular resolution/FOV. Prioritize same-calendar-month revisits, non-Google sources and 500–2,000 m coverage. Preserve the hard 10 m repeat-position limit, protection and tunnel rules, originals and lower-resolution eligibility. Freeze a separate cohort and allocation before effects; do not append observations to the scored cohort until an outcome is achieved. A mismatched-place contrast is not automatically an exchangeable null, and geographic cells are not independent units. A precision-based sample size and inferential design still require justification. Claude Fable's suggestion of 30 paired quartets is not an accepted power calculation or execution order. No automatic successor or heartbeat restart.
 
 ## 2026-12-29 — Incremental validity of visual gradients
 
