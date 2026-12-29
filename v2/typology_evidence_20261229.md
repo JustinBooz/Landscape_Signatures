@@ -78,6 +78,8 @@ new outcomes; no universal claim can follow from one convenient weak partition.
 Source: RESULTS first section (28 December geographic control) and 30 November
 current-map STL concordance, lines 426–440.
 
+The subsequently user-selected [local-assignment comparison](typology_matched_assignment_20261229.md) is now computed but independently numerically unreviewed. It adds exact category-size, coarse geographic, density-band and fold-support matching. It diagnoses a large morphology mismatch; the fully matched-map claim therefore remains unresolved. See that report for numbers, Claude’s methodological second opinion and limitations.
+
 ## D. Are discrete types a better account than continuous gradients?
 
 **Quantify predictive advantage; do not conflate it with ontology.** Use the

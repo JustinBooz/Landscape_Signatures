@@ -1,0 +1,140 @@
+{
+  "status": "complete_computed_independent_numerical_review_unrun",
+  "completed_at": "2026-12-29T10:54:34.217588+00:00",
+  "user_selected_task": "matched local assignment comparison",
+  "report": "v2/typology_matched_assignment_20261229.md",
+  "protocol": {
+    "path": "/home/jubooz/landscape_signatures/v2/typology_matched_assignment_protocol_20261229.md",
+    "bytes": 5530,
+    "sha256": "74d7c306de3701f0c7808bd27b5e3d7beedf9760ebdcae6a85fa37256884d56a"
+  },
+  "source": {
+    "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/typology_matched_assignment.py",
+    "bytes": 18522,
+    "sha256": "b68254ef6e858140899a5ac339a7c25a3bdf586c02123b368bffb378bfd13ad0"
+  },
+  "result": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/typology_matched_assignment_20261229/result.json",
+    "bytes": 10398,
+    "sha256": "3ab7c4d5257fdbad10b21118619fc543f6f0e084ab2232b735b55e7abc296285"
+  },
+  "retained": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/typology_matched_assignment_20261229/retained.npz",
+    "bytes": 1361034,
+    "sha256": "8571ccdca8159a90d9a981367e5421569e100e5815ba48e4398f709440e99d41"
+  },
+  "coordinator_checks": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/typology_matched_assignment_20261229/coordinator_checks.json",
+    "bytes": 698,
+    "sha256": "ae76b757928bb5e408bcb64e825242826394ede3827cfc7ad3734c5b54e86609"
+  },
+  "claude_second_opinion": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/typology_matched_assignment_claude_20261229/root_disposition.json",
+    "bytes": 3973,
+    "sha256": "4cfbeb6dad9a1e93011a19483f44f9ff9ac0a31f08294ffa4dfa4198ed926bc0"
+  },
+  "claude_session": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/typology_matched_assignment_claude_20261229/session.json",
+    "bytes": 5135,
+    "sha256": "bd2579ebaf55e5a3543528899f5e4b3b11ee87ca6ff24e89a569d6a8e3ab33b2"
+  },
+  "primary": {
+    "official": 0.36267046798311686,
+    "alternative_median": 0.2501644169795112,
+    "alternative_min": 0.24649690026554427,
+    "alternative_max": 0.25374184054327587,
+    "alternative_p2_5": 0.2473242599261847,
+    "alternative_p97_5": 0.25318121783922665,
+    "official_minus_alternative_median": 0.11250605100360567,
+    "official_minus_best_alternative": 0.108928627439841,
+    "alternatives_outperforming_official": 0
+  },
+  "secondary": {
+    "official": 0.3575523000594151,
+    "alternative_median": 0.2389718681002867,
+    "alternative_min": 0.23505703379784404,
+    "alternative_max": 0.24275415174327475,
+    "alternative_p2_5": 0.23604173823551483,
+    "alternative_p97_5": 0.24214748793840105,
+    "official_minus_alternative_median": 0.11858043195912837,
+    "official_minus_best_alternative": 0.11479814831614032,
+    "alternatives_outperforming_official": 0
+  },
+  "fold_primary": [
+    {
+      "official": 0.35716220997257975,
+      "alternative_median": 0.23088171815370462,
+      "alternative_min": 0.22454628036631863,
+      "alternative_max": 0.23533262113323716,
+      "alternative_p2_5": 0.22759598897578015,
+      "alternative_p97_5": 0.23479491880269462,
+      "official_minus_alternative_median": 0.12628049181887513,
+      "official_minus_best_alternative": 0.12182958883934258,
+      "alternatives_outperforming_official": 0
+    },
+    {
+      "official": 0.3712718564226468,
+      "alternative_median": 0.2547432444551233,
+      "alternative_min": 0.24924950254288014,
+      "alternative_max": 0.2609373762688093,
+      "alternative_p2_5": 0.25000726515055965,
+      "alternative_p97_5": 0.2594415449275747,
+      "official_minus_alternative_median": 0.11652861196752351,
+      "official_minus_best_alternative": 0.11033448015383751,
+      "alternatives_outperforming_official": 0
+    },
+    {
+      "official": 0.35945470179864847,
+      "alternative_median": 0.2652969550598502,
+      "alternative_min": 0.2610269294865568,
+      "alternative_max": 0.2699715054037227,
+      "alternative_p2_5": 0.26213502102043407,
+      "alternative_p97_5": 0.26875206892457704,
+      "official_minus_alternative_median": 0.09415774673879829,
+      "official_minus_best_alternative": 0.08948319639492575,
+      "alternatives_outperforming_official": 0
+    }
+  ],
+  "population": {
+    "total_cells": 80028,
+    "included_cells": 23991,
+    "excluded_cells": 56037,
+    "directions": 256,
+    "categories": 39,
+    "source_feature": "released unsmoothed 1-km cell means multiplied by sqrt(max(eigenvalue,0)) across256 directions",
+    "metric": "mean squared error in the eigenvalue-weighted explanatory subspace, equal cell weights; not native feature error",
+    "fit_exposure": "global prior exposure; development/runtime only"
+  },
+  "resources": {
+    "analysis_wall_seconds": 7.630603643017821,
+    "analysis_cpu_seconds": 7.627367255,
+    "peak_rss_bytes": 243036160,
+    "source_bytes": 228706206,
+    "conservative_logical_source_read_bytes": 914824824,
+    "read_accounting": "four full logical traversals, conservatively covering one hash, one load, loader validation passes and count subset reread; not measured device IO",
+    "cpu_cap_seconds": 180,
+    "wall_cap_seconds": 300,
+    "rss_cap_bytes": 2147483648,
+    "read_cap_bytes": 1073741824,
+    "output_cap_bytes": 16777216,
+    "available_ram_floor_bytes": 25769803776,
+    "free_disk_floor_bytes": 42949672960,
+    "output_bytes_before_receipt": 1361034,
+    "output_bytes": 1371432
+  },
+  "gate_timing": "worker reports local11:49:27 queued,11:50:57 started,11:51:05 ended; approximately90swait and8sprocess",
+  "package_output_bytes": 1372130,
+  "source_hash_provenance": "Executed script reconstructed by reversing sole postrun output-size-reporting edit. Root read source before execution but did not independently save a pre-run hash. Original receipt hash was overwritten during reporting-only edit; reconstruction limitation is explicit. Numerical retained archive hash remained unchanged.",
+  "read_scope": "one actual feature run; root checks reuse small retained output and no feature reads",
+  "independent_numerical_review": false,
+  "claude_scope": "one tools-disabled Sonnet Medium protocol opinion; not code or numerical validation",
+  "claude_actual_model": [
+    "claude-sonnet-5-6"
+  ],
+  "claude_advice": "execute narrow comparison as designed; a win is compatible with spatial coherence alone",
+  "interpretation": "Official assignments outperform these local permutations, with substantial remaining morphology mismatch; broader matched-map superiority unresolved. Global target fit precludes independent-target claim.",
+  "no_new_goal": true,
+  "heartbeat": "PAUSED",
+  "automatic_successor": false,
+  "retry_history": "One actual run. No numerical retry. Postrun output accounting edit reverted and source-binding reconstruction disclosed."
+}

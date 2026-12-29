@@ -62,6 +62,8 @@ Task 1 for this validation or automatically repeat those older experiments.
 The numbered items below retain their identities; selection of any new gap or
 existing item remains user-managed. Proposed extensions live in FUTURE_WORK.
 
+The user selected one [matched local-assignment comparison](typology_matched_assignment_protocol_20261229.md) after the evidence synthesis. Its [computed report](typology_matched_assignment_20261229.md) and distinct ledger entry `typology_validation_focus.matched_assignment` record completion, Claude’s methodological opinion and the remaining morphology mismatch. This does not renumber Tasks 1–14 or authorize their execution. Independent numerical review and successors remain separately selected.
+
 ### Numbered sequence
 
 **Task 1 and its independent review are complete and accepted at descriptive scope.**

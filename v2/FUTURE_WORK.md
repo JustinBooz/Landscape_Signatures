@@ -11,12 +11,13 @@ These are **proposed extensions, not launched operations**:
 - A compact per-type support table from existing recovery/confusion, boundary and
   cross-paradigm records, retaining splits/merges and scale dependence. Do not
   infer label-free recovery from a supervised probe or force the official K.
-- A finite matched spatial-partition comparison on identical eligible observations:
-  declare category count, size distribution, contiguity/spatial extent and capture
-  composition matching, quantify remaining mismatches, fit/evaluate under the
-  existing exposure rules and report excess held-out skill with geographic
-  uncertainty. This is the clearest missing comparison; the December 39-group
-  control matched count only. Reuse existing consumers, not a new general framework.
+- A morphology- and acquisition-matched spatial-partition extension on identical
+  eligible observations, with paired geographic uncertainty. The user-selected
+  [local-assignment comparison](typology_matched_assignment_protocol_20261229.md)
+  now fixes category sizes, broad geographic prevalence, density bands and fold
+  support; its geometry diagnostics cannot substitute for matching polygon shape
+  or provider/season/camera composition. Those remaining controls are still
+  proposed, not launched. Reuse existing consumers, not a new general framework.
 - Boundary refinement only where the desired claim exceeds the existing
   distance-matched 1-km test: separate smooth gradients from sharper transitions
   at supported resolution, use local distance/direction and acquisition controls,
