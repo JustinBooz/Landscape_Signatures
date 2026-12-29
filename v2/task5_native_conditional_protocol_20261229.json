@@ -1,0 +1,147 @@
+{
+  "schema": "step5_native_conditional_comparison/1",
+  "frozen_at": "2026-12-29T21:08:28.121722+00:00",
+  "status": "prospective_before_native_outcomes",
+  "user_authorization": "Just please finish what we\u2019ve set out to do; use concrete workstation capacity",
+  "scope": "Conditional native geographic interpolation within original fit-track training territories only; not reserved-territory confirmation",
+  "parent_protocol": "v2/task5_native_target_metadata_protocol_20261229.json",
+  "prior_identity_manifest": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step5_native_metadata_20261229/actual_v1_operation/run/membership.parquet",
+  "prior_identity_sha256": "0b5651e272121c5cf8725ac81d5642678ba8a086f7710772d6d850c763f7a1af",
+  "prior_flags_unchanged": true,
+  "candidate_views_upper": 6668286,
+  "protection": {
+    "whole_groups_entirely_train": true,
+    "unknown_member_coordinates_excluded": true,
+    "capture_track": "fit",
+    "reserved_outcomes": "never_read",
+    "additional_reserved_territory_buffer_m": 0,
+    "b_geo": "unresolved; not borrowed or inferred",
+    "new_scope": "explicit conditional training-territory analysis; prior full-confirmation radius requirement retained for that separate scope",
+    "future_confirmation": "refit under geographic-specific rule; do not import selected capacities except explicitly architecture-conditioned diagnostic"
+  },
+  "unit": {
+    "kind": "1km_cell_x_STL_type",
+    "origin_m": [
+      2483000,
+      1072000
+    ],
+    "cell_size_m": 1000,
+    "minimum_distinct_captures": 20,
+    "view_weighting": "equal canonical views within capture",
+    "capture_weighting": "equal distinct eligible captures within unit",
+    "evaluation_weighting": "equal eligible cell-type units",
+    "strata": [
+      "provider",
+      "recorded_season_with_explicit_unknown"
+    ],
+    "retain_membership": [
+      "image_uid",
+      "bank_row_indices",
+      "capture_id",
+      "group_id",
+      "recorded_sequence",
+      "creator",
+      "provider",
+      "date_precision",
+      "capture_track",
+      "geographic_role",
+      "crop_fov",
+      "support",
+      "capture_coordinates",
+      "unit",
+      "fold_and_exclusion_reason"
+    ]
+  },
+  "folds": {
+    "block_size_m": 20000,
+    "outer_folds": 3,
+    "inner_folds": 2,
+    "hash_coefficients": [
+      1000003,
+      9176
+    ],
+    "primary_buffer_m": 2000,
+    "diagnostic_buffer_m": 5000,
+    "buffer_geometry": "nearest contributing member-capture coordinates; no cell-centroid approximation",
+    "minimum_distinct_cells_each_side": 100,
+    "minimum_eligible_units_each_side": 100,
+    "whole_groups": "exclude entire training group crossing evaluation/protected boundaries; remove whole training unit if any contribution violates evaluation buffer",
+    "no_shared_contributors": true
+  },
+  "models": {
+    "M0": "training mean",
+    "M1": "official STL categories",
+    "M2": "64 hard training-only farthest-point centers",
+    "M3": "normalized Gaussian field with same64 training-only centers",
+    "M4": "M3 plus official categories"
+  },
+  "edf_grid": [
+    8,
+    16,
+    32
+  ],
+  "native_encoders": {
+    "7b": 4096,
+    "aim": 4096,
+    "vjepa2": 1664
+  },
+  "seeds": {
+    "inner": "outer*1000 + inner*100 +64",
+    "outer": "outer*1000+900+64"
+  },
+  "rank_handling": {
+    "freeze_support_hash_before_features": true,
+    "retained_rank_rule": "retain eigenvalues > eps64 * max(n_train,n_columns) * largest_eigenvalue; positive ridge required",
+    "edf_supported": "target_edf-1 < retained_rank in outer training and every inner training fold",
+    "unsupported_cells": "remain in full model x EDF x fold tables as unsupported, never imputed",
+    "matched_comparison": "only capacities supported for all M1-M4 in a given outer fold; fewer than3folds explicitly partial",
+    "nested_candidates": "common capacities supported by all M1-M4 in all inner training folds AND outer training; no target-dependent eligibility",
+    "nested_selection": "per-model pooled inner squared error across both inner folds on common capacity set; smaller EDF tie",
+    "pre_feature_stop": "EDF8 unavailable for any M1-M4 at any required fold OR minimum100 distinct cells and100units fails on any train/eval side for either2km/5km buffer"
+  },
+  "target": {
+    "target_metric": "native frozen stored vectors, no Swiss-fitted projection",
+    "preserve_precision": "read original FP16; FP64 accumulation, no further precision reduction",
+    "moments": [
+      "vector_sum",
+      "capture_count",
+      "sum_squared_native_norms"
+    ],
+    "moment_scope": "unit and fixed provider/season strata; no automatic full group-vector bank",
+    "retain_authoritative_sources": true,
+    "report": "native error per encoder; same-evaluation-unit skill relative to training-fitted M0; no raw cross-encoder comparison",
+    "admission_note": "Previously proposed aggregation is now conditionally selected under this new protocol after exact feature admission; old metadata flags unchanged."
+  },
+  "inference": {
+    "status": "unresolved",
+    "p_values": false,
+    "confidence_intervals": false,
+    "paired_diagnostics": "per-unit and20km block paired loss differences; no independence certification",
+    "provider_season": "stratified held-out errors and support, not acquisition-adjusted fitting",
+    "encoder_comparison": "skill relative to M0 on identical evaluation units per encoder; raw errors not compared between encoders",
+    "buffer_comparison": "both2km and5km mandatory side by side; neither proves spatial independence"
+  },
+  "prohibited_claims": [
+    "national five-family completion",
+    "reserved-territory transfer confirmation",
+    "independent place or repeat-capture validation",
+    "general continuum superiority",
+    "new feature learning or panorama orientation qualification"
+  ],
+  "feature_admission": "requires exact source/bank/unit/fold hashes, support pass, generated correctness checks and coordinator signed JSON; no separate user interruption",
+  "resource_policy": {
+    "memory": "available physical capacity with16GiB service headroom",
+    "disk": "existing mounted drives with40GiB free floor on output volume",
+    "parallelism": "up to available24 logical CPUs; protect live services and avoid nested oversubscription",
+    "arbitrary_time_cpu_read_ceilings": false,
+    "scope": "fixed input population, two buffers,three encoders,fixed model grid; no unbounded sweep or paid compute"
+  },
+  "fable_review": {
+    "session_id": "090d0bd4-c85b-4ed6-bc8e-20a8430388f4",
+    "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step5_native_comparison_20261229/fable_scope/receipt.json",
+    "adopted": "RouteA explicit prospective conditional scope; metadata support then feature pass without another user gate",
+    "coordinator_adjustment": "common nested candidate set and EDF8 requirement include M1, not only M2-M4; historical4096m range is context, not evidence of native residual range"
+  },
+  "heartbeat": "paused",
+  "unrelated_automatic_successors": false
+}
