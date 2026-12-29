@@ -97,6 +97,7 @@ Coordinate system throughout: **EPSG:2056** (Swiss LV95 / CH1903+).
   other bulk artifacts on an appropriate disk. Root free space is not the project's
   storage limit and is not a reason to stop or ask the user about storage. Use
   versioned directories and stable links/manifests; preserve existing data.
+- **Use workstation capacity to finish the selected task (user, 2026-12-29).** Size local jobs from current physical RAM, available CPU/GPU capacity, disk capacity and live-service requirements. Small pilot CPU/time/RAM/I/O allowances are forecasts, not permanent execution ceilings. Use parallelism when it improves throughput; preserve practical memory/disk headroom and monitor pressure. Do not abandon or repeatedly restart a finite authorized job merely because it exceeds an arbitrary pilot allowance. Scientific population/access rules and the user-managed task boundary remain unchanged; this does not authorize unattended successors or paid compute.
 - **Fixed capacity, one authoritative copy (user, 2026-12-23).** No additional storage
   and no standing duplicate backups against drive failure. Preserve distinct measurements;
   retire duplicate layouts/copies only after full verification and consumer checks. Prefer

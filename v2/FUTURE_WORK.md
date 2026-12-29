@@ -36,9 +36,9 @@ For multiple captures at a location, aggregate invariant summaries with explicit
 
 Methodological precedents: [Scan Context++](https://arxiv.org/abs/2109.13494) uses heading-robust structural place descriptions in LiDAR; this is an analogy, not validation of our visual atoms. [Bendory et al.](https://arxiv.org/abs/1705.00641) establishes shift-invariant spectral representations with phase recovery under conditions; it does not establish completeness of a compressed atom descriptor.
 
-## 2026-12-29 — National native target/fold adapter after Step 5 decision
+## 2026-12-29 — Remaining native target protection, units and folds
 
-Designed, not built or dispatched. The [Step 5 decision](task5_target_fold_decision_20261229.md) specifies one outcome-blind common-UID/capture/protection/1-km-unit/fold manifest, its resource ceilings and stopping rule. This reuses existing native banks and numerical primitives; it selects no feature extraction, new imagery, model sweep or unattended successor. Primary E3 remains unrun.
+The [native identity preparation](task5_native_metadata_20261229.md) has executed; it is no longer future work. The geographic-training protection radius remains unbound. After an explicit protection/scope decision, the designed remaining adapter must reuse the saved candidate manifest, join the existing official STL polygons, construct the frozen 1-km cell/type units and evaluate member-coordinate buffered folds and design rank. These national steps and primary E3 remain unrun. Follow the capacity-based resource instruction in AGENTS rather than treating the earlier pilot allowances as permanent ceilings. No feature extraction, new imagery, model sweep or unattended successor is selected.
 
 ## 2026-12-29 — Unrun arms after the panorama closeout
 

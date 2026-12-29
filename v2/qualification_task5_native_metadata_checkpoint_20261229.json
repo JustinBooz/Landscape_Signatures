@@ -1,0 +1,180 @@
+{
+  "schema": "qualification_task5_native_metadata_checkpoint/1",
+  "date": "2026-12-29",
+  "status": "identity_manifest_complete_protection_units_folds_unrun",
+  "report": "v2/task5_native_metadata_20261229.md",
+  "protocol": "v2/task5_native_target_metadata_protocol_20261229.json",
+  "evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step5_native_metadata_20261229",
+  "code_sha256": "bc55377fbc24d6f1f1e01b18752d4d1f3709551a193384a2f5d9f0b87b2a2329",
+  "test_sha256": "d001f4d8e22b553b3dd7184ff68b3ddf68f4cdec27c9dcccd4d576fcfd5d11e8",
+  "author_generated_checks": 6,
+  "author_tests_independently_rerun": false,
+  "candidate_counts": {
+    "candidate_views": 6668286,
+    "candidate_distinct_captures": 3865750,
+    "candidate_distinct_groups": 738700,
+    "common_supported_views": 6668286,
+    "common_supported_distinct_captures": 3865750,
+    "common_supported_distinct_groups": 738700
+  },
+  "bank_coverage": {
+    "7b": {
+      "candidate_low_norm": 0,
+      "candidate_missing_uid": 0,
+      "candidate_uid_matches": 6668286,
+      "candidate_zero_vector": 0,
+      "own_manifest_rows": 16576564
+    },
+    "aim": {
+      "candidate_low_norm": 0,
+      "candidate_missing_uid": 0,
+      "candidate_uid_matches": 6668286,
+      "candidate_zero_vector": 0,
+      "own_manifest_rows": 16576564
+    },
+    "vjepa2": {
+      "candidate_low_norm": 0,
+      "candidate_missing_uid": 0,
+      "candidate_uid_matches": 6668286,
+      "candidate_zero_vector": 0,
+      "own_manifest_rows": 16576564
+    }
+  },
+  "output": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step5_native_metadata_20261229/actual_v1_operation/run/membership.parquet",
+    "bytes": 431258518,
+    "sha256": "0b5651e272121c5cf8725ac81d5642678ba8a086f7710772d6d850c763f7a1af"
+  },
+  "actual_operation": {
+    "started_at": "2026-12-29T20:55:45Z",
+    "completed_at": "2026-12-29T20:56:48Z",
+    "returncode": 0,
+    "stopped_by_monitor": null,
+    "complete_command_wall_seconds": 63.02658118295949,
+    "child_cpu_seconds": 56.616574,
+    "child_peak_rss_bytes": 11995566080,
+    "observed_rss_peak_bytes": 11414392832,
+    "operation_output_bytes_snapshot": 431281149,
+    "source_unchanged": true,
+    "gate_startup_and_settle_included": false,
+    "feature_values_authorized": false
+  },
+  "instrument_cost": {
+    "combined_logical_read_bytes": 12918536193,
+    "cpu_seconds": 56.044367238999996,
+    "full_hash_bytes": 9346770694,
+    "parquet_logical_read_bytes": 3571765499,
+    "peak_decoded_batch_bytes": 5885952,
+    "peak_process_rss_bytes": 11995566080,
+    "physical_read_bytes_delta": 8747663360,
+    "wall_seconds": 61.5138337679673
+  },
+  "independent_output_check": {
+    "status": "pass",
+    "scope": "identity_and_closed_flags_only",
+    "sample_checks": 12,
+    "all_output_counts_and_closure_checked": true,
+    "instrument_cost": {
+      "full_hash_bytes": 0,
+      "parquet_logical_read_bytes": 835653985,
+      "combined_logical_read_bytes": 835653985,
+      "physical_read_bytes_delta": 0,
+      "peak_decoded_batch_bytes": 114556928,
+      "peak_process_rss_bytes": 1868886016,
+      "wall_seconds": 21.165555190993473,
+      "cpu_seconds": 21.159624270000002
+    },
+    "attempts": 2,
+    "first_attempt": "Stopped at a small decoded-row-group ceiling; preserved failure.json; not a numerical mismatch",
+    "first_attempt_cost": "not completely measured; about344MB planned projections plus footers; not included in successful-check costs",
+    "whole_command_cost": "not measured"
+  },
+  "fable": {
+    "session_id": "fcba16bd-87cb-4554-9b43-c058ae5d682d",
+    "pid": 1966219,
+    "started_at": "2026-12-29T20:49:47.721303+00:00",
+    "max_wall_seconds": 180,
+    "max_list_usd": 1.25,
+    "scope": "One bounded Step5 metadata adapter source/preflight review; no source-body data scans",
+    "model": "claude-fable-5-2",
+    "status": "exited",
+    "returncode": 0,
+    "wall_seconds": 69.31512379494961,
+    "subtype": "success",
+    "total_cost_usd": 0.7111298,
+    "model_usage": {
+      "claude-fable-5-2": {
+        "inputTokens": 4,
+        "outputTokens": 6074,
+        "cacheReadInputTokens": 23809,
+        "cacheCreationInputTokens": 28961,
+        "webSearchRequests": 0,
+        "costUSD": 0.7111298,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 4036,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 28961,
+        "canonicalModel": "claude-fable-5-2",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    }
+  },
+  "source_identity_levels": {
+    "7b": "current_baseline_sha256_plus_historical_marker_footer",
+    "aim": "current_baseline_sha256_plus_historical_marker_footer",
+    "capture_territory": "historical_sha256",
+    "captures": "historical_sha256",
+    "group_territory": "historical_sha256",
+    "original": "historical_sha256",
+    "views": "historical_sha256",
+    "vjepa2": "current_baseline_sha256_plus_historical_marker_footer"
+  },
+  "source_sha256": {
+    "7b": "45ec2f52906ae6f710ed3315f07531a69f9a62074adb1eb1aa0263b3fd50dfe4",
+    "aim": "c6ff8207e8d138bde6a3a7528d73d0fd35430ed79103e6f0dbe3e48757bd0f44",
+    "capture_territory": "a9f50b6941a004f78df7396f4f51693d311c1ee35caea3a1798d8792b8ba37b5",
+    "captures": "f9bd82240fbb61d2a36ed467c617f552520e749da367220e4fb1aaa7919093cf",
+    "group_territory": "f874112434629014df15d08f4d24d3859572a0ebdfe1a365fe70a96921523403",
+    "original": "45ec2f52906ae6f710ed3315f07531a69f9a62074adb1eb1aa0263b3fd50dfe4",
+    "views": "b147a1e7bfa4982ca285c3d4c591c0824c37af9c866143135a0ca9d873bbf5a7",
+    "vjepa2": "d2ed5c2b7d12298aa0ab8f7b09b640bf9370d6aca5eaf0c86455de4696beaae9"
+  },
+  "admission": {
+    "identity_manifest": true,
+    "inherited_protection_radius_m": null,
+    "native_target_population": false,
+    "feature_access": false,
+    "primary_fold_admission": false,
+    "STL_join": "source_bound_not_run",
+    "target_units": "not_run",
+    "geographic_folds": "not_run",
+    "model_design_rank": "not_run",
+    "primary_E3": "unrun"
+  },
+  "resource_policy": {
+    "user_override": "use workstation concrete capacity with service headroom, not arbitrary pilot ceilings",
+    "actual_metadata_job": "already started under original limits; finished within them; one attempt, no restart",
+    "future_policy": "AGENTS.md Use workstation capacity to finish the selected task"
+  },
+  "evidence_bindings": {
+    "implementation/forecast.json": "48b36f430133521ad44da04ddde6a2cecc3510f65e15cd13b98f2bd3765a0d20",
+    "metadata_scope.json": "a01bc9b7d430cb4e0ef33b297ed38965456a2901b991814c6c5c76d9fc5acb5b",
+    "protection_binding.json": "6aa2b1405736979a20744a781ed8010538a86c3bb2213392fd742232889321e2",
+    "source_review_disposition.json": "256d2bf848ce7ad65fec5ff3639bf0eb770bc29716010f2e0e18331171ab48e8",
+    "fable_review/receipt.json": "9690dd392b17d78f0ca5ed542bed9a873e0dbefbef749874f28c65e757f6c016",
+    "fable_review/opinion.md": "be08ac651afddafb74d6ec3b11d6362394aced47d8ae90bdc4bb2f33cd8cdce9",
+    "actual_v1_operation/admission.json": "dee28d9d310221d4722ba83173e4896fd3be6720a9396aaad1a5802f3006949d",
+    "actual_v1_operation/run_operation.py": "9800772aa9a809682eb5cb43eb6b71b828c7aff97c5e6e9a84c5514e01753022",
+    "actual_v1_operation/dispatch.json": "ce96c0b743716dd02ef5ad9304947218183303b6beb31c5951b9ef971e5fe3ed",
+    "actual_v1_operation/exit.json": "370e9867c91e725a003f0dbe4d5f9dd7ccb90383ed7d0ca9264062b1151d23cf",
+    "actual_v1_operation/run/summary.json": "30b5d1797eca123173adce4d94b64208b330a02f314229eac3a1e6bf63ab2df9",
+    "independent_check/verifier.py": "0e71abd2ad3d399fb08320031ba08751cec1dab7144da21fd56236bda0735cb5",
+    "independent_check/result.json": "4429f7493c45adc499851cf29294418337a06fd8a902d136edb296d6d0419537",
+    "independent_check/failure.json": "9c3d1072b441b25ef3a89902c9430e1f9d6f744808c5414f55121389cd4586cf"
+  },
+  "automatic_successor": false,
+  "heartbeat": "paused",
+  "publication": "commit recorded in external orchestration ledger after push"
+}
