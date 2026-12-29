@@ -1,0 +1,43 @@
+{
+  "schema": "task6_provider_recurrence/1",
+  "status": "prospective_before_task6_feature_values",
+  "date_local": "2026-12-30",
+  "question": "Do within-type visual differences among the same 1 km areas recur between Apple and Google observation pools, and does this agree across three frozen encoders?",
+  "roadmap": "Task 6, conceptual cross-provider/encoder replication of Task 1 within-type geographical differentiation; not a replay of its projected variance percentage",
+  "input_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step5_native_comparison_20261229",
+  "output_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task6_provider_recurrence_20261230",
+  "banks": {"7b":4096,"aim":4096,"vjepa2":1664},
+  "support": {
+    "providers": ["apple","google"],
+    "same": ["unit_id","recorded_season"],
+    "minimum_captures_per_provider_per_unit_season": 20,
+    "exclude_season": ["unknown"],
+    "source": "saved per-unit/provider/season FP64 sufficient statistics, original fit-track training territories",
+    "expected_before_outcomes": {"rows":1062,"cells":1062,"units":1062,"types":23,"apple_captures":30761,"google_captures":30524},
+    "require_identical_support_across_encoders": true,
+    "selection_uses_no_feature_values": true
+  },
+  "measurement": {
+    "means": "vector_sum_f64le divided by capture_count; original equal-view within-capture weighting; no mean renormalization",
+    "weighting": "equal unit-season rows; observed support has exactly one eligible type-season row per cell",
+    "primary_strata": ["stl_type","season"],
+    "local_sensitivity_strata": ["stl_type","season","block20_x","block20_y"],
+    "block_definition": "floor((center_e-2483000)/20000), floor((center_n-1072000)/20000), LV95 metres",
+    "eligible_stratum": "at least two shared rows; singleton strata are listed and excluded separately for each scope",
+    "centering": "separately subtract each provider's empirical mean within each eligible stratum, using only that scope's identical paired rows",
+    "statistic": "R=sum_i inner(A_i_centered,B_i_centered)/sqrt(sum_i||A_i_centered||^2 * sum_i||B_i_centered||^2)",
+    "interpretation": "descriptive agreement of within-stratum multivariate differences across providers; not explained variance, reliability fraction, a noise ceiling, acquisition independence, semantic interpretation or individual-place repeatability",
+    "zero_energy": "report unestimable, never zero"
+  },
+  "controls": {
+    "permutations":199,
+    "seed":20261230,
+    "rule":"permute entire Google row vectors among rows within the declared strata, independently for each permutation; same permutation indices across encoders; retain self mappings; do not permute dimensions",
+    "summary":"all199 values plus median, minimum,maximum and 2.5/97.5 percentiles as descriptive shuffle references; no p-values or confidence-interval interpretation",
+    "scope":"report primary and local sensitivity on their own exact support; never compare unequal-support statistics as a pure scale effect"
+  },
+  "required_outputs":["support.parquet","excluded singleton support per scope","selected raw provider means for independent replay","per-bank/scoped R and raw covariance/energies","all shuffle values","one figure","run/source bindings and measured costs","focused independent numerical check"],
+  "constraints":["no new harvesting or encoder inference","no native-bank reread","no precision reduction","no fitting or target-driven tuning","no all-pairs matrices","keep all three encoders and both scopes regardless of outcome","no automatic successor or heartbeat"],
+  "limitations":["1 km area matching is not same-place or matched-view correspondence","same recorded season need not mean same year or campaign","provider means may differ in route, heading, image density and camera support","group centering removes mean offsets only, not all acquisition confounding","this uses previously exposed fit-track territories","does not isolate configuration or certify five-family coverage"],
+  "resources":{"gpu":false,"service_headroom_gib":16,"output_free_floor_gib":40,"estimated_ram_gib":8,"heavy_jobs_enter_registered_memory_queue":true,"scientific_scope_finite":true,"new_expensive_grid_or_retry":false}
+}

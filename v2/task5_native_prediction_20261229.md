@@ -1,8 +1,8 @@
 # Step 5: native geographic prediction, 29 December 2026
 
-**Status: COMPLETE at the stated conditional scope. Numerical checks passed; actual Claude Fable reviewed the interpretation.**
+**Status: numerical comparison COMPLETE at conditional scope; supplementary geographic baseline only.** The [30 December construct review](task5_construct_relevance_20261230.md) identifies the mismatch with the visual-gradient objective and the type-conditioned target asymmetry. Numerical checks passed; they do not certify scientific relevance.
 
-This comparison asks how well geography and official landscape categories predict a place's mean native visual description. It compares a training mean (M0), official landscape types (M1), hard geographic regions (M2), a smooth geographic field (M3), and that field plus official categories (M4). It is a finite comparison of these model classes, not a decisive test that all landscapes are continuous or discrete.
+This comparison asks how well geography and official landscape categories predict a place's mean native visual description. It compares a training mean (M0), official landscape types (M1), hard geographic regions (M2), a smooth geographic field (M3), and that field plus official categories (M4). It is a finite comparison of external geographic predictors. None is the visual-gradient representation whose landscape interpretation is the project objective.
 
 ## Population and design
 
@@ -14,7 +14,7 @@ Three outer folds and two nested inner folds use fixed 20 km spatial blocks. Tra
 
 M2 uses 64 training-only farthest-point centres and hard assignments; it is a spatial partition, not a learned visual typology. M3 uses normalized Gaussian functions at the same centres. M4 adds the official category columns. All non-intercept columns are standardized using training data and ridge-penalized. Total effective degrees of freedom (EDF), including the intercept, are matched across models. The frozen grid is 8, 16, 32. EDF 8 and 16 are supported by every model and fold; EDF 32 is outside the common comparison because M1's rank is too small. M2–M4 individually have sufficient rank at 32. Unsupported common-grid entries remain explicit nulls.
 
-The report will show both fixed EDF comparisons and nested selections from the common supported set. Error is squared native-vector prediction error divided by the encoder's actual dimension. Skill is the reduction in pooled error relative to M0 on the identical evaluation units; raw error magnitudes are not compared between encoders. Provider × season diagnostics use retained capture moments and include unknown metadata. They describe stratified performance, not acquisition-adjusted fits.
+The report shows both fixed EDF comparisons and nested selections from the common supported set. Error is squared native-vector prediction error divided by the encoder's actual dimension. Skill is the reduction in pooled error relative to M0 on the identical evaluation units; raw error magnitudes are not compared between encoders. Provider × season diagnostics use retained capture moments and include unknown metadata. They describe stratified performance, not acquisition-adjusted fits.
 
 ## Scope and provenance
 
@@ -30,7 +30,7 @@ The code preserves each encoder's FP64 unit targets and unit/stratum sufficient 
 
 ## Results
 
-All three encoders give the same pooled ordering at both buffers, on average and in most 20 km blocks: **official types (M1), field plus types (M4), smooth field (M3), hard spatial regions (M2), training mean (M0)**. That ordering also holds at each of the two fixed matched capacities. The hypothesized smooth-field advantage over official landscape types is not supported by this registered comparison.
+All three encoders give the same pooled ordering at both buffers, on average and in most 20 km blocks: **official types (M1), field plus types (M4), smooth field (M3), hard spatial regions (M2), training mean (M0)**. That ordering also holds at each of the two fixed matched capacities. The registered coordinate-field advantage is not supported at these settings. This operational hypothesis does not test the visual-gradient representation.
 
 Percent reduction in held-out native mean-vector error versus M0; higher is better. Each row uses all 14,227 evaluation units across three outer folds. These are predictive skill values, not a within/between-type variance decomposition.
 
@@ -110,7 +110,7 @@ The season marginals below use the same capture-weighted metric at 2 km. They re
 
 ## What this establishes for Landscape Signatures
 
-Official landscape types retain predictive information about the mean native visual descriptions of these mapped units, consistently across three frozen encoders and the two tested buffers. A smooth spatial field is a better geographic predictor than the tested hard coordinate regions, but official types outperform both at matched EDF 8 and 16. The field was not compared above EDF 16. This is evidence against claiming a continuous predictive advantage from this finite experiment. Even the best tested predictor leaves about 85–91% of M0’s held-out unit-mean prediction error; there is no noise-ceiling estimate, so these residuals are not a fraction of landscape variation.
+Official landscape types retain predictive information about the mean native visual descriptions of these mapped units, consistently across three frozen encoders and the two tested buffers. A smooth spatial field is a better geographic predictor than the tested hard coordinate regions, but official types outperform both at matched EDF 8 and 16. The field was not compared above EDF 16. This is evidence against claiming an advantage for this coordinate predictor at these settings; it does not assess visual gradients. Even the best tested predictor leaves about 85–91% of M0’s held-out unit-mean prediction error; there is no noise-ceiling estimate, so these residuals are not a fraction of landscape variation.
 
 It is not evidence that visual landscape structure consists of discrete natural classes. A useful categorical map can coexist with substantial within-type variation and continuous embedding geometry. The v1 continuum result answers a different question. Nor does M1 outperforming M4 establish zero conditional spatial information: under matched total EDF and a common ridge penalty, adding columns redistributes a fixed amount of capacity. The comparison is restricted to the stated 64-centre field, its bandwidth rule, this ridge family and the fixed grid; no best-possible continuous model was tested.
 

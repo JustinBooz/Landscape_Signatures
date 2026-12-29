@@ -1,6 +1,6 @@
 ## 2026-12-29 — Official types outperform the tested native spatial field at matched low capacity
 
-Accepted at **conditional in-territory prediction scope**, after independent source review, nine original-vector unit checks and one direct numerical ridge replay. On the same 5,883,367 views / 3,593,078 captures, 14,227 cell × type units, three encoders and both 2 km/5 km buffers, the pooled order is **M1 official types > M4 field plus types > M3 smooth field > M2 hard coordinate regions > M0 training mean**. It also holds in all 18 nested outer-fold cells and at each fixed supported capacity, EDF 8 and 16. EDF 32 is excluded from the common comparison because M1 lacks rank.
+Retained as a **supplementary conditional geographic-prediction baseline**, after independent source review, nine original-vector unit checks and one direct numerical ridge replay. On the same 5,883,367 views / 3,593,078 captures, 14,227 cell × type units, three encoders and both 2 km/5 km buffers, the pooled order is **M1 official types > M4 field plus types > M3 smooth field > M2 hard coordinate regions > M0 training mean**. It also holds in all 18 nested outer-fold cells and at each fixed supported capacity, EDF 8 and 16. EDF 32 is excluded from the common comparison because M1 lacks rank.
 
 | Encoder | M1 skill, 2 km / 5 km | M3 skill, 2 km / 5 km |
 |---|---:|---:|
@@ -9,6 +9,8 @@ Accepted at **conditional in-territory prediction scope**, after independent sou
 | V-JEPA2 | 9.85% / 9.03% | 5.24% / 3.62% |
 
 Skill is reduction in pooled native unit-mean prediction error relative to M0, **not a variance decomposition**. Types beat this 64-centre field at EDF ≤16, not every continuous model. Most selections reach the upper supported capacity. M4 has a fixed total capacity, so its loss against M1 does not identify zero conditional spatial information. Provider/season rows are descriptive capture errors from globally fitted models; they do not remove acquisition confounding or establish provider transfer. The pooled M3–M2 advantage is not uniform across providers. No spatial-independence, national-area, discrete-ontology or five-family completion claim follows; v1's continuum finding is unchanged.
+
+The [30 December construct review](task5_construct_relevance_20261230.md) establishes why this is not a test of the visual-gradient representation. Cell × type target construction gives 3,197 units in 1,552 mixed-type cells identical coordinate inputs but distinct category labels; the effect of this support asymmetry on the ranking is unmeasured. The numerical result remains valid at its stated scope.
 
 The single native operation took **985.09 s wall**, preserved FP64 accumulation and all original data, and produced about **5.187 GB** of reusable outputs. Nine sampled targets and their unit/stratum moments match original-row calculations exactly; the independent DINOv3 M4 solve matches all 4,940 checked losses within 5.42e-20 absolute MSE. Actual Claude Fable reviewed interpretation, not numerical correctness. [Full table, figure, fixed capacities, geographic/acquisition diagnostics and measured costs](task5_native_prediction_20261229.md); [bound evidence checkpoint](qualification_task5_native_prediction_checkpoint_20261229.json). No further experiment or heartbeat was started.
 
