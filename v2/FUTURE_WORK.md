@@ -44,7 +44,7 @@ significance search. Success is a complete positive/null/negative increment tabl
 not a requirement that gradients win. This tests municipal reported content, not
 fine-scale perceptual geometry or the meaningful fraction of national variance.
 
-**B. Prioritized remaining comparator: correspondence beyond comparable spatial coherence (unbuilt/unrun).** First perform a
+**B. Remaining broad comparator: correspondence beyond comparable spatial coherence (unbuilt/unrun).** The [29 December Fable-guided feasibility package](spatial_coherence_preflight_20261229.md) is a narrower boundary-jitter test on the observed footprint. Its single attempt stopped during setup under an address-space limit before proposals, leaving feasibility unmeasured; no repair or retry is selected. Fable identified that its fixed original boundary pool cannot produce broadly different regionalizations; even successful execution does not resolve this larger qualification. Any future broader comparator starts with a
 labels/coordinates-only feasibility check, without feature scores. Alternatives
 must match category sizes, connected-component structure, perimeter/cross-edge
 counts, geographic prevalence and spatial label agreement at prespecified

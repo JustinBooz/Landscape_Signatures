@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-29T12:07:27.894859+00:00",
+  "status": "attempt_stopped_feasibility_unmeasured",
+  "question": "Boundary-jitter feasibility under fixed geometry controls; broad spatial coherence remains unresolved",
+  "report": "v2/spatial_coherence_preflight_20261229.md",
+  "protocol": "v2/spatial_coherence_preflight_protocol_20261229.md",
+  "source": "scripts/landscape_qualification/national/spatial_coherence_preflight.py",
+  "output_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_coherence_preflight_20261229",
+  "failure": {
+    "status": "actual_attempt_aborted_before_proposals",
+    "feasibility": "unmeasured",
+    "exception": "MemoryError during Geometry.__init__ (construction of fixed ring/neighbor arrays)",
+    "source_sha256": "e41541d09fec24a7d706f5aabe64caca46cc5585f9dd0634a9cc77ecf4e7c3a5",
+    "protocol_sha256": "a8348db4f55115b376c864fbfc78e252755d841393bc01bd67b03edabccf3cae",
+    "input_sha256": "8571ccdca8159a90d9a981367e5421569e100e5815ba48e4398f709440e99d41",
+    "input_archive_bytes": 1361034,
+    "named_npy_uncompressed_bytes_upper_bound": 1225829,
+    "read_accounting": "Actual child hashed the complete 1,361,034-byte archive then loaded the nine whitelisted arrays (less than 1,225,829 uncompressed .npy bytes). Earlier preflight read ZIP headers, loaded five named arrays for shape/dtype, and hashed the archive twice. Combined source and data reads remained below their 64 KiB and 32 MiB limits, respectively; no visual or feature arrays were read.",
+    "command": "SETTLE_S=0 /usr/bin/timeout --signal=TERM --kill-after=5s 240s scripts/one_off/_gated_run.sh 28 spatial_coherence_preflight_20261229 /usr/bin/timeout --signal=TERM --kill-after=5s 120s /home/jubooz/anaconda3/envs/baukultur_vpr/bin/python scripts/landscape_qualification/national/spatial_coherence_preflight.py --actual",
+    "thread_environment": "No BLAS/OpenMP thread variables were explicitly set by the launch; one-thread use was not measured. No GPU work was requested or observed.",
+    "resource_limit": "RLIMIT_AS 1 GiB; RLIMIT_CPU soft 60 s, hard 61 s; inner wall timeout 120 s; outer process-tree timeout 240 s",
+    "measured_process_cpu_seconds_at_exception": 2.19111957,
+    "measured_peak_rss_kib": 55844,
+    "baseline_vms_bytes": null,
+    "resource_interpretation": "MemoryError arose under the 1 GiB virtual address-space limit while peak RSS was only 55,844 KiB. Baseline VMS was not measured, so the exact allocation/VMS threshold is unverified; this is an address-space-cap compatibility failure, not evidence of 1 GiB physical RAM use.",
+    "proposals": 0,
+    "gate_history": "An earlier gate process (PIDs 1807210 and 1807228) was stopped before any Python numerical child started, to correct synthetic and receipt checks. The later gated launch is the sole actual numerical attempt. No retry followed its MemoryError.",
+    "output_state": "No endpoint labels or geometry traces were produced; existing Fable consultation files were preserved."
+  },
+  "coordinator_checks": {
+    "source_hash_matches_receipt": true,
+    "protocol_hash_matches_receipt": true,
+    "actual_proposals": 0,
+    "endpoint_archive_absent": true,
+    "review_status": "one coordinator source review with pre-run corrections; independent numerical review unrun",
+    "scope": "No numerical result to certify. No retry or additional empirical probe."
+  },
+  "fable": {
+    "session_id": "4b9b3edf-891f-4c51-80b4-1068512a7636",
+    "actual_models": [
+      "claude-fable-5-2"
+    ],
+    "wall_seconds": 81.89098254498094,
+    "cli_list_price_estimate_usd": 0.318408,
+    "verdict": "narrow_to_boundary_jitter",
+    "public_review_sha256": "983369ccdb56f0696c134a8a22b2cb0cf74f205a1e55a93a5f4e5711721791a9",
+    "disposition_sha256": "13555b9b1164f66d268b54f38239a9376b47ccc3ef5e6bdb2adf421c1a07104f"
+  },
+  "worker": {
+    "model": "gpt-6-sol",
+    "effort": "medium",
+    "status": "stopped"
+  },
+  "resource_compliance": "Not certified: one-thread condition not enforced/measured; address-space-cap compatibility failure; cumulative source-read accounting incomplete for coordinator. No numerical correctness claim.",
+  "actual_attempt_count": 1,
+  "actual_retry_count": 0,
+  "pre_run_gate_cancel_count": 1,
+  "new_empirical_result": null,
+  "independent_numerical_review": "unrun",
+  "automatic_successor": false,
+  "heartbeat_restarted": false,
+  "handoff": "Preserve accepted qualified correspondence. Do not automatically repair a pilot that would not resolve the broad claim."
+}
