@@ -1,0 +1,71 @@
+{
+  "schema": "quantity_harvest_checkpoint_v1",
+  "snapshot_at": "2026-12-29T13:31:39.488589+00:00",
+  "status": "finite_image_batch_running",
+  "selection": {
+    "unique_captures": 196,
+    "google": 121,
+    "apple": 75,
+    "discovery_seeds": 44,
+    "mapped_categories": 20,
+    "reused_native_inputs": 5,
+    "image_requests_forecast": 3952
+  },
+  "actual_completed_at_snapshot": {
+    "count": 11,
+    "by_provider": {
+      "apple": 0,
+      "google": 11
+    },
+    "image_requests": 354,
+    "response_bytes": 11222947
+  },
+  "launch": {
+    "pid": 1844437,
+    "started_at": "2026-12-29T13:28:40.026959+00:00",
+    "hard_stop_by": "2026-12-29T14:13:40.026959+00:00",
+    "command": [
+      "/home/jubooz/anaconda3/envs/baukultur_vpr/bin/python",
+      "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/panorama_quantity_matched.py",
+      "--fetch"
+    ],
+    "plan_sha256": "fc5414f1d69f4050d89c2f799237d9540a69079c5808a17cd483ac4ef7e992f4",
+    "expected_requests": 3952,
+    "new_feature_extraction": false,
+    "automatic_successor": false
+  },
+  "native_stop_receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_original_bytes_pilot_20261229/user_quantity_priority_stop.json",
+  "plan": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229/plan.json",
+    "sha256": "fc5414f1d69f4050d89c2f799237d9540a69079c5808a17cd483ac4ef7e992f4"
+  },
+  "live_receipts": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_quantity_matched_20261229",
+  "matched_rendering": "defined;64degree standard/38degree narrow sensitivity;518\u00b2pixels and commonangularbandwidth; exactApplecalibration75/75;notrenderedyet",
+  "scientific_comparison_ready": false,
+  "other_source_metadata": {
+    "pid": 1836290,
+    "requests": 332,
+    "source_query_receipts": 295,
+    "status_counts": {
+      "complete": 233,
+      "failed": 1,
+      "partial": 61
+    },
+    "stopped_providers": {
+      "panoramax": {
+        "at_seed": "STL33-A2-P1",
+        "http_status": 200,
+        "reason": "provider request or parse failure; no blind repeats"
+      }
+    }
+  },
+  "heartbeat": "PAUSED",
+  "automatic_successor": false,
+  "checks": [
+    "All7sourcescompile",
+    "400pairedmembereligibilitychecks and200actualLV95offsets passed",
+    "Fablesource review withtargeted perpanoramafailurefix",
+    "FirstGooglepair60tiles complete; exactresolutionnormalization pending"
+  ],
+  "next_step": "Read terminal receipts after the bounded processes finish; prepare common calibrated views before any new feature analysis."
+}

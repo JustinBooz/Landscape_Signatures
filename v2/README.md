@@ -1,3 +1,5 @@
+**29 December: quantity-first repeat collection.** The expanded repeat experiment has an independently checked descriptive result. The user-selected harvest now prioritizes more places and visits at matched comparison resolutions; a finite 196-capture batch is running with a 45-minute hard stop. [Collection report](panorama_harvest_20261229.md) distinguishes candidates, downloaded inputs and analysis readiness.
+
 # Swiss Landscape Signatures: the v2 programme
 
 **Broader repeat experiment, 29 December:** [relationships among within-category visual differences recur across visits and encoders](comprehensive_repeat_20261229.md), with 101 passing independent Fable checks. Acquisition concentration remains consequential: AIM weakens substantially when the largest group is removed. The user has separately selected an [all-years, five-source panorama collection](panorama_all_years_acquisition_20261229.md) to broaden support, with closest-first matching and a hard 10 m repeat-position limit. Collection is bounded; automation remains paused.
