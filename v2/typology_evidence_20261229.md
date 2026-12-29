@@ -139,8 +139,8 @@ landscape information.
 
 There is already evidence from **LABES 2020 residents’ reports**, beyond agreement
 with expert maps. The accepted analysis uses 2,090 respondents in 874 municipalities
-(869 matched to the geographic layer). The principal examples below use the 221
-municipalities with at least three respondents, spatially held-out prediction,
+(869 matched to the geographic layer). The principal examples below use the 220 analyzed
+municipalities with at least three respondents (221 before matching/filtering), spatially held-out prediction,
 respondent-count weighting and 5-km-block-bootstrap intervals.
 
 | Resident-reported element | Held-out R² | Reported interval |
@@ -223,6 +223,7 @@ The two remaining qualifications are now separated in the
 Step3 now supplies independently replayed three-encoder evidence of
 within-category recurrence in the selected cohort (92 Fable checks passed). Existing
 spatial-baseline comparisons supply narrower evidence than a morphology-matched
-map test. Incremental prediction of resident reports and coherent-map controls
-remain distinct unrun tests, specified in FUTURE_WORK. No new analysis,
+map test. The [Fable suitability review](labes_suitability_review_20261229.md) places LABES
+in supplementary municipal context; its optional incremental test is deferred.
+Coherent-map controls remain a proposed test in FUTURE_WORK. No new analysis,
 extraction, automatic successor or heartbeat is started by this synthesis.

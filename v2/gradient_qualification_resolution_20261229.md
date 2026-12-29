@@ -19,13 +19,15 @@ difference 2.78×10⁻¹⁷). The cohort covers four categories and three creato
 and absolute heading remain unresolved. Alignment is not percent variance
 explained, and these results do not validate 61.9% of national variation.
 
-**External human relevance is already supported in aggregate, but its increment
-beyond categories is unmeasured.** Existing LABES analyses predict several
-resident-reported landscape elements from visual profiles. They did not compare
-category composition plus geography against the same information plus gradients.
-That is the specific missing comparison, rather than a need to rediscover or
-re-extract all embeddings. The cached municipal summaries and existing item panel
-provide the starting point.
+**LABES provides supplementary municipal evidence, not the primary local test.**
+Existing associations with resident-reported elements remain valid at their stated
+scope. Following the user's critique and [Fable review](labes_suitability_review_20261229.md),
+the incremental LABES comparison is deferred: municipal aggregation and sparse,
+unequal local support make it weakly diagnostic for local within-category structure.
+This does not establish invalid national survey design or regional measurement
+inconsistency. The priority is explaining repeatable visual differences at the
+place/capture scale; physical/visual interpretation and direct human-perception
+validation remain separate claims.
 
 **Some spatial-baseline comparisons already exist.** In the registered December
 geographic development experiment, the spatial-plus-category model changes
@@ -51,22 +53,22 @@ other accepted September analyses.
 | Claim | Finite evidence required | Current position |
 |---|---|---|
 | Some differences within expert categories recur at places | Independent numerical replay of Step 3 | Resolved descriptively for the selected cohort; 92 replay checks pass |
-| Gradients add human-relevant information beyond category summaries and geography | Paired held-out LABES prediction with and without gradients | Existing inputs identified; incremental comparison unrun |
+| Gradients add human-relevant information beyond category summaries | Evidence matched to the scale of the intended claim | LABES supplies supplementary municipal associations; optional increment deferred, local perceptual claim remains untested |
 | Expert map alignment exceeds comparable spatial coherence | Outcome-blind qualification of coherent alternative assignments, then fixed-support comparison | Shape-matched alternatives unbuilt; local shuffles do not qualify |
 
-A positive LABES increment would support useful additional information. A null
-or unstable increment would bound that claim for these survey items and this
-municipal scale. Neither outcome certifies or rejects all finer landscape
-interpretations. A positive coherent-map comparison would support alignment
+A municipal LABES increment could inform a municipal-scale claim. A null would
+not reject local gradient meaning. It is no longer a required qualification.
+A positive coherent-map comparison would support alignment
 beyond its matched geometry, not natural types or information independent of all
 geography. Inadequate alternative mixing/support is a failed control, not a win
 for the official map.
 
 The concrete inputs, acceptance rules and stop conditions for the two unbuilt
 comparisons are in [FUTURE_WORK](FUTURE_WORK.md#2026-12-29--incremental-validity-of-visual-gradients).
-They are separate user-managed tasks. The substantive priority is the LABES
-increment; a whole-map null is needed only for the stronger map-specific claim,
-not to define what counts as a visual gradient.
+The optional LABES comparison is deferred. Already-selected repeat/configuration
+work addresses local visual structure; the spatial-coherence preflight is the
+remaining proposed comparator. A whole-map null serves the stronger map-specific
+claim, not the definition of a visual gradient. No new task is dispatched here.
 
 ## Review attempt and cost
 

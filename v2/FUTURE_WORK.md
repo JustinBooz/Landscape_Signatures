@@ -12,13 +12,18 @@ separates the existing repeat evidence from the following **unbuilt, unrun** tes
 The current request authorizes assessing how to resolve the two qualifications;
 it does not restart unattended execution. Each comparison is a discrete task.
 
-**A. Added human relevance using existing LABES data.** Reuse
+**A. Deferred supplementary LABES comparison; not a primary validation or required gate.**
+The [Fable suitability review](labes_suitability_review_20261229.md) supports the
+scale/support critique, without establishing national survey invalidity or regional
+measurement inconsistency. Existing associations remain accepted at municipal
+scope. No new LABES run or preflight is selected. If revisited, reuse
 `graph_pipeline/outputs_v2_vitl_sparse_atom_gram_20260925/external_evidence/labes_2020/municipal.parquet`,
 `weights_sqrt_lambda.npy`, `item_labels.json` and the original
 `external_evidence_labes.py` instrument. The 20-item panel, municipal identities,
 original 10-km spatial folds, survey/capture weights and respondent support strata
-must be bound before outcome calculation. Primary reporting retains the existing
-≥3-respondent population (221 municipalities); ≥1/≥5 are fixed sensitivities.
+must be bound before outcome calculation. Any future reporting must distinguish build support (221 municipalities with ≥3
+respondents) from saved matched-analysis support (220); the ≥5 counts are 89
+and 88 respectively. Reconcile exclusions before freezing the analysis population.
 Construct expert-type composition over the same image/cell support used for each
 visual profile, rather than assigning a heterogeneous municipality one type.
 Reconcile 2020 municipality IDs and the existing boundary vintage before fitting.
@@ -39,7 +44,7 @@ significance search. Success is a complete positive/null/negative increment tabl
 not a requirement that gradients win. This tests municipal reported content, not
 fine-scale perceptual geometry or the meaningful fraction of national variance.
 
-**B. Correspondence beyond comparable spatial coherence.** First perform a
+**B. Prioritized remaining comparator: correspondence beyond comparable spatial coherence (unbuilt/unrun).** First perform a
 labels/coordinates-only feasibility check, without feature scores. Alternatives
 must match category sizes, connected-component structure, perimeter/cross-edge
 counts, geographic prevalence and spatial label agreement at prespecified
