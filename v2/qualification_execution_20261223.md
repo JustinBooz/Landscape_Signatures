@@ -9,6 +9,8 @@ The execution contract below records the completed phase's objective and limits.
 
 ## Manual task roadmap (user-managed, 28 December)
 
+**29 December, additionally selected by the user:** the [broader repeat experiment](comprehensive_repeat_20261229.md) has passed 101 independent Fable checks. Its direct arrangement arm stopped without outcomes on the original-score tolerance. The user then selected an [all-years, five-source panorama harvest](panorama_all_years_acquisition_20261229.md), prioritizing the closest same-place matches and forbidding offsets above 10 m. Two bounded acquisition workers and one independent Fable reviewer share the three-worker cap. [Collection receipts and current status](panorama_harvest_20261229.md) are separate from accepted scientific results. This is explicitly selected work; no general successor or heartbeat is enabled.
+
 The user rejected a 48-hour unattended phase because of limited credits and asked
 for a discrete roadmap they can manage. This replaces the coordinator's 48-hour
 proposal. The completed Gate B goal stays complete; its heartbeat stays paused.

@@ -1,0 +1,53 @@
+{
+  "schema": "comprehensive_repeat_checkpoint_v1",
+  "date": "2026-12-29",
+  "status": "accepted_descriptive_independent_replay_complete",
+  "report": "v2/comprehensive_repeat_20261229.md",
+  "source": "scripts/landscape_qualification/national/comprehensive_repeat_geometry.py",
+  "source_sha256": "8e0879e77ff7acc103036ba646e9e325a8f1f9cd0a85462cb596788e7d9bb051",
+  "output_dir": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/comprehensive_repeat_geometry_le10m_20261229_r2",
+  "outputs": {
+    "geometry_results.json": "914440b11816c632dfb8b03c4a8527f0c230444d5646cc5cccef7507d1d1a9c2",
+    "signed_alignment.json": "e0ee12001190e0d5bcd24df35c6b9396dd5c127a17b17d7eb1abb6407b932273",
+    "completion.json": "d72d1d0e9ff90e9a76cc128fb66ac268eec1a4905f6628fc23fa6173f7fd3b72",
+    "preflight.json": "c12d853d505a633536505a7be439e230043dcebe0d11a602abb10e176533cf5c",
+    "operation_receipt.json": "b9ab99d91b4f706877bcfa443766f4dec327cd13e63af11faf392b28baf76aee"
+  },
+  "review": {
+    "provider_model": "claude-fable-5-2",
+    "session_id": "6289f0b2-83a4-459e-9419-41c168955a1c",
+    "directory": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/comprehensive_fable_review_20261229",
+    "receipt_sha256": "1af32b4156ef375fade634776b9cae05eaad623a940dd92a0626698f1147493b",
+    "source_sha256": "19f54bbd243c916b390508ac95cd56aed26202a58a4ca176517a3f3b15cd4ba4",
+    "root_disposition_sha256": "49c5a67db8f30d6e4d2bd7b44376df718409253f384eaa139a71e1c8d6824344",
+    "checks": 101,
+    "failures": 0,
+    "CLI_listprice_usd_not_account_charge": 2.0137078
+  },
+  "primary": {
+    "places": 335,
+    "panoramas": 670,
+    "views": 2680,
+    "within_type_contrasts": 135,
+    "acquisition_components": 3,
+    "selected_contrast_pair_products": 1000,
+    "same_encoder_relational_correspondence": [
+      0.52293115,
+      0.37542162,
+      0.35944818
+    ],
+    "all_nine_cells_exceed_all_199_conditional_shuffles": true,
+    "independent_units_not_1000": true
+  },
+  "arrangement": "failed_frozen_original_score_tolerance_no_ablation_outcomes",
+  "excluded_panel": "10\u201320 m excluded before feature outcomes by user hard 10 m ruling",
+  "limits": [
+    "Descriptive exposed cohort, not national inference or landscape meaning.",
+    "AIM result falls from 0.375 to 0.038 when largest acquisition component excluded.",
+    "Protected/type/coordinate and upstream mean provenance inherited from accepted Steps 2/3.",
+    "Scale graphs and pair products are dependent.",
+    "Only three contrasts have maximum repeat offset <=2 m."
+  ],
+  "automation": "PAUSED",
+  "new_harvest": "Additional user-selected bounded all-year/provider metadata and original-byte image collection, separately reported."
+}
