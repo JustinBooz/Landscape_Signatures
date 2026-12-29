@@ -9,6 +9,17 @@ The execution contract below records the completed phase's objective and limits.
 
 ## Manual task roadmap (user-managed, 28 December)
 
+### Programme position: working within Steps 4–5 (user clarification, 29 December)
+
+The objective remains a scientifically defensible account of Swiss landscape signatures across five representation families and geographic scales, using existing storage and preserving distinct measurements and precision. The panorama repeat/heading work is a series of bounded subtasks within the current Steps 4–5 phase. Its closeout is an intermediate handoff, not completion of the overall scheme or a new standalone research programme.
+
+- **Existing foundation, Steps 1–3:** retain the accepted variance/stability, repeat-eligibility and native-repeat evidence at its documented scope. Later withdrawn directional harvest claims remain withdrawn; closing the panorama subtask does not reopen all earlier analyses.
+- **Current work, Step 4:** assess what configuration contributes beyond measured content. Its initial descriptive calculation is reviewed; its prediction extension is mixed and unreviewed. The [panorama closeout subtasks](FUTURE_WORK.md#2026-12-29--finite-closeout-of-the-panorama-repeat-experiment) qualify comparable image support and heading sensitivity. Their report must state which Step 4 claims are supported, weakened or still untested. Heading stability alone cannot establish added information beyond content.
+- **Next scientific handoff, Step 5:** deliver a specific go/narrow/unrun decision for the existing continuous-versus-discrete prediction task, identifying the usable target population, exposure/fold controls and missing inputs. Preserve its defined endpoint: this geographic predictor comparison is not the decisive test of visual-gradient validity. A panorama heading result neither executes nor completes Step 5.
+- **Remaining programme, Steps 6–14:** carry the qualified findings into encoder/provider replication, matched five-family comparisons, measured national feasibility, admitted national batches at declared scales and the scientific synthesis. Preserve the numbered sequence and resource gates; the panorama subtask must not expand to absorb those tasks.
+
+Every closeout handoff should state **overall question → current numbered step/subtask → result and its implication → next numbered decision**. Its stop applies to the selected work package, not to the overall scientific objective. Manual task selection and paused automation remain in force.
+
 **29 December, additionally selected by the user:** the [broader repeat experiment](comprehensive_repeat_20261229.md) has passed 101 independent Fable checks. Its direct arrangement arm stopped without outcomes on the original-score tolerance. The user then selected an [all-years, five-source panorama harvest](panorama_all_years_acquisition_20261229.md), prioritizing the closest same-place matches and forbidding offsets above 10 m. Two bounded acquisition workers and one independent Fable reviewer share the three-worker cap. [Collection receipts and current status](panorama_harvest_20261229.md) are separate from accepted scientific results. This is explicitly selected work; no general successor or heartbeat is enabled.
 
 The user rejected a 48-hour unattended phase because of limited credits and asked
