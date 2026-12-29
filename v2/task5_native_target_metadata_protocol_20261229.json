@@ -1,0 +1,118 @@
+{
+  "schema": "step5_native_target_metadata_design/1",
+  "status": "designed_not_built_not_dispatched",
+  "date": "2026-12-29",
+  "parent": "v2/task5_target_fold_decision_20261229.md",
+  "scope": "Outcome-blind national common UID/capture/protection/target-unit/fold metadata only. No feature values or model fitting.",
+  "candidate_banks": [
+    "7b_v2",
+    "aim_v2",
+    "vjepa2_v2"
+  ],
+  "primary_intersection": "exact image_uid across all three; bank-specific row indices; own-bank support coverage only",
+  "coordinate_system": "EPSG:2056",
+  "unit": {
+    "kind": "1km_cell_x_STL_type",
+    "origin_m": [
+      2483000,
+      1072000
+    ],
+    "cell_size_m": 1000,
+    "minimum_distinct_captures": 20,
+    "view_weighting": "equal canonical views within capture",
+    "capture_weighting": "equal distinct eligible captures within unit",
+    "evaluation_weighting": "equal eligible cell-type units",
+    "strata": [
+      "provider",
+      "recorded_season_with_explicit_unknown"
+    ],
+    "retain_membership": [
+      "image_uid",
+      "bank_row_indices",
+      "capture_id",
+      "group_id",
+      "recorded_sequence",
+      "creator",
+      "provider",
+      "date_precision",
+      "capture_track",
+      "geographic_role",
+      "crop_fov",
+      "support",
+      "capture_coordinates",
+      "unit",
+      "fold_and_exclusion_reason"
+    ]
+  },
+  "folds": {
+    "block_size_m": 20000,
+    "outer_folds": 3,
+    "inner_folds": 2,
+    "hash_coefficients": [
+      1000003,
+      9176
+    ],
+    "primary_buffer_m": 2000,
+    "diagnostic_buffer_m": 5000,
+    "buffer_geometry": "nearest contributing member-capture coordinates; no cell-centroid approximation",
+    "minimum_distinct_cells_each_side": 100,
+    "minimum_eligible_units_each_side": 100,
+    "whole_groups": "exclude entire training group crossing evaluation/protected boundaries; remove whole training unit if any contribution violates evaluation buffer",
+    "no_shared_contributors": true
+  },
+  "protection": {
+    "metadata_counts": "may report role support without outcome access",
+    "candidate_outcome_scope": "only expressly allowed fit-track training-territory population after inherited protection",
+    "reference": "v2/multilevel_axis_amendment_20261002.md section4.4",
+    "radius_binding": "required; unknown unresolved; not inferred from validation buffer or repeat matching radius",
+    "reserved_outcomes": "closed",
+    "unknown_membership": "closed"
+  },
+  "models": {
+    "reuse": "scripts/landscape_qualification/national/e3_matched_capacity.py",
+    "support_points": 64,
+    "edf_grid": [
+      8,
+      16,
+      32
+    ],
+    "minimum_retained_training_design_rank": 32,
+    "rank_rule": "retain eigenvalues > eps64 * max(n_train,n_columns) * largest_eigenvalue; positive ridge required",
+    "native_loss_denominator": "actual target dimension, not256",
+    "transforms": "training only",
+    "grid_changes": "none after support or outcome inspection"
+  },
+  "later_feature_pass_not_admitted": {
+    "target_metric": "native frozen stored vectors, no Swiss-fitted projection",
+    "preserve_precision": "read original FP16; FP64 accumulation, no further precision reduction",
+    "moments": [
+      "vector_sum",
+      "capture_count",
+      "sum_squared_native_norms"
+    ],
+    "moment_scope": "unit and fixed provider/season strata; no automatic full group-vector bank",
+    "retain_authoritative_sources": true,
+    "report": "native error per encoder; same-evaluation-unit skill relative to training-fitted M0; no raw cross-encoder comparison"
+  },
+  "proposed_caps_not_authorization": {
+    "active_implementation_minutes": 20,
+    "max_wall_seconds": 1800,
+    "max_cpu_seconds": 900,
+    "max_rss_bytes": 17179869184,
+    "max_logical_read_bytes": 34359738368,
+    "max_output_bytes": 4294967296,
+    "min_free_disk_bytes": 42949672960,
+    "gpu": false,
+    "features": false,
+    "shared_gate_required": true,
+    "source_projection_and_temporary_forecast_required": true
+  },
+  "admission_results": [
+    "pass_for_native_development_preparation_only",
+    "support_or_protection_failure",
+    "independence_unresolved"
+  ],
+  "primary_E3_outcomes_admitted": false,
+  "automatic_successor": false,
+  "heartbeat": "paused"
+}

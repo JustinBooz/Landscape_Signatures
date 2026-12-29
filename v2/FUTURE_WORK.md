@@ -1,3 +1,7 @@
+## 2026-12-29 — National native target/fold adapter after Step 5 decision
+
+Designed, not built or dispatched. The [Step 5 decision](task5_target_fold_decision_20261229.md) specifies one outcome-blind common-UID/capture/protection/1-km-unit/fold manifest, its resource ceilings and stopping rule. This reuses existing native banks and numerical primitives; it selects no feature extraction, new imagery, model sweep or unattended successor. Primary E3 remains unrun.
+
 ## 2026-12-29 — Unrun arms after the panorama closeout
 
 The selected finite package has [closed within overall Steps 4–5](panorama_closeout_20261229.md). Finishing the existing 48-capture H/Q score/heading arm would reuse its saved visual outputs, with no new images or GPU inference. The measured partial run suggests a separately budgeted CPU continuation may be feasible; its rough 25–40-minute estimate is not a complete-operation benchmark or execution authorization. No continuation is dispatched. Projection-qualified spatial relationships and the broader Step 5 target-and-fold decision remain separate tasks in the existing roadmap. No new sweep, pooling change, baseline search or harvest is selected from these results.
