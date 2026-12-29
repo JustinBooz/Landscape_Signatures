@@ -20,7 +20,7 @@ import numpy as np
 
 
 ROOT = Path('/home/jubooz/landscape_signatures')
-MANIFEST = Path('/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_repeat_expansion_20261229/whole_panorama_fallback/family_heading_panel/input_manifest.json')
+MANIFEST = Path('/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_repeat_expansion_20261229/whole_panorama_fallback/family_heading_panel/closeout_attempt/input_manifest.json')
 ROLLS = (0, 38, 132, 264, 528)
 LAYERS = (6, 12, 18, 24)
 ATOM_COUNT = 32768
@@ -223,6 +223,116 @@ def summarize(captures: list[dict]) -> dict:
     return out
 
 
+def visual_only_analyze(args):
+    """Close out the completed visual panel when frozen national scoring is incomplete."""
+    started = time.monotonic()
+    manifest = json.loads(MANIFEST.read_text())
+    run_path = args.input/'run.json'
+    run = json.loads(run_path.read_text())
+    if run.get('schema') != 'family_heading_rectangular_run_v1' or run.get('status') != 'complete' or run.get('completed_captures') != 48:
+        raise ValueError('Full 48-capture visual run required')
+    bound(MANIFEST, run['input_manifest'])
+    if run['source_bindings'] != manifest['sources'] or run['teacher_assets'] != manifest['frozen_teacher_assets']:
+        raise ValueError('Visual source or frozen asset provenance changed')
+    for spec in manifest['sources']:
+        bound(Path(spec['path']), spec)
+    records = []
+    for key in manifest['capture_order']:
+        if time.monotonic()-started > args.max_wall_seconds:
+            raise TimeoutError('Visual-only analysis exceeded its wall budget')
+        stem = hashlib.sha256(key.encode()).hexdigest()[:24]
+        feat = args.input/(stem+'.npz')
+        sidepath = args.input/(stem+'.json')
+        side = json.loads(sidepath.read_text())
+        if side.get('capture_key') != key or side.get('version_key') != run['version_key']:
+            raise ValueError('Visual capture identity mismatch')
+        if side['feature_sha256'] != digest(feat) or side['feature_bytes'] != feat.stat().st_size:
+            raise ValueError('Visual feature checksum mismatch')
+        if side['rgb_sha256_rows'] != [r['rgb_sha256'] for r in manifest['items'] if r['capture_key']==key]:
+            raise ValueError('Visual RGB identity mismatch')
+        with np.load(feat, allow_pickle=False) as z:
+            glob = z['global']; layer = z['layer_mean']
+            ids = z['biel_atom_ids']; val = z['biel_atom_values']
+            att = z['attention_patch_key_mass']; cls = z['attention_cls_key_mass']
+            if glob.shape != (5,2048) or layer.shape != (5,4,1024) or att.shape != (5,4,2178) or cls.shape != att.shape or ids.shape != val.shape or ids.shape[0] != 5:
+                raise ValueError('Visual array shape mismatch')
+            if any(not np.isfinite(v).all() for v in (glob,layer,val,att,cls)):
+                raise ValueError('Nonfinite visual array')
+            if max(float(np.abs(att.sum(-1)-1).max()),float(np.abs(cls.sum(-1)-1).max())) > 1e-5:
+                raise ValueError('Attention key mass not normalized')
+            atom = [atom_aggregate(ids[i],val[i]) for i in range(5)]
+            shifts = {}
+            for i, shift in enumerate(ROLLS[1:],1):
+                shifts[str(shift)] = {
+                    'global_teacher':sim(glob[0],glob[i]),
+                    'biel_global_atom_aggregate':sim(atom[0],atom[i]),
+                    'layer_global_means':{str(L):sim(layer[0,j],layer[i,j]) for j,L in enumerate(LAYERS)}}
+            a0,a1=z['aligned_native_roll0'],z['aligned_native_roll180']
+            exact={'aligned_native':{'transported':patch_sim(a0,a1,True),
+                                     'untransported':patch_sim(a0,a1,False)},
+                   'true_layers':{},'attention_patch_key_mass':{},'attention_cls_key_mass':{}}
+            if abs(exact['aligned_native']['transported']['mean_patch_cosine']-
+                   side['equivariance']['aligned_native_180_mean_patch_cos'])>3e-6:
+                raise ValueError('Native transport sidecar replay mismatch')
+            for j,L in enumerate(LAYERS):
+                a,b=z[f'layer{L}_native_roll0'],z[f'layer{L}_native_roll180']
+                exact['true_layers'][str(L)]={'transported':patch_sim(a,b,True),
+                                               'untransported':patch_sim(a,b,False)}
+                if abs(exact['true_layers'][str(L)]['transported']['mean_patch_cosine']-
+                       side['equivariance']['true_layers_180_mean_patch_cos'][str(L)])>3e-6:
+                    raise ValueError('Layer transport sidecar replay mismatch')
+                exact['attention_patch_key_mass'][str(L)]={
+                    'transported':mass_sim(att[0,j],att[4,j],True),
+                    'untransported':mass_sim(att[0,j],att[4,j],False)}
+                exact['attention_cls_key_mass'][str(L)]={
+                    'transported':mass_sim(cls[0,j],cls[4,j],True),
+                    'untransported':mass_sim(cls[0,j],cls[4,j],False)}
+        records.append({'capture_key':key,'feature_sha256':side['feature_sha256'],
+                        'sidecar_sha256':digest(sidepath),'roll_comparisons':shifts,
+                        'exact_180_native_patch_transport':exact})
+    def distribution(values):
+        a=np.asarray(values,np.float64)
+        if len(a)!=48 or not np.isfinite(a).all():
+            raise ValueError('Visual summary population incomplete')
+        return {'n':48,'median':float(np.median(a)),'min':float(a.min()),'max':float(a.max())}
+    summary={}
+    for shift in ROLLS[1:]:
+        k=str(shift)
+        summary[k]={'global_teacher_cosine':distribution([r['roll_comparisons'][k]['global_teacher']['cosine'] for r in records]),
+                    'biel_global_atom_aggregate_cosine':distribution([r['roll_comparisons'][k]['biel_global_atom_aggregate']['cosine'] for r in records]),
+                    'layer_mean_cosine':{str(L):distribution([r['roll_comparisons'][k]['layer_global_means'][str(L)]['cosine'] for r in records]) for L in LAYERS}}
+    exact_summary={}
+    for family in ('aligned_native','true_layers','attention_patch_key_mass','attention_cls_key_mass'):
+        layers = ('all',) if family=='aligned_native' else tuple(map(str,LAYERS))
+        exact_summary[family]={}
+        for L in layers:
+            def item(r):
+                x=r['exact_180_native_patch_transport'][family]
+                return x if L=='all' else x[L]
+            metric='mean_patch_cosine' if family in ('aligned_native','true_layers') else 'cosine'
+            exact_summary[family][L]={t:distribution([item(r)[t][metric] for r in records]) for t in ('transported','untransported')}
+    partial=None
+    if args.score and args.score.is_file():
+        s=json.loads(args.score.read_text())
+        partial={'path':str(args.score),'sha256':digest(args.score),
+                 'captured_scored':len(s.get('captures',{})),
+                 'status':'incomplete; H/Q, national masked scores and unsupported-mask distribution not reported'}
+    result={'schema':'family_heading_visual_only_closeout_v1','status':'complete',
+            'capture_count':48,'rolls_px':list(ROLLS),
+            'source_run':{'path':str(run_path),'sha256':digest(run_path)},
+            'source_manifest':{'path':str(MANIFEST),'sha256':digest(MANIFEST)},
+            'analysis_source':{'path':str(Path(__file__).resolve()),'sha256':digest(Path(__file__).resolve())},
+            'partial_national_score':partial,
+            'scope':'within-image visual seam-origin response; no independent-place effect or panorama validity claim',
+            'raw_global_configuration_caveat':'Position-dependent Q may change with seam origin without new scene content or failure of relative geometry; Q itself unscored here.',
+            'exact_transport':'Only 528px = 180 degrees = 33 native patch columns. Legacy horizontally paired Biel grid has no exact 180 transport.',
+            'summary':summary,'exact_180_summary':exact_summary,'captures':records,
+            'wall_seconds':time.monotonic()-started,
+            'peak_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
+    write_json(args.output,result)
+    print(json.dumps({'status':'complete','capture_count':48,'wall_seconds':result['wall_seconds'],'output':str(args.output)}))
+
+
 def analyze(args):
     started = time.monotonic()
     manifest = json.loads(MANIFEST.read_text()); run_path = args.input/'run.json'
@@ -346,14 +456,20 @@ def analyze(args):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--input',type=Path,required=True)
-    ap.add_argument('--score',type=Path,required=True)
+    ap.add_argument('--score',type=Path)
+    ap.add_argument('--visual-only',action='store_true')
     ap.add_argument('--output',type=Path,required=True)
     ap.add_argument('--max-wall-seconds',type=float,default=180)
     args=ap.parse_args()
     if args.max_wall_seconds > 180 or args.max_wall_seconds <= 0:
         raise ValueError('Analysis wall budget must be in (0,180] seconds')
     resource.setrlimit(resource.RLIMIT_CPU,(180,190))
-    analyze(args)
+    if args.visual_only:
+        visual_only_analyze(args)
+    else:
+        if args.score is None:
+            raise ValueError('Full national analysis requires --score')
+        analyze(args)
 
 
 if __name__=='__main__': main()

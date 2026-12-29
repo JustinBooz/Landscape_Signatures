@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path('/home/jubooz/landscape_signatures')
 BASE = Path('/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/panorama_repeat_expansion_20261229')
 SOURCE = BASE / 'whole_panorama_fallback/prepare/manifest.json'
-OUT = BASE / 'whole_panorama_fallback/family_heading_panel'
+OUT = BASE / 'whole_panorama_fallback/family_heading_panel/closeout_attempt'
 MARTIGNY = Path('/media/jubooz/EXTERNAL_2/presentation_martigny_20261130')
 RECT = MARTIGNY / 'biel_rectangular_r4/rectangular_teacher.py'
 NATIONAL = MARTIGNY / 'national_rectangular_r2/run_analysis.py'
@@ -104,12 +104,16 @@ def prepare():
                      for k in ('weights/vitl.pth','weights/dinotxt.pth','weights/bpe.gz',
                                'weights/national_mask_atoms.pt','weights/biel_native_atoms.pt',
                                'weights/moge.pt','weights/national_atom_roles.parquet')}
-    sources = [bind(p) for p in (Path(__file__), RECT, NATIONAL,
+    sources = [bind(p) for p in (Path(__file__), Path(__file__).with_name('panorama_visual_loader.py'), RECT, NATIONAL,
                ROOT/'scripts/biel_visual_graph/teacher_local.py',
                ROOT/'scripts/cloud/biel/teacher_engine.py',
                ROOT/'scripts/cloud/biel/teacher_core.py',
                ROOT/'graph_pipeline/attention_lane/corpus_pass.py')]
+    previous = OUT.parent
     doc = {'schema':'whole_panorama_extra_family_panel_v1', 'source_manifest':bind(SOURCE),
+           'predecessor_manifest':bind(previous/'input_manifest.json'),
+           'predecessor_failed_canary':bind(previous/'canary_first_quartet/run.json'),
+           'previous_runtime_dependencies':bind(previous/'runtime_deps/source_bindings.json'),
            'first_12_quartets_lexical':q, 'capture_order':order, 'items':items,
            'geometry':{'projection':'equirectangular','input_wh':list(WH),
                        'bicubic_full_frame_no_crop_padding_stretch':True,
@@ -128,15 +132,8 @@ def prepare():
 
 
 def load_frozen_teacher():
-    sys.path[:0] = [str(ROOT/'scripts/biel_visual_graph'), str(ROOT/'scripts/cloud/biel')]
-    import teacher_local as TL
-    # No service launch, no downloads. Asset loader and its strict hashes are
-    # the same as Nov-30 rectangular route; MoGe is loaded but never inferred.
-    receipt = Path('/media/jubooz/EXTERNAL_2/biel_visual_graph_20261022/teacher_assets_mirror_verified.json')
-    if not receipt.is_file(): raise RuntimeError('verified teacher mirror receipt missing')
-    return TL.load_assets(ASSETS, device='cuda:0', cpu_workers=2,
-                          cache_root=Path('/media/jubooz/EXTERNAL_2/biel_visual_graph_20261022/teacher_cache_mirror'),
-                          assets_receipt=receipt, admission={'uuid':os.environ['CUDA_VISIBLE_DEVICES']})
+    from panorama_visual_loader import load_visual
+    return load_visual(OUT/'runtime_cache', device='cuda:0')
 
 
 def attention_key_maps(fw, tower):
@@ -209,6 +206,7 @@ def extract(args):
     write_json(run_path,run)
     t0=time.monotonic(); eng=load_frozen_teacher(); torch.cuda.synchronize()
     run['load_seconds']=time.monotonic()-t0
+    run['isolated_visual_loader']=eng.binding
     from extract_vitl_patch_stream import area_weights_1d,quantize_int8_np
     from teacher_core import encode_sparse
     P=np.kron(area_weights_1d(33,8),area_weights_1d(66,8)).astype(np.float32)
@@ -247,8 +245,25 @@ def extract(args):
             if sha(im.tobytes())!=row['rgb_sha256']:raise RuntimeError('model RGB changed')
             chw=np.ascontiguousarray(im.transpose(2,0,1));x=torch.from_numpy(chw[None])
             if tuple(x.shape)!=(1,3,528,1056):raise RuntimeError('wrong rectangular input')
-            with torch.inference_mode():fw=eng.tower.forward(x,check=False)
+            first_canary = args.limit_quartets == 1 and ci == 0 and row['roll_px'] == 0
+            with torch.inference_mode():fw=eng.tower.forward(x,check=first_canary)
             if fw['pt_al'].shape[1:]!=(2178,1024):raise RuntimeError('native grid not 33x66')
+            if first_canary:
+                from teacher_engine import require_hook_evidence
+                if tuple(eng.tower._pre(x).shape)!=(1,3,528,1056):
+                    raise RuntimeError('visual preprocessing changed the exact full-frame geometry')
+                require_hook_evidence(fw,eng.CP.CFG['gates']['hook_rel_err'])
+                if set(eng.tower.decomp_checked)!={'global','aligned','raw'}:
+                    raise RuntimeError('frozen direct visual-forward parity check missing')
+                if not np.isfinite(fw['l24_tokens_vs_pt_raw_maxabs']):
+                    raise RuntimeError('layer24/raw tower check missing')
+                run['visual_parity_canary']={
+                    'direct_frozen_visual_forward_decomposition_maxabs':eng.tower.decomp_checked,
+                    'registered_hook_relative_error':fw['hook_rel_err'],
+                    'layer24_vs_raw_maxabs':fw['l24_tokens_vs_pt_raw_maxabs'],
+                    'input_nchw':[1,3,528,1056],'native_grid_hw':[33,66],
+                    'old_full_teacher_comparison':'unavailable: unused MoGe dependency import fails before inference'}
+                write_json(run_path,run)
             al=fw['pt_al'][0].cpu().numpy().astype(np.float32)
             raw=fw['pt_raw'][0].cpu().numpy().astype(np.float32)
             region=P@al;q,s=quantize_int8_np(region)
@@ -268,6 +283,10 @@ def extract(args):
             layer_mean.append(lm);layer_norm.append(ln)
             if row['roll_px'] in (0,528):native_phase[row['roll_px']]=al.copy()
             m,c=attention_key_maps(fw,eng.tower)
+            for maps in (m,c):
+                for mass in maps:
+                    if mass.shape!=(2178,) or not np.isfinite(mass).all() or abs(float(mass.sum())-1)>1e-4 or np.min(mass)<-1e-7:
+                        raise RuntimeError('invalid patch-conditional attention normalization')
             att_mass.append(m);att_cls.append(c)
             del fw,al,raw
             torch.cuda.synchronize()
@@ -283,6 +302,8 @@ def extract(args):
                 'attention_cls_key_mass':np.asarray(att_cls,np.float32),'region_q':np.stack(region_q),'region_s':np.stack(region_s),
                 'region_norm':np.stack(region_norm),'biel_atom_ids':np.stack(biel_ids),'biel_atom_values':np.stack(biel_vals),
                 'aligned_native_roll0':native_phase[0],'aligned_native_roll180':native_phase[528]}
+        if any(not np.isfinite(v).all() for v in arrays.values()):
+            raise RuntimeError('nonfinite frozen visual output; capture not published')
         for L in LAYERS:
             arrays[f'layer{L}_native_roll0']=layer_phase[(0,L)]
             arrays[f'layer{L}_native_roll180']=layer_phase[(528,L)]
