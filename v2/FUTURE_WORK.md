@@ -1,3 +1,35 @@
+## 2026-12-29 — Targeted typology-validation gaps
+
+The user prioritizes four questions: natural recovery of official categories,
+visual changes at their boundaries, advantage over comparable partitions and
+discrete versus continuous description. The [existing-evidence synthesis](typology_evidence_20261229.md)
+separates quantified support from missing comparisons. Existing geometry,
+partitions, direct official-boundary effects and predictive curves are reused.
+
+These are **proposed extensions, not launched operations**:
+
+- A compact per-type support table from existing recovery/confusion, boundary and
+  cross-paradigm records, retaining splits/merges and scale dependence. Do not
+  infer label-free recovery from a supervised probe or force the official K.
+- A finite matched spatial-partition comparison on identical eligible observations:
+  declare category count, size distribution, contiguity/spatial extent and capture
+  composition matching, quantify remaining mismatches, fit/evaluate under the
+  existing exposure rules and report excess held-out skill with geographic
+  uncertainty. This is the clearest missing comparison; the December 39-group
+  control matched count only. Reuse existing consumers, not a new general framework.
+- Boundary refinement only where the desired claim exceeds the existing
+  distance-matched 1-km test: separate smooth gradients from sharper transitions
+  at supported resolution, use local distance/direction and acquisition controls,
+  and retain unsupported boundary segments. No claim of human perceptual validity
+  follows from embedding distance alone. Do not control away the landscape
+  characteristics the typology is meant to describe.
+- The independently targeted, acquisition-controlled E3 extension already
+  specified by the publication contract, with paired geographic uncertainty and
+  finite capacity curves. No repeated search for a categorical or continuous win.
+
+Each needs a concrete user-selected task and bounded operation before execution.
+No new extraction is a blanket prerequisite for reusing the existing evidence.
+
 ## 2026-12-28 — Publication experiment proposals
 
 The four user-supplied experiments have moved into the [publication design amendment](publication_experiments_20261228.md). Their qualification and execution states belong in CAMPAIGN_STATUS. Wider repeat acquisition, unrestricted nonlinear residual models and national attention/true-layer expansion remain conditional future work; none is admitted by the publication design.

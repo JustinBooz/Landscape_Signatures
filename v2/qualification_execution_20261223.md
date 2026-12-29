@@ -52,11 +52,22 @@ Operational defaults, chosen to conserve credits:
   rereading of completed receipts. Preserve precision, unique data, protection
   boundaries, existing disks and live services. No paid compute or new storage.
 
+### Current scientific focus (29 December)
+
+The user now prioritizes support for the typologies themselves: category recovery,
+official-boundary visual change, matched-alternative superiority and discrete versus
+continuous prediction. Start from the [existing-evidence synthesis](typology_evidence_20261229.md),
+which includes already measured boundary effects. Do not mistake the completed
+Task 1 for this validation or automatically repeat those older experiments.
+The numbered items below retain their identities; selection of any new gap or
+existing item remains user-managed. Proposed extensions live in FUTURE_WORK.
+
 ### Numbered sequence
 
-**Task 1 is computed and delivered (29 December), with independent review unrun.**
+**Task 1 and its independent review are complete and accepted at descriptive scope.**
 See its [table, figure and limitations](task1_geographic_stability_20261229.md).
-Tasks 2–14 are not started. Tasks 1–6 use existing scientific inputs;
+**Task 2 is complete with a [no-go for the primary repeat experiment](task2_repeat_eligibility_20261229.md).**
+Tasks 3–4 remain unrun pending its named conditions; Tasks 5–14 have not started. Tasks 1–6 use existing scientific inputs;
 7–11 address the missing families and feasibility; 12–14 are conditional national
 execution and synthesis. Scientific definitions remain in the existing
 [publication contract](publication_experiments_20261228.md); this queue does not
@@ -79,8 +90,8 @@ silently change preregistered endpoints or classify a designed test as built.
 | **13. Run one national matched-family analysis at one declared scale** | On completed common support, run one selected E1/E2/E3/E4 analysis for the named family comparison and scale, with its acquisition and encoder controls. Account explicitly for missing geography/observations. | One scientific table/figure, uncertainty and coverage statement. Record unrun combinations. Further family/scale combinations are separately selected batches, not an open-ended loop. | Required Task 12 outputs or equivalent existing banks; applicable scientific protocol and reviewed consumer. |
 | **14. Assemble the scientific release** | Consolidate accepted estimates, geographic/encoder/provider sensitivity, methods and limitations. Reuse accepted checks; only investigate contradictions. | Claim-by-evidence table, final figures, methods/results text and explicit unfinished tests. No claim of national five-family completion unless the required coverage/scale matrix is actually complete. | Reviewed results at the achieved scope; can produce an interim release before national expansion. |
 
-Task 1 has been delivered. The next optional selections are **Review Task 1 → Task 2**. If Task 2 is
-blocked, skip Tasks 3–4; do not keep trying to manufacture independent repeats.
+Task 1 and its review are complete. Task 2 has delivered a no-go; skip Tasks 3–4
+until the named missing conditions change. Do not rerun Task 2 on unchanged evidence.
 Task 5 is the next existing-data question to assess. Tasks 7–11 can be selected
 later to price national expansion without allowing engineering to consume the
 entire scientific programme. You do not have to fund the full queue at once.
