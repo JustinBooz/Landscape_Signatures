@@ -1,3 +1,34 @@
+## 2026-12-29 — Expert-category assignments correspond to visual structure beyond local shuffles
+
+Accepted at descriptive scope after Claude Fable independently replayed all
+48 checks. On **23,991 eligible 1-km cell means**, the **39 expert-defined STL
+categories** predict the released 256 eigenvalue-weighted visual directions with
+**36.267%** held-out skill relative to the fold training mean, versus **25.016%**
+for the median of 99 local label shuffles and **25.374%** for their best. The
+advantage over the median is **11.251 percentage points**, with positive margins
+in all three 20-km spatial folds using the inherited 2-km training exclusion.
+Exact category counts within geographic/density/training-role strata and each
+fold's support were preserved. Mixed-category strata give **35.755% versus
+23.897%**, respectively. These are squared-error skills, not classification
+accuracies, variance fractions or permutation significance tests.
+
+This is limited convergent evidence that expert-recognized distinctions are
+represented in visual structure. The alternatives have **2.89×** as many
+cross-category grid edges and **4.88×** as many connected components; spatial
+coherence and unbalanced acquisition conditions can contribute to the advantage.
+The visual target was globally fitted. This does not establish superiority over
+morphology-matched maps, the existence of natural types, fine-scale perceptual
+validity, or the added human-relevant information supplied by gradients.
+
+The [report](typology_matched_assignment_20261229.md) and
+[checkpoint](qualification_typology_matched_assignment_checkpoint_20261229.json)
+bind measurements, replay tolerances and costs. The review's redundant chunked
+all-pairs geographic-distance check violated the repository computation rule;
+that operational deviation is recorded separately from numerical correctness.
+Original source-hash reconstruction remains an explicit provenance limitation.
+The [synthesis](typology_evidence_20261229.md) integrates this with existing
+continuous-structure, within-category and resident-report evidence.
+
 ## 2026-12-29 — Within-type majority persists across fixed geographic subsets
 
 Task 1 is accepted at its descriptive scope after one independent replay of all

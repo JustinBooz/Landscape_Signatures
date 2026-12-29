@@ -1,35 +1,40 @@
-## 2026-12-29 — Targeted typology-validation gaps
+## 2026-12-29 — Incremental validity of visual gradients
 
-The user prioritizes four questions: natural recovery of official categories,
-visual changes at their boundaries, advantage over comparable partitions and
-discrete versus continuous description. The [existing-evidence synthesis](typology_evidence_20261229.md)
-separates quantified support from missing comparisons. Existing geometry,
-partitions, direct official-boundary effects and predictive curves are reused.
+The visual gradients are the proposed landscape representation. The 39 STL types
+are **expert-defined reference categories**, not natural types whose existence
+or hard separation the programme must establish. The user clarified this purpose
+on 29 December. Existing category correspondence, boundary contrasts, continuous
+structure fields and resident-report predictions support different parts of its
+convergent validity; see the [comprehensive synthesis](typology_evidence_20261229.md).
 
-These are **proposed extensions, not launched operations**:
+The most informative proposed next comparison uses existing LABES data to assess
+**added human relevance beyond category summaries**: compare held-out prediction
+of resident-reported landscape elements from type composition and geographic
+controls with the same model plus visual gradients. Preserve the existing item
+panel, respondents, folds, weighting and support thresholds; inspect whether the
+required model comparison already exists before implementing anything. A gain
+would quantify incremental relevance; a null result would delimit that claim.
+This is proposed, not built, registered or authorized for execution by the review.
 
-- A compact per-type support table from existing recovery/confusion, boundary and
-  cross-paradigm records, retaining splits/merges and scale dependence. Do not
-  infer label-free recovery from a supervised probe or force the official K.
-- A morphology- and acquisition-matched spatial-partition extension on identical
-  eligible observations, with paired geographic uncertainty. The user-selected
-  [local-assignment comparison](typology_matched_assignment_protocol_20261229.md)
-  now fixes category sizes, broad geographic prevalence, density bands and fold
-  support; its geometry diagnostics cannot substitute for matching polygon shape
-  or provider/season/camera composition. Those remaining controls are still
-  proposed, not launched. Reuse existing consumers, not a new general framework.
-- Boundary refinement only where the desired claim exceeds the existing
-  distance-matched 1-km test: separate smooth gradients from sharper transitions
-  at supported resolution, use local distance/direction and acquisition controls,
-  and retain unsupported boundary segments. No claim of human perceptual validity
-  follows from embedding distance alone. Do not control away the landscape
-  characteristics the typology is meant to describe.
-- The independently targeted, acquisition-controlled E3 extension already
-  specified by the publication contract, with paired geographic uncertainty and
-  finite capacity curves. No repeated search for a categorical or continuous win.
+Other conditional extensions remain subordinate to a specific unanswered claim:
 
-Each needs a concrete user-selected task and bounded operation before execution.
-No new extraction is a blanket prerequisite for reusing the existing evidence.
+- Summarize which expert-defined distinctions are represented along which visual
+  directions using existing correspondence/confusion and interpretation records.
+  Preserve splits, overlap and within-category variation; there is no requirement
+  for a natural K=39 or label-free recovery of discrete kinds.
+- Isolate spatial-coherence and acquisition contributions only if needed for a
+  stronger map-correspondence claim. The completed local-shuffle comparison has
+  exact count and coarse-geography matching but substantial morphology mismatch.
+  A more elaborate random-partition exercise is not automatically the priority.
+- Refine boundary controls only where the claim needs greater resolution than
+  the existing distance-matched cell comparison. A transition through gradient
+  space need not be a sharp discontinuity to be interpretable.
+- Preserve E3 as a geographic prediction comparison. A smooth coordinate field is
+  not the visual-gradient representation, and its result is not a decisive test
+  of whether the latter structures landscapes usefully.
+
+Each extension needs a concrete user-selected task and finite operation. No new
+extraction, broad inventory or experiment is started by this proposal.
 
 ## 2026-12-28 — Publication experiment proposals
 

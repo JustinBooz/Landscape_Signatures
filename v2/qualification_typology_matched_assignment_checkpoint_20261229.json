@@ -1,5 +1,5 @@
 {
-  "status": "complete_computed_independent_numerical_review_unrun",
+  "status": "numerically_accepted_at_descriptive_scope_with_operational_deviation",
   "completed_at": "2026-12-29T10:54:34.217588+00:00",
   "user_selected_task": "matched local assignment comparison",
   "report": "v2/typology_matched_assignment_20261229.md",
@@ -126,15 +126,42 @@
   "package_output_bytes": 1372130,
   "source_hash_provenance": "Executed script reconstructed by reversing sole postrun output-size-reporting edit. Root read source before execution but did not independently save a pre-run hash. Original receipt hash was overwritten during reporting-only edit; reconstruction limitation is explicit. Numerical retained archive hash remained unchanged.",
   "read_scope": "one actual feature run; root checks reuse small retained output and no feature reads",
-  "independent_numerical_review": false,
-  "claude_scope": "one tools-disabled Sonnet Medium protocol opinion; not code or numerical validation",
+  "independent_numerical_review": true,
+  "claude_scope": "Initial Sonnet protocol opinion retained; subsequent Fable independent numerical review and interpretation addendum bound separately.",
   "claude_actual_model": [
     "claude-sonnet-5-6"
   ],
   "claude_advice": "execute narrow comparison as designed; a win is compatible with spatial coherence alone",
-  "interpretation": "Official assignments outperform these local permutations, with substantial remaining morphology mismatch; broader matched-map superiority unresolved. Global target fit precludes independent-target claim.",
+  "interpretation": "39 STL types are expert-defined external reference categories, not natural types. Local-assignment correspondence is limited convergent evidence about visual structure, not proof of gradient superiority or perceptual geometry. Geographic coordinate-field prediction is not a test of the visual-gradient representation itself.",
   "no_new_goal": true,
   "heartbeat": "PAUSED",
   "automatic_successor": false,
-  "retry_history": "One actual run. No numerical retry. Postrun output accounting edit reverted and source-binding reconstruction disclosed."
+  "retry_history": "One actual run. No numerical retry. Postrun output accounting edit reverted and source-binding reconstruction disclosed.",
+  "independent_review_completed_at": "2026-12-29T11:11:36.988368+00:00",
+  "fable_review": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/typology_fable_review_20261229/root_disposition.json",
+    "bytes": 5719,
+    "sha256": "0ad538e5ac02697f63ab7bb5fd7be164550d64d110efa5e520929c80201c979d"
+  },
+  "fable_numerical_review": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/typology_fable_review_20261229/numerical_review.json",
+    "bytes": 11359,
+    "sha256": "4f418980f2a7b0ac4fa306ac5be1502f84ea895b575c052ba858c89861008029"
+  },
+  "fable_review_resources": {
+    "analysis_wall_seconds": 8.091718884999864,
+    "analysis_cpu_seconds": 8.08990205,
+    "peak_rss_bytes": 387358720,
+    "source_logical_read_bytes": 228706206,
+    "retained_and_code_read_bytes": 1448670,
+    "note": "each source read once into memory, hashed and parsed from the same bytes; device IO not measured; interpreter/import time excluded (see time -v log)"
+  },
+  "review_operational_compliance": {
+    "fully_compliant": false,
+    "deviation": "Reviewer computed all 23991 by 8141 cell-to-fold0 geographic distances in chunks for a redundant buffer check, contrary to AGENTS prohibition on all-pairs geographic distances. No dense full matrix was retained; compute/RSS ceilings were respected. Producer used cKDTree.",
+    "root_responsibility": "Dispatch restated no dense NxN but failed to restate the stronger no-all-pairs prohibition.",
+    "treatment": "Numerical correctness and operational compliance recorded separately. Executed reviewer source retained unchanged. No rerun to erase deviation."
+  },
+  "comprehensive_report": "v2/typology_evidence_20261229.md",
+  "reviewed_prior_checkpoint_sha256": "9f04b98c859b4a0415542954ad8d15b55c973b7b4c4e66265ec41bfd08bbb3df"
 }

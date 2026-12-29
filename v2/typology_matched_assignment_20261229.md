@@ -1,10 +1,13 @@
 # Official types versus matched local shuffles
 
-**Computed 29 December 2026; independent numerical review remains unrun.**
-One user-selected comparison is complete. Claude Sonnet supplied a methodological
-second opinion, and the coordinator checked source logic, retained matching
-counts and score aggregation. This is a development result in an existing globally
-fitted representation. It is not an accepted independent-validation finding.
+**Computed and independently replayed, 29 December 2026; accepted at descriptive scope.**
+Claude Fable independently reproduced the calculation with 48 passing checks.
+The 39 STL categories are expert-defined external references. This comparison
+asks whether their assignments correspond to structure in the released visual
+representation beyond the specified local shuffles. It does not require natural
+types or sharp boundaries. The [comprehensive synthesis](typology_evidence_20261229.md)
+places this result within the evidence for visual gradients as landscape signatures.
+Global target fitting and unmatched spatial morphology limit the inference.
 
 ## Result
 
@@ -72,8 +75,8 @@ Global fitting of the target also prevents an independent-target claim.
 The defensible finding is that precise official assignments carry predictive
 information beyond these preserved coarse counts and geographic distributions,
 relative to these local shuffles. It does not establish that official types beat
-plausible morphology-matched maps, emerge naturally, or describe the landscape
-better than continuous gradients. The broader matched-partition claim remains
+plausible morphology-matched maps or quantify the added value of visual
+gradients beyond expert categories. The broader matched-partition claim remains
 unresolved. This result complements the existing evidence; it does not replace it.
 
 ## Evidence, costs and stopping point
@@ -91,6 +94,21 @@ Claude Sonnet's tool-free opinion took 23 s; its CLI reported a $0.0441 list-pri
 estimate, not measured subscription-credit consumption. Root checks reused the
 small retained output and did not reread feature banks.
 
-This selected task stops here. The heartbeat remains paused. An independent
-numerical review can assess this result; a stronger alternative-map design would
-need explicit morphology and acquisition controls. Neither starts automatically.
+The requested independent review is now complete. Fable used a separate
+implementation without producer/helper imports: all **48 checks passed**, with
+maximum loss difference **2.78 × 10⁻¹⁶** and skill difference **3.33 × 10⁻¹⁶**.
+Integers and assignments match exactly; floating values match within FP64 tolerance.
+The replay took **8.09 s wall / 8.09 s CPU**, **387 MB peak RSS** and **228.7 MB**
+of source reads. The CLI reports **$2.49691** cumulatively for review plus the
+interpretation follow-up; this is a list-price estimate, not measured credits.
+
+**Operational deviation:** the review's redundant fold-0 buffer check computed
+all cell-to-test distances in chunks, violating the repository's no-all-pairs
+geographic-distance rule. This does not invalidate the reproduced numbers, but
+the review is not fully operationally compliant. Its executed source is preserved
+unchanged and the deviation is recorded separately in the bound root disposition.
+The original source-hash reconstruction limitation also remains; replay does not
+retroactively prove historical execution chronology or protocol freezing.
+
+This selected task stops here. The heartbeat remains paused. Further scientific
+comparisons are proposals, not dispatched successors.

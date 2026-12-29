@@ -54,15 +54,21 @@ Operational defaults, chosen to conserve credits:
 
 ### Current scientific focus (29 December)
 
-The user now prioritizes support for the typologies themselves: category recovery,
-official-boundary visual change, matched-alternative superiority and discrete versus
-continuous prediction. Start from the [existing-evidence synthesis](typology_evidence_20261229.md),
-which includes already measured boundary effects. Do not mistake the completed
-Task 1 for this validation or automatically repeat those older experiments.
-The numbered items below retain their identities; selection of any new gap or
-existing item remains user-managed. Proposed extensions live in FUTURE_WORK.
+The primary question is the validity and added interpretive value of continuous
+visual gradients. The 39 STL types are expert-defined reference categories;
+correspondence with them is external convergent evidence, not a test for natural
+types or a required hard boundary. Resident reports and reproducible within-type
+structure address complementary human relevance and additional information.
+The [comprehensive synthesis](typology_evidence_20261229.md) connects existing
+evidence and the user-selected Fable numerical review. The matched-assignment
+package is independently reproduced at descriptive scope; its record is
+`typology_validation_focus.matched_assignment`, and its review is
+`typology_validation_focus.fable_review` in the same ledger.
 
-The user selected one [matched local-assignment comparison](typology_matched_assignment_protocol_20261229.md) after the evidence synthesis. Its [computed report](typology_matched_assignment_20261229.md) and distinct ledger entry `typology_validation_focus.matched_assignment` record completion, Claude’s methodological opinion and the remaining morphology mismatch. This does not renumber Tasks 1–14 or authorize their execution. Independent numerical review and successors remain separately selected.
+The numbered items below retain their identities. In particular, Task 5/E3 is a
+geographic prediction comparison, not a decisive test of the visual-gradient
+representation. No endpoint is silently revised, no task renumbered, and no
+successor authorized by this clarification. Proposed extensions live in FUTURE_WORK.
 
 ### Numbered sequence
 

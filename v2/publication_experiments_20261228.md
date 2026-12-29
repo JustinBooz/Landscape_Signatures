@@ -10,6 +10,18 @@ accepted measurements remain in RESULTS. The user supplied these four experiment
 from another chat; its pasted text is the source, not an independently retrieved
 full conversation.
 
+## Interpretation clarification, 29 December 2026
+
+The primary construct is a continuous visual-gradient representation. The 39 STL
+types are expert-defined external reference categories, not natural kinds to be
+established. Their recovery supports convergence with expert-recognized structure.
+E3 below remains the frozen comparison of geographic predictors: M3 is a smooth
+coordinate-based field predicting visual features, not the visual-gradient
+representation itself. Its outcome cannot decide the latter's interpretive value.
+This explicit clarification preserves completed protocols, model results and
+exposure limitations; it does not retrospectively change their endpoints or launch
+an altered experiment. Current synthesis: [evidence for gradients](typology_evidence_20261229.md).
+
 ## What the publication would establish
 
 The central question is whether reproducible visual differences within mapped
