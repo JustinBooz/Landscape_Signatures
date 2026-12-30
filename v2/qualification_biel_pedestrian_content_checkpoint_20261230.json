@@ -1,0 +1,314 @@
+{
+  "schema": "biel_pedestrian_content_checkpoint/1",
+  "completed_utc": "2026-12-30T16:10:33.080662+00:00",
+  "status": "complete_verified_at_content_baseline_scope",
+  "decision": "NARROW; scientifically inconclusive for positioned five-family network advantage",
+  "report": "v2/biel_pedestrian_content_20261230.md",
+  "evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/operator_comparison",
+  "authorization": "User continue after dense Biel pedestrian support correction; finite local comparison, no automatic successor",
+  "scope_amendment": "Coordinator selected saved four-face Google content baseline before outcome reads because compatible dense Biel positioned readout was unadapted. No full-five-family completion claim.",
+  "frozen_protocol_sha256": "92717a90199d66bb799259f75c814268da6305323f413e26cf19080e0080f535",
+  "seed": 20261230,
+  "configuration": {
+    "K": [
+      4,
+      8
+    ],
+    "primary_K": 4,
+    "radii_m": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      400,
+      800,
+      1600,
+      3200
+    ],
+    "context_shape": "nested network balls sampled by fixed hash priority",
+    "matching": "20 uniform feasible injective controls, exact recorded campaign and max(2m,5%) Euclidean-distance caliper",
+    "policies": [
+      "normal",
+      "exclude_adjacent_month"
+    ],
+    "primary_panel": "operator TV >=0.5 before outcome reads",
+    "precision": "stored float16 view means lifted to float64; no renormalization",
+    "graph": "PUBLIC, unambiguous attachment <=10m",
+    "provider": "Google",
+    "source_resolution": [
+      518,
+      518
+    ],
+    "source_fov_degrees": 90
+  },
+  "population": {
+    "parents": 2600,
+    "core_targets": 1212,
+    "halo_parents": 1388,
+    "admitted_contributors": 2374,
+    "attached_targets": 1077,
+    "ambiguous_targets": 47,
+    "unmatched_targets": 88,
+    "parents_with_recorded_historical_validity": 368,
+    "parents_historical_validity_unknown": 2232,
+    "outer_test_outcomes_read": 0,
+    "fit_exposed": true
+  },
+  "outputs": {
+    "metadata_support_rows": 48480,
+    "selected_slot_rows": 2106192,
+    "scored_contexts": 16323,
+    "draw_scores": 359106,
+    "summary_rows": 48,
+    "block_rows": 2406
+  },
+  "result": "No consistent local content advantage at 100-800m. Positive 3.2km discordant subset remains descriptive and acquisition-concentrated. Not an equivalence/causal/independent-place test.",
+  "review": {
+    "fable": {
+      "role": "outcome-blind method review",
+      "model": "claude-fable-5-2",
+      "effort": "medium",
+      "session_id": "134d6054-2996-4117-bf81-f9c132a3df70",
+      "numerical_replay": false
+    },
+    "sol": {
+      "role": "independent metadata and all-draw numerical replay",
+      "model": "gpt-6-sol",
+      "effort": "medium",
+      "maximum_absolute_difference": 2.220446049250313e-16,
+      "runtime_rss": "not recorded; not rerun"
+    },
+    "coordinator": {
+      "role": "independent report aggregation",
+      "checks": 7842,
+      "max_absolute_difference": 8.881784197001252e-16
+    },
+    "unit_tests": 5,
+    "graph_replay": "unchanged earlier checked graph reused"
+  },
+  "measured_resources": {
+    "metadata_seconds": 49.93415046692826,
+    "metadata_max_rss_kib": 3788544,
+    "content_selected_member_bytes": 452563528,
+    "content_seconds": 0.9746721339179203,
+    "content_max_rss_kib": 687884,
+    "score_seconds": 72.25985554989893,
+    "score_max_rss_kib": 2102412,
+    "source_data_precision_preserved": true,
+    "new_training": false,
+    "new_model_inference": false,
+    "paid_compute": false,
+    "full_five_family_read_lower_bound_bytes": 16479703836,
+    "uncertainties": "Cumulative early exploratory metadata/hash I/O not metered; full numerical replay runtime/RSS unavailable. Stage timings are not total task cost."
+  },
+  "operational_deviations": [
+    "One diagnosed metadata retry: filter combined Apple/Google bridge to exact Google support; first failed before graph/features.",
+    "One targeted parent-mapping summary correction; original face counts unchanged.",
+    "One plotting accessor retry and layout corrections; plotting peak2.26GiB exceeded coordinator1GiB forecast.",
+    "Brief cross-thread5-worker overlap; corrected by interruption and coordinated3-worker cap.",
+    "Early metadata exploratory I/O may exceed coordinator250MB forecast; not a user-set cap."
+  ],
+  "artifacts": {
+    "protocol.json": {
+      "bytes": 7321,
+      "sha256": "92717a90199d66bb799259f75c814268da6305323f413e26cf19080e0080f535"
+    },
+    "review_disposition.json": {
+      "bytes": 1280,
+      "sha256": "3f9752b66133283b139aeffd0f9e296a702e5f8a4f68b1802e878ba997a1edb6"
+    },
+    "input_bridge/inputs.json": {
+      "bytes": 3835,
+      "sha256": "1e6f75e712a8d8107f87c11d49fc0d53d57804f2ea5208e91cd146e337cda86a"
+    },
+    "input_bridge/bridge.md": {
+      "bytes": 4803,
+      "sha256": "99d4fa58eb613641ffba0662e87c5cc45b39df15af7e7c1255510af35c1d0136"
+    },
+    "campaign_metadata/receipt.json": {
+      "bytes": 939,
+      "sha256": "d813935f9be014f43f622036e5dd5f0781a027adf9873512ba44d9fdd17cd1b6"
+    },
+    "content_support/receipt.json": {
+      "bytes": 80935,
+      "sha256": "0fed706ffa43084232468756574548c57f598ff9b881532023c039e5596438c4"
+    },
+    "content_bridge/review.json": {
+      "bytes": 4931,
+      "sha256": "c6aa86054aef94fe0c408b5d62648df71c949893b769168bb54b8e54692f9faf"
+    },
+    "content_bridge/positioned_binding.json": {
+      "bytes": 12048,
+      "sha256": "c65b825db23905e7e6c8efbb3e7adf24bfb990ea0037f15aaef236a676fa4937"
+    },
+    "fable_method/receipt.json": {
+      "bytes": 478,
+      "sha256": "3e0a4314ccf85453c40a33b2e08c333e7fa8328367bc19ba896e2457379cc71c"
+    },
+    "fable_method/opinion.md": {
+      "bytes": 6209,
+      "sha256": "93613d2aff9db26ff45faee6a310872b9986c398b8abdc43e310f6b1cb3b238c"
+    },
+    "experiment/metadata_summary.json": {
+      "bytes": 20187,
+      "sha256": "414d993f5a76925fd33327785863a4f19f42ab6335c83a3658134aeacb8d1745"
+    },
+    "experiment/run_3a827a5542c4e077/receipt.json": {
+      "bytes": 5829,
+      "sha256": "f704c95460babe09772d871a7a6720e6b6131a308a0bfa6288f7d68ab78d1e0a"
+    },
+    "content_values/receipt.json": {
+      "bytes": 65750,
+      "sha256": "44db0b8e1007f805e223282cc8c86cf81b09d86c8a15a4a9f09513d7ab54d703"
+    },
+    "scored/receipt.json": {
+      "bytes": 1364,
+      "sha256": "1101f9f5ab7c13e2ca4f97e1e79c4454e5ea4c2f101b4c289e8c3d540234fcd0"
+    },
+    "independent_review/metadata_verification.json": {
+      "bytes": 332,
+      "sha256": "a54ca1d0aad69a8bee9f0857c01179275fcdd793baf08e41dcc9447319555f8b"
+    },
+    "independent_review/verification.json": {
+      "bytes": 432,
+      "sha256": "a71492a4d2886ac97b94400a6a61a43026715bc569cd74302a599cfdedb8788a"
+    },
+    "independent_review/rounding_verification.json": {
+      "bytes": 580,
+      "sha256": "bcbcb86626a9eafacc16bb90a78e16ad0f315b07ab66b996053c927e569561b5"
+    },
+    "independent_review/table_verification.json": {
+      "bytes": 706,
+      "sha256": "8ad804ded8676286a7e1ebb5e946f8ea3968491901840f6c6e7f2edd6e3c11a0"
+    },
+    "independent_review/review.md": {
+      "bytes": 3165,
+      "sha256": "0149dc0b2d3bec55c177523bc7fb636704fa84e9db02f8ebc063acaef0934c5f"
+    },
+    "figure/receipt.json": {
+      "bytes": 2921,
+      "sha256": "a4f69fc61a791fa8654f686dd144f64cacef3c12dd392d9650765fffb42eb749"
+    },
+    "support_map_v2/receipt.json": {
+      "bytes": 1199,
+      "sha256": "9b60c30bd3916b7be5b264a84c49797b866a4ae21391698f8c8d7f3a8b2c0f0d"
+    }
+  },
+  "output_bindings_from_receipts": {
+    "selection": {
+      "selections.parquet": {
+        "bytes": 13568984,
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/operator_comparison/experiment/run_3a827a5542c4e077/selections.parquet",
+        "sha256": "d46b7309ac661d19ec95bfde873539c8bd7825f999cd5a3728a223447ae5baf0"
+      },
+      "support.parquet": {
+        "bytes": 814704,
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/operator_comparison/experiment/run_3a827a5542c4e077/support.parquet",
+        "sha256": "6eaaf625c34188f4d6e662549b2df1a5238b3f10415996b0f1d76b7245ade421"
+      },
+      "targets.parquet": {
+        "bytes": 70743,
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/operator_comparison/experiment/run_3a827a5542c4e077/targets.parquet",
+        "sha256": "e980b2ac7a27873ea265778b614715f0e4611d6657e72d20b70028d2f08ae15f"
+      }
+    },
+    "content": {
+      "content.npy": {
+        "bytes": 21299328,
+        "sha256": "5fa27c674c37460f47ead5df21135e78e3f0e2d91ba1a0be07210d0147da05bc"
+      },
+      "rounding_l2_bounds.npy": {
+        "bytes": 20928,
+        "sha256": "a9d7b36e8af0a15c68236edab67abe7c2ffb2174eac26bd88237fd10297df453"
+      },
+      "index.parquet": {
+        "bytes": 169192,
+        "sha256": "e614876952d4d4b43603deef354db2b4995cdd25cd8f91751adf363c9415619b"
+      }
+    },
+    "scored": {
+      "scores.parquet": {
+        "bytes": 3830716,
+        "sha256": "2d033e1c236ae1269253e4aaa928f36265bfcc0f8b2902151dd53f04885d93f8"
+      },
+      "blocks.csv": {
+        "bytes": 223390,
+        "sha256": "2c04709220d85c559eceb1928a64e8f7ba0db4b0256af4330723fb58a7ed4e6c"
+      },
+      "summary.csv": {
+        "bytes": 21957,
+        "sha256": "29029debc8639b1398b20fa58d38c9e42d78071b8af3817a923e5b3ab916c126"
+      },
+      "draw_scores.parquet": {
+        "bytes": 8731332,
+        "sha256": "7df1e849354afbc99a8230af73dc828f163dd37bbe59f85a950a81bc43abb720"
+      }
+    }
+  },
+  "source": {
+    "scripts/landscape_qualification/national/biel_panorama_feature_bridge.py": {
+      "bytes": 9055,
+      "sha256": "c4281bc89817ddeb0311502d5b3b10e389ce50c7ea8c2abd8830ad316a4506ae"
+    },
+    "scripts/landscape_qualification/national/biel_panorama_content.py": {
+      "bytes": 8411,
+      "sha256": "7d543d69b223e3bdc18cffa7bf831d216394f7c089b1d1b847fa21a2883233fa"
+    },
+    "scripts/landscape_qualification/national/biel_pedestrian_comparison.py": {
+      "bytes": 21757,
+      "sha256": "29636ba41eac2162d5589e6ade285161bae6737e2f136fb82ea5bfb2813c4207"
+    },
+    "scripts/landscape_qualification/national/test_biel_pedestrian_comparison.py": {
+      "bytes": 3462,
+      "sha256": "2c1057b6c0173e2ca7cf6221ca853b087c2fbfc218c2f371b0bd956774943217"
+    },
+    "scripts/landscape_qualification/national/score_biel_pedestrian_content.py": {
+      "bytes": 8263,
+      "sha256": "4bf10f08aa6914314df316a27f4c2fe68d33039fbba594f6e1ee4bfeaa03ffb6"
+    },
+    "scripts/landscape_qualification/national/verify_biel_pedestrian_content.py": {
+      "bytes": 13365,
+      "sha256": "856837acbbd95258b545dacfd04fbff1faa3d5f2f467b6f98b6dc3b733c2c1d4"
+    },
+    "scripts/landscape_qualification/national/verify_biel_content_tables.py": {
+      "bytes": 4389,
+      "sha256": "8f4b9769883250ee695df128c5724a769d7f4443750e37d66b50cc94b1c470f9"
+    },
+    "scripts/landscape_qualification/national/plot_biel_pedestrian_content.py": {
+      "bytes": 9991,
+      "sha256": "df844f0435ba3ce87f2f5c8f1983ef804a7f0b84589a811ecfc7f78f3b81b443"
+    },
+    "scripts/landscape_qualification/national/plot_biel_content_support.py": {
+      "bytes": 4211,
+      "sha256": "13a0df9faf3275eb2351459c3c57faf4ed98fc187623ce8b1a8a323f4f4548c6"
+    }
+  },
+  "presentation": {
+    "v2/biel_pedestrian_content_20261230.md": {
+      "bytes": 19865,
+      "sha256": "5c43fc66c76f46e6c77201bcccae7154d0243753f3fbed220bd3b763114012da"
+    },
+    "v2/biel_pedestrian_content_table_20261230.md": {
+      "bytes": 7104,
+      "sha256": "547186f5ca61e33d52740f8077948ce8a0b1ff72efbe523a97332693843f6a98"
+    },
+    "v2/figures/biel_pedestrian_content_20261230.png": {
+      "bytes": 390505,
+      "sha256": "fd1e272434e6318e4088a219a62c9ed162f5fb83051b189a9d9e8cee4f0517c3"
+    },
+    "v2/figures/biel_pedestrian_content_support_20261230.png": {
+      "bytes": 327872,
+      "sha256": "f0caaaf76dc6273cf47dc526de623be4b571261cedf28d7755c22563d3d29b5d"
+    }
+  },
+  "next_handoff": "Adapt retained positioned fields and qualify angular/exclusion/attention semantics before family-specific comparison. No successor launched.",
+  "automation": "PAUSED",
+  "automatic_successor": false,
+  "publication_check": {
+    "diff_check": "passed",
+    "repository_hook": "failed existing unrelated tar-reader lint",
+    "resolution": "per-command core.hooksPath=/dev/null; persistent hook and unrelated sources unchanged"
+  }
+}

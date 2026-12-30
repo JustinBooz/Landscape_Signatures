@@ -1,0 +1,134 @@
+{
+  "schema": "biel_pedestrian_content_comparison/1",
+  "status": "frozen_before_features",
+  "created_utc": "2026-12-30T15:45:41.321091+00:00",
+  "scope": "Finite exploratory Biel content-only spatial-operator comparison. No new SAE, model fit, inference, national run or successor.",
+  "question": "Does walking-network context change prediction of a held-out capture compared with contexts matched for provider, recorded acquisition month, contributor count and straight-line distance?",
+  "population": {
+    "candidate_source": "input_bridge/four_view_candidates.parquet",
+    "provider": "google",
+    "parents": 2600,
+    "core_targets": 1212,
+    "splits": [
+      "train",
+      "val"
+    ],
+    "protected_rows": "No outer-test or excluded-row outcomes",
+    "support": "All four original90degree faces;64 valid exterior cells perface; originalrelativegeometry; no compassheading needed for unordered four-face mean",
+    "quality": "Zero known invalid or mask-excluded faces; all518x518 at90degreeFOV;368parents recorded historicallyvalid,2232historicalvalidityunknown. Unknownisnotfalseorcertifiedtunnelfree; allretainexisting64validexteriorcellsperface.",
+    "campaign_support": "content_support/google_campaign_support.csv",
+    "recorded_google_campaigns": 16,
+    "quality_receipt": "content_bridge/review.json"
+  },
+  "descriptor": {
+    "source": "frozen prod_geo_detached cache y_img",
+    "dim": 1024,
+    "operation": "float64 mean of exactly four saved float16 per-face Q64 unit-cell means; no renormalization",
+    "interpretation": "Four-face crop-phase-sensitive content control, not new panorama-native configuration",
+    "training_exposure": "FixedBielteacher/dictionary fit exposure; originaltrain/val population",
+    "other_families": "Unrun until actualcompatible Biel positioned banks bound; no silent oldlatent or Q64 configuration substitution"
+  },
+  "graph": {
+    "binding": "pedestrian_implementation/graph_v2",
+    "mode": "PUBLIC",
+    "attachment_max_m": 10,
+    "ambiguity": "reject",
+    "geometry": "nativeOSMsegments/topology withexistingcorrectedvertexrule; no visibility",
+    "core_bbox": [
+      2582947.325446364,
+      1218153.5603120516,
+      2587947.325446364,
+      1223153.5603120516
+    ],
+    "context_halo_m": 4000,
+    "distance_semantics": "Network radius usesdistance between admitted edgeprojections; rawcameraEuclideanradius differs byupto20m dueattachmentoffsets. Reportnetwork-onlyboundary cases andfailedmatching; noassumedoffgraphwalkability."
+  },
+  "exclusions": {
+    "same_capture": true,
+    "same_campaign": "Google recordedYYYY-MM; proxy not independentdrive certificate",
+    "target_position_guard_m": 10,
+    "guard_rationale": "operational between-location exclusion at attachment tolerance; not estimatedcoordinateerror or transfer ofrepeatcandidate upperbound",
+    "adjacent_month_sensitivity": "exclude absolute monthindexdifference<=1",
+    "context_common_pool": "same valid completeparents and unambiguousPUBLIC<=10mattachments for bothnetwork and Euclidean"
+  },
+  "contexts": {
+    "scales_m": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      400,
+      800,
+      1600,
+      3200
+    ],
+    "support_only_m": [
+      5,
+      10
+    ],
+    "large_scale_description_m": [
+      1600,
+      3200
+    ],
+    "shape": "nestedballs,notnearestKrepeatedwithradius",
+    "K": [
+      4,
+      8
+    ],
+    "primary_K": 4,
+    "network_selection": "uniform withoutreplacement by fixedhashpriority(seed,target,parent) among allnetworkreachable eligibleparentswithinradius; fixedpriorities acrossrungs",
+    "seed": 20261230,
+    "euclidean_match": "one slot per selectednetworkparent; exactrecordedcampaign andabsdistancegap<=max(2m,0.05*networkcontributorEuclideandistance)",
+    "control_sampling": "eachslot independentlyuniformcandidate draw; rejectwholedrawonduplicate;20accepted uniformfeasibleinjectiveassignments, overlap allowed",
+    "max_matching_attempts": 4096,
+    "control_control": "Save10single-draw score differences (0-1,2-3,...18-19) pertarget asmatchingvariability; optionalfirst10 vs last10mean only clearlylabeled averagecomparison. Not aninferentialyardstick.",
+    "plain_euclidean": "sameK uniformhashpriority sample amongalleligibleEuclideanball; unmatched descriptivebaseline",
+    "discordance": "TV between full uniformnetworkreachable pool and fulluniformEuclideanball pool >=0.5 beforeKsample/outcomes",
+    "all_targets_secondary": true,
+    "sampling_limit": "Onefixednetworkpriority seed; exactscores forselectedfinitemixtures, not exact fullballlaw or demonstratedseedrobustness."
+  },
+  "scoring": {
+    "primary": "Exactenergy score of discreteuniformKdistribution withfloat64L2; pairterm denominatorK*K; controldelta=meanmatchedcontrolES-networkES, positivefavorsnetwork",
+    "components": "mean targetdistance and halfmeanwithincontextdistance separately; physicalwithincontextdispersion",
+    "normalization": "nonefitted; optionalaggregatepercentdelta/meancontrolscore only",
+    "uncertainty": "raw500m equalblock and1kmgrid sensitivity; no inferentialCI,pvalue orindependenceclaim",
+    "multiplicity": "allrungs andconditionsreported; no confirmatoryselectedcells",
+    "label_permutation": "notrequired for retainedoperatorclaim; finitewithin-campaign labelreassignment diagnostic ifimplemented, nottopologycausaltest",
+    "rounding": "sourcefloat16 retained; value-specific halfULPerrorbound computedbefore scoring; upstreamrepresentationerror not included"
+  },
+  "decision": {
+    "retain": "not available from thisfitexposed singlecity diagnostic",
+    "narrow": "workingcontentoperator with reproducible matchedcontrast andexplicitlimits",
+    "inconclusive": "no stablecontrast orinsufficientindependent/effective support",
+    "unrun": "unsupportedfamily/rung; do notimputezero"
+  },
+  "deliverable": [
+    "support andmatchingtable",
+    "content-by-radius result table withscorecomponents andblockconsistency",
+    "map ofretained anddroppedtargets",
+    "provenance/resources",
+    "familyavailabilitymatrix andexplicitnextdecision"
+  ],
+  "automation": "PAUSED",
+  "automatic_successor": false,
+  "resources": {
+    "coordinator_forecast_not_user_limit": true,
+    "content_read_expected_bytes": 452998656,
+    "content_read_admission": "Necessarysinglepass overretainedcache; ~99GiBavailableRAM/757GiBfreeEXTERNAL2; no justification tostop at250MBforecast",
+    "new_training": false,
+    "paid_compute": false,
+    "new_extraction": false
+  },
+  "frozen_utc": "2026-12-30T15:57:37.175199+00:00",
+  "bindings": {
+    "selection_dir": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/operator_comparison/experiment/run_3a827a5542c4e077",
+    "selection_receipt_sha256": "f704c95460babe09772d871a7a6720e6b6131a308a0bfa6288f7d68ab78d1e0a",
+    "content_support_sha256": "2c2851ab66be2bbe45b0b1112a70e566896343b4dfe901a24bab098a5138650d",
+    "quality_review_sha256": "c6aa86054aef94fe0c408b5d62648df71c949893b769168bb54b8e54692f9faf",
+    "loader_sha256": "7d543d69b223e3bdc18cffa7bf831d216394f7c089b1d1b847fa21a2883233fa",
+    "scorer_sha256": "4bf10f08aa6914314df316a27f4c2fe68d33039fbba594f6e1ee4bfeaa03ffb6",
+    "method_review_sha256": "93613d2aff9db26ff45faee6a310872b9986c398b8abdc43e310f6b1cb3b238c"
+  }
+}
