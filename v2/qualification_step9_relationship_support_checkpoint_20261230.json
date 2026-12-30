@@ -1,0 +1,163 @@
+{
+  "schema": "qualification_step9_relationship_support_checkpoint/1",
+  "status": "complete_at_support_conditional_descriptive_scope",
+  "date": "2026-12-30",
+  "scope": "Step9 panorama relationship-support assessment and finite five-family handoff only",
+  "evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_relationship_support_20261230",
+  "bindings": {
+    "/home/jubooz/landscape_signatures/v2/step9_relationship_support_protocol_20261230.md": {
+      "bytes": 5664,
+      "sha256": "d6ae0f1b82392d215b9b18c64e54eca4fa1dcd152828d689f70ed6ad4aec7afa"
+    },
+    "/home/jubooz/landscape_signatures/v2/step9_five_family_handoff_20261230.md": {
+      "bytes": 12314,
+      "sha256": "db88ca5b33b3f7186fc726cafd93cfa0996937c6476f29ba7462d6388f4b8856"
+    },
+    "/home/jubooz/landscape_signatures/v2/step9_relationship_readout_table_20261230.md": {
+      "bytes": 15170,
+      "sha256": "f8601dd5ea751446e096d57e95220741f58d355692ea877bea702afb6c262b6e"
+    },
+    "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step9_relationship_support.py": {
+      "bytes": 15736,
+      "sha256": "e25b4ddcfb31af0a8bdbb5feb232993807aa2efbdbba7055a13c3450db219608"
+    },
+    "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step9_relationship_readout.py": {
+      "bytes": 14717,
+      "sha256": "4507909e79c788dbf3385d0a9492d1591e4c78ccd5fd9593fb573b30b8bb89af"
+    },
+    "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step9_relationship_check.py": {
+      "bytes": 30646,
+      "sha256": "8cf5d38043e1f75649c811d410b5be97918390aac7be137f64a7511eb3db5cbd"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_relationship_support_20261230/protocol_binding.json": {
+      "bytes": 1224,
+      "sha256": "ddd9275e9b68789f948dd794e5ab2f27472337459320a12c88df88ac8d9571dd"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_relationship_support_20261230/inventory.json": {
+      "bytes": 5760760,
+      "sha256": "4f5dfe24da63f9269a039c11f71f9f5e00d4d5b5a281b5efef0d83f57568f7ad"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_relationship_support_20261230/support_summary.json": {
+      "bytes": 82583,
+      "sha256": "c9d8eeefb23d4d5970a248be0a32f0d148ec929bf1998deb1489376c4177ea0e"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_relationship_support_20261230/run_receipt.json": {
+      "bytes": 2864,
+      "sha256": "d6e844651eea856f8689175515c0f28c6d6bef0b3fab21b5065b2d00e4bafffd"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_relationship_support_20261230/checkpoint_guard_patch.json": {
+      "bytes": 1081,
+      "sha256": "d7cbb891b79f90dc9b7775efbf851dbedb7d6fe977b648cdf069af56ef0a6e1b"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_relationship_support_20261230/readout/metadata.json": {
+      "bytes": 151042,
+      "sha256": "7f13fdb4272d2bbc34244d95614a7c0d045bee28e0942a11d730fdc8fedac169"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_relationship_support_20261230/readout/faces.json": {
+      "bytes": 885225,
+      "sha256": "81a43957532a655cfab7fef136b48c478258c2ece1950635bd267f09a69b86b4"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_relationship_support_20261230/readout/captures.json": {
+      "bytes": 354398,
+      "sha256": "160d21011977305fcb01151861515051ac8bd26e5f5ad2197a0de424620ea824"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_relationship_support_20261230/readout/quartets.json": {
+      "bytes": 5864669,
+      "sha256": "06bf56ca1603fe48ee4d0853cd385ead772d1f2a4f29c11d3f6e131ec0aba32a"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_relationship_support_20261230/readout/strata.json": {
+      "bytes": 276859,
+      "sha256": "9c6aa62a7bece49a09732c5339d04b52ce22db3741246bcd3b83bfc1cdcb39bd"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_relationship_support_20261230/readout/run_receipt.json": {
+      "bytes": 2451,
+      "sha256": "27aadef49cca8444c796a355327b040ddc863297b65640b326beddac307be45b"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_relationship_support_20261230/independent/check.json": {
+      "bytes": 3998,
+      "sha256": "e5e73dc3901b5b9fddff5cf8a8a5592a7a5e31b28c1900728313006e5ee54011"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_relationship_support_20261230/fable/receipt.json": {
+      "bytes": 492,
+      "sha256": "0ee3b596f4f48369162a51d8c7198be1fb3076a1c06be931eb285feb790ccbda"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_relationship_support_20261230/fable/opinion.md": {
+      "bytes": 5526,
+      "sha256": "8025f25d84a8715cdca051a77a17d950f082e127af18a2bf8b187058b86a5d87"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_relationship_support_20261230/fable/disposition.json": {
+      "bytes": 757,
+      "sha256": "719702aed8b06b6131d2e84addd4491a7cb68250cd9984de08bbcba0f04c877a"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_relationship_support_20261230/executed_sources/step9_relationship_support.py": {
+      "bytes": 15550,
+      "sha256": "d733bc581d16edeb84f84c3c055e23b7b37b762b00071326107ae6f23162b15c"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_relationship_support_20261230/executed_sources/step9_relationship_readout.py": {
+      "bytes": 14568,
+      "sha256": "3e68a748d6b3f64dd5dc5355e34d47758e95e4ce7607c84681709cd2fe66ebc2"
+    }
+  },
+  "accepted_support": {
+    "captures": 414,
+    "faces": 3312,
+    "measured_faces": 2065,
+    "excluded_faces": 1247,
+    "exclusions": "all U>8; none E<8",
+    "both_complete_captures": 56,
+    "complete_rings_phase_0": 65,
+    "complete_rings_phase_45": 149,
+    "all_quartets": 9,
+    "greedy_quartets": 5,
+    "same_month_primary_quartets": 0
+  },
+  "independent_check": "pass; full new support/aggregate arithmetic,12 deterministic graph calculations",
+  "retained_findings": "October original-crop configuration contribution and earlier panorama own recurrence unchanged",
+  "unresolved": [
+    "panorama incremental configuration beyond adequate content",
+    "full panorama relationships/cross-face edges",
+    "exact-instrument cross-provider and cross-encoder transfer",
+    "national qualification/production"
+  ],
+  "process_deviations": [
+    "census two schema failures; resumed after schema diagnosis/preflight; cumulative reads estimated132MB exceed coordinator forecasts",
+    "readout executed twice while adding source provenance; first outputs replaced; counted cumulatively",
+    "source hashes captured during/after runs; pre-guard source snapshots and postrun refusal guards bound separately"
+  ],
+  "workers": [
+    {
+      "task": "support_census",
+      "requested_model": "gpt-6-sol",
+      "requested_effort": "medium",
+      "status": "finished"
+    },
+    {
+      "task": "relationship_readout",
+      "requested_model": "gpt-6-sol",
+      "requested_effort": "medium",
+      "status": "finished"
+    },
+    {
+      "task": "independent_check",
+      "requested_model": "gpt-6-sol",
+      "requested_effort": "medium",
+      "status": "finished"
+    },
+    {
+      "task": "design_opinion",
+      "model": "claude-fable-5-2",
+      "effort": "medium",
+      "session_id": "134d6054-2996-4117-bf81-f9c132a3df70",
+      "status": "exited"
+    }
+  ],
+  "resources": {
+    "gpu": false,
+    "new_images": 0,
+    "readout_graph_bytes_two_executions": 226305006,
+    "fable_list_price_usd": 11.804149,
+    "actual_account_charge_unknown": true
+  },
+  "heartbeat": "PAUSED",
+  "automatic_successor": false
+}
