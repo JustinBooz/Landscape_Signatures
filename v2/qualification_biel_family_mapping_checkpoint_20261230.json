@@ -1,0 +1,114 @@
+{
+  "status": "complete_at_registered_descriptive_scope",
+  "date": "2026-12-30",
+  "authorization": "User Continue after additive-map checkpoint",
+  "report": "v2/biel_family_mapping_20261230.md",
+  "contract": "v2/biel_family_mapping_contract_20261230.md",
+  "viewer_url": "http://127.0.0.1:8771",
+  "evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/family_map",
+  "population": {
+    "panoramas": 2600,
+    "faces": 10400,
+    "core_targets": 1212,
+    "sparse_relations": 1239761,
+    "protected_test": 0
+  },
+  "resources": {
+    "extraction_seconds": 339.2693504090421,
+    "source_member_logical_bytes": 16262043200,
+    "derived_selected_row_bytes": 218576800,
+    "output_bytes": 13138168991,
+    "peak_rss_kib": 14118788,
+    "gate_forecast_GiB": 8,
+    "available_memory_at_launch_GiB": 98,
+    "extraction_attempts": 1
+  },
+  "checks": {
+    "source_fixture": "independent full dense/sparse coefficient and attention/relation replay PASS",
+    "actual_consumer": "all identities and relation joins; selected6rows/5querytypes/3extents PASS",
+    "attention_aggregation": "six selected raw face-record means and support sums exact PASS",
+    "ui": "all five families,reference,radius,normalization,context highlight PASS",
+    "claude_fable": "bounded design opinion,dispositions; not source numerical validation"
+  },
+  "deviations": [
+    "named5.69MBmanifest searched before sizecheck",
+    "13.47GiBRSS vs8GiBforecast,ample physical headroom",
+    "two full-checker harness failures before coordinator-approved bounded completion using unchanged2e-12 tolerance",
+    "fixture adaptercodehash not recorded originally;rawoutputs retained/fullrun sourcebound",
+    "viewer port conflict resolved by preserving unrelatedservice and using8771"
+  ],
+  "limits": [
+    "conditional old four-view geometry/source chain;oldpixels not rerendered",
+    "Biel exact-k sparse dictionary separate from national",
+    "part-distributed attention and within-face relationship scope",
+    "no named landscape qualities,network utility,human-scale calibration or national transfer conclusion"
+  ],
+  "source_sha256": {
+    "scripts/landscape_qualification/national/biel_family_map.py": "f551569d92948a63ee09e057fa41c113d6b8015e0c1119680c2982525b750629",
+    "scripts/landscape_qualification/national/test_biel_family_map.py": "342b07c745f809a6a83e7bd38282b1ec18f28e072d8e5dcf75139c2e0f50d849",
+    "scripts/landscape_qualification/national/biel_family_query.py": "57132e2610ecd5d594c33e9576b4e713b1536c67540ed3f81646d0ef2e5ad269",
+    "scripts/landscape_qualification/national/test_biel_family_query.py": "c71388e2f301ceabcaac6b8f06214b89ca6bb03deb150508144095dc6e7858d6",
+    "scripts/landscape_qualification/national/check_biel_family_map.py": "412189d7a7761501d09b3c7cede253f4612ae7a24a9ea43d024ebc4d8e71ca2d",
+    "scripts/landscape_qualification/national/check_biel_family_query.py": "6ddc48daf4e0bc7491fc98636f2f097407dd3b7a7e050c47c5d2d9f948cf8833",
+    "scripts/landscape_qualification/national/check_biel_family_aggregation.py": "1d2ebcbc89c836d63852c5cf78a02fd0c33cd8fc396aa0ac20cd2b10dbd7579e",
+    "scripts/landscape_qualification/national/serve_biel_family_map.py": "d88f52c5a75d7b3cdf91fc6cf2448e10fe5273f95f8a9a036592469b6e92cad7",
+    "scripts/landscape_qualification/national/biel_family_map.html": "e6d08aeecc70ff6ebc7fae8bc6b3a6c4b809b937c5246ff96a1c0cee2dfd9b19"
+  },
+  "receipts": {
+    "full/manifest.json": {
+      "bytes": 3850,
+      "sha256": "3055a6ff2a96007939ff7c5678604f5aa2cbab8beb32fb4c2b89573ac410d94f"
+    },
+    "fixture/manifest.json": {
+      "bytes": 21550,
+      "sha256": "2b77ece82cf4624135423d833463e408356ade4d0b02b0bfe95394150e74edc7"
+    },
+    "independent_fixture/check.json": {
+      "bytes": 5600,
+      "sha256": "e82127ea10b6905487ab89426dff9061ba5d70a4449dc0fd4d8df4c7e53f2098"
+    },
+    "independent_fixture/opinion.md": {
+      "bytes": 3181,
+      "sha256": "2488edb706151334afc811f5c25c3713b4fe57f0d0d502d0bded58051dc9f497"
+    },
+    "query_check/fixture_check.json": {
+      "bytes": 5374,
+      "sha256": "65992aafacb1635bcadaa29147a57185c3438d90773b372e07c03cb3e72f34f3"
+    },
+    "query_check/full_check.json": {
+      "bytes": 33711,
+      "sha256": "bcbd94b7f0f2d4ce49dc21c970584872f3091da2904732f7a031b1120f6716ed"
+    },
+    "query_check/aggregation_check.json": {
+      "bytes": 830,
+      "sha256": "e606ffa162881825e224be69d89d437f2206f76edd3c7c0963f384d460da9e0f"
+    },
+    "query_check/opinion_full.md": {
+      "bytes": 3907,
+      "sha256": "b056671b63f445a1c74f3356bd6c98f2e76ee94b1e98e0580acc45ad3a480bb1"
+    },
+    "fable/receipt.json": {
+      "bytes": 560,
+      "sha256": "9c5675d95439711f9371c096ca9fa15dcaa8fbe580079e99479f6e95e51c5696"
+    },
+    "fable/opinion.md": {
+      "bytes": 5010,
+      "sha256": "b0a63711c3079075c01b12ac297f232506bd066e581f93c984bf1a84d5486193"
+    },
+    "fable/disposition.json": {
+      "bytes": 1028,
+      "sha256": "2413c99e2d1d8ae871de32b892f0bf1cddee3b4f97bca104af09e66f1055c5e8"
+    },
+    "references.json": {
+      "bytes": 2099,
+      "sha256": "47c30a27d5c1ca76107275f78f2e9c03edf94df93676dee2a21a3e90c05c3490"
+    },
+    "ui_check.json": {
+      "bytes": 841,
+      "sha256": "604fb76b98494d05a7ca101c4a959b060623e0d3784f5d2e58d2ea7bb7e87c2e"
+    }
+  },
+  "heartbeat": "PAUSED",
+  "successor": "not launched",
+  "created_utc": "2026-12-30T17:48:57.356711+00:00"
+}
