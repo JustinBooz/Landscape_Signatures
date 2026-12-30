@@ -1,4 +1,4 @@
-# Panoramas, visibility and movement: a multiscale landscape representation
+# Body-indexed panorama embeddings and their spatial relationships
 
 30 December 2026. **Parallel research design; not an implemented graph or a new empirical result.**
 This track extends Step 9's panorama instrument without replacing its pending physical
@@ -6,18 +6,61 @@ crop-phase/resolution qualification. The user requested a literature-grounded wa
 organize, embed and aggregate panoramic descriptions from streets to Switzerland,
 anchored in how people encounter and move through landscapes. Automation remains paused.
 
-The proposed object is a **geographic graph with separate visibility and movement
-relations**, carrying the five panorama representation families as distinct attributes.
-It should describe a place, the landscape accessible around it, and the changes a
-person encounters along a route. The graph does not presume that connected places look
-similar. That is a hypothesis to test on the original measurements.
+**User clarification, 30 December:** the target is an embedding space indexed to the
+human body's relation to its surroundings. Navigation prediction is not the target.
+The primary unit is a situated visual field; visibility and movement graphs connect
+such fields and their transformations. They do not supply the embedding's meaning
+through route centrality or arbitrary geographic aggregation.
 
 ## 1. The scientific question
 
-At a fixed geographic separation, do places with uninterrupted sightlines or overlapping
-views share more visual structure? Does connection along a traversable route explain
-additional continuity? How do these relationships change with distance, travel time,
-movement mode, terrain, urban form and representation family?
+Can each family describe **how landscape content is arranged around an observer**,
+and how that arrangement persists or changes as the observer turns, changes posture
+or moves? Can these descriptions be related across places and across scales of bodily
+encounter, without prescribing a grid size as the definition of a meaningful place?
+The earlier emphasis on route-conditioned neighborhood summaries is subordinate to
+this objective. Proximity/visibility contrasts remain useful tests of continuity, not
+the organizing scientific aim.
+
+The representation should preserve continuous relations: angular extent and separation,
+elevation relative to a qualified upright frame, surrounding enclosure/openings,
+ground/horizon structure, occlusion, and depth or body-relative distance only where
+geometry supports it. Ground continuity and perceptual transitions can distinguish two
+places with similar content. A panorama contains available visual structure over its
+supported band; it is not one instantaneous human gaze or a complete bodily experience.
+
+**Heading agnosticism removes an arbitrary compass/start direction, not spatial
+organization.** Keep a cyclic directional field and its internal relationships. A
+comparison summary may be invariant to jointly rotating that field. Front/left/right
+relative to a body require a declared bodily orientation; they must not be invented
+from crop indices. Actual gravity, camera height and ground registration remain
+qualification requirements for claims that depend on them.
+
+**Scales should index perceptual or action relationships.** Use continuous visual angle,
+supported occlusion/range and the change produced by specified observer displacements;
+where metric geometry and a stated body model exist, dimensionless ratios such as
+clearance/body width or surface height/eye height are meaningful candidates. Do not
+impose universal personal/action/vista metre bins or infer action capability from
+appearance alone. Numerical resolution still exists as an approximation and needs
+convergence/sensitivity checks; it must not define the scientific scale by itself.
+Bodies differ in height, posture and mobility. A reference body is an explicit modeling
+choice, not a claim about every person.
+
+A concrete family readout would take **frozen regional measurements + observer-relative
+geometry + their relations**, rather than only average neighboring image vectors. Keep
+content and geometry identifiable; compare content-only, geometry-only and their joint
+relational representation on matched observations. Preserve all original family spaces.
+Any learned auxiliary embedding is a new readout with its own held-out validation, not a
+replacement for the programme's native-geometry results. First instantiate what the
+existing cached rays, masks and relations support; do not assume unavailable metric
+geometry or gravity to make the description appear embodied.
+
+Higher-scale structure would express the **persistence and transformation of these
+situated fields**: what stays present over successive viewpoints, what is revealed or
+occluded, and where enclosure, visual organization or common horizons change. A graph
+records supported transitions and common visible structure. Regional/national summaries
+then describe distributions and connections of such fields. The graph's organization
+can be useful without predicting destinations, optimal routes or traffic flows.
 
 Three relations can disagree:
 
@@ -32,9 +75,10 @@ straight-line distance certifies any of them.
 
 The contribution to Landscape Signatures would be an account of **where visual patterns
 persist, where they change, and over which spatial relationships they form coherent
-contexts**. This need not yield discrete regions. Useful outputs include route-specific
-correlation lengths, persistent transitions, heterogeneous neighborhoods and differences
-between the geographically present landscape and the landscape encountered during travel.
+contexts**. This need not yield discrete regions. Useful outputs include observer-displacement response profiles, persistent visual
+contexts, changes of enclosure and occlusion, and distributions of bodily indexed
+landscape structure across Switzerland. Movement exposure is an optional context, not
+the primary embedding target.
 
 ## 2. Literature that determines the design
 
@@ -45,6 +89,10 @@ as a Swiss parameter.
 
 | Source | Evidence and implication | Boundary |
 |---|---|---|
+| [Gibson, 1979, *The ecological approach to visual perception*](https://www.routledge.com/The-Ecological-Approach-to-Visual-Perception-Classic-Edition-1st-Edition/Gibson/p/book/9781315740218) | Conceptual foundation: surrounding optical structure, surfaces and opportunities for action are specified relative to an observer in an environment. | Informs the design; neither validates our embeddings nor makes a static car panorama equivalent to embodied vision. |
+| [Warren, 1984, stair-climbing affordances](https://pubmed.ncbi.nlm.nih.gov/6238127/) and [Warren & Whang, 1987, aperture passage](https://pubmed.ncbi.nlm.nih.gov/2958586/) | Experiments relate environmental dimensions to bodily dimensions and action transitions. Motivate body-relative relations instead of arbitrary map bins. | Task/population-specific evidence; not universal human thresholds or a license to infer actual affordances from uncalibrated photographs. |
+| [Sinai, Ooi & He, 1998, *Terrain influences the accurate judgement of distance*](https://doi.org/10.1038/26747) | Manipulated ground continuity affected distance judgments. Ground and occlusion structure matter to a body's spatial relation to scenes. | A specific psychophysical result, not proof of our proposed landscape metric. |
+| [Cutting & Vishton, 1995, *Perceiving layout and knowing distances*](https://wmit-pages-prod.s3.amazonaws.com/wp-content/uploads/sites/316/2025/05/13123210/CuttingVishton1995.pdf) | Original theoretical synthesis distinguishes observer-relative distance regimes through availability of perceptual information. | A framework rather than a new experiment; its categories are not fixed universal radii to import into the graph. |
 | [Turner, Doxa, O'Sullivan & Penn, 2001, *From isovists to visibility graphs*](https://doi.org/10.1068/b2684), [UCL text](https://discovery.ucl.ac.uk/id/eprint/160/1/turner-doxa-osullivan-penn-2001.pdf) | Defines graphs of mutually visible positions; includes a building-use comparison. Gives the visibility relation its own geometric meaning. | Architectural case evidence, not a universal outdoor movement law; visibility and permeability differ. |
 | [Llobera, 2003, *Extending GIS-based visual analysis: the concept of visualscapes*](https://dusk.geo.orst.edu/prosem/PDFs/visualscapes.pdf) | A spatial representation of visual structure and exposure extends the approach into terrain and landscapes. | A method/concept, not direct validation of people's routes or of image embeddings. |
 | [Shatu, Yigitcanlar & Bunker, 2019, *Shortest path distance vs. least directional change*](https://www.sciencedirect.com/science/article/pii/S0966692318303867) | Brisbane walking-route comparison supports testing distance and directional change separately. | Local reported routes do not establish universal angular weights. |
@@ -144,9 +192,9 @@ These are related descriptions of shared imagery, not five independent modalitie
 Use the same graph and identical observations for family comparisons; also report each
 family's available coverage. Never fill absent national attention/relationships with zeros.
 
-## 4. Organize, embed and aggregate at several scales
+## 4. Relate situated embeddings across scales
 
-### First, three distinct estimands
+### Secondary summaries, after the body-indexed readout
 
 - **Location character:** a balanced description of sampled places or sampled network
   length. Repeated driving passes must not increase a location's landscape weight.
@@ -176,7 +224,7 @@ fit/select them on development data, measure approximation error against the ori
 kernel on a bounded independent panel and retain the native comparisons. Such a summary
 does not replace native geometry for the programme's full-data topology claims.
 
-### Then, a movement-conditioned extension
+### Optional movement-conditioned extension
 
 For a specified policy `pi`, let `P_pi` be transitions between movement states. Turning
 costs require the incoming edge; destination-directed navigation needs a destination or
@@ -210,9 +258,18 @@ mobility-derived region is an organizing context, not an asserted natural landsc
 
 ## 5. Tests before adopting the representation
 
+The primary representation comparison follows the user correction: does explicit
+observer-relative structure capture repeatable organization and changes under observer
+displacement beyond content-only and geometry-only baselines? Include controlled
+same-content rearrangements, arbitrary-yaw relabelling, physical crop changes, and
+independent nearby observations with occlusion/ground geometry where available.
+Numerical invariance is engineering evidence; human perceptual relevance remains a
+separate empirical claim. Neural attention is never substituted for human attention.
+The geographic/network contrasts below are supporting tests of how these fields relate.
+
 ### A. Does visibility explain similarity beyond proximity?
 
-The first result should use **unsmoothed** panorama measurements. Within geographic
+This supporting geographic comparison uses **unsmoothed** panorama measurements. Within geographic
 distance bands, deliberately seek a two-by-two table: visible/occluded × short/long
 network route for one declared mode. The most informative cells are **visible but far
 along the network** and **occluded but near along the network**. A same-street comparison
@@ -339,25 +396,27 @@ caps. Each is a separate reviewable work item, not an unattended schedule.
 | Task | Concrete deliverable / acceptance | Dependency and indicative effort |
 |---|---|---|
 | G0, this task | Literature-to-design synthesis, local resource inventory and critical second opinion; empirical claims separated from proposals | Completed at design scope in this turn |
-| G1, bind local pair predicates | One selected area; sparse candidate list with Euclidean distance, one-mode network distance and uncertain visibility, independently checked geometry examples, dates and measured cost; outcome-blind discordant-cell/dependency table | Network/geometry availability; approximately 0.5–1 working day once inputs are accessible |
-| G2, first scientific contrast | Distance-matched visibility/network contrasts for every supported family, uncertainty and repeat/provider sensitivities; one concise figure showing agreement/disagreement and unsupported cells | G1 and Step 9 physical crop qualification; roughly 1–2 working days after input/support admission |
-| G3, context representation | Same-population comparison of geographic, network and visual context summaries; approximation/coverage report and held-out prediction | G2, frozen training/validation split; roughly 1–2 working days |
-| G4, behavioral and scale transfer | Calibrated route-policy comparison if observed movement is accessible; otherwise labelled scenarios; city-to-rural/regional transfer and national sparse-storage forecast | Data access and G2/G3; separately sized after the local measurements |
+| G1, specify and instantiate observer-relative structure | Exact five-family feature/geometry contract, supported and unavailable bodily relations, declared reference frame/body assumptions, and a small comparison panel preserving original measurements; no arbitrary radius defines its units | Existing cached geometry plus qualification of any added ground/depth; approximately 0.5–1 working day after scope admission |
+| G2, first representation contrast | Content-only, geometry-only and joint observer-relative readouts on identical observations; repeatability, rearrangement and displacement response with uncertainty. Visibility/network discordance is a supporting contrast where identifiable | G1 and Step 9 physical crop qualification; roughly 1–2 working days after input/support admission |
+| G3, connect situated fields | Preserve common visible structure, changes of occlusion/enclosure and transition distributions across observer positions; compare against ordinary spatial aggregation on common support | G2 and qualified inter-view geometry; effort measured at handoff |
+| G4, scale transfer | City-to-rural/regional transfer of observer-relative descriptions and their connections; national sparse-storage forecast. Movement weighting only if useful to the declared landscape question | Data access and G2/G3; separately sized after the local measurements |
 
 G1 should exploit existing Biel/Zürich caches where support permits and inspect rural/
 alpine feasibility without assuming all five families exist there. Its dataset size is
 set from eligible independent locations and measured costs, not the number of pairwise
 edges. G2's geographic replication and precision requirements are frozen at the G1
 handoff; a single-area development contrast is not a publication-level national test.
-G1/G2 do not require agent simulation, a complete multiplex graph, graph embeddings or
-a measured shared-surface field. Their endpoint is one eligibility table and one effect
-figure. The broader schema exists to make later aggregation compatible with this test.
+G1/G2 do not require navigation simulation or a complete multiplex graph. Sparse
+proximity/network/visibility predicates can support their comparison panel; they no
+longer constitute the primary representation deliverable. The earlier discordant-pair
+support design remains available as a subordinate geographic test.
 If a family has no reliable signal or a geometry source cannot resolve LOS, report that
 specific limitation and continue other supported comparisons. Do not build an elaborate
 agent simulator before the local hypothesis has been tested.
 
-The immediate next decision is which supported local area and geometry/network source
-to bind for G1. No G1 execution, new inference, collection or heartbeat restart is
+The immediate next design decision is which observer-relative relations can be
+instantiated faithfully from the existing measurements, and which require qualified
+ground/depth/body geometry. Network source selection is secondary. No G1 execution, new inference, collection or heartbeat restart is
 launched by this document. The main programme remains Step 9, with the cached panorama
 readout completed at its [documented scope](step9_cached_panorama_readout_20261230.md).
 
@@ -372,6 +431,8 @@ Local evidence root:
 - `fable/`: actual resumed Claude Fable session's supplied-design critique, status and receipt.
 - `review_disposition.json`: coordinator decisions on the critique.
 - `checkpoint.json`: final artifact hashes, scope and publication state.
+- `embodiment_revision.json`: user-corrected body-indexed objective and revised artifact
+  binding; the original checkpoint above remains the earlier design's historical record.
 
 Claude Fable reviewed the supplied design in the existing resumable session, with tools
 disabled; this was methodological critique, not independent literature verification or
@@ -383,3 +444,11 @@ pairs and shared-surface strata were also separated from the minimal first compa
 
 Literature/source review and schema design are completed work. New spatial relationships,
 human movement correspondence and added landscape predictive value remain unmeasured.
+
+**Framing correction review:** the user clarified the objective after the original
+Fable review. A bounded Sol Medium critique independently distinguished a situated
+visual field from a navigation node, coordinate-origin invariance from loss of
+direction, and supported body-relative cues from unmeasured human affordances. The
+coordinator checked the ecological/body-scaling sources above and updated the design.
+The earlier Fable critique applies to the supporting geographic tests; it has not
+independently validated this revised body-indexed embedding. No new measurements ran.
