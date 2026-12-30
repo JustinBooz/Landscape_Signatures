@@ -1,0 +1,288 @@
+{
+  "schema": "october_models_review_checkpoint/1",
+  "completed_at": "2026-12-30T17:30:32.979632+00:00",
+  "status": "review_complete_no_new_empirical_model_evaluation",
+  "authorization": "User Continue and review the models I developed in October to see if they offer any insight",
+  "programme_step": 9,
+  "question": "Which October models and accepted findings should inform the panorama representation and geographic-context work now?",
+  "findings": {
+    "october_arrangement": "Accepted reconstruction advantage remains valid in the original crop instrument; new panorama conditional repeat-place increment remains unresolved.",
+    "reusable": "Frozen axes/decoder and separate visual state, Biel content and arrangement access, distributional geographic controls, campaign-proxy holdouts, observed-versus-modelled distinction.",
+    "measurement_boundary": "National thresholded sparse codes and Biel exact-k student codes are distinct, as are patch attention and part attention; old weights/labels do not automatically apply to new spherical summaries.",
+    "national_geographic_status": "Both first national comparison and later FINAL_E complete; later aggregate read from saved report, no new final outcome evaluation.",
+    "not_recommended_now": "No new backbone extraction, dictionary fit, bottleneck or geographic-model retraining from this review alone.",
+    "fable_shortcut": "Exact K2 partition does not isolate arrangement: fixed-phase amplitude-only counterexample yields positive cross-channel recurrence."
+  },
+  "next_work": {
+    "already_in_parallel": "Five-family mapping adapter in the Spatial heuristic thread, with source distinctions communicated.",
+    "proposed_not_built": "v2/FUTURE_WORK.md#october-model-transfer-follow-on-30-december-2026",
+    "automatic_successor": false
+  },
+  "reviews": {
+    "luna_inventory": {
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "reported_source_bytes": 136344,
+      "limit_bytes": 250000,
+      "limit_met": true,
+      "scope_qualification": "Git/date inventory incomplete; root supplemented using dated accepted reports and release manifests."
+    },
+    "sol_biel_review": {
+      "model": "gpt-6-sol",
+      "effort": "medium",
+      "attribution": "Assigned existing Sol reviewer; runtime did not expose fresh model receipt",
+      "limit_bytes": 300000,
+      "known_size_subtotal_bytes": 1028435,
+      "additional_comparison_json_bytes_approx": 47000,
+      "limit_met": false,
+      "disposition": "Stopped further source expansion; used evidence already read and recorded the breach separately from conclusions."
+    },
+    "fable": {
+      "session_id": "134d6054-2996-4117-bf81-f9c132a3df70",
+      "pid": 2274226,
+      "started_at": "2026-12-30T17:23:09.291074+00:00",
+      "model": "claude-fable-5-2",
+      "effort": "medium",
+      "scope": "October models reuse and next-analysis interpretation; no new numerical replay",
+      "dollar_limit": null,
+      "returncode": 0,
+      "status": "exited",
+      "wall_seconds": 50.86723991506733,
+      "subtype": "success",
+      "reported_list_price_usd": 7.5874666,
+      "account_credit_charge_unknown": true
+    },
+    "root_synthetic_check": {
+      "schema": "october_review_k2_known_answer/1",
+      "scope": "Synthetic algebra check of Fable interpretation; no observed panorama outcomes read",
+      "fixed_phase_all_channels_all_places": 0,
+      "place_i_amplitudes": [
+        2,
+        1
+      ],
+      "place_j_amplitudes": [
+        1,
+        1
+      ],
+      "visits": "Identical within place; only amplitudes differ across places",
+      "raw_repeat_C": {
+        "total": 11.0,
+        "within_channel": 9.0,
+        "cross_channel": 2.0
+      },
+      "unit_normalized_repeat_C": {
+        "total": 0.19999999999999996,
+        "within_channel": 0.18000000000000005,
+        "cross_channel": 0.019999999999999907
+      },
+      "finding": "A positive cross-channel recurrence occurs with identical relative phases everywhere. It cannot alone establish place-specific relative arrangement beyond per-atom amplitudes/content. The algebraic partition is valid; that proposed interpretation is too strong.",
+      "retry_history": [
+        "Initial call used system Python lacking numpy; no arithmetic or data reads occurred. One targeted retry used the project conda runtime."
+      ]
+    }
+  },
+  "scope": {
+    "new_empirical_replay": false,
+    "model_weights_loaded": false,
+    "gpu_jobs": 0,
+    "new_collection": false,
+    "outer_test_access": false,
+    "data_deleted": false,
+    "paid_compute": false,
+    "root_read_volume": "not instrumented; named index/source/JSON reads only",
+    "actual_llm_charges": "unknown",
+    "fable_list_price_usd": 7.5874666
+  },
+  "sources": [
+    {
+      "path": "v2/multilevel_axis_model_design_20261001.md",
+      "bytes": 46323,
+      "sha256": "7abcd244110219a981c0bc95cc04ca6950fc0b7a49035f42a50db287708887f2"
+    },
+    {
+      "path": "v2/biel_field_multiscale_recipe_20261019_r3.md",
+      "bytes": 15124,
+      "sha256": "947597f2f3fcfc42d7062a6b8adefc4e1d8b8fd9c0b5028c535858de6ae71db8"
+    },
+    {
+      "path": "v2/biel_field_shared_campaign_recipe_20261020.md",
+      "bytes": 25751,
+      "sha256": "1ac4b029472e839bb80aedac731c0e26ebe0fbca255a567c07aa0d6283486a83"
+    },
+    {
+      "path": "v2/biel_visual_graph_tool_engineering_plan_20261022.md",
+      "bytes": 21433,
+      "sha256": "5266d745cb54bc8f656b48499d5ab26643e999dbacc55c539177028c6a893665"
+    },
+    {
+      "path": "v2/biel_field_campaign_plan_72h_20261016.md",
+      "bytes": 8628,
+      "sha256": "db23d08286d60417cc957c20f02c8d9972e54abd38dfdec225deb8a9490f51d9"
+    },
+    {
+      "path": "v2/swiss_national_geographic_improvement_plan_20261021.md",
+      "bytes": 25817,
+      "sha256": "50031270a707c33d298cf13a527f993a87140f55b7bcc3683ad4b5cdea2f16a2"
+    },
+    {
+      "path": "v2/step9_repeat_validation_results_20261230.md",
+      "bytes": 10328,
+      "sha256": "4a4c9799d89d2ce6745b16a14e4adac26e90441f58f34d356eb880bc0f474a0d"
+    },
+    {
+      "path": "v2/step9_augmentation_20261230.md",
+      "bytes": 13776,
+      "sha256": "b518aa87c9a0843e6649f911aded61501d94848fab1f2af7cb1b8b11099db01f"
+    },
+    {
+      "path": "v2/step9_cached_panorama_readout_20261230.md",
+      "bytes": 11478,
+      "sha256": "1eb64252861718cd4e73b6ed8aabf17af7300460da701a728308df029e04ee7b"
+    },
+    {
+      "path": "graph_pipeline/attention_lane/place_model/eval3/data3.py",
+      "bytes": 7876,
+      "sha256": "88560c8b8d7aa3e3fd391c9bc6a110f41196cb5329a1a666375edc4d12c276a1"
+    },
+    {
+      "path": "scripts/cloud/biel/teacher_core.py",
+      "bytes": 8217,
+      "sha256": "a14aa5deee494043a9684b3ef97bf3aa5bbfd9c4d838718339ee60b4772912fd"
+    },
+    {
+      "path": "scripts/landscape_qualification/national/step9_repeat_analyze.py",
+      "bytes": 35788,
+      "sha256": "bca6131ddc5f6243ef55aa00406fc68aab54c89ce4a263f00e595a99f9ed7533"
+    },
+    {
+      "path": "v2_data/geographic_predictor_improvement_20261021/FINAL_E.json",
+      "bytes": 88397,
+      "sha256": "1569c5491dc70fb312850654de477ad63ebda7e71196f34da2969520f2cfacd4"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_1/mlaxes_local2048_release_20261007/production/final.json",
+      "bytes": 229856,
+      "sha256": "94fb68f67ba0491547bac2b430d1fe401383cef8188a5fa1e5858c1aac2b74a7"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_1/mlaxes_local2048_release_20261007/release/freeze.json",
+      "bytes": 45317,
+      "sha256": "a9ac4171b80cb13f05a0d9509c09d8a99ce63d08b9199f4154ea81ddb7031c56"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/october_model_review_20261230/inventory.json",
+      "bytes": 8274,
+      "sha256": "cbebb1bd19a1ddbeb52762e52e5dba5ab75c052a3be202c9e51a0dc886a66c4d"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/october_model_review_20261230/biel_review.md",
+      "bytes": 11027,
+      "sha256": "40a1a7c3ab3a1c1802afc00439f50a2ad02b336bd2537ee06f71069a946c554d"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/october_model_review_20261230/retained_artifacts.json",
+      "bytes": 1979,
+      "sha256": "a92a8f4e14f8c0513e7f0d976806ec68368c0ddeb05fe41a48312d9895ee64a8"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/october_model_review_20261230/source_extracts.json",
+      "bytes": 26207,
+      "sha256": "ccb23963fac7b1e87721a02245a1e5e435fb84c0ec9a3a70974f854c8d2ac9d8"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/october_model_review_20261230/k2_known_answer.json",
+      "bytes": 1055,
+      "sha256": "194b2a431b49a4d3d8b246b361726e24e4d218393fdbad0f08685f697e146be7"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/october_model_review_20261230/fable/prompt.txt",
+      "bytes": 6637,
+      "sha256": "3fc8bfeac50c1b9efe760b5778f3123598bb319ef4741d9b3e4a2de75ad9f4f7"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/october_model_review_20261230/fable/receipt.json",
+      "bytes": 482,
+      "sha256": "d24339644d684fb47f133255ccae93ddd98d130209973cdd4bb838640d2c8edb"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/october_model_review_20261230/fable/opinion.md",
+      "bytes": 4997,
+      "sha256": "51ccd28ec99f1d0c2d781c3adb64c4c083c0d04a0c80081b17299f060b4917f2"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/october_model_review_20261230/fable/disposition.json",
+      "bytes": 2013,
+      "sha256": "063c99a2e07a4cd585d95c0195f09f9260d7b17505b557be115d0be515fccae6"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/october_model_review_20261230/fable/run_review.py",
+      "bytes": 1452,
+      "sha256": "8bace4530d3cef0bf884fb72a78e3bc0565389853862cc538d8b1705ac56a39f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/october_model_review_20261230/publication_checks.json",
+      "bytes": 490,
+      "sha256": "5130ff13d151bd2d4407434563b4b3e67c1abd9801b33b1b98c3bdff9b097388"
+    }
+  ],
+  "retained_model_artifacts": [
+    {
+      "role": "axes",
+      "path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl_multilevel_axes_20261002/production/axes/9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475/axes.npz",
+      "exists": true,
+      "bytes": 35752718,
+      "inspection": "metadata stat only; no model tensor load"
+    },
+    {
+      "role": "state",
+      "path": "/media/jubooz/EXTERNAL_1/mlaxes_local2048_release_20261007/production/axes/9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475/state_two_component.pt",
+      "exists": true,
+      "bytes": 14522974636,
+      "inspection": "metadata stat only; no model tensor load"
+    },
+    {
+      "role": "visual_state",
+      "path": "/home/jubooz/landscape_signatures/graph_pipeline/outputs_v2_vitl_multilevel_axes_20261002/production/axes/9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475/patch_state.pt",
+      "exists": true,
+      "bytes": 621040793,
+      "inspection": "metadata stat only; no model tensor load"
+    },
+    {
+      "role": "geographic_head",
+      "path": "/media/jubooz/EXTERNAL_1/mlaxes_local2048_release_20261007/geographic_production/joint_seed_heads.pt",
+      "exists": true,
+      "bytes": 13901933867,
+      "inspection": "metadata stat only; no model tensor load"
+    },
+    {
+      "role": "biel_v3",
+      "path": "/home/jubooz/landscape_signatures/v2_data/biel_full_local_20261013_r2/fit/full_model.pt",
+      "exists": true,
+      "bytes": 81346515,
+      "inspection": "metadata stat only; no model tensor load"
+    },
+    {
+      "role": "biel_shared_pooled",
+      "path": "/media/jubooz/EXTERNAL_2/biel_field_shared_campaign_production_20261020/pooled/pooled.json",
+      "exists": true,
+      "bytes": 25330,
+      "inspection": "metadata stat only; no model tensor load"
+    },
+    {
+      "role": "biel_joint_pooled",
+      "path": "/media/jubooz/EXTERNAL_2/biel_joint_field_production_PLANNED/pooled/pooled.json",
+      "exists": true,
+      "bytes": 66424,
+      "inspection": "metadata stat only; no model tensor load"
+    }
+  ],
+  "report": {
+    "path": "v2/october_models_review_20261230.md",
+    "bytes": 11101,
+    "sha256": "811b4ae0087f0ab82cf212cbd37f5eabd261e9a66ca528be8f32cd2d8e9aa040"
+  },
+  "heartbeat": "PAUSED",
+  "national_goal_complete": false
+}
