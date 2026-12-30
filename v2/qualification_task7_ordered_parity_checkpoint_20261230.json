@@ -1,0 +1,535 @@
+{
+  "schema": "qualification_task7_ordered_parity/1",
+  "status": "execution_closed_parity_failed",
+  "at": "2026-12-30T00:22:10.264389+00:00",
+  "report": "v2/task7_ordered_parity_20261230.md",
+  "evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_ordered_parity_20261230",
+  "scope": "Three retained same-capture faces1,2,3; no new image decode/vision forward; face0excluded",
+  "comparison": {
+    "excluded_face_0": "not supplied to bridge; no all-four parity claim",
+    "faces": [
+      1,
+      2,
+      3
+    ],
+    "passed": false,
+    "rows": [
+      {
+        "bitwise_equal": false,
+        "computed_supported": true,
+        "face_index": 1,
+        "finite_pattern_match": true,
+        "max_abs_error": 0.004518254310823977,
+        "passed": false,
+        "reference_max_abs": 0.2025453746318817,
+        "reference_supported": true,
+        "relative_l2": 0.049859503201979925,
+        "support_bits_match": false,
+        "threshold": 1e-06
+      },
+      {
+        "bitwise_equal": false,
+        "computed_supported": true,
+        "face_index": 2,
+        "finite_pattern_match": true,
+        "max_abs_error": 0.0034686699509620667,
+        "passed": false,
+        "reference_max_abs": 0.17253492772579193,
+        "reference_supported": true,
+        "relative_l2": 0.04011470335226021,
+        "support_bits_match": false,
+        "threshold": 1e-06
+      },
+      {
+        "bitwise_equal": false,
+        "computed_supported": true,
+        "face_index": 3,
+        "finite_pattern_match": true,
+        "max_abs_error": 0.0036829467862844467,
+        "passed": false,
+        "reference_max_abs": 0.18168982863426208,
+        "reference_supported": true,
+        "relative_l2": 0.02711766483806424,
+        "support_bits_match": true,
+        "threshold": 1e-06
+      }
+    ],
+    "schema": "national_ordered_parity_comparison_v1",
+    "tolerance_rule": "max_abs_error <= 1e-6 * max(1, reference_max_abs)"
+  },
+  "source_checkpoint": "v2/qualification_national_parity_runner_checkpoint_20261228.json",
+  "attempt_count": 2,
+  "operational_deviation": "Coordinator allowed one startup correction beyond roadmap one-attempt allowance; recorded attention_pass missing pillow_heif, corrected into project standard baukultur_vpr after import-only preflight. Both attempts preserved. No third attempt.",
+  "cause_status": "Unlocalized; changed numerical runtime could cause some or all discrepancy. Original recorded-runtime parity unmeasured.",
+  "attempts": [
+    {
+      "number": 1,
+      "status": "startup_failed_no_scores",
+      "operation": {
+        "at": "2026-12-30T00:13:10.101249+00:00",
+        "exit_code": 1,
+        "stop_reason": null,
+        "wall_seconds": 6.112201050040312,
+        "child_cpu_seconds": 2.377141,
+        "child_rusage_peak_rss_bytes": 1431183360,
+        "sampled_tree_peak_rss_bytes": 912818176,
+        "sampled_tree_peak_vram_bytes": 1457520640,
+        "child_filesystem_input_blocks_512": 3233864,
+        "child_filesystem_output_blocks_512": 8,
+        "sampled_syscall_io_high_water": {
+          "rchar": 1067351300,
+          "wchar": 8355,
+          "read_bytes": 1484619776,
+          "write_bytes": 4096
+        },
+        "sample_count": 3,
+        "output_and_cache_bytes": 4282,
+        "output_accounting": {
+          "owned_bytes": 4282,
+          "regular_file_bytes": 4282,
+          "symlink_entry_bytes": 0,
+          "other_entry_bytes": 0,
+          "symlink_count": 0,
+          "linked_target_apparent_bytes_per_link": 0,
+          "directory_symlink_count": 0,
+          "broken_symlink_count": 0
+        },
+        "sampled_owned_bytes_high_water": 4268,
+        "sampling_limit": "2 second process-tree samples may miss brief peaks or already-exited grandchildren; rusage includes reaped child descendants. rchar is syscall input incl libraries, not exact model/image logical reads and excludes mmap reads. Output/cache owned bytes are apparent regular-file, symlink-entry and other nondirectory entry sizes; directory inodes and allocated block usage are excluded. Linked-target apparent sizes are metadata-only per-link diagnostics, may count the same target repeatedly, and are never included in owned bytes. CUDA allocator peak belongs in child receipt.",
+        "caps": {
+          "wall_seconds": 900,
+          "cpu_seconds": 1800,
+          "rss_bytes": 34359738368,
+          "vram_bytes": 21474836480,
+          "syscall_read_bytes": 12884901888,
+          "output_and_cache_bytes": 134217728,
+          "cpu_affinity_count": 8,
+          "numerical_library_threads": 2,
+          "host_free_floor_bytes": 25769803776,
+          "disk_free_floor_bytes": 42949672960
+        },
+        "complete_command_measured": true
+      }
+    },
+    {
+      "number": 2,
+      "status": "completed_numerical_and_mask_mismatch",
+      "admission": {
+        "schema": "national_ordered_parity_admission_v1",
+        "at": "2026-12-30T00:17:30.399055+00:00",
+        "actual_authorized": true,
+        "purpose": "development_resource_timing_only",
+        "runner_sha256": "f3c774a02137fe03c3a39ea987fa59194f4e45517f193da3ca65ce3f7bdb81d1",
+        "runtime_python": "/home/jubooz/anaconda3/envs/baukultur_vpr/bin/python3.11",
+        "source_sha256": {
+          "scripts/landscape_qualification/national/national_ordered_from_tokens.py": "f3d8b45be2cde079773cf899e4e07117f7729fe4acb49971a40e9c38a0f07491",
+          "scripts/biel_visual_graph/teacher_local.py": "eda2c52303fa158982ca4ddb4faaa57334f7907caa9684892a60cd49607ad5f7",
+          "scripts/one_off/score_study_temporal_images_20261009.py": "437a926ef50859616416e8042f6876a250b62c0c6114b1a4c3da22d36716b3b7",
+          "scripts/archive_ingestion/extract_vitl_patch_stream.py": "5514b395adb5807e1d0c9eee078058bb95d083005920a741c6fa9faa8efeb51a",
+          "graph_pipeline/s36_region_sae.py": "5dd51b62784295d2db61e5154fbb6b15c627489b96be597e08167062ccab145f",
+          "graph_pipeline/explanatory_axes/multilevel/model.py": "7c5a442f14d799f2d5c1ddee49de813b288501abc2c46d4e73ee7dca9c6597a9",
+          "graph_pipeline/explanatory_axes/multilevel/schema.py": "259a045c0c551ead4b4877af7f0cf638c6999af44a9e2e57f86e2169254ae446",
+          "scripts/one_off/build_exterior_mask_v1.py": "bd448301988edd8fd2679bc7ad81cba75eed327b6066104f43960dfaa3dc7e50",
+          "scripts/one_off/build_exterior_part_evidence_ledger.py": "16f6f6991c45fddde2f730d70fe8d0692c6c4e31872a9eb4a2d35fd6ef7155a2",
+          "scripts/one_off/diagnose_exterior_region_atom_roles.py": "8a9afe05864cd9e124174a218449b01dd6138c5a94e6d727c0fe34fdbacc421e"
+        },
+        "cache_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_ordered_parity_20261230/operation_runtime_correction/cache",
+        "output": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_ordered_parity_20261230/operation_runtime_correction/run",
+        "card": 1,
+        "operation_directory": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_ordered_parity_20261230/operation_runtime_correction",
+        "caps": {
+          "wall_seconds": 900,
+          "cpu_seconds": 1800,
+          "rss_bytes": 34359738368,
+          "vram_bytes": 21474836480,
+          "syscall_read_bytes": 12884901888,
+          "output_and_cache_bytes": 134217728,
+          "cpu_affinity_count": 8,
+          "numerical_library_threads": 2,
+          "host_free_floor_bytes": 25769803776,
+          "disk_free_floor_bytes": 42949672960
+        },
+        "attempt_limit": 1,
+        "gate_need_gib": 40,
+        "wrapper_sha256": "25fc9ab4571220e14526184dde7c8f1a274c8ee4bb431da0e0e25f7aff7fd8cc",
+        "authorization_condition": "Coordinator explicitly authorized one runtime correction attempt within Task7; previous attempt counts; no further retry.",
+        "design_path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_ordered_bridge_20261228/parity_design.json",
+        "design_sha256": "86c9cb874f50f2b32b79534495cf997c9d1ce7f08cf105b7d4396abd40307286",
+        "input_binding_path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_ordered_bridge_20261228/parity_input_binding.json",
+        "input_binding_sha256": "3cea55004a3b43df2642c7d273a480a85177537fada4fa7f8fe1c9a7eee968ae",
+        "asset_binding_path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_ordered_bridge_20261228/asset_binding/receipt.json",
+        "asset_binding_sha256": "34bd7bda26847528e4fd9d9ea79ddd0067a437364af6933cb3b0edea9637107f",
+        "source_completion_path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_fixed_four_20261228/operation/run/completion.json",
+        "source_completion_sha256": "ed2de3d9e5549e3b4284478154a48105d36ba3a4f23d861b4459a93402de9105",
+        "source_manifest_path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_integration_20261228/bindings/views_432.jsonl",
+        "source_manifest_sha256": "6b5955732c3605ceafc563e2a0893993b0b93087f34c592fe43e10f372b6bb40",
+        "score_inputs_path": "/media/jubooz/EXTERNAL_3/human_study_options_20261009/temporal/scores/INPUTS.json",
+        "score_inputs_sha256": "bcf80aa6833c0f9e039ea0f1c428a20cbb7cb1efb84a6bad06fa025ebbbbd954",
+        "crop_receipt_path": "/media/jubooz/EXTERNAL_3/human_study_options_20261009/temporal/receipts/7e510b2a45cec97fef45cd56.json",
+        "crop_receipt_sha256": "a5abb00c6b3ff73963422241bce2972183ddd949e3e503bde50b2840b2da670f",
+        "command": [
+          "/home/jubooz/anaconda3/envs/baukultur_vpr/bin/python",
+          "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/national_ordered_parity.py",
+          "--run",
+          "--card",
+          "1",
+          "--admission",
+          "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_ordered_parity_20261230/admission.runtime_correction.json",
+          "--design",
+          "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_ordered_bridge_20261228/parity_design.json",
+          "--input-binding",
+          "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_ordered_bridge_20261228/parity_input_binding.json",
+          "--asset-binding",
+          "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_ordered_bridge_20261228/asset_binding/receipt.json",
+          "--source-completion",
+          "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_fixed_four_20261228/operation/run/completion.json",
+          "--source-manifest",
+          "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/resource_route_integration_20261228/bindings/views_432.jsonl",
+          "--score-inputs",
+          "/media/jubooz/EXTERNAL_3/human_study_options_20261009/temporal/scores/INPUTS.json",
+          "--crop-receipt",
+          "/media/jubooz/EXTERNAL_3/human_study_options_20261009/temporal/receipts/7e510b2a45cec97fef45cd56.json",
+          "--cache-root",
+          "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_ordered_parity_20261230/operation_runtime_correction/cache",
+          "--output",
+          "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_ordered_parity_20261230/operation_runtime_correction/run"
+        ],
+        "attempt_history": {
+          "total_authorized_attempts": 2,
+          "attempt_number": 2,
+          "correction_attempt_number": 1,
+          "first_attempt_end": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_ordered_parity_20261230/operation/end.json",
+          "first_attempt_status": "exit_1_before_scoring_missing_pillow_heif_in_attention_pass",
+          "deviation": "Explicit coordinator authorization of one targeted startup correction after first counted attempt; no further retry."
+        },
+        "runtime_change": {
+          "from": "/media/jubooz/DISK_2/conda_envs/attention_pass/bin/python3.11",
+          "to": "/home/jubooz/anaconda3/envs/baukultur_vpr/bin/python3.11",
+          "package_versions": {
+            "torch": "2.12.0.dev20260401+cu128",
+            "numpy": "1.26.4",
+            "pandas": "3.0.1",
+            "pyarrow": "23.0.1",
+            "pillow-heif": "1.3.0",
+            "scipy": "1.17.1"
+          },
+          "startup_preflight_gap": "Prior import-only qualification did not exercise transitive make_batch import; first real run exposed missing pillow_heif. Root independently performed import-only _canonical preflight under corrected runtime."
+        }
+      },
+      "operation": {
+        "at": "2026-12-30T00:19:10.375446+00:00",
+        "exit_code": 2,
+        "stop_reason": null,
+        "wall_seconds": 4.074362113024108,
+        "child_cpu_seconds": 3.760691,
+        "child_rusage_peak_rss_bytes": 1917009920,
+        "sampled_tree_peak_rss_bytes": 1089064960,
+        "sampled_tree_peak_vram_bytes": 1457520640,
+        "child_filesystem_input_blocks_512": 176712,
+        "child_filesystem_output_blocks_512": 248,
+        "sampled_syscall_io_high_water": {
+          "rchar": 1123965190,
+          "wchar": 10789,
+          "read_bytes": 12685312,
+          "write_bytes": 0
+        },
+        "sample_count": 2,
+        "output_and_cache_bytes": 113139,
+        "output_accounting": {
+          "owned_bytes": 113139,
+          "regular_file_bytes": 113139,
+          "symlink_entry_bytes": 0,
+          "other_entry_bytes": 0,
+          "symlink_count": 0,
+          "linked_target_apparent_bytes_per_link": 0,
+          "directory_symlink_count": 0,
+          "broken_symlink_count": 0
+        },
+        "sampled_owned_bytes_high_water": 2940,
+        "sampling_limit": "2 second process-tree samples may miss brief peaks or already-exited grandchildren; rusage includes reaped child descendants. rchar is syscall input incl libraries, not exact model/image logical reads and excludes mmap reads. Output/cache owned bytes are apparent regular-file, symlink-entry and other nondirectory entry sizes; directory inodes and allocated block usage are excluded. Linked-target apparent sizes are metadata-only per-link diagnostics, may count the same target repeatedly, and are never included in owned bytes. CUDA allocator peak belongs in child receipt.",
+        "caps": {
+          "wall_seconds": 900,
+          "cpu_seconds": 1800,
+          "rss_bytes": 34359738368,
+          "vram_bytes": 21474836480,
+          "syscall_read_bytes": 12884901888,
+          "output_and_cache_bytes": 134217728,
+          "cpu_affinity_count": 8,
+          "numerical_library_threads": 2,
+          "host_free_floor_bytes": 25769803776,
+          "disk_free_floor_bytes": 42949672960
+        },
+        "complete_command_measured": true
+      }
+    }
+  ],
+  "cuda_peaks_bytes": {
+    "load": {
+      "allocated": 889590272,
+      "reserved": 891289600
+    },
+    "overall_allocated": 4559172608,
+    "overall_reserved": 4664066048,
+    "score": {
+      "allocated": 4559172608,
+      "reserved": 4664066048
+    }
+  },
+  "independent_output_check": {
+    "at": "2026-12-30T00:19:36.771473+00:00",
+    "scope": "Original saved reference rows and independent scalar arithmetic; no scorer rerun or image-geometry validation",
+    "source_checks": {
+      "reference_scores": true,
+      "reference_bits": true,
+      "reference_evidence": true,
+      "reference_supported": true
+    },
+    "rows": [
+      {
+        "face": 1,
+        "max_abs_error": 0.004518254310823977,
+        "threshold": 1e-06,
+        "relative_l2": 0.049859503201979974,
+        "parity_passed": false,
+        "checks": {
+          "face": true,
+          "max_abs": true,
+          "threshold": true,
+          "reference_max": true,
+          "relative_l2": true,
+          "support_bits": true,
+          "support_status": true,
+          "bitwise": true,
+          "pass_status": true
+        }
+      },
+      {
+        "face": 2,
+        "max_abs_error": 0.0034686699509620667,
+        "threshold": 1e-06,
+        "relative_l2": 0.040114703352260236,
+        "parity_passed": false,
+        "checks": {
+          "face": true,
+          "max_abs": true,
+          "threshold": true,
+          "reference_max": true,
+          "relative_l2": true,
+          "support_bits": true,
+          "support_status": true,
+          "bitwise": true,
+          "pass_status": true
+        }
+      },
+      {
+        "face": 3,
+        "max_abs_error": 0.0036829467862844467,
+        "threshold": 1e-06,
+        "relative_l2": 0.027117664838064253,
+        "parity_passed": false,
+        "checks": {
+          "face": true,
+          "max_abs": true,
+          "threshold": true,
+          "reference_max": true,
+          "relative_l2": true,
+          "support_bits": true,
+          "support_status": true,
+          "bitwise": true,
+          "pass_status": true
+        }
+      }
+    ],
+    "readback_sha256": {
+      "arrays.npz": "9381122dc0a930e1d0f1d90b2f5b451816f6882c6c4b05e749af1d3f57d4dac2",
+      "comparison.json": "92d724eadfa954bb55de71d4b074032417d14df57da41088f9b779895c5b5e35",
+      "metadata.json": "b0f86495e04f9c18f5b50a8c148e234f762f5a5b9043ab4c4b55e262639ce388"
+    },
+    "completion": {
+      "comparison_passed": false,
+      "files_sha256": {
+        "arrays.npz": "9381122dc0a930e1d0f1d90b2f5b451816f6882c6c4b05e749af1d3f57d4dac2",
+        "comparison.json": "92d724eadfa954bb55de71d4b074032417d14df57da41088f9b779895c5b5e35",
+        "metadata.json": "b0f86495e04f9c18f5b50a8c148e234f762f5a5b9043ab4c4b55e262639ce388"
+      },
+      "schema": "national_ordered_parity_v1",
+      "writer_and_readback_seconds": 0.0012337139341980219
+    },
+    "reported_overall_pass": false,
+    "independent_overall_pass": false,
+    "wall_seconds": 0.004213531967252493,
+    "peak_rss_bytes": 1796743168,
+    "check_passed": true
+  },
+  "integrity_check": {
+    "at": "2026-12-30T00:20:28.201305+00:00",
+    "file_hash_checks": {
+      "arrays.npz": true,
+      "comparison.json": true,
+      "metadata.json": true
+    },
+    "completion_pass_status_matches": true,
+    "patch_mask_counts": [
+      {
+        "face": 1,
+        "differing_patch_flags": 1,
+        "computed_included_patches": 58,
+        "reference_included_patches": 59
+      },
+      {
+        "face": 2,
+        "differing_patch_flags": 1,
+        "computed_included_patches": 56,
+        "reference_included_patches": 57
+      },
+      {
+        "face": 3,
+        "differing_patch_flags": 0,
+        "computed_included_patches": 64,
+        "reference_included_patches": 64
+      }
+    ],
+    "status": "pass"
+  },
+  "fable_review": {
+    "receipt": {
+      "session_id": "5e535136-3bd2-472b-a642-6dd2efbaa61d",
+      "pid": 2014740,
+      "started_at": "2026-12-30T00:20:13.650697+00:00",
+      "max_wall_seconds": 120,
+      "max_list_usd": 0.6,
+      "scope": "Task7 fixed parity failure disposition on supplied receipts; no numerical replay",
+      "model": "claude-fable-5-2",
+      "prior_review_completed": "5710621c-5889-4a98-a5f1-e2697a393f02",
+      "status": "exited",
+      "returncode": 0,
+      "wall_seconds": 15.969658266985789,
+      "subtype": "success",
+      "total_cost_usd": 0.2830762,
+      "model_usage": {
+        "claude-fable-5-2": {
+          "inputTokens": 2,
+          "outputTokens": 1280,
+          "cacheReadInputTokens": 3941,
+          "cacheCreationInputTokens": 14442,
+          "webSearchRequests": 0,
+          "costUSD": 0.2830762,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 733,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 14442,
+          "canonicalModel": "claude-fable-5-2",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      }
+    },
+    "root_disposition": {
+      "at": "2026-12-30T00:21:29.095847+00:00",
+      "accepted": "Fail equivalence for three faces in tested baukultur_vpr environment; preserve original scores and prohibit substitution; no cause localization or national/scientific inference",
+      "review_scope": "Fable received supplied results, checked disposition only; no tools, data reads, upstream regeneration or independent numerical replay",
+      "qualified_or_rejected": [
+        {
+          "claim": "The runtime change cannot have manufactured a failure",
+          "disposition": "Rejected. Changing runtime could cause some or all observed numerical and mask differences. No identical-input controlled runtime comparison was performed. Parity in original attention_pass remains unmeasured."
+        },
+        {
+          "claim": "The 31 checks verify comparison arithmetic only",
+          "disposition": "More precise: 27 arithmetic/status assertions plus four source-reference array/support checks. They do not independently regenerate upstream stages."
+        },
+        {
+          "claim": "The saved scores remain the sole authority",
+          "disposition": "Retain their existing provenance and scientific standing; this failure neither independently validates nor invalidates earlier saved-score analyses."
+        }
+      ],
+      "further_work": "No additional diagnosis or retry in Task7. Any future substitution requires localization and a separately selected fixed-criterion qualification."
+    }
+  },
+  "bindings": {
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_ordered_parity_20261230/admission.json": {
+      "bytes": 5997,
+      "sha256": "d8f067c584a98fe5bfdcd63b508c5640407ddf1f8d3ea13948141368551742a0"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_ordered_parity_20261230/admission.runtime_correction.json": {
+      "bytes": 7182,
+      "sha256": "c5bc965ae0658cc483f7f1455ad6608f53688166f518982ec6cf7d96c12e3f5a"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_ordered_parity_20261230/operation/start.json": {
+      "bytes": 2301,
+      "sha256": "f3c6d2fa33865f2f59a6c4c0d855fc6cbdcdf315fbd668cc52fb7c24b237c154"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_ordered_parity_20261230/operation/end.json": {
+      "bytes": 1895,
+      "sha256": "fbaf2d90d6c225049ae7fbb8bdc4dc271c0acc83c28f07ad8fc114864e08725e"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_ordered_parity_20261230/operation/stderr.log": {
+      "bytes": 1367,
+      "sha256": "fde05fe7f068b35c63b0982321af4078a22dd1439f9b529c79a3f87bfd31eacd"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_ordered_parity_20261230/operation_runtime_correction/start.json": {
+      "bytes": 2353,
+      "sha256": "742f6e4a6a1e85648c04d46bcf9010056cdedb620aa24c5af5afef8666f0c689"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_ordered_parity_20261230/operation_runtime_correction/end.json": {
+      "bytes": 1899,
+      "sha256": "bdb194dc8d6770149edee90b5fd070b881e1a3adfbec25646ece854ba9eb52db"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_ordered_parity_20261230/operation_runtime_correction/run/comparison.json": {
+      "bytes": 1181,
+      "sha256": "92d724eadfa954bb55de71d4b074032417d14df57da41088f9b779895c5b5e35"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_ordered_parity_20261230/operation_runtime_correction/run/completion.json": {
+      "bytes": 395,
+      "sha256": "f548ab06f663370fd1e7ff33ee3f72e03afb7c7c848b8040628dba5b910beee7"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_ordered_parity_20261230/operation_runtime_correction/run/metadata.json": {
+      "bytes": 3012,
+      "sha256": "b0f86495e04f9c18f5b50a8c148e234f762f5a5b9043ab4c4b55e262639ce388"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_ordered_parity_20261230/operation_runtime_correction/run/arrays.npz": {
+      "bytes": 105408,
+      "sha256": "9381122dc0a930e1d0f1d90b2f5b451816f6882c6c4b05e749af1d3f57d4dac2"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_ordered_parity_20261230/independent_output_check.json": {
+      "bytes": 2600,
+      "sha256": "8c94aa67f53d625e19c81d33c7aeb941291cb4797c01dbac3ba9818a024c94d1"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_ordered_parity_20261230/root_integrity_check.json": {
+      "bytes": 672,
+      "sha256": "f94e547cbb1b58a114c9a3b8e13550561248988ca3cb3b936151d13a3d03d242"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_ordered_parity_20261230/fable_disposition_review/receipt.json": {
+      "bytes": 1046,
+      "sha256": "8952f0a6d3381e96b3f5fd6343833f3c642d6ac13a7fe1d7cb4476493079d405"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_ordered_parity_20261230/fable_disposition_review/opinion.md": {
+      "bytes": 1525,
+      "sha256": "bdf7651997127e2a5b870eeb7423002286608486c7155d170cc72af5d195fdf7"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_ordered_parity_20261230/fable_disposition_review/root_disposition.json": {
+      "bytes": 1412,
+      "sha256": "d0655868cd0564d3c4dadcfd98dc7481e05559e2f64d8d563ac8a80a6bdeb110"
+    },
+    "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/national_ordered_parity.py": {
+      "bytes": 22448,
+      "sha256": "f3c774a02137fe03c3a39ea987fa59194f4e45517f193da3ca65ce3f7bdb81d1"
+    },
+    "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/national_ordered_from_tokens.py": {
+      "bytes": 6453,
+      "sha256": "f3d8b45be2cde079773cf899e4e07117f7729fe4acb49971a40e9c38a0f07491"
+    },
+    "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/task7_parity_output_check.py": {
+      "bytes": 4681,
+      "sha256": "19376e858f68fb02474479bb7ab04a98920d1cd0bcef005545f26124d43289bc"
+    }
+  },
+  "production_admitted": false,
+  "score_substitution_admitted": false,
+  "new_scientific_finding": false,
+  "existing_saved_score_analyses": "Not independently validated or invalidated by this check",
+  "active_workers": [],
+  "automatic_successor": false,
+  "heartbeat": "paused",
+  "next_numbered_task": 8
+}
