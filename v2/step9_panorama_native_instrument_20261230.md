@@ -1,6 +1,6 @@
 # Step 9: a panorama-native instrument for content and configuration
 
-30 December 2026. **Geometry core and [four-capture cached integration](step9_cached_panorama_readout_20261230.md) implemented and independently checked; new-image and scientific validation unrun.** This is part of Step 9. It replaces the proposed use of the planar 8 × 8 layout as the position system for the broader panorama experiment. The earlier measurements remain diagnostics of their original instruments.
+30 December 2026. **Geometry core and [four-capture cached integration](step9_cached_panorama_readout_20261230.md) implemented and independently checked; [physical crop-phase/resolution qualification](step9_crop_phase_results_20261230.md) subsequently completed at development measurement scope. Independent place validation remains unrun.** This is part of Step 9. It replaces the proposed use of the planar 8 × 8 layout as the position system for the broader panorama experiment. The earlier measurements remain diagnostics of their original instruments.
 
 The question is: **does a place have a reproducible visual composition and arrangement, across captures, that can be described consistently by all five representation families?** Arbitrary camera heading must not change the answer. Different arrangements of the same visible elements must still be distinguishable.
 

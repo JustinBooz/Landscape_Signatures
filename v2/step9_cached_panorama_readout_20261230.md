@@ -1,5 +1,7 @@
 # Step 9: reuse of cached panorama measurements
 
+**Subsequent finite test:** the [48-panorama physical crop-phase/resolution experiment](step9_crop_phase_results_20261230.md) is now complete. Its new-renderer Google results qualify measurement sensitivity; they do not establish pixel equivalence to these four cached Mapillary panoramas.
+
 30 December 2026. **Completed and independently checked at engineering-fixture scope.** This finite
 package concerns the panorama instrument within Step 9; it does not complete the
 broader landscape-signature experiment or national programme.
