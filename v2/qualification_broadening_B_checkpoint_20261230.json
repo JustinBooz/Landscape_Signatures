@@ -1,0 +1,1761 @@
+{
+  "schema": "qualification_broadening_B_checkpoint_v1",
+  "created_at": "2026-12-30T12:07:41.774825+00:00",
+  "status": "completed_development_measurement_diagnostic_conditional_family_routes",
+  "authorization": "User Continue following Package A; finite Package B implementation, manual handoff",
+  "report": "v2/broadening_measurement_qualification_20261230.md",
+  "evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230",
+  "sources": [
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/broadening_b_hq_score.py",
+      "bytes": 23166,
+      "sha256": "573cf0ddfd825338f6d51ce10a33ea2e6e5faf488ec44694823c02a4e190e312"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/broadening_b_measurements.py",
+      "bytes": 18481,
+      "sha256": "ce88d82903e18efa07f3a471339c6a1f5773f246ed62a70d0bb747be6895a7c1"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/broadening_b_projection.py",
+      "bytes": 15072,
+      "sha256": "81ed160dfcd4cab165993685220a48f6bd64737132138043b22ef130b0fc3b15"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/broadening_b_perspective_teacher.py",
+      "bytes": 14130,
+      "sha256": "ff5fe7656bb8be4da1d7d73f380923c21dee2e7a52f824a9de758dacb447c153"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/broadening_b_perspective_remaining12.py",
+      "bytes": 14758,
+      "sha256": "d18f9ef96f501bfa3f00c8240285c0dd260f53e1a02bb8987fd26eef65d2782b"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/broadening_b_graph_consumer.py",
+      "bytes": 2779,
+      "sha256": "33cb50a9cacad7a2f1e2ec49c91dc8c8bea6146346b0d9d4e6088d997b1c1047"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/broadening_b_figure.py",
+      "bytes": 3418,
+      "sha256": "154d49d458103b3c0b0915cf50d03433d260bcb9ed21726304d32e4b987165f9"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/broadening_measurement_qualification_20261230.md",
+      "bytes": 16594,
+      "sha256": "75049100bb63a296840bf0baba88547b713fb33882805c8ea67bea633ed1668c"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/figures/broadening_B_heading_20261230.png",
+      "bytes": 146790,
+      "sha256": "a59289616940cef43c171119fc2e9d35f8da56b4a99a9075e5039461dea684dd"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/figures/broadening_B_heading_20261230.svg",
+      "bytes": 93563,
+      "sha256": "9b953715f6e9b3d6bd564ee60e118efaaf0745321a7b10dc68f529a3dd4e8751"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/measurement_protocol.json",
+      "bytes": 2420,
+      "sha256": "c126e248ff42883fb5b7db8feb10313c7b00220ef958bc02b83538583ec53a2b"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/geometry_inventory.json",
+      "bytes": 10862,
+      "sha256": "026fa3a59c7926991ffc9b7ca4adf3a823af0c7a6ee96ef7479b6cc012958c12"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/projection/receipt.json",
+      "bytes": 36877,
+      "sha256": "792f1d53abbb31888a4d93bcd6f3ecbaea6c3cee2f7868c5d0f379f20179f64b"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/projection/root_ray_check.json",
+      "bytes": 405,
+      "sha256": "dd24c1e03ab07373b62a775c7c8724a93991bcb960911973fbc6b75194ec5d12"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/hq_scoring/score_receipt.json",
+      "bytes": 38158,
+      "sha256": "51d068b1875f9673a42232a45762f8e9abd77c9ffa2c3ea2f28c5beaa1dc0e99"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/hq_scoring/transport_receipt.json",
+      "bytes": 17059,
+      "sha256": "65e3a6c1ecf4154866833447c1424daedfb265241cd5e026e295a1fd199e4b59"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/measurements/visual_input_receipt.json",
+      "bytes": 37669,
+      "sha256": "a84a3cec9a814059d0df2b4739b4701cfa977b575fcfc6090542e26b59bb10e2"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/measurements/analysis_full.json",
+      "bytes": 2105183,
+      "sha256": "c19d604660c585f0469d67c7059d4d67f5cdf436b5728c2ec0be5ba16bbb3b58"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/measurements/analysis_transport.json",
+      "bytes": 25867,
+      "sha256": "f39d58a13f687d2eacd1e516534f29c2aff2603ea06562878e30e1c560203b98"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/numerical_review/visual_review.json",
+      "bytes": 2950,
+      "sha256": "9978cf24f3d1f13100b0dffeeb2b4ad10ed30044277f778388d275120ed4e673"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/numerical_review/hq_review.json",
+      "bytes": 3408,
+      "sha256": "8610610fa313789b5ce5513dd564891dddebb5b7b7d25a158d071b4e37f57c6f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/numerical_review/transport_review.json",
+      "bytes": 5917,
+      "sha256": "a007890fb06f65da2a050508dc7fd76d0d82145b46fb2d26738ef93c3162d87c"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/numerical_review/perspective_teacher_review.json",
+      "bytes": 3764,
+      "sha256": "cdc7131b004870d42ba8621e2c8f66630ccf1f8ac06e13ae6ceb8151b6fb1f28"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/numerical_review/perspective_remaining_review.json",
+      "bytes": 28437,
+      "sha256": "fb6c172c2766b10b310f4dfaeb986c3f787f500b953a048d631f22368780e401"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/numerical_review/graph_support_review.json",
+      "bytes": 5420,
+      "sha256": "3e964f33e08cf029d9a6a729ec4725fd6c95002c10bb8dcc1b153e89d30047c4"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/fable_design/receipt.json",
+      "bytes": 456,
+      "sha256": "f8740da921051ee8e2a7db5d85caf9853b3aef19b69e2caff064c6e8d7f03c60"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/fable_design/opinion.md",
+      "bytes": 8137,
+      "sha256": "079b0b31cd2d4102db805f95628eb98439d845f805693073c6b714e0dcbf66b9"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/fable_design/disposition.json",
+      "bytes": 1829,
+      "sha256": "ebf5ee4141ed3f8bcc9b2916ad191e2bbef8df5703788dfa2d4d41e727b6de39"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/fable_results/receipt.json",
+      "bytes": 462,
+      "sha256": "909a64a61b307ada42bbd640de4a94e0cca3a14142a5aa14077ba4fcf1363828"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/fable_results/opinion.md",
+      "bytes": 5217,
+      "sha256": "8e11a6a0f0488843d4c81a92e36a09c4f65ecf2274358e986bc006639698475f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/fable_results/disposition.json",
+      "bytes": 1674,
+      "sha256": "e17cb58cf426873d24682c68ad894aa56a3871370ada5d7bcdbf1f76f0d3265f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/perspective_teacher/receipt.json",
+      "bytes": 18080,
+      "sha256": "e1968448e606cdb186dfd42819345619b04cec074c27e2d4512649a286c93239"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/perspective_teacher/executed_source.py",
+      "bytes": 13293,
+      "sha256": "27360d67e3be838e60537093d27bc242899621c57327b93eca95f57dfd29ed50"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/perspective_teacher_extension_decision.json",
+      "bytes": 1191,
+      "sha256": "f4bc7f29798bc41d38a31d10e3258eb4ee41277aff33a9830af59689b67e484e"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/perspective_teacher_remaining12/receipt.json",
+      "bytes": 56440,
+      "sha256": "bbc775da49b5966537ba459effb290e2ef9b6be907bfb2a2c568e27f056d3cde"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/perspective_teacher_remaining12/executed_source.py",
+      "bytes": 14277,
+      "sha256": "cfb845b5d3eb88c75a6aa6b6cad3cf43de1106d5f48e20fc582606e1e58cc485"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/perspective_teacher_remaining12/imported_source.py",
+      "bytes": 13649,
+      "sha256": "cad68b2f39ed7b1b74bb0b99782ab2d25c80adf430bf8e749fd5bbe236189b15"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/perspective_teacher_remaining12/support_relation_summary.json",
+      "bytes": 11759,
+      "sha256": "15278d281cde253a9eeec7c08fcaa2767fbd0a5d6f2b74fcaeac2cde92b71055"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/graph_consumption/receipt.json",
+      "bytes": 5682,
+      "sha256": "81abe05f9d1d5579c1fbaf37721ab1558866d59b38673890c56bfc8289fdf314"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/graph_consumption/execution_history.json",
+      "bytes": 353,
+      "sha256": "1a117cb3e7a36d57ce2a62f8389c78584d8d070bd964fd7e4de6485d938515e9"
+    },
+    {
+      "bytes": 88002979,
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/hq_scoring/national_scores_complete.json",
+      "sha256": "c14ad905d18b7a2051d29f8934fb382eaa3a2e1435793ed21130ff23c741a517"
+    },
+    {
+      "bytes": 3417088,
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/hq_scoring/national_scores_transported_180.json",
+      "sha256": "ff801a51e055252e1d01f581587552d98ef059430980f55b32e2a90ddccdfbfc"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/numerical_review/checker.py",
+      "bytes": 10797,
+      "sha256": "d312887213235ff0f5a0ad44e8f562ef6afe2c5949f7a19701c789c3feadeeba"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/numerical_review/hq_checker.py",
+      "bytes": 10516,
+      "sha256": "a82749f8bfdb67d4f36264401f24b1aafff8f353790e5004f5a08eadf7367b8f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/numerical_review/transport_checker.py",
+      "bytes": 11892,
+      "sha256": "de592cc2746c4677ecfa343ce47b22aacde391c4a42db4cb691c1b83d79ad7ea"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/numerical_review/perspective_checker.py",
+      "bytes": 5899,
+      "sha256": "bb20d9f2f6c06a4e4efe5428b3f2d9549e839c987ef60842045ec7595e9f98b9"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/numerical_review/perspective_remaining_checker.py",
+      "bytes": 10646,
+      "sha256": "051270d7ded60b1ac105e437b1b8177532d9e8d06ce7ba0ebaa87f2217873736"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/relationship_route_next.json",
+      "bytes": 1276,
+      "sha256": "9c07a010ecd339393066a8e752eea66fc26e1659e7a3044ccdabd923c9ed2dea"
+    }
+  ],
+  "scope": {
+    "captures": 48,
+    "quartets": 12,
+    "local_dependency_components": 9,
+    "mapped_types": 8,
+    "independent_sample_size": "not established",
+    "quartet_role_order": "iA,iB,jA,jB",
+    "roll_pixels": [
+      0,
+      38,
+      132,
+      264,
+      528
+    ],
+    "input_wh": [
+      1056,
+      528
+    ],
+    "raw_national_rows": 240,
+    "coordinate_restored_national_rows": 48,
+    "projection_views": 32,
+    "perspective_teacher_unique_views": 16,
+    "perspective_measured_views": 5,
+    "perspective_mask_excluded_views": 11,
+    "emitted_saved_graphs": 5,
+    "new_image_collection": false,
+    "protected_outcomes_opened": false
+  },
+  "measurements": {
+    "raw": [
+      {
+        "family_measure": "teacher_global",
+        "normalization": "stored",
+        "primary": [
+          {
+            "target_roll_px": 38,
+            "quartets": 12,
+            "numerator_sum": 1.2841417117948126,
+            "denominator_sum": 20.537467274410105,
+            "ratio_of_sums": 0.06252678067050976,
+            "per_quartet_ratio_range": [
+              0.029352189244632666,
+              0.17495994716049854
+            ]
+          },
+          {
+            "target_roll_px": 132,
+            "quartets": 12,
+            "numerator_sum": 2.1586375007328082,
+            "denominator_sum": 20.537467274410105,
+            "ratio_of_sums": 0.1051072886393588,
+            "per_quartet_ratio_range": [
+              0.06165969109235557,
+              0.3012593967886292
+            ]
+          },
+          {
+            "target_roll_px": 264,
+            "quartets": 12,
+            "numerator_sum": 3.4372832746800936,
+            "denominator_sum": 20.537467274410105,
+            "ratio_of_sums": 0.1673664638756593,
+            "per_quartet_ratio_range": [
+              0.10267614560213567,
+              0.4979440958713882
+            ]
+          },
+          {
+            "target_roll_px": 528,
+            "quartets": 12,
+            "numerator_sum": 2.7470924164987163,
+            "denominator_sum": 20.537467274410105,
+            "ratio_of_sums": 0.133760038654894,
+            "per_quartet_ratio_range": [
+              0.0818274729991561,
+              0.49423870524584923
+            ]
+          }
+        ]
+      },
+      {
+        "family_measure": "teacher_global",
+        "normalization": "unit_norm",
+        "primary": [
+          {
+            "target_roll_px": 38,
+            "quartets": 12,
+            "numerator_sum": 0.2164346300602192,
+            "denominator_sum": 3.5455688590845824,
+            "ratio_of_sums": 0.06104369669923705,
+            "per_quartet_ratio_range": [
+              0.028964322278061436,
+              0.17299839771606185
+            ]
+          },
+          {
+            "target_roll_px": 132,
+            "quartets": 12,
+            "numerator_sum": 0.36764714397271175,
+            "denominator_sum": 3.5455688590845824,
+            "ratio_of_sums": 0.10369200503064922,
+            "per_quartet_ratio_range": [
+              0.06166989477437799,
+              0.30335948126399526
+            ]
+          },
+          {
+            "target_roll_px": 264,
+            "quartets": 12,
+            "numerator_sum": 0.5862986658706013,
+            "denominator_sum": 3.5455688590845824,
+            "ratio_of_sums": 0.16536095875514195,
+            "per_quartet_ratio_range": [
+              0.10436661255091123,
+              0.5067983497073861
+            ]
+          },
+          {
+            "target_roll_px": 528,
+            "quartets": 12,
+            "numerator_sum": 0.46635824901329487,
+            "denominator_sum": 3.5455688590845824,
+            "ratio_of_sums": 0.13153270111180473,
+            "per_quartet_ratio_range": [
+              0.08285557776605303,
+              0.5005355455344155
+            ]
+          }
+        ]
+      },
+      {
+        "family_measure": "biel_pool",
+        "normalization": "stored",
+        "primary": [
+          {
+            "target_roll_px": 38,
+            "quartets": 12,
+            "numerator_sum": 59099.98108222979,
+            "denominator_sum": 450623.6163735124,
+            "ratio_of_sums": 0.13115153963267442,
+            "per_quartet_ratio_range": [
+              0.051141832963340426,
+              0.29071888930324674
+            ]
+          },
+          {
+            "target_roll_px": 132,
+            "quartets": 12,
+            "numerator_sum": 79252.04462703812,
+            "denominator_sum": 450623.6163735124,
+            "ratio_of_sums": 0.175871928916721,
+            "per_quartet_ratio_range": [
+              0.0770114589896615,
+              0.5463765731224298
+            ]
+          },
+          {
+            "target_roll_px": 264,
+            "quartets": 12,
+            "numerator_sum": 122625.03330697709,
+            "denominator_sum": 450623.6163735124,
+            "ratio_of_sums": 0.2721229621603671,
+            "per_quartet_ratio_range": [
+              0.08653148953058931,
+              1.0051834193258269
+            ]
+          },
+          {
+            "target_roll_px": 528,
+            "quartets": 12,
+            "numerator_sum": 78197.22234632548,
+            "denominator_sum": 450623.6163735124,
+            "ratio_of_sums": 0.1735311233255681,
+            "per_quartet_ratio_range": [
+              0.05894108160337666,
+              1.3436350271733837
+            ]
+          }
+        ]
+      },
+      {
+        "family_measure": "biel_pool",
+        "normalization": "unit_norm",
+        "primary": [
+          {
+            "target_roll_px": 38,
+            "quartets": 12,
+            "numerator_sum": 0.2906728744248836,
+            "denominator_sum": 2.15963173699179,
+            "ratio_of_sums": 0.1345937223675782,
+            "per_quartet_ratio_range": [
+              0.05828659999772482,
+              0.30844888539025006
+            ]
+          },
+          {
+            "target_roll_px": 132,
+            "quartets": 12,
+            "numerator_sum": 0.3969934203342218,
+            "denominator_sum": 2.15963173699179,
+            "ratio_of_sums": 0.18382459080139504,
+            "per_quartet_ratio_range": [
+              0.07526013334116739,
+              0.5433860045673449
+            ]
+          },
+          {
+            "target_roll_px": 264,
+            "quartets": 12,
+            "numerator_sum": 0.606082966258553,
+            "denominator_sum": 2.15963173699179,
+            "ratio_of_sums": 0.28064181308188335,
+            "per_quartet_ratio_range": [
+              0.08098091838120904,
+              1.014388368880816
+            ]
+          },
+          {
+            "target_roll_px": 528,
+            "quartets": 12,
+            "numerator_sum": 0.3836237475306426,
+            "denominator_sum": 2.15963173699179,
+            "ratio_of_sums": 0.17763387199754835,
+            "per_quartet_ratio_range": [
+              0.05687995825432913,
+              1.3804148923230146
+            ]
+          }
+        ]
+      },
+      {
+        "family_measure": "attention_6",
+        "normalization": "stored",
+        "primary": [
+          {
+            "target_roll_px": 38,
+            "quartets": 12,
+            "numerator_sum": 0.00029069507977881945,
+            "denominator_sum": 0.00037103625241258117,
+            "ratio_of_sums": 0.7834681325305519,
+            "per_quartet_ratio_range": [
+              0.6360764247109577,
+              1.1887227814796915
+            ]
+          },
+          {
+            "target_roll_px": 132,
+            "quartets": 12,
+            "numerator_sum": 0.00039702560066740195,
+            "denominator_sum": 0.00037103625241258117,
+            "ratio_of_sums": 1.0700453071251954,
+            "per_quartet_ratio_range": [
+              0.9078795740297428,
+              1.6479667465337573
+            ]
+          },
+          {
+            "target_roll_px": 264,
+            "quartets": 12,
+            "numerator_sum": 0.0004333441447066868,
+            "denominator_sum": 0.00037103625241258117,
+            "ratio_of_sums": 1.1679293920444764,
+            "per_quartet_ratio_range": [
+              0.9650828454807359,
+              1.9628252270545055
+            ]
+          },
+          {
+            "target_roll_px": 528,
+            "quartets": 12,
+            "numerator_sum": 0.00041389646754572823,
+            "denominator_sum": 0.00037103625241258117,
+            "ratio_of_sums": 1.1155148987584314,
+            "per_quartet_ratio_range": [
+              0.9386244450571914,
+              1.72648242232
+            ],
+            "countertransport_ratio_of_sums": 0.3535484563872182
+          }
+        ]
+      },
+      {
+        "family_measure": "attention_6",
+        "normalization": "unit_norm",
+        "primary": [
+          {
+            "target_roll_px": 38,
+            "quartets": 12,
+            "numerator_sum": 0.602225212838549,
+            "denominator_sum": 0.7686581722037835,
+            "ratio_of_sums": 0.7834759775101819,
+            "per_quartet_ratio_range": [
+              0.6359708833971723,
+              1.1889513827514333
+            ]
+          },
+          {
+            "target_roll_px": 132,
+            "quartets": 12,
+            "numerator_sum": 0.8230396167428604,
+            "denominator_sum": 0.7686581722037835,
+            "ratio_of_sums": 1.0707485414266298,
+            "per_quartet_ratio_range": [
+              0.9095703357703419,
+              1.6484863399202414
+            ]
+          },
+          {
+            "target_roll_px": 264,
+            "quartets": 12,
+            "numerator_sum": 0.898392076064904,
+            "denominator_sum": 0.7686581722037835,
+            "ratio_of_sums": 1.1687797106081192,
+            "per_quartet_ratio_range": [
+              0.9658105571700659,
+              1.9600726433446856
+            ]
+          },
+          {
+            "target_roll_px": 528,
+            "quartets": 12,
+            "numerator_sum": 0.8573713797931426,
+            "denominator_sum": 0.7686581722037835,
+            "ratio_of_sums": 1.1154130806090483,
+            "per_quartet_ratio_range": [
+              0.9383259307809872,
+              1.7258968858803492
+            ],
+            "countertransport_ratio_of_sums": 0.35381727010464215
+          }
+        ]
+      },
+      {
+        "family_measure": "attention_12",
+        "normalization": "stored",
+        "primary": [
+          {
+            "target_roll_px": 38,
+            "quartets": 12,
+            "numerator_sum": 0.0010590368644104885,
+            "denominator_sum": 0.001184227594182723,
+            "ratio_of_sums": 0.8942849074052923,
+            "per_quartet_ratio_range": [
+              0.786197951361803,
+              1.0606048357835254
+            ]
+          },
+          {
+            "target_roll_px": 132,
+            "quartets": 12,
+            "numerator_sum": 0.0013913743396666925,
+            "denominator_sum": 0.001184227594182723,
+            "ratio_of_sums": 1.174921397290129,
+            "per_quartet_ratio_range": [
+              1.034249406149915,
+              1.4442097789812147
+            ]
+          },
+          {
+            "target_roll_px": 264,
+            "quartets": 12,
+            "numerator_sum": 0.0014363726576584429,
+            "denominator_sum": 0.001184227594182723,
+            "ratio_of_sums": 1.2129194292670862,
+            "per_quartet_ratio_range": [
+              1.0447776606719155,
+              1.4573195290208911
+            ]
+          },
+          {
+            "target_roll_px": 528,
+            "quartets": 12,
+            "numerator_sum": 0.0012862760787185079,
+            "denominator_sum": 0.001184227594182723,
+            "ratio_of_sums": 1.0861730338298798,
+            "per_quartet_ratio_range": [
+              0.9712979449179107,
+              1.343861642949659
+            ],
+            "countertransport_ratio_of_sums": 0.14622912313086942
+          }
+        ]
+      },
+      {
+        "family_measure": "attention_12",
+        "normalization": "unit_norm",
+        "primary": [
+          {
+            "target_roll_px": 38,
+            "quartets": 12,
+            "numerator_sum": 1.9661441721431248,
+            "denominator_sum": 2.1986719075025154,
+            "ratio_of_sums": 0.8942417308530948,
+            "per_quartet_ratio_range": [
+              0.7865628474046218,
+              1.062171321966035
+            ]
+          },
+          {
+            "target_roll_px": 132,
+            "quartets": 12,
+            "numerator_sum": 2.5848048026667714,
+            "denominator_sum": 2.1986719075025154,
+            "ratio_of_sums": 1.1756209709355256,
+            "per_quartet_ratio_range": [
+              1.0364285635447374,
+              1.4459504075134753
+            ]
+          },
+          {
+            "target_roll_px": 264,
+            "quartets": 12,
+            "numerator_sum": 2.665313171952516,
+            "denominator_sum": 2.1986719075025154,
+            "ratio_of_sums": 1.212237789029679,
+            "per_quartet_ratio_range": [
+              1.0456935115083603,
+              1.4597845400438076
+            ]
+          },
+          {
+            "target_roll_px": 528,
+            "quartets": 12,
+            "numerator_sum": 2.3855781974157035,
+            "denominator_sum": 2.1986719075025154,
+            "ratio_of_sums": 1.0850087224362166,
+            "per_quartet_ratio_range": [
+              0.9727053789797633,
+              1.344871163759397
+            ],
+            "countertransport_ratio_of_sums": 0.14586659849182732
+          }
+        ]
+      },
+      {
+        "family_measure": "attention_18",
+        "normalization": "stored",
+        "primary": [
+          {
+            "target_roll_px": 38,
+            "quartets": 12,
+            "numerator_sum": 0.0018787587950616679,
+            "denominator_sum": 0.0018731995358633935,
+            "ratio_of_sums": 1.0029677880502528,
+            "per_quartet_ratio_range": [
+              0.8621753358052985,
+              1.344144564613029
+            ]
+          },
+          {
+            "target_roll_px": 132,
+            "quartets": 12,
+            "numerator_sum": 0.0024442085984403977,
+            "denominator_sum": 0.0018731995358633935,
+            "ratio_of_sums": 1.304830879810044,
+            "per_quartet_ratio_range": [
+              1.0708799388477377,
+              1.6473472857965412
+            ]
+          },
+          {
+            "target_roll_px": 264,
+            "quartets": 12,
+            "numerator_sum": 0.0025544452560988342,
+            "denominator_sum": 0.0018731995358633935,
+            "ratio_of_sums": 1.363680273880402,
+            "per_quartet_ratio_range": [
+              1.0814938193736374,
+              1.6690347357714552
+            ]
+          },
+          {
+            "target_roll_px": 528,
+            "quartets": 12,
+            "numerator_sum": 0.002110605137750892,
+            "denominator_sum": 0.0018731995358633935,
+            "ratio_of_sums": 1.1267380208793794,
+            "per_quartet_ratio_range": [
+              0.9801978861403448,
+              1.4696377899382964
+            ],
+            "countertransport_ratio_of_sums": 0.31299614623900074
+          }
+        ]
+      },
+      {
+        "family_measure": "attention_18",
+        "normalization": "unit_norm",
+        "primary": [
+          {
+            "target_roll_px": 38,
+            "quartets": 12,
+            "numerator_sum": 3.0075975017151326,
+            "denominator_sum": 3.003793125977965,
+            "ratio_of_sums": 1.0012665238841736,
+            "per_quartet_ratio_range": [
+              0.8635539925933966,
+              1.3482111401897139
+            ]
+          },
+          {
+            "target_roll_px": 132,
+            "quartets": 12,
+            "numerator_sum": 3.9286686061146963,
+            "denominator_sum": 3.003793125977965,
+            "ratio_of_sums": 1.3079025223601621,
+            "per_quartet_ratio_range": [
+              1.0740227005682448,
+              1.6605399657875393
+            ]
+          },
+          {
+            "target_roll_px": 264,
+            "quartets": 12,
+            "numerator_sum": 4.109180654451147,
+            "denominator_sum": 3.003793125977965,
+            "ratio_of_sums": 1.367997222882416,
+            "per_quartet_ratio_range": [
+              1.0816319225703157,
+              1.6813764143010108
+            ]
+          },
+          {
+            "target_roll_px": 528,
+            "quartets": 12,
+            "numerator_sum": 3.3777569101974265,
+            "denominator_sum": 3.003793125977965,
+            "ratio_of_sums": 1.1244971835727562,
+            "per_quartet_ratio_range": [
+              0.978369988458743,
+              1.4720984663368721
+            ],
+            "countertransport_ratio_of_sums": 0.3125163316631898
+          }
+        ]
+      },
+      {
+        "family_measure": "attention_24",
+        "normalization": "stored",
+        "primary": [
+          {
+            "target_roll_px": 38,
+            "quartets": 12,
+            "numerator_sum": 0.005441146057011416,
+            "denominator_sum": 0.005708742461705369,
+            "ratio_of_sums": 0.9531251573373632,
+            "per_quartet_ratio_range": [
+              0.8064498686279171,
+              1.0657517023074905
+            ]
+          },
+          {
+            "target_roll_px": 132,
+            "quartets": 12,
+            "numerator_sum": 0.006317635918636922,
+            "denominator_sum": 0.005708742461705369,
+            "ratio_of_sums": 1.1066598223717485,
+            "per_quartet_ratio_range": [
+              0.9180023176307759,
+              1.309914153720203
+            ]
+          },
+          {
+            "target_roll_px": 264,
+            "quartets": 12,
+            "numerator_sum": 0.0069612551840719,
+            "denominator_sum": 0.005708742461705369,
+            "ratio_of_sums": 1.2194025620823623,
+            "per_quartet_ratio_range": [
+              0.9412105792106024,
+              1.5134813003493879
+            ]
+          },
+          {
+            "target_roll_px": 528,
+            "quartets": 12,
+            "numerator_sum": 0.007798945856430883,
+            "denominator_sum": 0.005708742461705369,
+            "ratio_of_sums": 1.366140775967166,
+            "per_quartet_ratio_range": [
+              0.8745534657872306,
+              3.2531682828695123
+            ],
+            "countertransport_ratio_of_sums": 0.9392352169275524
+          }
+        ]
+      },
+      {
+        "family_measure": "attention_24",
+        "normalization": "unit_norm",
+        "primary": [
+          {
+            "target_roll_px": 38,
+            "quartets": 12,
+            "numerator_sum": 6.241399240975933,
+            "denominator_sum": 6.454017400521033,
+            "ratio_of_sums": 0.9670564632304934,
+            "per_quartet_ratio_range": [
+              0.8460644907417079,
+              1.144925902281053
+            ]
+          },
+          {
+            "target_roll_px": 132,
+            "quartets": 12,
+            "numerator_sum": 7.246665093861318,
+            "denominator_sum": 6.454017400521033,
+            "ratio_of_sums": 1.1228146198174636,
+            "per_quartet_ratio_range": [
+              0.9780186609019007,
+              1.3438286214872979
+            ]
+          },
+          {
+            "target_roll_px": 264,
+            "quartets": 12,
+            "numerator_sum": 7.6447309131846675,
+            "denominator_sum": 6.454017400521033,
+            "ratio_of_sums": 1.184491834894574,
+            "per_quartet_ratio_range": [
+              0.9931733440501153,
+              1.4504728163599923
+            ]
+          },
+          {
+            "target_roll_px": 528,
+            "quartets": 12,
+            "numerator_sum": 7.318997257306331,
+            "denominator_sum": 6.454017400521033,
+            "ratio_of_sums": 1.1340219282203157,
+            "per_quartet_ratio_range": [
+              0.9013569180179292,
+              1.6674412011004316
+            ],
+            "countertransport_ratio_of_sums": 0.642767971110886
+          }
+        ]
+      },
+      {
+        "family_measure": "attention_6_vertical",
+        "normalization": "stored",
+        "primary": [
+          {
+            "target_roll_px": 38,
+            "quartets": 12,
+            "numerator_sum": 5.858412956141739e-05,
+            "denominator_sum": 0.0016544077806514299,
+            "ratio_of_sums": 0.035410936920491055,
+            "per_quartet_ratio_range": [
+              0.013849033059555847,
+              0.09998797384757432
+            ]
+          },
+          {
+            "target_roll_px": 132,
+            "quartets": 12,
+            "numerator_sum": 6.10431691572209e-05,
+            "denominator_sum": 0.0016544077806514299,
+            "ratio_of_sums": 0.03689729332219708,
+            "per_quartet_ratio_range": [
+              0.015709766290712725,
+              0.1269378608003699
+            ]
+          },
+          {
+            "target_roll_px": 264,
+            "quartets": 12,
+            "numerator_sum": 7.817497630900463e-05,
+            "denominator_sum": 0.0016544077806514299,
+            "ratio_of_sums": 0.047252543915275176,
+            "per_quartet_ratio_range": [
+              0.01684531132565287,
+              0.14739216367483432
+            ]
+          },
+          {
+            "target_roll_px": 528,
+            "quartets": 12,
+            "numerator_sum": 2.3641628497890243e-05,
+            "denominator_sum": 0.0016544077806514299,
+            "ratio_of_sums": 0.014290085415689506,
+            "per_quartet_ratio_range": [
+              0.008246763857763803,
+              0.03502033416998439
+            ]
+          }
+        ]
+      },
+      {
+        "family_measure": "attention_6_vertical",
+        "normalization": "unit_norm",
+        "primary": [
+          {
+            "target_roll_px": 38,
+            "quartets": 12,
+            "numerator_sum": 0.0019192503934593434,
+            "denominator_sum": 0.0541673576445136,
+            "ratio_of_sums": 0.035431862969113034,
+            "per_quartet_ratio_range": [
+              0.013838396645035883,
+              0.1000098396072098
+            ]
+          },
+          {
+            "target_roll_px": 132,
+            "quartets": 12,
+            "numerator_sum": 0.0019999980121795055,
+            "denominator_sum": 0.0541673576445136,
+            "ratio_of_sums": 0.03692256922157763,
+            "per_quartet_ratio_range": [
+              0.015703860517427448,
+              0.12695804643169487
+            ]
+          },
+          {
+            "target_roll_px": 264,
+            "quartets": 12,
+            "numerator_sum": 0.0025613884590294437,
+            "denominator_sum": 0.0541673576445136,
+            "ratio_of_sums": 0.04728656833953717,
+            "per_quartet_ratio_range": [
+              0.016835308667026965,
+              0.14746572619136317
+            ]
+          },
+          {
+            "target_roll_px": 528,
+            "quartets": 12,
+            "numerator_sum": 0.0007742726863160025,
+            "denominator_sum": 0.0541673576445136,
+            "ratio_of_sums": 0.014294082635474938,
+            "per_quartet_ratio_range": [
+              0.008242290902984343,
+              0.03502120267526297
+            ]
+          }
+        ]
+      },
+      {
+        "family_measure": "attention_12_vertical",
+        "normalization": "stored",
+        "primary": [
+          {
+            "target_roll_px": 38,
+            "quartets": 12,
+            "numerator_sum": 0.00014299165653315217,
+            "denominator_sum": 0.003337504991860164,
+            "ratio_of_sums": 0.042843877951312226,
+            "per_quartet_ratio_range": [
+              0.019777900936919893,
+              0.06579995646632596
+            ]
+          },
+          {
+            "target_roll_px": 132,
+            "quartets": 12,
+            "numerator_sum": 0.0001538448080748414,
+            "denominator_sum": 0.003337504991860164,
+            "ratio_of_sums": 0.04609575369926135,
+            "per_quartet_ratio_range": [
+              0.01888742370330996,
+              0.06920521985194121
+            ]
+          },
+          {
+            "target_roll_px": 264,
+            "quartets": 12,
+            "numerator_sum": 0.000210626760517853,
+            "denominator_sum": 0.003337504991860164,
+            "ratio_of_sums": 0.06310904733672318,
+            "per_quartet_ratio_range": [
+              0.031685412407719035,
+              0.10176303850485062
+            ]
+          },
+          {
+            "target_roll_px": 528,
+            "quartets": 12,
+            "numerator_sum": 8.299283098856167e-05,
+            "denominator_sum": 0.003337504991860164,
+            "ratio_of_sums": 0.024866728646390873,
+            "per_quartet_ratio_range": [
+              0.01177044430230449,
+              0.043089675658649226
+            ]
+          }
+        ]
+      },
+      {
+        "family_measure": "attention_12_vertical",
+        "normalization": "unit_norm",
+        "primary": [
+          {
+            "target_roll_px": 38,
+            "quartets": 12,
+            "numerator_sum": 0.00454023798022102,
+            "denominator_sum": 0.10551535550740263,
+            "ratio_of_sums": 0.043029168203887545,
+            "per_quartet_ratio_range": [
+              0.019831372694509374,
+              0.06600787757860836
+            ]
+          },
+          {
+            "target_roll_px": 132,
+            "quartets": 12,
+            "numerator_sum": 0.0048794289397284425,
+            "denominator_sum": 0.10551535550740263,
+            "ratio_of_sums": 0.04624378050250816,
+            "per_quartet_ratio_range": [
+              0.018931079778489526,
+              0.06929416204550409
+            ]
+          },
+          {
+            "target_roll_px": 264,
+            "quartets": 12,
+            "numerator_sum": 0.006675132290762267,
+            "denominator_sum": 0.10551535550740263,
+            "ratio_of_sums": 0.0632621883200115,
+            "per_quartet_ratio_range": [
+              0.031762040796641376,
+              0.10171317152365496
+            ]
+          },
+          {
+            "target_roll_px": 528,
+            "quartets": 12,
+            "numerator_sum": 0.002629344641788044,
+            "denominator_sum": 0.10551535550740263,
+            "ratio_of_sums": 0.0249190710597907,
+            "per_quartet_ratio_range": [
+              0.011807549458302886,
+              0.043019097216776735
+            ]
+          }
+        ]
+      },
+      {
+        "family_measure": "attention_18_vertical",
+        "normalization": "stored",
+        "primary": [
+          {
+            "target_roll_px": 38,
+            "quartets": 12,
+            "numerator_sum": 0.0003390434835017416,
+            "denominator_sum": 0.004380087573383647,
+            "ratio_of_sums": 0.07740564037166686,
+            "per_quartet_ratio_range": [
+              0.03140785604062191,
+              0.16597870396639283
+            ]
+          },
+          {
+            "target_roll_px": 132,
+            "quartets": 12,
+            "numerator_sum": 0.00035946841221397996,
+            "denominator_sum": 0.004380087573383647,
+            "ratio_of_sums": 0.08206877287074152,
+            "per_quartet_ratio_range": [
+              0.028092231896075875,
+              0.17329696602994557
+            ]
+          },
+          {
+            "target_roll_px": 264,
+            "quartets": 12,
+            "numerator_sum": 0.0005262231603021189,
+            "denominator_sum": 0.004380087573383647,
+            "ratio_of_sums": 0.1201398719742053,
+            "per_quartet_ratio_range": [
+              0.04802802699584622,
+              0.21041041758652987
+            ]
+          },
+          {
+            "target_roll_px": 528,
+            "quartets": 12,
+            "numerator_sum": 0.00030265350580903274,
+            "denominator_sum": 0.004380087573383647,
+            "ratio_of_sums": 0.06909759239704673,
+            "per_quartet_ratio_range": [
+              0.026776050274967322,
+              0.1846964079944357
+            ]
+          }
+        ]
+      },
+      {
+        "family_measure": "attention_18_vertical",
+        "normalization": "unit_norm",
+        "primary": [
+          {
+            "target_roll_px": 38,
+            "quartets": 12,
+            "numerator_sum": 0.010071653966759742,
+            "denominator_sum": 0.12870852788856701,
+            "ratio_of_sums": 0.07825164448683272,
+            "per_quartet_ratio_range": [
+              0.03167211171539996,
+              0.16648765178515382
+            ]
+          },
+          {
+            "target_roll_px": 132,
+            "quartets": 12,
+            "numerator_sum": 0.010666688137325804,
+            "denominator_sum": 0.12870852788856701,
+            "ratio_of_sums": 0.08287475827989257,
+            "per_quartet_ratio_range": [
+              0.028277058974380813,
+              0.17367502538970447
+            ]
+          },
+          {
+            "target_roll_px": 264,
+            "quartets": 12,
+            "numerator_sum": 0.015592090285910071,
+            "denominator_sum": 0.12870852788856701,
+            "ratio_of_sums": 0.1211426355478897,
+            "per_quartet_ratio_range": [
+              0.04847005460507554,
+              0.21315691940866432
+            ]
+          },
+          {
+            "target_roll_px": 528,
+            "quartets": 12,
+            "numerator_sum": 0.008895774656399262,
+            "denominator_sum": 0.12870852788856701,
+            "ratio_of_sums": 0.06911565847525679,
+            "per_quartet_ratio_range": [
+              0.026950685770948474,
+              0.18551087133316438
+            ]
+          }
+        ]
+      },
+      {
+        "family_measure": "attention_24_vertical",
+        "normalization": "stored",
+        "primary": [
+          {
+            "target_roll_px": 38,
+            "quartets": 12,
+            "numerator_sum": 0.001860661979234578,
+            "denominator_sum": 0.011458991679956917,
+            "ratio_of_sums": 0.16237571604917803,
+            "per_quartet_ratio_range": [
+              0.04515615394614213,
+              0.30673163710832724
+            ]
+          },
+          {
+            "target_roll_px": 132,
+            "quartets": 12,
+            "numerator_sum": 0.0021334024128834552,
+            "denominator_sum": 0.011458991679956917,
+            "ratio_of_sums": 0.18617715000308616,
+            "per_quartet_ratio_range": [
+              0.06653495685569502,
+              0.2803579545070876
+            ]
+          },
+          {
+            "target_roll_px": 264,
+            "quartets": 12,
+            "numerator_sum": 0.0032226780962230995,
+            "denominator_sum": 0.011458991679956917,
+            "ratio_of_sums": 0.281235747981206,
+            "per_quartet_ratio_range": [
+              0.12665724742910428,
+              0.4728866277166315
+            ]
+          },
+          {
+            "target_roll_px": 528,
+            "quartets": 12,
+            "numerator_sum": 0.007445187296771253,
+            "denominator_sum": 0.011458991679956917,
+            "ratio_of_sums": 0.6497244700677927,
+            "per_quartet_ratio_range": [
+              0.07282018936251682,
+              6.133750486617472
+            ]
+          }
+        ]
+      },
+      {
+        "family_measure": "attention_24_vertical",
+        "normalization": "unit_norm",
+        "primary": [
+          {
+            "target_roll_px": 38,
+            "quartets": 12,
+            "numerator_sum": 0.05348091762028225,
+            "denominator_sum": 0.32735535872118765,
+            "ratio_of_sums": 0.16337266580637394,
+            "per_quartet_ratio_range": [
+              0.045588851290604325,
+              0.30930291477219385
+            ]
+          },
+          {
+            "target_roll_px": 132,
+            "quartets": 12,
+            "numerator_sum": 0.061284967545853296,
+            "denominator_sum": 0.32735535872118765,
+            "ratio_of_sums": 0.18721235474886608,
+            "per_quartet_ratio_range": [
+              0.06675004791953737,
+              0.2808386880477044
+            ]
+          },
+          {
+            "target_roll_px": 264,
+            "quartets": 12,
+            "numerator_sum": 0.09170153311511543,
+            "denominator_sum": 0.32735535872118765,
+            "ratio_of_sums": 0.28012840074879813,
+            "per_quartet_ratio_range": [
+              0.12699574683610498,
+              0.4808547624323869
+            ]
+          },
+          {
+            "target_roll_px": 528,
+            "quartets": 12,
+            "numerator_sum": 0.17833890429011387,
+            "denominator_sum": 0.32735535872118765,
+            "ratio_of_sums": 0.5447868792702648,
+            "per_quartet_ratio_range": [
+              0.07317031813842209,
+              4.9202530324981835
+            ]
+          }
+        ]
+      },
+      {
+        "family_measure": "national_profile",
+        "normalization": "stored",
+        "primary": [
+          {
+            "target_roll_px": 38,
+            "quartets": 12,
+            "numerator_sum": 0.21736341455408434,
+            "denominator_sum": 1.6453664863307713,
+            "ratio_of_sums": 0.132106382596143,
+            "per_quartet_ratio_range": [
+              0.04602721909610639,
+              0.2720578390647215
+            ]
+          },
+          {
+            "target_roll_px": 132,
+            "quartets": 12,
+            "numerator_sum": 0.3334265440780493,
+            "denominator_sum": 1.6453664863307713,
+            "ratio_of_sums": 0.2026457612015685,
+            "per_quartet_ratio_range": [
+              0.07212167304901444,
+              0.6169952734397761
+            ]
+          },
+          {
+            "target_roll_px": 264,
+            "quartets": 12,
+            "numerator_sum": 0.5485691397307444,
+            "denominator_sum": 1.6453664863307713,
+            "ratio_of_sums": 0.33340240261856435,
+            "per_quartet_ratio_range": [
+              0.11990960564563817,
+              0.96650974744871
+            ]
+          },
+          {
+            "target_roll_px": 528,
+            "quartets": 12,
+            "numerator_sum": 0.522619313133881,
+            "denominator_sum": 1.6453664863307713,
+            "ratio_of_sums": 0.3176309457349782,
+            "per_quartet_ratio_range": [
+              0.1869492460282781,
+              1.1865630956622983
+            ]
+          }
+        ]
+      },
+      {
+        "family_measure": "national_profile",
+        "normalization": "unit_norm",
+        "primary": [
+          {
+            "target_roll_px": 38,
+            "quartets": 12,
+            "numerator_sum": 0.6139533095229351,
+            "denominator_sum": 4.577288366506408,
+            "ratio_of_sums": 0.1341303541230748,
+            "per_quartet_ratio_range": [
+              0.045015367589731105,
+              0.27710708514302734
+            ]
+          },
+          {
+            "target_roll_px": 132,
+            "quartets": 12,
+            "numerator_sum": 0.9433925096946854,
+            "denominator_sum": 4.577288366506408,
+            "ratio_of_sums": 0.20610292255078633,
+            "per_quartet_ratio_range": [
+              0.06928961050368859,
+              0.6329623749652615
+            ]
+          },
+          {
+            "target_roll_px": 264,
+            "quartets": 12,
+            "numerator_sum": 1.5600692726255165,
+            "denominator_sum": 4.577288366506408,
+            "ratio_of_sums": 0.3408282694271743,
+            "per_quartet_ratio_range": [
+              0.11649854293898579,
+              1.0062974286307391
+            ]
+          },
+          {
+            "target_roll_px": 528,
+            "quartets": 12,
+            "numerator_sum": 1.4750485172515844,
+            "denominator_sum": 4.577288366506408,
+            "ratio_of_sums": 0.32225378851920744,
+            "per_quartet_ratio_range": [
+              0.1848753276328527,
+              1.200039667574066
+            ]
+          }
+        ]
+      },
+      {
+        "family_measure": "H",
+        "normalization": "stored",
+        "primary": [
+          {
+            "target_roll_px": 38,
+            "quartets": 12,
+            "numerator_sum": 0.18472606736185557,
+            "denominator_sum": 1.4114841087024268,
+            "ratio_of_sums": 0.13087364301371673,
+            "per_quartet_ratio_range": [
+              0.04767944543796133,
+              0.26332781941648625
+            ]
+          },
+          {
+            "target_roll_px": 132,
+            "quartets": 12,
+            "numerator_sum": 0.26068261625075695,
+            "denominator_sum": 1.4114841087024268,
+            "ratio_of_sums": 0.18468689420131107,
+            "per_quartet_ratio_range": [
+              0.0660425867777589,
+              0.6012775162834756
+            ]
+          },
+          {
+            "target_roll_px": 264,
+            "quartets": 12,
+            "numerator_sum": 0.40064927986520044,
+            "denominator_sum": 1.4114841087024268,
+            "ratio_of_sums": 0.2838496568222197,
+            "per_quartet_ratio_range": [
+              0.08255317748269955,
+              0.9673824491779678
+            ]
+          },
+          {
+            "target_roll_px": 528,
+            "quartets": 12,
+            "numerator_sum": 0.26552415023865455,
+            "denominator_sum": 1.4114841087024268,
+            "ratio_of_sums": 0.188116995863843,
+            "per_quartet_ratio_range": [
+              0.055171481479886576,
+              0.934796469495182
+            ]
+          }
+        ]
+      },
+      {
+        "family_measure": "H",
+        "normalization": "unit_norm",
+        "primary": [
+          {
+            "target_roll_px": 38,
+            "quartets": 12,
+            "numerator_sum": 0.599646643640799,
+            "denominator_sum": 4.484765419099007,
+            "ratio_of_sums": 0.13370747131770125,
+            "per_quartet_ratio_range": [
+              0.046501854447896715,
+              0.2885869629954591
+            ]
+          },
+          {
+            "target_roll_px": 132,
+            "quartets": 12,
+            "numerator_sum": 0.8522928976204904,
+            "denominator_sum": 4.484765419099007,
+            "ratio_of_sums": 0.19004180106965698,
+            "per_quartet_ratio_range": [
+              0.06242071495965033,
+              0.612582883032131
+            ]
+          },
+          {
+            "target_roll_px": 264,
+            "quartets": 12,
+            "numerator_sum": 1.312899826622078,
+            "denominator_sum": 4.484765419099007,
+            "ratio_of_sums": 0.2927465996395059,
+            "per_quartet_ratio_range": [
+              0.07851839333585377,
+              0.9986903970231896
+            ]
+          },
+          {
+            "target_roll_px": 528,
+            "quartets": 12,
+            "numerator_sum": 0.869885730753089,
+            "denominator_sum": 4.484765419099007,
+            "ratio_of_sums": 0.19396460003204574,
+            "per_quartet_ratio_range": [
+              0.05479887377258184,
+              0.9516823304919116
+            ]
+          }
+        ]
+      },
+      {
+        "family_measure": "Q",
+        "normalization": "stored",
+        "primary": [
+          {
+            "target_roll_px": 38,
+            "quartets": 12,
+            "numerator_sum": 0.03263734719222882,
+            "denominator_sum": 0.2338823776283441,
+            "ratio_of_sums": 0.13954598684682396,
+            "per_quartet_ratio_range": [
+              0.035361199894294884,
+              0.3639433852933591
+            ]
+          },
+          {
+            "target_roll_px": 132,
+            "quartets": 12,
+            "numerator_sum": 0.07274392782729232,
+            "denominator_sum": 0.2338823776283441,
+            "ratio_of_sums": 0.31102782759839925,
+            "per_quartet_ratio_range": [
+              0.11136547957608361,
+              0.7769085777046174
+            ]
+          },
+          {
+            "target_roll_px": 264,
+            "quartets": 12,
+            "numerator_sum": 0.1479198598655441,
+            "denominator_sum": 0.2338823776283441,
+            "ratio_of_sums": 0.6324540624458649,
+            "per_quartet_ratio_range": [
+              0.33973629921127796,
+              1.5254052447045428
+            ]
+          },
+          {
+            "target_roll_px": 528,
+            "quartets": 12,
+            "numerator_sum": 0.25709516289522655,
+            "denominator_sum": 0.2338823776283441,
+            "ratio_of_sums": 1.0992498259264716,
+            "per_quartet_ratio_range": [
+              0.7325387379554282,
+              2.5134961914761202
+            ]
+          }
+        ]
+      },
+      {
+        "family_measure": "Q",
+        "normalization": "unit_norm",
+        "primary": [
+          {
+            "target_roll_px": 38,
+            "quartets": 12,
+            "numerator_sum": 0.643733698393586,
+            "denominator_sum": 5.03617418486139,
+            "ratio_of_sums": 0.1278219685746043,
+            "per_quartet_ratio_range": [
+              0.03483628116990198,
+              0.33136120837345906
+            ]
+          },
+          {
+            "target_roll_px": 132,
+            "quartets": 12,
+            "numerator_sum": 1.5256754879714056,
+            "denominator_sum": 5.03617418486139,
+            "ratio_of_sums": 0.30294335183194154,
+            "per_quartet_ratio_range": [
+              0.10510991187986007,
+              0.7314264446891843
+            ]
+          },
+          {
+            "target_roll_px": 264,
+            "quartets": 12,
+            "numerator_sum": 3.3939788727806315,
+            "denominator_sum": 5.03617418486139,
+            "ratio_of_sums": 0.6739200726978118,
+            "per_quartet_ratio_range": [
+              0.3508937155688273,
+              1.6053792630712138
+            ]
+          },
+          {
+            "target_roll_px": 528,
+            "quartets": 12,
+            "numerator_sum": 5.687762873889305,
+            "denominator_sum": 5.03617418486139,
+            "ratio_of_sums": 1.1293816824260317,
+            "per_quartet_ratio_range": [
+              0.7436175574070563,
+              2.6325360658480212
+            ]
+          }
+        ]
+      }
+    ],
+    "restored_national": [
+      {
+        "family_measure": "national_profile",
+        "normalization": "stored",
+        "ratio_of_sums": 0.5375381855656176,
+        "per_quartet_ratio_range": [
+          0.19049458114960793,
+          1.8978038121667222
+        ]
+      },
+      {
+        "family_measure": "national_profile",
+        "normalization": "unit_norm",
+        "ratio_of_sums": 0.4980382574015694,
+        "per_quartet_ratio_range": [
+          0.17176067338087458,
+          1.787249571610505
+        ]
+      },
+      {
+        "family_measure": "H",
+        "normalization": "stored",
+        "ratio_of_sums": 0.23851809824607076,
+        "per_quartet_ratio_range": [
+          0.06440840447702509,
+          1.114059167630834
+        ]
+      },
+      {
+        "family_measure": "H",
+        "normalization": "unit_norm",
+        "ratio_of_sums": 0.2438156206467934,
+        "per_quartet_ratio_range": [
+          0.06326756773824235,
+          1.1232685637393929
+        ]
+      },
+      {
+        "family_measure": "Q",
+        "normalization": "stored",
+        "ratio_of_sums": 2.34212947506003,
+        "per_quartet_ratio_range": [
+          1.0044493931537353,
+          6.186136614601688
+        ]
+      },
+      {
+        "family_measure": "Q",
+        "normalization": "unit_norm",
+        "ratio_of_sums": 1.444836611627867,
+        "per_quartet_ratio_range": [
+          0.5450518348833832,
+          3.501348775022904
+        ]
+      }
+    ],
+    "hq_recovery": {
+      "method": "theta = full_2112_rotated_score @ scene_V.T + scene_mean; FP64, no truncation",
+      "axes_path": "/media/jubooz/EXTERNAL_1/mlaxes_local2048_release_20261007/production/axes/9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475/axes.npz",
+      "axes_sha256": "48af656b81e4d8787be900145a847f69847b7abd48b9c8f0944783d48d2d8528",
+      "state_path": "/media/jubooz/EXTERNAL_1/mlaxes_local2048_release_20261007/production/axes/9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475/patch_state.pt",
+      "state_sha256": "d7b004ccc1af18b562300d971c56323b68416317c051e8afbf9223a072245bce",
+      "state_identity_checked_without_rehash": true,
+      "arrays_sha256": "66a151bbe3992922c2f03e610d79ba26fafae2a8697403e1fcc7cff3b084bf17",
+      "hq_source_path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/hq.py",
+      "hq_source_sha256": "93c6ec27231cba1e9a2accc488d2bb087337c437aa9e7ea5981cd3bda6ac1f58",
+      "binding": {
+        "generation": "family_heading_frozen_national_visual_scores_v1",
+        "model_id": "9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475",
+        "visual_state_sha256": "d7b004ccc1af18b562300d971c56323b68416317c051e8afbf9223a072245bce",
+        "axes_file_sha256": "48af656b81e4d8787be900145a847f69847b7abd48b9c8f0944783d48d2d8528",
+        "arrays_sha256": "66a151bbe3992922c2f03e610d79ba26fafae2a8697403e1fcc7cff3b084bf17",
+        "h": 2048,
+        "q": 64,
+        "score_definition": "visual_raw_unscaled_row_scores_v1"
+      },
+      "orthogonality_inf_error": 1.875487468439344e-13,
+      "roundtrip_max_abs_error": 9.43689570931383e-16,
+      "roundtrip_relative_max_error": 9.43689570931383e-16,
+      "recovered_rows": 240,
+      "storage_kind": "inference_float64"
+    },
+    "metric_identity": {
+      "checks": 480,
+      "max_absolute_squared_distance_error": 1.1102230246251565e-16
+    },
+    "support_graph_reference": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_B_20261230/numerical_review/graph_support_review.json"
+  },
+  "review": {
+    "numerical": "Sol independent saved-array recovery/distances, masks/permutations, producer repeated outputs and graph support/identities; no duplicate full model replay",
+    "claude": "Fable prompt-only design and result interpretation; saved dispositions correct overstatements",
+    "model_roles": [
+      {
+        "role": "scoring and bounded producer",
+        "model": "gpt-6-sol",
+        "effort": "medium"
+      },
+      {
+        "role": "independent numerical review and projection",
+        "model": "gpt-6-sol",
+        "effort": "medium"
+      },
+      {
+        "role": "geometry evidence inventory",
+        "model": "gpt-6-luna",
+        "effort": "high"
+      },
+      {
+        "role": "design and interpretation",
+        "model": "claude-fable-5-2",
+        "effort": "medium",
+        "session_id": "134d6054-2996-4117-bf81-f9c132a3df70"
+      }
+    ],
+    "max_concurrent_workers": 3,
+    "resource_compliance": "Two disclosed operational read/search breaches; not fully compliant despite passing numerical checks"
+  },
+  "resources": {
+    "raw_scoring_initial": {
+      "capture_worker_cpu_seconds_sum": 5094.3703005610005,
+      "parent_cpu_seconds": 3.165416061,
+      "peak_rss_kib": 665500,
+      "saved_array_read_bytes_upper_bound": 8859039936,
+      "wall_seconds": 700.3628624019912,
+      "worker_peak_rss_kib_max": 3791148
+    },
+    "raw_reassembly_seconds": 4.128582071978599,
+    "transport_scoring": {
+      "wall_seconds": 132.03459696902428,
+      "worker_cpu_seconds_sum": 1021.9302956850001,
+      "worker_peak_rss_kib_max": 3776640,
+      "feature_read_bytes_upper_bound_cumulative": 13288559904,
+      "output_bytes_this_phase": 6383472
+    },
+    "new_evidence_files_bytes_at_checkpoint": 298296570,
+    "paid_compute": false,
+    "user_monetary_cap": null,
+    "fable_cli_reported_list_price_usd_each_receipt": [
+      0.5412602,
+      0.8747106
+    ],
+    "fable_account_charge_and_credit_usage": "unknown; tool estimates recorded separately, not summed into an actual charge"
+  },
+  "execution_notes": [
+    "Raw combined output was reassembled from all new checkpoints after initial inclusion of15reference rows; no fullrescore.",
+    "Executed producer snapshots bind model runs; final scripts add completed-receipt reuse guards after execution.",
+    "First4yaw0producer outputs allmaskexcluded; fixedremaining12extension was explicitly registered before running, no thresholdchange.",
+    "Transport reviewer read-budget breach >=792MB vs256MiB; fulltotaluncertain.",
+    "Producer worker source-search breach: bytesuncertain; no furtherexpansion.",
+    "Independent H/Q checker corrected rotatedprofile/recoveredtheta assumption once.",
+    "Root ray check interpreter correction failedbeforeinputs; one successfultargetedretry.",
+    "Graphconsumer receiptkeycorrection failedbeforearrays/model; one successfultargetedretry.",
+    "Initial shellredirect failedbeforeproducer/gate whenoutputdirabsent; corrected directory."
+  ],
+  "limits": [
+    "Development instrument response, not independent place recurrence or national qualification.",
+    "Unknown orientation/acquisition in between-place reference; no universal family ranking/errorfraction.",
+    "Non180 rolls conflate patchphase/seam/yaw; correction is postencodingpermutation, not realregistration.",
+    "TeacherViTLglobal is not thethree nationalnativeencoders.",
+    "Relationship support is partial and viewdependent; estimated depth is not groundtruth.",
+    "Resolutionfeature response, gravity/pitchroll, partialprovider support and realrepeatregistration remain unresolved."
+  ],
+  "handoff": {
+    "next_manual_package": "C fixed24area/72anchorcollection retainingwholepanoramas andcommonangularsupport; resolve remainingmeasurement prerequisites beforestrongerrecurrenceclaims",
+    "heartbeat": "PAUSED",
+    "automatic_successor": false,
+    "national_goal_complete": false
+  }
+}
