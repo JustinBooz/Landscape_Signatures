@@ -1,0 +1,524 @@
+{
+  "schema": "qualification_step9_native7b_checkpoint/1",
+  "status": "complete_reviewed",
+  "completed_at": "2026-12-30T22:01:48.246365+00:00",
+  "programme_step": 9,
+  "selected_subtask": "9T1 native7B fixed414 replication",
+  "question": "Does contextual sector arrangement recur across visits in the native national reference encoder on the identical fixed panorama comparisons?",
+  "population": {
+    "all_quartets": 7917,
+    "capture_count": 414,
+    "face_count": 3312,
+    "greedy_quartets": 2187,
+    "strata_count": 17
+  },
+  "findings": {
+    "primary_positive_in_all_arms_and_selections": true,
+    "primary_positive_each_sampled_area": true,
+    "primary": [
+      {
+        "C_over_same_visit_between_place_distance": 0.37121229679340445,
+        "aggregation": "quartet mean",
+        "area_count": 3,
+        "area_values": {
+          "FRESH-STL03-A1": {
+            "C": 0.24443404981685707,
+            "cross_visit_between_place_distance": 1.025030485143537,
+            "same_place_cross_visit_distance": 0.7805964353266799,
+            "same_visit_between_place_distance": 0.9448269428311125
+          },
+          "FRESH-STL05-A3": {
+            "C": 0.3181154649825556,
+            "cross_visit_between_place_distance": 1.1298834074914856,
+            "same_place_cross_visit_distance": 0.8117679425089301,
+            "same_visit_between_place_distance": 1.1159665830209038
+          },
+          "FRESH-STL12-A1": {
+            "C": 0.8298532573774432,
+            "cross_visit_between_place_distance": 1.7087715618193577,
+            "same_place_cross_visit_distance": 0.8789183044419148,
+            "same_visit_between_place_distance": 1.6901672699100583
+          }
+        },
+        "arm": "other_month",
+        "collection": "all",
+        "equal_datepair_then_equal_area": {
+          "C": 0.4641342573922853,
+          "cross_visit_between_place_distance": 1.2878951514847934,
+          "same_place_cross_visit_distance": 0.8237608940925082,
+          "same_visit_between_place_distance": 1.250320265254025
+        },
+        "field": "centered",
+        "variant": "within"
+      },
+      {
+        "C_over_same_visit_between_place_distance": 0.4329843658784144,
+        "aggregation": "partners per place, places, datepairs, areas",
+        "area_count": 3,
+        "area_values": {
+          "FRESH-STL03-A1": {
+            "C": 0.32579829534976523,
+            "cross_visit_between_place_distance": 1.0158822042573146,
+            "same_place_cross_visit_distance": 0.6900839089075494,
+            "same_visit_between_place_distance": 0.9395426493713858
+          },
+          "FRESH-STL05-A3": {
+            "C": 0.38438271234310895,
+            "cross_visit_between_place_distance": 1.0868086818350928,
+            "same_place_cross_visit_distance": 0.7024259694919839,
+            "same_visit_between_place_distance": 1.0679781740353047
+          },
+          "FRESH-STL12-A1": {
+            "C": 0.8934444746717788,
+            "cross_visit_between_place_distance": 1.7161298283029744,
+            "same_place_cross_visit_distance": 0.8226853536311959,
+            "same_visit_between_place_distance": 1.696135956697385
+          }
+        },
+        "arm": "other_month",
+        "collection": "greedy",
+        "equal_datepair_then_equal_area": {
+          "C": 0.5345418274548843,
+          "cross_visit_between_place_distance": 1.2729402381317938,
+          "same_place_cross_visit_distance": 0.7383984106769098,
+          "same_visit_between_place_distance": 1.2345522600346917
+        },
+        "field": "centered",
+        "variant": "within"
+      },
+      {
+        "C_over_same_visit_between_place_distance": 0.36963362392300636,
+        "aggregation": "quartet mean",
+        "area_count": 1,
+        "area_values": {
+          "FRESH-STL03-A1": {
+            "C": 0.3352595727427681,
+            "cross_visit_between_place_distance": 0.9718470523340966,
+            "same_place_cross_visit_distance": 0.6365874795913286,
+            "same_visit_between_place_distance": 0.9070050748754439
+          }
+        },
+        "arm": "primary_season_matched",
+        "collection": "all",
+        "equal_datepair_then_equal_area": {
+          "C": 0.3352595727427681,
+          "cross_visit_between_place_distance": 0.9718470523340966,
+          "same_place_cross_visit_distance": 0.6365874795913286,
+          "same_visit_between_place_distance": 0.9070050748754439
+        },
+        "field": "centered",
+        "variant": "within"
+      },
+      {
+        "C_over_same_visit_between_place_distance": 0.4605943764354212,
+        "aggregation": "partners per place, places, datepairs, areas",
+        "area_count": 1,
+        "area_values": {
+          "FRESH-STL03-A1": {
+            "C": 0.4231969433199644,
+            "cross_visit_between_place_distance": 0.9826358228262774,
+            "same_place_cross_visit_distance": 0.559438879506313,
+            "same_visit_between_place_distance": 0.9188061447799716
+          }
+        },
+        "arm": "primary_season_matched",
+        "collection": "greedy",
+        "equal_datepair_then_equal_area": {
+          "C": 0.4231969433199644,
+          "cross_visit_between_place_distance": 0.9826358228262774,
+          "same_place_cross_visit_distance": 0.559438879506313,
+          "same_visit_between_place_distance": 0.9188061447799716
+        },
+        "field": "centered",
+        "variant": "within"
+      }
+    ],
+    "independent_training_family_replication": false,
+    "arrangement_independent_of_all_content_established": false,
+    "native7b_physical_crop_phase_qualified": false,
+    "national_transfer_established": false
+  },
+  "model": {
+    "batch_size": 1,
+    "gpu_uuid": "GPU-61309012-c7a0-80d7-a6cf-9e2fdc232bef",
+    "model_dtype": "bfloat16",
+    "source_sha256": {
+      "/home/jubooz/landscape_signatures/scripts/archive_ingestion/extract_vitl_patch_stream.py": "5514b395adb5807e1d0c9eee078058bb95d083005920a741c6fa9faa8efeb51a",
+      "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step9_native7b_extract.py": "4a55df907260070acb6ed694b1a87135f83587f3152c6ad242823af40c0f5ac8",
+      "/home/jubooz/landscape_signatures/tools/dinov3/dinov3/hub/backbones.py": "6c9a18aca0b5fcb1fce439213a94a528e072376a6023718e03dbd9fcfaa10deb",
+      "/home/jubooz/landscape_signatures/tools/dinov3/dinov3/models/vision_transformer.py": "1af05405e19bc42188f80bfcb204b87ed1ec72af998e0bbd4658a85d7fae93f2",
+      "/home/jubooz/landscape_signatures/v2_data/geographic_predictor_improvement_20261021/tool_preview/modal_serving_source_20261022/gpu_admission.py": "7d03237bab6f1da56bcb957cef9b6647b6512bc8903a1ded08dfa83408537340",
+      "/home/jubooz/landscape_signatures/v2_data/geographic_predictor_improvement_20261021/tool_preview/modal_serving_source_20261022/native7b_query.py": "3d0249d9186f88ec4bfcef7d2d3f98f8b6cad7871ff162324d445133069e30d1"
+    },
+    "weight_path": "/home/jubooz/landscape_signatures/models/weights/dinov3_vit7b16_pretrain_lvd1689m-a955f4ea.pth",
+    "weight_sha256": "a955f4ea3bec4fcd666bf363630da4386383069b482c8a927e17a3e1154965b7",
+    "weight_size_bytes": 26864407683,
+    "weight_stat": {
+      "device": 66309,
+      "inode": 46439117,
+      "mtime_ns": 1772818227862952005
+    }
+  },
+  "measurement_differences": {
+    "head_output_source": "graph_pipeline/attention_lane/corpus_pass.py:1360-1366",
+    "meaning": "old pt_al is the DINO.txt head-aligned ViT-L patch output; native 7B x_norm_patchtokens is final-normalized backbone output. Encoder, head, and stored precision differ jointly; no mapping or new head is fitted",
+    "old_pool_operator_source": "scripts/archive_ingestion/extract_vitl_patch_stream.py:91-115",
+    "old_visual_pool_source": "scripts/landscape_qualification/national/step9_crop_phase.py:269-279"
+  },
+  "analysis_protocol_sha256": "2a0d76ea577e81e82bd5ac0a8c7accc2add6fc95c4fdc1b454114087b66e5883",
+  "source_sha256": {
+    "scripts/landscape_qualification/national/step9_native7b_extract.py": "4a55df907260070acb6ed694b1a87135f83587f3152c6ad242823af40c0f5ac8",
+    "scripts/landscape_qualification/national/step9_native7b_analysis.py": "c51d348d1a76e981a7bcb3f7524707cf47c841b61ac4cff3e807365a099d7628",
+    "scripts/landscape_qualification/national/step9_native7b_check.py": "111c689c306a1eb769749697227cc8c19143fcc422c3eb1e6b647cca11f2503d"
+  },
+  "independent_check": {
+    "analysis_preflight_sha256": "e26b719d62bdf4859ab492686c9e4e3c7dd48e896387e99101b1c317a8a67fd6",
+    "build_receipt_sha256": "679382a9499289f7527a52e4696a29d7f1486521cc73c51ed47119d24f6e2574",
+    "bytes_read": 34411455154,
+    "counts": {
+      "area_aggregates_checked": 52,
+      "blocks_checked": 414,
+      "capture_energies_checked": 1656,
+      "captures_reconstructed": 414,
+      "edge_rows_checked": 8717,
+      "energy_summaries_checked": 4,
+      "faces_checked": 3312,
+      "permutation_assignment_cells_checked": 15062976,
+      "quartet_rows_checked": 131352,
+      "scalar_values_checked": 951998051,
+      "stratum_summaries_checked": 442,
+      "used_pairs_checked": 8717
+    },
+    "elapsed_seconds": 125.27430381788872,
+    "extract_receipt_sha256": "874be0eb31ff45b733c95ec614fcec5bc2f5166dea2c71e9166aea6a577d3c30",
+    "files_read": 10364,
+    "interface_sha256": "c5a7af4c46fcf8c7e1c9a8372e52060acbed1473367583b3ed5e9cbc720f667e",
+    "max_abs_errors": {
+      "area_C": 1.5543122344752192e-15,
+      "area_cross_visit_between_place_distance": 4.6629367034256575e-15,
+      "area_same_place_cross_visit_distance": 2.886579864025407e-15,
+      "area_same_visit_between_place_distance": 1.9984014443252818e-15,
+      "block_dense_m1": 5.551548787055442e-16,
+      "block_dense_m2": 3.3408180067579024e-16,
+      "block_m0_content": 4.440892098500626e-15,
+      "concentration_maximum": 7.105427357601002e-15,
+      "concentration_median": 8.881784197001252e-16,
+      "concentration_minimum": 3.3306690738754696e-16,
+      "concentration_top_five_share": 2.7755575615628914e-17,
+      "concentration_top_one_share": 5.204170427930421e-18,
+      "concentration_top_ten_percent_share": 8.326672684688674e-17,
+      "edge_content_raw": 4.263256414560601e-14,
+      "edge_cross_centered": 6.661338147750939e-16,
+      "edge_cross_mixed": 8.881784197001252e-16,
+      "edge_cross_permutation_mean": 3.3306690738754696e-16,
+      "edge_cross_raw": 1.3322676295501878e-15,
+      "edge_field_centered": 2.3314683517128287e-15,
+      "edge_field_mixed": 2.4424906541753444e-15,
+      "edge_field_permutation_mean": 9.992007221626409e-16,
+      "edge_field_raw": 5.329070518200751e-15,
+      "edge_within_centered": 2.886579864025407e-15,
+      "edge_within_mixed": 2.220446049250313e-15,
+      "edge_within_permutation_mean": 9.992007221626409e-16,
+      "edge_within_raw": 5.329070518200751e-15,
+      "energy_centered_energy": 2.886579864025407e-15,
+      "energy_centered_to_raw": 6.106226635438361e-16,
+      "energy_raw_energy": 4.263256414560601e-14,
+      "overall_C": 1.5543122344752192e-15,
+      "overall_cross_visit_between_place_distance": 4.6629367034256575e-15,
+      "overall_ratio": 6.661338147750939e-16,
+      "overall_same_place_cross_visit_distance": 2.220446049250313e-15,
+      "overall_same_visit_between_place_distance": 1.9984014443252818e-15,
+      "quartet_C": 2.1316282072803006e-14,
+      "quartet_cross_visit_between_place_distance": 2.1316282072803006e-14,
+      "quartet_midpoint_distance_m": 0.0,
+      "quartet_same_place_cross_visit_distance": 2.4868995751603507e-14,
+      "quartet_same_visit_between_place_distance": 2.1316282072803006e-14,
+      "regional_pool": 1.430511474609375e-06,
+      "stratum_C": 3.9968028886505635e-15,
+      "stratum_C_over_same_visit_between_place_distance": 1.9984014443252818e-15,
+      "stratum_cross_visit_between_place_distance": 4.6629367034256575e-15,
+      "stratum_same_place_cross_visit_distance": 3.774758283725532e-15,
+      "stratum_same_visit_between_place_distance": 5.995204332975845e-15
+    },
+    "old_independent_source_sha256": "5255d8ca915795c8ed371d375771b79e8fad9a4916cbfaf69a467a7a76aa8746",
+    "peak_rss_kib": 2613476,
+    "plan_sha256": "406d0e075216bf684b5d4f8d3dc572b45c2847b954e209ff5e762dea5ace6fd0",
+    "producer_source_sha256": "c51d348d1a76e981a7bcb3f7524707cf47c841b61ac4cff3e807365a099d7628",
+    "protocol_sha256": "2a0d76ea577e81e82bd5ac0a8c7accc2add6fc95c4fdc1b454114087b66e5883",
+    "result_sha256": "9f7b96cf216125ec6e6c8e5830561f5605792fffcf2d72dff82586f0177db2b6",
+    "schema": "step9_native7b_independent_check/1",
+    "scope": "Saved bf16 patch pooling, saved regional moment construction, exhaustive 24x24 used-edge kernel algebra, quartet and hierarchical/energy arithmetic; no independent model inference, no physical phase rendering replay, no scientific claim",
+    "selftest": {
+      "fractional_operator": {
+        "input_grid": 33,
+        "known_impulse_max_abs_error": 4.1050031152067845e-09,
+        "operator_float32_sha256": "110915669f5631869d7410803e090c1b4fa4e5e79425317e56ca73769c15622a",
+        "output_grid": 8,
+        "row_sum_max_abs_error": 0.0
+      },
+      "old_independent_explicit_24x24_fixture": {
+        "fixtures": {
+          "cross": {
+            "all_assignment_kernels": 576,
+            "max_abs_explicit_disagreement": 8.526512829121202e-14,
+            "zero_operator_max_abs": 1.6357285896143974e-14
+          },
+          "field": {
+            "all_assignment_kernels": 576,
+            "max_abs_explicit_disagreement": 2.8421709430404007e-13,
+            "zero_operator_max_abs": 8.112029566594477e-14
+          },
+          "within": {
+            "all_assignment_kernels": 576,
+            "max_abs_explicit_disagreement": 5.684341886080801e-13,
+            "zero_operator_max_abs": 1.1368683772161603e-13
+          }
+        },
+        "scope": "Independent explicit tiny feature maps and every 24x24 permutation pairing; not empirical validation",
+        "seed": 931,
+        "status": "pass"
+      },
+      "scope": "Generated constants/location and explicit outer products only; no saved feature outcome",
+      "status": "pass"
+    },
+    "source_sha256": "111c689c306a1eb769749697227cc8c19143fcc422c3eb1e6b647cca11f2503d",
+    "status": "pass",
+    "tolerances": {
+      "kernel_atol": 1e-11,
+      "kernel_rtol": 1e-08,
+      "moment_atol": 1e-11,
+      "moment_rtol": 1e-09,
+      "pool_atol": 1e-06,
+      "pool_rtol": 1e-05
+    }
+  },
+  "resources": {
+    "extraction": {
+      "admission": {
+        "at": "2026-12-30T21:48:58.360162+00:00",
+        "card": "5090",
+        "lock": "/home/jubooz/landscape_signatures/v2_data/.biel_field_gpu_GPU-61309012-c7a0-80d7-a6cf-9e2fdc232bef.lock",
+        "note": "lock held for the whole CUDA lifetime of this process; checks re-run under the lock at every admission",
+        "ownership_under_lock": {
+          "biel-field-sc-production-A_completed": true,
+          "biel-field-sc-production-B_completed": true,
+          "card_visible": true,
+          "evidence": {
+            "biel-field-sc-production-A": {
+              "ActiveState": "inactive",
+              "ExecMainStatus": "0",
+              "Result": "success",
+              "rc": 0
+            },
+            "biel-field-sc-production-B": {
+              "ActiveState": "inactive",
+              "ExecMainStatus": "0",
+              "Result": "success",
+              "rc": 0
+            },
+            "card": {
+              "name": "NVIDIA GeForce RTX 5090",
+              "total_mib": 32607,
+              "used_mib": 728,
+              "uuid": "GPU-61309012-c7a0-80d7-a6cf-9e2fdc232bef"
+            },
+            "compute_apps_on_card": [],
+            "host_mem_available_gib": 97.87,
+            "nvidia_smi_rc": {
+              "compute_apps": 0,
+              "memory": 0
+            }
+          },
+          "host_mem_available": true,
+          "no_compute_process_on_card": true,
+          "nvidia_smi_probes_ok": true
+        },
+        "pid": 2367337,
+        "purpose": "step9 native 7B fixed 414 saved-face extraction",
+        "release_binding": {
+          "evidence": {
+            "campaign": "swissflow_20261020",
+            "campaign_user_authorization_sha256": null,
+            "final_done_sha256": "f73653872791c749118ac352abe289a150bfb28874b57b0a2c5d6fd0c410c984",
+            "lane_markers_superseded_by_final_bundle": {
+              "A": "39ff3d84d57de4d0740b46a74b304661b54bed991edb6ed3c59eeaa86e86a68a",
+              "B": "34027c4ec4f061a047b18dbd3c20fb56e94289da49660391391f5376ca8b0a5f"
+            },
+            "pooled_sha256": "c1911b49b8e944195b0d32d3c7bce48da8ca11701284b16b0561cc3feb58f663",
+            "receipt_sha256": "5d81b15dc386abf7690f81b07fa36bb1f5736f7542f210684843d60eb79714b3",
+            "release_evidence_sha256": "fb7a50f2004358cbf7aeb2f36cc884c496c83c0a4fe4b5026eff958f9e8e3d2f",
+            "user_authorization_sha256": "da812781f71a9dcbe61423d015e59b7660648eaa2badd252be7907f570fb118d",
+            "verify_A_sha256": "0cb75459e51bae50bc0f8092b06b4699076ddbf142f53df720bb380b82cb3c89",
+            "verify_B_sha256": "d0e36b1a3e2085cb5581091894824be739b4a71551b6a030558d3793e9c23a76"
+          },
+          "final_receipt_matches": true,
+          "pooled_bundle_matches": true,
+          "user_gpu_authorization_present": true,
+          "verify_A_production_ok": true,
+          "verify_B_production_ok": true
+        },
+        "uuid": "GPU-61309012-c7a0-80d7-a6cf-9e2fdc232bef"
+      },
+      "canary_replay": {
+        "elapsed_seconds_including_cpu_transfer": 0.11794284894131124,
+        "exact_equal": true,
+        "face_path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/measurement/units/9ad89c9744b29b98c7e50df0130eab779ce444524dee50c84fa1b19acec7efa4/w1024/p000/f0.png",
+        "face_sha256": "f8cf339777c97bda497ce5ccfcccad31415b0f2f16c1e99239ee03770f5595a7",
+        "max_abs_difference": 0.0,
+        "saved_patch_sha256": "63fd2e1fea837809874975ff96186fd385e18cb0a734e3ee615dda482bff7aa2"
+      },
+      "elapsed_seconds": 411.85277574998327,
+      "faces_new": 3312,
+      "faces_skipped": 0,
+      "input_image_bytes": 934812331,
+      "interface_sha256": "c5a7af4c46fcf8c7e1c9a8372e52060acbed1473367583b3ed5e9cbc720f667e",
+      "load": {
+        "device": "cuda",
+        "device_name": "NVIDIA GeForce RTX 5090",
+        "load_seconds": 3.752460479736328,
+        "peak_rss_gib": 25.909404754638672,
+        "rss_gib_after_load": 0.8291740417480469,
+        "vram_allocated_gib": 12.509605884552002
+      },
+      "output_bytes_this_run": 33062819416,
+      "peak_rss_bytes": 27820011520,
+      "peak_vram_allocated_bytes": 13655969280,
+      "schema": "step9_native7b_extraction_run/1",
+      "status": "complete"
+    },
+    "build": {
+      "block_bytes_written_this_invocation": 1264319929,
+      "capture_count": 414,
+      "elapsed_seconds": 37.9407475059852,
+      "extraction_receipt_sha256": "874be0eb31ff45b733c95ec614fcec5bc2f5166dea2c71e9166aea6a577d3c30",
+      "peak_rss_kib": 2697616,
+      "preflight_sha256": "e26b719d62bdf4859ab492686c9e4e3c7dd48e896387e99101b1c317a8a67fd6",
+      "schema": "step9_native7b_build/1",
+      "source_receipt_bytes_read_this_invocation": 4942628,
+      "source_regional_bytes_read_this_invocation": 3473307648,
+      "status": "complete"
+    },
+    "analysis": {
+      "block_bytes_read_once": 1262495431,
+      "edge_output_bytes": 5596293,
+      "elapsed_seconds": 20.338937302818522,
+      "peak_rss_kib": 2690784,
+      "quartet_output_bytes": 91637934,
+      "read_forecast_amendment": "Initial 2 GiB derived-read forecast revised to at least 3.47 GB regional fields plus block reads; coordinator admitted physical-capacity run"
+    },
+    "owned_output_snapshot": {
+      "at": "2026-12-30T22:01:48.246365+00:00",
+      "regular_files": 14117,
+      "symlinks": 1,
+      "logical_bytes_excluding_symlink_targets": 34420767802,
+      "allocated_bytes_excluding_symlink_targets": 34461376512
+    },
+    "model_identity_read_bytes": 26864407683,
+    "physical_io_not_fully_measured": true,
+    "forecast_revision": "Derived storage increased from4to8GiB before effects; analysis reads corrected from2GiB to3.47GB plusblocks before execution, actualphysicalheadroom sufficient",
+    "claude_list_price_usd": 4.477803399999999,
+    "claude_actual_charges_or_credits": "unknown"
+  },
+  "retry_history": {
+    "extraction": 0,
+    "analysis": 0,
+    "independent_empirical": 0,
+    "prelaunch_drafts_and_passing_calibrations_preserved": true
+  },
+  "evidence": {
+    "protocol.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_native7b_replication_20261230/protocol.json",
+      "bytes": 1162,
+      "sha256": "73ddeffe7c04ed08c2c74a5f778e9ec20a0f78d4f3fbc6e23fe2bba488dab6e0"
+    },
+    "coordinator_adapter_check.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_native7b_replication_20261230/coordinator_adapter_check.json",
+      "bytes": 405,
+      "sha256": "3c42e1284f5feb323aee2d211ee15c1eb7b7aeeb7ac79e93545e035427b2b034"
+    },
+    "coordinator_source_review.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_native7b_replication_20261230/coordinator_source_review.json",
+      "bytes": 1355,
+      "sha256": "655538fc62e336703f231a7a2691354788b70200bd3b863e4de9e9d0279e96ef"
+    },
+    "extraction/interface.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_native7b_replication_20261230/extraction/interface.json",
+      "bytes": 6685,
+      "sha256": "c5a7af4c46fcf8c7e1c9a8372e52060acbed1473367583b3ed5e9cbc720f667e"
+    },
+    "extraction/manifest.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_native7b_replication_20261230/extraction/manifest.json",
+      "bytes": 2366486,
+      "sha256": "efa72aa5313890199ac1effe5b788ffdbe27fa42bc1bb01315123576bcfff880"
+    },
+    "extraction/run_receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_native7b_replication_20261230/extraction/run_receipt.json",
+      "bytes": 3933,
+      "sha256": "874be0eb31ff45b733c95ec614fcec5bc2f5166dea2c71e9166aea6a577d3c30"
+    },
+    "analysis/preflight.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_native7b_replication_20261230/analysis/preflight.json",
+      "bytes": 1230,
+      "sha256": "e26b719d62bdf4859ab492686c9e4e3c7dd48e896387e99101b1c317a8a67fd6"
+    },
+    "analysis/synthetic_checks.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_native7b_replication_20261230/analysis/synthetic_checks.json",
+      "bytes": 345,
+      "sha256": "30c1df5ec7a4a2a53bcfcc3562dd50fc9ab983c8a5b89e83d56cd7ed8280cec1"
+    },
+    "analysis/build_receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_native7b_replication_20261230/analysis/build_receipt.json",
+      "bytes": 1951300,
+      "sha256": "679382a9499289f7527a52e4696a29d7f1486521cc73c51ed47119d24f6e2574"
+    },
+    "analysis/results.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_native7b_replication_20261230/analysis/results.json",
+      "bytes": 882510,
+      "sha256": "9f7b96cf216125ec6e6c8e5830561f5605792fffcf2d72dff82586f0177db2b6"
+    },
+    "analysis/result_receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_native7b_replication_20261230/analysis/result_receipt.json",
+      "bytes": 515,
+      "sha256": "e21cf2ac6ac64424e68f118eefa844c715e811da7597cb0ba8bdb57d105497a3"
+    },
+    "independent/review.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_native7b_replication_20261230/independent/review.json",
+      "bytes": 5788,
+      "sha256": "6732fa18706472192a17085fbdae0b71ff7423ea1f4fc0339695524e960e15e9"
+    },
+    "fable_design/receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_native7b_replication_20261230/fable_design/receipt.json",
+      "bytes": 309,
+      "sha256": "56e9f0f92f1db6e158b36c394032b6aebf9bf6bf21db65f836b628401242e022"
+    },
+    "fable_design/disposition.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_native7b_replication_20261230/fable_design/disposition.json",
+      "bytes": 1518,
+      "sha256": "5116b111f8b631eb077b4e67b3b77b7c22e24052bec29f500476d41e5dfa9d55"
+    },
+    "fable_results/receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_native7b_replication_20261230/fable_results/receipt.json",
+      "bytes": 319,
+      "sha256": "f398b7fae551dda23120540b0a02ffd0a85517c3863a57c3725c90cf8a92f88a"
+    },
+    "fable_results/disposition.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_native7b_replication_20261230/fable_results/disposition.json",
+      "bytes": 1325,
+      "sha256": "9ca70c8b87e422280af3fed92e07308f081bb88c85cb35e55cf8c2911dc3c3b7"
+    },
+    "vitl_comparator.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_native7b_replication_20261230/vitl_comparator.json",
+      "bytes": 3646,
+      "sha256": "e3df47d17b5ec3825ea3200de57d410ec5423eff4beee0578b83e1fe4314b754"
+    }
+  },
+  "report": "v2/step9_native7b_results_20261230.md",
+  "remaining": [
+    "9T2 second-provider pixel/geometry qualification and fixed comparison",
+    "9T3 final five-family claim/reuse handoff before Step10 national costing"
+  ],
+  "heartbeat": "PAUSED",
+  "automatic_successor": false,
+  "data_deleted": false,
+  "rented_compute": false
+}

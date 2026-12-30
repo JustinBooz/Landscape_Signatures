@@ -1,3 +1,5 @@
+**Subsequent execution:** task 9T1 has now [completed the full fixed 414-panorama native 7B comparison](step9_native7b_results_20261230.md), including independent numerical replay. This readiness record preserves the earlier preflight; its proposed 9T2 provider comparison and 9T3 final contract remain pending.
+
 # Step 9: remaining work and exact-input readiness
 
 30 December 2026. **This package resolves input readiness and the remaining task boundaries. It is not a new scientific effect or completion of the broad transfer objective.** The [latest arrangement result](step9_arrangement_control_20261230.md) and the [five-family evidence table](step9_five_family_handoff_20261230.md) remain the accepted experimental checkpoint.
