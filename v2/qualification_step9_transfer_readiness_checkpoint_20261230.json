@@ -103,6 +103,11 @@
       "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_transfer_readiness_20261230/fable/disposition.json",
       "bytes": 2147,
       "sha256": "3ace6ac030e7908027c9bce552b0db811e78e87d95e54c00f6d3f4c6baca0b3e"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_transfer_readiness_20261230/encoder_canary/wrapper_receipt.json",
+      "bytes": 1110,
+      "sha256": "bbe59fd3aed3f6432c83a6b425600fcfd9d7f2186b0fbb03cd672a5515bc2164"
     }
   ],
   "canary_native_tensor": {
@@ -129,7 +134,8 @@
   "automatic_successor": false,
   "report_binding": {
     "path": "v2/step9_transfer_readiness_20261230.md",
-    "bytes": 10760,
-    "sha256": "fae3c143adda02f9be5bb4c7faf60009bca9d39235acf601e9a51255b814fb44"
-  }
+    "bytes": 10916,
+    "sha256": "255fcb8554f01ce4a3bbbf1ec91f7b32f535223218fc1c789f81ad6b85461dc0"
+  },
+  "all_owned_jobs_exited": true
 }
