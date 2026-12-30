@@ -9,6 +9,8 @@ The execution contract below records the completed phase's objective and limits.
 
 ## Manual task roadmap (user-managed, 28 December)
 
+**30 December extension:** following Task 9, the approved broader collection/confound plan has completed [Package A](broadening_collection_design_20261230.md). Package B (measurement qualification and representative costs on retained imagery) is the next manual handoff. The national objective remains unfinished; no heartbeat restart or automatic successor.
+
 ### Programme position: working within Steps 4–5 (user clarification, 29 December)
 
 The objective remains a scientifically defensible account of Swiss landscape signatures across five representation families and geographic scales, using existing storage and preserving distinct measurements and precision. The panorama repeat/heading work is a series of bounded subtasks within the current Steps 4–5 phase. Its closeout is an intermediate handoff, not completion of the overall scheme or a new standalone research programme.

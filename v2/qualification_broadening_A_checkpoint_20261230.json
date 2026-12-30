@@ -1,0 +1,180 @@
+{
+  "schema": "qualification_broadening_A_checkpoint_v1",
+  "created_at": "2026-12-30T11:18:01.336130+00:00",
+  "status": "complete_metadata_design_not_empirical_family_result",
+  "authorization": "Ok proceed with this plan",
+  "report": "v2/broadening_collection_design_20261230.md",
+  "evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_A_20261230",
+  "sources": [
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/broadening_panorama_matrix.py",
+      "bytes": 22973,
+      "sha256": "8af9729f320377ae9cb81001599a1fdec90ee2ad62a72183f49a8ab7bfa4c5b2"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/broadening_other_sources_matrix.py",
+      "bytes": 13587,
+      "sha256": "21e812ddf2c22c0a0d6cb281ae85b176b804659f5bb774016c93218d1692bb08"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/broadening_national_matrix.py",
+      "bytes": 9960,
+      "sha256": "a6a305bb05352c7c8a94c8707505036a9a451486ebd80114ed371253d1069d41"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/broadening_design_diagnostics.py",
+      "bytes": 8624,
+      "sha256": "622386797493368d6d2b7fee1a0af8903d9622263b31402a091b679c2fcfd893"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/broadening_allocation.py",
+      "bytes": 4252,
+      "sha256": "22c85e86487dfc350d3cfd78cd164f472f76a40fb3ada44061302d938b73079a"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_A_20261230/source_inventory.json",
+      "bytes": 7487,
+      "sha256": "12245e03cce409e716b5668f9a6d5c3f7a2ef56e3466c1a0cc7799cca304ed41"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_A_20261230/panorama_matrix/matrix.json",
+      "bytes": 1304101,
+      "sha256": "5b897dd5f44680170d6f444af165132963396cd7f00c0998ecac84531daea952"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_A_20261230/panorama_matrix/summary.json",
+      "bytes": 64709,
+      "sha256": "9e5836a417ddab3d4bb3597d99518215b32d91665cfd3cd35bf16bd354946902"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_A_20261230/other_source_matrix/retained_receipt.json",
+      "bytes": 609,
+      "sha256": "e94c5507875110aaa3a5418e0cdc97163782f858be6cbb8472494a8e25833098"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_A_20261230/other_source_matrix/retained.jsonl",
+      "bytes": 4045300,
+      "sha256": "b6e1f5124e33820d45c18042d50546cd2695325ddd11688c22bf8282809f3603"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_A_20261230/other_source_matrix/summary.json",
+      "bytes": 23493,
+      "sha256": "15f6262eb4874b89331450eee9369f16670fb7f9fcb2d39ab963efbfb906c61f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_A_20261230/other_source_matrix/execution_history.json",
+      "bytes": 754,
+      "sha256": "e9eccc3bbf953c7304084841ccdce936fa780e41b209c8d5eaa5f6b20820a779"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_A_20261230/national_matrix/summary.json",
+      "bytes": 11467,
+      "sha256": "6034911ccfbe3b5c3b92f68fa07dbc650bde462813fdfda949df272fd938ff55"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_A_20261230/national_matrix/candidates.jsonl",
+      "bytes": 1071204,
+      "sha256": "15224bf25bd07d2bc7b04511849e6a176368878171558fbf8309c8a738b67f27"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_A_20261230/national_matrix/capture_disjoint_candidates.jsonl",
+      "bytes": 513806,
+      "sha256": "44c6c2375b78939d5d297fdc05cefa80fd4b4ccba185692ccf440c878646b105"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_A_20261230/metadata_independent_checks.json",
+      "bytes": 2629,
+      "sha256": "6b6566220dd1724c2c77cf31e10ab6750c6f200687a2913abf589b750723b2d0"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_A_20261230/sol_independent_review.json",
+      "bytes": 1737,
+      "sha256": "92251c6e717e52cc5cbefbe2087786ba9ff4ba82c04f20e7ad590a1076205311"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_A_20261230/precision_scenarios.json",
+      "bytes": 23395,
+      "sha256": "5f7ba7570704c37499f270a3c7dd31a2a7d6128fd71b1e3ba880f9d930d1651f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_A_20261230/design_diagnostics_receipt.json",
+      "bytes": 262,
+      "sha256": "294216bdf8d13dd9c7b30059abb34283ec4c3b4a220839cc7c95c22ec6f4f273"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_A_20261230/metadata_acquisition_allocation.json",
+      "bytes": 19064,
+      "sha256": "8ff9c989205222932f3bfec7d26ce15ea73a7fc81d181ca61fa1fb635ac39ebf"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_A_20261230/crossprovider_short_candidate_ids.json",
+      "bytes": 8922,
+      "sha256": "96f9d24be9f68c0e09a6397a0219fa7ae71805c123b37f9809e708f99ac60585"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_A_20261230/mapillary_short_candidate_ids.json",
+      "bytes": 2387,
+      "sha256": "e191cb287e37c2041f9ee7dbc843cfa4a85bce1c1b216c61971e990ba094ef91"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_A_20261230/confound_register.json",
+      "bytes": 3586,
+      "sha256": "05d1c3990fb27cc3d15d6c955cc005e2177c4e3806c8e873db461a286c2fdd7f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_A_20261230/coordinator_disposition.json",
+      "bytes": 2264,
+      "sha256": "6d350600ec9e354d414007b3bd1a6cee75611a8b910c122ae93ba5fe0e1bc10f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_A_20261230/fable_design/receipt.json",
+      "bytes": 445,
+      "sha256": "7e0a914a97b55c946b4504476086d74284cabcc85431fe52c5f87602377dc94e"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_A_20261230/fable_design/opinion.md",
+      "bytes": 7281,
+      "sha256": "e7dcfacc6c6108573e93c3de3f14b7dc83dab56fe8edb6c5ad3bc008808bfb0f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_A_20261230/final_artifact_check.json",
+      "bytes": 578,
+      "sha256": "e6f9ee99a96267aaf507d396ce51c15c3be118da38266babb505648a9f2f5e08"
+    }
+  ],
+  "figure": {
+    "path": "/home/jubooz/landscape_signatures/v2/figures/broadening_collection_design_20261230.png",
+    "bytes": 174647,
+    "sha256": "b9f4b25e7a28e200ad87edb27b6fe93b752804808999f4f67837e731dcf29508"
+  },
+  "counts": {
+    "selected_panorama_ids": 535,
+    "national_pairs_le10m": 1132,
+    "national_known_sequence_components": 13,
+    "national_5km_cells": 8,
+    "national_20km_cells": 5,
+    "other_unique_panorama_ids": 7428,
+    "crossprovider_1to30d_pairs": 50,
+    "crossprovider_1to30d_localities": 1,
+    "distinct_sequence_1to30d_pairs": 15,
+    "distinct_sequence_1to30d_localities": 1,
+    "allocation_areas": 24,
+    "allocation_anchors": 72,
+    "allocation_types": 18
+  },
+  "verification": {
+    "sol": "Retained endpoint/scope and15 precision formula cells; not raw timestamp replay",
+    "root": "All532 selected distances and date/group checks; allocation checked against source seeds",
+    "fable": "Completed prompt-only design critique with coordinator disposition"
+  },
+  "new_image_downloads": 0,
+  "new_provider_requests": 0,
+  "new_feature_inference": false,
+  "scientific_landscape_inference": false,
+  "precision": "Hypothetical equal independent blocks, not actual sample adequacy or calibrated power",
+  "heartbeat": "PAUSED",
+  "next": "Package B retained-image measurement qualification and representative extraction cost, manual handoff",
+  "active_workers": []
+}
