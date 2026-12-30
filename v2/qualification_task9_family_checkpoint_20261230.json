@@ -1,0 +1,148 @@
+{
+  "schema": "qualification_task9_family_checkpoint_v1",
+  "date": "2026-12-30",
+  "status": "selected_dictionary_and_payload_support_complete",
+  "task9_complete": false,
+  "scientific_comparison": "unrun",
+  "evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_family_qualification_20261230",
+  "report": "v2/task9_family_qualification_20261230.md",
+  "scope": "Existing saved measurements on the frozen Zurich fit-track roster; engineering consistency/support, not effect estimation or scientific inclusion",
+  "population": {
+    "views": 1152,
+    "captures": 288,
+    "edges": 372,
+    "candidate_components_not_certified_places": 69,
+    "max_component_captures": 43,
+    "creator_edge_counts": {
+      "101204692126420": 155,
+      "1237997876864149": 217
+    },
+    "sequence_pairs": 34,
+    "acquisition_groups": 41
+  },
+  "development_exposure": {
+    "dev_only_views": 148,
+    "dev_only_captures": 37,
+    "edges_touching_dev_only": 128
+  },
+  "dictionary": {
+    "status": "pass",
+    "counts": {
+      "cells_checked": 73728,
+      "city_checks": 1152,
+      "codes_checked": 5826624,
+      "original_batches_scored": 263
+    },
+    "mismatch_examples": [],
+    "max_fp16_quantized_error": 0.0,
+    "max_fp32_to_stored_fp16_error": 0.00024390220642089844,
+    "params_sha256": "cbefebb697eb2a4f00faeda2333825db54773cccf4aba0a18afcca2aac1ebcca",
+    "precision": {
+      "activation_comparison": "exact fp16 bit equality after producer cast",
+      "allow_tf32_cudnn": true,
+      "allow_tf32_matmul": false,
+      "batch_tokens": 8192,
+      "device": "cuda:0",
+      "nonselected_rows": "synthetic zero placeholders; no real nonselected token encoded",
+      "original_shard_batch_boundaries": true,
+      "torch_version": "2.12.0.dev20260401+cu128"
+    },
+    "scope": "Functional equivalence on frozen existing city rows, not a historical checkpoint receipt or whole-corpus proof."
+  },
+  "support": {
+    "complete_views": 1152,
+    "complete_captures": 288,
+    "complete_edges": 372,
+    "family_status_counts": {
+      "attention:available": 1152,
+      "ordered_hq:available": 1152,
+      "ordered_pattern:available": 1152,
+      "region_dense:available": 1152,
+      "region_sparse:available": 1152,
+      "scene_dense:available": 1152,
+      "scene_sparse:available": 1152,
+      "spatial:available": 1152
+    },
+    "prefetch": {
+      "decoded_prefix_bytes": 2923349095,
+      "requested_rows": 1152,
+      "status": "available"
+    }
+  },
+  "review": {
+    "session_id": "7704da60-0aba-4503-aa23-55c9084d3eed",
+    "model": "claude-fable-5-2",
+    "status": "accept_scoped_measurement_qualification",
+    "independent_numeric_views": 1,
+    "independent_numeric_cells": 64,
+    "independent_numeric_coefficients": 4854,
+    "independent_cpu_atom_order_equal_cells": 64,
+    "independent_cpu_fp16_bit_differences": 3,
+    "independent_cpu_max_relative_error": 0.00048484738600579054,
+    "full_gpu_replay_bit_exact": true,
+    "universal_device_identity_established": false,
+    "root_receipt_check": "root_receipt_check.json",
+    "disposition": "fable_review/root_disposition.json"
+  },
+  "cost": {
+    "dictionary_wall_s": 42.326643349952064,
+    "dictionary_cuda_allocated_bytes": 3800305664,
+    "dictionary_process_metrics": {
+      "VmHWM": "2447680 kB",
+      "VmRSS": "1167772 kB",
+      "rchar": 32571194346,
+      "read_bytes": 16108224512,
+      "wchar": 32309,
+      "write_bytes": 61440
+    },
+    "support": {
+      "cpu_s": 125.738863167,
+      "max_rss_kib": 1452768,
+      "wall_s": 133.2988223710563
+    },
+    "support_final_proc_io_measured": false,
+    "support_postpass_receipt": "support/postpass_provenance.json",
+    "fable": {
+      "requested_max_list_usd": 1.5,
+      "reported_total_cost_usd": 2.2565304,
+      "prior_session_reported_total_cost_usd": 0.8033741999999999,
+      "difference_between_reported_totals": 1.4531562,
+      "interpretation": "Resumed-session total may be cumulative. Reported total exceeds requested cap, while difference from prior total is below it; per-invocation accounting and hard-cap compliance are not independently verified. These are provider list prices, not measured account credits. No further review dispatched.",
+      "wall_seconds": 138.6970269860467
+    },
+    "codex_credits_measured": false,
+    "operation_timings_exclude_coordination": true
+  },
+  "next_finite_deliverable": "Freeze exclusion/exposure, matched controls, masked denominators, layer12/18 arms, capacity, geographic folds and dependence-aware uncertainty; execute and review one matched-family comparison. Reuse this support and dictionary evidence.",
+  "remaining_limits": [
+    "Selected fit observations are not untouched representation validation.",
+    "Same-city single-source two-contributor candidate support is not national or cross-provider replication.",
+    "372 shared-capture edges are not 372 independent places.",
+    "Shape/identity availability is not scientific repeat/exclusion qualification or all graph-operator numerical parity.",
+    "Depth and occlusion are partial; preserve availability controls.",
+    "Four-view symmetric pooling does not ensure arbitrary heading-phase invariance or create cross-seam structure.",
+    "Historical regional checkpoint receipt remains missing; selected functional equivalence is established.",
+    "Released rotated scores require their saved inverse transformation for direct content/configuration coefficients."
+  ],
+  "original_data_preserved": true,
+  "precision_preserved": true,
+  "protected_outcomes_preserved": true,
+  "national_production_admitted": false,
+  "task10_started": false,
+  "heartbeat": "PAUSED",
+  "workers_finished": true,
+  "sha256": {
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_family_qualification_20261230/evidence_manifest.json": "46fc910b36661a5aa83cce270a76a0031d95662f1144bc74207a75e7058362ee",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_family_qualification_20261230/roster.json": "8b88d0e730f4e28a8c94247612c6bb36d4919f1cbf847269026ce50baf78c509",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_family_qualification_20261230/images.jsonl": "46da7d1e4d2b859ea10eb60cc75d5689b29397100097dd72ea4ea5d4c05a566a",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_family_qualification_20261230/pairs.jsonl": "42ed5e238310e5fd6a758aa9fbf731c51bfef93236fcd71b0066f10b84599c25",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_family_qualification_20261230/dictionary/result.json": "b78e6467d1348d4d1d78fa4ff62e692e615f1b011147bbb3cc88f248a280a9d4",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_family_qualification_20261230/support/summary.json": "c454216e2ffd51b654498dacea2e6b352a87ff084d4c0bc7b6e987c9a5cfa5da",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_family_qualification_20261230/root_receipt_check.json": "ff78d085ffbd97a787dbcfca362db21efcf8280275465c35c7027a5daa7691c4",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_family_qualification_20261230/fable_review/root_disposition.json": "aec068dfdd85bf7db6f3a6b666949bb211fb7e8ff1fee4e77c9035d182db7127",
+    "v2/task9_family_qualification_20261230.md": "6c72463a805a96a9b236e457e97edd5df7ba1a15073357c9ea43feceb948b14e",
+    "scripts/landscape_qualification/city/task9_fit_roster_20261230.py": "728c5a5070741d5098729d24ad66051a5ddbbfc997c008b8c5a1feb83e73b5eb",
+    "scripts/landscape_qualification/city/qualify_regional_dictionary.py": "638607cfc795d41adb6f6a6993c2421372aa3424d237f0aa56dccd5226935915",
+    "scripts/landscape_qualification/city/qualify_family_support.py": "a83fa5530edf97f048bf3b8e03bfa345b95ae6724b78f9b3836d7453ed490a31"
+  }
+}
