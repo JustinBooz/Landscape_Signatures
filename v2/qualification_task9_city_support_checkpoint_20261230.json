@@ -1,0 +1,139 @@
+{
+  "schema": "qualification_task9_city_support_checkpoint_v1",
+  "date": "2026-12-30",
+  "status": "support_measured_scientific_comparison_unrun",
+  "task9_complete": false,
+  "evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_city_comparison_20261230",
+  "report": "v2/task9_city_support_20261230.md",
+  "scope": "Existing historical Biel/Zurich identity/exposure and previously generated national repeat candidates; metadata only.",
+  "measured": {
+    "city_observations": 243517,
+    "city_counts": {
+      "biel": 37824,
+      "zurich": 205693
+    },
+    "identity_and_exposure_join_missing": 0,
+    "uid_mismatches": 0,
+    "manifest_only_rows": [
+      {
+        "global_index": 9014979,
+        "image_uid": "e5db08ec204b6bd9d2bd533ee78f4a5000f4024d"
+      },
+      {
+        "global_index": 9906130,
+        "image_uid": "845e55f8ce4b30d0e510f858b733121e1ea2ce3b"
+      }
+    ],
+    "corrected_whole_group_territory_counts": [
+      {
+        "city": "biel",
+        "role": "train",
+        "all_in_train": 1,
+        "unknown_member_coordinate": 0,
+        "n": 37824
+      },
+      {
+        "city": "zurich",
+        "role": "train",
+        "all_in_train": 0,
+        "unknown_member_coordinate": 0,
+        "n": 5070
+      },
+      {
+        "city": "zurich",
+        "role": "train",
+        "all_in_train": 1,
+        "unknown_member_coordinate": 0,
+        "n": 200623
+      }
+    ],
+    "repeat_overlap": {
+      "biel_candidate_pairs_le10m_four_views": 0,
+      "zurich_candidate_pairs_le10m_four_views": 949,
+      "captures": 782,
+      "views": 3128,
+      "candidate_graph_components_not_certified_places": 199,
+      "sequence_pairs": 74,
+      "sequences": 69,
+      "creator_edge_counts": [
+        508,
+        441
+      ],
+      "both_fit_track_pairs": 372,
+      "all_pairs_different_recorded_sequence_and_group": true,
+      "all_pairs_recorded_gap_ge365d": true,
+      "recorded_gap_days_min_max": [
+        365.1266898148148,
+        1124.038113425926
+      ],
+      "all_pairs_whole_groups_known_training": true,
+      "all_view_E_and_usable_mask_strings_equal": true,
+      "family_payload_intersection_certified": false
+    }
+  },
+  "required_next": [
+    "Retained regional SAE candidate-checkpoint functional consistency on fixed fit-track candidate inputs; preserve missing historical-receipt distinction.",
+    "Exact selected five-family payload, producer, crop and support joins, including layers12/18 and depth availability.",
+    "Qualify exclusion/acquisition/place units and freeze the panorama-level R3 comparison, controls, grouped folds and precision before outcomes."
+  ],
+  "review": {
+    "fable_session_id": "7704da60-0aba-4503-aa23-55c9084d3eed",
+    "fable_status": "exited",
+    "fable_scope": "Scientific design opinion; no independent numerical replay of these metadata results. Coordinator corrections are bound below.",
+    "independent_sql_intersection": 949,
+    "sql_review": "Sol Medium reviewed the corrected query and four-view method; no errors reported.",
+    "capture_namespace_check": {
+      "joined_views": 12193,
+      "mismatches": 0
+    }
+  },
+  "corrections": [
+    "Initial worker whole-group join used territory number instead of capture group_id; its empty output is invalid for support. Corrected table in root_support_check.json is authoritative.",
+    "Root first attempt stopped before output on digest-dictionary schema assertion; one targeted retry passed with the named digest key."
+  ],
+  "cost": {
+    "identity_exposure_projection_wall_seconds": 3.904672,
+    "identity_exposure_hash_bytes": 738322152,
+    "repeat_projection_wall_seconds": 0.231,
+    "root_passing_check": {
+      "wall_seconds": 0.4551450760336593,
+      "cpu_seconds": 0.536518548,
+      "proc_VmHWM": "64380 kB",
+      "proc_VmRSS": "60296 kB",
+      "getrusage_maxrss_kib": 1800088
+    },
+    "fable_wall_seconds": 64.51190922292881,
+    "fable_list_usd": 0.8033741999999999,
+    "codex_credits_measured": false,
+    "worker_memory_compliance": "Unresolved: reported getrusage peak exceeded requested 1GiB; root /proc VmHWM differs greatly from getrusage. Worker post-exec peak was not recorded. Do not certify compliance.",
+    "scope": "Script timings exclude total coordination time and failed first root invocation."
+  },
+  "no_feature_outcomes_opened": true,
+  "no_new_image_inference": true,
+  "original_data_preserved": true,
+  "protected_outcomes_preserved": true,
+  "national_production_admitted": false,
+  "successor_authorized": false,
+  "heartbeat": "PAUSED",
+  "sha256": {
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_city_comparison_20261230/support_inventory.json": "af58766224dbf869037440cb0a522894c95a1df94891abe4d58eda485314b684",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_city_comparison_20261230/dictionary_lineage.json": "79491fabeabc64cbe6e49019c91ac0f7b25154d9872a3b914f0ee75b1a00dadb",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_city_comparison_20261230/metadata_support.py": "a9d4517c6a317b321a475c0f898520f709b685b422d07a9e1012d0cd7a04839a",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_city_comparison_20261230/metadata_support.json": "afda56b7f219d2354e71b28fa5a5cada94b7088642ecbc7f143f2175f373fb51",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_city_comparison_20261230/repeat_city_overlap.py": "c11c44f53eae8502fd239afcf052a5c3bfd8f9f79cdced7ab97647fcc4e3360f",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_city_comparison_20261230/repeat_city_overlap.json": "6bd950396f7e1dfcabda93b24314a575339e23154f775e73cc009017e3690ab6",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_city_comparison_20261230/root_support_check.py": "7eeb63804e6a7c272412b3387f3ec1022275db8d8c59aa574069c0a04ccb3172",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_city_comparison_20261230/root_support_check.json": "2f02d2dfae24bd23629d3212bd07d1e977adc9761e493d29417f7a9c75296909",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_city_comparison_20261230/root_support_check_attempt1.json": "45f0a3420cda5f5ddc97833dd5bd493e50d46eaf174f1facd13a70fff556bf54",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_city_comparison_20261230/capture_key_check.json": "02864437595d64e828c20a7094d7d719ac81b6092e379298ae97e2a459ab3546",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_city_comparison_20261230/task9_repeat_admission.md": "389d945a692121a5980790de8fb648edde4c1935d21f554e8faafc82c7f2cff1",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_city_comparison_20261230/root_check_review.json": "c74c322909889e82b2365425b9ae4def8adb9ffd5a810559f22c9ed860e5a476",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_city_comparison_20261230/fable_design/dispatch.json": "cdacbc8e234a39fae79e07b3694492035d519a2dc9f4795f0e4fc7b8ce562a8a",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_city_comparison_20261230/fable_design/receipt.json": "10fe9a424c09dda950bda4d42141406d059a08b8eb6cf64111b2b4ab53531da8",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_city_comparison_20261230/fable_design/review.json": "c9a87fc5dfba0950a23c0a2b33bfbab5bd0f27312bb4625c756ff3d5d34d11ec",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_city_comparison_20261230/fable_design/opinion.md": "52eb70af39cb0143ec568b0d642f3bfa3d1b2368db627b28d097014182ffa369",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_city_comparison_20261230/fable_design/root_disposition.json": "662cd54a08c4b6359dd61e5bc0c0a8281b81e7fb9a4694b3d78f98c228111d38",
+    "v2/task9_city_support_20261230.md": "022664228bd7fe2d41122087784463ce5fe41bc60839a2f1eee205c673c5c905",
+    "scripts/landscape_qualification/city/task9_metadata_support_20261230.py": "7eeb63804e6a7c272412b3387f3ec1022275db8d8c59aa574069c0a04ccb3172"
+  }
+}
