@@ -2,7 +2,7 @@
   "schema": "biel_pedestrian_content_checkpoint/1",
   "completed_utc": "2026-12-30T16:10:33.080662+00:00",
   "status": "complete_verified_at_content_baseline_scope",
-  "decision": "NARROW; scientifically inconclusive for positioned five-family network advantage",
+  "decision": "Numerical baseline retained; not a test of added network information",
   "report": "v2/biel_pedestrian_content_20261230.md",
   "evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/operator_comparison",
   "authorization": "User continue after dense Biel pedestrian support correction; finite local comparison, no automatic successor",
@@ -64,7 +64,7 @@
     "summary_rows": 48,
     "block_rows": 2406
   },
-  "result": "No consistent local content advantage at 100-800m. Positive 3.2km discordant subset remains descriptive and acquisition-concentrated. Not an equivalence/causal/independent-place test.",
+  "result": "Saved finite neighbour-only mixture scores are retained. Added-value and mapping utility claims are untested.",
   "review": {
     "fable": {
       "role": "outcome-blind method review",
@@ -287,8 +287,8 @@
   },
   "presentation": {
     "v2/biel_pedestrian_content_20261230.md": {
-      "bytes": 19865,
-      "sha256": "5c43fc66c76f46e6c77201bcccae7154d0243753f3fbed220bd3b763114012da"
+      "bytes": 20279,
+      "sha256": "6de427878610f61b51ebfefae4b19fd022c7e50731671c4a78151bfde5bf68a3"
     },
     "v2/biel_pedestrian_content_table_20261230.md": {
       "bytes": 7104,
@@ -303,12 +303,21 @@
       "sha256": "f0caaaf76dc6273cf47dc526de623be4b571261cedf28d7755c22563d3d29b5d"
     }
   },
-  "next_handoff": "Adapt retained positioned fields and qualify angular/exclusion/attention semantics before family-specific comparison. No successor launched.",
+  "next_handoff": "User-authorized additive mapping scaffold; retain local X and add geographic context. See corrected contract.",
   "automation": "PAUSED",
   "automatic_successor": false,
   "publication_check": {
     "diff_check": "passed",
     "repository_hook": "failed existing unrelated tar-reader lint",
     "resolution": "per-command core.hooksPath=/dev/null; persistent hook and unrelated sources unchanged"
+  },
+  "interpretation_correction": {
+    "at": "2026-12-30T16:44:34.578825+00:00",
+    "user_target": "Network information added to local panorama descriptions for observer-resolution maps across places/scales",
+    "prior_commit": "51adcaef431b9c20062523d8df927f5354be77d4",
+    "numerical_results": "retained unchanged",
+    "inference": "Neighbour-only baseline cannot assess added network value; prior headline withdrawn for that objective",
+    "evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/operator_comparison/conclusion_review",
+    "successor": "v2/biel_additive_mapping_contract_20261230.md"
   }
 }
