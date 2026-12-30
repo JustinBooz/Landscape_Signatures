@@ -1,3 +1,25 @@
+## Spatial mapping standing agenda
+
+**User-adopted 30 December 2026; persistent for this spatial chat.** The
+[literature-backed agenda](FUTURE_WORK.md#research-agenda-landscape-signatures-through-pedestrian-relationships-30-december-2026)
+is the scientific direction. The existing national conditioner is complete;
+A–D are future analyses, not completed scientific results or an automatic queue.
+
+| Package | Current state | Concrete handoff |
+|---|---|---|
+| A — Distant analogues and counterexamples | **Next; not started or registered** | Mapped atlas of the four local/context similarity cases, full-vector context distributions, photographic evidence, scale profiles and coverage/failure accounting. |
+| B — Persistence, sequences and branches | Proposed; follows A | Route strips and maps of persistence, transitions and branch differences, with support/acquisition sensitivity and an explicit path population. |
+| C — Candidate signature regions | Proposed; follows B | Connected cores and transition bands, independently checked stability/support, plus a separate map of noncontiguous recurrence. |
+| D — National production of retained outputs | Proposed; products selected after A–C | Declared national map products and coverage, measured costs, provenance/support layers and explicit remainder. |
+
+**Resume rule:** on a later user request to continue this chat, begin A unless
+another package is explicitly selected. Once a package is active, resume it
+from its last verified artifact. Each package ends with evidence and a user
+handoff. No new experiment is running from adoption alone; heartbeat remains
+paused. Shared ledger: `orchestrator.json` →
+`spatial_panorama_graph_20261230.standing_agenda_20261230`. The separate Step 9
+chat owns panorama/family qualification; reuse its accepted evidence.
+
 **2026-12-30 — Step 9 native 7B panorama replication COMPLETE.** The [independently checked result](step9_native7b_results_20261230.md) retains all 414 panoramas and finds positive sector-arrangement recurrence in every sampled area using native DINOv3-7B patch fields. This extends the instrument evidence to the national reference encoder; the DINO lineage, different output heads and fixed crop-grid limits remain explicit. Second-provider comparison and the final Step 9 claim/reuse handoff remain. Spatial/network work stays with its separate owner; no successor or heartbeat was started.
 
 **2026-12-30 — Step 9 arrangement control COMPLETE.** The [independently checked experiment](step9_arrangement_control_20261230.md) retains all 414 panoramas and finds recurring ordering of saved view content in dense features and sparse atoms across the three sampled areas. Exact sector-reassignment controls and shifted-grid comparisons are complete. This is a bounded configuration finding; national transfer and general heading invariance remain unestablished. No successor or heartbeat was started.

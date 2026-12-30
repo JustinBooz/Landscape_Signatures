@@ -9,6 +9,46 @@ Guidance for working in this repository. Keep it current as the project evolves.
 > The v1 pipeline and finding (7,215,142 frames; the valid finding until v2 validates) are frozen in
 > [`v1/README.md`](v1/README.md). **The main website migration to v2 is authorized (user 2026-10-08); preserve the complete v1 site in the archive.**
 
+## Standing direction for the spatial mapping chat (user, 2026-12-30)
+
+**Scope: spatial mapping lane only**, owned by chat
+`01a2c725-fb3e-7cb1-8e9a-4a960c73e439`. This does not redirect the separate
+Step 9 panorama/family qualification chat or its workers.
+
+The user adopted the [literature-backed spatial agenda](v2/FUTURE_WORK.md#research-agenda-landscape-signatures-through-pedestrian-relationships-30-december-2026)
+as the persistent framework for this chat. Its scientific target is to map how
+existing visual qualities are distributed and related through pedestrian
+networks across Switzerland: distant analogues, persistence through walking
+scales, sequences/branches, accessible variety and candidate signature regions.
+Network context is added information; neighbour-only prediction is not its
+acceptance test. Preserve the continuum framing and all original local scores.
+
+Use the existing October national model, direct-analogue results and completed
+national conditioner. The detailed agenda and literature have one home in
+FUTURE_WORK; current A–D status and next deliverable are in
+[CAMPAIGN_STATUS](v2/CAMPAIGN_STATUS.md#spatial-mapping-standing-agenda).
+Read those lane-specific entries at each continuation, then only changed
+sources/new receipts. Resume the current finite package; when none is active,
+a later user request to continue selects the next listed package, beginning
+with A. This adoption records direction and does not itself start A.
+
+Tie every proposed task to an A–D deliverable and explain its contribution to
+mapping. Reuse accepted results, advance the next concrete artifact, and avoid
+open-ended engineering, repeated unchanged verification or general redesign.
+Register a selected experiment's population, metric, controls, resources and
+stop criteria before executing it. Use economical bounded workers and relevant
+independent review under the existing coordination rules. Finish the selected
+package, report established/inconclusive/outstanding findings, and stop at its
+user-managed handoff rather than automatically starting its successor.
+
+Keep observed visual structure, potential pedestrian access and demonstrated
+human experience distinct. Human studies are a downstream use, not this lane's
+primary work. Do not conflate distant recurring patterns with contiguous regions
+or certify shared-donor smoothing as independent regional evidence. Preserve
+source precision, exclusions, protected splits and existing data; no new SAE,
+backbone, paid compute or extra storage is a prerequisite. Keep the heartbeat
+paused unless the user explicitly changes the unattended-work instruction.
+
 ## Scientific coordination and agent budgets (user, 2026-12-28)
 
 Act as principal investigator and coordinator. Keep each campaign finite: a
