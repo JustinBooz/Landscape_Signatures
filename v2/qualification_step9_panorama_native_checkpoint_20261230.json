@@ -2,7 +2,7 @@
   "schema": "step9_panorama_native_instrument_v1",
   "created_at": "2026-12-30T12:32:04.915562+00:00",
   "programme_step": 9,
-  "status": "design_and_geometry_core_complete_image_integration_unrun",
+  "status": "geometry_core_and_cached_four_capture_fixture_complete_physical_validation_unrun",
   "user_requirement": "Panoramic images only; positionally encoded and orientation-agnostic content/configuration across all five families",
   "report": "v2/step9_panorama_native_instrument_20261230.md",
   "readout": "Smooth polynomial spherical yaw moments P_l(z)*(x-i*y)^m; fixed invariant products, finite and incomplete",
@@ -21,8 +21,8 @@
     },
     {
       "path": "/home/jubooz/landscape_signatures/v2/step9_panorama_native_instrument_20261230.md",
-      "bytes": 20753,
-      "sha256": "cdf1ef06403784a014eb2a3da5e24aede2763588841ab2a077f90a8c2911b6f7"
+      "bytes": 21475,
+      "sha256": "6e08c12a5a34b6bec4b25973e9d9c44c857fe549ae943af6f3e2297ce7d41bf3"
     }
   ],
   "evidence": [
@@ -105,9 +105,9 @@
   ],
   "unrun": [
     "Panorama-only eligibility census",
-    "Family-specific image adapters",
-    "Whole-image rotation and tilt qualification",
-    "Attention-edge and spherical-graph aggregation",
+    "New-image family integration beyond retained caches",
+    "Physical crop-phase, angular-resolution and tilt qualification",
+    "Measured cross-face attention/graph relationships",
     "Independent capture and geographic validation"
   ],
   "new_scientific_effects": false,
@@ -119,12 +119,12 @@
   "national_goal_complete": false,
   "cache_reuse_clarification": {
     "at": "2026-12-30T12:40:16.161688+00:00",
-    "status": "reuse_first_design_and_source_audit_complete_adapter_unrun",
+    "status": "implemented_and_reviewed_four_capture_cache_fixture",
     "all_view_support": "Previously accepted1152views288captures; no repeated feature reads",
     "pose_check": "One four-face metadata spot-check; original producer face-to-ray mapping remains to verify",
     "new_inference": false,
     "new_fit_required_for_reuse": false,
-    "next": "CPU coordinate/readout adapter over existing five-family crops after original relative pose binding",
+    "next": "Small retained-panorama physical crop-phase/resolution qualification before broader Step9place comparison",
     "evidence": [
       {
         "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_crop_reuse_20261230/source_reuse.json",
@@ -150,5 +150,6 @@
   },
   "optional_not_selected": [
     "New global panorama H/Q fit; not required to reuse crop-local scores"
-  ]
+  ],
+  "cached_adapter_checkpoint": "v2/qualification_step9_cached_panorama_checkpoint_20261230.json"
 }

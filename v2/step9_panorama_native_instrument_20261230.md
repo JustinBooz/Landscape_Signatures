@@ -1,6 +1,6 @@
 # Step 9: a panorama-native instrument for content and configuration
 
-30 December 2026. **Selected development direction; mathematical prototype implemented; image-to-descriptor integration and scientific validation unrun.** This is part of Step 9. It replaces the proposed use of the planar 8 × 8 layout as the position system for the broader panorama experiment. The earlier measurements remain diagnostics of their original instruments.
+30 December 2026. **Geometry core and [four-capture cached integration](step9_cached_panorama_readout_20261230.md) implemented and independently checked; new-image and scientific validation unrun.** This is part of Step 9. It replaces the proposed use of the planar 8 × 8 layout as the position system for the broader panorama experiment. The earlier measurements remain diagnostics of their original instruments.
 
 The question is: **does a place have a reproducible visual composition and arrangement, across captures, that can be described consistently by all five representation families?** Arbitrary camera heading must not change the answer. Different arrangements of the same visible elements must still be distinguishable.
 
@@ -53,7 +53,7 @@ The accepted selected-cohort audit already found all five families on 1,152 view
 
 An 8 × 8 grid **inside a perspective face** has a recoverable angular footprint when its projection and pose are known. This differs from applying one 8 × 8 grid across an equirectangular panorama. With face rotation R_j and calibrated image-plane coordinates (u,v), its ray is R_j(1,u,v)/sqrt(1+u²+v²). A common unknown compass rotation of all faces cancels in the invariant readout. Neither a north heading nor a new backbone run is needed for that coordinate change.
 
-The source audit confirms stored view slots, panorama IDs, sample-key suffixes, image identities and recorded 90° horizontal FOV. Its direct metadata spot-check covered one four-face capture; it is not a pose census. The remaining concrete prerequisite is to verify the original producer's **img1/img2 and suffix-to-ray mapping**, including rotation direction, rather than assuming that a suffix or slot number proves it. Estimated MoGe gravity is retained as estimated, not certified leveling.
+The source audit confirms stored view slots, panorama IDs, sample-key suffixes, image identities and recorded 90° horizontal FOV. Its direct metadata spot-check covered one four-face capture; it is not a pose census. The [subsequent pose binding](step9_cached_panorama_readout_20261230.md) verifies the original producer's **img1/img2 and suffix-to-ray mapping** at producer-contract scope, including rotation direction. It does not establish absolute leveling or a historical original-panorama pixel replay for every fixture view. Estimated MoGe gravity is retained as estimated, not certified leveling.
 
 | Cached measurement | Reuse in the new readout | Information that is not recreated |
 |---|---|---|
@@ -104,13 +104,13 @@ Under a common yaw \(\delta\), \(a'_{c\ell m}=e^{-im\delta}a_{c\ell m}\). We can
 - **Relative horizontal configuration:** complex products \(a_{p,m}\overline{a_{q,m}}\), including cross-channel/elevation terms.
 - **Phase relationships across frequencies:** selected triple products \(a_{p,m}a_{q,n}\overline{a_{r,m+n}}\). Power alone discards these relationships.
 
-Use real and imaginary parts of a fixed selected set as an ordinary descriptor vector. Keep signed relative arrangement; mirror reflection is not merely a yaw. Avoid division by near-zero coefficients. Linear, quadratic and cubic blocks need separately declared scaling and reporting; they are not naturally commensurate. Channel selection and scaling use only the fit population.
+The [cached-data fixture](step9_cached_panorama_readout_20261230.md) implements the full same-frequency cross-channel products and the full `(1,1,2)` triple products as implicit kernels. It retains moments for every existing channel without materializing channel-squared or channel-cubed arrays. This removes the need for arbitrary channel selection in this readout. Keep signed relative arrangement; mirror reflection is not merely a yaw. Avoid division by near-zero coefficients. Linear, quadratic and cubic blocks need separately declared scaling and reporting; they are not naturally commensurate. Any later learned scaling uses only the fit population.
 
 A simple example is trees beside buildings versus the same amount of trees opposite the buildings. A heading change moves both together and leaves their relationship unchanged. Moving only the buildings changes configuration. Uniformly averaging all directions cannot express that distinction.
 
 The primitive accepts any fixed ray/feature field. **Its algebraic invariance does not prove invariance of the panorama → renderer → encoder → descriptor chain.** Tokens can change with cropping, context and position encoding. That is the next empirical test, not something this formula assumes away.
 
-For attention and graph edges, the corresponding invariant position features use endpoint elevations and signed relative azimuth, such as \(e^{im(\phi_j-\phi_i)}\). Only observed relations enter, with support denominators recorded. Implementing that family-specific readout and merging cross-view support remain unrun.
+For attention and graph edges, the corresponding invariant position features use endpoint elevations and signed relative azimuth, such as \(e^{im(\phi_j-\phi_i)}\). Only observed relations enter, with support denominators recorded. The cached fixture implements within-face endpoint readouts with explicit support limits. Cross-face relationships remain unmeasured.
 
 ## Avoid replacing one arbitrary grid with another arbitrary compression
 
@@ -119,7 +119,7 @@ The sphere and nuisance transformation are fixed by geometry. The finite resolut
 1. Bind tangent field of view, sampling density, overlap, filtering, leveling and valid angular support before reading a new scientific outcome.
 2. Tie the finest spatial order to the coarsest supported angular footprint. Use nested angular resolutions and moment orders; no rank is chosen for producing the desired landscape effect.
 3. Check weighted reconstruction error of the retained feature field and descriptor convergence under finer sampling. A sum of squared nonorthogonal moment coefficients is **not** explained field energy.
-4. Retain the field for the finite development audit; stream moments for larger admitted jobs. Select or project cross-channel terms by a declared fit-only rule, since all channel triples are infeasible. Do not create dense all-pairs panorama matrices.
+4. Retain the field for the finite development audit; stream moments for larger admitted jobs. Full cross-channel products can be compared through the implicit kernels in the cached-data fixture without a dense tensor expansion. A later explicit projection, if needed for a fitted predictor, must have a declared fit-only rule. Do not create dense all-pairs panorama matrices.
 5. Test identical-content rearrangements, including ambiguities missed by a power-only descriptor. More invariance is not useful if it also removes the arrangement under investigation.
 
 Masked observations describe their declared support. Dividing by observed area does not recover unseen content, restore orthogonality or remove differences between masks. Mask/support moments and common-window sensitivities belong in the measurement record.
@@ -130,11 +130,11 @@ Masked observations describe their declared support. Dividing by observed area d
 |---|---|---|
 | Source and construct correction | Exact family interfaces, panorama-only eligibility, spherical position contract | Written; source audit and Claude Fable design opinion complete |
 | Geometry primitive | Known-answer yaw, pole, seam, support and same-content rearrangement tests | Implemented and tested; independent check recorded in checkpoint |
-| Cached-measurement integration | Verify original face poses, map existing five-family values into a relative spherical frame, and measure the CPU readout cost | Unrun; family presence already checked |
+| Cached-measurement integration | Verify original face poses, map existing five-family values into a relative spherical frame, and measure the CPU readout cost | Completed on four fixed captures; independent first-capture arithmetic and all-four bindings checked |
 | End-to-end qualification | Off-grid yaw, view-grid phase, angular-resolution and leveling sensitivities, with configuration-retention controls | Unrun |
 | Broader collection and inference | Panorama-only allocation, independent acquisition support and the Step 9 scientific comparison | Unrun under the new instrument |
 
-The next dataful job should bind the original crop producer's face poses and construct one CPU readout from the existing five-family cache, using the already selected development population and avoiding another support census. Start with one four-face fixture, then a fixed small subset. The source-to-crop transform is the unresolved mapping, not a demand for reliable compass metadata.
+The cached-data job is now complete on four fixed development captures. Its report records producer-contract pose binding, full regional channel reuse, within-face relationship summaries, physical sign checks, independent arithmetic and failed-attempt costs. It requires no reliable compass metadata. The next empirical question is crop-phase/resolution stability; no broader source census or production job is launched by this completion.
 
 A separate small retained-panorama test can measure off-grid crop-phase effects if the necessary cached offsets are absent. Freeze its extra-view count, angular resolution and source identities before running encoders. Reuse unchanged original crops and cached outputs. No whole-sphere re-extraction, new SAE or new H/Q fit is automatically required. Preserve mask failures, actual view support and missing cross-face relations.
 
@@ -142,7 +142,7 @@ Only after this integration is measured can the complete 48-panorama development
 
 Fixed invariant vectors allow the existing cross-visit difference contrast to retain its vector interpretation. Independently optimizing a different alignment for each pair does not. A group-averaged kernel is a possible separate audit, but its positive-semidefinite conditions and finite-grid approximation require proof; it is not implemented or selected here.
 
-This finite development package does not claim a new place effect or national five-family completion. It ends with a concrete instrument contract and tested geometry core. No automatic successor or heartbeat is enabled.
+This finite development package does not claim a new place effect or national five-family completion. It now includes the tested geometry core and a checked cached-data fixture. No automatic successor or heartbeat is enabled.
 
 ## Evidence and methodological references
 
