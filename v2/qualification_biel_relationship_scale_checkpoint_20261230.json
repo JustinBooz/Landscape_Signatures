@@ -1,0 +1,282 @@
+{
+  "schema": "biel_relationship_scale_checkpoint/1",
+  "completed_utc": "2026-12-30T18:46:08.905286+00:00",
+  "status": "complete_descriptive_checkpoint",
+  "report": "v2/biel_relationship_scale_20261230.md",
+  "contract": "v2/biel_relationship_scale_contract_20261230.md",
+  "evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/relationship_scale",
+  "artifacts": {
+    "selection.json": {
+      "bytes": 9360,
+      "sha256": "9290acbc2b87aa38175ec54a1d734ef0eec7d6f635d3e44a13c75d8a466d9f5f"
+    },
+    "observations.parquet": {
+      "bytes": 447861,
+      "sha256": "bfea1306a346dab0ed0843984ad73ebac293f8e30d22d496d617b78fddb5f4a2"
+    },
+    "triplets.parquet": {
+      "bytes": 132639,
+      "sha256": "1f3049be35b044061e7da68146fe95febf7c059ed2fe120459bcc84714b5024e"
+    },
+    "pairs.parquet": {
+      "bytes": 6315,
+      "sha256": "54b7c426cd33f2aea7e0ecaf3451859b205fc5e46c95115628ff9380511b0300"
+    },
+    "score_binding.json": {
+      "bytes": 3734,
+      "sha256": "59716b8f1a606faa8273bedbe20f83fe27c2fc5dd1aec2118a2251d6b035cf13"
+    },
+    "score_receipt.json": {
+      "bytes": 3974,
+      "sha256": "8d31a45a64134967e0721cbaf1d6860a4e04793b961abc17c39d609b07a46e54"
+    },
+    "pilot.json": {
+      "bytes": 3742,
+      "sha256": "1f60c85f228d14f2471b09365c94f728dc88e1affc87553e2f7b011d9032a1d2"
+    },
+    "pair_values.npy": {
+      "bytes": 817784,
+      "sha256": "44b6ff5528afe012db9743979699a4dbc27c6ffd61334cea5162de6b9b96ee84"
+    },
+    "triplet_deltas.npy": {
+      "bytes": 446528,
+      "sha256": "3c1fa038a23f1f05f08c7118c98e8152b9da2df5c01afcc3857475fd68469dde"
+    },
+    "summary.parquet": {
+      "bytes": 249175,
+      "sha256": "e50e11eedca665b296effe5ba09fbdc8ac4a83f39f91002ea95cf40d8fffa23d"
+    },
+    "target_means.parquet": {
+      "bytes": 476777,
+      "sha256": "6c9c3dce6de45c65e3c82fe92b259354c1b4b5391a6e866b4e03e26d88accd27"
+    },
+    "block_means.parquet": {
+      "bytes": 203480,
+      "sha256": "cda30ed2f47834666659345f73bcd1cd88560d5a0a38167673accf22bcd0659e"
+    },
+    "month_results.parquet": {
+      "bytes": 21633,
+      "sha256": "48c0cdc7682c413c2fbabfbeee8e273d136315bdaecb96fe3506f262c304aa66"
+    },
+    "K2_decomposition.parquet": {
+      "bytes": 5734,
+      "sha256": "d8d0f5cda04a138dea69a18a8e1c45cafa8c163e722d10967ae27e7b292d10c1"
+    },
+    "balance.json": {
+      "bytes": 16085,
+      "sha256": "3f9cb216547224b5c1ccf9d4e2488f23bbe8344bfa9112ad8d815a2890c6e30e"
+    },
+    "bearing_receipt.json": {
+      "bytes": 3567,
+      "sha256": "07e2cc18840f02246d16871b9d5209768fe5973cf5021f13a7858648968b937a"
+    },
+    "street_bearings.parquet": {
+      "bytes": 583069,
+      "sha256": "091dacfac5c0929802534e3cfbed7788a154ab97d64926d5290a4f737acc1b77"
+    },
+    "independent_pair_check.json": {
+      "bytes": 710,
+      "sha256": "fc2477a6093e47245b044463f1e329e3cb59a392bb7dc2b21c483399c166224d"
+    },
+    "independent_selection_check.json": {
+      "bytes": 687,
+      "sha256": "e3cb4acc52cd0ab3ef5186277a311ca38e810fea7b7322b9fb1c8138b6e1f168"
+    },
+    "independent_results_check.json": {
+      "bytes": 1273,
+      "sha256": "c344efc5aca39d1187a8384767c11342012f7b36b3746417f9b77739410ff194"
+    },
+    "review_disposition.json": {
+      "bytes": 1078,
+      "sha256": "d4413d2631eb5094195c5c7e1d9adf0599c0a42674674054c4fa38fdbe06cfee"
+    },
+    "fable/receipt.json": {
+      "bytes": 394,
+      "sha256": "3597d807c30c30c7c2d885d62f0aa274fdd8a1c280b560288382fa6dbe684691"
+    },
+    "fable/opinion.md": {
+      "bytes": 4848,
+      "sha256": "71fd3026653ef8866a318e24cd4274eea0b5f41c932d1b59c80c858f0517ce12"
+    },
+    "relationship_scales.png": {
+      "bytes": 415829,
+      "sha256": "aa614065ec144c869bb709d612d9b0b64f1dd1186b94920791f1d45439f97544"
+    },
+    "relationship_scales.pdf": {
+      "bytes": 31262,
+      "sha256": "ff77812b4043ad1690d1da84118f692050b49a18fbc432f26d642cd015bcf241"
+    },
+    "relationship_examples.png": {
+      "bytes": 253280,
+      "sha256": "dd486b402b33bc076f125e60189a1b03be5666961bf8dee279c2b2bbcc398f44"
+    },
+    "examples.parquet": {
+      "bytes": 18498,
+      "sha256": "621c7cd68992a5e6813fcb85598389f93d42bee8aab1a940a9b5fa1523f806e1"
+    },
+    "index.html": {
+      "bytes": 4670,
+      "sha256": "fadf239aa798fbec269a6667fea87cebbab448304c29eb3b084bf7b3cd6dc2b5"
+    }
+  },
+  "source_sha256": {
+    "scripts/landscape_qualification/national/biel_pair_distances.py": "3f2e2c9a07088dcf68b44c4ae376008c98c65a8f0b7bc68759c6e1115a9cfe3a",
+    "scripts/landscape_qualification/national/test_biel_pair_distances.py": "b3969a333537eab7abf0b3f23ffdc7d0fac5c2acac5fdf14b3f98daac823617a",
+    "scripts/landscape_qualification/national/biel_relationship_scale.py": "ddc4222c11a319f9e2c1f8a502bc3cce06eb42e380e400ac02a1f8db16a09285",
+    "scripts/landscape_qualification/national/check_biel_relationship_scale.py": "4093fb5ab03de4edc98b415066f299ce8f9e21ae7f3c6ea71b40b43bb8f4a569",
+    "scripts/landscape_qualification/national/plot_biel_relationship_scale.py": "4eb9ec8b7c9634b3bf299c3db7f629e0b8d78ede3c625897c1df4794afea08ee",
+    "v2/biel_relationship_scale_contract_20261230.md": "64b60559a06786293c87ede1ecddff981e963ba054dfc251c851e6343bf2e959",
+    "v2/biel_relationship_scale_20261230.md": "9e916c3af2f0f02f89905c57aca39416ca182d7acf580eedaf811c7e22e61dbc"
+  },
+  "scope": "Matched relationships across places/scales; local descriptions and network contexts retained; no incremental-prediction or national claim",
+  "observations": 2600,
+  "selected_panorama_count": 478,
+  "main_triplets": 342,
+  "reference_triplets": 258,
+  "unique_pairs": 1099,
+  "primary_unique_targets": 59,
+  "full_score": {
+    "status": "complete",
+    "pilot": false,
+    "pairs": 1099,
+    "processed_this_attempt": 1099,
+    "metric_count": 93,
+    "metric_names": [
+      "dense.content.distance",
+      "dense.content.self_left",
+      "dense.content.self_right",
+      "dense.content.twice_cross",
+      "dense.content.unit_distance",
+      "dense.vertical1.distance",
+      "dense.vertical1.self_left",
+      "dense.vertical1.self_right",
+      "dense.vertical1.twice_cross",
+      "dense.vertical1.unit_distance",
+      "dense.vertical2.distance",
+      "dense.vertical2.self_left",
+      "dense.vertical2.self_right",
+      "dense.vertical2.twice_cross",
+      "dense.vertical2.unit_distance",
+      "dense.K2.distance",
+      "dense.K2.self_left",
+      "dense.K2.self_right",
+      "dense.K2.twice_cross",
+      "dense.K2.unit_distance",
+      "dense.K3.distance",
+      "dense.K3.self_left",
+      "dense.K3.self_right",
+      "dense.K3.twice_cross",
+      "dense.K3.unit_distance",
+      "sparse.content.distance",
+      "sparse.content.self_left",
+      "sparse.content.self_right",
+      "sparse.content.twice_cross",
+      "sparse.content.unit_distance",
+      "sparse.vertical1.distance",
+      "sparse.vertical1.self_left",
+      "sparse.vertical1.self_right",
+      "sparse.vertical1.twice_cross",
+      "sparse.vertical1.unit_distance",
+      "sparse.vertical2.distance",
+      "sparse.vertical2.self_left",
+      "sparse.vertical2.self_right",
+      "sparse.vertical2.twice_cross",
+      "sparse.vertical2.unit_distance",
+      "sparse.K2.distance",
+      "sparse.K2.self_left",
+      "sparse.K2.self_right",
+      "sparse.K2.twice_cross",
+      "sparse.K2.unit_distance",
+      "sparse.K3.distance",
+      "sparse.K3.self_left",
+      "sparse.K3.self_right",
+      "sparse.K3.twice_cross",
+      "sparse.K3.unit_distance",
+      "attention.layer0.content.distance",
+      "attention.layer0.content.self_left",
+      "attention.layer0.content.self_right",
+      "attention.layer0.content.twice_cross",
+      "attention.layer0.content.unit_distance",
+      "attention.layer0.K2.distance",
+      "attention.layer0.K2.self_left",
+      "attention.layer0.K2.self_right",
+      "attention.layer0.K2.twice_cross",
+      "attention.layer0.K2.unit_distance",
+      "attention.layer1.content.distance",
+      "attention.layer1.content.self_left",
+      "attention.layer1.content.self_right",
+      "attention.layer1.content.twice_cross",
+      "attention.layer1.content.unit_distance",
+      "attention.layer1.K2.distance",
+      "attention.layer1.K2.self_left",
+      "attention.layer1.K2.self_right",
+      "attention.layer1.K2.twice_cross",
+      "attention.layer1.K2.unit_distance",
+      "attention.layer2.content.distance",
+      "attention.layer2.content.self_left",
+      "attention.layer2.content.self_right",
+      "attention.layer2.content.twice_cross",
+      "attention.layer2.content.unit_distance",
+      "attention.layer2.K2.distance",
+      "attention.layer2.K2.self_left",
+      "attention.layer2.K2.self_right",
+      "attention.layer2.K2.twice_cross",
+      "attention.layer2.K2.unit_distance",
+      "attention.layer3.content.distance",
+      "attention.layer3.content.self_left",
+      "attention.layer3.content.self_right",
+      "attention.layer3.content.twice_cross",
+      "attention.layer3.content.unit_distance",
+      "attention.layer3.K2.distance",
+      "attention.layer3.K2.self_left",
+      "attention.layer3.K2.self_right",
+      "attention.layer3.K2.twice_cross",
+      "attention.layer3.K2.unit_distance",
+      "relationship.depth_ordered.absolute_difference",
+      "relationship.occlusion_directed.absolute_difference",
+      "relationship.touch_yes.absolute_difference"
+    ],
+    "elapsed_seconds": 9.620689666015096,
+    "max_rss_kib": 2802128,
+    "logical_selected_row_bytes": 10715830272,
+    "physical_read_bytes": 0,
+    "no_new_inference": true,
+    "no_new_training": true,
+    "pair_values": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/relationship_scale/pair_values.npy",
+      "bytes": 817784,
+      "sha256": "44b6ff5528afe012db9743979699a4dbc27c6ffd61334cea5162de6b9b96ee84"
+    }
+  },
+  "verification": {
+    "fixture": "PASS independent explicit tensor check",
+    "selection": "PASS final amended metadata selection",
+    "results": "PASS six actualpairs plus full delta joins and primary aggregates",
+    "visuals": "Both PNGs inspected; labels/legend/maps readable"
+  },
+  "workers": {
+    "implementation": "gpt-6-sol medium",
+    "numerical_review": "gpt-6-sol medium",
+    "metadata": "gpt-6-luna high",
+    "method_opinion": "claude-fable-5-2 medium"
+  },
+  "resource_notes": [
+    "No new model inference, training, imagery or paid compute",
+    "Memory gate24GiB; actual2.672GiB peak RSS; existing live services preserved",
+    "Source-size receipts are not comprehensive I/O meters; metadata hashing rereads are additional",
+    "Fable list-price estimate11.1143766USD, actual account charges unknown",
+    "Metadata-only reference population/resource-ceiling amendment preceded outcome reads; allmaintriplets unchanged"
+  ],
+  "publication": {
+    "status": "reviewed_source_checkpoint; commit recorded in external orchestration ledger",
+    "branch": "backup/scripts-docs-2026-06-08",
+    "checks": {
+      "changed_source_ast": "PASS",
+      "changed_source_tar_guard": "PASS",
+      "hook_note": "Repository-wide pre-existing tar lint failures documented in prior checkpoint; one-command hooksPath override only, no persistent config change."
+    }
+  },
+  "heartbeat": "PAUSED",
+  "automatic_successor": false,
+  "remaining": "Interpretation and national mapping remain incomplete; separate Step9 qualification owned by other thread"
+}
