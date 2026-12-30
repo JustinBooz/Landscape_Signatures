@@ -45,8 +45,8 @@
   "artifacts": [
     {
       "path": "/home/jubooz/landscape_signatures/v2/broadening_measurement_qualification_20261230.md",
-      "bytes": 16589,
-      "sha256": "92ecbf4348f1a9d8bb990fd92b30d334f330438f85d47046cc14e73084cbac83"
+      "bytes": 17004,
+      "sha256": "c54b8e7e7635c34f4ab01b107040320ecf182b498d99a9af62ed4238a7030bb5"
     },
     {
       "path": "/home/jubooz/landscape_signatures/v2/figures/broadening_B_heading_20261230.png",
@@ -1763,5 +1763,10 @@
     "at": "2026-12-30T12:14:46.408786+00:00",
     "source": "User: This is not step 4-5, it is step 9.",
     "scope": "Documentation and programme position only; measurements unchanged."
+  },
+  "subsequent_design_status": {
+    "instrument": "Inherited planar pooling retained only as original-instrument diagnostic",
+    "new_step9_design": "v2/step9_panorama_native_instrument_20261230.md",
+    "numerical_results_changed": false
   }
 }

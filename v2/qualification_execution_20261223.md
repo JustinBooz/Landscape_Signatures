@@ -11,12 +11,14 @@ The execution contract below records the completed phase's objective and limits.
 
 **30 December extension within Step 9:** the approved broader collection/confound plan has completed [Package A](broadening_collection_design_20261230.md). [Package B](broadening_measurement_qualification_20261230.md) subsequently completed its finite retained-image diagnostic, with conditional family routes and remaining producer/registration limits. Package C is the next manual collection decision; this does not authorize measurement of unsupported relationship or heading-independent outcomes. The national objective remains unfinished; no heartbeat restart or automatic successor.
 
+**Current selected subtask, 30 December:** [panorama-native instrument development](step9_panorama_native_instrument_20261230.md) replaces the planar 8 × 8 position system for the broader Step 9 comparison. Panorama-only eligibility and qualified angular support now precede collection. The geometry core is implemented; full five-family image integration remains the next concrete test.
+
 ### Programme position: Step 9 (user correction, 30 December)
 
 The objective remains a scientifically defensible account of Swiss landscape signatures across five representation families and geographic scales, using existing storage and preserving distinct measurements and precision. The current broader collection and confound-controlled comparison belongs to **Step 9**. Packages A–F are subtasks of Step 9, not a return to Steps 4–5 or advancement to Step 10.
 
 - **Steps 1–8:** retain completed work at its documented scope, including the Step 5 geographic baseline, Step 6 provider comparison, Step 7 input repair and Step 8 graph-consumer fixture. Earlier withdrawn directional claims remain withdrawn.
-- **Current work, Step 9:** the conditional city five-family comparison is complete at its limited scope. Its broader extension has completed Package A (collection design) and Package B (retained-image measurement qualification). Broader collection, confound control and stronger scientific inference remain unfinished. Package C is the next manual subtask within Step 9.
+- **Current work, Step 9:** the conditional city five-family comparison is complete at its limited scope. Its broader extension has completed Package A (collection design) and Package B (retained-image measurement qualification). Broader collection, confound control and stronger scientific inference remain unfinished. The selected panorama-native instrument development precedes Package C within Step 9.
 - **Steps 10–14:** remain later roadmap tasks; completing Package B does not start them or complete the national programme.
 
 Every closeout handoff should state **overall question → current numbered step/subtask → result and its implication → next numbered decision**. Its stop applies to the selected work package, not to the overall scientific objective. Manual task selection and paused automation remain in force.

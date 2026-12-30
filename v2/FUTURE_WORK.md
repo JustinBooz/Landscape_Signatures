@@ -1,3 +1,5 @@
+**30 December scope update:** the [selected Step 9 panorama-native instrument](step9_panorama_native_instrument_20261230.md) owns the new geometry contract and prototype. The broader unrun collection/analysis below must use verified panoramas only and await qualified family adapters; previous candidate counts are not a panorama-only eligibility census.
+
 ## 2026-12-30 — Broader collection and confound-controlled five-family analysis
 
 **Packages A and B executed, 30 December:** the [measured collection design](broadening_collection_design_20261230.md) now owns the candidate inventory, finite allocation, confound register and precision scenarios. [Package B](broadening_measurement_qualification_20261230.md) now owns the completed retained heading/projection diagnostic and bounded producer outcome; its unresolved routes remain explicit. Packages C–F below remain unrun proposals. Their precise measurement/inference choices still require qualification before confirmation. The user approved proceeding with the plan; execution began with the finite Package A handoff. This proposal remains the broader context, not a claim that the scientific experiments are complete.

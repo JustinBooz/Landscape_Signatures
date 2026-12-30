@@ -8,6 +8,8 @@ The known-coordinate correction helped attention at three layers but **did not r
 
 ![Measured response to a 180-degree panorama seam shift](figures/broadening_B_heading_20261230.png)
 
+**Subsequent Step 9 design correction:** the 33 × 66 → 8 × 8 mapping below describes the inherited planar instrument, not a justified spherical position system. The user selected a [panorama-only, positionally encoded, yaw-agnostic instrument](step9_panorama_native_instrument_20261230.md) instead. These numbers remain diagnostics of the old computation and do not qualify it for the new location comparison.
+
 ## Population and comparison
 
 The fixed development panel contains 48 Google panoramas in the first 12 lexical two-place/two-date quartets: eight mapped types and nine local dependency components. The two places in each quartet are 107.7–536.8 m apart. They share recorded capture-month strata; metadata does not certify the same acquisition visit or camera. The components are not independent campaigns, and neither 48 nor nine is a validated independent sample size. This is already exposed development material.
