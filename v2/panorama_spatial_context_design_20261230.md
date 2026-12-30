@@ -1,3 +1,5 @@
+**Current execution, 30 December:** the user selected fine pedestrian-network contexts and deferred visibility/viewsheds. The [local implementation and population correction](pedestrian_context_pilot_20261230.md) use existing OSM topology and dedicated Biel metadata. The initial national-manifest subset did not describe the dense Biel acquisition. The literature/design below is broader than this finite package; network effects on the five representation families remain unrun.
+
 # Spatial structure and geographic scales for the existing panorama representations
 
 30 December 2026. **Parallel research design; not an implemented graph or a new empirical result.**

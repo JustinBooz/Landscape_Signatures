@@ -1,0 +1,484 @@
+{
+  "schema": "pedestrian_context_checkpoint/2",
+  "completed_at": "2026-12-30T15:26:58.095773+00:00",
+  "status": "local_dense_biel_metadata_support_complete",
+  "report": "v2/pedestrian_context_pilot_20261230.md",
+  "evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation",
+  "run_dir": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/dense_biel_pilot/run_cfcd4ded8d4bdcdb",
+  "population": {
+    "core_sites": 14996,
+    "eligible_parents": 66944,
+    "eligible_sites": 66943,
+    "exact_coordinate_duplicate_parents": 1,
+    "parent_rows": 66944
+  },
+  "arms": {
+    "access_sensitivity_strict_10m": {
+      "attachment_status_counts": {
+        "ambiguous": 1462,
+        "matched": 13982,
+        "unmatched": 51499
+      },
+      "common_attached_site_count": 11330,
+      "common_attached_target_count": 37,
+      "legacy_endpoint_only_status_counts": {
+        "ambiguous": 3954,
+        "matched": 11490,
+        "unmatched": 51499
+      },
+      "max_offset_m": 10.0,
+      "mode": "strict",
+      "sparse_pair_rows": 263946,
+      "target_status_counts": {
+        "ambiguous": 9,
+        "matched": 45,
+        "unmatched": 74
+      }
+    },
+    "joint_sensitivity_strict_20m": {
+      "attachment_status_counts": {
+        "ambiguous": 2341,
+        "matched": 17384,
+        "unmatched": 47218
+      },
+      "common_attached_site_count": 14564,
+      "common_attached_target_count": 44,
+      "legacy_endpoint_only_status_counts": {
+        "ambiguous": 5303,
+        "matched": 14422,
+        "unmatched": 47218
+      },
+      "max_offset_m": 20.0,
+      "mode": "strict",
+      "sparse_pair_rows": 373326,
+      "target_status_counts": {
+        "ambiguous": 10,
+        "matched": 52,
+        "unmatched": 66
+      }
+    },
+    "offset_sensitivity_public_20m": {
+      "attachment_status_counts": {
+        "ambiguous": 4847,
+        "matched": 58587,
+        "unmatched": 3509
+      },
+      "common_attached_site_count": 14564,
+      "common_attached_target_count": 44,
+      "legacy_endpoint_only_status_counts": {
+        "ambiguous": 10688,
+        "matched": 52746,
+        "unmatched": 3509
+      },
+      "max_offset_m": 20.0,
+      "mode": "public",
+      "sparse_pair_rows": 1710678,
+      "target_status_counts": {
+        "ambiguous": 13,
+        "matched": 108,
+        "unmatched": 7
+      }
+    },
+    "primary_public_10m": {
+      "attachment_status_counts": {
+        "ambiguous": 4539,
+        "matched": 57737,
+        "unmatched": 4667
+      },
+      "common_attached_site_count": 11330,
+      "common_attached_target_count": 37,
+      "legacy_endpoint_only_status_counts": {
+        "ambiguous": 10223,
+        "matched": 52053,
+        "unmatched": 4667
+      },
+      "max_offset_m": 10.0,
+      "mode": "public",
+      "sparse_pair_rows": 1633451,
+      "target_status_counts": {
+        "ambiguous": 13,
+        "matched": 105,
+        "unmatched": 10
+      }
+    }
+  },
+  "core_primary_attachment_counts": {
+    "matched": 12801,
+    "ambiguous": 1385,
+    "unmatched": 810
+  },
+  "resource": {
+    "parser_seconds": 181.29618568299338,
+    "pilot_seconds": 19.74783737398684,
+    "pilot_max_rss_kib": 701332,
+    "preliminary_parse_seconds": 183.92355137399863,
+    "dense_biel_pilot_seconds": 78.77446297195274,
+    "dense_biel_pilot_max_rss_kib": 1052284,
+    "dense_biel_pilot_output_bytes": 94797561,
+    "population_census_retry_contract": "breached: at least8 paired metadata attempts plus diagnostics; cumulative exact reads unmeasured; final numerical checks separately accepted"
+  },
+  "independent_checks": {
+    "tests": 20,
+    "distance_replay": [
+      {
+        "mode": "public",
+        "sample_edge_positions": 128,
+        "sources": 16,
+        "candidate_pairs_checked": 2032,
+        "reachable_pairs": 1150,
+        "distance_function_spot_checks": 32,
+        "max_absolute_error_m": 1.3642420526593924e-12,
+        "checks": [
+          {
+            "target": "sample:0",
+            "reached": 52
+          },
+          {
+            "target": "sample:1",
+            "reached": 48
+          },
+          {
+            "target": "sample:10",
+            "reached": 49
+          },
+          {
+            "target": "sample:100",
+            "reached": 88
+          },
+          {
+            "target": "sample:101",
+            "reached": 0
+          },
+          {
+            "target": "sample:102",
+            "reached": 78
+          },
+          {
+            "target": "sample:103",
+            "reached": 66
+          },
+          {
+            "target": "sample:104",
+            "reached": 72
+          },
+          {
+            "target": "sample:105",
+            "reached": 89
+          },
+          {
+            "target": "sample:106",
+            "reached": 102
+          },
+          {
+            "target": "sample:107",
+            "reached": 96
+          },
+          {
+            "target": "sample:108",
+            "reached": 97
+          },
+          {
+            "target": "sample:109",
+            "reached": 52
+          },
+          {
+            "target": "sample:11",
+            "reached": 69
+          },
+          {
+            "target": "sample:110",
+            "reached": 104
+          },
+          {
+            "target": "sample:111",
+            "reached": 88
+          }
+        ]
+      },
+      {
+        "mode": "strict",
+        "sample_edge_positions": 128,
+        "sources": 16,
+        "candidate_pairs_checked": 2032,
+        "reachable_pairs": 376,
+        "distance_function_spot_checks": 32,
+        "max_absolute_error_m": 4.547473508864641e-13,
+        "checks": [
+          {
+            "target": "sample:0",
+            "reached": 54
+          },
+          {
+            "target": "sample:1",
+            "reached": 51
+          },
+          {
+            "target": "sample:10",
+            "reached": 0
+          },
+          {
+            "target": "sample:100",
+            "reached": 1
+          },
+          {
+            "target": "sample:101",
+            "reached": 0
+          },
+          {
+            "target": "sample:102",
+            "reached": 59
+          },
+          {
+            "target": "sample:103",
+            "reached": 0
+          },
+          {
+            "target": "sample:104",
+            "reached": 31
+          },
+          {
+            "target": "sample:105",
+            "reached": 53
+          },
+          {
+            "target": "sample:106",
+            "reached": 59
+          },
+          {
+            "target": "sample:107",
+            "reached": 0
+          },
+          {
+            "target": "sample:108",
+            "reached": 2
+          },
+          {
+            "target": "sample:109",
+            "reached": 32
+          },
+          {
+            "target": "sample:11",
+            "reached": 2
+          },
+          {
+            "target": "sample:110",
+            "reached": 30
+          },
+          {
+            "target": "sample:111",
+            "reached": 2
+          }
+        ]
+      }
+    ],
+    "saved_pair_accounting": {
+      "status": "pass",
+      "target_scale_rows": 1040,
+      "scope": "primary arm-attached pool count, overlap, self-exclusion and Jaccard replay"
+    },
+    "corrected_saved_pair_accounting": {
+      "status": "pass",
+      "target_scale_rows": 1050,
+      "scope": "primary arm-attached pool count, overlap, self-exclusion and Jaccard replay"
+    },
+    "dedicated_density": "root_partition_density_check.json",
+    "dedicated_identity": "root_acquisition_identity_check.json",
+    "adapter_review": "dedicated_biel_adapter_review.json"
+  },
+  "code_sha256": {
+    "scripts/landscape_qualification/national/pedestrian_osm.py": "a70252bbac8f8ea8aad85534f8c280126118d584d775dc876cbaf614c6881623",
+    "scripts/landscape_qualification/national/pedestrian_network.py": "7518856e8834904507737e20a0c61260b4353cb29a217a225fc0b770ff08529f",
+    "scripts/landscape_qualification/national/pedestrian_context_experiment.py": "95b1b86a25ece836bc8c43174bf8a306c9ce616109a92a6846d7e8089146bc70",
+    "scripts/landscape_qualification/national/test_pedestrian_osm.py": "e3322ecac11d93cfe0738b1b10f19f5fc264c388dd183edaa9b74f8a244ecb50",
+    "scripts/landscape_qualification/national/test_pedestrian_network.py": "2930e8d0054227e325f42ed40f89ef9e6b53349bd7aa893b3205e9be302115de",
+    "scripts/landscape_qualification/national/test_pedestrian_context_experiment.py": "e3d58ec74e679da998c4e7f11152e9d481708eb2d1642cfda36be48daf1299fd",
+    "scripts/landscape_qualification/national/verify_pedestrian_network.py": "e2f6205675a0e9ceaa0ce4b8e3b50a45dc11c0442f234aaa9bdbb3ce088cc1ef",
+    "scripts/landscape_qualification/national/summarize_pedestrian_context.py": "f30351b1103e67601bb70eda47bfdf1544293cffc92fdd102af3e2588849eff5",
+    "scripts/landscape_qualification/national/biel_pedestrian_population.py": "661884a657301ab7cb694cf824e7f29a7e273912e50f08bfd23a6078042a8a09"
+  },
+  "receipt_sha256": {
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/protocol.json": "38f0b5ab0ef367fbfe4ad5ff635ec5480baaf0885ea94d3747714ab5ab00ab85",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/raw/osm_acquisition.json": "c49effebfdce72444ea0196889c1ca039612739291c36ca5a959f8f79152e4f0",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/raw/swisstne_acquisition.json": "b2cebd9635c098f23041e72538ce9c823a77abab498bdcb700d01c7360fbd290",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/raw/transport_archive_retirement.json": "64be51ec4f9d74c5e46f1d6770d5a712764e29e6cb2685d830019cc1462da5e0",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/parser_v1_stop_receipt.json": "cec8ddcfdebde70c08a6318736d96464d42f8e4b89392b6a8c61d597e7f18b56",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/graph_v2/manifest.json": "ca3a7a99d0062ad204fed1e86a52559a59935542e87fe270e63afe411f46d995",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/population/census_receipt.json": "6181d19aceec95356472bc6afcfcdd15398092e359067fb8d5493a424af57b4b",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/population/catalog_support/catalog_support_receipt.json": "be9cc437c40d4b95968ce201e385a341845e2f6dbd6f163b7cb40fda6415f3bd",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/population/catalog_support/root_catalog_accounting.json": "b1fae1c985aa6cef454c7874ae44b364bc5d4a973a4191533faf068cb3dedfd6",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/fable/receipt.json": "c6e518533c61b494f4f5e0feeedcfd3618a837ca4557eb810d59143a037ff4f4",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/fable/opinion.md": "fc6540ff10b96db050cebd09e9fdeb978ee9bdd09d0c0bc62c004c77b2d03dd1",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/review_disposition.json": "bd0e30512eb37a7646d033fc1f75725f9c6132eb9d92973213043df13608d64c",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/pilot/run_5b31bbd83c9a9a08/manifest.json": "f303480417d82b36b85ee0d0f634c3013ee636b8ace51dfa796726cf7d12a9a3",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/review/independent_distance_checks.json": "490727c7fe38597b7305b487f90798ac783301b6ba8b33022465ac05a72956c0",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/report/support_summary.json": "60db5b169b5ae37cd9c1313c125e0cb8a5bdb2e107501af1319b4dc7e7356f74",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/population_scope_audit/root_partition_density_check.json": "6a694829fe5db6013d4dfcac16b0939efd6cbd3cb3d05a232c7a25161782fd11",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/population_scope_audit/root_acquisition_identity_check.json": "69578fa5744a685cfb1ab10d0a4b67f6476264906012741eb35880655560c817",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/population_scope_audit/target_selection_diagnostic.json": "ca6c41c9b6d11777fd0307dbfab621b603b58c58fde66a2ffa6b632be7ec13bb",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/population_scope_audit/target_selection_diagnostic.py": "975298ef14fb3d19b3bb5a57d6023100e24e025b7a21c625c771770134116734",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/population_scope_audit/dedicated_biel_census_receipt.json": "76409374032012e2f2c8bebe7f5d5c2464ce72814670502db9dc350b34bcbb00",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/population_scope_audit/dedicated_biel_sources.md": "0b96c5abd47775e93dd27d309738e6b4843e5ebfaaebf05936f92edf6644d3b4",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/population_scope_audit/dedicated_biel_adapter_review.json": "80a050604104435a8f9e209069ff0764d52d6704caf8eba037c6ae60683a1cfc",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/population_scope_audit/run_dedicated_biel_metadata_census.py": "40eba08e88baaf8da6f8205a4e30aa0bb971a06d6803d0c2d2d8aaf1d803b15a",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/population_scope_audit/final_adapter/receipt.json": "5f33b995f2bb096855aa6b1788a867f3c58b789aae6c46d9405a139094be7568",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/population_scope_audit/final_adapter/panorama_parent_bindings.csv": "1ca79b841e8211adea81905a2de366220533219031068da1784b8840409b303a",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/dense_biel_report/support_summary.json": "ae7e458b830cfcb844f2904d3af9ca76eed6a494f129e3f27788d2983b65f3f4"
+  },
+  "output_sha256": {
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/pilot/run_5b31bbd83c9a9a08/targets.parquet": "e3e44df9c0f4e42f78a56a05801e8bda789112c64eb84539ea758d8835523659",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/pilot/run_5b31bbd83c9a9a08/sparse_pairs.parquet": "d3328b6970d65600f801f85c9fe1b2523b26e658095c83ff16a495b6cbed64f6",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/pilot/run_5b31bbd83c9a9a08/scale_support.parquet": "e0c46548557cca7daf449277d395b65724ee81e553ace13f00d1c521086fba22",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/pilot/run_5b31bbd83c9a9a08/attachments.parquet": "6b6c3e99fb0960686a1be08f47d7fa3302efa38a036a8ea468b1ef0a866bb86f",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/pilot/run_5b31bbd83c9a9a08/sites.parquet": "acd00ad1aba517e73f25ea4c33c740992f7102f670f03cc0c7e8f3ef90632a8a",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/dense_biel_pilot/run_cfcd4ded8d4bdcdb/targets.parquet": "c43b0866586eccdbbc81e50c62f604ab8c4fd10ec9576008643090290787007f",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/dense_biel_pilot/run_cfcd4ded8d4bdcdb/sparse_pairs.parquet": "983a4a2f20b3c2958cf6be3b88185912101603d425e3100caece6d43fa9f851b",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/dense_biel_pilot/run_cfcd4ded8d4bdcdb/manifest.json": "b3b4127ff361af1cdf96ffcf75a9cbb1bf284f2e174993e238e94fc82f9c1c91",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/dense_biel_pilot/run_cfcd4ded8d4bdcdb/scale_support.parquet": "089f126aad7428f4cd6d759b44d7d990d7d6d0a66914ff49b6fee5bc5a551408",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/dense_biel_pilot/run_cfcd4ded8d4bdcdb/attachments.parquet": "d363b625b020aec6ee2fea79d8bd095e2b8a72b15021fc179fcb0bde83608054",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/dense_biel_pilot/run_cfcd4ded8d4bdcdb/sites.parquet": "e275912a970bab3342eda9797773765978b117a7964e8c0a347cf90530b6d716",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/dense_biel_report/pedestrian_support.png": "f123bce13a96ad2268119ffd146e2dcff6e03617bee13dc2926cd341ebf494d0"
+  },
+  "scope_limits": [
+    "No five-family outcome arrays read or representation effect estimated",
+    "No observed pedestrian flows, route preference, walkability-on-ground or visibility inference",
+    "Current network snapshot against historical captures",
+    "No protected outcomes, new visual inference, new training, paid compute, national production or automatic successor",
+    "Primary corrected support population is Apple/Google pure train/val; full panorama angular support and five-family feature binding remain unqualified",
+    "Initial national-subset city-catalog counts do not characterize the dedicated Biel acquisition"
+  ],
+  "heartbeat": "PAUSED",
+  "scientific_national_goal_complete": false,
+  "next": "Freeze an angular-support-qualified family panel and compare network/Euclidean contexts with matched distances, effective sample sizes and independent acquisition controls",
+  "population_scope_correction": {
+    "trigger": "User: Biel was sampled very densely",
+    "status": "completed",
+    "old_density_generalization": "withdrawn",
+    "corrected_population": "dedicated frozen train/val Apple and Google capture positions",
+    "core_positions": 14996,
+    "median_nearest_other_m": 3.5072189659941273,
+    "within_provider_median_m": {
+      "apple": 2.190421177939047,
+      "google": 9.904586206506556
+    },
+    "provisional_census_error": "Optional historical identity nonnull filter incorrectly discarded dedicated rows; all278751 observation IDs actually join ledger",
+    "farthest_targets": "coverage panel, not an all-core density estimator",
+    "graph_numeric_checks": "reused, unchanged",
+    "full_angular_and_family_array_support": "not established"
+  },
+  "initial_national_subset": {
+    "run_dir": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/pilot/run_5b31bbd83c9a9a08",
+    "population": {
+      "core_sites": 2236,
+      "eligible_parents": 7616,
+      "eligible_sites": 7615,
+      "exact_coordinate_duplicate_parents": 1,
+      "excluded_split_or_region": 326,
+      "parent_rows": 7942
+    },
+    "arms": {
+      "access_sensitivity_strict_10m": {
+        "attachment_status_counts": {
+          "ambiguous": 183,
+          "matched": 1660,
+          "unmatched": 5772
+        },
+        "common_attached_site_count": 1366,
+        "common_attached_target_count": 39,
+        "legacy_endpoint_only_status_counts": {
+          "ambiguous": 424,
+          "matched": 1419,
+          "unmatched": 5772
+        },
+        "max_offset_m": 10.0,
+        "mode": "strict",
+        "sparse_pair_rows": 36786,
+        "target_status_counts": {
+          "ambiguous": 7,
+          "matched": 44,
+          "unmatched": 77
+        }
+      },
+      "joint_sensitivity_strict_20m": {
+        "attachment_status_counts": {
+          "ambiguous": 282,
+          "matched": 2059,
+          "unmatched": 5274
+        },
+        "common_attached_site_count": 1741,
+        "common_attached_target_count": 53,
+        "legacy_endpoint_only_status_counts": {
+          "ambiguous": 571,
+          "matched": 1770,
+          "unmatched": 5274
+        },
+        "max_offset_m": 20.0,
+        "mode": "strict",
+        "sparse_pair_rows": 59067,
+        "target_status_counts": {
+          "ambiguous": 10,
+          "matched": 59,
+          "unmatched": 59
+        }
+      },
+      "offset_sensitivity_public_20m": {
+        "attachment_status_counts": {
+          "ambiguous": 538,
+          "matched": 6561,
+          "unmatched": 516
+        },
+        "common_attached_site_count": 1741,
+        "common_attached_target_count": 53,
+        "legacy_endpoint_only_status_counts": {
+          "ambiguous": 1183,
+          "matched": 5916,
+          "unmatched": 516
+        },
+        "max_offset_m": 20.0,
+        "mode": "public",
+        "sparse_pair_rows": 210507,
+        "target_status_counts": {
+          "ambiguous": 12,
+          "matched": 105,
+          "unmatched": 11
+        }
+      },
+      "primary_public_10m": {
+        "attachment_status_counts": {
+          "ambiguous": 504,
+          "matched": 6444,
+          "unmatched": 667
+        },
+        "common_attached_site_count": 1366,
+        "common_attached_target_count": 39,
+        "legacy_endpoint_only_status_counts": {
+          "ambiguous": 1123,
+          "matched": 5825,
+          "unmatched": 667
+        },
+        "max_offset_m": 10.0,
+        "mode": "public",
+        "sparse_pair_rows": 204625,
+        "target_status_counts": {
+          "ambiguous": 11,
+          "matched": 104,
+          "unmatched": 13
+        }
+      }
+    },
+    "core_primary_attachment_counts": {
+      "matched": 1873,
+      "ambiguous": 218,
+      "unmatched": 145
+    },
+    "resource": {
+      "parser_seconds": 181.29618568299338,
+      "pilot_seconds": 19.74783737398684,
+      "pilot_max_rss_kib": 701332,
+      "preliminary_parse_seconds": 183.92355137399863,
+      "dense_biel_pilot_seconds": 78.77446297195274,
+      "dense_biel_pilot_max_rss_kib": 1052284,
+      "dense_biel_pilot_output_bytes": 94797561,
+      "population_census_retry_contract": "breached: at least8 paired metadata attempts plus diagnostics; cumulative exact reads unmeasured; final numerical checks separately accepted"
+    }
+  }
+}

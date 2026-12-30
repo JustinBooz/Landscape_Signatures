@@ -1,10 +1,14 @@
 # Spatial context architecture and reuse of the October models
 
-30 December 2026. **Design, not implementation or an empirical result.** This implements
+30 December 2026. **Architecture with a subsequently authorized pedestrian implementation.** This implements
 the user's request to design spatial organization of the existing computational families
 and explain its relationship to the October training. It refines G1 in the
 [spatial-context design](panorama_spatial_context_design_20261230.md); it does not start
-training, collection, national production or unattended successors.
+training, national production or unattended successors. The user subsequently selected
+the finest practical pedestrian-network experiment and deferred visibility/viewsheds.
+The local implementation and its measured support are recorded separately in
+[the pedestrian pilot](pedestrian_context_pilot_20261230.md); feature effects remain
+distinct from network-support measurements.
 
 ## 1. Decision
 
@@ -27,13 +31,19 @@ families, including discontinuities between adjacent places.
 
 **User clarification, 30 December:** the national design should reuse a circulation/
 movement graph or model already built for Switzerland, avoiding expensive reconstruction
-at every panorama position. The primary backbone is therefore **swissTNE Base**, an
-existing connected national edge–node graph, not a graph that we reconstruct from terrain
-or raw road lines. [Official product](https://www.swisstopo.admin.ch/en/landscape-model-swisstne-base)
+at every panorama position. The initial general-purpose choice was **swissTNE Base**, an
+existing connected national edge–node graph. The subsequent pedestrian-detail priority
+selects **the existing Swiss OpenStreetMap network as the primary pedestrian substrate**:
+retain mapped footways, sidewalks, crossings, steps, access restrictions and original
+shared-node topology. Importing and filtering these existing connections does not build
+a new national movement simulation. OSM completeness and tagging remain uncertain; an
+unmapped sidewalk is not invented. swissTNE remains a separate topology reference.
+[OSM country extract](https://download.geofabrik.de/europe/switzerland/index.html),
+[swissTNE product](https://www.swisstopo.admin.ch/en/landscape-model-swisstne-base)
 and [topology checks](https://www.swisstopo.admin.ch/en/transportation-network-ch-faq).
 
-The verified 2026 release's GeoPackage archive is 1,056,394,105 bytes (HTTP HEAD, payload
-not downloaded). Import the versioned graph, associate each distinct panorama location
+The verified 2026 swissTNE GeoPackage archive is 1,056,394,105 bytes; the implementation
+acquired and extracted it on the existing EXTERNAL_2 disk. Import the versioned graph, associate each distinct panorama location
 with supported edges, and reuse sparse graph neighborhoods across the five families.
 TNE's public matching tools are not assumed ready: the official Matcher remains a
 selected-user beta. Local association/uncertainty checks remain our work, but national
@@ -51,11 +61,12 @@ The approximately 8,000 Swiss zones provide regional circulation structure, not 
 street-scale pedestrian model. Walking/cycling OD data do not establish pedestrian
 edge flows. Start with link/zone products rather than loading dense national pair matrices.
 
-Thus the first national route is **existing network + existing movement outputs + our
-panorama representations**. Network-distance contexts and optional modeled-flow contexts
+Thus the first national route is **existing pedestrian network + our panorama
+representations**, with existing movement outputs optional at broader scales.
+Network-distance contexts and optional modeled-flow contexts
 remain separate estimands. They do not require national DSM/LiDAR processing, a new
-agent simulation or new visual training. Visibility is retained as a separately tested,
-bounded relation on suitable locations; connectivity is never relabeled as line of sight.
+agent simulation or new visual training. **Visibility and viewsheds are deferred for
+this selected experiment**; connectivity is never relabeled as line of sight.
 This narrows the earlier data-acquisition explanation, not the five-family objective.
 
 The ETH eqasim/MATSim pipeline is a secondary access option: the bounded source check
