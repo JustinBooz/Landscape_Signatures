@@ -1,4 +1,4 @@
-**Subsequent execution:** task 9T1 has now [completed the full fixed 414-panorama native 7B comparison](step9_native7b_results_20261230.md), including independent numerical replay. This readiness record preserves the earlier preflight; its proposed 9T2 provider comparison and 9T3 final contract remain pending.
+**Subsequent execution:** task 9T1 has now [completed the full fixed 414-panorama native 7B comparison](step9_native7b_results_20261230.md), including independent numerical replay. The [fixed 9T2 Apple comparison](step9_second_provider_results_20261230.md) also completed with independent numerical replay. This readiness record preserves the earlier preflight. The user subsequently selected a stronger expansion; final 9T3 claim/reuse closure follows that expanded test.
 
 # Step 9: remaining work and exact-input readiness
 

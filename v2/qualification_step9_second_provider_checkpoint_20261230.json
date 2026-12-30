@@ -1,0 +1,706 @@
+{
+  "schema": "step9_second_provider_checkpoint/1",
+  "created_at": "2026-12-30T22:32:50.333620+00:00",
+  "status": "complete_fixed_cohort_descriptive",
+  "question": "Does the frozen native 7B sector-arrangement score show recurrence in the existing Apple cohort?",
+  "report": "v2/step9_second_provider_results_20261230.md",
+  "tables": "v2/step9_second_provider_tables_20261230.md",
+  "population": {
+    "area_id": "FRESH-STL03-A1",
+    "capture_reuse_quartets": {
+      "apple:11108067439159388591_2147486411": 4,
+      "apple:11108067439159392199_2147486411": 16,
+      "apple:11108067439159409241_2147486411": 6,
+      "apple:11108067439159599741_2147486411": 6,
+      "apple:11108067439159601343_2147486411": 7,
+      "apple:11108067439159724264_2147486411": 6,
+      "apple:11108067439159726469_2147486411": 7,
+      "apple:17678889793139157223_2147486411": 14,
+      "apple:17678889793139158555_2147486411": 12,
+      "apple:17678889793139169433_2147486411": 2,
+      "apple:17678889793139169877_2147486411": 4,
+      "apple:17678889793139174317_2147486411": 4,
+      "apple:17678889793139174761_2147486411": 8,
+      "apple:17678889793139175205_2147486411": 4,
+      "apple:17678889793139175649_2147486411": 4
+    },
+    "component_pair_quartets": {
+      "site_component_01|site_component_03": 10,
+      "site_component_01|site_component_04": 10,
+      "site_component_02|site_component_03": 2,
+      "site_component_02|site_component_04": 4
+    },
+    "measured_capture_reuse_quartets": {
+      "apple:11108067439159388591_2147486411": 4,
+      "apple:11108067439159392199_2147486411": 16,
+      "apple:11108067439159409241_2147486411": 6,
+      "apple:11108067439159599741_2147486411": 6,
+      "apple:11108067439159601343_2147486411": 7,
+      "apple:11108067439159724264_2147486411": 6,
+      "apple:11108067439159726469_2147486411": 7,
+      "apple:17678889793139157223_2147486411": 14,
+      "apple:17678889793139158555_2147486411": 12,
+      "apple:17678889793139169433_2147486411": 2,
+      "apple:17678889793139169877_2147486411": 4,
+      "apple:17678889793139174317_2147486411": 4,
+      "apple:17678889793139174761_2147486411": 8,
+      "apple:17678889793139175205_2147486411": 4,
+      "apple:17678889793139175649_2147486411": 4
+    },
+    "measured_quartet_count": 26,
+    "measured_repeat_pair_reuse_quartets": {
+      "apple:11108067439159388591_2147486411|apple:17678889793139174761_2147486411": 4,
+      "apple:11108067439159392199_2147486411|apple:17678889793139174317_2147486411": 4,
+      "apple:11108067439159392199_2147486411|apple:17678889793139174761_2147486411": 4,
+      "apple:11108067439159392199_2147486411|apple:17678889793139175205_2147486411": 4,
+      "apple:11108067439159392199_2147486411|apple:17678889793139175649_2147486411": 4,
+      "apple:11108067439159409241_2147486411|apple:17678889793139169433_2147486411": 2,
+      "apple:11108067439159409241_2147486411|apple:17678889793139169877_2147486411": 4,
+      "apple:11108067439159599741_2147486411|apple:17678889793139158555_2147486411": 6,
+      "apple:11108067439159601343_2147486411|apple:17678889793139157223_2147486411": 7,
+      "apple:11108067439159724264_2147486411|apple:17678889793139158555_2147486411": 6,
+      "apple:11108067439159726469_2147486411|apple:17678889793139157223_2147486411": 7
+    },
+    "metadata_capture_count": 15,
+    "metadata_quartet_count": 26,
+    "ordered_datepair": [
+      "2021-08-31",
+      "2025-10-01"
+    ],
+    "qualified_capture_count": 15,
+    "repeat_pair_hypotheses": 11,
+    "repeat_pair_reuse_quartets": {
+      "apple:11108067439159388591_2147486411|apple:17678889793139174761_2147486411": 4,
+      "apple:11108067439159392199_2147486411|apple:17678889793139174317_2147486411": 4,
+      "apple:11108067439159392199_2147486411|apple:17678889793139174761_2147486411": 4,
+      "apple:11108067439159392199_2147486411|apple:17678889793139175205_2147486411": 4,
+      "apple:11108067439159392199_2147486411|apple:17678889793139175649_2147486411": 4,
+      "apple:11108067439159409241_2147486411|apple:17678889793139169433_2147486411": 2,
+      "apple:11108067439159409241_2147486411|apple:17678889793139169877_2147486411": 4,
+      "apple:11108067439159599741_2147486411|apple:17678889793139158555_2147486411": 6,
+      "apple:11108067439159601343_2147486411|apple:17678889793139157223_2147486411": 7,
+      "apple:11108067439159724264_2147486411|apple:17678889793139158555_2147486411": 6,
+      "apple:11108067439159726469_2147486411|apple:17678889793139157223_2147486411": 7
+    },
+    "site_components": 4
+  },
+  "primary": {
+    "diagnostic_only": "Overlapping quartets and reused captures; deletion values are dependence sensitivities, not confidence intervals or independent replicates.",
+    "equal_quartet": {
+      "C": 0.05668529665688333,
+      "C_over_same_visit_between_place_distance": 0.07270257228270252,
+      "cross_visit_between_place_distance": 0.8074755104832716,
+      "quartet_count": 26,
+      "same_place_cross_visit_distance": 0.7507902138263882,
+      "same_visit_between_place_distance": 0.7796876352113604
+    },
+    "field": "centered",
+    "frozen_greedy_capture_disjoint": {
+      "C": 0.0748570134448385,
+      "C_over_same_visit_between_place_distance": 0.09279257622536256,
+      "cross_visit_between_place_distance": 0.8220576073350148,
+      "quartet_count": 2,
+      "same_place_cross_visit_distance": 0.7472005938901763,
+      "same_visit_between_place_distance": 0.806713386888144
+    },
+    "leave_one_capture_out": [
+      {
+        "C": 0.06058832700170392,
+        "C_over_same_visit_between_place_distance": 0.07764420581555563,
+        "cross_visit_between_place_distance": 0.8119259835734293,
+        "excluded_capture_id": "apple:11108067439159388591_2147486411",
+        "quartet_count": 22,
+        "same_place_cross_visit_distance": 0.7513376565717252,
+        "same_visit_between_place_distance": 0.780332883378728
+      },
+      {
+        "C": 0.07144706539985793,
+        "C_over_same_visit_between_place_distance": 0.08496060563754756,
+        "cross_visit_between_place_distance": 0.8710801109935226,
+        "excluded_capture_id": "apple:11108067439159392199_2147486411",
+        "quartet_count": 10,
+        "same_place_cross_visit_distance": 0.7996330455936645,
+        "same_visit_between_place_distance": 0.8409434568376305
+      },
+      {
+        "C": 0.045011078906093356,
+        "C_over_same_visit_between_place_distance": 0.06014709938984841,
+        "cross_visit_between_place_distance": 0.7707776898289724,
+        "excluded_capture_id": "apple:11108067439159409241_2147486411",
+        "quartet_count": 20,
+        "same_place_cross_visit_distance": 0.7257666109228792,
+        "same_visit_between_place_distance": 0.7483499514141209
+      },
+      {
+        "C": 0.052934269566792036,
+        "C_over_same_visit_between_place_distance": 0.06721254306395864,
+        "cross_visit_between_place_distance": 0.8146570701468899,
+        "excluded_capture_id": "apple:11108067439159599741_2147486411",
+        "quartet_count": 20,
+        "same_place_cross_visit_distance": 0.7617228005800979,
+        "same_visit_between_place_distance": 0.7875653435166174
+      },
+      {
+        "C": 0.05970051186681634,
+        "C_over_same_visit_between_place_distance": 0.0783787427271456,
+        "cross_visit_between_place_distance": 0.7908235950874493,
+        "excluded_capture_id": "apple:11108067439159601343_2147486411",
+        "quartet_count": 19,
+        "same_place_cross_visit_distance": 0.7311230832206329,
+        "same_visit_between_place_distance": 0.7616926450918909
+      },
+      {
+        "C": 0.055272237140545966,
+        "C_over_same_visit_between_place_distance": 0.06965736002640639,
+        "cross_visit_between_place_distance": 0.8188605808394411,
+        "excluded_capture_id": "apple:11108067439159724264_2147486411",
+        "quartet_count": 20,
+        "same_place_cross_visit_distance": 0.7635883436988953,
+        "same_visit_between_place_distance": 0.7934873948652781
+      },
+      {
+        "C": 0.05910596208529621,
+        "C_over_same_visit_between_place_distance": 0.07627911985903993,
+        "cross_visit_between_place_distance": 0.8045836048056324,
+        "excluded_capture_id": "apple:11108067439159726469_2147486411",
+        "quartet_count": 19,
+        "same_place_cross_visit_distance": 0.7454776427203362,
+        "same_visit_between_place_distance": 0.7748642380053825
+      },
+      {
+        "C": 0.0652921076675977,
+        "C_over_same_visit_between_place_distance": 0.08781031450855108,
+        "cross_visit_between_place_distance": 0.7765311271169577,
+        "excluded_capture_id": "apple:17678889793139157223_2147486411",
+        "quartet_count": 12,
+        "same_place_cross_visit_distance": 0.71123901944936,
+        "same_visit_between_place_distance": 0.7435585219460691
+      },
+      {
+        "C": 0.04930803007627099,
+        "C_over_same_visit_between_place_distance": 0.060824892109458094,
+        "cross_visit_between_place_distance": 0.8339992676543975,
+        "excluded_capture_id": "apple:17678889793139158555_2147486411",
+        "quartet_count": 14,
+        "same_place_cross_visit_distance": 0.7846912375781264,
+        "same_visit_between_place_distance": 0.8106554465816099
+      },
+      {
+        "C": 0.05357648988586927,
+        "C_over_same_visit_between_place_distance": 0.06985285898375514,
+        "cross_visit_between_place_distance": 0.7938033621521062,
+        "excluded_capture_id": "apple:17678889793139169433_2147486411",
+        "quartet_count": 24,
+        "same_place_cross_visit_distance": 0.7402268722662372,
+        "same_visit_between_place_distance": 0.7669906524273964
+      },
+      {
+        "C": 0.04946379699727141,
+        "C_over_same_visit_between_place_distance": 0.06465432515004546,
+        "cross_visit_between_place_distance": 0.7890289262497254,
+        "excluded_capture_id": "apple:17678889793139169877_2147486411",
+        "quartet_count": 22,
+        "same_place_cross_visit_distance": 0.739565129252454,
+        "same_visit_between_place_distance": 0.765050085705467
+      },
+      {
+        "C": 0.05579975056501621,
+        "C_over_same_visit_between_place_distance": 0.0715197638207433,
+        "cross_visit_between_place_distance": 0.8150130150469096,
+        "excluded_capture_id": "apple:17678889793139174317_2147486411",
+        "quartet_count": 22,
+        "same_place_cross_visit_distance": 0.7592132644818933,
+        "same_visit_between_place_distance": 0.7802004310986311
+      },
+      {
+        "C": 0.05852052634632601,
+        "C_over_same_visit_between_place_distance": 0.0738705685338821,
+        "cross_visit_between_place_distance": 0.827926973169255,
+        "excluded_capture_id": "apple:17678889793139174761_2147486411",
+        "quartet_count": 18,
+        "same_place_cross_visit_distance": 0.7694064468229291,
+        "same_visit_between_place_distance": 0.7922035461184314
+      },
+      {
+        "C": 0.054968876728142546,
+        "C_over_same_visit_between_place_distance": 0.06957209890691544,
+        "cross_visit_between_place_distance": 0.8174009378196367,
+        "excluded_capture_id": "apple:17678889793139175205_2147486411",
+        "quartet_count": 22,
+        "same_place_cross_visit_distance": 0.762432061091494,
+        "same_visit_between_place_distance": 0.7900994449181216
+      },
+      {
+        "C": 0.06839863634139261,
+        "C_over_same_visit_between_place_distance": 0.08690931792326181,
+        "cross_visit_between_place_distance": 0.8066412187986444,
+        "excluded_capture_id": "apple:17678889793139175649_2147486411",
+        "quartet_count": 22,
+        "same_place_cross_visit_distance": 0.7382425824572517,
+        "same_visit_between_place_distance": 0.7870115423272157
+      }
+    ],
+    "leave_one_site_component_out": [
+      {
+        "C": 0.09559935582618324,
+        "C_over_same_visit_between_place_distance": 0.10812613865022072,
+        "cross_visit_between_place_distance": 0.9298015793309347,
+        "excluded_site_component_id": "site_component_01",
+        "quartet_count": 6,
+        "same_place_cross_visit_distance": 0.8342022235047514,
+        "same_visit_between_place_distance": 0.8841465812021587
+      },
+      {
+        "C": 0.045011078906093356,
+        "C_over_same_visit_between_place_distance": 0.06014709938984841,
+        "cross_visit_between_place_distance": 0.7707776898289724,
+        "excluded_site_component_id": "site_component_02",
+        "quartet_count": 20,
+        "same_place_cross_visit_distance": 0.7257666109228792,
+        "same_visit_between_place_distance": 0.7483499514141209
+      },
+      {
+        "C": 0.04930803007627099,
+        "C_over_same_visit_between_place_distance": 0.060824892109458094,
+        "cross_visit_between_place_distance": 0.8339992676543975,
+        "excluded_site_component_id": "site_component_03",
+        "quartet_count": 14,
+        "same_place_cross_visit_distance": 0.7846912375781264,
+        "same_visit_between_place_distance": 0.8106554465816099
+      },
+      {
+        "C": 0.0652921076675977,
+        "C_over_same_visit_between_place_distance": 0.08781031450855108,
+        "cross_visit_between_place_distance": 0.7765311271169577,
+        "excluded_site_component_id": "site_component_04",
+        "quartet_count": 12,
+        "same_place_cross_visit_distance": 0.71123901944936,
+        "same_visit_between_place_distance": 0.7435585219460691
+      }
+    ],
+    "pair_hypothesis_equal": {
+      "C": 0.058604562973818636,
+      "C_over_same_visit_between_place_distance": 0.0745913700137819,
+      "cross_visit_between_place_distance": 0.8141292957193275,
+      "pair_hypothesis_count": 11,
+      "same_place_cross_visit_distance": 0.7555247327455088,
+      "same_visit_between_place_distance": 0.7856748436580605
+    },
+    "variant": "within"
+  },
+  "companion_content": {
+    "C": 0.8945738183121448,
+    "C_over_same_visit_between_place_distance": 0.5636539166081456,
+    "cross_visit_between_place_distance": 2.2106791119671305,
+    "quartet_count": 26,
+    "same_place_cross_visit_distance": 1.3161052936549884,
+    "same_visit_between_place_distance": 1.587097671023647
+  },
+  "eligibility": {
+    "captures": 15,
+    "original_faces": 90,
+    "supported_views": 120,
+    "excluded_captures": 0,
+    "measured_quartets": 26
+  },
+  "independent_checks": {
+    "geometry_pass": true,
+    "geometry_startup_failures": 2,
+    "geometry_correction_owner": "coordinator after escalation",
+    "numerical_pass": true,
+    "first_complete_empirical_numerical_attempt": true,
+    "pool_max_abs_error": 9.5367431640625e-07,
+    "later_max_abs_error": 2.842170943040401e-14,
+    "face_pools": 120,
+    "moment_blocks": 15,
+    "kernel_edges": 77,
+    "quartet_metric_rows": 338,
+    "metric_summaries": 13,
+    "tolerances": {
+      "kernel_and_aggregate_atol": 1e-11,
+      "kernel_and_aggregate_rtol": 1e-08,
+      "moment_atol": 1e-11,
+      "moment_rtol": 1e-09,
+      "pool_atol": 1e-06,
+      "pool_rtol": 1e-05
+    }
+  },
+  "resources": {
+    "acquisition": {
+      "schema": "step9_second_provider_acquisition_receipt_v1",
+      "finished_at": "2026-12-30T22:11:13.117380+00:00",
+      "wall_seconds": 44.873637282056734,
+      "plan": {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/acquisition/plan.json",
+        "sha256": "0fd9331da6856dd136d65806881c69911e063f0eaeb179a84d3a0b327770f318",
+        "bytes": 5071
+      },
+      "complete_captures": [
+        "apple:11108067439159388591_2147486411",
+        "apple:11108067439159392199_2147486411",
+        "apple:11108067439159409241_2147486411",
+        "apple:11108067439159599741_2147486411",
+        "apple:11108067439159601343_2147486411",
+        "apple:11108067439159724264_2147486411",
+        "apple:11108067439159726469_2147486411",
+        "apple:17678889793139157223_2147486411",
+        "apple:17678889793139158555_2147486411",
+        "apple:17678889793139169433_2147486411",
+        "apple:17678889793139169877_2147486411",
+        "apple:17678889793139174317_2147486411",
+        "apple:17678889793139174761_2147486411",
+        "apple:17678889793139175205_2147486411",
+        "apple:17678889793139175649_2147486411"
+      ],
+      "stop": null,
+      "requests": 90,
+      "charged_response_bytes": 18536301,
+      "all_complete": true,
+      "automatic_retries": 0,
+      "comparison_ready": false
+    },
+    "render_sum_seconds": 21.197657389799133,
+    "extraction": {
+      "admission": {
+        "at": "2026-12-30T22:23:56.911260+00:00",
+        "card": "5090",
+        "lock": "/home/jubooz/landscape_signatures/v2_data/.biel_field_gpu_GPU-61309012-c7a0-80d7-a6cf-9e2fdc232bef.lock",
+        "note": "lock held for the whole CUDA lifetime of this process; checks re-run under the lock at every admission",
+        "ownership_under_lock": {
+          "biel-field-sc-production-A_completed": true,
+          "biel-field-sc-production-B_completed": true,
+          "card_visible": true,
+          "evidence": {
+            "biel-field-sc-production-A": {
+              "ActiveState": "inactive",
+              "ExecMainStatus": "0",
+              "Result": "success",
+              "rc": 0
+            },
+            "biel-field-sc-production-B": {
+              "ActiveState": "inactive",
+              "ExecMainStatus": "0",
+              "Result": "success",
+              "rc": 0
+            },
+            "card": {
+              "name": "NVIDIA GeForce RTX 5090",
+              "total_mib": 32607,
+              "used_mib": 728,
+              "uuid": "GPU-61309012-c7a0-80d7-a6cf-9e2fdc232bef"
+            },
+            "compute_apps_on_card": [],
+            "host_mem_available_gib": 97.94,
+            "nvidia_smi_rc": {
+              "compute_apps": 0,
+              "memory": 0
+            }
+          },
+          "host_mem_available": true,
+          "no_compute_process_on_card": true,
+          "nvidia_smi_probes_ok": true
+        },
+        "pid": 2385363,
+        "purpose": "step9T2 Apple fixed native7B extraction",
+        "release_binding": {
+          "evidence": {
+            "campaign": "swissflow_20261020",
+            "campaign_user_authorization_sha256": null,
+            "final_done_sha256": "f73653872791c749118ac352abe289a150bfb28874b57b0a2c5d6fd0c410c984",
+            "lane_markers_superseded_by_final_bundle": {
+              "A": "39ff3d84d57de4d0740b46a74b304661b54bed991edb6ed3c59eeaa86e86a68a",
+              "B": "34027c4ec4f061a047b18dbd3c20fb56e94289da49660391391f5376ca8b0a5f"
+            },
+            "pooled_sha256": "c1911b49b8e944195b0d32d3c7bce48da8ca11701284b16b0561cc3feb58f663",
+            "receipt_sha256": "5d81b15dc386abf7690f81b07fa36bb1f5736f7542f210684843d60eb79714b3",
+            "release_evidence_sha256": "fb7a50f2004358cbf7aeb2f36cc884c496c83c0a4fe4b5026eff958f9e8e3d2f",
+            "user_authorization_sha256": "da812781f71a9dcbe61423d015e59b7660648eaa2badd252be7907f570fb118d",
+            "verify_A_sha256": "0cb75459e51bae50bc0f8092b06b4699076ddbf142f53df720bb380b82cb3c89",
+            "verify_B_sha256": "d0e36b1a3e2085cb5581091894824be739b4a71551b6a030558d3793e9c23a76"
+          },
+          "final_receipt_matches": true,
+          "pooled_bundle_matches": true,
+          "user_gpu_authorization_present": true,
+          "verify_A_production_ok": true,
+          "verify_B_production_ok": true
+        },
+        "uuid": "GPU-61309012-c7a0-80d7-a6cf-9e2fdc232bef"
+      },
+      "elapsed_seconds": 14.595159038901329,
+      "face_count": 120,
+      "faces_new": 120,
+      "faces_skipped": 0,
+      "input_image_bytes": 33394810,
+      "interface_sha256": "2e88114885397ca224daf579c5fab5c91600740f10da46de7d871fc807e2ee59",
+      "load": {
+        "device": "cuda",
+        "device_name": "NVIDIA GeForce RTX 5090",
+        "load_seconds": 5.525568723678589,
+        "peak_rss_gib": 25.901519775390625,
+        "rss_gib_after_load": 0.8248062133789062,
+        "vram_allocated_gib": 12.509605884552002
+      },
+      "output_bytes": 1197856005,
+      "peak_rss_bytes": 27811545088,
+      "peak_vram_bytes": 13656669184,
+      "status": "complete",
+      "unchanged_canary_exact": true
+    },
+    "numerical_check": {
+      "bytes_read": 1243230911,
+      "files_read": 384,
+      "elapsed_seconds": 2.709292992949486,
+      "peak_rss_kib": 2736032
+    },
+    "geometry_startup_read_estimate_bytes": 1411210,
+    "physical_total_io_unknown": true,
+    "fable_design": {
+      "status": "exited",
+      "returncode": 0,
+      "wall_seconds": 43.42922944901511,
+      "session_id": "913e7248-0117-48d0-b9cd-e7b36395f459",
+      "model": "claude-fable-5-2",
+      "effort": "medium",
+      "dollar_limit": null,
+      "subtype": "success",
+      "list_price_usd": 2.6394957999999997,
+      "actual_account_charge_unknown": true
+    },
+    "fable_results": {
+      "status": "exited",
+      "returncode": 0,
+      "wall_seconds": 20.876731683965772,
+      "session_id": "913e7248-0117-48d0-b9cd-e7b36395f459",
+      "model": "claude-fable-5-2",
+      "effort": "medium",
+      "dollar_limit": null,
+      "subtype": "success",
+      "list_price_usd": 2.7994389999999996,
+      "actual_account_charge_unknown": true
+    }
+  },
+  "limits": [
+    "one locality, two date acquisitions, one provider pipeline",
+    "dependent quartets, four connected site components",
+    "native dense and positional only; not five-family Apple replication",
+    "seams and source blur retained; not physical calibration ground truth",
+    "not paired Apple-Google correspondence or provider causal contrast",
+    "not national or untouched geographic confirmation",
+    "not content-independent information or general physical crop-grid invariance"
+  ],
+  "remaining_manual_task": "User-selected expanded Step 9 experiment, then 9T3 final five-family claim/reuse contract",
+  "heartbeat": "PAUSED",
+  "automatic_successor": false,
+  "bindings": [
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/population/captures.json",
+      "bytes": 124210,
+      "sha256": "b3fae37ffbe4379f14aa1e3da57bcf504a58275983a8e0e961457d4703370c49"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/population/quartets.json",
+      "bytes": 44883,
+      "sha256": "029e008fee6ca164ca1f12b5bdd7ea90815cf7faa09504499eb4e4d6fa9d6b95"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/population/analysis_input.json",
+      "bytes": 31519,
+      "sha256": "33452690845b4dcefd08b1dbb35c1c6e5a28cd08ba583482b30766e8ad9ec79c"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/population/receipt.json",
+      "bytes": 4011,
+      "sha256": "cddb7174e9e93b6df83c9c2a0d0838a2b5f85e6a009957bb4276529aba7767db"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/population/bind_apple_population.py",
+      "bytes": 18497,
+      "sha256": "7408e037269c012194eb63bea46d99e103b3fe0df93bf71add249c486a64ea64"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/acquisition/plan.json",
+      "bytes": 5071,
+      "sha256": "0fd9331da6856dd136d65806881c69911e063f0eaeb179a84d3a0b327770f318"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/acquisition/receipt.json",
+      "bytes": 1258,
+      "sha256": "226de2a6b144cd5cbe7d41ced4d1ee46f5c76e3d7dff9fe187252d498f3fec4b"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/photo_review/eligibility.json",
+      "bytes": 11683,
+      "sha256": "ab0d5ae687a596bcb4282066341e1434839baa202fdad89da41f863badf81dfb"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/geometry/manifest.json",
+      "bytes": 246645,
+      "sha256": "24f68d7fce80d0c3744ddd339913a4594d3570f785e31f773b48b1ab98175b2b"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/geometry/receipt.json",
+      "bytes": 539,
+      "sha256": "f89fdcf8bf77ab3d1f849001a0d1f2706a04fbcd52834a1c544bcf28099b133f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/geometry_admission.json",
+      "bytes": 1755,
+      "sha256": "f228d696066870f1420fd696a0e31d33d968aa8e628ad6f7c9a4a377ee278ee6"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/independent_geometry/check.py",
+      "bytes": 8581,
+      "sha256": "273849e3406e1325e041757d37125f1f7ab33cb2cd90be4766a4ab53a491aec5"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/independent_geometry/check_worker_pre_correction.py",
+      "bytes": 8458,
+      "sha256": "65a79fc484ca120103ebfd20a653934d6fe21630fc3a97a2c9b2a0e85c89d48d"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/independent_geometry/failure_history.json",
+      "bytes": 2113,
+      "sha256": "7068cff0f4d980057e2d162c13139bac823d030322e88bd3041a09dd31281423"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/independent_geometry/review.json",
+      "bytes": 10219,
+      "sha256": "8f5591a342805c3ac3fbbd7634e8a21f1f3222ccd684633786f0951a5bb531c4"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/extraction/interface.json",
+      "bytes": 4637,
+      "sha256": "2e88114885397ca224daf579c5fab5c91600740f10da46de7d871fc807e2ee59"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/extraction/manifest.json",
+      "bytes": 155877,
+      "sha256": "639564de3f11a6a22be99ff9540b58aeef04ab3d32f83da2a98bdac65c277348"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/extraction/run_receipt.json",
+      "bytes": 3364,
+      "sha256": "946e37b591e03d59d28f24d48b2d6f40b445679f78c5e859d6dd7bcbf9c74c35"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/admission.json",
+      "bytes": 1183,
+      "sha256": "25fd509a45936020a51e807806590f5537e2a1691834fdd7ae53da2190bb758e"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/analysis/preflight.json",
+      "bytes": 1026,
+      "sha256": "aab2216101b04f6cbbcfead3e7b8d9cd214ad428a36ccd538927e48b70e3b66b"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/analysis/build_receipt.json",
+      "bytes": 111113,
+      "sha256": "7272b58e36c1367cdc666b3e581551ab1e0708584cf50fd1f701507b7e426888"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/analysis/results.json",
+      "bytes": 128258,
+      "sha256": "4b41c8232396fbe34cb312c5ce604f144399490c672bd1237cedd056f7b62ef7"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/analysis/result_receipt.json",
+      "bytes": 1269,
+      "sha256": "3b24a86799b2c0d0440f339f24125faa2b6c474146a2bd096c123e185abfda39"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/analysis/quartet_rows.jsonl",
+      "bytes": 328729,
+      "sha256": "f095f141e8a75b4d28a97ad0a7d08aab09a01f37757e742d3d5048489b29603b"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/analysis/edge_kernels.jsonl",
+      "bytes": 44941,
+      "sha256": "615620510ab5b31a28886fa382d590c2406774e07985431971fd6e73da9e1dc1"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/analysis_design.md",
+      "bytes": 6235,
+      "sha256": "a380c29ba59a21ac8eea4fa4bf783fa8de788789a3337fabec8be9dd5c90c45c"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/analysis_source_review.json",
+      "bytes": 2551,
+      "sha256": "f71e2000c795bce33a9ec0ed57a62f4304401f4270c010eab14b70cb7e3809f4"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/independent_analysis/review.json",
+      "bytes": 129391,
+      "sha256": "c2be5678dc0af2a100e0cbc3b3c52e674e6327e0ce7bec75fed66ce89392855f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/fable_design/opinion.md",
+      "bytes": 4465,
+      "sha256": "beefd0a377152232ad9a4c49be3feb017cba0c06f57a59b10fe4c8369b878ecb"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/fable_design/receipt.json",
+      "bytes": 319,
+      "sha256": "b7cc66b7633a144fdbbdfdcfc263b68bdef8b0ace0739fa38db6fdce86a01599"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/fable_design/disposition.json",
+      "bytes": 1018,
+      "sha256": "df3a2791e9673899fb3ffaf4b1d7830c0d322032588640481e19e432bec741f0"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/fable_results/opinion.md",
+      "bytes": 2640,
+      "sha256": "2ccde560528733e1dd343dead2c44cd4670a252c79b006d7e6dc6123e583ada3"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/fable_results/receipt.json",
+      "bytes": 320,
+      "sha256": "fa761886fc601c5044b1e3b1b2c77cabe53aa1d8fecfed6fb56663b8702df0ec"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_second_provider_20261230/fable_results/disposition.json",
+      "bytes": 672,
+      "sha256": "7e9cbfd82775332578d48ba62763d5c82bf0ac34600d05b4922221adba2d4347"
+    },
+    {
+      "path": "v2/step9_second_provider_protocol_20261230.md",
+      "bytes": 5738,
+      "sha256": "2dbdebad9fdc3ec27fc9b3c6df033e1803b52936fc0de62ed0644388e3631874"
+    },
+    {
+      "path": "v2/step9_second_provider_results_20261230.md",
+      "bytes": 12146,
+      "sha256": "55b63f269fb02f71f86e92ea8915c76347d1b6e4c08e18e8ad0223f4d48b4a9c"
+    },
+    {
+      "path": "v2/step9_second_provider_tables_20261230.md",
+      "bytes": 35434,
+      "sha256": "65be1d42c31e280be66c7d2550a1bbd978c04bd218cea3bac4ed9b3598f55449"
+    },
+    {
+      "path": "scripts/landscape_qualification/national/step9_provider_acquire.py",
+      "bytes": 7317,
+      "sha256": "f60470a6b2b2997652c366197d3d80387f47539b535b80170b1e71bed2ef70d9"
+    },
+    {
+      "path": "scripts/landscape_qualification/national/step9_provider_render.py",
+      "bytes": 15787,
+      "sha256": "ad30682d433f1457a93852bc7e21d6f8a767d430709c9ff8ec5380eac0714762"
+    },
+    {
+      "path": "scripts/landscape_qualification/national/step9_provider_extract.py",
+      "bytes": 9446,
+      "sha256": "b9f703a5cbef08b6fd08cda9f0b9f8fe10294ee5eb86c1a55ca1973a0371dad1"
+    },
+    {
+      "path": "scripts/landscape_qualification/national/step9_provider_analysis.py",
+      "bytes": 24057,
+      "sha256": "39a8df4903033efe80ae4a9a30329dbf3de3bc777cf2cab9feaf968bb2a6892a"
+    },
+    {
+      "path": "scripts/landscape_qualification/national/step9_provider_check.py",
+      "bytes": 16846,
+      "sha256": "d75ce410a2a5803188586623d10306abf91a3212bb766a904a77078420dadafb"
+    }
+  ]
+}

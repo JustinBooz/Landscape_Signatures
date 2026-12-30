@@ -1,6 +1,8 @@
 # Step 9: configuration evidence and the five-family handoff
 
-**Native reference extension:** the [fixed 414-panorama DINOv3-7B comparison](step9_native7b_results_20261230.md) is complete and independently checked. Its positioned dense fields also retain positive sector-arrangement recurrence in every sampled area. The old ViT-L/DINO.txt and new native 7B instruments differ jointly in encoder/head, preprocessing and storage precision; their related lineage and fixed crop grid limit the claim. Second-provider comparison and final Step 9 claim/reuse closure remain.
+**Second-provider extension:** the [fixed Apple comparison](step9_second_provider_results_20261230.md) is complete, with weak positive native 7B arrangement recurrence in one locality. It adds dense/positional evidence only; sparse atoms, attention and relationships have not been replicated on this Apple cohort. The user has now selected an expanded Step 9 experiment before final claim/reuse closure.
+
+**Native reference extension:** the [fixed 414-panorama DINOv3-7B comparison](step9_native7b_results_20261230.md) is complete and independently checked. Its positioned dense fields also retain positive sector-arrangement recurrence in every sampled area. The old ViT-L/DINO.txt and new native 7B instruments differ jointly in encoder/head, preprocessing and storage precision; their related lineage and fixed crop grid limit the claim. The small second-provider comparison subsequently completed; the user-selected expansion and final Step 9 claim/reuse closure remain.
 
 30 December 2026. **Additional configuration evidence:** the [exact sector-arrangement control](step9_arrangement_control_20261230.md) is complete and independently checked. All 414 panoramas were retained; ordering of saved view content recurs in dense features and sparse atoms with the reported crop-grid limits. This is narrower than information independent of all content.
 
