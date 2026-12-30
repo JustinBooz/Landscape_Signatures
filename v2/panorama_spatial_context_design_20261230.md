@@ -1,8 +1,9 @@
 # Spatial structure and geographic scales for the existing panorama representations
 
 30 December 2026. **Parallel research design; not an implemented graph or a new empirical result.**
-This track extends Step 9's panorama instrument without replacing its pending physical
-crop-phase/resolution qualification. The user requested a literature-grounded way to
+This track extends Step 9's panorama instrument. The completed physical
+[crop-phase/resolution experiment](step9_crop_phase_results_20261230.md) constrains its
+measurement interpretation; it does not yet certify repeat-place stability. The user requested a literature-grounded way to
 organize, embed and aggregate panoramic descriptions from streets to Switzerland,
 anchored in how people encounter and move through landscapes. Automation remains paused.
 
@@ -13,6 +14,8 @@ motivation informs how spatial contexts are defined; it does not require a new i
 of human-perception attributes at every location. Navigation prediction is also not the
 target. The coordinator's proposed mandatory enclosure, ground, affordance and bodily
 feature outputs are withdrawn from this track.
+
+**Architecture now specified:** [spatial operators and reuse of the October models](panorama_spatial_architecture_20261230.md). Start with frozen family measurements and fixed sparse context profiles, without a new SAE or network. The next executable unit is a local support/operator comparison; its population and scoring manifest remain to be frozen.
 
 ## 1. The scientific question
 
@@ -389,12 +392,14 @@ caps. Each is a separate reviewable work item, not an unattended schedule.
 | Task | Concrete deliverable / acceptance | Dependency and indicative effort |
 |---|---|---|
 | G0, this task | Literature-to-design synthesis, local resource inventory and critical second opinion; empirical claims separated from proposals | Completed at design scope in this turn |
-| G1, specify the spatial operators | A finite contract and local support panel for connecting existing panorama measurements: relation definitions, weights, scale interpretation, uncertainty and raw-family references; no new perceptual descriptors | Existing panorama metadata and only the geometry required for selected relations; cost sized at handoff |
+| G1, specify the spatial operators | Architecture contract specified in the supplement; local support panel not built. A finite contract and local support panel for connecting existing panorama measurements: relation definitions, weights, scale interpretation, uncertainty and raw-family references; no new perceptual descriptors | Existing panorama metadata and only the geometry required for selected relations; cost sized at handoff |
 | G2, qualify spatial structure | Test which relation/scale choices explain reproducible organization of existing family measurements beyond proximity alone; preserve contrasts and report unsupported cases | G1 and existing Step 9 measurement qualification; no new perception targets |
 | G3, construct context embeddings and maps | Apply admitted operators to each family; compare with ordinary spatial aggregation, retaining within-context variation and transitions on common support | G2; effort measured at handoff |
 | G4, geographic scale transfer | Transfer the framework across supported city/rural/regional contexts and assess national coverage/storage; family disagreements remain findings | G2/G3 and actual source coverage |
 
-G1 should exploit existing Biel/Zürich caches where support permits and inspect rural/
+The [architecture supplement](panorama_spatial_architecture_20261230.md) now specifies the
+operator representation, October reuse boundaries and finite first comparison. G1's
+local support panel is not built or run. It should exploit existing Biel/Zürich caches where support permits and inspect rural/
 alpine feasibility without assuming all five families exist there. Its dataset size is
 set from eligible independent locations and measured costs, not the number of pairwise
 edges. G2's geographic replication and precision requirements are frozen at the G1
@@ -407,9 +412,8 @@ If a family has no reliable signal or a geometry source cannot resolve LOS, repo
 specific limitation and continue other supported comparisons. Do not build an elaborate
 agent simulator before the local hypothesis has been tested.
 
-The immediate next design decision is which spatial operators and scale definitions
-best organize the existing family measurements, with enough independent support to
-test their value. No G1 execution, new inference, collection or heartbeat restart is
+The immediate next implementation unit is an outcome-blind local support panel followed
+by the registered operator comparison described in the architecture supplement. No G1 execution, new inference, collection or heartbeat restart is
 launched by this document. The main programme remains Step 9, with the cached panorama
 readout completed at its [documented scope](step9_cached_panorama_readout_20261230.md).
 
