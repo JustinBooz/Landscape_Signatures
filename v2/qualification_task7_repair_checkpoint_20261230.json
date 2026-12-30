@@ -1,0 +1,287 @@
+{
+  "schema": "qualification_task7_repair_checkpoint_v1",
+  "at": "2026-12-30T01:04:10.117589+00:00",
+  "status": "complete_revised_contextual_fixture_passed",
+  "original_teacher_fixture_status": "failed_preserved",
+  "input_contract": "Canonical decoded pixels; original four views through scoring; frozen primary faces1,2,3 only",
+  "reference_pixel_provenance": "retrospectively_reconstructed_not_recorded_in_October",
+  "tolerance_unchanged": true,
+  "comparison": {
+    "excluded_face_0": "supplied as original four-face numerical batch context; excluded from primary evaluation",
+    "faces": [
+      1,
+      2,
+      3
+    ],
+    "passed": true,
+    "rows": [
+      {
+        "bitwise_equal": false,
+        "computed_supported": true,
+        "face_index": 1,
+        "finite_pattern_match": true,
+        "max_abs_error": 1.4901161193847656e-08,
+        "passed": true,
+        "reference_max_abs": 0.2025453746318817,
+        "reference_supported": true,
+        "relative_l2": 1.2140932647656905e-07,
+        "support_bits_match": true,
+        "threshold": 1e-06
+      },
+      {
+        "bitwise_equal": false,
+        "computed_supported": true,
+        "face_index": 2,
+        "finite_pattern_match": true,
+        "max_abs_error": 1.4901161193847656e-08,
+        "passed": true,
+        "reference_max_abs": 0.17253492772579193,
+        "reference_supported": true,
+        "relative_l2": 1.5046868322250905e-07,
+        "support_bits_match": true,
+        "threshold": 1e-06
+      },
+      {
+        "bitwise_equal": false,
+        "computed_supported": true,
+        "face_index": 3,
+        "finite_pattern_match": true,
+        "max_abs_error": 2.9802322387695312e-08,
+        "passed": true,
+        "reference_max_abs": 0.18168982863426208,
+        "reference_supported": true,
+        "relative_l2": 1.4458882133338683e-07,
+        "support_bits_match": true,
+        "threshold": 1e-06
+      }
+    ],
+    "schema": "national_ordered_parity_comparison_v1",
+    "tolerance_rule": "max_abs_error <= 1e-6 * max(1, reference_max_abs)"
+  },
+  "independent_root_checks": {
+    "passed": true,
+    "count": 29,
+    "elapsed_seconds": 0.006897952989675105,
+    "peak_rss_bytes": 1777115136
+  },
+  "fable": {
+    "session_id": "2cb7bca5-c54a-4f20-aae0-5cec43b209ae",
+    "model": "claude-fable-5-2",
+    "status": "exited",
+    "wall_seconds": 124.29215976700652,
+    "list_price_usd": 1.3412128,
+    "scope": "Independent saved-array diagnostic replay and revised input-contract review; final runner checked separately by root",
+    "excluded_metric": "bridgeB3_native_float64_vs_float32"
+  },
+  "operations": [
+    {
+      "label": "Pixel-identity refusal",
+      "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/implementation/operation/end.json",
+      "sha256": "52d57c6f32f9bbfa84fd1ac120536b3a877faa9081b6b4d146fed4bbd7c1b888",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_seconds": 2.039639892987907,
+      "cpu_seconds": 1.2552729999999999,
+      "peak_rss_bytes": 51187712,
+      "owned_bytes_at_command_close": 2353,
+      "sampled_syscall_rchar": 642211,
+      "filesystem_input_blocks_512": 840
+    },
+    {
+      "label": "Text dependency failure",
+      "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/implementation/operation_decoder/end.json",
+      "sha256": "e5c59072cd3fa9735f3d53ee57dd8761287a05330f5e9bcb595d6683afb3d1e6",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_seconds": 6.112278250977397,
+      "cpu_seconds": 4.611407,
+      "peak_rss_bytes": 1668546560,
+      "owned_bytes_at_command_close": 3268,
+      "sampled_syscall_rchar": 5576034475,
+      "filesystem_input_blocks_512": 2088
+    },
+    {
+      "label": "Generated checkpoint cache cap",
+      "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/implementation/operation_decoder_dependencies/end.json",
+      "sha256": "c086a172b5eb14a2cc75c6441d0afde0615fef0a31b8cc1424dd138bb6123942",
+      "exit_code": -15,
+      "stop_reason": "output/cache cap",
+      "wall_seconds": 8.146687429049052,
+      "cpu_seconds": 6.515969,
+      "peak_rss_bytes": 4033941504,
+      "owned_bytes_at_command_close": 1213053054,
+      "sampled_syscall_rchar": 8002855431,
+      "filesystem_input_blocks_512": 2600
+    },
+    {
+      "label": "Successful causal diagnostic",
+      "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/implementation/operation_decoder_boundcache/end.json",
+      "sha256": "36095c3328fc816367444cab1cea996ccc7ab47116f7e71a7b43335044642060",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_seconds": 14.253912519081496,
+      "cpu_seconds": 14.241897000000002,
+      "peak_rss_bytes": 6938599424,
+      "owned_bytes_at_command_close": 44246168,
+      "sampled_syscall_rchar": 9045087522,
+      "filesystem_input_blocks_512": 160488
+    },
+    {
+      "label": "Repaired contextual runner",
+      "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/corrected_parity/operation/end.json",
+      "sha256": "33aefc1f303bd3d885d4d7950d09e9deaab2e9930f3542bcaa607c1cd1bd537f",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_seconds": 4.0759098479757085,
+      "cpu_seconds": 3.779211,
+      "peak_rss_bytes": 1921916928,
+      "owned_bytes_at_command_close": 113562,
+      "sampled_syscall_rchar": 1083829060,
+      "filesystem_input_blocks_512": 0
+    }
+  ],
+  "command_wall_seconds": 34.62842794007156,
+  "command_cpu_seconds": 30.403757000000002,
+  "limits": "Command accounting excludes gate waits and model/coordination time. Two-second sampling can miss transient IO/VRAM; rchar excludes mmap reads and is not exact scientific input volume. Fable list price is not account credit usage. Full coordinator/Sol model costs were not metered.",
+  "no_new_scientific_result": true,
+  "national_production_admitted": false,
+  "arbitrary_batch_equivalence": false,
+  "byte_identical_score_reproduction": false,
+  "heartbeat": "paused",
+  "automatic_successor": false,
+  "next_numbered_task": "8: saved-measurement graph consumer; unrun",
+  "artifacts": [
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/decoder_standard/receipt.json",
+      "sha256": "d2e50b073af13c2e75d85aef322b60c0c91e20c248d9e87d9794e9fe8fdc38ba",
+      "bytes": 1025
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/decoder_teacher/receipt.json",
+      "sha256": "17ad3f94572882c6635a1da39d1509d4957853e60ab0a224551e2cb5bcd34b8f",
+      "bytes": 1035
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/decoder_difference.json",
+      "sha256": "0375a4091fa5184814e6226d907b53bc948633cfb4fa570e9daae5c7cf02ecda",
+      "bytes": 1083
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/vendor_source_comparison.json",
+      "sha256": "1c6b42d79978106b05ec012c2a3871814592c3e2f0bcf935c66896a8f2ef7451",
+      "bytes": 384
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/implementation/admission_decoder_boundcache.json",
+      "sha256": "4cacf867e494be1cfd60a8f4f9f97880516ec7083882451ded565205ddf5e931",
+      "bytes": 15542
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/implementation/monitor_admission_decoder_boundcache.json",
+      "sha256": "ab091f349ee9522e19956fdf1e303e017681ed783cb122e8d992ab09d4f05ff9",
+      "bytes": 13070
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/implementation/operation_decoder_boundcache/run/result.json",
+      "sha256": "f0dd51ecca644d77502cb9d075ee6a3d8e36a8d41ffd312cc3e6dbc5357414f5",
+      "bytes": 7418
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/implementation/operation_decoder_boundcache/run/arrays.npz",
+      "sha256": "0a1deed7cf51e11a98bf693362aea07f38c683e7002d2798dda759a16d44a42a",
+      "bytes": 44231340
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/implementation/corrected_fixture/parity_input_binding_v2.json",
+      "sha256": "369bec0998f90c1a7966a35609fe8c59366a0813dbdf816ea6ae795fba6e3255",
+      "bytes": 5672
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/implementation/corrected_fixture/reference_pixels.json",
+      "sha256": "4762de7da37cb6543b744bb2414c1b0cd178dd6597b6cbd68357b8352a8c5e57",
+      "bytes": 1390
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/implementation/check_receipt.json",
+      "sha256": "8daf6cae936fe287cd7a3115e317cafca99e68b536cb84e2a69ef273c3acbeb3",
+      "bytes": 2373
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/implementation/generated_checkpoint_duplicate_retirement.json",
+      "sha256": "f22bd63e5710a1fde51cfa13eaff2c692b38a1d2befcac2a5e3dd65483b2eb09",
+      "bytes": 756
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/corrected_parity/admission.json",
+      "sha256": "791ed27447c9e2f6c25ff38d7a5b78c49722dc273f1aaeda688c80f67c625aa0",
+      "bytes": 5749
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/corrected_parity/monitor_admission.json",
+      "sha256": "7267fdbbc127d6a22536482ff27a09a9fb1fb21c01f69098557f45d842fb1471",
+      "bytes": 3970
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/corrected_parity/operation/run/completion.json",
+      "sha256": "ff41b69c6650488ca6a8a7e4d3688ed7d316b7564956b9e2d2bd10a58f062a35",
+      "bytes": 394
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/corrected_parity/operation/run/comparison.json",
+      "sha256": "51c3546632b553311ba7ed44afb6760adc09da2a78135e7cb7d6f4753f19d5f8",
+      "bytes": 1227
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/corrected_parity/operation/run/metadata.json",
+      "sha256": "16c92c3e1149fc63ec2122450719b8c6f6548cdf14c86ac8d977282862637c9f",
+      "bytes": 3561
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/corrected_parity/operation/run/arrays.npz",
+      "sha256": "6e3149c1af9220fab1211f2d32ed3e9559749f5ea9d0be71f828407467288133",
+      "bytes": 105408
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/root_verify_repaired.py",
+      "sha256": "316673636cac1aec4154404ff34358b6b9cf5ad3b71c50dc3e756d71cfd0aaa1",
+      "bytes": 4026
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/root_repaired_check.json",
+      "sha256": "d05515845f0400762116dd8402265aab5678f65f503743dd566e5cbc6eb643e3",
+      "bytes": 2838
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/fable_review/replay.py",
+      "sha256": "105a6edd43a367aaf34450f3ed07ed7aeb7ef0666ecd3933cc970df5fb8129d6",
+      "bytes": 7606
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/fable_review/review.json",
+      "sha256": "6bd19c6a072aa6d142db2aa4a1cd9c627a671bd237ea4d37c4b04cdccf6e09d2",
+      "bytes": 32228
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/fable_review/review.md",
+      "sha256": "c9dc8905c77e876e1849e1a4ebad0648afc9ffd343638ab61b441be90c4e854d",
+      "bytes": 8749
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/fable_review/receipt.json",
+      "sha256": "1ec4d4c26c9ebd89a215e147fb9d953223bec030e814ed1d6b129647096a78aa",
+      "bytes": 1044
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task7_repair_20261230/fable_review/root_disposition.json",
+      "sha256": "c387346ff07a72d03241ba19a7fc878a0776540d88101c32a40daf7983070a7b",
+      "bytes": 902
+    }
+  ],
+  "source_sha256": {
+    "scripts/landscape_qualification/national/national_ordered_parity.py": "e9d1755e208587e10b431ef27cbc7c110fb6d3e666be1436c3b5116b7acbfe26",
+    "scripts/landscape_qualification/national/national_ordered_from_tokens.py": "f3d8b45be2cde079773cf899e4e07117f7729fe4acb49971a40e9c38a0f07491",
+    "scripts/landscape_qualification/national/test_national_ordered_parity.py": "1ea3ff81ee6668323c9999c8637796dc38e8f707de078866efa767394573143b",
+    "scripts/landscape_qualification/national/task7_decoder_diagnostic_20261230.py": "6b6199904614852b24dfcf5f14b0df3337787e225d39e5a451a5c8f305ecd2ec",
+    "scripts/landscape_qualification/national/task7_prepare_fixture_20261230.py": "da8e230c6df44e785d5615fee20be6aad50d5b8ba6d6503a6ed971e5ccd6c7a0"
+  }
+}
