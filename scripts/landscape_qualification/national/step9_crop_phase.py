@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import itertools
 import json
 import math
 import os
@@ -215,7 +216,8 @@ def prepare() -> None:
         check_resources()
     atomic_json(OUT / 'input_index.json', {'schema':'step9_crop_phase_input_index/1',
                                            'manifest_path':str(MANIFEST),'manifest_sha256':manifest_sha,
-                                           'sets':72,'captures':48,'face_inputs':1152,
+                                           'sets':len(groups)*len(SOURCE_WH)*len(PHASES),'captures':48,
+                                           'face_inputs':len(groups)*len(SOURCE_WH)*len(PHASES)*16,
                                            'phase_degrees':PHASES,'source_wh':SOURCE_WH,
                                            'last_prepare_invocation_elapsed_seconds':time.monotonic()-started,
                                            'generated_sets_this_invocation':generated_sets,
@@ -426,8 +428,10 @@ def run(card: int) -> None:
                                   'peak_cuda_allocated_bytes':int(torch.cuda.max_memory_allocated())})
                 check_resources()
         atomic_json(OUT/'run_receipt.json',{'schema':'step9_crop_phase_run/1','status':'complete',
-                                           'manifest_sha256':manifest_sha,'set_count':72,
-                                           'capture_sets':288,'face_inputs':1152,
+                                           'manifest_sha256':manifest_sha,
+                                           'set_count':len(groups)*len(SOURCE_WH)*len(PHASES),
+                                           'capture_sets':len(groups)*len(SOURCE_WH)*len(PHASES)*4,
+                                           'face_inputs':len(groups)*len(SOURCE_WH)*len(PHASES)*16,
                                            'card':admission,'elapsed_seconds':time.monotonic()-started,
                                            'peak_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                                            'output_bytes':output_bytes(),
@@ -530,7 +534,7 @@ def analytic_controls() -> dict:
                                 for field,values in (('smooth',smooth),('sharp',sharp))}
             result['fields'][f'n{n}_{name}']={
                 field:{f'{a:g}_{b:g}':separate_blocks(samples[a][field],samples[b][field])
-                       for a,b in ((0.0,22.5),(0.0,45.0),(22.5,45.0))}
+                       for a,b in itertools.combinations(PHASES,2)}
                 for field in ('smooth','sharp')}
     return result
 

@@ -1,0 +1,308 @@
+{
+  "schema": "qualification_step9_augmentation_checkpoint/1",
+  "created_at": "2026-12-30T15:22:08.408901+00:00",
+  "status": "complete_with_development_and_graph_support_limits",
+  "programme_step": 9,
+  "selected_task": "minimum augmentation of retained panorama5familymeasurements",
+  "authorization": "User Ok proceed following bounded minimum-augmentation proposal",
+  "population": {
+    "exposed_google_panoramas": 48,
+    "quartets": 12,
+    "recorded_local_dependency_components": 9,
+    "independent_validation_N": null,
+    "new_views": 384,
+    "new_capture_conditions": 96,
+    "resolutions": [
+      [
+        1024,
+        512
+      ],
+      [
+        512,
+        256
+      ]
+    ],
+    "total_saved_phase_conditions": 384
+  },
+  "instrument": {
+    "ensembles": [
+      [
+        0,
+        45
+      ],
+      [
+        22.5,
+        67.5
+      ]
+    ],
+    "baseline_phase_pairs": [
+      [
+        0,
+        22.5
+      ],
+      [
+        45,
+        67.5
+      ]
+    ],
+    "candidates": [
+      "positioned_mean",
+      "invariant_feature_mean"
+    ],
+    "models_and_dictionaries": "unchanged",
+    "native_scene_backbone_regional_reextraction": false,
+    "reference": "bothsame-monthplacepairs all4layoutassignments;8distances; equalquartets"
+  },
+  "results": {
+    "primary1024positioned_crop_reference": {
+      "dense_content": [
+        0.13219915637936389,
+        0.042170702990605706
+      ],
+      "sparse_content": [
+        0.13743971435207653,
+        0.04861043442011098
+      ],
+      "dense_K2": [
+        0.43103057133526845,
+        0.14273114396614497
+      ],
+      "dense_K3": [
+        0.5371962750636369,
+        0.19124725281982685
+      ],
+      "sparse_K2": [
+        0.46414991369226083,
+        0.1818019529430984
+      ],
+      "sparse_K3": [
+        0.6106930461103045,
+        0.2511147934278073
+      ]
+    },
+    "ratio_order": [
+      "matched4viewbaseline",
+      "8viewpositionedfield"
+    ],
+    "graph_complete_ensemble_rows": 42,
+    "graph_total_ensemble_rows": 192,
+    "graph_complete_matched_quartets_by_width": {
+      "1024": 0,
+      "512": 1
+    },
+    "interpretation": "lower imposedcrop sensitivity with arrangementresponses andpositivedescriptive meanrepeatcontrasts; notnoise fraction, independentvalidation, or configuration beyondcontent"
+  },
+  "verification": {
+    "fable_rows": 4320,
+    "core_checks": 146880,
+    "norm_checks": 34560,
+    "graph_value_checks": 20520,
+    "new_moment_array_checks": 12,
+    "compact_value_checks": 7200,
+    "unit_tests": 9,
+    "relationship_self_test": "passed",
+    "independently_replayed_visual_scope": "primaryunmasked bothwidths allmetrics; secondaryraw masked/inner25rows not independentlyreplayed",
+    "first_review_retry": "one coordinator schemaadapter correction; unchangedtolerances; no numericaldiscrepancy in firstpass",
+    "source_snapshot_limit": "worker laternonnumerical changes, numericalfunctionhashes retained; no exactprelaunchwholefile snapshot"
+  },
+  "resources": {
+    "gpu_extraction_seconds": 173.20690988597926,
+    "gpu_process_wall_seconds": 174.21,
+    "gpu_process_peak_rss_kib": 6364316,
+    "gate_wall_seconds": 390.01602706103586,
+    "preparation_seconds": 32.9311901840847,
+    "corrected_development_seconds": 376.7187984910561,
+    "balanced_visual_reported_seconds": 128.46094827598426,
+    "initial_development_aborted_cost": "approx1min, exactCPUandI/Ounknown; notfree",
+    "new_extraction_bytes": 765169246,
+    "evidence_bytes_at_binding": 1197750791,
+    "fable_reported_list_price_usd": 4.5691676,
+    "actual_credit_charge_unknown": true,
+    "paid_compute": false
+  },
+  "sources": [
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step9_crop_phase.py",
+      "bytes": 38475,
+      "sha256": "4a6ad243a2d1e82dff6d63a2db937241b1905e2497ada7046870e55f2a21e385"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step9_augmentation_extract.py",
+      "bytes": 1734,
+      "sha256": "41de48f3ae07b4ca67102e9075be8a0db2fe97f8d8c068ea8adbeb4417a4c201"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step9_augmentation_visual.py",
+      "bytes": 27300,
+      "sha256": "5e44669b745921a4383810754960cc377605f18a3259865a7739649cd648697a"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_step9_augmentation_visual.py",
+      "bytes": 1652,
+      "sha256": "6c7830c0b0e49c0453821b26902cae8d1cfc31262b60e9f331404fe1d558d692"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step9_augmentation_relations.py",
+      "bytes": 20992,
+      "sha256": "25ae82b65cb26455722d1ca55335ab0d0829bac1d45527d1697ae18420cfb04b"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/protocol.json",
+      "bytes": 2348,
+      "sha256": "c0be2701b7cb31d3318228ecc1b8d0dcdb6587ce9df4ae8045304608f76ba7ba"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/run/input_index.json",
+      "bytes": 1453,
+      "sha256": "91e35b612f7fdab33409568846bc90ceb5934811951904626977a3860aabbccc"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/run/run_receipt.json",
+      "bytes": 1368,
+      "sha256": "2790e0ccb1f8c31f1baf7856a8706d7587af7607e5e2b8bd3c8c918788b5a1af"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/run/launch.json",
+      "bytes": 618,
+      "sha256": "d4881f0d039831cec3f763e64d2bba11fb2d82aabf50717df31d2b1a24a55fa0"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/run/exit.json",
+      "bytes": 734,
+      "sha256": "dba52409ffc9042d6ab0f170dc465c0a21585d2900b656c30c9eaac56787e55b"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/run/runtime.txt",
+      "bytes": 922,
+      "sha256": "d7ec6119df0fb8099d0432d55647f56492dfa4cedba6a1e9c62c2d43d7d18692"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/visual/full.json",
+      "bytes": 231248451,
+      "sha256": "1cac69dd6479f5a0da7107146a37c2e92e0713ec089c06cc4385c6afc455da81"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/visual/full_summary.json",
+      "bytes": 1781712,
+      "sha256": "bd648203f941f9d743783039039a092b71cc7a8212c6ecea84a0fedbefa053b1"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/visual/full_compact.json",
+      "bytes": 1040054,
+      "sha256": "fe99721529d79914bed5bb607a6e7fd76c7ed6c4f31a16ef0cfbbf1c8d3e77f0"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/visual/development.json",
+      "bytes": 63815997,
+      "sha256": "91dde70833599f6f775ea689b6e3a5323fca764c783e7ba6fd518d53cd06ce0e"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/visual/execution_receipt.json",
+      "bytes": 4710,
+      "sha256": "ad2172992e94a386d63f0a31abdc5e04223b738d1e322997e66b8935c34695a0"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/relations/specification.json",
+      "bytes": 2887,
+      "sha256": "168dd5ed16658b0d3f029a34e9508c5d5c1c12069bf4bdb4a168a03406e612e0"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/relations/readout.json",
+      "bytes": 2101463,
+      "sha256": "52ccba8a78367cc51c761d0c69309ce1c9ed6fb0afe2c8965abbced3cc164d5c"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/fable/prompt.txt",
+      "bytes": 4551,
+      "sha256": "ecf9401cd2dce03800b255a40febdd3fe0abd03a1f96f33f46e4124693fe66c9"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/fable/receipt.json",
+      "bytes": 473,
+      "sha256": "9498689809896adb9f3a59c4dcfc9084fce0e7643c5e5e6de06bfefbeb6cedcb"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/fable/opinion.md",
+      "bytes": 23368,
+      "sha256": "2fd359120f1d0a92726af2769686023fcd7c5e65605699e940cbb8dde1e20372"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/independent/fable_checker_original.py",
+      "bytes": 21843,
+      "sha256": "3b88d197b0e4ad638a717e4d990d41791c02a9b96a0057399b431ca1bac3ff1b"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/independent/fable_checker.py",
+      "bytes": 22054,
+      "sha256": "58ab3b691bfc085e24ad6f8aa4428cff83f51377c3f4251ae978e90ba317afc3"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/independent/fable_numerical_review_first.json",
+      "bytes": 17060,
+      "sha256": "4ac5de09baa3727d5b3cc53c3cc529f435ec33048cfbdf2773adac3f2e8e212c"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/independent/fable_numerical_review.json",
+      "bytes": 4383,
+      "sha256": "8693037a1b7db67e2adcb1e846e48c938d54841c9ab8c95db2de2b3a2a58ea82"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/independent/fable_schema_amendment.json",
+      "bytes": 602,
+      "sha256": "ee2265ca90c509077f7c6127011a4a195aa3bce6dcafa02cbc5d628a6c72f2bc"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/independent/relations_review.json",
+      "bytes": 358,
+      "sha256": "f73f3c1a28dba3daa96a6a05c9a6d5f23803b3fd21b30e82a5c5798d6635c30a"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/independent/new_moments_review.json",
+      "bytes": 2727,
+      "sha256": "fa942009409592d9cc06add045d9ac063791d9f9cf053fc78f20f6105cb8034b"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/independent/aggregate_review.json",
+      "bytes": 249,
+      "sha256": "a988e04604ea31e00b468f216853f9d4463ef392db487c451a67f8e8fb1e9066"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/report_values.json",
+      "bytes": 107646,
+      "sha256": "2854b2ff92ed90baaa9aa482ede824080c3280830606cadde681c209b2edcfbe"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/make_report_assets.py",
+      "bytes": 5205,
+      "sha256": "c5a595e118f9e1ebc9ac31342b599976cdbea6a80ed74e55d2dbda72c0923b5d"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_augmentation_20261230/pre_run_formula_review.json",
+      "bytes": 338,
+      "sha256": "dfa83a86c971e73d4f92b9a1f665ed2065b94d2576695f0192ea4135fa875ec4"
+    }
+  ],
+  "report": {
+    "path": "/home/jubooz/landscape_signatures/v2/step9_augmentation_20261230.md",
+    "bytes": 13776,
+    "sha256": "b518aa87c9a0843e6649f911aded61501d94848fab1f2af7cb1b8b11099db01f"
+  },
+  "figures": [
+    {
+      "path": "v2/figures/step9_augmentation_20261230.png",
+      "bytes": 164200,
+      "sha256": "267746c37252664cf3a2d90a480740ba1921920d1eef82d2f238054142935c8c"
+    },
+    {
+      "path": "v2/figures/step9_augmentation_20261230.svg",
+      "bytes": 112222,
+      "sha256": "681f71d3defd07e332c643d14babe2b038049258457f97d65d5948eb2bb63467"
+    }
+  ],
+  "next_manual_decision": "freeze candidate and broadenrepeat-place/configuration test; graphsupportneeds explicitprotocol",
+  "heartbeat": "PAUSED",
+  "automatic_successor": false,
+  "national_goal_complete": false
+}

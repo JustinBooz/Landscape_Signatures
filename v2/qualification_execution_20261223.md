@@ -1,3 +1,5 @@
+**30 December Step 9 update:** the user-selected [minimum panorama augmentation](step9_augmentation_20261230.md) is complete. The finite missing-phase extraction, matched comparisons and independent numerical review are delivered. The next manual decision concerns a fixed-instrument broader repeat-place/configuration test; graph support remains unresolved. The national goal remains unfinished and automation stays paused.
+
 # Execute measurements with economical, bounded agents
 
 **Gate B handoff delivered 28 December 2026.** This finite qualification phase is
