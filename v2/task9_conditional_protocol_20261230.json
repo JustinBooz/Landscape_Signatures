@@ -1,0 +1,84 @@
+{
+  "schema": "task9_conditional_diagnostic_v1",
+  "frozen": true,
+  "scope": "Reduced conditional Zurich fit-track diagnostic; same-sequence-pair within-500m-block repeat recognition. Not primary R3, arbitrary-heading qualification or independent acquisition/provider/national inference.",
+  "cases": {
+    "main_0m_sep50m": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230/cohort/unspaced_paired_place_comparisons_50m_within_500m_block.jsonl",
+      "sha256": "d458c1be111687cec76cbae92bfef652da47c59f3b29f3f8d1463d5a8a2ce3bd",
+      "buffer_m": 100,
+      "other_place_separation_m": 50
+    },
+    "main_0m_sep100m": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230/cohort/unspaced_paired_place_comparisons_100m_within_500m_block.jsonl",
+      "sha256": "b6e8c12321f3cd69ed8e88744ff5345faff5f406387b7ff18a620a9eb2c2d390",
+      "buffer_m": 100,
+      "other_place_separation_m": 100
+    },
+    "main_0m_sep250m": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230/cohort/unspaced_paired_place_comparisons_250m_within_500m_block.jsonl",
+      "sha256": "43ef5afce8ec24322eb29e6c7af7b03ffa172dbcb2974aa04526be36fe7f1b1c",
+      "buffer_m": 250,
+      "other_place_separation_m": 250
+    },
+    "main_20m_sep50m": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230/cohort/paired_place_comparisons_50m_within_500m_block.jsonl",
+      "sha256": "fbb8d784b95af6bb1ae42f13265d383f64d542267cf20735d9c80d4012838960",
+      "buffer_m": 100,
+      "other_place_separation_m": 50
+    },
+    "main_20m_sep100m": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230/cohort/paired_place_comparisons_100m_within_500m_block.jsonl",
+      "sha256": "2132be3c28a35bdb65d64ebbe6f1ed2c235772a9703f5bb6a789a8e86358b2b5",
+      "buffer_m": 100,
+      "other_place_separation_m": 100
+    },
+    "main_20m_sep250m": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230/cohort/paired_place_comparisons_250m_within_500m_block.jsonl",
+      "sha256": "8b601578e03ef268438f148d4d838ac944bdd8e045ab94821cc21fff53ed59d6",
+      "buffer_m": 250,
+      "other_place_separation_m": 250
+    },
+    "allfit_0m_sep50m": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230/cohort/allfit_0m_paired_place_comparisons_50m_within_500m_block.jsonl",
+      "sha256": "9fdd628d874ecafedd0bfb734d4676b93c170c74a21f8a01f0a18f341a752d8b",
+      "buffer_m": 100,
+      "other_place_separation_m": 50
+    },
+    "allfit_20m_sep50m": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230/cohort/allfit_20m_paired_place_comparisons_50m_within_500m_block.jsonl",
+      "sha256": "6424a98ef3b345ab59db6c32b8e5155e5fe1487d0c52b9aa77e17af1d6793ee4",
+      "buffer_m": 100,
+      "other_place_separation_m": 50
+    }
+  },
+  "identical_input_aliases": {
+    "allfit_0m_sep100m": "main_0m_sep100m",
+    "allfit_0m_sep250m": "main_0m_sep250m",
+    "allfit_20m_sep100m": "main_20m_sep100m",
+    "allfit_20m_sep250m": "main_20m_sep250m"
+  },
+  "images": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_family_qualification_20261230/images.jsonl",
+  "images_sha256": "46da7d1e4d2b859ea10eb60cc75d5689b29397100097dd72ea4ea5d4c05a566a",
+  "qc": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230/photos/qc_decision.json",
+  "qc_sha256": "2824d46519f1f7099365771a3453b34da8a509f52b0b240f510eb46898edbcff",
+  "evaluator_sha256": "97135b739fccc511e66f872874cbac3ab653d151f5601698cb9b73d4a0c07216",
+  "descriptors": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230/descriptors/manifest.json",
+  "descriptor_sha256": "5a00d3f439acc9d78e277a8a92435b7e9575ac1511d29004fc4387e89a1ac88e",
+  "contents": [
+    "region_dense",
+    "region_sparse",
+    "ordered_sparse"
+  ],
+  "output": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230/evaluation/run",
+  "limits": {
+    "wall_seconds": 1800,
+    "ram_gib": 16,
+    "threads": 8,
+    "output_bytes": 2000000000,
+    "one_targeted_technical_retry": true
+  },
+  "text_protocol": "v2/task9_conditional_protocol_20261230.md",
+  "text_protocol_sha256": "d68dabad2a8f7eb746512dbca1d9e57f1021273fe94acbf1666a465c5676ffd1",
+  "frozen_at_utc": "2026-12-30T09:43:59.561994+00:00"
+}

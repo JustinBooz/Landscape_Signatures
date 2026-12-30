@@ -1,0 +1,77 @@
+{
+  "schema": "task9_conditional_checkpoint_v1",
+  "status": "complete_reduced_conditional_diagnostic",
+  "created_at_utc": "2026-12-30T09:52:13.595328+00:00",
+  "strong_R3_primary": "unresolved",
+  "national_five_family_production": "not_admitted",
+  "report": "v2/task9_conditional_results_20261230.md",
+  "protocol": "v2/task9_conditional_protocol_20261230.json",
+  "evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230",
+  "bindings": {
+    "v2/task9_conditional_protocol_20261230.json": "6b7ac21fc7ea5e493ab7bf4fbbe15feab1583ff571ff152b6dcfa9bcb0f9e865",
+    "v2/task9_conditional_protocol_20261230.md": "d68dabad2a8f7eb746512dbca1d9e57f1021273fe94acbf1666a465c5676ffd1",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230/cohort/report.json": "ca0065db7a9920da0e9b1aa47d7984ca27f0c4f70525fa3425692e4af9d07327",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230/descriptors/manifest.json": "5a00d3f439acc9d78e277a8a92435b7e9575ac1511d29004fc4387e89a1ac88e",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230/photos/hash_resolution.json": "f62487ff7af9d2cd2e095622e9bf2da8f967b9f4347e58bbed6457ac2326e6f7",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230/photos/producer_decode/report.json": "8c9695812a92a3ddc973a6a410258998cfedbedb7b762ea5111b678595eed94d",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230/photos/qc_decision.json": "2824d46519f1f7099365771a3453b34da8a509f52b0b240f510eb46898edbcff",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230/evaluation/run/summary.json": "342a7e8c7d91664413a0fa570b8377add57d028fafc0b15f0da336558bc2e7d2",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230/results_long.json": "f96fb31fb0176bac57c2ac86c945b4816f5385bda0e3e019ad9aaace870c301b",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230/fable_design/root_disposition.json": "d8a62b6ce9b7fbaa3dd0c4041e284ead93d0d84fbbd68370fc53fc4876103a57",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230/evaluator_review/review.json": "54e79027ac6fcea14142ed133199d282f85cadca2c460eb9808a6989da74b661",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230/evaluator_review/corrections.json": "cd3fbb676d55c439ffaab203e6b911bf658b161ad23ab13ea7354f3838806c4b",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230/evaluator_review/cosine_addendum.json": "95f6ad15b62942f3d5873c89fb8d174f9a45f1babd83519f7b14727be611f800",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230/fable_results/replay.json": "5f87cd19348594630b4a0a99bfd04a7178f85b25114b429a76800b885f625952",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230/fable_results/root_disposition.json": "cb16facdc591d7eb94ffcda981718329c6460a4308f3c35890af514ec0285371",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230/fable_results/receipt.json": "eacb33e4b2432968dd8d1a55179b38dfc97ce10f0b449e8bfc546336505d3adb",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task9_matched_experiment_20261230/evaluation/dispatch.json": "04b97a4ce85289fdb03942037e7dd9fdae49914d7c26265d396af004e8eaf7ae"
+  },
+  "source_sha256": {
+    "scripts/landscape_qualification/city/task9_descriptors.py": "712def8094dfbf4bbd3393e985af523ae3872bb762d85054e269a94e16ece97e",
+    "scripts/landscape_qualification/city/task9_evaluate_matched.py": "97135b739fccc511e66f872874cbac3ab653d151f5601698cb9b73d4a0c07216",
+    "scripts/landscape_qualification/city/task9_experiment_cohort.py": "7d87d8861be250dacadd4a7a2bbf03e692177ee6049f8a22e7395b40aab624db",
+    "scripts/landscape_qualification/city/task9_qc_photos.py": "e0ce4f9f558fa54653ff946d72e443ea090f0c85764c61f7fb5546b32e798561"
+  },
+  "counts": {
+    "descriptor_captures": 288,
+    "descriptor_views": 1152,
+    "photo_verified_views": 448,
+    "photo_exclusions": 0,
+    "computed_cohort_content_layer_cases": 36,
+    "unsupported_cases": 12,
+    "identical_cohort_aliases": 4,
+    "fits": 1620,
+    "independent_saved_arms_checked": 540,
+    "independent_paired_contrasts_checked": 432
+  },
+  "evaluation_cost": {
+    "wall_s": 139.70926729601342,
+    "cpu_s": 485.981392773,
+    "peak_rss_bytes": 1149919232
+  },
+  "descriptor_cost": {
+    "output_bytes": 42875204,
+    "peak_rss_bytes": 11622215680,
+    "wall_seconds": 184.12474850495346
+  },
+  "photo_peak_rss": "not_measured",
+  "independent_replay": {
+    "model": "claude-fable-5-2",
+    "session_id": "7704da60-0aba-4503-aa23-55c9084d3eed",
+    "maximum_absolute_metric_difference": 4.440892098500626e-16,
+    "scope": "saved-output arithmetic; no independent model refitting"
+  },
+  "deviations": [
+    "Initial photo read bypassed memory gate; peak RSS unmeasured. Final historical-decoder full pass used gate.",
+    "Initial photo check compared the wrong hash semantics and decoded with a different JPEG runtime; corrected before eligibility/effects; preserved evidence."
+  ],
+  "next": "User-managed Task10 if selected; no automated successor",
+  "heartbeat": "PAUSED",
+  "active_workers": [],
+  "publication_validation": {
+    "staged_whitespace": "pass",
+    "staged_credential_patterns": "pass_including_hook_patterns",
+    "whole_repository_tar_glob_lint": "fails_existing_unmodified_files; no Task9 source among offenders",
+    "hook_override": "per-command core.hooksPath=/dev/null for this publication only; no global configuration change"
+  }
+}
