@@ -13,6 +13,8 @@ The execution contract below records the completed phase's objective and limits.
 
 **Current selected subtask, 30 December:** [panorama-native instrument development](step9_panorama_native_instrument_20261230.md) replaces the planar 8 × 8 position system for the broader Step 9 comparison. Panorama-only eligibility and qualified angular support now precede collection. The geometry core and [four-capture cached readout](step9_cached_panorama_readout_20261230.md) are complete at engineering scope, including original relative pose binding and independent numerical review. The next manual decision is a small retained-panorama crop-phase/resolution qualification. Broader collection and place inference remain unrun under this instrument.
 
+**Parallel user-selected research, 30 December:** the [panorama spatial-context design](panorama_spatial_context_design_20261230.md) now supplies primary literature, a typed geographic schema and finite G1–G4 sequence. It is designed, not implemented; no new spatial effects or movement validation. G1 starts with sparse proximity/network/visibility predicates, while scientific descriptor comparisons depend on the existing physical crop qualification. This does not change the numbered programme position or restart automation.
+
 ### Programme position: Step 9 (user correction, 30 December)
 
 The objective remains a scientifically defensible account of Swiss landscape signatures across five representation families and geographic scales, using existing storage and preserving distinct measurements and precision. The current broader collection and confound-controlled comparison belongs to **Step 9**. Packages A–F are subtasks of Step 9, not a return to Steps 4–5 or advancement to Step 10.

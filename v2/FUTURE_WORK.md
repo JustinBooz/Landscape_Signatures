@@ -1,3 +1,5 @@
+**2026-12-30 — Extensions beyond the designed panorama spatial-context track.** Learned graph-neural fusion and a full agent-based national transport simulation remain unbuilt options, conditional on useful results from the [finite visibility/network and context-summary design](panorama_spatial_context_design_20261230.md). They are not prerequisites for its first scientific comparison and no execution is scheduled.
+
 **30 December scope update:** the [selected Step 9 panorama-native instrument](step9_panorama_native_instrument_20261230.md) owns the new geometry contract and prototype. The broader unrun collection/analysis below must use verified panoramas only and await qualified family adapters; previous candidate counts are not a panorama-only eligibility census.
 
 ## 2026-12-30 — Broader collection and confound-controlled five-family analysis
