@@ -1,0 +1,593 @@
+{
+  "schema": "step9_repeat_validation_checkpoint/1",
+  "created_at": "2026-12-30T17:01:11.345900+00:00",
+  "status": "complete_at_descriptive_repeat_place_scope",
+  "programme_step": 9,
+  "selected_task": "New panorama repeat-place experiment using the fixed balanced eight-view positioned instrument",
+  "authorization": "User Ok continue after the minimum-augmentation handoff; finite manual task, no automatic successor",
+  "population": {
+    "metadata_allocation_areas": 24,
+    "metadata_allocation_anchors": 72,
+    "metadata_allocation_mapped_types": 18,
+    "eligible_google_captures": 414,
+    "areas": 3,
+    "mapped_types": [
+      3,
+      5,
+      12
+    ],
+    "primary_same_month_areas": 1,
+    "primary_captures": 61,
+    "primary_participating_repeat_pairs": 59,
+    "primary_quartets": 753,
+    "other_month_date_pair_strata": 16,
+    "other_month_participating_repeat_pairs": 728,
+    "other_month_quartets": 7164,
+    "all_quartets": 7917,
+    "greedy_quartets": 2187,
+    "same_place_max_offset_m": 10,
+    "between_place_distance_m": [
+      100,
+      500
+    ],
+    "prior_selected_id_and_actual20km_cell_overlap": 0,
+    "nearest_prior_selected_capture_m": 14720.19992706822,
+    "quartets_are_independent_sample_size": false,
+    "primary_and_other_month_arms_independent": false
+  },
+  "instrument": {
+    "relative_view_azimuth_degrees": [
+      0,
+      45,
+      90,
+      135,
+      180,
+      225,
+      270,
+      315
+    ],
+    "perspective_fov_degrees": 90,
+    "matched_panorama_sampling": [
+      1024,
+      512
+    ],
+    "new_views": 3312,
+    "four_view_phase_units": 828,
+    "frozen_teacher_and_dictionary": true,
+    "uses_compass_heading": false,
+    "qualified_vertical_band_degrees": [
+      -35.264,
+      35.264
+    ],
+    "arbitrary_physical_rotation_invariance_established": false
+  },
+  "results": {
+    "accepted": "Descriptive recurrence of nearby within-type place differences across visits in each of three sampled areas, for dense content and positioned K2 separately; positive under reduced capture reuse, unit normalization and invariant-feature-mean sensitivity.",
+    "distance_rows": [
+      {
+        "arm": "primary_season_matched",
+        "metric": "content",
+        "C": 0.13916444075705003,
+        "cross_visit_between_place_distance": 0.36386207954876243,
+        "same_place_cross_visit_distance": 0.22469763879171237,
+        "same_visit_between_place_distance": 0.2768197111793511,
+        "same_place_distance_reduction_fraction": 0.3824648090002468
+      },
+      {
+        "arm": "primary_season_matched",
+        "metric": "K2",
+        "C": 0.008335849760881574,
+        "cross_visit_between_place_distance": 0.03814841879420542,
+        "same_place_cross_visit_distance": 0.029812569033323848,
+        "same_visit_between_place_distance": 0.035814793678254776,
+        "same_place_distance_reduction_fraction": 0.2185110162979482
+      },
+      {
+        "arm": "other_month",
+        "metric": "content",
+        "C": 0.24485897724263705,
+        "cross_visit_between_place_distance": 0.5259323542823301,
+        "same_place_cross_visit_distance": 0.28107337703969293,
+        "same_visit_between_place_distance": 0.39754612900869096,
+        "same_place_distance_reduction_fraction": 0.46557123791473815
+      },
+      {
+        "arm": "other_month",
+        "metric": "K2",
+        "C": 0.015946488528863684,
+        "cross_visit_between_place_distance": 0.05759908657154577,
+        "same_place_cross_visit_distance": 0.041652598042682086,
+        "same_visit_between_place_distance": 0.05625719103607421,
+        "same_place_distance_reduction_fraction": 0.27685314955569673
+      }
+    ],
+    "reduced_reuse_equal_place_C": {
+      "primary_content": 0.14388715440886626,
+      "primary_K2": 0.0099843655881953,
+      "other_month_content": 0.24394904346861324,
+      "other_month_K2": 0.018693809324765904
+    },
+    "graph_support": {
+      "four_view_rings": {
+        "producer_limited_incomplete_ring": 614,
+        "complete_four_view_ring": 214
+      },
+      "face_statuses": {
+        "mask_excluded": 1247,
+        "measured": 2065
+      },
+      "captures_with_both_complete_rings": 56,
+      "cross_face_relations": "unmeasured"
+    },
+    "configuration_beyond_content": "UNRESOLVED; frozen development predictor weak and synthetic diagnostic underfit, conditional increment UNRUN",
+    "relationship_family": "SUPPORT_LIMITED; cross-face relationships unmeasured",
+    "wrong_place_reference": "Descriptive constrained non-uniform reference only; not null, significance, uncertainty, or effect-size baseline",
+    "control_supported_strata": 14,
+    "control_unrun_strata": 3,
+    "control_assignments": 1386,
+    "unestablished": [
+      "national representativeness",
+      "same-type cross-area recurrence",
+      "independent acquisition campaigns",
+      "exact-instrument cross-provider replication",
+      "exact-instrument cross-encoder replication",
+      "geographic mapping usefulness",
+      "complete five-family qualification"
+    ]
+  },
+  "verification": {
+    "numerical": {
+      "compressed_bytes_opened": 540084594,
+      "control_coverage": {
+        "control_groups": 28,
+        "draws_to_verify": 2772,
+        "retained_comparisons_per_metric": 80537,
+        "supported_strata": 14
+      },
+      "decoded_cache_peak_bound_bytes": 8589934592,
+      "elapsed_seconds": 65.45293798390776,
+      "metadata_bytes": {
+        "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/analysis/plan.json": 16099700,
+        "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/analysis/results.json": 2854041,
+        "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/analysis/rows.jsonl": 153484398
+      },
+      "preflight": {
+        "compressed_bytes_forecast": 540084594,
+        "compressed_bytes_limit": 3221225472,
+        "file_count": 1242
+      },
+      "primary_coverage": {
+        "primary_groups": 204,
+        "primary_rows": 60624,
+        "strata": 17
+      },
+      "schema": "step9_independent_numerical_check/1",
+      "secondary_coverage": {
+        "secondary_groups": 476,
+        "secondary_rows": 141456
+      },
+      "status": "pass",
+      "verified_control_values": 5544,
+      "verified_rows": 62052,
+      "verified_summary_values": 4760
+    },
+    "aggregation": {
+      "status": "passed",
+      "scalar_aggregation_checks": 1572,
+      "source_results_sha256": "e34d1be8ca44209d800f79c4adc577567a15f9722ba67639ef45f7367e74248d",
+      "checker_sha256": "c38b25724843aab0cb4f49872ecb3186a591014773d4de325d8a54206d22c2b8",
+      "elapsed_seconds_before_plot": 0.07109181210398674,
+      "scope": "All area/date-pair aggregates and leave-area-out values, all aggregate reference draws, and distance displays; source kernels checked separately"
+    },
+    "conditional_development": {
+      "schema": "step9_conditional_independent_check_v1",
+      "passed": true,
+      "scope": "All 30 development fold/penalty errors, ten full-mean baselines, aggregates, final prediction operator; no new evaluation outcomes.",
+      "checks": 46,
+      "maximum_scalar_absolute_error": 1.8735013540549517e-16,
+      "final_operator_max_absolute_error": 9.679756995950584e-16,
+      "errors": [],
+      "named_container_bytes": 131287646,
+      "wall_seconds": 0.46753820194862783,
+      "development_sha256": "c69347148466dc900e69bbc4314a4d574b3426f1776513a2fcd0a92a1d8f3486",
+      "fit_sha256": "df170bbec272918a3499ae4cfd0f1ebf6ba5d67006dadeb791d115c1dace7e0b",
+      "limitations": "Independent numerical replay does not establish prediction adequacy or content independence."
+    },
+    "fable": {
+      "session_id": "134d6054-2996-4117-bf81-f9c132a3df70",
+      "model": "claude-fable-5-2",
+      "effort": "medium",
+      "scope": "Pre-outcome design and support reviews plus final interpretation; numerical replay performed independently",
+      "final_disposition": {
+        "status": "accepted_at_descriptive_scope_after_independent_replay",
+        "adopted": [
+          "Nearby places within each of three areas, one per mapped type; no same-type cross-area test",
+          "Primary area overlaps secondary arm; no independent corroboration claim",
+          "Report companion distances and retain unknown acquisition geometry",
+          "Wrong-place reference is constrained and non-uniform, not null or effect-size baseline",
+          "Carry descriptor forward; mapping usefulness not established here",
+          "Close selected package after replay"
+        ],
+        "qualified": [
+          "Unit normalization exists and all its primary rows passed replay, although omitted from the concise Fable prompt.",
+          "Reduced-reuse values remain positive, not numerically unchanged.",
+          "Negative-reference statements apply to four displayed aggregates; no universal claim for every stratum or quartet.",
+          "Same-visit date proxies are not verified campaigns."
+        ],
+        "numerical_replay": "independent/numerical_check.json",
+        "aggregation_replay": "independent/aggregation_check.json"
+      }
+    }
+  },
+  "resources": {
+    "metadata_wall_seconds": 1036.8,
+    "metadata_requests": 1049,
+    "metadata_response_bytes": 10779087,
+    "image_transport_wall_seconds": 974.75,
+    "image_requests": 1920,
+    "image_response_bytes": 60193100,
+    "view_preparation_wall_seconds": 262.8047,
+    "gpu_extraction": {
+      "card": {
+        "admitted_at": 1798648328.0062537,
+        "index": 1,
+        "lock": "/home/jubooz/landscape_signatures/v2_data/.biel_field_gpu_GPU-bfdab0cf-4304-7dd7-249f-c0be6e58f310.lock",
+        "mem_available_gib": 99.2,
+        "name": "NVIDIA GeForce RTX 4090",
+        "uuid": "GPU-bfdab0cf-4304-7dd7-249f-c0be6e58f310"
+      },
+      "elapsed_seconds": 1165.6015932819573,
+      "face_count": 3312,
+      "output_forecast_bytes": 17179869184,
+      "plan_sha256": "9974b2e4655031c1a722e1524e6363c7afa1d7ca38318936828c9e8ce6cc38dc",
+      "processed_this_invocation": 828,
+      "resources": {
+        "disk_free_bytes": 804685299712,
+        "host_mem_available_kib": 100318068,
+        "output_bytes": 6305142236,
+        "peak_rss_kib": 6367156
+      },
+      "schema": "step9_repeat_measure_run/1",
+      "status": "complete",
+      "unit_count": 828
+    },
+    "analysis_wall_seconds": 26.644560907036066,
+    "numerical_replay_wall_seconds": 65.64,
+    "measurement_output_bytes": 6305142236,
+    "evidence_directory_bytes_at_reporting": 7184410475,
+    "fable_reported_list_price_usd": 18.419932799999998,
+    "actual_account_charges_and_credits": "unknown",
+    "coordinator_and_sol_token_charges": "unknown",
+    "physical_disk_io": "unknown",
+    "paid_compute": false,
+    "original_data_deleted": false,
+    "precision_reduced": false
+  },
+  "provenance_qualifications": [
+    "Initial development-fit attempt not hash-preserved before diagnostic correction; final frozen attempt and replay retained.",
+    "Brief earlier cross-chat worker concurrency overlap recorded; not claimed compliant with three-worker cap.",
+    "Image fetch order was lexical rather than intended primary-first; all captures completed.",
+    "Actual metadata timeout was (10,45) seconds rather than forecast 30; no retries.",
+    "Metadata queue rechecked 33 exact Google IDs; disclosed inefficiency."
+  ],
+  "sources": [
+    {
+      "path": "scripts/landscape_qualification/national/step9_repeat_analyze.py",
+      "bytes": 35788,
+      "sha256": "bca6131ddc5f6243ef55aa00406fc68aab54c89ce4a263f00e595a99f9ed7533"
+    },
+    {
+      "path": "scripts/landscape_qualification/national/step9_repeat_census.py",
+      "bytes": 19734,
+      "sha256": "af7aa72108716f01165f88e894ea8330a15d3869272c8b76c972e3665d489ec5"
+    },
+    {
+      "path": "scripts/landscape_qualification/national/step9_repeat_collect.py",
+      "bytes": 21000,
+      "sha256": "b8fe70ddc2034cf702b4763a79d2f800463e76868aeb194546acf2e61525b378"
+    },
+    {
+      "path": "scripts/landscape_qualification/national/step9_repeat_conditional.py",
+      "bytes": 17118,
+      "sha256": "5088f3949cf049c22d4ba4ed4ffad4bb701ae4aec12935828537a3b59a514516"
+    },
+    {
+      "path": "scripts/landscape_qualification/national/step9_repeat_conditional_check.py",
+      "bytes": 6370,
+      "sha256": "de85bf42ee102e57454bd9ffa86accc1bb78bb0b046579af0d1f502d4960c17f"
+    },
+    {
+      "path": "scripts/landscape_qualification/national/step9_repeat_discovery.py",
+      "bytes": 24465,
+      "sha256": "c07eeab67ec590556236cb75d59fa8d2c5901b2fc1e7bcbe7e7ae6b93eaeacec"
+    },
+    {
+      "path": "scripts/landscape_qualification/national/step9_repeat_images.py",
+      "bytes": 16085,
+      "sha256": "6c00a7f76c93eaea96d1d499ecc63ea56d48f6a3515a7c5826f62e8e939fd5f3"
+    },
+    {
+      "path": "scripts/landscape_qualification/national/step9_repeat_manifest.py",
+      "bytes": 7218,
+      "sha256": "75b50c80206233642851b80491cc86dc67dc7bf32d4c33ce0cf73962b54c5e80"
+    },
+    {
+      "path": "scripts/landscape_qualification/national/step9_repeat_measure.py",
+      "bytes": 24102,
+      "sha256": "97a65e840a194bd52468ccd6309be7f1c936e828047842b17709a8ccee3f1848"
+    },
+    {
+      "path": "scripts/landscape_qualification/national/step9_repeat_numerical_check.py",
+      "bytes": 33612,
+      "sha256": "d8e2685d9785618161922558986395de735549d96b81b9d05281ca434e3216d9"
+    },
+    {
+      "path": "scripts/landscape_qualification/national/step9_repeat_plan_check.py",
+      "bytes": 3175,
+      "sha256": "7b6b86cf46332b4fc5d62e22ec0ef457d3cff74b10052ed3c0e2265783073876"
+    },
+    {
+      "path": "scripts/landscape_qualification/national/step9_repeat_population_check.py",
+      "bytes": 12983,
+      "sha256": "b8d2b37352e693f3e65dc5e4cc43c39dc0b9c73c37af56590fccc1415c9ed624"
+    },
+    {
+      "path": "scripts/landscape_qualification/national/step9_repeat_report.py",
+      "bytes": 8219,
+      "sha256": "c38b25724843aab0cb4f49872ecb3186a591014773d4de325d8a54206d22c2b8"
+    },
+    {
+      "path": "scripts/landscape_qualification/national/step9_repeat_review_batches.py",
+      "bytes": 4675,
+      "sha256": "0e7a482f7e44b1ccf16eb8139fc16b2648c0f7003d14f6f82b3b4d8797429a11"
+    },
+    {
+      "path": "scripts/landscape_qualification/national/test_step9_repeat_analyze.py",
+      "bytes": 6634,
+      "sha256": "089b9fc1be71e6289cdfb37f4b30622d45448a13adfc1221aaa825c77f163674"
+    },
+    {
+      "path": "scripts/landscape_qualification/national/test_step9_repeat_conditional.py",
+      "bytes": 2182,
+      "sha256": "b9b18a3b0801a85abc6bd0b3e3ed3b1305e9d5eb164b9df805a66b43bfd30ef1"
+    },
+    {
+      "path": "scripts/landscape_qualification/national/test_step9_repeat_measure.py",
+      "bytes": 1861,
+      "sha256": "40de0b140b23ab2b1eeeaa11ba7c16838fb36b0d1f047d19e488a15e913d4f6e"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/protocol_binding.json",
+      "bytes": 285,
+      "sha256": "5d597402b069a4cb9b71883deaf72985c7b3b0228427fdf64c5f7c56b298f97b"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/metadata_admission.json",
+      "bytes": 1404,
+      "sha256": "96aa9a6edeacba64dd1ece73aa38d419197d54297100a099250623798b8729cc"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/discovery/collection/summary.json",
+      "bytes": 1102,
+      "sha256": "aa61cd8925df06f82938c45ccb5223562e80acf991bd00955147386a9e493304"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/population/independent_collection_check.json",
+      "bytes": 849916,
+      "sha256": "c3271f03feec1ff94929b44f401542006c253b1def8062ea9e2b4526be7a49f8"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/population/analysis_plan_independent_check.json",
+      "bytes": 434,
+      "sha256": "6462b62dc97fb5f3c13cbe12e0e7651334b0cb45f109aa53a70dc3cc1822cb65"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/images/image_stage_receipt.json",
+      "bytes": 5664,
+      "sha256": "debb4ba3b90d0898d38d7225621035457e8ae12fbce64a2b2387bac90251a484"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/images/fetch_receipt.json",
+      "bytes": 15595,
+      "sha256": "d13d5851038761be152a39af18a190ca34a8c1104e3c8cc8c8f18d1acee6e364"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/images/assembly_index.json",
+      "bytes": 1427094,
+      "sha256": "e02027f9c97439c6f811d257583ceb207441b823a518d3121164798cd931f5c9"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/images/visual_review.json",
+      "bytes": 409241,
+      "sha256": "dd82207e8357abb4fafb0a1ba218c4483bdfae98bcb25b92ee5e35e667376821"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/images/image_review_protocol.json",
+      "bytes": 1383,
+      "sha256": "237f4e1dc9ec3548b304201796aa4cc29cf6785e8d7a0c65dc791443024bc8e1"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/images/eligibility_manifest.json",
+      "bytes": 704172,
+      "sha256": "483560a359e595ec3133e9b59ef60de923b20ae6749eba6703e71627c3a4e98c"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/measurement/plan.json",
+      "bytes": 2220,
+      "sha256": "9974b2e4655031c1a722e1524e6363c7afa1d7ca38318936828c9e8ce6cc38dc"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/measurement/prepare_receipt.json",
+      "bytes": 399,
+      "sha256": "584e168bed793e3e60ba3394fe063e7f428f87029d65fc453229cc407cae2d78"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/measurement/run_receipt.json",
+      "bytes": 790,
+      "sha256": "7c7006dd9916f80e150ba28f3d0bcc64cd3d53f47923d417e8b249c4962002f6"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/measurement/runtime.txt",
+      "bytes": 923,
+      "sha256": "5475ab3df8e4b6910c3fc3b502474a2cd689d279dfced9ee00c6c173cadeb90f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/measurement/exit.json",
+      "bytes": 841,
+      "sha256": "bdfcd9e816457d95aead2234226f83ca5f9e3591d5c7ced86643943803c273a1"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/analysis/input_manifest.json",
+      "bytes": 338574,
+      "sha256": "a5a1f86a585f498160cc57c439f4cd960d804a493944e36bd7b3bc010abce840"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/analysis/plan.json",
+      "bytes": 16099700,
+      "sha256": "406d0e075216bf684b5d4f8d3dc572b45c2847b954e209ff5e762dea5ace6fd0"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/analysis/results.json",
+      "bytes": 2854041,
+      "sha256": "e34d1be8ca44209d800f79c4adc577567a15f9722ba67639ef45f7367e74248d"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/analysis/runtime.txt",
+      "bytes": 888,
+      "sha256": "724dcf49f6b8bb961883c5ff0a26819f5aace4025ab5d66e6c3da65ddcd0471b"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/analysis/execution_receipt.json",
+      "bytes": 553,
+      "sha256": "afec95074314d80af3bfa3179ce35c160803409300bb880af8442ace75717394"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/independent/numerical_check.json",
+      "bytes": 1204,
+      "sha256": "58fb0f3cd864f4c245c587449e04eddddc9460a30a0611a67ebba939ee15b99a"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/independent/aggregation_check.json",
+      "bytes": 458,
+      "sha256": "479700239d8f58c29c7e51115edaac478b8703b6157a830f86c5ba0171778908"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/independent/runtime.txt",
+      "bytes": 882,
+      "sha256": "efd8f3ce2d14e021cb28d220314f3440f4d8a48f76d4db9d0fdb0c8bc7f3a3d7"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/report/values.json",
+      "bytes": 3400,
+      "sha256": "daf5906bfb1c60cbf46c4faa589c64171ce42db0614e4cc2a4e3c5bc8f000057"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/numerical_stages_state.json",
+      "bytes": 78,
+      "sha256": "d76643fd19a7ba80078346f1f0c5ee8c287fe02d0ca84c664971b66800b0ffe3"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/conditional_development/development.json",
+      "bytes": 132453,
+      "sha256": "c69347148466dc900e69bbc4314a4d574b3426f1776513a2fcd0a92a1d8f3486"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/conditional_development/independent_check.json",
+      "bytes": 740,
+      "sha256": "294c353dec5e3a5c27ceabe7c45bbb3a4593709554df045e3dedf532094e79ba"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/conditional_development/supplement.json",
+      "bytes": 34373,
+      "sha256": "6754bee655b3083a974f13cc574da4e773d040cc053c42719a8f8d36bf250b15"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/conditional_development/attempt_history.json",
+      "bytes": 1493,
+      "sha256": "312b927e5a408745a6e1763972e1701308146eb236e9e1742bdfe4c67eea50b3"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/fable_method/receipt.json",
+      "bytes": 460,
+      "sha256": "d428238079862fb247229dea9b1f122580d36e400267dd8cc737226c5ef9fe5c"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/fable_method/opinion.md",
+      "bytes": 6572,
+      "sha256": "c2fcbd321b56a9860784efe82b23dee020356381bc2e542a453807e2363ddb54"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/fable_method/disposition.json",
+      "bytes": 1004,
+      "sha256": "dde8b0be4614877647b09b52f259eeee724acc06913c065767804bece9ad8bba"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/fable_population/receipt.json",
+      "bytes": 475,
+      "sha256": "053115ae640f32652234ae01e36d73aebaf672baa7c64ccb0e855f41f9d4a093"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/fable_population/opinion.md",
+      "bytes": 6014,
+      "sha256": "2873f5b90f64d61bdabcbd107a6ba8ee2382384d47a65eb50a36cc722b452251"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/fable_population/disposition.json",
+      "bytes": 840,
+      "sha256": "ea665527ada672bdb656c0bf30bbd7e2dd3e87f3c219324e9eb1df68557287bc"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/fable_results/receipt.json",
+      "bytes": 485,
+      "sha256": "fbd0dfd30c8fe853a25c9d6615cd6b2fc66cb7fd758b73f7493ab8672956277a"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/fable_results/opinion.md",
+      "bytes": 4663,
+      "sha256": "3bbfcb590b273fe84a17f5edfdfc1c431f1fd951a519d041b92988fc9f4a4413"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/fable_results/disposition.json",
+      "bytes": 1069,
+      "sha256": "b1798675d8739cb7e4648c2e44b050e0ab84b184be027db534b9cc87ce14548d"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/publication_hygiene.json",
+      "bytes": 1357,
+      "sha256": "f793739bf9aa77d089ca4612c6ceb070e2e948a48ab9b1a7eef6ba19afd93f3c"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_repeat_validation_20261230/publication_git_checks.json",
+      "bytes": 668,
+      "sha256": "a91cbab0dae689ca97799d1d9139aeefda9d306faadb67f817a513c1f4b874f8"
+    }
+  ],
+  "protocol": {
+    "path": "v2/step9_repeat_validation_protocol_20261230.md",
+    "bytes": 14041,
+    "sha256": "608dbf30ea8bf10245d2da1eb790db53c960ad6382b982064b4387bf90ff5dfd"
+  },
+  "report": {
+    "path": "v2/step9_repeat_validation_results_20261230.md",
+    "bytes": 10328,
+    "sha256": "4a4c9799d89d2ce6745b16a14e4adac26e90441f58f34d356eb880bc0f474a0d"
+  },
+  "figures": [
+    {
+      "path": "v2/assets/step9_repeat_validation_20261230.png",
+      "bytes": 151283,
+      "sha256": "76d0794e094832e0c4bc7d77b9c68bc79554bb91417167b72889797b040e8688"
+    },
+    {
+      "path": "v2/assets/step9_repeat_validation_20261230.svg",
+      "bytes": 113701,
+      "sha256": "1b6c676032fd1db62758cce9d564aec3f8181fdbf2ac22bdaebbddd378b4c57a"
+    }
+  ],
+  "next_manual_decision": "Use the supported panorama descriptors alongside the separately developed additive spatial-context mapping arm, with conditional-information and relationship-support gaps explicit.",
+  "heartbeat": "PAUSED",
+  "automatic_successor": false,
+  "national_goal_complete": false
+}
