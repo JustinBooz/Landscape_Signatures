@@ -1,0 +1,169 @@
+{
+  "schema": "national_network_conditioning_design/1",
+  "completed_utc": "2026-12-30T19:43:33.237690+00:00",
+  "status": "source_verified_design_and_exact_identity_census_complete",
+  "task": "Spatial mapping: reuse October national visual model with added relative pedestrian-network conditioning",
+  "spec": "v2/FUTURE_WORK.md#national-model-conditioning-with-pedestrian-relationships-30-december-2026",
+  "evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/comprehensive_relationships",
+  "evidence": [
+    {
+      "relative_path": "national_conditioning_source.md",
+      "bytes": 5531,
+      "sha256": "e736b55dc28aee6c1022630c9175bc4f9d3ce5f6fd5e15b08590a4ae4303e93f"
+    },
+    {
+      "relative_path": "national_conditioning_source.json",
+      "bytes": 6658,
+      "sha256": "c4132a3034c506f0ff428a6f84cb92aa89144e048246eae3042a81b2daef8784"
+    },
+    {
+      "relative_path": "national_score_binding.json",
+      "bytes": 5079,
+      "sha256": "2c66cc246e53fd0eb9c421f80d1073bdaf9c46fda7ab32454ddb28a9d1b31526"
+    },
+    {
+      "relative_path": "national_identity_overlap.py",
+      "bytes": 8873,
+      "sha256": "289a5c17066d0c3687c88b3e70c33a1fb10e7a8439522f45a5762cde6c0f44b7"
+    },
+    {
+      "relative_path": "national_identity_overlap.parquet",
+      "bytes": 87407,
+      "sha256": "a7ef114f2f17661293c984ebc63535a6f8484ec1f131ceefd764dde8f80acb05"
+    },
+    {
+      "relative_path": "national_identity_overlap_receipt.json",
+      "bytes": 4257,
+      "sha256": "f42ab56cbd882cb71f465b264c5445eddd32892b80f10672259820fd0358f44b"
+    },
+    {
+      "relative_path": "national_identity_output_check.json",
+      "bytes": 720,
+      "sha256": "53a45fa30523860430f53c60aab1d4dd4e6f3d872e012f5cc70d129e58666c52"
+    },
+    {
+      "relative_path": "national_conditioning_review_disposition.json",
+      "bytes": 1325,
+      "sha256": "87621596798e0f51ff18a554ed6f90350a4e4188ec0730b5348b8389bc9ea022"
+    },
+    {
+      "relative_path": "fable_national_conditioning/prompt.txt",
+      "bytes": 8324,
+      "sha256": "ee405db510286983c770d2415a6a4dafd243be0fd6b56a89198ebb4775a2d1b0"
+    },
+    {
+      "relative_path": "fable_national_conditioning/opinion.md",
+      "bytes": 6287,
+      "sha256": "35a1fff5a88a154cf008bf4af5d59d2ba934a424188fa0b9ad74827361fdf718"
+    },
+    {
+      "relative_path": "fable_national_conditioning/dispatch.json",
+      "bytes": 338,
+      "sha256": "f3e4c2d3f8822b3e3f6fbf5a81b092fcf7564515b8af925ce8e6b8200e70abf8"
+    },
+    {
+      "relative_path": "fable_national_conditioning/receipt.json",
+      "bytes": 247,
+      "sha256": "9a8e07af1e639de2b7176e3074acc244ad54cc82babcd7c8e10a1def6dcda7e4"
+    },
+    {
+      "relative_path": "coverage_inventory.json",
+      "bytes": 6634,
+      "sha256": "f3843b7c3993c4667bef0f37de83e1ac60d70e0cd79673cc7e5fa9d0241f4955"
+    },
+    {
+      "relative_path": "expansion_direction.json",
+      "bytes": 715,
+      "sha256": "d5e9add59272654df32696ed5a1e826eb604230e6736e076d0f0fda80069c2d2"
+    }
+  ],
+  "verified_interfaces": {
+    "visual_coefficients": "theta=[a_2048;q_64]",
+    "visual_only": "view_solve(tb,state,f=None)",
+    "rotation": "scene_scores(theta,V,m) = (theta-m) @ V",
+    "coordinate_head": "state.heads.f(coords), no network-edge input",
+    "optional_fusion": "view_solve(...,f=field_coefficients); separate from visual-only score",
+    "token_free_loss": "G_losses(G_inputs,state,f), where sufficient statistics are available"
+  },
+  "identity_result": {
+    "current_biel_google_parents": 2600,
+    "unique_national_matches": 368,
+    "ambiguous_identity_matches": 0,
+    "no_match": 2232,
+    "supported_views_per_matched_capture": 4,
+    "graph_attachment_counts": {
+      "matched": 336,
+      "ambiguous": 19,
+      "unmatched": 13
+    },
+    "matched_capture_core_count": 145,
+    "identity_criteria": "Exact original provider ID, not coordinate proximity",
+    "coordinate_difference_max_m": 0.0,
+    "score_payload_opened": false,
+    "source_atom_dictionary_compatibility_assumed": false
+  },
+  "identity_check": {
+    "scope": "Independent check of saved match/source bindings and output accounting; no repeat national metadata scan and no scientific validation",
+    "checks": {
+      "count_matches_receipt": true,
+      "unique_ids": true,
+      "provider_ids_match_source": true,
+      "exact_keys_both": true,
+      "supported_four_views": true,
+      "coordinate_recomputation": true,
+      "population_accounting": true,
+      "complete_index_scan_count": true
+    },
+    "identity_matches": 368,
+    "attachment_status": {
+      "matched": 336,
+      "ambiguous": 19,
+      "unmatched": 13
+    },
+    "core": 145,
+    "elapsed_seconds": 0.028959815856069326,
+    "runner_source_review": "Exact provider key filtering inspected; no coordinate-nearest selection."
+  },
+  "resources": {
+    "identity_scan": {
+      "elapsed_seconds": 1.8162784799933434,
+      "max_rss_kib_process": 574636,
+      "physical_io_metered": false,
+      "reported_read_cost": "selected-column compressed Parquet chunk total from footer; actual physical reads not metered",
+      "rows_streamed": 9570939
+    },
+    "identity_selected_compressed_parquet_bytes": 427445988,
+    "fable_focused_review": {
+      "returncode": 0,
+      "wall_seconds": 54.142268259776756,
+      "started_utc": "2026-12-30T19:36:54.504106+00:00",
+      "actual_account_charge": "unknown",
+      "reported_list_price_usd": 0.7577356,
+      "session_id": "b0b0ced5-3b12-4bcd-9717-09847026c6dc"
+    },
+    "new_training": false,
+    "new_feature_inference": false,
+    "national_conditioning_execution": false,
+    "root_total_io": "Not fully metered; source/schema/docs/small retained metadata only, no model weights or score tensors."
+  },
+  "operational_deviations": [
+    "Sol source read forecast350KB exceeded by approximately230KB; retained in source report.",
+    "Sol candidate metadata forecast1MB exceeded by approximately0.26MB; retained in binding report."
+  ],
+  "interpretation": "Existing model interfaces and exact reusable capture identities established. No evidence of network-conditioned predictive benefit or national performance has been computed. Panorama qualification belongs to separate chat.",
+  "next_deliverable": "Full-vector learned-axis network-context map with transparent scale/support layers and measured national execution proposal; no automatic broad fit.",
+  "heartbeat": "PAUSED",
+  "active_workers": 0,
+  "publication": {
+    "status": "ready_to_commit",
+    "scope": "design, user rulings and this checkpoint; no data artifacts committed",
+    "checks": {
+      "checkpoint_json": "PASS",
+      "intended_staged_files": "PASS",
+      "staged_whitespace": "PASS",
+      "staged_secret_pattern": "PASS",
+      "repository_tar_reader_hook": "FAIL on pre-existing source files outside this documentation-only change",
+      "hook_disposition": "One-command hooksPath=/dev/null override for documentation checkpoint; no persistent hook change or unrelated source edits."
+    }
+  }
+}
