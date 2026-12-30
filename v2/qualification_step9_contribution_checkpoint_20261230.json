@@ -1,0 +1,108 @@
+{
+  "schema": "step9_contribution_checkpoint/1",
+  "status": "complete_checked_finite_adequacy_diagnostic",
+  "completed_at": "2026-12-30T18:49:25.727171+00:00",
+  "scope": "Step9 panorama configuration contribution/adequacy; separate from mapping",
+  "population": "48 exposed development captures;10fixedgroups;2targets;3fixedpenalties",
+  "accepted": "Numerical diagnosis of finite training-target-span and fitting limitations; not evidence for or against configuration independent of content",
+  "scientific_disposition": "Close this model-comparison subtask; retain K2 own recurrence; conditional contribution remains unresolved. Relationship/support and five-family handoff remain.",
+  "artifacts": [
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/step9_contribution_protocol_20261230.md",
+      "bytes": 4133,
+      "sha256": "c014aaeaad4fd90549db645b22dd9e749c5c87243667370931888d9bae816246"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/step9_contribution_results_20261230.md",
+      "bytes": 9295,
+      "sha256": "5e893dfddcb9911f9eae0bc42b345a8b75f44518dafc13f4ff93370c5491effd"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step9_contribution_adequacy.py",
+      "bytes": 18615,
+      "sha256": "0039278bbec3ed7698c5301e2e5d4093aaa5c8a89990401eaba7ef5aec10daf6"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_step9_contribution_adequacy.py",
+      "bytes": 2490,
+      "sha256": "6fdf0a34c4d306c4617bb865630b57b6f5f1e5d257da21d5dc87d0bc33dd142a"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step9_contribution_check.py",
+      "bytes": 32618,
+      "sha256": "791b60660740d911f2410e82a89bdd4ef8e0529553b9584c11a4d03dc77ee9df"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_contribution_20261230/protocol.json",
+      "bytes": 5181,
+      "sha256": "d5c639da121690282ab42de52b3fb6007c9284fdbb20ade15e2006bef81f68dd"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_contribution_20261230/run/input_binding.json",
+      "bytes": 9910,
+      "sha256": "e1749b53ee21624136318844a7321212e4d83910f5080dd74300a4d384792c7a"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_contribution_20261230/run/result.json",
+      "bytes": 229086,
+      "sha256": "38633edba1652511b05f0de8e14cb50cf0352998834d37f4af22beec8f886c37"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_contribution_20261230/implementation_receipt.json",
+      "bytes": 972,
+      "sha256": "7c72c4b85a5d7ede0242df1658340576d0ae1c8c9707d3b66bd89574038479c0"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_contribution_20261230/independent/check.json",
+      "bytes": 7373,
+      "sha256": "e0ee1c65d9893dc876019c3bbf0f25d31fe101e52edb3343809925466cfa3c55"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_contribution_20261230/report_values.json",
+      "bytes": 7198,
+      "sha256": "076dcb19860b7d0b80fb23f9757e89bf212a4ce302460517745ea90d658a8fa2"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_contribution_20261230/design_review.md",
+      "bytes": 7673,
+      "sha256": "94eb270b200464a0ae080bd92578c8f6e102989e28f34aa2995a2f98f548928b"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_contribution_20261230/fable/receipt.json",
+      "bytes": 460,
+      "sha256": "0482809edcfd3db400e2f775b0abe8b2397a3c487d9c5bdc880831d245c96f12"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_contribution_20261230/fable/opinion.md",
+      "bytes": 6785,
+      "sha256": "2d1f9805cfad449b5f7dc255f71a78c5f450ab8b8c46d3b1f5a5d031f5032469"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_contribution_20261230/fable/disposition.json",
+      "bytes": 1038,
+      "sha256": "e4e97e9ea9bf87be2bbb74e6401c7bfe29d07f48f450b87541db69ae2196ea5c"
+    }
+  ],
+  "independent_check": "pass",
+  "numerical_retry_count": 0,
+  "original_data_preserved": true,
+  "precision_preserved": true,
+  "new_imagery": false,
+  "new_gpu_inference": false,
+  "protected_test_access": false,
+  "new_414_panel_evaluation": false,
+  "automatic_successor": false,
+  "heartbeat": "PAUSED",
+  "resources": {
+    "numerical_seconds": 75.23652609006967,
+    "numerical_source_container_accounting_bytes": 131991409,
+    "output_bytes": 2137639,
+    "independent_computation_seconds": 0.8340774779208004,
+    "independent_unique_source_and_output_bytes": 133929164,
+    "implementation_peak_rss": "unknown; mid-run sample87684KiB only",
+    "fable_wall_seconds": 73.96503962401766,
+    "fable_list_price_usd": 11.4881174,
+    "actual_account_charge": "unknown",
+    "paid_compute": false
+  }
+}
