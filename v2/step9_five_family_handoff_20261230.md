@@ -67,6 +67,8 @@ Durable evidence: `/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/cod
 
 ## Handoff boundary
 
+**Current continuation:** the [transfer-readiness report](step9_transfer_readiness_20261230.md) identifies the remaining encoder/provider tests and exact input gaps. The accepted family evidence above is reused. Readiness is not a completed transfer experiment.
+
 The original support subtask ended with its census and restricted readout. The subsequently selected [completion experiment](step9_relationship_completion_20261230.md) now adds the full retained-population measurement, balanced eight-view crop controls, fixed repeat tables and independent checks. This is the current finite stopping point. It does not require every family to prove additional information absent from a rich dense vector before any family may be used.
 
 National five-family production, exact-instrument cross-provider/cross-encoder transfer, a different test of configuration's incremental panorama contribution, and a qualified full-panorama relationship instrument remain unfinished. Proposed follow-on work belongs in [FUTURE_WORK](FUTURE_WORK.md#step-9-remaining-subtasks-after-ownership-correction-30-december-2026), not in an automatic execution queue. The separate spatial chat owns networks and mapping. No national successor, paid compute, data deletion or heartbeat restart is authorized by this handoff.
