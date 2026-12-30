@@ -45,8 +45,8 @@
   "artifacts": [
     {
       "path": "/home/jubooz/landscape_signatures/v2/broadening_measurement_qualification_20261230.md",
-      "bytes": 16594,
-      "sha256": "75049100bb63a296840bf0baba88547b713fb33882805c8ea67bea633ed1668c"
+      "bytes": 16589,
+      "sha256": "92ecbf4348f1a9d8bb990fd92b30d334f330438f85d47046cc14e73084cbac83"
     },
     {
       "path": "/home/jubooz/landscape_signatures/v2/figures/broadening_B_heading_20261230.png",
@@ -1757,5 +1757,11 @@
     "heartbeat": "PAUSED",
     "automatic_successor": false,
     "national_goal_complete": false
+  },
+  "programme_step": 9,
+  "programme_position_correction": {
+    "at": "2026-12-30T12:14:46.408786+00:00",
+    "source": "User: This is not step 4-5, it is step 9.",
+    "scope": "Documentation and programme position only; measurements unchanged."
   }
 }

@@ -1,6 +1,6 @@
 # Panorama measurement qualification: completed diagnostic, conditional routes
 
-30 December 2026 · Package B within Steps 4–5 of the [national programme](qualification_execution_20261223.md). This follows the [broader collection design](broadening_collection_design_20261230.md); it does not restart the analysis programme or erase earlier results.
+30 December 2026 · Package B within Step 9 of the [national programme](qualification_execution_20261223.md). This follows the [broader collection design](broadening_collection_design_20261230.md); it does not restart the analysis programme or erase earlier results.
 
 The previously incomplete national content/configuration heading experiment now has **240 complete scores: 48 panoramas × five seam positions**. The important result is that using a whole panorama does not remove coordinate sensitivity. Configuration and spatial attention cannot yet be interpreted as heading-independent descriptions of places. This limits the comparison method, not the potential landscape information in those families.
 

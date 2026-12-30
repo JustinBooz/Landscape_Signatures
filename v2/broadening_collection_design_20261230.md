@@ -4,7 +4,7 @@
 
 The important result is that more candidate photographs are available, including previously untabulated short-gap comparisons, but their independent geographic and acquisition support is much smaller than their pair count. Collection should broaden that support. This is evidence about the design, not a new finding about Swiss landscape differentiation.
 
-The [checkpoint](qualification_broadening_A_checkpoint_20261230.json) binds the code, evidence and reviews. Full local outputs are under `/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_A_20261230/`, abbreviated **A/** below. This package extends Steps 4–5 and Task 9 of the [programme](qualification_execution_20261223.md); it does not replace the national five-family objective.
+The [checkpoint](qualification_broadening_A_checkpoint_20261230.json) binds the code, evidence and reviews. Full local outputs are under `/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/broadening_A_20261230/`, abbreviated **A/** below. This package is part of Step 9 of the [programme](qualification_execution_20261223.md); it does not replace the national five-family objective.
 
 ## What the saved metadata actually supports
 

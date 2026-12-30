@@ -176,5 +176,11 @@
   "precision": "Hypothetical equal independent blocks, not actual sample adequacy or calibrated power",
   "heartbeat": "PAUSED",
   "next": "Package B retained-image measurement qualification and representative extraction cost, manual handoff",
-  "active_workers": []
+  "active_workers": [],
+  "programme_step": 9,
+  "programme_position_correction": {
+    "at": "2026-12-30T12:14:46.408786+00:00",
+    "source": "User: This is not step 4-5, it is step 9.",
+    "scope": "Documentation and programme position only; measurements unchanged."
+  }
 }
