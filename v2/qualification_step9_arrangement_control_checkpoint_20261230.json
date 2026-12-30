@@ -1,0 +1,428 @@
+{
+  "schema": "step9_arrangement_control_checkpoint/1",
+  "status": "complete_independently_checked_descriptive",
+  "at": "2026-12-30T21:05:42.072641+00:00",
+  "programme_step": 9,
+  "owner_thread": "01a2c675-4f9e-7650-90e0-e6dbffa7e0c5",
+  "question": "Recurring ordering of saved panorama viewpackets after exact sector-reassignment centering",
+  "population": {
+    "repeat_panoramas": 414,
+    "all_quartets": 7917,
+    "greedy_quartets": 2187,
+    "date_area_strata": 17,
+    "areas": 3,
+    "development_panoramas": 48,
+    "development_quartets": 12,
+    "comparisons_independent": false
+  },
+  "accepted_scope": "Positive descriptive centered ordering contrasts for dense and sparse in all3areas/bothselections, with positive average shifted-gridrecurrence; no national/content-independent/physicalheading-invariance claim",
+  "primary": "within-ring K2 feature mean",
+  "secondary": [
+    "same national sparseK2",
+    "positioned-fieldK2",
+    "cross-ringcomponent",
+    "all48developmentcapturesbothwidthslayouts"
+  ],
+  "primary_results": [
+    {
+      "aggregation": "quartet mean",
+      "area_count": 3,
+      "area_values": {
+        "FRESH-STL03-A1": {
+          "C": 0.004254939143874731,
+          "cross_visit_between_place_distance": 0.02162130106450168,
+          "same_place_cross_visit_distance": 0.017366361920626947,
+          "same_visit_between_place_distance": 0.02055500953368829
+        },
+        "FRESH-STL05-A3": {
+          "C": 0.008768424691842146,
+          "cross_visit_between_place_distance": 0.04156176601353331,
+          "same_place_cross_visit_distance": 0.03279334132169116,
+          "same_visit_between_place_distance": 0.040714456965815146
+        },
+        "FRESH-STL12-A1": {
+          "C": 0.011913747506288435,
+          "cross_visit_between_place_distance": 0.039576304720720705,
+          "same_place_cross_visit_distance": 0.02766255721443227,
+          "same_visit_between_place_distance": 0.03924468047354569
+        }
+      },
+      "arm": "other_month",
+      "collection": "all",
+      "equal_datepair_then_equal_area": {
+        "C": 0.008312370447335104,
+        "cross_visit_between_place_distance": 0.034253123932918565,
+        "same_place_cross_visit_distance": 0.02594075348558346,
+        "same_visit_between_place_distance": 0.033504715657683044
+      },
+      "family": "dense",
+      "field": "centered",
+      "variant": "within"
+    },
+    {
+      "aggregation": "partners per place, places, datepairs, areas",
+      "area_count": 3,
+      "area_values": {
+        "FRESH-STL03-A1": {
+          "C": 0.005391499142167986,
+          "cross_visit_between_place_distance": 0.021563785201643038,
+          "same_place_cross_visit_distance": 0.01617228605947505,
+          "same_visit_between_place_distance": 0.020531024349700052
+        },
+        "FRESH-STL05-A3": {
+          "C": 0.010652651768784977,
+          "cross_visit_between_place_distance": 0.04117032611837994,
+          "same_place_cross_visit_distance": 0.030517674349594966,
+          "same_visit_between_place_distance": 0.04033560472884851
+        },
+        "FRESH-STL12-A1": {
+          "C": 0.013677445020028172,
+          "cross_visit_between_place_distance": 0.04004833747906061,
+          "same_place_cross_visit_distance": 0.026370892459032434,
+          "same_visit_between_place_distance": 0.03968080479263705
+        }
+      },
+      "arm": "other_month",
+      "collection": "greedy",
+      "equal_datepair_then_equal_area": {
+        "C": 0.00990719864366038,
+        "cross_visit_between_place_distance": 0.03426081626636119,
+        "same_place_cross_visit_distance": 0.024353617622700816,
+        "same_visit_between_place_distance": 0.03351581129039521
+      },
+      "family": "dense",
+      "field": "centered",
+      "variant": "within"
+    },
+    {
+      "aggregation": "quartet mean",
+      "area_count": 3,
+      "area_values": {
+        "FRESH-STL03-A1": {
+          "C": 2.819024393995815e-05,
+          "cross_visit_between_place_distance": 0.0001903096529497544,
+          "same_place_cross_visit_distance": 0.00016211940900979626,
+          "same_visit_between_place_distance": 0.00017952476226049458
+        },
+        "FRESH-STL05-A3": {
+          "C": 3.891502318489988e-05,
+          "cross_visit_between_place_distance": 0.0002595023636315439,
+          "same_place_cross_visit_distance": 0.00022058734044664403,
+          "same_visit_between_place_distance": 0.0002527454894450915
+        },
+        "FRESH-STL12-A1": {
+          "C": 7.362889739090271e-05,
+          "cross_visit_between_place_distance": 0.0003094878829907547,
+          "same_place_cross_visit_distance": 0.00023585898559985198,
+          "same_visit_between_place_distance": 0.0003073851852694166
+        }
+      },
+      "arm": "other_month",
+      "collection": "all",
+      "equal_datepair_then_equal_area": {
+        "C": 4.6911388171920244e-05,
+        "cross_visit_between_place_distance": 0.0002530999665240177,
+        "same_place_cross_visit_distance": 0.0002061885783520974,
+        "same_visit_between_place_distance": 0.0002465518123250009
+      },
+      "family": "national_sparse",
+      "field": "centered",
+      "variant": "within"
+    },
+    {
+      "aggregation": "partners per place, places, datepairs, areas",
+      "area_count": 3,
+      "area_values": {
+        "FRESH-STL03-A1": {
+          "C": 3.5503149484025495e-05,
+          "cross_visit_between_place_distance": 0.00018893245576616615,
+          "same_place_cross_visit_distance": 0.00015342930628214067,
+          "same_visit_between_place_distance": 0.00017877971825738158
+        },
+        "FRESH-STL05-A3": {
+          "C": 4.7246301003429106e-05,
+          "cross_visit_between_place_distance": 0.000258262652135897,
+          "same_place_cross_visit_distance": 0.0002110163511324678,
+          "same_visit_between_place_distance": 0.0002516080848252888
+        },
+        "FRESH-STL12-A1": {
+          "C": 8.498653384502194e-05,
+          "cross_visit_between_place_distance": 0.0003122477458334364,
+          "same_place_cross_visit_distance": 0.00022726121198841446,
+          "same_visit_between_place_distance": 0.0003102298149854288
+        }
+      },
+      "arm": "other_month",
+      "collection": "greedy",
+      "equal_datepair_then_equal_area": {
+        "C": 5.5911994777492186e-05,
+        "cross_visit_between_place_distance": 0.0002531476179118332,
+        "same_place_cross_visit_distance": 0.00019723562313434095,
+        "same_visit_between_place_distance": 0.00024687253935603307
+      },
+      "family": "national_sparse",
+      "field": "centered",
+      "variant": "within"
+    },
+    {
+      "aggregation": "quartet mean",
+      "area_count": 1,
+      "area_values": {
+        "FRESH-STL03-A1": {
+          "C": 0.004376112854900567,
+          "cross_visit_between_place_distance": 0.023060765907719737,
+          "same_place_cross_visit_distance": 0.01868465305281917,
+          "same_visit_between_place_distance": 0.021560635331590455
+        }
+      },
+      "arm": "primary_season_matched",
+      "collection": "all",
+      "equal_datepair_then_equal_area": {
+        "C": 0.004376112854900567,
+        "cross_visit_between_place_distance": 0.023060765907719737,
+        "same_place_cross_visit_distance": 0.01868465305281917,
+        "same_visit_between_place_distance": 0.021560635331590455
+      },
+      "family": "dense",
+      "field": "centered",
+      "variant": "within"
+    },
+    {
+      "aggregation": "partners per place, places, datepairs, areas",
+      "area_count": 1,
+      "area_values": {
+        "FRESH-STL03-A1": {
+          "C": 0.005388599292085349,
+          "cross_visit_between_place_distance": 0.0228995429213938,
+          "same_place_cross_visit_distance": 0.017510943629308454,
+          "same_visit_between_place_distance": 0.021407186449243946
+        }
+      },
+      "arm": "primary_season_matched",
+      "collection": "greedy",
+      "equal_datepair_then_equal_area": {
+        "C": 0.005388599292085349,
+        "cross_visit_between_place_distance": 0.0228995429213938,
+        "same_place_cross_visit_distance": 0.017510943629308454,
+        "same_visit_between_place_distance": 0.021407186449243946
+      },
+      "family": "dense",
+      "field": "centered",
+      "variant": "within"
+    },
+    {
+      "aggregation": "quartet mean",
+      "area_count": 1,
+      "area_values": {
+        "FRESH-STL03-A1": {
+          "C": 2.5824265148214205e-05,
+          "cross_visit_between_place_distance": 0.00018419360222121352,
+          "same_place_cross_visit_distance": 0.0001583693370729993,
+          "same_visit_between_place_distance": 0.00016835925256102966
+        }
+      },
+      "arm": "primary_season_matched",
+      "collection": "all",
+      "equal_datepair_then_equal_area": {
+        "C": 2.5824265148214205e-05,
+        "cross_visit_between_place_distance": 0.00018419360222121352,
+        "same_place_cross_visit_distance": 0.0001583693370729993,
+        "same_visit_between_place_distance": 0.00016835925256102966
+      },
+      "family": "national_sparse",
+      "field": "centered",
+      "variant": "within"
+    },
+    {
+      "aggregation": "partners per place, places, datepairs, areas",
+      "area_count": 1,
+      "area_values": {
+        "FRESH-STL03-A1": {
+          "C": 3.148564690710342e-05,
+          "cross_visit_between_place_distance": 0.00018394880835351774,
+          "same_place_cross_visit_distance": 0.00015246316144641432,
+          "same_visit_between_place_distance": 0.00016867124469084193
+        }
+      },
+      "arm": "primary_season_matched",
+      "collection": "greedy",
+      "equal_datepair_then_equal_area": {
+        "C": 3.148564690710342e-05,
+        "cross_visit_between_place_distance": 0.00018394880835351774,
+        "same_place_cross_visit_distance": 0.00015246316144641432,
+        "same_visit_between_place_distance": 0.00016867124469084193
+      },
+      "family": "national_sparse",
+      "field": "centered",
+      "variant": "within"
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "source_reconstruction": "every saved source packet and block",
+    "kernel_method": "explicit24x24assignmenttables, independent of producer coefficient contractions",
+    "counts": {
+      "file_bytes_read": 1976496305,
+      "scalar_values": 1109439834,
+      "source_containers_checked": 1212,
+      "previous_moment_containers_checked": 8,
+      "old_moment_parity_unavailable_new_phase": 2,
+      "comparison_edges_checked": 18970,
+      "quartet_rows_checked": 242496,
+      "strata_checked": 816,
+      "aggregates_checked": 96,
+      "development_rows_checked": 288
+    },
+    "max_zero_operator_absolute": 1.4456028966473393e-17,
+    "results_sha256": "95bb23982d7128c9e7b7982078d7c0057672068cd07d5403dad86ea6fb239d48",
+    "script_sha256": "5255d8ca915795c8ed371d375771b79e8fad9a4916cbfaf69a467a7a76aa8746",
+    "wall_seconds": 92.91456746100448,
+    "peak_rss_kib": 3323632,
+    "claim": "Numerical/source consistency only, not national or semantic validation"
+  },
+  "resources": {
+    "build_seconds": 41.88122760504484,
+    "analysis_seconds": 50.130948355887085,
+    "analysis_peak_rss_kib": 2797312,
+    "source_bytes_build": 722111496,
+    "derived_numerical_output_bytes": 1225885209,
+    "fable_list_price_usd": 2.4616094,
+    "actual_account_charges": "unknown",
+    "paid_compute": false,
+    "precision_reduction": false,
+    "original_data_deleted": false
+  },
+  "procedural_notes": [
+    "One checker path failure; failed source/log and one corrected replay preserved",
+    "Twoaddedphaseoldmomentfilesnotavailable; allrawpacketsstillreconstructed",
+    "Metadata/read estimates are logical bytecounts, not measuredphysicaltraffic",
+    "Solcode+Fableopinions independently checked by coordinator, extra worker dispatch unavailable due host threadlimit"
+  ],
+  "sources": [
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step9_arrangement_control.py",
+      "bytes": 35882,
+      "sha256": "8940fc35ddfdecd430aef6df709afa56b88c923852c781d1317884fce02f89e7"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step9_arrangement_control_check.py",
+      "bytes": 19538,
+      "sha256": "5255d8ca915795c8ed371d375771b79e8fad9a4916cbfaf69a467a7a76aa8746"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/step9_arrangement_control_protocol_20261230.md",
+      "bytes": 7908,
+      "sha256": "10dc0d33fa0b77297f8bd37ecf745e4644440f1f4b885ea578f99eceda77e5d6"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/step9_arrangement_control_20261230.md",
+      "bytes": 10073,
+      "sha256": "cfadf7f017bd8e420a551cf981e3ca9c4ff0f8bf75d81eb90aeecfee18beccba"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/step9_arrangement_control_tables_20261230.md",
+      "bytes": 160962,
+      "sha256": "c16bf532a3ee3034ff69f0341d2c3679f3227592076d43eae48c76036fccc9e3"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_arrangement_control_20261230/protocol.json",
+      "bytes": 1351,
+      "sha256": "b870bec7f4ca60caf3bcaa58fac111e741b1bc9d141435215deef7eb4b29cc26"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_arrangement_control_20261230/preflight.json",
+      "bytes": 955312,
+      "sha256": "cf932b386d63399185dcae780cc80bc76c7ea0b76a5105b74a45388c547e619b"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_arrangement_control_20261230/build_receipt.json",
+      "bytes": 1069624,
+      "sha256": "b5410c03e6c619090afc43251a17884a9264bb36ea37be09145ecc908c5e332b"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_arrangement_control_20261230/result_receipt.json",
+      "bytes": 423,
+      "sha256": "b70a5f9e7a92802697fc94e85c36e2bcd3ba1312ec9b35dd7ecbd0c9967b4853"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_arrangement_control_20261230/results.json",
+      "bytes": 1723142,
+      "sha256": "95bb23982d7128c9e7b7982078d7c0057672068cd07d5403dad86ea6fb239d48"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_arrangement_control_20261230/edge_kernels.jsonl",
+      "bytes": 18942680,
+      "sha256": "1deab390717f5466ab3e1026b2ac40a33b5cb26703b94d54b7a374ccff19d62f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_arrangement_control_20261230/quartet_rows.jsonl",
+      "bytes": 181379820,
+      "sha256": "7364467ed51fe55a0dedc5154c5069f83e9cad22dd9f4cedf1978e4278c1a576"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_arrangement_control_20261230/independent/numerical_check.json",
+      "bytes": 960,
+      "sha256": "3096e3ac7f449ec99fae82c95edca639235580b27f8ab797ce9d76667f641964"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_arrangement_control_20261230/independent/attempt_history.json",
+      "bytes": 1090,
+      "sha256": "924c41819e2aa62a9e4c8377f5daad279b893a6e39cd8710785a250689e24e26"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_arrangement_control_20261230/independent/role_check.json",
+      "bytes": 229,
+      "sha256": "dd829a56cdebb980bc6ace0a47a89d8e34b602e397a3bb129ecef9631b6e115c"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_arrangement_control_20261230/independent/synthetic_check.json",
+      "bytes": 699,
+      "sha256": "c43f0fca8f32679eeaa252bbab825974de1ded8d8ecc0116ddc2297e288905b0"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_arrangement_control_20261230/fable_design/receipt.json",
+      "bytes": 310,
+      "sha256": "829d68ce0db7fa17a328814a7a7b06177f728b68a88c5a26780156cf01cad113"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_arrangement_control_20261230/fable_design/opinion.md",
+      "bytes": 4437,
+      "sha256": "7e326c73c8aacdb5b7731fe45d512fadffdec900970057725f2d4b0b2b5ef758"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_arrangement_control_20261230/fable_design/disposition.json",
+      "bytes": 991,
+      "sha256": "4a6ba0ec16d0c33714a7a33c531162120017e1cf61380d4576443cd0bd3e5e53"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_arrangement_control_20261230/fable_final/receipt.json",
+      "bytes": 311,
+      "sha256": "5576a1fb67918e63f4909f55cf79e9801561149fe9be67bb62a1461638ba2e71"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_arrangement_control_20261230/fable_final/opinion.md",
+      "bytes": 3722,
+      "sha256": "8b81763361925181c3208b865f1ea9cdb4a5651f2131da44bb768b6701be4511"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_arrangement_control_20261230/fable_final/disposition.json",
+      "bytes": 883,
+      "sha256": "ed9dce07d5207a1be8bdc83ec38ea8fc938b24da2e7b3a0a7d26803bae94c2c6"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_arrangement_control_20261230/execution_receipt.json",
+      "bytes": 260,
+      "sha256": "cccab8445f593e42f995a645fe34782f2a38b084acfd8882a5ca3f1f62e16d67"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_arrangement_control_20261230/table_render_receipt.json",
+      "bytes": 279,
+      "sha256": "e2904d43891615b166d016065f3973f0b7576cebb7725f4990b7ad26e1b29af9"
+    }
+  ],
+  "heartbeat": "PAUSED",
+  "automatic_successor": false,
+  "stopping": "Selected finite experiment complete; no new extraction,nationalproduction,collection or mapping task started"
+}
