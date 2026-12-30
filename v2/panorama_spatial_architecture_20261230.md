@@ -23,6 +23,47 @@ how that context changes with scale. It does not add a catalogue of perceptual
 attributes. It should preserve distinctions already present in the computational
 families, including discontinuities between adjacent places.
 
+## National backbone: reuse an existing graph and published movement results
+
+**User clarification, 30 December:** the national design should reuse a circulation/
+movement graph or model already built for Switzerland, avoiding expensive reconstruction
+at every panorama position. The primary backbone is therefore **swissTNE Base**, an
+existing connected national edge–node graph, not a graph that we reconstruct from terrain
+or raw road lines. [Official product](https://www.swisstopo.admin.ch/en/landscape-model-swisstne-base)
+and [topology checks](https://www.swisstopo.admin.ch/en/transportation-network-ch-faq).
+
+The verified 2026 release's GeoPackage archive is 1,056,394,105 bytes (HTTP HEAD, payload
+not downloaded). Import the versioned graph, associate each distinct panorama location
+with supported edges, and reuse sparse graph neighborhoods across the five families.
+TNE's public matching tools are not assumed ready: the official Matcher remains a
+selected-user beta. Local association/uncertainty checks remain our work, but national
+topology construction does not. Mode connectivity and network quality still need checks
+appropriate to the chosen context; the national product is under continuing development.
+
+For broader circulation weights, **ARE's completed NPVM 2023** supplies published
+road/rail link loads and zone-to-zone demand, travel-time and distance products. Use the
+[versioned September 2026 release](https://zenodo.org/records/23009199), not a new simulation.
+Road-load GeoPackage ZIP: 144,820,525 bytes; rail-load ZIP: 6,317,911 bytes; Swiss zone
+polygons: 14,662,500 bytes, verified against Zenodo metadata. These are modeled movements
+calibrated with counts, not observed individual trajectories. Network IDs/geometries must
+be reconciled before transferring loads to TNE; alignment is not assumed automatic.
+The approximately 8,000 Swiss zones provide regional circulation structure, not a
+street-scale pedestrian model. Walking/cycling OD data do not establish pedestrian
+edge flows. Start with link/zone products rather than loading dense national pair matrices.
+
+Thus the first national route is **existing network + existing movement outputs + our
+panorama representations**. Network-distance contexts and optional modeled-flow contexts
+remain separate estimands. They do not require national DSM/LiDAR processing, a new
+agent simulation or new visual training. Visibility is retained as a separately tested,
+bounded relation on suitable locations; connectivity is never relabeled as line of sight.
+This narrows the earlier data-acquisition explanation, not the five-family objective.
+
+The ETH eqasim/MATSim pipeline is a secondary access option: the bounded source check
+found no verified public ready-to-use Swiss trajectory bundle. Do not start a simulation
+to satisfy this package. Evidence notes and the asset receipt are in the spatial-design
+evidence root: `network_sources_20261230.md`, `npvm_reuse_20261230.md`,
+`agent_model_reuse_20261230.md`, and `swisstne_asset_20261230.json`.
+
 ## 2. What October already provides
 
 There are several related October models, rather than one interchangeable checkpoint.

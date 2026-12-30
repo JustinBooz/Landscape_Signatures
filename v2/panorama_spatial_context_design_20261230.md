@@ -346,6 +346,14 @@ experience requires additional human evidence and is outside this initial landsc
 
 ## 6. Swiss implementation inputs and resource strategy
 
+**National-scale reuse correction, 30 December:** use the already-connected swissTNE
+Base national graph as the primary backbone and consider ARE's published NPVM 2023
+movement outputs for a separate flow-weighted context. The [architecture supplement](panorama_spatial_architecture_20261230.md#national-backbone-reuse-an-existing-graph-and-published-movement-results)
+records verified access, download sizes and limits. No national per-panorama terrain/
+visibility reconstruction or new mobility simulation is a prerequisite. The geometry
+sources below support bounded visibility tests only; topology is imported, not rebuilt.
+
+
 Verified locally by the bounded inventory: the national manifest and city representation
 catalog exist; the Montreux spatial pilot has documented terrain/point-cloud inputs,
 horizon rendering and retained output records. The inventory did **not** establish a
