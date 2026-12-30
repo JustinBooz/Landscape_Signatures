@@ -1,6 +1,8 @@
 # Step 9: configuration evidence and the five-family handoff
 
-30 December 2026. **The October models already demonstrated a contribution of configuration to scene reconstruction. That accepted result stands.** The selected Step 9 support assessment and five-family handoff are complete and independently checked at their stated scopes. The remaining panorama questions concern a different measurement instrument and different outcomes; they do not reset October's evidence. [Evidence checkpoint](qualification_step9_relationship_support_checkpoint_20261230.json).
+30 December 2026. **Current extension: the [complete retained-panorama relationship experiment](step9_relationship_completion_20261230.md) now covers all 414 panoramas and every original comparison.** The original strict-policy support census and restricted results below remain preserved as historical evidence, not the current coverage limit.
+
+**The October models already demonstrated a contribution of configuration to scene reconstruction. That accepted result stands.** The selected Step 9 support assessment and five-family handoff are complete and independently checked at their stated scopes. The remaining panorama questions concern a different measurement instrument and different outcomes; they do not reset October's evidence. [Evidence checkpoint](qualification_step9_relationship_support_checkpoint_20261230.json).
 
 The [October review](october_models_review_20261230.md) records scene reconstruction error **0.3538 with configuration**, **0.4161 with the larger content-only control**, and **0.6513 after position reassignment**. Thus arrangement helped reconstruct the measured scene beyond that content control. The old 64 configuration coefficients and the new panoramic K2/K3 summaries are not interchangeable. The newer question is whether those panorama summaries add repeatable place information beyond a specified adequate content description. The [completed predictor diagnostic](step9_contribution_results_20261230.md) leaves that narrower question unresolved; it does not find that arrangement is unimportant.
 
@@ -12,11 +14,11 @@ The [October review](october_models_review_20261230.md) records scene reconstruc
 | Sparse atoms | Frozen national dictionary and threshold-code fields; content and specified positional summaries recur descriptively in the repeat experiment. | Reuse the dictionary and existing codes with known crop coordinates. Biel exact-k student codes remain a separate domain. No retraining is indicated by these results. |
 | Configuration | October's successful original-crop reconstruction controls; arrangement-sensitive panoramic moments; positive panoramic K2 own-recurrence with reduced reuse and normalization. | Keep both instruments, labelled separately. Configuration's useful descriptive structure does not depend on winning a particular location predictor. Its additional panorama repeat information beyond content remains unresolved. |
 | Attention | Measured layer-12/layer-18 native attention fields, reduced crop-grid sensitivity with overlapping views, and positive secondary area-mean repeat contrasts. | Retain layer, support and normalization. Attention is neither a semantic label nor causal landscape importance. Native patch attention differs from part-graph attention. |
-| Within-image relationships | Saved part geometry, attention, touch, relative-depth and occlusion measurements. The support census below identifies exactly which complete panorama comparisons exist. | Preserve within-face values and unknowns. Full panorama relationship qualification and cross-face relationships remain absent; the restricted readout does not supply them. |
+| Within-image relationships | The [completed versioned readout](step9_relationship_completion_20261230.md) preserves the strict results and measures supported patches in all eight views of all 414 panoramas. Several column-specific repeat contrasts are positive; measured crop sensitivity and unknown relations remain. | Reuse the full retained-population within-face measurements with support and phase qualifications. Surrounding-context influence is unmeasured. General heading invariance, cross-face relationships and national transfer are not established. |
 
 The empirical panorama evidence comes from the [augmentation experiment](step9_augmentation_20261230.md) and [414-panorama repeat experiment](step9_repeat_validation_results_20261230.md). Reusing those completed results is part of this handoff; their numerical jobs were not rerun.
 
-## Why the relationship family has little complete panorama support
+## Original strict policy: why complete panorama support was small
 
 All **414 panoramas passed the photographic eligibility review**. They were not rejected for being tunnels or interiors. The frozen relationship teacher then separately admitted **2,065 of 3,312 views**. Every one of the **1,247 unavailable views** failed its rule permitting at most eight uncertain cells in the 8 × 8 mask; none failed the separate minimum of eight exterior-consistent cells. All 3,312 saved statuses agree with that exact rule. Uncertain means the atom-based mask could not confidently assign a cell to its registered exterior or capture-related category, not that a photograph is known to be invalid.
 
@@ -33,7 +35,7 @@ The same-calendar-month primary comparison has **no eligible complete-eight quar
 
 The [frozen support protocol](step9_relationship_support_protocol_20261230.md) preserves the 15 existing within-face scalar readouts, equal weights over eight faces, explicit missing values and the original geographic/date-pair controls. A common rotation of the coordinate origin cancels; arbitrary changes of crop grid do not. The phase-0/45 four-view displacement is reported as sensitivity, not proof of eight-view heading invariance.
 
-## The restricted relationship result
+## Original strict-policy restricted relationship result
 
 The [complete numerical tables](step9_relationship_readout_table_20261230.md) show every column, its support, repeat contrast, three distances and four-view phase displacement. All 56 producer-complete captures also have all 15 scalar column means, although depth/occlusion use fewer observed directed relations. Unweighted sine is algebraically zero and unweighted target elevation duplicates source elevation; these are retained for auditing and not interpreted.
 
@@ -63,6 +65,6 @@ Durable evidence: `/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/cod
 
 ## Handoff boundary
 
-This selected subtask ends with the support census, one descriptive relationship readout, independent numerical checks and this five-family assessment. It does not require every family to prove additional information absent from a rich dense vector before any family may be used.
+The original support subtask ended with its census and restricted readout. The subsequently selected [completion experiment](step9_relationship_completion_20261230.md) now adds the full retained-population measurement, balanced eight-view crop controls, fixed repeat tables and independent checks. This is the current finite stopping point. It does not require every family to prove additional information absent from a rich dense vector before any family may be used.
 
 National five-family production, exact-instrument cross-provider/cross-encoder transfer, a different test of configuration's incremental panorama contribution, and a qualified full-panorama relationship instrument remain unfinished. Proposed follow-on work belongs in [FUTURE_WORK](FUTURE_WORK.md#step-9-remaining-subtasks-after-ownership-correction-30-december-2026), not in an automatic execution queue. The separate spatial chat owns networks and mapping. No national successor, paid compute, data deletion or heartbeat restart is authorized by this handoff.
