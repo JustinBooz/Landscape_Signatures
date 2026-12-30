@@ -1,0 +1,70 @@
+{
+  "schema": "task8_saved_measurement_graph_checkpoint_v1",
+  "completed_at": "2026-12-30T01:54:20.061767+00:00",
+  "status": "complete_at_single_saved_row_engineering_scope",
+  "report": "v2/task8_graph_consumer_20261230.md",
+  "evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task8_graph_consumer_20261230",
+  "observation_id": "apple:10373530999037468135:2147486411:face1",
+  "acceptance": "Exact canonical public graph equality with original operators on identical saved measurements, no words",
+  "canonical_graph_sha256": "1bc7b3dfbed67a9878418f102a1966e854bfef2d2bcf444b7d4ff112c7efc01d",
+  "counts": {
+    "components": 17,
+    "parts": 14,
+    "retained_cells": 993,
+    "single_cell_components": 4
+  },
+  "displayed_edges": 64,
+  "teacher_part_pair_records": 28,
+  "generated_tests": {
+    "passed": 7,
+    "executor": "Sol Medium implementation worker",
+    "command": "conda run -n baukultur_vpr python -m unittest scripts/landscape_qualification/national/test_graph_from_saved_measurements.py -v"
+  },
+  "root_checks": 20,
+  "fable_check_groups": 26,
+  "fable": {
+    "session_id": "f284a93b-ecbc-43fd-b58e-fabb8a8a2219",
+    "status": "exited",
+    "model": "claude-fable-5-2",
+    "list_cost_usd_not_account_credit_measurement": 1.4892252
+  },
+  "resources": {
+    "wall_seconds": 2.0435310719767585,
+    "child_cpu_seconds": 1.121192,
+    "child_rusage_peak_rss_bytes": 765538304,
+    "sampled_tree_peak_vram_bytes": 0,
+    "output_and_cache_bytes": 209703,
+    "sampling_limit": "2 second process-tree samples may miss brief peaks or already-exited grandchildren; rusage includes reaped child descendants. rchar is syscall input incl libraries, not exact model/image logical reads and excludes mmap reads. Output/cache owned bytes are apparent regular-file, symlink-entry and other nondirectory entry sizes; directory inodes and allocated block usage are excluded. Linked-target apparent sizes are metadata-only per-link diagnostics, may count the same target repeatedly, and are never included in owned bytes. CUDA allocator peak belongs in child receipt."
+  },
+  "review_disposition": {
+    "accepted": "Exact reference equality and independent structural checks",
+    "review_check_corrections": "Fable made two CPU invocations although its prompt requested one. It corrected checker ordering and threshold assumptions; both reference graph hashes identical. This deviation is retained, not counted as a second independent review.",
+    "count_correction": "Fable opinion says 24 checks; the actual review.json contains 26 groups. Use machine-readable count.",
+    "limits": "Fable independently checked centroid distance and row displacement; its script does not separately check column displacement, occlusion/touch truth, gaps, similarity, dictionary aggregation or depth summaries. Whole output equality covers their transmission, not independent formula validation."
+  },
+  "unchanged_original_data": true,
+  "new_image_inference": false,
+  "national_production_admitted": false,
+  "successor_authorized": false,
+  "heartbeat": "PAUSED",
+  "sha256": {
+    "v2/task8_graph_consumer_20261230.md": "f8109bb0900d87c3ded3ece8ce6a5e91f5d9455730f71c1d59ee2aecb9b8e4c7",
+    "scripts/landscape_qualification/national/graph_from_saved_measurements.py": "b1d2e00f5ce7efed4d3da4773735105edf26ee27f566e506a85a544161b9e5e5",
+    "scripts/landscape_qualification/national/run_saved_graph_qualification.py": "817e1f4a087a0e786082931fd5f2dced2057453948f6ae7570a73d6262e2f099",
+    "scripts/landscape_qualification/national/test_graph_from_saved_measurements.py": "9257b67306feaac7a60c8b529b11cca397546a2963ca4d20a0c1054f9c31d1b7",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task8_graph_consumer_20261230/input_binding.json": "58aa3692854913e232ddb3a958bc4786b751aefbc6714d147eee2a25917fd3d7",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task8_graph_consumer_20261230/protocol.json": "9d39a121ba9603e8dcdc05eee82fa019e2e04fc359804fbb136a7128f6d60c86",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task8_graph_consumer_20261230/admission.json": "7981165a82a41c2bb3b3215aea4f61affd1bbad263028f8144d67f93bb511506",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task8_graph_consumer_20261230/operation/end.json": "a06a385b6ec79731485eebf3cb464bfc1fe27c720d0a2c23574e3e57a1b89c91",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task8_graph_consumer_20261230/operation/run/public_graph.json": "ce0825cf9daad099f8f970808f26be915b2d551bb4ef894c6c41cf9654729d76",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task8_graph_consumer_20261230/operation/run/completion.json": "e34778dcea79a9d193e1b43e65087ce35cdc0de951974b4a905aa79be1518b82",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task8_graph_consumer_20261230/fable_review/dispatch.json": "4feea757a75d224ff2a26577c3f2327cc2f3950f29d1878006605d94aa02603c",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task8_graph_consumer_20261230/fable_review/receipt.json": "be7ff0fa01af3f4f8214353e04a18d026df6c574dec500303dd934844c32c0b0",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task8_graph_consumer_20261230/fable_review/review.json": "a6766a9eba94c0f3c664feb94eac981c7d130d3776aa8562191d322d8d81c2a1",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task8_graph_consumer_20261230/fable_review/reference_graph.json": "1bc7b3dfbed67a9878418f102a1966e854bfef2d2bcf444b7d4ff112c7efc01d",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task8_graph_consumer_20261230/fable_review/independent_replay.py": "f71a51335b89fe6f887b1ac227ed403857290d3f57f0c92c5f81570f168f2380",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task8_graph_consumer_20261230/fable_review/opinion.md": "6446d96f3c1ea815b4224ae9f1715141e2bea0ff9c6b684b25e4c48f363a6eaf",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task8_graph_consumer_20261230/root_check.py": "786444d0fa5d1eab6280a00d58f987782859506f22ab83230561b614ac4d4319",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task8_graph_consumer_20261230/root_check.json": "b448dbc9c7e15c70505aa30e5b9ed3603d10dd2b3fb9067e807ea578ebfad556"
+  }
+}
