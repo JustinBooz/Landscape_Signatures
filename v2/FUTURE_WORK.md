@@ -1,3 +1,5 @@
+**National pedestrian conditioning is now implemented (30 December 2026).** The [completed checkpoint](national_model_conditioning_20261230.md) supersedes the earlier implementation-only proposals below. A learned network adapter, calibrated fusion, interpreted map layers and an exhaustive national context tensor remain future work. No successor was started.
+
 ## National-model conditioning with pedestrian relationships, 30 December 2026
 
 **Superseded execution boundary, later 30 December:** the user explicitly selected the full national model. The [active national contract](national_network_conditioning_contract_20261230.md) now owns implementation and its stopping point. The earlier Biel-only next artifact below is historical design context, not the current scope. The optional learned residual head remains unrun.

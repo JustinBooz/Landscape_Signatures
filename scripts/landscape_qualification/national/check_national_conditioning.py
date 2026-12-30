@@ -9,6 +9,7 @@ import time
 import resource
 import numpy as np
 import networkx as nx
+from shapely.geometry import LineString, Point
 try:
     from .national_network_conditioning import ROOT, NationalConditioner, save_json
 except ImportError:
@@ -62,9 +63,21 @@ def run(root=ROOT):
     panel_ids = selection['selected_capture_ids']
     picked = np.unique(np.linspace(0, len(panel_ids)-1, 12).astype(int))
     route_records = []
+    projection_records = []
     for index in picked:
         cid = panel_ids[index];row = c.capture_row(cid);a = c.attachments['public'][row]
         edge, measure = int(a['edge_index']), float(a['measure_m']);radius = 250.
+        px, py = float(c.catalog['capture_e'][row]), float(c.catalog['capture_n'][row])
+        point = Point(px, py)
+        near = c.graph._candidates(px, py, 10.)
+        near = near[c.graph.admitted(near, 'public')]
+        expected_min = min(LineString([(c.graph.edges[e]['x0'], c.graph.edges[e]['y0']),
+                                      (c.graph.edges[e]['x1'], c.graph.edges[e]['y1'])]).distance(point) for e in near)
+        selected_edge = c.graph.edges[edge]
+        line = LineString([(selected_edge['x0'], selected_edge['y0']), (selected_edge['x1'], selected_edge['y1'])])
+        errors = [abs(float(line.project(point))-measure), abs(expected_min-float(a['offset_m']))]
+        if max(errors) > 1e-8:raise AssertionError('Independent Shapely projection differs')
+        projection_records.append(dict(capture_id=cid, max_abs_error_m=max(errors)))
         source = c.graph.edges[edge]
         x = source['x0']+(measure/source['length_m'])*(source['x1']-source['x0'])
         y = source['y0']+(measure/source['length_m'])*(source['y1']-source['y0'])
@@ -100,7 +113,7 @@ def run(root=ROOT):
             np.testing.assert_allclose(result['context_variance'][i], variance, rtol=1e-12, atol=1e-10)
         aggregate_records.append(dict(capture_id=cid, donor_count=len(donor_ids), axes=2112, max_abs_error=maximum))
     receipt = dict(status='passed', independent_route_oracle='NetworkX directed bounded graph from compact raw segments',
-                   route_checks=route_records, aggregate_checks=aggregate_records,
+                   route_checks=route_records, projection_checks=projection_records, aggregate_checks=aggregate_records,
                    elapsed_seconds=time.monotonic()-start, peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                    limitation='Shared source geometry/access coding; fixtures separately check OSM policies. No validation of geographic truth or scientific utility.')
     save_json(root/'checks/independent_numerics.json', receipt);print(json.dumps(receipt, indent=2))

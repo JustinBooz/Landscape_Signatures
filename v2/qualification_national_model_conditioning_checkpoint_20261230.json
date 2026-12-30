@@ -1,0 +1,389 @@
+{
+  "schema": "national_model_conditioning_checkpoint/1",
+  "status": "complete_at_nationwide_on_demand_scope",
+  "completed_utc": "2026-12-30T20:35:04.418702+00:00",
+  "model": "9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475",
+  "source_implementation_commit": "5b32856",
+  "execution_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230",
+  "catalog": {
+    "all_released_captures": 9570939,
+    "non_panorama_source": 7398492,
+    "panorama_source": 2172447,
+    "panorama_missing_coordinates": 0,
+    "panorama_no_supported_view": 0,
+    "catalog_rows": 2172447,
+    "score_access_rows": 1945554,
+    "fit_context_rows": 1512761,
+    "test_metadata_only_rows": 226893,
+    "complete_four_supported_rows": 2146196
+  },
+  "national_graph": {
+    "nodes": 17136631,
+    "segments": 17907903,
+    "csr": {
+      "permissive": {
+        "arcs": 34629593,
+        "edges": 17314833,
+        "passable_weak_components": 598740
+      },
+      "public": {
+        "arcs": 32677929,
+        "edges": 16338998,
+        "passable_weak_components": 1436102
+      },
+      "strict": {
+        "arcs": 11884861,
+        "edges": 5942464,
+        "passable_weak_components": 11312433
+      }
+    },
+    "barrier_counts": {
+      "allowed": 63171,
+      "blocked": 13007,
+      "none": 17034712,
+      "unknown": 25741
+    },
+    "turn_restrictions": {
+      "all": 12892,
+      "foot": 0,
+      "implemented": false,
+      "sample": [],
+      "with_graph_way": 0
+    }
+  },
+  "public_attachment_counts": {
+    "ambiguous": 57997,
+    "matched": 1457299,
+    "prohibited": 226545,
+    "unknown": 28859,
+    "unmatched": 348780,
+    "unprocessed": 0,
+    "vertical_ambiguous": 52967
+  },
+  "strict_attachment_counts": {
+    "ambiguous": 26969,
+    "matched": 399903,
+    "prohibited": 226545,
+    "unknown": 1139967,
+    "unmatched": 348780,
+    "unprocessed": 0,
+    "vertical_ambiguous": 30283
+  },
+  "matched_fit_context_captures": 1015378,
+  "query_panel_count": 104,
+  "axes": 2112,
+  "radii_m": [
+    50,
+    100,
+    250,
+    500,
+    1000
+  ],
+  "queries_with_context_by_radius": {
+    "100": 92,
+    "1000": 103,
+    "250": 102,
+    "50": 83,
+    "500": 103
+  },
+  "local_scores_unchanged": true,
+  "weights_changed": false,
+  "new_training": false,
+  "full_all_capture_context_tensor_materialized": false,
+  "independent_numerical_check": {
+    "aggregate_checks": [
+      {
+        "axes": 2112,
+        "capture_id": 1928758,
+        "donor_count": 272,
+        "max_abs_error": 0.0
+      },
+      {
+        "axes": 2112,
+        "capture_id": 7867289,
+        "donor_count": 764,
+        "max_abs_error": 0.0
+      }
+    ],
+    "elapsed_seconds": 75.37929521081969,
+    "independent_route_oracle": "NetworkX directed bounded graph from compact raw segments",
+    "limitation": "Shared source geometry/access coding; fixtures separately check OSM policies. No validation of geographic truth or scientific utility.",
+    "peak_rss_kib": 2210124,
+    "projection_checks": [
+      {
+        "capture_id": 14750,
+        "max_abs_error_m": 1.925211101649893e-10
+      },
+      {
+        "capture_id": 178707,
+        "max_abs_error_m": 1.8728807393841862e-10
+      },
+      {
+        "capture_id": 374138,
+        "max_abs_error_m": 6.92932378143496e-11
+      },
+      {
+        "capture_id": 850175,
+        "max_abs_error_m": 2.0768586850294923e-10
+      },
+      {
+        "capture_id": 982090,
+        "max_abs_error_m": 2.343347738076318e-11
+      },
+      {
+        "capture_id": 1126972,
+        "max_abs_error_m": 1.386932235725169e-10
+      },
+      {
+        "capture_id": 1282190,
+        "max_abs_error_m": 1.8267216905787365e-10
+      },
+      {
+        "capture_id": 1447367,
+        "max_abs_error_m": 9.248692089958155e-12
+      },
+      {
+        "capture_id": 1928758,
+        "max_abs_error_m": 6.227807158865062e-11
+      },
+      {
+        "capture_id": 4049753,
+        "max_abs_error_m": 1.7443690936147505e-10
+      },
+      {
+        "capture_id": 6203586,
+        "max_abs_error_m": 7.890088582485077e-11
+      },
+      {
+        "capture_id": 9816719,
+        "max_abs_error_m": 9.455014549075713e-11
+      }
+    ],
+    "route_checks": [
+      {
+        "capture_id": 14750,
+        "destinations": 48,
+        "max_abs_error_m": 0.0,
+        "oracle_edges": 111,
+        "oracle_nodes": 114,
+        "reachable": 13
+      },
+      {
+        "capture_id": 178707,
+        "destinations": 49,
+        "max_abs_error_m": 0.0,
+        "oracle_edges": 340,
+        "oracle_nodes": 329,
+        "reachable": 13
+      },
+      {
+        "capture_id": 374138,
+        "destinations": 49,
+        "max_abs_error_m": 0.0,
+        "oracle_edges": 77,
+        "oracle_nodes": 82,
+        "reachable": 11
+      },
+      {
+        "capture_id": 850175,
+        "destinations": 49,
+        "max_abs_error_m": 0.0,
+        "oracle_edges": 120,
+        "oracle_nodes": 123,
+        "reachable": 15
+      },
+      {
+        "capture_id": 982090,
+        "destinations": 49,
+        "max_abs_error_m": 0.0,
+        "oracle_edges": 257,
+        "oracle_nodes": 151,
+        "reachable": 20
+      },
+      {
+        "capture_id": 1126972,
+        "destinations": 49,
+        "max_abs_error_m": 0.0,
+        "oracle_edges": 513,
+        "oracle_nodes": 456,
+        "reachable": 6
+      },
+      {
+        "capture_id": 1282190,
+        "destinations": 48,
+        "max_abs_error_m": 0.0,
+        "oracle_edges": 67,
+        "oracle_nodes": 71,
+        "reachable": 12
+      },
+      {
+        "capture_id": 1447367,
+        "destinations": 49,
+        "max_abs_error_m": 0.0,
+        "oracle_edges": 247,
+        "oracle_nodes": 252,
+        "reachable": 13
+      },
+      {
+        "capture_id": 1928758,
+        "destinations": 49,
+        "max_abs_error_m": 0.0,
+        "oracle_edges": 2212,
+        "oracle_nodes": 1654,
+        "reachable": 12
+      },
+      {
+        "capture_id": 4049753,
+        "destinations": 49,
+        "max_abs_error_m": 0.0,
+        "oracle_edges": 334,
+        "oracle_nodes": 292,
+        "reachable": 14
+      },
+      {
+        "capture_id": 6203586,
+        "destinations": 49,
+        "max_abs_error_m": 0.0,
+        "oracle_edges": 2060,
+        "oracle_nodes": 1730,
+        "reachable": 20
+      },
+      {
+        "capture_id": 9816719,
+        "destinations": 49,
+        "max_abs_error_m": 0.0,
+        "oracle_edges": 1538,
+        "oracle_nodes": 1279,
+        "reachable": 16
+      }
+    ],
+    "status": "passed",
+    "checker_source_sha256": "50c78e824fa0aa0764359e66b0a4f79060189a8dfcdba1f6897ec8a58225ab0f"
+  },
+  "derived_storage_bytes": 6423777278,
+  "receipt_bindings": [
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/catalog/manifest.json",
+      "bytes": 10547,
+      "sha256": "8678b6fb8499d668ab691df07f5e4986ba723faec5342715d655db4d42c6fbf2"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/identity/receipt.json",
+      "bytes": 2907,
+      "sha256": "c62be477ef257d820f12af6537e7a63125117a8fe224b8e14f140cc06c3f8244"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/graph/manifest.json",
+      "bytes": 3102,
+      "sha256": "7f49ddb4f754437c3836f5cf493bf0d9891a6c4b74929ea2c2b5364b1d879478"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/graph/verification.json",
+      "bytes": 2802,
+      "sha256": "4f6057bf55a7db273781a71985ea94ff4dc03857993c5e195aad9b3481e328bc"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/graph/performance_pilot.json",
+      "bytes": 628,
+      "sha256": "fcbd2631dc1edc7dc0e31088bb89a1fec9750a023ee55d6979aff3fb02e593b6"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/attachments/public.json",
+      "bytes": 3206,
+      "sha256": "d3db18a73439a9c4cb286a891ea1fc57cd13d7106ad0f644137e1abc6b556b0f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/attachments/strict.json",
+      "bytes": 3205,
+      "sha256": "579abd04a4fba62aefccb5c54d9ea356eccd2713a4766acbce49025d657b5372"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/score_store/verification.json",
+      "bytes": 5356,
+      "sha256": "04d3638043f07fc51d192d3132d3e57077f8557c70ff257018c3f6644f1ba0f5"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/score_store/protected_access_incident.json",
+      "bytes": 1200,
+      "sha256": "05e97bd5975dbc534a0a8569f64b4af183f3fa90318553df87cdda480d8885bf"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/fable_review/receipt.json",
+      "bytes": 193,
+      "sha256": "9dc4b2d0898145081336c52dc8093b4bb3113cb19a25056f3c835a25a019d4fb"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/fable_review/dispositions.md",
+      "bytes": 2831,
+      "sha256": "80dae17d067989f86e509a9a60082b1533e9b6f0b52da7eace1b881d61dd133e"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/checks/source_checks.json",
+      "bytes": 1548,
+      "sha256": "3062480af0f48fc97a87cda8373e5abfcb67e8f4a2801d12d08915b0e62bdf6f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/checks/rotation.json",
+      "bytes": 612,
+      "sha256": "6e2901ba3b4e78946e4fee3e7313a7744d7ff76f11733f94601539ec78b0aba0"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/checks/attachment_accounting.json",
+      "bytes": 968,
+      "sha256": "5c40002b506b36842a2f5f55b1f2d1d5820228e0eacb5ef164c4e274d601d3ea"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/checks/sol_integration_review/review.json",
+      "bytes": 3385,
+      "sha256": "bf841c80dca9ca9f446aec7201e01204d4ec0ebca670ad3a347533ee4da53c07"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/checks/independent_numerics.json",
+      "bytes": 3891,
+      "sha256": "03c129c8226a23b6f8a307e1b9c3d7264dcdc3624c9301efe214cf0376ab3c37"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/panel/selection.json",
+      "bytes": 3159,
+      "sha256": "b44a80901878df6cbae85e814614353a02e0c1e8d850e958936393a1c63d0bb5"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/panel/receipt.json",
+      "bytes": 11947,
+      "sha256": "34675b1ceae761a20e442a33d583b58e2817e5d0d87f8b3cbcaea74ed4f7be35"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/panel/io_lower_bound.json",
+      "bytes": 452,
+      "sha256": "a7e47858f3a39b84f9f1ed4138db201d22e3328b17a5ab50f7718a7c0198c283"
+    }
+  ],
+  "access_incident": {
+    "capture_id": 788969,
+    "original_track": 3,
+    "phase": "initial parity before gate",
+    "scientific_use": false,
+    "untouched_validation_claim": false
+  },
+  "owned_workers_running": 0,
+  "heartbeat": "PAUSED",
+  "next_task_started": false,
+  "panel_io_lower_bound": {
+    "pid": 2340524,
+    "meter": "Linux process cumulative /proc/PID/io; polling began during panel; final sample is a lower bound",
+    "sampling_seconds": 3,
+    "samples": 87,
+    "last_sample_unix": 1798662827.3059208,
+    "cumulative_counters": {
+      "rchar": 9455421335,
+      "wchar": 38532084,
+      "syscr": 76249,
+      "syscw": 4098,
+      "read_bytes": 31378809344,
+      "write_bytes": 38825984,
+      "cancelled_write_bytes": 0
+    },
+    "process_exited": true
+  },
+  "latency_limit": "Cold panel queries reached103.9s; dense3.2km full-axis query91.3s. Interactive latency not certified."
+}
