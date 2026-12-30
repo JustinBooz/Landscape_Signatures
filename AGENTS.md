@@ -26,6 +26,17 @@ decisions, contradictions and synthesis. Delegate independent bounded work:
   Standard service. Explicitly set worker model and effort when the active tool
   requires it; avoid full-history inheritance of Astra Ultra.
 
+**Budget attribution (user correction, 2026-12-30).** The user did not set the
+coordinator's per-call dollar limits. No user-set monetary cap is established
+by the request to conserve credits. Use economical models, finite task scopes
+and justified resource safeguards; do not invent dollar stopping rules that
+interrupt authorized work. Label any coordinator estimate or operational limit
+with its source and rationale, and distinguish it from user instructions and
+actual account/platform limits. Exceeding a coordinator-selected threshold is
+not a breach of a user-set budget. Report list-price estimates separately from
+actual charges or account credits. Existing task boundaries, data protection,
+physical resource limits and the restriction on paid compute remain in force.
+
 Run at most **three workers concurrently**, counting brokered Claude workers;
 the coordinator is separate. No recursive delegation or duplicate workers.
 The user explicitly permits multiple Fable workers (2026-12-29). Within an
