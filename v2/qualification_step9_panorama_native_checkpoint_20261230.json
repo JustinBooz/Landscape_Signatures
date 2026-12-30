@@ -21,8 +21,8 @@
     },
     {
       "path": "/home/jubooz/landscape_signatures/v2/step9_panorama_native_instrument_20261230.md",
-      "bytes": 16488,
-      "sha256": "b994121b07a3075ccf58d2ebd23068237743ecea0411ca373d5808960e98b8d7"
+      "bytes": 20753,
+      "sha256": "cdf1ef06403784a014eb2a3da5e24aede2763588841ab2a077f90a8c2911b6f7"
     }
   ],
   "evidence": [
@@ -108,7 +108,6 @@
     "Family-specific image adapters",
     "Whole-image rotation and tilt qualification",
     "Attention-edge and spherical-graph aggregation",
-    "New panorama-native H/Q readout fit",
     "Independent capture and geographic validation"
   ],
   "new_scientific_effects": false,
@@ -117,5 +116,39 @@
   "existing_data_deleted": false,
   "heartbeat": "PAUSED",
   "automatic_successor": false,
-  "national_goal_complete": false
+  "national_goal_complete": false,
+  "cache_reuse_clarification": {
+    "at": "2026-12-30T12:40:16.161688+00:00",
+    "status": "reuse_first_design_and_source_audit_complete_adapter_unrun",
+    "all_view_support": "Previously accepted1152views288captures; no repeated feature reads",
+    "pose_check": "One four-face metadata spot-check; original producer face-to-ray mapping remains to verify",
+    "new_inference": false,
+    "new_fit_required_for_reuse": false,
+    "next": "CPU coordinate/readout adapter over existing five-family crops after original relative pose binding",
+    "evidence": [
+      {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_crop_reuse_20261230/source_reuse.json",
+        "bytes": 10042,
+        "sha256": "84a4ce1b09f9828d59e9dead7fa34508a7399f93fd6e43d05935c7794ae79151"
+      },
+      {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_crop_reuse_20261230/fable/receipt.json",
+        "bytes": 453,
+        "sha256": "edfd199f3366047de1f1aa70e6f646686fb3329375ae1bb9ad3b30bbaef33180"
+      },
+      {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_crop_reuse_20261230/fable/opinion.md",
+        "bytes": 3118,
+        "sha256": "a5f054455f5885a66fd7a6e44bb2b02af43b2d0f8a94c9afee0e2ed9808edf38"
+      },
+      {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_crop_reuse_20261230/fable/disposition.json",
+        "bytes": 1298,
+        "sha256": "67bdddcd41829f33f9ace92b1d3201150516d50b95a004b5b3a69d760d4fff48"
+      }
+    ]
+  },
+  "optional_not_selected": [
+    "New global panorama H/Q fit; not required to reuse crop-local scores"
+  ]
 }

@@ -45,9 +45,33 @@ This distinguishes raster sampling density from visible angular extent. It does 
 
 The local feature field should move consistently when the panorama turns; the final location descriptor should stay unchanged. This is the distinction between an equivariant field and an invariant readout. Position is retained through elevation and relative angles, not through a fixed north-facing cell label.
 
+## Reuse the existing perspective-crop measurements first
+
+**30 December clarification:** the user points out that the panoramas are already decomposed into 90° perspective crops. Those are the first measurement substrate to reuse. The previous description overstated the need for new extraction and a new H/Q fit. The primary next job is a **cached-measurement coordinate/readout adapter**, not wholesale re-extraction.
+
+The accepted selected-cohort audit already found all five families on 1,152 views from 288 four-view Mapillary panorama captures. It retains face-level dense and sparse vectors, 64 regional dense tokens and ordered sparse rows per face, local attention summaries/support and local graph records. Thus there are up to **256 regional cells per four-view capture**, not 64 cells across the whole panorama. This establishes available measurements for this cohort, not national cache completeness or certified pose for every row.
+
+An 8 × 8 grid **inside a perspective face** has a recoverable angular footprint when its projection and pose are known. This differs from applying one 8 × 8 grid across an equirectangular panorama. With face rotation R_j and calibrated image-plane coordinates (u,v), its ray is R_j(1,u,v)/sqrt(1+u²+v²). A common unknown compass rotation of all faces cancels in the invariant readout. Neither a north heading nor a new backbone run is needed for that coordinate change.
+
+The source audit confirms stored view slots, panorama IDs, sample-key suffixes, image identities and recorded 90° horizontal FOV. Its direct metadata spot-check covered one four-face capture; it is not a pose census. The remaining concrete prerequisite is to verify the original producer's **img1/img2 and suffix-to-ray mapping**, including rotation direction, rather than assuming that a suffix or slot number proves it. Estimated MoGe gravity is retained as estimated, not certified leveling.
+
+| Cached measurement | Reuse in the new readout | Information that is not recreated |
+|---|---|---|
+| Face-global dense, sparse and H/Q vectors | Keep as four ordered, positioned face measurements; use invariant ring summaries as coarse references | Internal positions lost in a global vector |
+| Regional dense and sparse cells | Map each face-local cell footprint and value into the relative spherical frame; compute position-sensitive invariants | Finer structure or exact area-weighted averaging already lost inside a raster-pooled cell |
+| Attention and graph records | Map saved node/patch supports and preserve observed within-face relations and missingness | Unmeasured cross-face attention, depth or graph edges |
+
+Preserve all saved values and precision. Angular weights correct the new aggregation of cell measurements; they do not retroactively change how the old cell feature was encoded or pooled. The old Q coordinates remain valid crop-local measurements and can be reused that way. Only choosing a new globally fitted panorama-Q model would require a new fit; such a fit is **not a prerequisite for reuse**.
+
+There are two separate invariance claims. Changing the azimuth origin while keeping the stored fields fixed has an exact geometric solution. Moving the original crop boundaries to another phase can change encoded features and must be measured. Test that residual on a small retained panorama subset with a few additional off-grid crops if required; do not re-extract the corpus in advance. Simply averaging the four face vectors removes ordering, so retain positions before forming the configuration readout.
+
+Four level 90° square perspective faces cover a full horizontal turn but not the full sphere. Their continuous complete elevation band is ±atan(1/sqrt(2)), about ±35.3°, before masks; this is a geometric example conditional on the verified projection, not a coverage claim about every stored capture. Keep actual footprints and declared common support. Missing zenith/nadir measurements and cross-face relations remain missing.
+
+The reuse audit and focused Claude critique are bound in the checkpoint. No feature values or new images were read for this clarification. The current family-presence result is reused, not replayed.
+
 ## One angular substrate, five distinct measurements
 
-Use overlapping, calibrated tangent views from the panorama to feed existing perspective-trained encoders. Each token has a known spherical footprint and view context. Partition-of-unity area weights prevent overlap from counting the same angular support repeatedly, but averaging context-dependent feature values is itself a new operation requiring qualification. Encode sparse features in their frozen native domain before any new aggregation.
+Start with the existing calibrated perspective crops and saved family outputs. Additional tangent views are reserved for a measured coverage gap or the small crop-phase qualification. Bind each retained token or cell to its spherical footprint and view context. Partition-of-unity area weights prevent overlap from counting the same angular support repeatedly, but averaging context-dependent feature values is itself a new operation requiring qualification. Encode sparse features in their frozen native domain before any new aggregation.
 
 Tangent views reduce projection distortion; they do not automatically make a transformer yaw-equivariant. View-grid phase, within-view position, footprint size and interpolation remain measurement factors. Near the zenith/nadir, yaw becomes in-plane view rotation, so scalar feature transport there needs its own test. Unsupported polar configuration must remain explicitly unqualified rather than being silently dropped.
 
@@ -106,13 +130,13 @@ Masked observations describe their declared support. Dividing by observed area d
 |---|---|---|
 | Source and construct correction | Exact family interfaces, panorama-only eligibility, spherical position contract | Written; source audit and Claude Fable design opinion complete |
 | Geometry primitive | Known-answer yaw, pole, seam, support and same-content rearrangement tests | Implemented and tested; independent check recorded in checkpoint |
-| Retained-image integration | All five family adapters on a small fixed panorama fixture, footprint/coverage receipts, full measured cost | Unrun |
+| Cached-measurement integration | Verify original face poses, map existing five-family values into a relative spherical frame, and measure the CPU readout cost | Unrun; family presence already checked |
 | End-to-end qualification | Off-grid yaw, view-grid phase, angular-resolution and leveling sensitivities, with configuration-retention controls | Unrun |
 | Broader collection and inference | Panorama-only allocation, independent acquisition support and the Step 9 scientific comparison | Unrun under the new instrument |
 
-The next dataful job should start with the four already retained panorama sources used by the Package B projection fixture, checked against the new coverage/leveling contract. This is a compatibility fixture, not an independent landscape test. Freeze the exact number of views and inference calls before launch; do not extrapolate the old 16-view timing to a whole-sphere, five-family pass.
+The next dataful job should bind the original crop producer's face poses and construct one CPU readout from the existing five-family cache, using the already selected development population and avoiding another support census. Start with one four-face fixture, then a fixed small subset. The source-to-crop transform is the unresolved mapping, not a demand for reliable compass metadata.
 
-First use one common angular-resolution tier and a fixed set of yaw offsets that includes non-grid offsets. Compare the *same pixels and same physical rays* under a controlled change of coordinate origin. Separately vary the tangent-view grid origin while covering the same sphere. Those are different tests. Preserve all outcomes, including model mask failures. If adapters cannot produce comparable support, the deliverable is the concrete failed contract and remedy, not a surrogate family label.
+A separate small retained-panorama test can measure off-grid crop-phase effects if the necessary cached offsets are absent. Freeze its extra-view count, angular resolution and source identities before running encoders. Reuse unchanged original crops and cached outputs. No whole-sphere re-extraction, new SAE or new H/Q fit is automatically required. Preserve mask failures, actual view support and missing cross-face relations.
 
 Only after this integration is measured can the complete 48-panorama development panel support a fixed, explicitly registered family comparison. It must report yaw residual, true configuration sensitivity, support/missingness, acquisition baselines and measured cost separately. No numerical pass cutoff or sample-size claim is invented here; numerical geometry tolerances test arithmetic, while a scientific tolerance needs an explicit effect-resolution rationale before held-out testing.
 

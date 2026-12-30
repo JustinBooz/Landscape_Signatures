@@ -11,7 +11,7 @@ The execution contract below records the completed phase's objective and limits.
 
 **30 December extension within Step 9:** the approved broader collection/confound plan has completed [Package A](broadening_collection_design_20261230.md). [Package B](broadening_measurement_qualification_20261230.md) subsequently completed its finite retained-image diagnostic, with conditional family routes and remaining producer/registration limits. Package C is the next manual collection decision; this does not authorize measurement of unsupported relationship or heading-independent outcomes. The national objective remains unfinished; no heartbeat restart or automatic successor.
 
-**Current selected subtask, 30 December:** [panorama-native instrument development](step9_panorama_native_instrument_20261230.md) replaces the planar 8 × 8 position system for the broader Step 9 comparison. Panorama-only eligibility and qualified angular support now precede collection. The geometry core is implemented; full five-family image integration remains the next concrete test.
+**Current selected subtask, 30 December:** [panorama-native instrument development](step9_panorama_native_instrument_20261230.md) replaces the planar 8 × 8 position system for the broader Step 9 comparison. Panorama-only eligibility and qualified angular support now precede collection. The geometry core is implemented; the next concrete test is a CPU coordinate/readout adapter over existing four-face five-family caches after verifying the original crop poses. New image extraction is limited to a concrete support gap or a small off-grid crop qualification.
 
 ### Programme position: Step 9 (user correction, 30 December)
 
