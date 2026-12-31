@@ -1,0 +1,593 @@
+{
+  "schema": "step13_hq_scale_checkpoint/1",
+  "status": "complete_reviewed_descriptive_development_scope",
+  "completed_utc": "2026-12-31T12:15:26.414713+00:00",
+  "task": 13,
+  "component": "existing-bank H/Q scale variation",
+  "protocol": "v2/step13_scale_variation_protocol_20261231.md",
+  "report": "v2/step13_scale_variation_results_20261231.md",
+  "authoritative_evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_scale_variation_20261231",
+  "authoritative_moments": "/media/jubooz/DISK_1/landscape_step13_work_20261231",
+  "population": {
+    "capture_count": 2829796,
+    "base_group_count": 123262,
+    "admitted_status": "safe_fit_descriptive_eligible_verified",
+    "excluded_unique": 6741143,
+    "source_code_names": [
+      "google",
+      "mapillary_pano",
+      "mapillary_pano_ch",
+      "apple",
+      "commons",
+      "flickr",
+      "mapillary_sequence",
+      "mapillary_expansion"
+    ],
+    "model": "9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475",
+    "coordinate_lineage": "October regional-atom model frozen affine theta; H 0:2048, Q 2048:2112",
+    "groups_index_sha256": "edcbb2ca7c171bc4d81aa4dfde9ca307586f67792ec38eb647a2f2e163154b6c",
+    "roster_sha256": "c220b176d92647b914159bad9d653739e74230b458cfd061e45b9959b6285ef3"
+  },
+  "eligible_views": 5047131,
+  "scales_m": [
+    500,
+    1000,
+    2000,
+    5000
+  ],
+  "source_bindings": {
+    "roster_sha256": "c220b176d92647b914159bad9d653739e74230b458cfd061e45b9959b6285ef3",
+    "plan_sha256": "3eb590861d9c02ffb5147f13ec43fcc361d125823d1b17fc5ef4d6587f2993c2",
+    "axes_sha256": "48af656b81e4d8787be900145a847f69847b7abd48b9c8f0944783d48d2d8528",
+    "protocol_sha256": "4203687acdcdba8fa15204c33ab5bd6777451afdfe6691e1cb23b19258e5de9a",
+    "model": "9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475",
+    "rows": 2829796,
+    "groups": 123262,
+    "source": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/scale_run.py",
+    "source_script_sha256": "aaa6469e83db2846521f7601d1610425c6d0a15125c911557397acbbc8d85d0f"
+  },
+  "retained_moment_bindings_reused_from_complete_receipt": [
+    {
+      "path": "/media/jubooz/DISK_1/landscape_step13_work_20261231/mean.npy",
+      "bytes": 2082634880,
+      "sha256": "b1a871cbd4695c1877ba20eee217ec3fb2ff3c765875f7858387e35db1a0d879"
+    },
+    {
+      "path": "/media/jubooz/DISK_1/landscape_step13_work_20261231/m2.npy",
+      "bytes": 2082634880,
+      "sha256": "848932a288915539b6edd7ccef2f0008b131cce12a8fe01b6ecf6580d4b97794"
+    },
+    {
+      "path": "/media/jubooz/DISK_1/landscape_step13_work_20261231/n.npy",
+      "bytes": 986224,
+      "sha256": "76018ce97e3ecdc309ab3f68d4a2e9257a3701804f7a1ed492370c2afd0d3002"
+    },
+    {
+      "path": "/media/jubooz/DISK_1/landscape_step13_work_20261231/groups.npz",
+      "bytes": 1972704,
+      "sha256": "edcbb2ca7c171bc4d81aa4dfde9ca307586f67792ec38eb647a2f2e163154b6c"
+    },
+    {
+      "path": "/media/jubooz/DISK_1/landscape_step13_work_20261231/progress.json",
+      "bytes": 108440,
+      "sha256": "5ac74b5f47b370206cbc0cc8ddb253461595c9a22de0abbfb8f35339cceaf575"
+    },
+    {
+      "path": "/media/jubooz/DISK_1/landscape_step13_work_20261231/binding.json",
+      "bytes": 664,
+      "sha256": "7250e657f76c1afe171879de147a97d3bf3077b2eb00cf55c6aea2c34b9ffb72"
+    }
+  ],
+  "owned_sources_and_products": [
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/scale_population.py",
+      "bytes": 18873,
+      "sha256": "6e08dcddff49832e9b9b80150ab92a6bf6cfdc88a719a76832dcb0d63dd3d184"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/scale_run.py",
+      "bytes": 9684,
+      "sha256": "aaa6469e83db2846521f7601d1610425c6d0a15125c911557397acbbc8d85d0f"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/scale_moments.py",
+      "bytes": 12716,
+      "sha256": "db0df4dd8acd0ec7e7c067f67776a78521fd51864a6d8a230fd98765d253f15b"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/scale_uncertainty.py",
+      "bytes": 12140,
+      "sha256": "5adfe18335c4708af11397849c9620845f3428af2fdb42aebeef506ee27c999a"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/scale_report.py",
+      "bytes": 22425,
+      "sha256": "2ebcb2bb3cdce120d8e62139de4a02973fa4c60dff08b30106b02ac0d8334bec"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_scale_moments.py",
+      "bytes": 9401,
+      "sha256": "2ac7c094ab0dba020d09ee5cbe1a9aea4cc732afeb828d3155013f1b52fd0e34"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_scale_uncertainty.py",
+      "bytes": 4658,
+      "sha256": "c8b288e7f429448b1288b118a6c4e1febec022115ab2a4329e59a819f8197370"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/step13_scale_variation_protocol_20261231.md",
+      "bytes": 6941,
+      "sha256": "4203687acdcdba8fa15204c33ab5bd6777451afdfe6691e1cb23b19258e5de9a"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/step13_scale_variation_results_20261231.md",
+      "bytes": 15551,
+      "sha256": "18348a658c0c6a91c190297517c5bfb7b20b7b706615945d4ccdd6f29d9fc6e3"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/assets/step13_scale_variation_20261231.json",
+      "bytes": 255582,
+      "sha256": "ec8032b965866b3aa183c780dafafa757d015b54e1562744d3fdcc577696da54"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/assets/step13_scale_variation_20261231.png",
+      "bytes": 141194,
+      "sha256": "ae270f0f0dd57fce73fc099d3a2777f339c974e4b47a403c896f03ae3c8f96fc"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/assets/step13_scale_variation_20261231.svg",
+      "bytes": 63749,
+      "sha256": "f4794a264f569c6c3e442eaa2dc69bab740ec8aa372b0c9f3f6eee0cfc69b88f"
+    }
+  ],
+  "receipts": [
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_scale_variation_20261231/registration.json",
+      "bytes": 2248,
+      "sha256": "b70daaeb6c938b615ca6e7dadbf6f937f1efac39f1b1e3cce8f674ac686e5177"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_scale_variation_20261231/population/admitted_population.json",
+      "bytes": 245795,
+      "sha256": "ec94f9d046173f89a783c051e8e0dbeb39c1b22a1b8586895aefc614ce4004e8"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_scale_variation_20261231/full_admission.json",
+      "bytes": 1169,
+      "sha256": "716a308760f7465df44935984adc3c84587d1c5f3027eef9f205aa48d59f6129"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_scale_variation_20261231/resources_before.json",
+      "bytes": 676,
+      "sha256": "e8b7b185f0ed4405d5f21b51fa25243ed77d885c1f2dfeec333b304c5ebd87a9"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_scale_variation_20261231/run/complete.json",
+      "bytes": 2159,
+      "sha256": "b2f3cddf6b579c98466f7df8570e527a9341a87d5d64c27458b8fe1ca99ace74"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_scale_variation_20261231/independent/preflight.json",
+      "bytes": 4329,
+      "sha256": "fdd1b88832fd4baa437c60fd9e7f618c3e66c3712e274ef56dea29a4ea0ac11c"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_scale_variation_20261231/independent/actual_review.json",
+      "bytes": 3041,
+      "sha256": "a9846156ad2515fd97872fd83c83e6bb54a1208a1e1c41afdad31599ac3dc52b"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_scale_variation_20261231/independent/final_review.json",
+      "bytes": 15663,
+      "sha256": "5653951be49a9cc7fd1a1b0af96e4a2faa7ed93992105eade5bc3a6c7712c382"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_scale_variation_20261231/independent/check_core.py",
+      "bytes": 2349,
+      "sha256": "168ec516e2ba9606b1b46cf961aa57ace294a64c26cd82de28186608cb146877"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_scale_variation_20261231/independent/check_actual.py",
+      "bytes": 6647,
+      "sha256": "1477d6c2c273f73c798ac5ec6dc34bd9966d99e182c041471e73324e166b4ef5"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_scale_variation_20261231/independent/check_final.py",
+      "bytes": 10012,
+      "sha256": "63f68b733b9387b8920fb3786445f35f9580e0753a6b6b62c000d891eb469e9c"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_scale_variation_20261231/fable/review.md",
+      "bytes": 4628,
+      "sha256": "5835d89004bb596e1504949aca3b9f5515946c7e169b9b503b753df065102cda"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_scale_variation_20261231/fable/disposition.json",
+      "bytes": 661,
+      "sha256": "70831a117ce6df39b7adb10de7b44c4d7e324d8b540ebf376e0d179f084edd43"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_scale_variation_20261231/fable/cost_receipt.json",
+      "bytes": 451,
+      "sha256": "c776a241a947cc6f91854cad28b4004851be920b4225c4b4d676e75d9e0b1571"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_scale_variation_20261231/fable_final/review.md",
+      "bytes": 4367,
+      "sha256": "1e9b1b56fc5c14693c2ca492c050550e58274c3cbf0cfcb080038c75d8c9923f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_scale_variation_20261231/fable_final/disposition.json",
+      "bytes": 1286,
+      "sha256": "c72df228db9b48c845c5fefcd3aa0ed8b61e2f4391da0a82ca9cda12b7d90063"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_scale_variation_20261231/fable_final/cost_receipt.json",
+      "bytes": 532,
+      "sha256": "d90299663ad9660079d8ab7010f7fc4a0885eeb2e930518dd1e4bf9ba588e737"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_scale_variation_20261231/block_mass_summary.json",
+      "bytes": 467,
+      "sha256": "a5459ee50007018939b47358cb29e1dd0dddd2b2cec29447569ac714b5a97117"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_scale_variation_20261231/full_time.txt",
+      "bytes": 1013,
+      "sha256": "60e18b31785a5a7354f49fddfe5a13d149855f2b57afa9fde5b49b6d276ffb1f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_scale_variation_20261231/report_time.txt",
+      "bytes": 846,
+      "sha256": "ea648c2040f93d1d9875cc217a7bf755e08f4d63132b0ec9d9c21f576b4e0707"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_scale_variation_20261231/core/implementation_notes.md",
+      "bytes": 3570,
+      "sha256": "4d7aed19a53706379e236bdb33f05771af6769657414f274893e7bb228003326"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_scale_variation_20261231/core/uncertainty_implementation_notes.md",
+      "bytes": 2835,
+      "sha256": "9adf63d8c441d85f10b5fcb0d839c0350a58a21b0be4cd494facb2818eda1d53"
+    }
+  ],
+  "primary": {
+    "scales": {
+      "500": {
+        "capture_mass": 2829796.0,
+        "cell_count": 50640,
+        "singleton_cell_count": 5001,
+        "cell_size_quantiles_0_25_50_75_100": [
+          1.0,
+          4.0,
+          11.0,
+          28.0,
+          17523.0
+        ],
+        "max_abs_centered_merge_drift": 4.43833414465189e-10,
+        "independent_global_comparison": {
+          "max_abs_mean_difference": 1.3617579286417936e-16,
+          "max_abs_m2_difference": 4.2928149923682213e-10,
+          "independent_global_n": 2829796
+        },
+        "families": {
+          "H": {
+            "within_trace": 332724.5376480627,
+            "between_trace": 222512.5168108416,
+            "total_trace": 555237.0544589043,
+            "within_over_total": 0.5992477176659491,
+            "between_over_total": 0.40075228233405086,
+            "coordinate_between_share_quartiles_0_25_50_75_100": [
+              0.0937627883140023,
+              0.14413217595665634,
+              0.1558248088673314,
+              0.1729757915953362,
+              0.7251482950552112
+            ],
+            "positive_total_coordinates": 2048,
+            "zero_total_coordinates": 0,
+            "coordinate_count": 2048
+          },
+          "Q": {
+            "within_trace": 116842.93990496604,
+            "between_trace": 76368.98554964781,
+            "total_trace": 193211.92545461387,
+            "within_over_total": 0.6047397935196958,
+            "between_over_total": 0.39526020648030413,
+            "coordinate_between_share_quartiles_0_25_50_75_100": [
+              0.13603994302484823,
+              0.18067259201493546,
+              0.21296923796969897,
+              0.2684439987633821,
+              0.6484424272897326
+            ],
+            "positive_total_coordinates": 64,
+            "zero_total_coordinates": 0,
+            "coordinate_count": 64
+          }
+        },
+        "random_label_reference": 0.017894935852243714
+      },
+      "1000": {
+        "capture_mass": 2829796.0,
+        "cell_count": 17377,
+        "singleton_cell_count": 1075,
+        "cell_size_quantiles_0_25_50_75_100": [
+          1.0,
+          10.0,
+          32.0,
+          94.0,
+          34874.0
+        ],
+        "max_abs_centered_merge_drift": 1.5643308870494366e-10,
+        "independent_global_comparison": {
+          "max_abs_mean_difference": 1.5959455978986625e-16,
+          "max_abs_m2_difference": 1.0186340659856796e-10,
+          "independent_global_n": 2829796
+        },
+        "families": {
+          "H": {
+            "within_trace": 369185.6807980968,
+            "between_trace": 186051.37366080718,
+            "total_trace": 555237.054458904,
+            "within_over_total": 0.6649154227609682,
+            "between_over_total": 0.3350845772390319,
+            "coordinate_between_share_quartiles_0_25_50_75_100": [
+              0.05505848822636905,
+              0.09242962440570096,
+              0.1022728738519938,
+              0.11721983060651878,
+              0.6530664816003455
+            ],
+            "positive_total_coordinates": 2048,
+            "zero_total_coordinates": 0,
+            "coordinate_count": 2048
+          },
+          "Q": {
+            "within_trace": 128387.68245948479,
+            "between_trace": 64824.2429951288,
+            "total_trace": 193211.92545461358,
+            "within_over_total": 0.6644915015333445,
+            "between_over_total": 0.33550849846665565,
+            "coordinate_between_share_quartiles_0_25_50_75_100": [
+              0.10137598828771886,
+              0.13468692729032447,
+              0.1673429757938147,
+              0.21622953598118594,
+              0.5834878983054705
+            ],
+            "positive_total_coordinates": 64,
+            "zero_total_coordinates": 0,
+            "coordinate_count": 64
+          }
+        },
+        "random_label_reference": 0.0061403741260409326
+      },
+      "2000": {
+        "capture_mass": 2829796.0,
+        "cell_count": 5423,
+        "singleton_cell_count": 172,
+        "cell_size_quantiles_0_25_50_75_100": [
+          1.0,
+          29.0,
+          114.0,
+          341.0,
+          72014.0
+        ],
+        "max_abs_centered_merge_drift": 2.0372681319713593e-10,
+        "independent_global_comparison": {
+          "max_abs_mean_difference": 6.331740687315346e-17,
+          "max_abs_m2_difference": 8.36735125631094e-11,
+          "independent_global_n": 2829796
+        },
+        "families": {
+          "H": {
+            "within_trace": 403952.2437079451,
+            "between_trace": 151284.81075095898,
+            "total_trace": 555237.0544589041,
+            "within_over_total": 0.7275311337093834,
+            "between_over_total": 0.2724688662906167,
+            "coordinate_between_share_quartiles_0_25_50_75_100": [
+              0.03138883338054797,
+              0.05705881472249755,
+              0.06475018354198128,
+              0.07676774902589631,
+              0.5603732210458054
+            ],
+            "positive_total_coordinates": 2048,
+            "zero_total_coordinates": 0,
+            "coordinate_count": 2048
+          },
+          "Q": {
+            "within_trace": 140456.16388237663,
+            "between_trace": 52755.76157223699,
+            "total_trace": 193211.9254546136,
+            "within_over_total": 0.7269539059346026,
+            "between_over_total": 0.2730460940653975,
+            "coordinate_between_share_quartiles_0_25_50_75_100": [
+              0.07587222008625792,
+              0.0973409554277889,
+              0.12107034502071368,
+              0.1739969454052564,
+              0.4986127186320716
+            ],
+            "positive_total_coordinates": 64,
+            "zero_total_coordinates": 0,
+            "coordinate_count": 64
+          }
+        },
+        "random_label_reference": 0.001916039854477091
+      },
+      "5000": {
+        "capture_mass": 2829796.0,
+        "cell_count": 1119,
+        "singleton_cell_count": 12,
+        "cell_size_quantiles_0_25_50_75_100": [
+          1.0,
+          156.5,
+          617.0,
+          1962.5,
+          185126.0
+        ],
+        "max_abs_centered_merge_drift": 9.458744898438454e-11,
+        "independent_global_comparison": {
+          "max_abs_mean_difference": 2.2551405187698492e-17,
+          "max_abs_m2_difference": 8.731149137020111e-11,
+          "independent_global_n": 2829796
+        },
+        "families": {
+          "H": {
+            "within_trace": 441371.5374927001,
+            "between_trace": 113865.51696620381,
+            "total_trace": 555237.0544589038,
+            "within_over_total": 0.794924499271452,
+            "between_over_total": 0.20507550072854805,
+            "coordinate_between_share_quartiles_0_25_50_75_100": [
+              0.014892790114149861,
+              0.027781001341440438,
+              0.033210553257337,
+              0.04128556592817304,
+              0.44413214440373305
+            ],
+            "positive_total_coordinates": 2048,
+            "zero_total_coordinates": 0,
+            "coordinate_count": 2048
+          },
+          "Q": {
+            "within_trace": 154901.3846239271,
+            "between_trace": 38310.54083068648,
+            "total_trace": 193211.92545461358,
+            "within_over_total": 0.8017175143793812,
+            "between_over_total": 0.19828248562061873,
+            "coordinate_between_share_quartiles_0_25_50_75_100": [
+              0.04383049758479616,
+              0.06336966595165663,
+              0.08407945482607176,
+              0.11691007816909287,
+              0.3790314711708657
+            ],
+            "positive_total_coordinates": 64,
+            "zero_total_coordinates": 0,
+            "coordinate_count": 64
+          }
+        },
+        "random_label_reference": 0.00039508162252035924
+      }
+    }
+  },
+  "common_support": {
+    "base_common_cell_count": 23327,
+    "raw_capture_count": 336414.0,
+    "raw_captures_by_provider": {
+      "0": 186109.0,
+      "3": 150305.0
+    },
+    "effective_mass": 336414.0,
+    "selected_base_group_count": 46654,
+    "min_captures_per_provider_per_base_cell": 2,
+    "weight_rule": "each selected 500 m cell retains raw mass, split equally among providers",
+    "provider_names": [
+      "google",
+      "apple"
+    ],
+    "overlap_capture_loss_from_primary": 2493382.0
+  },
+  "block_mass": {
+    "block_count": 1094,
+    "capture_count": 2829796,
+    "max_capture_mass_fraction": 0.06823919462745724,
+    "inverse_sum_squared_mass_fractions": 83.02801219088923,
+    "block_capture_count_quantiles_0_25_50_75_100": [
+      1.0,
+      168.0,
+      630.0,
+      1934.75,
+      193103.0
+    ],
+    "resample_max_mass_share_range": [
+      0.036284283280202265,
+      0.24444392402988221
+    ],
+    "resample_effective_block_count_range": [
+      15.177005777580453,
+      107.07923717213603
+    ]
+  },
+  "numerical_review": {
+    "status": "passed",
+    "checks": [
+      "primary_500",
+      "primary_1000",
+      "primary_2000",
+      "primary_5000",
+      "common_google_apple_5000",
+      "equal_base_cell_mass_500"
+    ],
+    "max_primary_trace_discrepancy": 4.656612873077393e-10,
+    "resources": {
+      "wall_seconds": 11.572832018136978,
+      "peak_rss_bytes": 4215816192
+    },
+    "read_cost": {
+      "moment_and_index_file_bytes": 4168228688,
+      "metadata_bytes": 257741,
+      "raw_scores_or_images_read": 0
+    },
+    "source_pilot": "202 selected original cache rows and138row shared group independently replayed; label-free pilot global check passed"
+  },
+  "resources": {
+    "pilot_wall_seconds": 5.78632665,
+    "remaining254_shards_wall_seconds": 526.052324295044,
+    "fullpass_peak_rss_bytes": 6371651584,
+    "report": {
+      "elapsed_seconds": 43.32894543209113,
+      "peak_rss_bytes": 9854939136,
+      "numeric_work_storage": "existing full-coordinate read-only memmaps; no new national tensor"
+    },
+    "retained_moment_bytes": 4168337792,
+    "eligible_roster_bytes": 101874926,
+    "full_invocation_filesystem_input_bytes": 81121796096,
+    "full_invocation_filesystem_output_bytes": 124257566720,
+    "io_basis": "GNU time filesystem units512bytes; includes transactional write traffic; not retained capacity",
+    "metadata_logical_read_estimate_bytes": 8076080152,
+    "metadata_peak_rss_and_physical_IO": "not measured; guards are not measurements",
+    "new_images": 0,
+    "new_models": 0,
+    "paid_compute": false,
+    "source_data_retired": false
+  },
+  "agents": {
+    "population": "gpt-6-sol medium /root/scale_population_binding",
+    "numerical_core_and_report": "gpt-6-sol medium /root/step10_runner",
+    "independent_review": "gpt-6-sol medium /root/scale_basis_binding",
+    "second_opinion": {
+      "model": "claude-fable-5-2",
+      "effort": "medium",
+      "session_id": "913e7248-0117-48d0-b9cd-e7b36395f459",
+      "role": "design and interpretation; not final numeric data replay"
+    },
+    "active_workers": []
+  },
+  "operational_exceptions": {
+    "source_lookup": "Population worker initially read256small sidecars beyond8-reference allowance; about105KiB,nofeatures; recorded separately.",
+    "coordination": "A completed worker was briefly reactivated for digest repair while two Sol workers and Fable were active; interrupted promptly before substantive new work, root repaired transcription.",
+    "targeted_test_correction": "Large-offset generated resampling fixture failed overly strict fixed guard; one diagnosed scale-aware rounding guard correction before national outcomes. Estimands unchanged.",
+    "fable_output_length": "706 words versus650 requested; recorded, no retry",
+    "fully_compliant_operational_run": false,
+    "numerical_acceptance": "passed separately"
+  },
+  "allowed_claim": "Observed within/between geographic-cell coefficient variation over admitted development captures under declared weights",
+  "not_established": [
+    "isolated landscape-only variance",
+    "independent place repeat invariance",
+    "configuration independent of content",
+    "land-area prevalence",
+    "continuum versus discrete ontology",
+    "all five families nationally complete"
+  ],
+  "heartbeat": "PAUSED",
+  "automatic_successor": false,
+  "next_manual_decision": "Remaining family coverage and optional targeted missing-field extraction, separately selected",
+  "publication": "Commit/push recorded in external publication.json after creation"
+}
