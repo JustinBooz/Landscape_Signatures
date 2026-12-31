@@ -1,0 +1,262 @@
+{
+  "schema": "landscape_qualification_step10_checkpoint_v1",
+  "at": "2026-12-31T10:34:26.080519+00:00",
+  "task": 10,
+  "status": "complete_reviewed",
+  "question": "What does the complete fixed source-to-five-family teacher and native-7B arrangement workflow cost, and which existing national measurements can be reused?",
+  "scope": "48 already eligible retained Google panoramas, two source sizes, eight matched 518px views each; one source/support regime; engineering and cost evidence only",
+  "protocol": {
+    "path": "/home/jubooz/landscape_signatures/v2/step10_pilot_protocol_20261231.md",
+    "bytes": 7287,
+    "sha256": "be15189a1d730b228387422d1bb3a287c8ed7721f8a7db54fb4abe40035862ee"
+  },
+  "report": {
+    "path": "/home/jubooz/landscape_signatures/v2/step10_pilot_results_20261231.md",
+    "bytes": 12958,
+    "sha256": "24b9ef2eca63a01e86bfbc1fd96b30f771b0c9bd39ba5d9595803666caedb950"
+  },
+  "source_bindings": [
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step10_pilot.py",
+      "bytes": 25122,
+      "sha256": "3f581ceb72df2bf88025244c4b2d5968d77c149db0bb2a71519d1f9539681ade"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step10_native_pilot.py",
+      "bytes": 20138,
+      "sha256": "638f9b577e32adde4d464c423e9b447fe0fefb07ed342c23ca09a320c54a3092"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step10_check.py",
+      "bytes": 13212,
+      "sha256": "d6b6fc6ffdb8b566eaa8f6a9e1fd213c41ee988f20ee3da0610bb8ffb53ac932"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step10_observe.py",
+      "bytes": 3617,
+      "sha256": "666519001238c06b0fd5ff80912d8328bbb2ef510483663c90e2e015d680f99f"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step10_costs.py",
+      "bytes": 5925,
+      "sha256": "ace262f8c6bd4c3cb8caeff341900186117b6d0fe0e44da3c143f8655d9a4454"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step10_pilot_20261231/pilot_manifest.json",
+      "bytes": 91416,
+      "sha256": "1168857917c34b88f395ccd06e8847ae47eeff1c4dd224da6419365f4b3b4317"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step10_pilot_20261231/registration.json",
+      "bytes": 1818,
+      "sha256": "5df72f473d23964ae94136abd886c3d4432b036d4dd47e630423cfdcf7c7045a"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step10_pilot_20261231/protocol_binding.json",
+      "bytes": 669,
+      "sha256": "16f672bc072e633a046ab8aac43d01cb05cd49137fcd3bd87e60d4ca2f9d13dd"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step10_pilot_20261231/adapter_bindings.json",
+      "bytes": 1133,
+      "sha256": "3f331ad6f4d06a8152ae593dedab75c01470c27ee3213885072e8b664f9c3504"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step10_pilot_20261231/final_adapter_bindings.json",
+      "bytes": 1458,
+      "sha256": "de32c72371093d6ebdefcfe2dba269bf0ecd9573dd7ce102f196c6db5bcd94db"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step10_pilot_20261231/resources_before.json",
+      "bytes": 9852,
+      "sha256": "2279fb9ecde7c08f22d5b407d8332d7a17f89e154e05bc6fed6074580fe3b8e0"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step10_pilot_20261231/reuse_inventory.md",
+      "bytes": 10204,
+      "sha256": "e283ac346e434c834594daeb7c5b16fb80a4a6529d973edad57c943931fd5448"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step10_pilot_20261231/national_inventory_supplement.json",
+      "bytes": 1690,
+      "sha256": "5d0c4a5afb2ba38e6898ce1d348a7ae22bd53056ea2042b955c43cc22022e319"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step10_pilot_20261231/measurement/plan.json",
+      "bytes": 4272,
+      "sha256": "3229e1129dcdf695c8772ba61b1d3645128778b3d9ebacf812256931a9460084"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step10_pilot_20261231/measurement/run_receipt.json",
+      "bytes": 24983,
+      "sha256": "e9b7f2f440ddb27e3edd41cebc64b27b754998becb0b131e7e24a0d504b2c8b1"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step10_pilot_20261231/native/run_receipt.json",
+      "bytes": 20102,
+      "sha256": "c2a1d5a1bd51f3bfc2a5b10ba90bdbec1d2426556a796b84908c65463a3dbe4f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step10_pilot_20261231/teacher_outer.json",
+      "bytes": 1390,
+      "sha256": "ae72b21a7476954509e8f883200e2b58e39d08cfda7c93a3686ec0a7d46551e4"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step10_pilot_20261231/native_outer.json",
+      "bytes": 1745,
+      "sha256": "029fedad4c83cae3d3357e0d4c4078344af5d6083fd6ca9825954fb0ed09af5a"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step10_pilot_20261231/check_outer.json",
+      "bytes": 1360,
+      "sha256": "7c73e5da96c38d151092d8936b4fc56c334949be2f0de9eb1ebe83b3aada3608"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step10_pilot_20261231/teacher_time.txt",
+      "bytes": 940,
+      "sha256": "e0b47bcb1e1591a15b78e00d646409f965d933e5f984a1cecbf5d99cc0996500"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step10_pilot_20261231/native_time.txt",
+      "bytes": 1266,
+      "sha256": "79ddb423ec0846813af4bb173bc60b5e31da5f2a16b4ddb2a4adf5409cc4d6aa"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step10_pilot_20261231/check_time.txt",
+      "bytes": 903,
+      "sha256": "b2dc1338adb00149aedb44199706a123dfe2c52bef71a57662124db3304b9019"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step10_pilot_20261231/independent/source_review.json",
+      "bytes": 3616,
+      "sha256": "a11b013c8b311f9e51cf9e5c4fd866e939afa536b83ee3aec82e92dc93f1a822"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step10_pilot_20261231/independent/readback.json",
+      "bytes": 38295,
+      "sha256": "e549fc286d1716a5be223bff53a56ced2bd03cbac8b122f137d4fa658ba1263c"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step10_pilot_20261231/cost_summary.json",
+      "bytes": 251335,
+      "sha256": "acd65777108282a19f849419b4e6058927dc5f14a9e95dc19179948e2469867a"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step10_pilot_20261231/report_values.json",
+      "bytes": 1437,
+      "sha256": "27375e741f253b3b8eb84f54833d626fef631561220841f550902fcd7a94d758"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step10_pilot_20261231/fable/dispatch.json",
+      "bytes": 392,
+      "sha256": "c6b248e42219b591910fd24a06ed299366b1e935021b4114062df7a2b0d8199f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step10_pilot_20261231/fable/opinion.md",
+      "bytes": 4181,
+      "sha256": "20ffc313078b8b12ccf3fe8c253bc3338143776697cc5f3ee26a71d22738c948"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step10_pilot_20261231/fable/receipt.json",
+      "bytes": 700,
+      "sha256": "d667749130a76040be463abaf9acbdf88fa4dd807db78fdbd927d84239e01863"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step10_pilot_20261231/fable/disposition.json",
+      "bytes": 1949,
+      "sha256": "88fad4af67c6358d29e3a48c7047ab24a9f74e4a9a144716cda3593cd376f860"
+    }
+  ],
+  "measured_results": {
+    "captures": 48,
+    "views": 384,
+    "full_outputs_bytes": 4063658020,
+    "full_per_panorama_bytes": 84659542.08333333,
+    "candidate_consumer_bundle_bytes": 342875505,
+    "candidate_consumer_bundle_per_panorama_bytes": 7143239.6875,
+    "marginal_seconds_per_panorama": 10.209703323295495,
+    "measured_process_seconds": 507.526607488282,
+    "gate_and_process_seconds": 692.0120381219313,
+    "native_array_reduction_fraction": 0.1820012487850845,
+    "native_compression_fraction_of_run": 0.6504234623765797,
+    "scenarios": [
+      {
+        "panoramas": 1000,
+        "full_outputs_GB": 84.65954208333333,
+        "candidate_bundle_GB": 7.1432396875,
+        "marginal_hours": 2.8360287009154153
+      },
+      {
+        "panoramas": 10000,
+        "full_outputs_GB": 846.5954208333333,
+        "candidate_bundle_GB": 71.432396875,
+        "marginal_hours": 28.36028700915415
+      },
+      {
+        "panoramas": 100000,
+        "full_outputs_GB": 8465.954208333333,
+        "candidate_bundle_GB": 714.32396875,
+        "marginal_hours": 283.60287009154155
+      }
+    ],
+    "teacher_first_four_view_unit_seconds": 3.2310652669984847,
+    "teacher_other_unit_median_seconds": 1.8392059030011296,
+    "native_first_face_inference_seconds": 0.36131595983169973,
+    "native_other_face_inference_median_seconds": 0.09353203698992729,
+    "preparation_by_width": {
+      "1024": {
+        "mean_seconds": 0.6615235683857463
+      },
+      "1664": {
+        "mean_seconds": 0.6705530040781014
+      }
+    }
+  },
+  "independent_check": {
+    "status": "complete",
+    "all_sample_parity_exact": true,
+    "sample_captures": 2,
+    "sample_views": 16,
+    "full_receipt_captures": 48,
+    "read_bytes_charged": 441501865,
+    "scope": "artifact parity and receipt coverage only; no inference or effect estimation"
+  },
+  "workers": {
+    "implementation": "Sol Medium, two disjoint adapters",
+    "independent_check": "Sol Medium, independently authored saved-output checker",
+    "reuse_inventory": "Luna High, evidence extraction only",
+    "design_review": "Claude Fable medium, resumed session 913e7248-0117-48d0-b9cd-e7b36395f459; no duplicate"
+  },
+  "review_limits": [
+    "Sample adapter parity, not all-384 cross-run equality or new landscape validation",
+    "Fable review concerns design/resources, not independent numerical replay",
+    "Relationship policy reused; individual relationship correctness not remeasured"
+  ],
+  "resource_accounting": {
+    "execution_retries": 0,
+    "inventory_reference_limit": 6,
+    "inventory_references_read": 8,
+    "inventory_bytes_read": 189259,
+    "inventory_byte_allowance": 500000,
+    "inventory_breach": "Reference count exceeded; retained separately from correctness",
+    "coordinator_metadata_reads": "Not cumulatively instrumented",
+    "fable_reported_list_price_usd": 9.6905392,
+    "actual_account_charges": "unknown"
+  },
+  "preservation": {
+    "originals_deleted": false,
+    "precision_reduced": false,
+    "models_retrained": false,
+    "protected_scope_changed": false,
+    "national_production_started": false
+  },
+  "handoff": {
+    "next_manual_task": 11,
+    "decision": "National population, compatible reuse, missing extraction and retention, with per-drive costs and explicit run/narrow/unrun options",
+    "successor_authorized": false,
+    "heartbeat": "PAUSED",
+    "overall_national_goal_complete": false
+  }
+}

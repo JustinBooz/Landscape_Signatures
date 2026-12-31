@@ -1,3 +1,5 @@
+**2026-12-31 — Step 10 extraction/storage pilot COMPLETE.** The [measured report](step10_pilot_results_20261231.md) and [bound checkpoint](qualification_step10_pilot_checkpoint_20261231.json) close the selected 48-panorama source-to-descriptor pilot. Full writes/readback and the independent fixed-sample comparison passed. The measured storage cost makes existing national products and targeted missing-field extraction central to the next decision. Step 11 is the next manual scope/retention decision; no national production, data retirement or heartbeat was started. Spatial mapping retains its separate owner.
+
 ## Spatial mapping standing agenda
 
 **User-adopted 30 December 2026; persistent for this spatial chat.** The

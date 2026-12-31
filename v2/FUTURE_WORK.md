@@ -1,3 +1,7 @@
+## Step 11 retention and production-scope decision (31 December 2026)
+
+**Proposed, not built or selected.** Use the completed [Step 10 pilot](step10_pilot_results_20261231.md) and existing national banks to choose the eligible population, missing extraction and per-drive retention contract. A smaller bundle of existing summary files is a measured byte-count scenario only: its isolated consumer compatibility, lost reprocessing capabilities and regeneration requirements still need assessment. Alternate codecs, other source regimes and resume qualification remain unrun. This proposal authorizes no deletion, new production or automatic successor; the finite Task 11 handoff remains the costed run/narrow/unrun choice in the [manual roadmap](qualification_execution_20261223.md#numbered-sequence).
+
 ## Research agenda: landscape signatures through pedestrian relationships, 30 December 2026
 
 **User-adopted standing agenda for this spatial chat, 30 December 2026.** The user explicitly requires this framework to persist and structure subsequent work. Individual A–D experiments remain unregistered/unrun until selected and specified; the [current package status](CAMPAIGN_STATUS.md#spatial-mapping-standing-agenda) and [standing instructions](../AGENTS.md#standing-direction-for-the-spatial-mapping-chat-user-2026-12-30) govern continuation. The national conditioning checkpoint is complete. This lane consumes accepted measurements from the separate panorama/family lane. Adoption starts no successor analysis, training or heartbeat.
