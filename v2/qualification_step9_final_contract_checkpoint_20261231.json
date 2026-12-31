@@ -1,0 +1,125 @@
+{
+  "schema": "qualification_step9_final_contract_checkpoint/1",
+  "status": "step9_complete_at_defined_qualification_scope",
+  "completed_at": "2026-12-31T09:57:54.703058+00:00",
+  "authorization": "User-selected9T3 final five-family handoff and plain-language summary",
+  "output": {
+    "path": "/home/jubooz/landscape_signatures/v2/step9_final_claim_reuse_contract_20261231.md",
+    "bytes": 15011,
+    "sha256": "56ddb8562586db2281965891b5ce720f1135eef8cc035e1a25525391243c2c69"
+  },
+  "source_manifest": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_final_contract_20261231/source_manifest.json",
+    "bytes": 1825,
+    "sha256": "6b7801284204895c550ede9a7a27f470dc63876d470a5fe2c45af8010badafe9"
+  },
+  "accepted_sources": [
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/step9_five_family_handoff_20261230.md",
+      "bytes": 14845,
+      "sha256": "cb781e9f5f0bca1136459646a0085a2f570fa4e9f2665d0de1629c7bfd5e7df8"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/step9_expanded_results_20261231.md",
+      "bytes": 19364,
+      "sha256": "cc45de0a7f2162c4534fc008eaecb4164471d3ee65685ba63a5b0b3c7bffe978"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/step9_relationship_completion_20261230.md",
+      "bytes": 13244,
+      "sha256": "64b7364958c24154d1ba89d18bebca9a7adb25d526a583bd69fb5e187999522d"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/step9_augmentation_20261230.md",
+      "bytes": 13776,
+      "sha256": "b518aa87c9a0843e6649f911aded61501d94848fab1f2af7cb1b8b11099db01f"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/october_models_review_20261230.md",
+      "bytes": 11101,
+      "sha256": "811b4ae0087f0ab82cf212cbd37f5eabd261e9a66ca528be8f32cd2d8e9aa040"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/step9_arrangement_control_20261230.md",
+      "bytes": 10073,
+      "sha256": "cfadf7f017bd8e420a551cf981e3ca9c4ff0f8bf75d81eb90aeecfee18beccba"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/step9_contribution_results_20261230.md",
+      "bytes": 9295,
+      "sha256": "5e893dfddcb9911f9eae0bc42b345a8b75f44518dafc13f4ff93370c5491effd"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/step9_repeat_validation_results_20261230.md",
+      "bytes": 10328,
+      "sha256": "4a4c9799d89d2ce6745b16a14e4adac26e90441f58f34d356eb880bc0f474a0d"
+    }
+  ],
+  "new_empirical_results": false,
+  "new_collection": false,
+  "new_model_inference": false,
+  "new_fit": false,
+  "new_numerical_replay": false,
+  "data_deleted": false,
+  "precision_reduced": false,
+  "families": {
+    "dense": "Use existing content and spatial fields at their producer/population scope; expanded content companion descriptive",
+    "sparse": "Use frozen dictionary/codes with separate coding domains; recurrence evidence from retained Google panel",
+    "configuration": "Retain October reconstruction and qualified panorama arrangement as distinct instruments; expanded native7B cross-provider gate passes",
+    "attention": "Layer-specific supplementary description; no human/causal-importance claim",
+    "relationships": "Versioned full414 within-face readout; column-specific description with explicit unknowns/context/crop limits"
+  },
+  "reuse_rule": "Exact-compatible saved fields first; add missing offset views/local measurements only; no blanket re-extraction or retraining",
+  "unresolved": [
+    "Sparse/attention/relationship expanded-provider replication",
+    "Independent encoder-lineage replication",
+    "General physical-heading invariance",
+    "Broad content-independent panorama increment",
+    "National representativeness and all-five-family validity",
+    "Isolated camera-offset effect",
+    "Independent replay of inherited protected-geography screen"
+  ],
+  "review": {
+    "actual_claude_fable": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_final_contract_20261231/fable_review/receipt.json",
+      "bytes": 319,
+      "sha256": "cc7c72330139bb6398ed2be0f6205a15773f40047e36f0bc86630ae14c53d1d3"
+    },
+    "opinion": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_final_contract_20261231/fable_review/opinion.md",
+      "bytes": 4068,
+      "sha256": "180b26e9bea3fc777f3d2a30928b6db8acba0a675d9440e23896f18969a9336c"
+    },
+    "disposition": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_final_contract_20261231/fable_review/disposition.json",
+      "bytes": 1365,
+      "sha256": "0c91c465053e83a946421b6b295f89d21c0827549b19e9b2782d380d40492c8e"
+    },
+    "dispatch": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_final_contract_20261231/fable_review/dispatch.json",
+      "bytes": 714,
+      "sha256": "aadb0c3f3a318d841ba264f364b0b1c2257207d77c55dfb75a30a3178431e6d0"
+    },
+    "status": "accepted_after_targeted_text_clarifications",
+    "is_independent_numerical_validation": false,
+    "sol_worker": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_final_contract_20261231/sol_worker_status.json",
+      "bytes": 399,
+      "sha256": "a756a24192b42455509cc274d0cbb989c0d4b8929e203a7a1254f55611326d3c"
+    },
+    "sol_output_accepted": false
+  },
+  "resources": {
+    "unique_named_report_bytes": 102026,
+    "root_total_filesystem_read_bytes": "not instrumented; unique source total is not cumulative reads",
+    "raw_data_and_model_files_read": 0,
+    "new_gpu_jobs": 0,
+    "fable_wall_seconds": 37.853002342861146,
+    "fable_list_price_estimate_usd": 9.414115800000001,
+    "actual_account_charges": "unknown"
+  },
+  "stopping_condition": "Final reviewed contract and concise user summary; no successor experiment",
+  "next_manual_task": "Step10 national integrated extraction/storage pilot, if user selects it",
+  "spatial_lane_owner_unchanged": "01a2c725-fb3e-7cb1-8e9a-4a960c73e439",
+  "heartbeat": "PAUSED"
+}

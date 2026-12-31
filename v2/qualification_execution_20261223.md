@@ -1,3 +1,5 @@
+**Step 9 closure, 31 December 2026:** the user-selected [final five-family claim/reuse contract](step9_final_claim_reuse_contract_20261231.md) is complete. Its [checkpoint](qualification_step9_final_contract_checkpoint_20261231.json) and shared ledger key `step9_final_contract_20261231` supersede earlier current-Step-9 task pointers below. This closes the finite qualification campaign while retaining all stated family limits; it does not finish national analysis or change the separate spatial lane. Step 10 is unselected, no successor is running, and the heartbeat remains paused.
+
 **30 December Step 9 update:** the user-selected [minimum panorama augmentation](step9_augmentation_20261230.md) is complete. The finite missing-phase extraction, matched comparisons and independent numerical review are delivered. The next manual decision concerns a fixed-instrument broader repeat-place/configuration test; graph support remains unresolved. The national goal remains unfinished and automation stays paused.
 
 # Execute measurements with economical, bounded agents
