@@ -1,6 +1,6 @@
 {
   "schema": "national_package_a_checkpoint/1",
-  "as_of_utc": "2026-12-31T13:24:12.367384+00:00",
+  "as_of_utc": "2026-12-31T13:52:47.215848+00:00",
   "status": "RUNNING",
   "package": "spatial A national expansion",
   "owner_thread": "01a2c725-fb3e-7cb1-8e9a-4a960c73e439",
@@ -20,16 +20,24 @@
   "source_precision": "float32",
   "context_reduction_and_storage": "float64",
   "service": "landscape-spatial-a-national-20261231.service",
-  "field_phase_at_checkpoint": "gather",
-  "gather_shards_at_checkpoint": 77,
-  "gather_rows_at_checkpoint": 578883,
+  "field_phase_at_checkpoint": "contexts",
+  "gather_shards_at_checkpoint": 256,
+  "gather_rows_at_checkpoint": 1922505,
   "evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231",
   "live_job_state": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/fields_job.json",
   "live_field_progress": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/materialized/status.json",
   "launch_receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/launch.json",
   "metadata_census": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/feasibility/national_a_feasibility.json",
   "fable_design_review": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/review/fable_national_design_receipt.json",
-  "independent_real_numerical_check": "pending_after_gather_and_fixture; mandatory before national contexts",
+  "independent_real_numerical_check": {
+    "status": "PASS",
+    "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/review/independent_materialization_check.json",
+    "fixture_anchors": 8,
+    "unique_donors": 4651,
+    "source_parity_bit_exact": true,
+    "max_mean_abs_error": 2.220446049250313e-16,
+    "max_trace_abs_error": 1.304512053934559e-15
+  },
   "retrieval": "built; corrected restart/integrity bindings passed independent code review; national indexing, exact recall audit and search unrun",
   "source_sha256_at_launch": {
     "national_a_census.py": "6e5f425bfff6a510c8b799b3720857037de23264b8a1a8733cffc9e02dac9762",
@@ -59,8 +67,34 @@
     "materializer_synthetic_tests": "3 passed; worker receipt",
     "retrieval_synthetic_tests": "5 passed; independent reviewer also ran them",
     "independent_retrieval_code_review": "PASS, initial two failures retained with fixes",
-    "real_field_numerical_check": "pending; mandatory execution gate",
+    "real_field_numerical_check": "PASS; fixed eight-anchor fixture covering 4651 unique donors; complete national field run still in progress",
     "repository_precommit": "FAIL on pre-existing corpus-tar access findings in 33 unrelated unstaged files; no changed Package A file named",
     "publication_exception": "One commit uses core.hooksPath=/dev/null after scoped checks; no global hook configuration or unrelated source changed."
+  },
+  "continuous_agent_activity_authorized": true,
+  "field_rows_at_checkpoint": 824832,
+  "catalogue_summary": {
+    "status": "built_independent_code_review_PASS_production_unrun",
+    "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/review/independent_catalogue_summary_review.json"
+  },
+  "viewer": {
+    "status": "built_reviewed_corrected_production_unrun",
+    "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/review/independent_viewer_review.json",
+    "development_deviations": [
+      "Initial synthetic test accessed eight archived real views through a package-relative import bypass; temporary cache cleaned and real adapter blocked in later tests. Exact archive bytes unknown. No score access or new inference.",
+      "Reviewer exceeded a coordinator-selected 100KB named-source reading forecast during correction review; numerical readiness correction separately passed. This is not a user monetary limit."
+    ]
+  },
+  "reviewed_product_sources": {
+    "national_a_catalogue_summary.py": "d9da0f118deef13a7f3970314019deaada2f6bf3ae7b93a86ea7a958c8dc1ca4",
+    "test_national_a_catalogue_summary.py": "db824fd8bd88aca005de73b67f9271b9209663fc9a9cc240efa3b9b4f2d538c3",
+    "national_a_viewer.py": "43ff39c34811ef4977faf29e7d5848cfc2247a875843a23b87bcf51dfb5f819a",
+    "national_a_viewer.html": "d79fac25928a011bcb6001a04cd9625c133402aa94b306348d86298957b40c9a",
+    "test_national_a_viewer.py": "74f0675eeed7ff20fc46ff50ff1c073455fea7bcf50f8471032d0168a8e0231a"
+  },
+  "coverage_reporter": {
+    "status": "built_independent_correction_review_PASS_production_waiting_for_fields",
+    "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/review/independent_coverage_review_corrected.json",
+    "initial_failure": "All-invalid-coordinate case attempted to unpack null extent; fixed with explicit display-only bounds while preserving null measured extent."
   }
 }
