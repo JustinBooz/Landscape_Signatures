@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>National A · descriptive context map</title>
+<style>
+:root{font:14px/1.45 system-ui,sans-serif;color:#192b31;background:#f4f5f1}*{box-sizing:border-box}
+body{margin:0}header{padding:14px 20px;background:#183a3d;color:white}h1{font-size:19px;margin:0 0 3px}
+header p{margin:0;color:#d7e6e2}.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:calc(100vh - 86px)}
+main{padding:15px;min-width:0}.toolbar,.panel{background:white;border:1px solid #d5dfd8;border-radius:7px;padding:12px;margin-bottom:12px}
+.toolbar{display:flex;gap:12px;align-items:end;flex-wrap:wrap}label{display:block;font-weight:600}input,select,button{font:inherit;padding:6px;border:1px solid #94aaa7;border-radius:4px;background:white}input[type=number]{width:110px}button{cursor:pointer;background:#e9f1eb}button:hover{background:#dcebdd}
+.mapbox{position:relative;height:min(70vh,780px);min-height:390px;background:#e8eee9;border:1px solid #c4d1c9;border-radius:7px;overflow:hidden}canvas{width:100%;height:100%;display:block;cursor:crosshair}
+.mapnote{position:absolute;left:10px;bottom:10px;max-width:420px;background:#ffffffed;padding:6px 9px;border-radius:4px;font-size:12px}
+aside{padding:15px;border-left:1px solid #d5dfd8;background:#fafbf8;overflow:auto}aside h2{font-size:16px;margin:0 0 10px}.row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #e7ede8;padding:4px 0}.row span:first-child{color:#53666a}.row span:last-child{text-align:right;overflow-wrap:anywhere}
+.small{font-size:12px;color:#53666a}.error{color:#9c2d23}.legend{display:flex;align-items:center;gap:7px;margin:10px 0}.scale{width:140px;height:10px;background:linear-gradient(90deg,#315b80,#d6d8c6,#bc622f)}
+@media(max-width:850px){.layout{display:block}aside{border-left:0}.mapbox{height:52vh}}
+</style></head><body>
+<header><h1>National A · descriptive context map</h1><p>All permitted complete-four local scores at original LV95 observer positions · attached captures have capture-equal context · model coordinates are unnamed</p></header>
+<div class="layout"><main>
+<div class="toolbar"><label>Radius <select id="radius"><option>100</option><option>250</option><option selected>500</option><option>1000</option></select> m</label>
+<label>Model coordinate <input id="coordinate" type="number" min="0" max="2111" value="0"></label>
+<label>Color <select id="color"><option value="availability">Context availability</option><option value="context">Context value</option><option value="local">Local score</option></select></label>
+<button id="apply">Apply</button><button id="reset">Swiss extent</button></div>
+<div class="mapbox"><canvas id="map"></canvas><div class="mapnote" id="mapnote">Loading completed descriptive field…</div></div>
+<div class="small">Drag to pan; wheel to zoom; click to inspect the nearest eligible capture. At broad scale, every visible observation contributes to display bins. Bins are not scientific regions or a sample.</div>
+</main><aside><div class="panel"><h2>Inspect an observation</h2>
+<div><label>Exact capture ID <input id="capture" type="number" step="1" placeholder="capture ID"></label><button id="findid">Find ID</button></div>
+<div style="margin-top:10px"><label>LV95 easting <input id="e" type="number" step="any" placeholder="e"></label><label>LV95 northing <input id="n" type="number" step="any" placeholder="n"></label><button id="findcoord">Nearest capture</button></div>
+<p class="small">Only permitted non-test local-score captures are accessible. Exact lookup covers the full score bank; context may be unavailable.</p></div>
+<div class="panel"><h2>Selected capture</h2><div id="detail" class="small">Select a point or enter an ID or LV95 coordinates.</div></div>
+<div class="panel small">These fields describe visual scores near sampled observer positions. Capture counts and capture-equal means reflect sampling density and source composition; they do not establish continuous image coverage of a pedestrian network. Same-group donors are included. Strict support is shown only as a sensitivity flag. A singleton with zero variance is not evidence of homogeneity.</div>
+</aside></div>
+<script>
+const $=id=>document.getElementById(id), canvas=$('map'), ctx=canvas.getContext('2d');
+const FULL={emin:2480000,nmin:1070000,emax:2840000,nmax:1310000}; let box={...FULL}, data=null, selected=null, dragging=null;
+function opts(){return {radius:parseInt($('radius').value,10),coordinate:parseInt($('coordinate').value,10)}}
+function qs(o){return new URLSearchParams(o).toString()}
+async function get(path,params){let r=await fetch(path+'?'+qs(params));let j=await r.json();if(!r.ok)throw Error(j.error||r.status);return j}
+function fmt(x){return x===null||x===undefined?'unknown':typeof x==='number'?Number(x).toLocaleString(undefined,{maximumFractionDigits:5}):String(x)}
+function line(k,v){return '<div class="row"><span>'+k+'</span><span>'+fmt(v)+'</span></div>'}
+function detail(o){selected=o;let s='';for(let [k,v] of [
+ ['Capture ID',o.capture_id],['Observer LV95 e',o.e],['Observer LV95 n',o.n],['Nearest lookup distance (m)',o.lookup_distance_m],
+ ['Source',o.source],['Source code',o.source_code],['Track',o.capture_track],['Group ID',o.group_id],
+ ['Public attachment',o.public_attachment_status],['Descriptive anchor',o.descriptive_anchor],
+ ['Radius (m)',o.radius_m],['Model coordinate',o.model_coordinate],['Original local score',o.local_value],
+ ['Capture-equal context value',o.context_value],['Context status',o.context_status],['Donors',o.donor_count],
+ ['Donor groups',o.group_count],['Own-group donors',o.own_group_donor_count],['Own-group fraction',o.own_group_fraction],
+ ['Zero-distance donors',o.zero_distance_donor_count],['Source counts (codes 0–3)',o.source_counts?.join(', ')],
+ ['Track counts (codes 0–3)',o.track_counts?.join(', ')],['Nearest donor (m)',o.nearest_donor_distance_m],
+ ['Farthest donor (m)',o.farthest_donor_distance_m],['Trace variance',o.trace_variance],
+ ['Singleton',o.singleton],['Strict support sensitivity',o.strict_support_sensitivity]]) if(v!==undefined)s+=line(k,v);
+ $('detail').innerHTML=s;draw()}
+function size(){let r=canvas.getBoundingClientRect(),d=devicePixelRatio||1;canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);return {w:r.width,h:r.height}}
+function xy(e,n,w,h){return [(e-box.emin)/(box.emax-box.emin)*w,h-(n-box.nmin)/(box.nmax-box.nmin)*h]}
+function inv(x,y,w,h){return [box.emin+x/w*(box.emax-box.emin),box.nmax-y/h*(box.nmax-box.nmin)]}
+function clampBox(b){let ew=b.emax-b.emin,nw=b.nmax-b.nmin;if(b.emin<2000000){b.emin=2000000;b.emax=b.emin+ew}if(b.emax>3000000){b.emax=3000000;b.emin=b.emax-ew}if(b.nmin<800000){b.nmin=800000;b.nmax=b.nmin+nw}if(b.nmax>1500000){b.nmax=1500000;b.nmin=b.nmax-nw}return b}
+function color(v,min,max){if(v===null||!Number.isFinite(v))return '#69767b';let t=max>min?(v-min)/(max-min):.5;t=Math.max(0,Math.min(1,t));let a=t<.5?[49,91,128]:[214,216,198],b=t<.5?[214,216,198]:[188,98,47],u=t<.5?t*2:(t-.5)*2;return `rgb(${a.map((c,i)=>Math.round(c*(1-u)+b[i]*u)).join(',')})`}
+function draw(){let {w,h}=size();ctx.clearRect(0,0,w,h);ctx.fillStyle='#e8eee9';ctx.fillRect(0,0,w,h);if(!data)return;
+ let agg=data.mode==='display_aggregation',items=agg?data.cells:data.observations,which=$('color').value;
+ let val=o=>which==='availability'?(agg?o.context_availability_fraction:o.context_status==='available'?1:null):(agg?(which==='local'?o.local_mean:o.context_mean):(which==='local'?o.local_value:o.context_value));
+ let vals=items.map(val).filter(Number.isFinite);
+ let min=vals.length?Math.min(...vals):null,max=vals.length?Math.max(...vals):null;if(which==='availability'){min=0;max=1}else if(vals.length>5000){min=Infinity;max=-Infinity;for(let v of vals){if(v<min)min=v;if(v>max)max=v}}
+ for(let o of items){let [x,y]=xy(o.e,o.n,w,h),v=val(o);ctx.fillStyle=color(v,min,max);ctx.beginPath();let r=agg?Math.max(3,Math.min(12,2+Math.sqrt(o.observations))):2.3;ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+ if(selected){let [x,y]=xy(selected.e,selected.n,w,h);ctx.strokeStyle='#d02226';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,8,0,Math.PI*2);ctx.stroke()}
+ $('mapnote').textContent=`${data.total_visible.toLocaleString()} visible permitted observations · ${agg?`${data.returned} display bins (all observations included)`: `${data.returned} actual points`} · ${which} coordinate ${opts().coordinate} · range ${fmt(min)} to ${fmt(max)}. ${which==='availability'&&agg?'Bin colors show available-context fraction (0–1).':'Unavailable context is gray.'}`;
+}
+async function load(){try{let o=opts();if(o.coordinate<0||o.coordinate>2111)throw Error('Coordinate must be 0–2111');
+ data=await get('/api/viewport',{...box,...o,channel:$('color').value});draw();if(selected)await get('/api/capture',{id:selected.capture_id,...o}).then(detail)}catch(e){$('mapnote').textContent=e.message;$('mapnote').classList.add('error')}}
+function zoom(cx,cy,f){let ew=Math.min(1000000,(box.emax-box.emin)*f),nw=Math.min(700000,(box.nmax-box.nmin)*f);box=clampBox({emin:cx-ew/2,emax:cx+ew/2,nmin:cy-nw/2,nmax:cy+nw/2});load()}
+canvas.addEventListener('wheel',e=>{e.preventDefault();let r=canvas.getBoundingClientRect(),[x,y]=inv(e.clientX-r.left,e.clientY-r.top,r.width,r.height);zoom(x,y,e.deltaY<0?.55:1.8)},{passive:false});
+canvas.addEventListener('pointerdown',e=>{dragging={x:e.clientX,y:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!dragging)return;if(Math.hypot(e.clientX-dragging.x,e.clientY-dragging.y)>5)dragging.moved=true});
+canvas.addEventListener('pointerup',async e=>{if(!dragging)return;let d=dragging;dragging=null;let r=canvas.getBoundingClientRect();if(d.moved){let de=(e.clientX-d.x)/r.width*(box.emax-box.emin),dn=(e.clientY-d.y)/r.height*(box.nmax-box.nmin);box=clampBox({emin:box.emin-de,emax:box.emax-de,nmin:box.nmin+dn,nmax:box.nmax+dn});load()}else{let [x,y]=inv(e.clientX-r.left,e.clientY-r.top,r.width,r.height);try{detail(await get('/api/nearby',{e:x,n:y,...opts()}))}catch(err){$('detail').textContent=err.message}}});
+$('apply').onclick=load;$('reset').onclick=()=>{box={...FULL};load()};$('color').onchange=load;
+$('findid').onclick=async()=>{try{detail(await get('/api/capture',{id:$('capture').value,...opts()}))}catch(e){$('detail').textContent=e.message}};
+$('findcoord').onclick=async()=>{try{detail(await get('/api/nearby',{e:$('e').value,n:$('n').value,...opts()}))}catch(e){$('detail').textContent=e.message}};
+new ResizeObserver(draw).observe(canvas);load();
+</script></body></html>
