@@ -1,7 +1,7 @@
 {
   "schema": "national_package_a_checkpoint/1",
-  "as_of_utc": "2026-12-31T14:36:41.625517+00:00",
-  "status": "RUNNING",
+  "as_of_utc": "2026-12-31T15:03:28.619818+00:00",
+  "status": "national_fields_complete_retrieval_method_decision",
   "package": "spatial A national expansion",
   "owner_thread": "01a2c725-fb3e-7cb1-8e9a-4a960c73e439",
   "package_complete": false,
@@ -38,7 +38,7 @@
     "max_mean_abs_error": 2.220446049250313e-16,
     "max_trace_abs_error": 1.304512053934559e-15
   },
-  "retrieval": "benchmark and payload preflight complete; full indexes and exact constrained recall running",
+  "retrieval": "bothfirstpassesfailed; one registered global depth increase8192/12288/16384 pending correctedcachedretryreview",
   "source_sha256_at_launch": {
     "national_a_census.py": "6e5f425bfff6a510c8b799b3720857037de23264b8a1a8733cffc9e02dac9762",
     "national_a_materialize.py": "497b080c96d6f8e563b2ee0f61d41c94be273f017943669a94e704627a5c3ed4",
@@ -50,7 +50,7 @@
   },
   "heartbeat": "PAUSED",
   "automatic_successor": false,
-  "next_handoff": "Review completed national fields, qualify retrieval, then produce national coverage and search/inspection catalogue; A remains open until all are delivered.",
+  "next_handoff": "Registered retrieval attempt closed after one failed global depth escalation. National fields/maps complete; combined national catalogue not admitted. Replacement-method selection remains.",
   "scientific_claim": "National population and resource feasibility are established; no new field or national retrieval result is claimed at launch.",
   "source_sha256_at_checkpoint": {
     "scripts/landscape_qualification/national/national_a_census.py": "6e5f425bfff6a510c8b799b3720857037de23264b8a1a8733cffc9e02dac9762",
@@ -59,7 +59,10 @@
     "scripts/landscape_qualification/national/national_a_retrieval.py": "a68a47f8609d3f1809d8636899c7688ad3681ad07ea0f9c717219e11e56ac563",
     "scripts/landscape_qualification/national/run_national_a_fields.py": "a8d21ccf81d72eac31a67339f30323ebab2c7b66ae3c4e67268dc2df36db3171",
     "scripts/landscape_qualification/national/test_national_a_materialize.py": "450a23b96c215519974182d21e0cdfd5d7b98e4dd8a6c8c0e3e4e36cf71bc5e5",
-    "scripts/landscape_qualification/national/test_national_a_retrieval.py": "b0ba64c060218c5184cf74c0040b89300243244a60a013bdee4d234a0c7c420e"
+    "scripts/landscape_qualification/national/test_national_a_retrieval.py": "b0ba64c060218c5184cf74c0040b89300243244a60a013bdee4d234a0c7c420e",
+    "national_a_cached_depth_retry.py": "a1685067a260d115d58863f24fa789e66ea20d79dc0c9682939208286ab02a17",
+    "test_national_a_cached_depth_retry.py": "b44e1d63589e5ab39e1b7cef8dfa0b51b5819cfce124d5bd1592be172ebd719e",
+    "run_national_a_depth_retry.py": "4f952825b02026eda31d529210c67374dd0f7c0d6046bc6370caed22483b7572"
   },
   "independent_retrieval_code_review": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/review/independent_retrieval_code_review.json",
   "publication_checks": {
@@ -176,5 +179,104 @@
     "design": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/batched_search_design.md",
     "review": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/review/independent_batched_support_review.json",
     "read_budget_deviation": "Review tests repeated source hashing and exceeded coordinator-selected logical-read forecasts. No production payload read; separate from code correctness."
-  }
+  },
+  "first_pass_gates": {
+    "main": {
+      "context500_diversity": {
+        "pooled_mean": 0.8875868055555556,
+        "pass": false
+      },
+      "context500_raw": {
+        "pooled_mean": 0.94140625,
+        "pass": false
+      },
+      "local_diversity": {
+        "pooled_mean": 0.9301215277777778,
+        "pass": false
+      },
+      "local_raw": {
+        "pooled_mean": 0.94921875,
+        "pass": false
+      }
+    },
+    "unsupported": {
+      "local_diversity": {
+        "pooled_mean": 0.9565972222222222,
+        "pass": false
+      },
+      "local_raw": {
+        "pooled_mean": 0.9730902777777778,
+        "pass": false
+      }
+    }
+  },
+  "global_depth_escalation": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/retrieval/global_depth_escalation.json",
+  "depth_retry_execution": {
+    "live_job_receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/depth_retry_job.json",
+    "service": "landscape-spatial-a-depth-retry-20261231.service",
+    "status": "retrieval_unqualified_decision_required",
+    "phases": [
+      {
+        "stage": "original_cached_retry",
+        "returncode": 0,
+        "elapsed_seconds": 125.53613840299658,
+        "log": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/original_cached_retry.log",
+        "resources": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/original_cached_retry.time.txt"
+      },
+      {
+        "stage": "unsupported_cached_retry",
+        "returncode": 0,
+        "elapsed_seconds": 27.877659573219717,
+        "log": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/unsupported_cached_retry.log",
+        "resources": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/unsupported_cached_retry.time.txt"
+      }
+    ]
+  },
+  "final_retrieval_decision": {
+    "status": "retrieval_unqualified_decision_required",
+    "depths": [
+      8192,
+      12288,
+      16384
+    ],
+    "main": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/retrieval/qualification.json",
+      "sha256": "7e028aa77824c5338a77e4f48e13d97a5768f5fef13eca81c398e43ddd795d07",
+      "admitted": false,
+      "pooled_recall": {
+        "context500_diversity": 0.9730902777777778,
+        "context500_raw": 0.9813368055555556,
+        "local_diversity": 0.9969618055555556,
+        "local_raw": 0.9986979166666666
+      }
+    },
+    "supplemental": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/retrieval/unsupported_qualification.json",
+      "sha256": "631e04da6c6ea940e147afdda242960363eed54b50f8a837fe7961576c938791",
+      "admitted": true,
+      "pooled_recall": {
+        "local_diversity": 0.9991319444444444,
+        "local_raw": 0.9991319444444444
+      }
+    },
+    "independent_arithmetic": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/review/final_recall_arithmetic_check.json",
+      "sha256": "c34acc910bc6610814f70007d283a2b5b849097b3490d1627fe336a24ca6b5c7",
+      "status": "PASS_ARITHMETIC",
+      "new_vector_reads": false
+    },
+    "fable_final_review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/review/fable_national_final_review.md",
+      "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/review/fable_national_final_receipt.json",
+      "sha256": "7a7c2d2d773edddfff5f7dee0b946fcfd0ea4de5cfac5af027b5143366afe455"
+    },
+    "search_parity": "unrun",
+    "countrywide_search": "unrun",
+    "catalogue_summary": "built_reviewed_unrun",
+    "production_viewer_qa": "unrun",
+    "package_a_complete": false,
+    "qualification_attempt_closed": true,
+    "next_user_decision": "Select one registered replacement-method qualification; preserve full national population, scores and current thresholds. No further global depth escalation."
+  },
+  "completed_resource_table": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/review/completed_resource_table.md"
 }
