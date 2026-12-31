@@ -1,0 +1,1441 @@
+{
+  "schema": "national_a_tiled_checkpoint/1",
+  "status": "complete_at_engineering_qualification_handoff",
+  "completed_local_date": "2027-01-01",
+  "completed_utc": "2026-12-31T23:47:30.997638+00:00",
+  "lane": "spatial_mapping_only",
+  "protocol": "v2/package_a_tiled_retrieval_protocol_20261231.md",
+  "protocol_sha256": "f9cb6bf58fd4e06adb649cd8f8788e080d6c2ddbbe72d0921a5750fa7591ac3f",
+  "source_commits": [
+    "32b2a41",
+    "eb29cb4",
+    "2824c8b"
+  ],
+  "population": {
+    "local_attached": 1298354,
+    "context500_available": 1296650,
+    "zero_context_local": 1704,
+    "all_permitted_local_scores": 1922505,
+    "unresolved_attachment": 624151
+  },
+  "panel_counts": {
+    "fresh": 192,
+    "old": 144,
+    "zero": 16
+  },
+  "audit_records": 2043,
+  "record_counts": {
+    "fresh_local": 576,
+    "fresh_context500": 576,
+    "old_local": 432,
+    "old_context500": 411,
+    "zero_local": 48
+  },
+  "fresh_admitted": true,
+  "zero_local_admitted": true,
+  "gates": {
+    "fresh_context500_diversity": {
+      "minimum": 1.0,
+      "pass": true,
+      "pooled_mean": 1.0,
+      "strata": {
+        "source0_high_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_high_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_high_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_low_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_low_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_low_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_high_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_high_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_high_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_low_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_low_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_low_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_high_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_high_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_high_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_low_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_low_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_low_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_high_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_high_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_high_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_low_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_low_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_low_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        }
+      }
+    },
+    "fresh_context500_raw": {
+      "minimum": 1.0,
+      "pass": true,
+      "pooled_mean": 1.0,
+      "strata": {
+        "source0_high_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_high_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_high_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_low_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_low_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_low_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_high_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_high_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_high_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_low_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_low_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_low_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_high_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_high_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_high_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_low_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_low_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_low_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_high_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_high_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_high_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_low_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_low_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_low_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        }
+      }
+    },
+    "fresh_local_diversity": {
+      "minimum": 0.875,
+      "pass": true,
+      "pooled_mean": 0.9997829861111112,
+      "strata": {
+        "source0_high_Apple": {
+          "count": 24,
+          "mean": 0.9947916666666666,
+          "minimum": 0.875
+        },
+        "source0_high_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_high_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_low_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_low_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_low_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_high_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_high_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_high_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_low_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_low_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_low_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_high_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_high_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_high_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_low_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_low_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_low_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_high_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_high_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_high_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_low_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_low_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_low_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        }
+      }
+    },
+    "fresh_local_raw": {
+      "minimum": 0.875,
+      "pass": true,
+      "pooled_mean": 0.9997829861111112,
+      "strata": {
+        "source0_high_Apple": {
+          "count": 24,
+          "mean": 0.9947916666666666,
+          "minimum": 0.875
+        },
+        "source0_high_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_high_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_low_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_low_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_low_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_high_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_high_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_high_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_low_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_low_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_low_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_high_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_high_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_high_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_low_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_low_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_low_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_high_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_high_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_high_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_low_Apple": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_low_Google": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_low_Mapillary": {
+          "count": 24,
+          "mean": 1.0,
+          "minimum": 1.0
+        }
+      }
+    },
+    "old_context500_diversity": {
+      "minimum": 1.0,
+      "pass": true,
+      "pooled_mean": 1.0,
+      "strata": {
+        "source0_high_Apple": {
+          "count": 11,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_high_Google": {
+          "count": 11,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_high_Mapillary": {
+          "count": 11,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_low_Apple": {
+          "count": 23,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_low_Google": {
+          "count": 23,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_low_Mapillary": {
+          "count": 23,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_high_Apple": {
+          "count": 11,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_high_Google": {
+          "count": 11,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_high_Mapillary": {
+          "count": 11,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_low_Apple": {
+          "count": 22,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_low_Google": {
+          "count": 22,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_low_Mapillary": {
+          "count": 22,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_high_Apple": {
+          "count": 17,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_high_Google": {
+          "count": 17,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_high_Mapillary": {
+          "count": 17,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_low_Apple": {
+          "count": 18,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_low_Google": {
+          "count": 18,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_low_Mapillary": {
+          "count": 18,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_high_Apple": {
+          "count": 13,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_high_Google": {
+          "count": 13,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_high_Mapillary": {
+          "count": 13,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_low_Apple": {
+          "count": 22,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_low_Google": {
+          "count": 22,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_low_Mapillary": {
+          "count": 22,
+          "mean": 1.0,
+          "minimum": 1.0
+        }
+      }
+    },
+    "old_context500_raw": {
+      "minimum": 1.0,
+      "pass": true,
+      "pooled_mean": 1.0,
+      "strata": {
+        "source0_high_Apple": {
+          "count": 11,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_high_Google": {
+          "count": 11,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_high_Mapillary": {
+          "count": 11,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_low_Apple": {
+          "count": 23,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_low_Google": {
+          "count": 23,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_low_Mapillary": {
+          "count": 23,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_high_Apple": {
+          "count": 11,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_high_Google": {
+          "count": 11,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_high_Mapillary": {
+          "count": 11,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_low_Apple": {
+          "count": 22,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_low_Google": {
+          "count": 22,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_low_Mapillary": {
+          "count": 22,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_high_Apple": {
+          "count": 17,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_high_Google": {
+          "count": 17,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_high_Mapillary": {
+          "count": 17,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_low_Apple": {
+          "count": 18,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_low_Google": {
+          "count": 18,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_low_Mapillary": {
+          "count": 18,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_high_Apple": {
+          "count": 13,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_high_Google": {
+          "count": 13,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_high_Mapillary": {
+          "count": 13,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_low_Apple": {
+          "count": 22,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_low_Google": {
+          "count": 22,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_low_Mapillary": {
+          "count": 22,
+          "mean": 1.0,
+          "minimum": 1.0
+        }
+      }
+    },
+    "old_local_diversity": {
+      "minimum": 0.75,
+      "pass": true,
+      "pooled_mean": 0.9994212962962963,
+      "strata": {
+        "source0_high_Apple": {
+          "count": 11,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_high_Google": {
+          "count": 11,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_high_Mapillary": {
+          "count": 11,
+          "mean": 0.9772727272727273,
+          "minimum": 0.75
+        },
+        "source0_low_Apple": {
+          "count": 23,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_low_Google": {
+          "count": 23,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_low_Mapillary": {
+          "count": 23,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_high_Apple": {
+          "count": 11,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_high_Google": {
+          "count": 11,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_high_Mapillary": {
+          "count": 11,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_low_Apple": {
+          "count": 22,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_low_Google": {
+          "count": 22,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_low_Mapillary": {
+          "count": 22,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_high_Apple": {
+          "count": 17,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_high_Google": {
+          "count": 17,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_high_Mapillary": {
+          "count": 17,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_low_Apple": {
+          "count": 18,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_low_Google": {
+          "count": 18,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_low_Mapillary": {
+          "count": 18,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_high_Apple": {
+          "count": 13,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_high_Google": {
+          "count": 13,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_high_Mapillary": {
+          "count": 13,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_low_Apple": {
+          "count": 22,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_low_Google": {
+          "count": 22,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_low_Mapillary": {
+          "count": 22,
+          "mean": 1.0,
+          "minimum": 1.0
+        }
+      }
+    },
+    "old_local_raw": {
+      "minimum": 0.75,
+      "pass": true,
+      "pooled_mean": 0.9994212962962963,
+      "strata": {
+        "source0_high_Apple": {
+          "count": 11,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_high_Google": {
+          "count": 11,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_high_Mapillary": {
+          "count": 11,
+          "mean": 0.9772727272727273,
+          "minimum": 0.75
+        },
+        "source0_low_Apple": {
+          "count": 23,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_low_Google": {
+          "count": 23,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_low_Mapillary": {
+          "count": 23,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_high_Apple": {
+          "count": 11,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_high_Google": {
+          "count": 11,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_high_Mapillary": {
+          "count": 11,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_low_Apple": {
+          "count": 22,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_low_Google": {
+          "count": 22,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_low_Mapillary": {
+          "count": 22,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_high_Apple": {
+          "count": 17,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_high_Google": {
+          "count": 17,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_high_Mapillary": {
+          "count": 17,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_low_Apple": {
+          "count": 18,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_low_Google": {
+          "count": 18,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_low_Mapillary": {
+          "count": 18,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_high_Apple": {
+          "count": 13,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_high_Google": {
+          "count": 13,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_high_Mapillary": {
+          "count": 13,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_low_Apple": {
+          "count": 22,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_low_Google": {
+          "count": 22,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_low_Mapillary": {
+          "count": 22,
+          "mean": 1.0,
+          "minimum": 1.0
+        }
+      }
+    },
+    "zero_context500_diversity": {
+      "minimum": null,
+      "pass": false,
+      "pooled_mean": null,
+      "strata": {
+        "source0_zero_Apple": {
+          "count": 0,
+          "mean": null,
+          "minimum": null
+        },
+        "source0_zero_Google": {
+          "count": 0,
+          "mean": null,
+          "minimum": null
+        },
+        "source0_zero_Mapillary": {
+          "count": 0,
+          "mean": null,
+          "minimum": null
+        },
+        "source1_zero_Apple": {
+          "count": 0,
+          "mean": null,
+          "minimum": null
+        },
+        "source1_zero_Google": {
+          "count": 0,
+          "mean": null,
+          "minimum": null
+        },
+        "source1_zero_Mapillary": {
+          "count": 0,
+          "mean": null,
+          "minimum": null
+        },
+        "source2_zero_Apple": {
+          "count": 0,
+          "mean": null,
+          "minimum": null
+        },
+        "source2_zero_Google": {
+          "count": 0,
+          "mean": null,
+          "minimum": null
+        },
+        "source2_zero_Mapillary": {
+          "count": 0,
+          "mean": null,
+          "minimum": null
+        },
+        "source3_zero_Apple": {
+          "count": 0,
+          "mean": null,
+          "minimum": null
+        },
+        "source3_zero_Google": {
+          "count": 0,
+          "mean": null,
+          "minimum": null
+        },
+        "source3_zero_Mapillary": {
+          "count": 0,
+          "mean": null,
+          "minimum": null
+        }
+      }
+    },
+    "zero_context500_raw": {
+      "minimum": null,
+      "pass": false,
+      "pooled_mean": null,
+      "strata": {
+        "source0_zero_Apple": {
+          "count": 0,
+          "mean": null,
+          "minimum": null
+        },
+        "source0_zero_Google": {
+          "count": 0,
+          "mean": null,
+          "minimum": null
+        },
+        "source0_zero_Mapillary": {
+          "count": 0,
+          "mean": null,
+          "minimum": null
+        },
+        "source1_zero_Apple": {
+          "count": 0,
+          "mean": null,
+          "minimum": null
+        },
+        "source1_zero_Google": {
+          "count": 0,
+          "mean": null,
+          "minimum": null
+        },
+        "source1_zero_Mapillary": {
+          "count": 0,
+          "mean": null,
+          "minimum": null
+        },
+        "source2_zero_Apple": {
+          "count": 0,
+          "mean": null,
+          "minimum": null
+        },
+        "source2_zero_Google": {
+          "count": 0,
+          "mean": null,
+          "minimum": null
+        },
+        "source2_zero_Mapillary": {
+          "count": 0,
+          "mean": null,
+          "minimum": null
+        },
+        "source3_zero_Apple": {
+          "count": 0,
+          "mean": null,
+          "minimum": null
+        },
+        "source3_zero_Google": {
+          "count": 0,
+          "mean": null,
+          "minimum": null
+        },
+        "source3_zero_Mapillary": {
+          "count": 0,
+          "mean": null,
+          "minimum": null
+        }
+      }
+    },
+    "zero_local_diversity": {
+      "minimum": 0.875,
+      "pass": true,
+      "pooled_mean": 0.9973958333333334,
+      "strata": {
+        "source0_zero_Apple": {
+          "count": 4,
+          "mean": 0.96875,
+          "minimum": 0.875
+        },
+        "source0_zero_Google": {
+          "count": 4,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_zero_Mapillary": {
+          "count": 4,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_zero_Apple": {
+          "count": 4,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_zero_Google": {
+          "count": 4,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_zero_Mapillary": {
+          "count": 4,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_zero_Apple": {
+          "count": 4,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_zero_Google": {
+          "count": 4,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_zero_Mapillary": {
+          "count": 4,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_zero_Apple": {
+          "count": 4,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_zero_Google": {
+          "count": 4,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_zero_Mapillary": {
+          "count": 4,
+          "mean": 1.0,
+          "minimum": 1.0
+        }
+      }
+    },
+    "zero_local_raw": {
+      "minimum": 0.875,
+      "pass": true,
+      "pooled_mean": 0.9973958333333334,
+      "strata": {
+        "source0_zero_Apple": {
+          "count": 4,
+          "mean": 0.96875,
+          "minimum": 0.875
+        },
+        "source0_zero_Google": {
+          "count": 4,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source0_zero_Mapillary": {
+          "count": 4,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_zero_Apple": {
+          "count": 4,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_zero_Google": {
+          "count": 4,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source1_zero_Mapillary": {
+          "count": 4,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_zero_Apple": {
+          "count": 4,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_zero_Google": {
+          "count": 4,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source2_zero_Mapillary": {
+          "count": 4,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_zero_Apple": {
+          "count": 4,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_zero_Google": {
+          "count": 4,
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "source3_zero_Mapillary": {
+          "count": 4,
+          "mean": 1.0,
+          "minimum": 1.0
+        }
+      }
+    }
+  },
+  "independent_actual_comparisons": 24,
+  "parallel_parity_comparisons": 96,
+  "production_admission": "method admitted; measured eight-worker resource route fits; countrywide catalogue remains next manual task",
+  "supported_population_parallel_days_estimate": 18.288811382701144,
+  "estimate_limits": "two metadata-fixed queries per source/support stratum; warm-process-pool sample; excludes zero-context local work, production I/O/serialization, interruptions and sustained-throughput uncertainty",
+  "compact_id_distance_payload_bytes": 1992963072,
+  "retained_bytes_before_handoff_docs": 22314453277,
+  "peak_process_rss_kib": 58396048,
+  "peak_charged_cgroup_bytes": 41260314624,
+  "numerical_wall_seconds": 4296.531455173157,
+  "heavy_production_attempts": 1,
+  "production_retries": 0,
+  "physical_resource_breaches": false,
+  "new_paid_compute": false,
+  "new_unique_data_deleted": false,
+  "report": "v2/package_a_tiled_retrieval_results_20270101.md",
+  "inspector_url": "http://127.0.0.1:8767/matches.html",
+  "inspector_service": "landscape-spatial-a-matches-20261231.service",
+  "countrywide_catalogue": "unrun",
+  "national_A_complete": false,
+  "B_D": "not_started",
+  "heartbeat": "paused",
+  "evidence": {
+    "protocol_freeze.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/tiled_20261231/protocol_freeze.json",
+      "bytes": 698,
+      "sha256": "f7321e5e66bba4f97e014799a585dca2b7b203ffad3407f1cf6b6d057a1ee536"
+    },
+    "panels.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/tiled_20261231/panels.json",
+      "bytes": 7345,
+      "sha256": "b24e7be7cd6050ba1836ed75c837fe3930306a9e9827d5d962d6d36c3775903a"
+    },
+    "indexes.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/tiled_20261231/indexes.json",
+      "bytes": 95058,
+      "sha256": "f039c13c1ff495ea01f01487ebba8e684913a7a75a4944b504713d73c5ce3c1b"
+    },
+    "audit.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/tiled_20261231/audit.json",
+      "bytes": 24113917,
+      "sha256": "238b22bc747f743c280a836e496cadb3be0e3591eb5d26e9cbd816f773f3b577"
+    },
+    "benchmark.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/tiled_20261231/benchmark.json",
+      "bytes": 1042,
+      "sha256": "294fca7fb697097abc5767d21bb3520d9e83de9f5098274d2e0a103b4025ffed"
+    },
+    "parallel_resource_probe_registration.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/tiled_20261231/parallel_resource_probe_registration.json",
+      "bytes": 1237,
+      "sha256": "4959f3114f11c8e0bc7839d8b425e6b843ad216e37af63dd115f3b2c97f2005b"
+    },
+    "parallel_benchmark_selection.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/tiled_20261231/parallel_benchmark_selection.json",
+      "bytes": 1330,
+      "sha256": "c8f885fd1ddfbfdeae4112be6bac022e104c319cca985c287ecb98dc257da4f6"
+    },
+    "parallel_benchmark.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/tiled_20261231/parallel_benchmark.json",
+      "bytes": 149727,
+      "sha256": "ef49139bd25c8d63f9af80e6003d775b8af7e4168df06989d668f53f20caa63a"
+    },
+    "job_attempt1.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/tiled_20261231/job_attempt1.json",
+      "bytes": 3078,
+      "sha256": "20308659de2df6f1cd5daf148707535efe8123664350aca226df4237abe472e9"
+    },
+    "finalization/job_attempt1.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/tiled_20261231/finalization/job_attempt1.json",
+      "bytes": 3342,
+      "sha256": "328c4499056df2ce522ef33219c87bd3426b878aac7acf6a0785530846406c3b"
+    },
+    "review/source_review.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/tiled_20261231/review/source_review.json",
+      "bytes": 1868,
+      "sha256": "618e960bf1c2d6544e4ed3253ff692db407598e45ec1fce20e599887952fc2f3"
+    },
+    "review/independent_saved_recall_check.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/tiled_20261231/review/independent_saved_recall_check.json",
+      "bytes": 29622,
+      "sha256": "7297b68b10a14980cf7453f3061fca46c048e635ce6a49286da2bc7f0d6b28be"
+    },
+    "review/independent_actual_row_check.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/tiled_20261231/review/independent_actual_row_check.json",
+      "bytes": 3835,
+      "sha256": "5ccc157f891b360099cab72a7aefa1dbda1522e3b9ff3f2be9d800b1967c1dcd"
+    },
+    "review/presentation_and_cost_check.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/tiled_20261231/review/presentation_and_cost_check.json",
+      "bytes": 662,
+      "sha256": "1ddf2269f05f8e3c5d448d526cdb6762f3a4e20ce4df6175905c1d2d9ffe0686"
+    },
+    "review/fable_tiled_receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/tiled_20261231/review/fable_tiled_receipt.json",
+      "bytes": 342,
+      "sha256": "fb3554d584eb26bd740cd6c73e35cdf29c8abe0b23fbd4259977e888c5048e6f"
+    },
+    "review/fable_tiled_review.md": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/tiled_20261231/review/fable_tiled_review.md",
+      "bytes": 4336,
+      "sha256": "7128365e7d1c4e9d347aa998cf8accff22ae22226706c4873e59ca747fe8ae1b"
+    },
+    "review/coordinator_design_dispositions.md": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/tiled_20261231/review/coordinator_design_dispositions.md",
+      "bytes": 951,
+      "sha256": "4b6985aae82912f779435cc0c6698d77102e5232a165dfed5dedb4ea4107164b"
+    },
+    "inspection/receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/tiled_20261231/inspection/receipt.json",
+      "bytes": 527,
+      "sha256": "77bd2e52ae4986170b440c38ec88dd8ef2a4bad03d45cc38954c90d9b91c45e8"
+    },
+    "review/final_report_check.md": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/tiled_20261231/review/final_report_check.md",
+      "bytes": 2285,
+      "sha256": "3537b6ac4e8f04ccbf5374a5f728edfec41880cec1b57208cdee47ac9d9f4512"
+    }
+  }
+}
