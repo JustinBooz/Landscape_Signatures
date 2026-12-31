@@ -1,0 +1,382 @@
+{
+  "schema": "qualification_step13_native_scale_checkpoint/1",
+  "status": "complete_reviewed_descriptive_development_population",
+  "created_utc": "2026-12-31T17:57:17.118794+00:00",
+  "task": 13,
+  "component": "native dense matched scale companion",
+  "scope": "One dense family across three backbones, compared with accepted H/Q; full five-family national completion remains unfinished",
+  "protocol": {
+    "path": "/home/jubooz/landscape_signatures/v2/step13_native_scale_protocol_20261231.md",
+    "bytes": 7979,
+    "sha256": "bb950fdfa8b670221cd9133b930391b19e1c691c4086cac55cffc7e27ebc511a"
+  },
+  "report": {
+    "path": "/home/jubooz/landscape_signatures/v2/step13_native_scale_results_20261231.md",
+    "bytes": 11735,
+    "sha256": "24863d469bb555bdb3b45bc1909498ffac69af22d8474b8bbe3df0e62cba8920"
+  },
+  "population": {
+    "capture_count": 2829796,
+    "view_count": 5047131,
+    "same_admitted_hq_population": true,
+    "model_names": [
+      "7b_v2",
+      "aim_v2",
+      "vjepa2_v2"
+    ],
+    "mapping_sha256": "ac237e49ae027424097dec915904f4b565bd2d8914b55704fdd720d3b65a6925",
+    "h_q_report_sha256": "ec8032b965866b3aa183c780dafafa757d015b54e1562744d3fdcc577696da54"
+  },
+  "source_identity": {
+    "mapping": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_remaining_families_20261231/native_population/mapping.npz",
+      "bytes": 269043472,
+      "sha256": "ac237e49ae027424097dec915904f4b565bd2d8914b55704fdd720d3b65a6925"
+    },
+    "metadata_receipt": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_remaining_families_20261231/native_population/receipt.json",
+      "bytes": 10137,
+      "sha256": "ed4bb92f2018a5066507eaa1c1fcf964c25aa4d5bb33b0b76c5297f1c201f8ef"
+    },
+    "native_bindings": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_remaining_families_20261231/native_source_binding.json",
+      "bytes": 10491,
+      "sha256": "4045fc63ae681f3ae714be40fdc4951212fe7fdb7b89ed3ce0313dac7ff50bb8"
+    },
+    "native_row_join": "unique image_uid with sample_key/image_type/source_dataset/spatial_split equality; exact same canonical supported views",
+    "protected_roles": "reused unchanged fit/train, legacy development, Biel and held-out exclusions",
+    "source_digest_scope": "exact selected ordered FP16 view bytes plus row IDs; not a historical whole-bank checksum"
+  },
+  "products": {
+    "7b_v2": {
+      "complete_receipt": {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_remaining_families_20261231/native_run/7b_v2/complete.json",
+        "bytes": 1925,
+        "sha256": "058806271bf70bd287e150fe91ccd2202521eedeff43740c8930530395ae9af0"
+      },
+      "source_chain_sha256": "3f25e76bdce478714a6a13ee9404fb953c1cdde90817ab73b430f72d4573983e"
+    },
+    "aim_v2": {
+      "complete_receipt": {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_remaining_families_20261231/native_run/aim_v2/complete.json",
+        "bytes": 1932,
+        "sha256": "416c648614ee31533c0d8b47a3e05093aad2f526f41ca8a54006ea367256c29e"
+      },
+      "source_chain_sha256": "24921bffed9b9318a2fe503d7bd90e55ba4cd25e23e00392e62dae96f2683786"
+    },
+    "vjepa2_v2": {
+      "complete_receipt": {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_remaining_families_20261231/native_run/vjepa2_v2/complete.json",
+        "bytes": 1951,
+        "sha256": "7974997212b88672174af5e55867305f289070c877d6109b5d9afb2064c569e6"
+      },
+      "source_chain_sha256": "32722cec3b4b293887b6896a55fd5802c77c3f372ca4a091fb59aa733531a2de"
+    }
+  },
+  "result": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_remaining_families_20261231/results.json",
+    "bytes": 597995,
+    "sha256": "d3e2245a85f1d00c5b9d4460c64eb273bfbc037280c30aa6e96b0bec2c5ebd1b"
+  },
+  "assets": [
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/assets/step13_native_scale_20261231.json",
+      "bytes": 597995,
+      "sha256": "d3e2245a85f1d00c5b9d4460c64eb273bfbc037280c30aa6e96b0bec2c5ebd1b"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/assets/step13_native_scale_20261231.png",
+      "bytes": 234953,
+      "sha256": "cbcc86f8dff4a8d525ebf36bd114747ce5166d1064837405296d2282b1f529f5"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/assets/step13_native_scale_20261231.svg",
+      "bytes": 89897,
+      "sha256": "3ab3a48e753a603c277e0f425ae9da97713ff0b6162ca725705b08e7265ac974"
+    }
+  ],
+  "independent_numerical_review": {
+    "status": "passed",
+    "receipt": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_remaining_families_20261231/independent/report_review.json",
+      "bytes": 89858,
+      "sha256": "4399fe311894fbaa2d4deab7522fb0fa435843687aa8a2c3acae143cc2afb1cb"
+    },
+    "pilot": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_remaining_families_20261231/independent/review.json",
+      "bytes": 4369,
+      "sha256": "b4061b1cea4e8d1b7d7e7791f42f176086a3a6f65f5de8107b426e508a50ed2c"
+    },
+    "checked_result_sha256": "d3e2245a85f1d00c5b9d4460c64eb273bfbc037280c30aa6e96b0bec2c5ebd1b",
+    "scope": "All four scales for primary, Google, common Google/Apple, equal-base-cell, single-view and first block draw; coordinate-share quartiles; raw pilot means and complete cross-batch group.",
+    "max_absolute_residual": 9.633185982238501e-08,
+    "max_relative_residual": 1.3077616617664184e-11,
+    "process_receipt": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_remaining_families_20261231/independent/final_checker.process.json",
+      "bytes": 1588,
+      "sha256": "fd1dda578ae0993cb8e62f2e52718e4af78a47b5a7ef58b77ce608fc4649fdd2"
+    }
+  },
+  "fable": {
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "saved_session_id": "913e7248-0117-48d0-b9cd-e7b36395f459",
+    "design_disposition": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_remaining_families_20261231/fable_design/disposition.json",
+      "bytes": 1272,
+      "sha256": "763e810adaea839407b61ff8dca4e401640ec9e8b722a20826e33b94c70e5470"
+    },
+    "final_disposition": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_remaining_families_20261231/fable_final/disposition.json",
+      "bytes": 1858,
+      "sha256": "bbcd861148b7f83cb5327dd99844a1161b1de9d4f78e72f47d6beedc329c3064"
+    },
+    "final_review": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_remaining_families_20261231/fable_final/review.md",
+      "bytes": 3696,
+      "sha256": "62a1b4f5515664278fb5abf9900cfe04692d8f5b3cf2d65c7a2c2218323e8433"
+    },
+    "role": "design and interpretation, not final numerical replay",
+    "actual_charges": "unknown; cumulative session list-price estimates are not isolated task charges"
+  },
+  "costs": {
+    "schema": "native_scale_measured_costs/1",
+    "variants": {
+      "7b_v2": {
+        "complete_operation_seconds": 1838.3733041915111,
+        "full_invocation_seconds_excluding_gate": 1832.8053600478452,
+        "pilot_process_seconds": 23.404085646150634,
+        "full_process_seconds_including_gate": 1928.4498022450134,
+        "selected_fp16_bytes": 41346097152,
+        "retained_outputs_bytes": 8099817019,
+        "peak_rss_bytes": 29111611392,
+        "full_batch_io": {
+          "read_bytes": 126646145024,
+          "write_bytes": 144080871424,
+          "rchar": 270755455768,
+          "wchar": 67760245330
+        },
+        "gnu_time": {
+          "pilot": {
+            "File system inputs": 2966184,
+            "File system outputs": 19768960,
+            "Maximum resident set size (kbytes)": 7047844
+          },
+          "full": {
+            "File system inputs": 252133312,
+            "File system outputs": 277463520,
+            "Maximum resident set size (kbytes)": 28429308
+          }
+        },
+        "per_batch_observed_peak_rss_bytes": 29111611392
+      },
+      "aim_v2": {
+        "complete_operation_seconds": 1837.3697165360209,
+        "full_invocation_seconds_excluding_gate": 1832.0727038339246,
+        "pilot_process_seconds": 24.944440573919564,
+        "full_process_seconds_including_gate": 1932.682424539933,
+        "selected_fp16_bytes": 41346097152,
+        "retained_outputs_bytes": 8099823170,
+        "peak_rss_bytes": 30040776704,
+        "full_batch_io": {
+          "read_bytes": 117757947904,
+          "write_bytes": 144092639232,
+          "rchar": 270765716666,
+          "wchar": 67765333856
+        },
+        "gnu_time": {
+          "pilot": {
+            "File system inputs": 2655400,
+            "File system outputs": 19769224,
+            "Maximum resident set size (kbytes)": 6748152
+          },
+          "full": {
+            "File system inputs": 234407272,
+            "File system outputs": 277486256,
+            "Maximum resident set size (kbytes)": 29336696
+          }
+        },
+        "per_batch_observed_peak_rss_bytes": 30040776704
+      },
+      "vjepa2_v2": {
+        "complete_operation_seconds": 516.591306473827,
+        "full_invocation_seconds_excluding_gate": 516.3310633059591,
+        "pilot_process_seconds": 9.275291202124208,
+        "full_process_seconds_including_gate": 606.7121896890458,
+        "selected_fp16_bytes": 16796851968,
+        "retained_outputs_bytes": 3292312562,
+        "peak_rss_bytes": 21433294848,
+        "full_batch_io": {
+          "read_bytes": 46895017984,
+          "write_bytes": 63675363328,
+          "rchar": 110042799391,
+          "wchar": 27538118118
+        },
+        "gnu_time": {
+          "pilot": {
+            "File system inputs": 1240552,
+            "File system outputs": 8172112,
+            "Maximum resident set size (kbytes)": 3826804
+          },
+          "full": {
+            "File system inputs": 91090640,
+            "File system outputs": 122628192,
+            "Maximum resident set size (kbytes)": 20930952
+          }
+        },
+        "per_batch_observed_peak_rss_bytes": 21433294848
+      }
+    },
+    "metadata": {
+      "accounting_correction": {
+        "additional_logical_bytes": 102266438,
+        "reason": "Original runner charged one eligible.npz extent but read it once for hashing and once for NPZ members; additionally charge exact small producer/attestation/receipt extents conservatively. This correction was made after success, before root admission."
+      },
+      "charged_logical_source_bytes": 8080176821,
+      "charged_logical_source_bytes_with_post_validation": 8557520040,
+      "conservative_cumulative_logical_source_bytes": 8659786478,
+      "elapsed_s": 96.32613594504073,
+      "logical_read_ceiling_bytes": 18000000000,
+      "output_ceiling_bytes": 1073741824,
+      "output_filesystem_free_bytes": 488556036096,
+      "peak_rss_bytes": 4977745920,
+      "physical_io_bytes": "unmeasured"
+    },
+    "notes": [
+      "Process wall includes interpreter startup; full-stage wall including gate is separately labeled.",
+      "Per-batch I/O covers source access, transactional journal traffic and output flush/readback; it is not retained storage.",
+      "Selected FP16 bytes count the interpreted native views once across pilot and full pass; historical complete-bank hashes were not rescanned.",
+      "Reported RSS is peak per process, not a simultaneous workstation aggregate."
+    ],
+    "selected_fp16_bytes": 99489046272,
+    "retained_numeric_outputs_bytes": 19491952751,
+    "independent_raw_source_bytes": 157696,
+    "retained_mapping_bytes": 269043472,
+    "report": {
+      "report_peak_rss_bytes": 18801840128,
+      "report_elapsed_seconds_to_serialization": 239.16202172404155,
+      "output_bytes": 1520840
+    },
+    "independent_final": {
+      "logical_moment_bytes": 19491450248,
+      "sum_variant_seconds": 45.998440300580114,
+      "wrapper_wall_seconds_including_gate": 390.02,
+      "wrapper_peak_rss_bytes": 9265958912,
+      "wrapper_gate_note": "Includes the gate default 300-second settle interval; numerical variant timings sum to 45.99844 seconds.",
+      "process_receipt": {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_remaining_families_20261231/independent/final_checker.process.json",
+        "bytes": 1588,
+        "sha256": "fd1dda578ae0993cb8e62f2e52718e4af78a47b5a7ef58b77ce608fc4649fdd2"
+      }
+    }
+  },
+  "cost_receipt": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_remaining_families_20261231/measured_costs.json",
+    "bytes": 5233,
+    "sha256": "6466bad9d5c60a8254850d743e5d3d28fdcaa8cb25843548f02812a3f34a63be"
+  },
+  "remaining_family_inventory": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_remaining_families_20261231/source_inventory.json",
+    "bytes": 11601,
+    "sha256": "42cb42e0bf46de9c5db713ff18db5eaddf797047c97e77d81c355fd82b58be9a"
+  },
+  "source_files": [
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/native_scale_population.py",
+      "bytes": 17738,
+      "sha256": "317bfaad8ef64beef63da65181029ac7b92c811d5e3da999f3bfcd8cf9ed81d5"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/native_scale_run.py",
+      "bytes": 19585,
+      "sha256": "b006ac2c6377513b90c4e4fd28c5029f5bfc368e4fc4e0b8f7eabdf82ec00331"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/native_scale_report.py",
+      "bytes": 22622,
+      "sha256": "e45d372b789cf67569432970f293eb634a92704bef3558476cee8ffb8aeda1b4"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/check_native_scale_pilot.py",
+      "bytes": 10916,
+      "sha256": "7471ecaf78aa6e69889ee1980fde8212588188fb98fb2740093cd90aae1da435"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/check_native_scale_report.py",
+      "bytes": 9976,
+      "sha256": "82c5d328577999f07cb17514221f7d4b1ff8b8f42ff3ec81b10f6e759fa3e0e5"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_native_scale_run.py",
+      "bytes": 6119,
+      "sha256": "c23c056a8be31a8fa68e5a6bcc12c3d8348c32d9382183c3698f4b8378766acb"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_native_scale_report.py",
+      "bytes": 5611,
+      "sha256": "5dd9c60f9a575b2cdb4573c47641f5e023f5145cf2615a4e653071e904c790bf"
+    }
+  ],
+  "reused_numeric_helpers": [
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/scale_moments.py",
+      "bytes": 12716,
+      "sha256": "db0df4dd8acd0ec7e7c067f67776a78521fd51864a6d8a230fd98765d253f15b"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/scale_report.py",
+      "bytes": 22425,
+      "sha256": "2ebcb2bb3cdce120d8e62139de4a02973fa4c60dff08b30106b02ac0d8334bec"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/scale_uncertainty.py",
+      "bytes": 12140,
+      "sha256": "5adfe18335c4708af11397849c9620845f3428af2fdb42aebeef506ee27c999a"
+    }
+  ],
+  "admissions": [
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_remaining_families_20261231/numerical_admission.json",
+      "bytes": 1030,
+      "sha256": "004cb2d3ce7799023f57cbb85f761f2d5d63f3cbed5a11003ebca5476b65bf05"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_remaining_families_20261231/full_admission.json",
+      "bytes": 3652,
+      "sha256": "a5798331dbee645ee162405d30a2fbdc073e23a119903d19429534027df5b64d"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_remaining_families_20261231/report_admission.json",
+      "bytes": 1185,
+      "sha256": "5a850691490bbe074f167dd975c549cd9b42ef043fc370066ba8676251033800"
+    }
+  ],
+  "operational_exceptions": {
+    "launcher": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step13_remaining_families_20261231/launcher_correction.json",
+      "bytes": 424,
+      "sha256": "69fd2152a1647c9c7ea0445a5d9e7030187cf2a1b34f850ce55c7ae2bc9b3891"
+    },
+    "fable_output_words": {
+      "design": [
+        730,
+        650
+      ],
+      "final": [
+        606,
+        550
+      ]
+    },
+    "numerical_retries": 0,
+    "numerical_acceptance": "passed; recorded delivery exceptions do not change numeric acceptance"
+  },
+  "data_preserved": true,
+  "source_deletion": false,
+  "new_images": 0,
+  "new_models": 0,
+  "paid_compute": false,
+  "heartbeat": "PAUSED",
+  "automatic_successor": false,
+  "spatial_lane": "separate owner, unchanged",
+  "next_manual_decision": "remaining family coverage and release synthesis; no successor selected"
+}
