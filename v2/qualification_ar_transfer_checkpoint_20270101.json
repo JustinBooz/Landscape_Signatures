@@ -1,0 +1,218 @@
+{
+  "schema": "ar_transfer_checkpoint/1",
+  "status": "complete_reviewed_manual_handoff",
+  "selected_date": "2026-12-31",
+  "closed_utc": "2026-12-31T23:21:15.990722+00:00",
+  "report": "v2/ar_transfer_results_20270101.md",
+  "evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231",
+  "population": {
+    "captures": 354,
+    "faces": 5664,
+    "areas": 43,
+    "quartets_all": 191,
+    "cross_provider_quartets": 161,
+    "primary_attention_blocks": 29,
+    "primary_relation_quartets": 160,
+    "primary_relation_areas": 42,
+    "primary_relation_blocks": 28
+  },
+  "finding": {
+    "attention_positive_primary": 2,
+    "relationships_positive_primary": 7,
+    "relationships_primary_tested": 13,
+    "attention_positive_content_similar": 2,
+    "relationships_positive_content_similar": 3,
+    "scope": "Selected-panel cross-provider recurring place differentiation; not national prevalence, human attention or independence from content"
+  },
+  "checks": {
+    "compact_replay": "passed",
+    "support_replay": "passed",
+    "provider_grid_hermitian_reconstruction": "passed",
+    "fable": "actual saved-session interpretation review, accepted with narrowing and correction of provisional-seed objection",
+    "figure": "coordinator visually inspected generated primary forest plot; labels and bands readable"
+  },
+  "completion_limits": [
+    "Temporal arms descriptive below ten blocks",
+    "Unknown relations and crop-grid sensitivity retained",
+    "Full teacher re-extraction not independently repeated",
+    "Not all secondary pointwise bootstrap bands separately replayed",
+    "Supplemental support/provider numeric tables were not inputs to Fable final interpretation call"
+  ],
+  "operational_deviations": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/reporting_deviations.json",
+  "bootstrap": {
+    "draws": 10000,
+    "base_seed": 20261230,
+    "cross_provider_seed": 20261430,
+    "freeze": "registration prior to feature access"
+  },
+  "outputs_retained": true,
+  "national_production_started": false,
+  "automatic_successor": false,
+  "heartbeat": "PAUSED",
+  "bindings": {
+    "/home/jubooz/landscape_signatures/v2/ar_transfer_protocol_20261231.md": {
+      "bytes": 13271,
+      "sha256": "b47c4ebc37e43668f2586d6ca8d3a117eed54e9e051e3ec44820643a338f7176"
+    },
+    "/home/jubooz/landscape_signatures/v2/ar_transfer_results_20270101.md": {
+      "bytes": 15097,
+      "sha256": "9638e2e8b76f309613234a0ac342773abdcaf39d95140a4e09881a8a6bf824e2"
+    },
+    "/home/jubooz/landscape_signatures/v2/ar_transfer_tables_20261231.md": {
+      "bytes": 188309,
+      "sha256": "562dcfcbbd435be78a3364401e893a68db1ce3ffe1fabb20a4985b99844e8867"
+    },
+    "/home/jubooz/landscape_signatures/v2/figures/ar_transfer_20261231/primary_recurrence.png": {
+      "bytes": 181187,
+      "sha256": "55ec7c96824f2f9975d4b1b557846fac4ba556044e2901937b8dd7bddbd6ad62"
+    },
+    "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/ar_transfer_extract.py": {
+      "bytes": 26739,
+      "sha256": "6e4b3ebbd9c6eaaf6c636551ba5d038d611cf70b61277ad5f0d10a51094a3fe2"
+    },
+    "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/ar_transfer_launch.py": {
+      "bytes": 2687,
+      "sha256": "f0c458628341254d451a87cf73dd3336cab5ab656cf9d54a4f8a7300343cc861"
+    },
+    "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/ar_transfer_analysis.py": {
+      "bytes": 36719,
+      "sha256": "f3dfc204ca3e76ac467782331e1e0076a8eb5435b014c6853206e42643a4663a"
+    },
+    "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_ar_transfer_analysis.py": {
+      "bytes": 4948,
+      "sha256": "d5afb3bb813b55d5c8db1f26b02df644e46c31c01ba9b7fa38b0ff965688d52a"
+    },
+    "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/check_ar_transfer.py": {
+      "bytes": 54305,
+      "sha256": "2a88386cc425ff138573dc4e7189d6124f82043a471188ae3e4b6f8bced378a2"
+    },
+    "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/ar_transfer_support.py": {
+      "bytes": 12504,
+      "sha256": "41bebc8e548578f50fb959e54d00d65600525d31ef0230c914a3df2f6e427070"
+    },
+    "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/check_ar_transfer_support.py": {
+      "bytes": 11828,
+      "sha256": "79b2d05252edd95bf423e9da0c780a8bc48f3ff8ece39d2f767ee24287f85ea8"
+    },
+    "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/ar_transfer_provider_grid.py": {
+      "bytes": 4591,
+      "sha256": "e9eea67ecdc33aae8bb28c84a19b99a480044bfac7bce74a550fd0a01e8a23f5"
+    },
+    "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/ar_transfer_report.py": {
+      "bytes": 5524,
+      "sha256": "320edc64463596424a320bf89fce75ed31ff7588bcaf8b908f6760c689ae7ab0"
+    },
+    "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/ar_transfer_examples.py": {
+      "bytes": 5679,
+      "sha256": "0bc72f8a842d28ed603f779f9fac71fd0d0cdb699657aaf83f592fb51578502f"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/registration.json": {
+      "bytes": 2024,
+      "sha256": "eaf31c2943acc58602089966c89eaa793746e355b134e5293f6cb4b7a57a1418"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/extractor/plan.json": {
+      "bytes": 3321,
+      "sha256": "f41320688e165ff36f4f44de2b3fbb37659f96c357094116f0ffcd4645d4af82"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/extractor/runtime_configuration.json": {
+      "bytes": 630,
+      "sha256": "430390b300d83063ee94955228c6de0cf0f189aa92762f40f2bc1f0ebe94e5b1"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/extractor/run_receipt.json": {
+      "bytes": 2037,
+      "sha256": "a8a8fb520060a0bc25b749f3a3ec02130a5fb7755d3bef1f5a62fb014a8564dc"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/extractor/full_admission.json": {
+      "bytes": 1266,
+      "sha256": "7d790bbe9984d9bb17544b628c01827e1ad62b6e07228784b1e9d3caca9bf59c"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/analysis/descriptors.json": {
+      "bytes": 11635340,
+      "sha256": "8adacf9a8659219277adabbe51c1078ee545f29c97e8d530bbd7b5ff117dd99d"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/analysis/descriptors.npz": {
+      "bytes": 335571,
+      "sha256": "e69b2ddb5b966b6e8c86fa30120d0e14183faf441d95bab6bc686b38640104da"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/analysis/results.json": {
+      "bytes": 87619296,
+      "sha256": "b5b4a48c9975765c9e1e1762248c85f476c0114149b7e903f44f6ebd7e1875a3"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/analysis/content_similar80_roster.json": {
+      "bytes": 14301,
+      "sha256": "108a88f87892280418d27fd790d367ecef09d64d22e95590aa5ecef93d85fde2"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/independent/pilot_review.json": {
+      "bytes": 103372,
+      "sha256": "f7582170b5f5642b7a950a30d70a80bad01e8a785ffea0146de800fafecc7fe6"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/independent/final_review.json": {
+      "bytes": 1486,
+      "sha256": "147a5af24b0f294a5df30b7f8db46ab88d3aed1191ca2f098f55ebf6bb12f183"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/independent/support_review.json": {
+      "bytes": 2106,
+      "sha256": "522fc3f5cdd646fccb7a661513afb4174f64bb1d6f8e3ffb6639dd853c1fad59"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/support_recurrence.json": {
+      "bytes": 20875669,
+      "sha256": "d7efd3bf96457ae88751318cafbb78a6b66c0b433bec417c91aa6855e0abbc89"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/provider_grid.json": {
+      "bytes": 1464184,
+      "sha256": "2eb200b9343fa8a7fed9878195ac8742cad5d713fc4578c70cf7ca5b04f79d35"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/costs/extraction_summary.json": {
+      "bytes": 4767,
+      "sha256": "ccf65f4393ef9fe6997cc2515dec67f960b8ba316e8b36586a23765a53fb9d1a"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/full_process.json": {
+      "bytes": 225,
+      "sha256": "6c129cfd32ac3166754c1f91c549e510a62481c2a74efd20f349872b75662a40"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/analysis_process.json": {
+      "bytes": 201,
+      "sha256": "77ee2848e4b4d12d6f71cefe4f50a5f58cf6c111647310c675495552e25dcba0"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/independent_final_process.json": {
+      "bytes": 209,
+      "sha256": "1f2821ed43c55709b785ac67a43cff8a4bcb7a365ec8e6f79092493ec171a82e"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/retry_history.json": {
+      "bytes": 2143,
+      "sha256": "6d54fbd555de0c74e0f759ff88f0f664b125391eb7fce28ab12401e5b62f4e96"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/reporting_deviations.json": {
+      "bytes": 1459,
+      "sha256": "8df2aec81c17edcbb3935e88ee436cc805809c77d2a38b10a2f77a4fe3c871fb"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/report_render_receipt.json": {
+      "bytes": 489,
+      "sha256": "f07285a4f8a398a95fe127f259fe3eacc885cffa0e744e7702a9531dc32293ec"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/photographic_examples_receipt.json": {
+      "bytes": 22458,
+      "sha256": "869a2d4f05ea1f7378276aa365c3e1f6ddd7a33ed84492fc29ff7dbf87828fe0"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/fable_design/disposition.json": {
+      "bytes": 692,
+      "sha256": "d6c06041ae15fe9662fe5568fa62f991cca46127751cf35d2ec1b7ada283c513"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/fable_final/fable_prompt.txt": {
+      "bytes": 32217,
+      "sha256": "60d784847c39c0346af76228ef476c2b63f40db0d475459e1a72cb70565ef8d0"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/fable_final/fable_response.json": {
+      "bytes": 6440,
+      "sha256": "4272528c08d3e3f9ad7cc551be7d344ce7abab0c8736928b3ab137693b7a5e62"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/fable_final/fable_process.json": {
+      "bytes": 52,
+      "sha256": "7245963c2465f30524baae0633e4644ad81552277d2e5e107ba85178a43b30c0"
+    },
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/fable_final/disposition.json": {
+      "bytes": 3154,
+      "sha256": "9483ee6c878e55b18196a93d03c618d831317419af8d186ae97fe082fc2e0275"
+    }
+  }
+}
