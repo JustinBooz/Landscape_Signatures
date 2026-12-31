@@ -1,0 +1,636 @@
+{
+  "schema": "qualification_step9_expanded_checkpoint/1",
+  "status": "completed_cross_provider_measurement_admitted_temporal_descriptive",
+  "completed_at": "2026-12-31T00:44:16.950301+00:00",
+  "scope": "User-selected expanded Step9 panorama arrangement experiment only",
+  "population": {
+    "panoramas": 354,
+    "quartets": 191,
+    "areas": 43,
+    "primary_20km_blocks": 29,
+    "mapped_types": 21,
+    "apple": 187,
+    "google": 167,
+    "actual_tunnel_capture_exclusions": 4,
+    "quartet_exclusions": 1,
+    "exact_duplicate_capture_groups": 0
+  },
+  "primary_results": [
+    {
+      "arm": "google_repeat",
+      "treatment": "authentic",
+      "quartets": 9,
+      "areas": 7,
+      "blocks": 6,
+      "mean_area_C": 0.060596838045425594,
+      "mean_area_D": 0.803355199326693,
+      "mean_area_C_over_D": 0.08812576306006106,
+      "positive_areas": 7,
+      "geographic_uncertainty": [
+        {
+          "block_count": 6,
+          "interval_95": null,
+          "label": "cluster bootstrap across selected geographic blocks; not a national probability-sample interval",
+          "leave_one_block_out_range": [
+            0.06740302779804208,
+            0.10962305464821202
+          ],
+          "scheme": "lv95_20km",
+          "status": "too_few_geographic_blocks_for_registered_interval"
+        },
+        {
+          "block_count": 6,
+          "interval_95": null,
+          "label": "cluster bootstrap across selected geographic blocks; not a national probability-sample interval",
+          "leave_one_block_out_range": [
+            0.06740302779804208,
+            0.10962305464821202
+          ],
+          "scheme": "lv95_10km",
+          "status": "too_few_geographic_blocks_for_registered_interval"
+        },
+        {
+          "block_count": 6,
+          "interval_95": null,
+          "label": "cluster bootstrap across selected geographic blocks; not a national probability-sample interval",
+          "leave_one_block_out_range": [
+            0.06740302779804208,
+            0.10962305464821202
+          ],
+          "scheme": "lv95_20km_shift10",
+          "status": "too_few_geographic_blocks_for_registered_interval"
+        },
+        {
+          "block_count": 5,
+          "interval_95": null,
+          "label": "cluster bootstrap across selected geographic blocks; not a national probability-sample interval",
+          "leave_one_block_out_range": [
+            0.05913154924009426,
+            0.10962305464821202
+          ],
+          "scheme": "lv95_40km",
+          "status": "too_few_geographic_blocks_for_registered_interval"
+        }
+      ]
+    },
+    {
+      "arm": "google_repeat",
+      "treatment": "horizon_context25",
+      "quartets": 9,
+      "areas": 7,
+      "blocks": 6,
+      "mean_area_C": 0.0420865772767519,
+      "mean_area_D": 0.4720186505976924,
+      "mean_area_C_over_D": 0.09988909736404177,
+      "positive_areas": 7,
+      "geographic_uncertainty": [
+        {
+          "block_count": 6,
+          "interval_95": null,
+          "label": "cluster bootstrap across selected geographic blocks; not a national probability-sample interval",
+          "leave_one_block_out_range": [
+            0.07703922512234297,
+            0.12466047768557206
+          ],
+          "scheme": "lv95_20km",
+          "status": "too_few_geographic_blocks_for_registered_interval"
+        },
+        {
+          "block_count": 6,
+          "interval_95": null,
+          "label": "cluster bootstrap across selected geographic blocks; not a national probability-sample interval",
+          "leave_one_block_out_range": [
+            0.07703922512234297,
+            0.12466047768557206
+          ],
+          "scheme": "lv95_10km",
+          "status": "too_few_geographic_blocks_for_registered_interval"
+        },
+        {
+          "block_count": 6,
+          "interval_95": null,
+          "label": "cluster bootstrap across selected geographic blocks; not a national probability-sample interval",
+          "leave_one_block_out_range": [
+            0.07703922512234297,
+            0.12466047768557206
+          ],
+          "scheme": "lv95_20km_shift10",
+          "status": "too_few_geographic_blocks_for_registered_interval"
+        },
+        {
+          "block_count": 5,
+          "interval_95": null,
+          "label": "cluster bootstrap across selected geographic blocks; not a national probability-sample interval",
+          "leave_one_block_out_range": [
+            0.06923009220232852,
+            0.12466047768557206
+          ],
+          "scheme": "lv95_40km",
+          "status": "too_few_geographic_blocks_for_registered_interval"
+        }
+      ]
+    },
+    {
+      "arm": "apple_repeat",
+      "treatment": "authentic",
+      "quartets": 21,
+      "areas": 10,
+      "blocks": 8,
+      "mean_area_C": 0.16148765432305018,
+      "mean_area_D": 0.8373399220680569,
+      "mean_area_C_over_D": 0.17641034012176823,
+      "positive_areas": 9,
+      "geographic_uncertainty": [
+        {
+          "block_count": 8,
+          "interval_95": null,
+          "label": "cluster bootstrap across selected geographic blocks; not a national probability-sample interval",
+          "leave_one_block_out_range": [
+            0.13346366656669756,
+            0.19959114175427925
+          ],
+          "scheme": "lv95_20km",
+          "status": "too_few_geographic_blocks_for_registered_interval"
+        },
+        {
+          "block_count": 9,
+          "interval_95": null,
+          "label": "cluster bootstrap across selected geographic blocks; not a national probability-sample interval",
+          "leave_one_block_out_range": [
+            0.13346366656669756,
+            0.19959114175427925
+          ],
+          "scheme": "lv95_10km",
+          "status": "too_few_geographic_blocks_for_registered_interval"
+        },
+        {
+          "block_count": 8,
+          "interval_95": null,
+          "label": "cluster bootstrap across selected geographic blocks; not a national probability-sample interval",
+          "leave_one_block_out_range": [
+            0.13346366656669756,
+            0.20997939637678373
+          ],
+          "scheme": "lv95_20km_shift10",
+          "status": "too_few_geographic_blocks_for_registered_interval"
+        },
+        {
+          "block_count": 6,
+          "interval_95": null,
+          "label": "cluster bootstrap across selected geographic blocks; not a national probability-sample interval",
+          "leave_one_block_out_range": [
+            0.1440708824647863,
+            0.19204901226625082
+          ],
+          "scheme": "lv95_40km",
+          "status": "too_few_geographic_blocks_for_registered_interval"
+        }
+      ]
+    },
+    {
+      "arm": "apple_repeat",
+      "treatment": "horizon_context25",
+      "quartets": 21,
+      "areas": 10,
+      "blocks": 8,
+      "mean_area_C": 0.09607930867120748,
+      "mean_area_D": 0.46551006205979084,
+      "mean_area_C_over_D": 0.19181722003649868,
+      "positive_areas": 9,
+      "geographic_uncertainty": [
+        {
+          "block_count": 8,
+          "interval_95": null,
+          "label": "cluster bootstrap across selected geographic blocks; not a national probability-sample interval",
+          "leave_one_block_out_range": [
+            0.14873688664369455,
+            0.21789197047272532
+          ],
+          "scheme": "lv95_20km",
+          "status": "too_few_geographic_blocks_for_registered_interval"
+        },
+        {
+          "block_count": 9,
+          "interval_95": null,
+          "label": "cluster bootstrap across selected geographic blocks; not a national probability-sample interval",
+          "leave_one_block_out_range": [
+            0.14873688664369455,
+            0.21789197047272532
+          ],
+          "scheme": "lv95_10km",
+          "status": "too_few_geographic_blocks_for_registered_interval"
+        },
+        {
+          "block_count": 8,
+          "interval_95": null,
+          "label": "cluster bootstrap across selected geographic blocks; not a national probability-sample interval",
+          "leave_one_block_out_range": [
+            0.14873688664369455,
+            0.22365629946173324
+          ],
+          "scheme": "lv95_20km_shift10",
+          "status": "too_few_geographic_blocks_for_registered_interval"
+        },
+        {
+          "block_count": 6,
+          "interval_95": null,
+          "label": "cluster bootstrap across selected geographic blocks; not a national probability-sample interval",
+          "leave_one_block_out_range": [
+            0.15939916837459686,
+            0.2060046457035256
+          ],
+          "scheme": "lv95_40km",
+          "status": "too_few_geographic_blocks_for_registered_interval"
+        }
+      ]
+    },
+    {
+      "arm": "cross_provider",
+      "treatment": "authentic",
+      "quartets": 161,
+      "areas": 43,
+      "blocks": 29,
+      "mean_area_C": 0.4297909256715046,
+      "mean_area_D": 1.0231775063571307,
+      "mean_area_C_over_D": 0.39001114308307316,
+      "positive_areas": 41,
+      "geographic_uncertainty": [
+        {
+          "block_count": 29,
+          "interval_95": [
+            0.3262354876877572,
+            0.44501561344375323
+          ],
+          "label": "cluster bootstrap across selected geographic blocks; not a national probability-sample interval",
+          "leave_one_block_out_range": [
+            0.38000186299336414,
+            0.405911671179272
+          ],
+          "replicates": 10000,
+          "scheme": "lv95_20km",
+          "status": "computed_approximate"
+        },
+        {
+          "block_count": 36,
+          "interval_95": [
+            0.3282904106274817,
+            0.4451890211470676
+          ],
+          "label": "cluster bootstrap across selected geographic blocks; not a national probability-sample interval",
+          "leave_one_block_out_range": [
+            0.3809559513762236,
+            0.405911671179272
+          ],
+          "replicates": 10000,
+          "scheme": "lv95_10km",
+          "status": "computed_approximate"
+        },
+        {
+          "block_count": 24,
+          "interval_95": [
+            0.32032943061493724,
+            0.44814766306357345
+          ],
+          "label": "cluster bootstrap across selected geographic blocks; not a national probability-sample interval",
+          "leave_one_block_out_range": [
+            0.37400542769928036,
+            0.405911671179272
+          ],
+          "replicates": 10000,
+          "scheme": "lv95_20km_shift10",
+          "status": "computed_approximate"
+        },
+        {
+          "block_count": 15,
+          "interval_95": [
+            0.32463993670721686,
+            0.4455759198496386
+          ],
+          "label": "cluster bootstrap across selected geographic blocks; not a national probability-sample interval",
+          "leave_one_block_out_range": [
+            0.37723153887291194,
+            0.405911671179272
+          ],
+          "replicates": 10000,
+          "scheme": "lv95_40km",
+          "status": "computed_approximate"
+        }
+      ]
+    },
+    {
+      "arm": "cross_provider",
+      "treatment": "horizon_context25",
+      "quartets": 161,
+      "areas": 43,
+      "blocks": 29,
+      "mean_area_C": 0.2574981773064399,
+      "mean_area_D": 0.5603695302486014,
+      "mean_area_C_over_D": 0.4209260827327455,
+      "positive_areas": 42,
+      "geographic_uncertainty": [
+        {
+          "block_count": 29,
+          "interval_95": [
+            0.34938770524883495,
+            0.4820241592712054
+          ],
+          "label": "cluster bootstrap across selected geographic blocks; not a national probability-sample interval",
+          "leave_one_block_out_range": [
+            0.40937829267534154,
+            0.43844383411243404
+          ],
+          "replicates": 10000,
+          "scheme": "lv95_20km",
+          "status": "computed_approximate"
+        },
+        {
+          "block_count": 36,
+          "interval_95": [
+            0.35349131870388695,
+            0.4810309647037079
+          ],
+          "label": "cluster bootstrap across selected geographic blocks; not a national probability-sample interval",
+          "leave_one_block_out_range": [
+            0.40943622332309204,
+            0.43844383411243404
+          ],
+          "replicates": 10000,
+          "scheme": "lv95_10km",
+          "status": "computed_approximate"
+        },
+        {
+          "block_count": 24,
+          "interval_95": [
+            0.34479758195273275,
+            0.4840492244196855
+          ],
+          "label": "cluster bootstrap across selected geographic blocks; not a national probability-sample interval",
+          "leave_one_block_out_range": [
+            0.4003442178411685,
+            0.43844383411243404
+          ],
+          "replicates": 10000,
+          "scheme": "lv95_20km_shift10",
+          "status": "computed_approximate"
+        },
+        {
+          "block_count": 15,
+          "interval_95": [
+            0.3477155310642208,
+            0.48399575393466904
+          ],
+          "label": "cluster bootstrap across selected geographic blocks; not a national probability-sample interval",
+          "leave_one_block_out_range": [
+            0.4090163243146481,
+            0.43844383411243404
+          ],
+          "replicates": 10000,
+          "scheme": "lv95_40km",
+          "status": "computed_approximate"
+        }
+      ]
+    }
+  ],
+  "decision": {
+    "admit": "Native7B dense/positional arrangement recurrence across Apple and Google at selected nearby places under two physical grids and fixed sensitivities",
+    "narrow": [
+      "Within-provider temporal recurrence remains descriptive",
+      "Crop robustness applies to tested grids; no exact arbitrary-heading invariance",
+      "Selected geography and entangled acquisition conditions; no isolated provider/time/offset effect"
+    ],
+    "unrun": [
+      "Sparse/attention/relationship families on expanded population",
+      "Independent encoder lineage",
+      "National validity",
+      "Broad content-independent increment",
+      "Independent replay of inherited geography screening"
+    ]
+  },
+  "evidence": {
+    "cohort_v1/analysis.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/cohort_v1/analysis.json",
+      "bytes": 1327077,
+      "sha256": "3a5530f7f04b9fa1b564b96a0cb7a9c1995f0a8ac3ab62417d89eb84b8abe081"
+    },
+    "cohort_v1/receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/cohort_v1/receipt.json",
+      "bytes": 106457,
+      "sha256": "dc104ec8f895d8124609db3ed978ba5024af32bc4bed4e1af608cde530c906bf"
+    },
+    "cohort_independent_review/receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/cohort_independent_review/receipt.json",
+      "bytes": 3764,
+      "sha256": "48fa358c2e8b19194dcd076dfc9987c22aa7dfa52e96d715ba12e76d24d46945"
+    },
+    "cohort_global_identity_review.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/cohort_global_identity_review.json",
+      "bytes": 384,
+      "sha256": "8f8d86533a98c8f2f90d6267473c28e94e1107b354e1fde6b55059799a6b1d47"
+    },
+    "view_review_v1.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/view_review_v1.json",
+      "bytes": 87347,
+      "sha256": "bd6a4232bdfe168e36a3074d374da20da6a6a2a102ada8acf3e3171e14f7fbf9"
+    },
+    "extraction_v1/run_receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/extraction_v1/run_receipt.json",
+      "bytes": 3453,
+      "sha256": "85ff6a15bb7204b7e6d0e638db52bf6a314da40dbfa8c5d9607489c8abaf7397"
+    },
+    "moments_v1/receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/moments_v1/receipt.json",
+      "bytes": 10802444,
+      "sha256": "40b4ef56a0488de69ed79e79d4c7c6934c02c7eab4ec87e9902b4f29858d3519"
+    },
+    "effects_v1/results.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/effects_v1/results.json",
+      "bytes": 19483596,
+      "sha256": "f6c3a4e27f8c1d0f964747666129f39f129b7bf52a420b9a36090f4d746fbf86"
+    },
+    "effects_v1/same_capture_physical_layout.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/effects_v1/same_capture_physical_layout.json",
+      "bytes": 3473456,
+      "sha256": "a2627c2fa811990ba6c05593f67c3f8b2587681b0983358dd9dc7636fa0fcb57"
+    },
+    "numerical_review_v1/check_receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/numerical_review_v1/check_receipt.json",
+      "bytes": 21000,
+      "sha256": "c17bbb7311d6328d66e71dc5f25642f6ceda39a651035c762b99958f7f535ab6"
+    },
+    "measurement_job/dispatch.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/measurement_job/dispatch.json",
+      "bytes": 2347,
+      "sha256": "40a209ce6ed94fcf28e3173cc96efb39d70f1985cd13452073a34c476bc64deb"
+    },
+    "measurement_job/completion.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/measurement_job/completion.json",
+      "bytes": 947,
+      "sha256": "b0dd613162f84525803306833e6e7804955e28b5ed82d9aa6f20149bc47b1d13"
+    },
+    "report_adapter/final/receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/report_adapter/final/receipt.json",
+      "bytes": 1992,
+      "sha256": "cc443221c1828e0caea5d5f04730cda84b8cf106c6859b4ba33ab6df06ae4f69"
+    },
+    "report_inputs/collection_and_support.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/report_inputs/collection_and_support.json",
+      "bytes": 12922,
+      "sha256": "0591ac1a46200d1a6bcdb64e05dd4c6218ac036abb56f122438294ba2370e768"
+    },
+    "report_inputs/date_gap_summary.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/report_inputs/date_gap_summary.json",
+      "bytes": 1393,
+      "sha256": "c049fa5c3f137e4016ce411977b93ad7bd40c6dc6afdf22199965355ac62906d"
+    },
+    "report_inputs/resource_costs_preanalysis.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/report_inputs/resource_costs_preanalysis.json",
+      "bytes": 8902,
+      "sha256": "cb62074909e935b27b463f68b3cec95dba5f6eaa7e9a1e51cb9ebbdcc63b0c97"
+    },
+    "report_inputs/final_disk_snapshot.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/report_inputs/final_disk_snapshot.json",
+      "bytes": 1810,
+      "sha256": "ef3a9cf7a71e385eb3ea75ccf91afee6252a83b2113698bf0a78763a9c17920b"
+    },
+    "fable_results_review/receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/fable_results_review/receipt.json",
+      "bytes": 309,
+      "sha256": "82795b061f59b8b88fc4d7196ccd99246ea07e7860058c214a8b34f3afd04fd9"
+    },
+    "fable_results_review/opinion.md": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/fable_results_review/opinion.md",
+      "bytes": 5869,
+      "sha256": "e3537a83b6c3084fa653f9c10e7111d6062d07931e18e52e2ef82334815734f2"
+    },
+    "fable_results_review/disposition.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/fable_results_review/disposition.json",
+      "bytes": 2102,
+      "sha256": "cd0c88098fdf877f6b59c0608c9562baeb7820c8dc715d857c7a38f98abe0896"
+    }
+  },
+  "protocol": {
+    "path": "/home/jubooz/landscape_signatures/v2/step9_expansion_protocol_20261230.md",
+    "bytes": 17117,
+    "sha256": "d9992166746f9f207cb8f0e8306e7a5fe29dfd9b321cc27f886e8eb17e62ddf0"
+  },
+  "source": {
+    "step9_expansion_acquire.py": {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step9_expansion_acquire.py",
+      "bytes": 19265,
+      "sha256": "85ea7200c3688fc990f886801e81782fa7c90a7d773bc03ef215b7bab0afed80"
+    },
+    "step9_expansion_check.py": {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step9_expansion_check.py",
+      "bytes": 32355,
+      "sha256": "0b3328171e9b75a45a85374335f7bbaee7af0c20c90ee6abac1e42518f4a5243"
+    },
+    "step9_expansion_cohort.py": {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step9_expansion_cohort.py",
+      "bytes": 9773,
+      "sha256": "7fec8fe4a54c9070579575035de65a046d5bbdcb5d26b98d327e8440e0908f60"
+    },
+    "step9_expansion_extract.py": {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step9_expansion_extract.py",
+      "bytes": 30493,
+      "sha256": "352704bae37cb98392058db165e476611f0c6436d0f9b3c6447891e69af7af01"
+    },
+    "step9_expansion_geometry.py": {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step9_expansion_geometry.py",
+      "bytes": 14592,
+      "sha256": "2a73d722014d10cd89c5f9ad86c2ec35a3e0abd314540047cc379797d4fd7f82"
+    },
+    "step9_expansion_moments.py": {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step9_expansion_moments.py",
+      "bytes": 7271,
+      "sha256": "905b1286aa012460031da54c74f824cbb84277304d00f08459b2efa4ab30aa00"
+    },
+    "step9_expansion_photo_audit.py": {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step9_expansion_photo_audit.py",
+      "bytes": 15208,
+      "sha256": "5428fd8a5ad911b46f815f486141143d0b9600b9f610d07e7f24b99adcbe73df"
+    },
+    "step9_expansion_report.py": {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step9_expansion_report.py",
+      "bytes": 12381,
+      "sha256": "3e08f45824b0e6391543c556442a6a8c2523a45165f938a77b313407c277371f"
+    },
+    "step9_expansion_statistics.py": {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step9_expansion_statistics.py",
+      "bytes": 16291,
+      "sha256": "df9f3ba83a79e50035df42690193edbd8a713f9737f12e92b92fa375bfac25f1"
+    },
+    "step9_expansion_view_check.py": {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step9_expansion_view_check.py",
+      "bytes": 7652,
+      "sha256": "6d730387284e8a1a16a61fd6cf2ff1a27269a64f1992f459153c2c4825ac4765"
+    },
+    "step9_expansion_views.py": {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/step9_expansion_views.py",
+      "bytes": 12552,
+      "sha256": "d5d614516c0192b9fef118a671bbc07f2f7dd6fe43ca03b118bb43fe26424a41"
+    }
+  },
+  "public_outputs": {
+    "v2/step9_expanded_results_20261231.md": {
+      "path": "/home/jubooz/landscape_signatures/v2/step9_expanded_results_20261231.md",
+      "bytes": 19364,
+      "sha256": "cc45de0a7f2162c4534fc008eaecb4164471d3ee65685ba63a5b0b3c7bffe978"
+    },
+    "v2/step9_expanded_tables_20261231.md": {
+      "path": "/home/jubooz/landscape_signatures/v2/step9_expanded_tables_20261231.md",
+      "bytes": 411201,
+      "sha256": "975e964f9ae0950f7c2104357ce31a51263d61443594bbf094e67957263a8e0b"
+    },
+    "v2/figures/step9_expansion_20261231/primary_area_scores.png": {
+      "path": "/home/jubooz/landscape_signatures/v2/figures/step9_expansion_20261231/primary_area_scores.png",
+      "bytes": 208690,
+      "sha256": "d27c7374d72b95d7ba910655dccd5e8b9345efb4c4f28911dc7d1e3647b960b6"
+    },
+    "v2/figures/step9_expansion_20261231/primary_area_scores.svg": {
+      "path": "/home/jubooz/landscape_signatures/v2/figures/step9_expansion_20261231/primary_area_scores.svg",
+      "bytes": 168219,
+      "sha256": "d010816fc6fdded669db3be444820d61f8f4d38afc21a72536eec0a33c7ecc69",
+      "publication_transform": "Trailing SVG whitespace removed; XML parsed and token stream identical; original figure retained in evidence root"
+    },
+    "v2/figures/step9_expansion_20261231/geographic_coverage_lv95.png": {
+      "path": "/home/jubooz/landscape_signatures/v2/figures/step9_expansion_20261231/geographic_coverage_lv95.png",
+      "bytes": 85673,
+      "sha256": "386f374bf08c6f5c0dcb36d4f00c3e47640f53504029402b2bdde1c3945779fa"
+    }
+  },
+  "independent_check": {
+    "status": "passed",
+    "counts": {
+      "areas_checked": 43,
+      "moment_blocks_reconstructed": 1416,
+      "quartet_metric_rows_checked": 61464,
+      "regional_faces_verified": 11328,
+      "scalar_values_checked": 301387754
+    },
+    "max_abs_error": {
+      "aggregate_summaries": 3.0331293032759277e-13,
+      "area_summaries": 3.0331293032759277e-13,
+      "moment_dense_m1": 7.021666937153402e-16,
+      "moment_dense_m2": 4.443635637783992e-16,
+      "moment_m0_content": 5.329070518200751e-15,
+      "native_pool": 9.5367431640625e-07,
+      "physical_layout": 5.684341886080802e-14,
+      "quartet": 2.842170943040401e-14
+    },
+    "native_pool_spotchecks": 64,
+    "scope": "All regional moments and fixed effect arithmetic; selected native pools; unchanged model canary, not full inference replay"
+  },
+  "actual_claude_review": {
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "session": "913e7248-0117-48d0-b9cd-e7b36395f459",
+    "status": "accepted_with_scientific_corrections",
+    "review_is_not_numerical_replay": true,
+    "actual_account_charge": "unknown"
+  },
+  "next": "Manual9T3 final five-family claim/reuse contract; no automatic successor",
+  "heartbeat": "PAUSED",
+  "paid_compute_used": false,
+  "data_deleted": false,
+  "numerical_pipeline_retries": 0
+}
