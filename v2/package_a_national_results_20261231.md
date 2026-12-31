@@ -140,6 +140,8 @@ analogue prevalence, contiguous regions, or experiential equivalence.
 
 ## Concrete decision handoff
 
+**Subsequent target review, 31 December:** the user's challenge exposed a distinction between the registered support threshold and actual neighbouring observations. The [completed support audit](package_a_context_support_review_20261231.md) documents it. Existing numbers remain valid for the strict variant; the primary descriptive map's target must be corrected before investing in replacement retrieval.
+
 The completed national fields can now support maps of local scores and
 walking-context summaries at every eligible observed location. They are
 independent of the failing search stage. The low-support and excluded

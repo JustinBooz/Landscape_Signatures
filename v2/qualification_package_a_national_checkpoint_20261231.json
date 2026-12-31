@@ -1,6 +1,6 @@
 {
   "schema": "national_package_a_checkpoint/1",
-  "as_of_utc": "2026-12-31T15:03:28.619818+00:00",
+  "as_of_utc": "2026-12-31T15:56:50.934545+00:00",
   "status": "national_fields_complete_retrieval_method_decision",
   "package": "spatial A national expansion",
   "owner_thread": "01a2c725-fb3e-7cb1-8e9a-4a960c73e439",
@@ -278,5 +278,13 @@
     "qualification_attempt_closed": true,
     "next_user_decision": "Select one registered replacement-method qualification; preserve full national population, scores and current thresholds. No further global depth escalation."
   },
-  "completed_resource_table": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/review/completed_resource_table.md"
+  "completed_resource_table": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/review/completed_resource_table.md",
+  "support_target_review": {
+    "status": "metadata_audit_complete_target_correction_required",
+    "report": "v2/package_a_context_support_review_20261231.md",
+    "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/review/context_support_rule_audit.json",
+    "sha256": "3b7e5ab7b0da5d09a5c072879227a6b2d77ec613477ef7bdd6479b7561d0aaef",
+    "field_or_gate_changes": false,
+    "next_action": "Register a descriptive mapping layer separately from acquisition-controlled sensitivity fields before replacing national retrieval. Preserve protected scores and existing measurements."
+  }
 }
