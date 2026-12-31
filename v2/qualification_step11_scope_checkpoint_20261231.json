@@ -1,0 +1,166 @@
+{
+  "schema": "landscape_qualification_step11_checkpoint_v1",
+  "at": "2026-12-31T11:26:43.884878+00:00",
+  "task": 11,
+  "status": "complete_reviewed_decision",
+  "report": {
+    "path": "/home/jubooz/landscape_signatures/v2/step11_national_scope_20261231.md",
+    "bytes": 26901,
+    "sha256": "02ffddae0461462aac9d0106c041589ca9334cdf66f53db1208ed8efed13c3be"
+  },
+  "sources": [
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/step9_final_claim_reuse_contract_20261231.md",
+      "bytes": 15011,
+      "sha256": "56ddb8562586db2281965891b5ce720f1135eef8cc035e1a25525391243c2c69"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/step10_pilot_results_20261231.md",
+      "bytes": 12958,
+      "sha256": "24b9ef2eca63a01e86bfbc1fd96b30f771b0c9bd39ba5d9595803666caedb950"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/national_completion_execution_plan_20261223.md",
+      "bytes": 45523,
+      "sha256": "63aeea93545f900479c6b7664288e104207520a0b001f040bfbf9c9786a17d13"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/workstation_completion_campaign_20261223.md",
+      "bytes": 34245,
+      "sha256": "50cf057c5310b8b688a391215e4a116107e78f0f864201bf98a2692d762aab52"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/scientific_workplan_20261223.md",
+      "bytes": 45274,
+      "sha256": "b9fd6983e61d526ba8a179dcd58d791f7b622098daaf6acb5fb021ebaf7aaa19"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/gate_b_decision_20261229.md",
+      "bytes": 34751,
+      "sha256": "9ad17ca75d6e0544d3e0680e3282ac80ad1042c73101d4f22afd33f8b12bd685"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/qualification_reconstruction_operation_checkpoint_20261223.json",
+      "bytes": 2398,
+      "sha256": "63f31aa83e61309df3318f9375ce527cd3fc667fc46fcdba13754df50b911a89"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/qualification_reconstruction_identity_checkpoint_20261228.json",
+      "bytes": 3776,
+      "sha256": "c10a6e38181aa40103367caef4df4819669af74e449f930c6e0bcfa90b679b34"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/R4/scale_reuse_v1/report.md",
+      "bytes": 4866,
+      "sha256": "0c551bc46595ad4db2fd9f08a850832e29186129772f199e54286a45ca246348"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step10_pilot_20261231/report_values.json",
+      "bytes": 1437,
+      "sha256": "27375e741f253b3b8eb84f54833d626fef631561220841f550902fcd7a94d758"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step11_scope_20261231/registration.json",
+      "bytes": 1924,
+      "sha256": "d373bc4ada4a45ccbd2a8717dbe18803d15d273ad34d95a9b78cdcd3f42ef597"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step11_scope_20261231/retention_review.md",
+      "bytes": 9044,
+      "sha256": "2822acae5c2fd164b38dcda7e77b7a03fec792a160b264267bbd4095dfa87c18"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step11_scope_20261231/source_capacity.json",
+      "bytes": 15034,
+      "sha256": "126d83aa824b549b7eb496283cef62f38032fa0e92ca94eb29f4334d4a03110f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step11_scope_20261231/capacity_costs.json",
+      "bytes": 11648,
+      "sha256": "f157201c7d6436cdda58de69bf24549d563cc42bd0182477c782680a87a62350"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step11_scope_20261231/fable/status_before.json",
+      "bytes": 1308,
+      "sha256": "71e8081f17acfc59aadb0d948d52dfd3579a579db25cb3cd402c44b67b59fa44"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step11_scope_20261231/fable/dispatch.json",
+      "bytes": 288,
+      "sha256": "36cbd7cfd54dd298d0ada78de798b8c68621f321f04fc2d1f13f1fef779d4e28"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step11_scope_20261231/fable/reviewed_draft.md",
+      "bytes": 20321,
+      "sha256": "2933ceaca76f1ffb1b80fbcb8f7e9da8bf86a5dfee856f3ce9d98debc79408a9"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step11_scope_20261231/fable/opinion.md",
+      "bytes": 4373,
+      "sha256": "2a961e0194d6a71d57f21e144b4819f2ef5a618b3518db23e2040c7102dec509"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step11_scope_20261231/fable/receipt.json",
+      "bytes": 1657,
+      "sha256": "cb265d080c43559307815f09ed9060ab2742d72b4ba28c9bba96c43292ab1be1"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step11_scope_20261231/fable/disposition.json",
+      "bytes": 2505,
+      "sha256": "6920ae287ab5aced4d9b2a11e2aad16e88036366d9e9a8c022826aaf3b7b7635"
+    }
+  ],
+  "result_type": "Scope/capacity/retention decision, not scientific measurement",
+  "capacity": {
+    "eligible_available_bytes": 2461845491712,
+    "after_40GiB_floors_bytes": 2118248108032,
+    "working_results_growth_reserve_bytes": 240518168576,
+    "after_floors_and_reserve_bytes": 1877729939456,
+    "ext4_after_floors_and_reserve_bytes": 885628948480
+  },
+  "recommended_next": {
+    "task": 13,
+    "name": "National H/Q within/between-place variation across 500m,1km,2km,5km using existing capture means",
+    "selected": false,
+    "source_inventory_bytes": 80855325440,
+    "available_metadata_capture_count": 9570939,
+    "analysis_count": "Not admitted; source/purpose/common-support binding required",
+    "output": "One fixed scale-variation table/figure, source/support sensitivity, independent review or exact admission blocker",
+    "first_shard_admission_in_same_finite_package": true
+  },
+  "optional_step12": {
+    "selected": false,
+    "source_regime": "Step10 Google only",
+    "maximum_panoramas": 1000,
+    "proposed_additional_allocated_bytes": 110000000000,
+    "execution_ready_roster": false,
+    "retention": "Full measured fields and original sources; no existing retirement"
+  },
+  "actual_actions": {
+    "gpu_jobs": 0,
+    "new_effect_runs": 0,
+    "raw_array_or_image_reads": 0,
+    "deletions": 0,
+    "data_moves": 0,
+    "new_original_file_census": false
+  },
+  "workers": {
+    "retention": "Sol Medium, completed",
+    "source_capacity": "Luna High, completed",
+    "design_review": "Actual Claude Fable medium, completed in existing saved session"
+  },
+  "review_qualifications": "Fable reviewed draft; coordinator source-based refinement and rejected unsupported claims documented in disposition. No numerical validation of proposed scale analysis claimed.",
+  "remaining_unknowns": [
+    "Original panorama-file availability and bytes",
+    "Other source-regime costs",
+    "Isolated compact-layout compatibility",
+    "Production resume behavior",
+    "Concurrent future disk growth",
+    "All-family common support"
+  ],
+  "heartbeat": "PAUSED",
+  "automatic_successor": false,
+  "overall_national_five_family_goal_complete": false
+}
