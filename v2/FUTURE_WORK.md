@@ -10,7 +10,7 @@ A later Google-regime addition of at most 1,000 source-verified true panoramas h
 
 ### National A retrieval-method decision, 31 December 2026
 
-**Descriptive target correction selected, 31 December.** The user said “Correct it.” This work has moved to the [registered descriptive-context protocol](package_a_descriptive_context_protocol_20261231.md) and current campaign status. The following retrieval proposal remains deferred; it is not a prerequisite for producing the primary map.
+**Descriptive target correction completed, 31 December.** The user’s “Correct it” package has a [checked national map and result](package_a_descriptive_context_results_20261231.md). Its protocol and current campaign status own the completed work. The following retrieval proposal remains deferred; it was not a prerequisite for producing the primary map.
 
 **Proposed, not implemented or run.** The [national A handoff](package_a_national_results_20261231.md) retains completed countrywide fields but does not admit the combined analogue catalogue. Actual saved-session Fable review recommends geographically partitioned candidate retrieval as the next finite test. The verified errors include both short lists and inaccurate full lists, so nearby-candidate crowding is a plausible mechanism, not an established sole cause.
 

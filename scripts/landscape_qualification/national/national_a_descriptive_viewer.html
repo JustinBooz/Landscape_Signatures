@@ -30,7 +30,7 @@ aside{padding:15px;border-left:1px solid #d5dfd8;background:#fafbf8;overflow:aut
 </aside></div>
 <script>
 const $=id=>document.getElementById(id), canvas=$('map'), ctx=canvas.getContext('2d');
-const FULL={emin:2480000,nmin:1070000,emax:2840000,nmax:1310000}; let box={...FULL}, data=null, selected=null, dragging=null;
+const FULL={emin:2480000,nmin:1070000,emax:2840000,nmax:1310000}; let box={...FULL}, data=null, selected=null, dragging=null, loading=false;
 function opts(){return {radius:parseInt($('radius').value,10),coordinate:parseInt($('coordinate').value,10)}}
 function qs(o){return new URLSearchParams(o).toString()}
 async function get(path,params){let r=await fetch(path+'?'+qs(params));let j=await r.json();if(!r.ok)throw Error(j.error||r.status);return j}
@@ -49,8 +49,9 @@ function detail(o){selected=o;let s='';for(let [k,v] of [
  ['Singleton',o.singleton],['Strict support sensitivity',o.strict_support_sensitivity]]) if(v!==undefined)s+=line(k,v);
  $('detail').innerHTML=s;draw()}
 function size(){let r=canvas.getBoundingClientRect(),d=devicePixelRatio||1;canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);return {w:r.width,h:r.height}}
-function xy(e,n,w,h){return [(e-box.emin)/(box.emax-box.emin)*w,h-(n-box.nmin)/(box.nmax-box.nmin)*h]}
-function inv(x,y,w,h){return [box.emin+x/w*(box.emax-box.emin),box.nmax-y/h*(box.nmax-box.nmin)]}
+function frame(w,h){let scale=Math.min(w/(box.emax-box.emin),h/(box.nmax-box.nmin));return {scale,x:(w-(box.emax-box.emin)*scale)/2,y:(h-(box.nmax-box.nmin)*scale)/2}}
+function xy(e,n,w,h){let f=frame(w,h);return [f.x+(e-box.emin)*f.scale,f.y+(box.nmax-n)*f.scale]}
+function inv(x,y,w,h){let f=frame(w,h);return [box.emin+(x-f.x)/f.scale,box.nmax-(y-f.y)/f.scale]}
 function clampBox(b){let ew=b.emax-b.emin,nw=b.nmax-b.nmin;if(b.emin<2000000){b.emin=2000000;b.emax=b.emin+ew}if(b.emax>3000000){b.emax=3000000;b.emin=b.emax-ew}if(b.nmin<800000){b.nmin=800000;b.nmax=b.nmin+nw}if(b.nmax>1500000){b.nmax=1500000;b.nmin=b.nmax-nw}return b}
 function color(v,min,max){if(v===null||!Number.isFinite(v))return '#69767b';let t=max>min?(v-min)/(max-min):.5;t=Math.max(0,Math.min(1,t));let a=t<.5?[49,91,128]:[214,216,198],b=t<.5?[214,216,198]:[188,98,47],u=t<.5?t*2:(t-.5)*2;return `rgb(${a.map((c,i)=>Math.round(c*(1-u)+b[i]*u)).join(',')})`}
 function draw(){let {w,h}=size();ctx.clearRect(0,0,w,h);ctx.fillStyle='#e8eee9';ctx.fillRect(0,0,w,h);if(!data)return;
@@ -62,13 +63,13 @@ function draw(){let {w,h}=size();ctx.clearRect(0,0,w,h);ctx.fillStyle='#e8eee9';
  if(selected){let [x,y]=xy(selected.e,selected.n,w,h);ctx.strokeStyle='#d02226';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,8,0,Math.PI*2);ctx.stroke()}
  $('mapnote').textContent=`${data.total_visible.toLocaleString()} visible permitted observations · ${agg?`${data.returned} display bins (all observations included)`: `${data.returned} actual points`} · ${which} coordinate ${opts().coordinate} · range ${fmt(min)} to ${fmt(max)}. ${which==='availability'&&agg?'Bin colors show available-context fraction (0–1).':'Unavailable context is gray.'}`;
 }
-async function load(){try{let o=opts();if(o.coordinate<0||o.coordinate>2111)throw Error('Coordinate must be 0–2111');
- data=await get('/api/viewport',{...box,...o,channel:$('color').value});draw();if(selected)await get('/api/capture',{id:selected.capture_id,...o}).then(detail)}catch(e){$('mapnote').textContent=e.message;$('mapnote').classList.add('error')}}
+async function load(){if(loading)return;loading=true;for(let id of ['apply','reset','radius','coordinate','color'])$(id).disabled=true;canvas.style.pointerEvents='none';$('mapnote').textContent=$('color').value==='availability'?'Loading context availability…':'Loading model values… First use of a coordinate can take about a minute; subsequent views are cached.';try{let o=opts();if(o.coordinate<0||o.coordinate>2111)throw Error('Coordinate must be 0–2111');
+ data=await get('/api/viewport',{...box,...o,channel:$('color').value});draw();if(selected)await get('/api/capture',{id:selected.capture_id,...o}).then(detail)}catch(e){$('mapnote').textContent=e.message;$('mapnote').classList.add('error')}finally{loading=false;for(let id of ['apply','reset','radius','coordinate','color'])$(id).disabled=false;canvas.style.pointerEvents='auto'}}
 function zoom(cx,cy,f){let ew=Math.min(1000000,(box.emax-box.emin)*f),nw=Math.min(700000,(box.nmax-box.nmin)*f);box=clampBox({emin:cx-ew/2,emax:cx+ew/2,nmin:cy-nw/2,nmax:cy+nw/2});load()}
 canvas.addEventListener('wheel',e=>{e.preventDefault();let r=canvas.getBoundingClientRect(),[x,y]=inv(e.clientX-r.left,e.clientY-r.top,r.width,r.height);zoom(x,y,e.deltaY<0?.55:1.8)},{passive:false});
 canvas.addEventListener('pointerdown',e=>{dragging={x:e.clientX,y:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener('pointermove',e=>{if(!dragging)return;if(Math.hypot(e.clientX-dragging.x,e.clientY-dragging.y)>5)dragging.moved=true});
-canvas.addEventListener('pointerup',async e=>{if(!dragging)return;let d=dragging;dragging=null;let r=canvas.getBoundingClientRect();if(d.moved){let de=(e.clientX-d.x)/r.width*(box.emax-box.emin),dn=(e.clientY-d.y)/r.height*(box.nmax-box.nmin);box=clampBox({emin:box.emin-de,emax:box.emax-de,nmin:box.nmin+dn,nmax:box.nmax+dn});load()}else{let [x,y]=inv(e.clientX-r.left,e.clientY-r.top,r.width,r.height);try{detail(await get('/api/nearby',{e:x,n:y,...opts()}))}catch(err){$('detail').textContent=err.message}}});
+canvas.addEventListener('pointerup',async e=>{if(!dragging)return;let d=dragging;dragging=null;let r=canvas.getBoundingClientRect();if(d.moved){let scale=frame(r.width,r.height).scale,de=(e.clientX-d.x)/scale,dn=(e.clientY-d.y)/scale;box=clampBox({emin:box.emin-de,emax:box.emax-de,nmin:box.nmin+dn,nmax:box.nmax+dn});load()}else{let [x,y]=inv(e.clientX-r.left,e.clientY-r.top,r.width,r.height);try{detail(await get('/api/nearby',{e:x,n:y,...opts()}))}catch(err){$('detail').textContent=err.message}}});
 $('apply').onclick=load;$('reset').onclick=()=>{box={...FULL};load()};$('color').onchange=load;
 $('findid').onclick=async()=>{try{detail(await get('/api/capture',{id:$('capture').value,...opts()}))}catch(e){$('detail').textContent=e.message}};
 $('findcoord').onclick=async()=>{try{detail(await get('/api/nearby',{e:$('e').value,n:$('n').value,...opts()}))}catch(e){$('detail').textContent=e.message}};

@@ -9,11 +9,17 @@ import time
 import numpy as np
 
 
+def process_io():
+    return {key: int(value) for key, value in
+            (line.split(':') for line in Path('/proc/self/io').read_text().splitlines())}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, required=True)
     args = parser.parse_args()
     started = time.monotonic()
+    initial_io = process_io()
     root = args.root
     new = root / 'descriptive_20261231'
     old = root / 'materialized'
@@ -115,7 +121,8 @@ def main():
               'source_donor_totals': source_donor_totals.tolist(),
               'production_fixture_readback_rows': 16,
               'retained_output_bytes': sum(p.stat().st_size for p in new.rglob('*') if p.is_file()),
-              'selected_payload_logical_bytes': bytes_read,
+              'selected_payload_container_bytes_upper_bound': bytes_read,
+              'process_io_delta': {k: v - initial_io[k] for k, v in process_io().items()},
               'elapsed_seconds': time.monotonic() - started,
               'peak_rss_kib': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
               'source_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
