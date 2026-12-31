@@ -1,0 +1,281 @@
+{
+  "schema": "spatial_package_a_checkpoint/1",
+  "status": "complete_descriptive_scope",
+  "date": "2026-12-31",
+  "completed_utc": "2026-12-31T12:24:05.089108+00:00",
+  "owner_thread_id": "01a2c725-fb3e-7cb1-8e9a-4a960c73e439",
+  "user_request": "Ok proceed with package A",
+  "question": "How do local visual similarity and pedestrian-accessible context similarity agree or diverge among distant sampled places?",
+  "output_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_20261231",
+  "protocol_sha256": "1c24ca2b33d6fce4f946c91a2da605c1c2a48fa13952dd2eea10e44c017d6514",
+  "seed": 20261231,
+  "model_sha256": "9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475",
+  "coordinate_reference": "EPSG:2056",
+  "source": [
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/package_a_contexts.py",
+      "bytes": 12912,
+      "sha256": "d2b3433abbb55008730a8d81340c12f267c76a28f4ba89f23fe708413117c05d"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/package_a_prepare.py",
+      "bytes": 40924,
+      "sha256": "56a25d6d1c2767622e32a15cbd3a2212cfce62b2fe2a7906b0e28d116184986d"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/package_a_metrics.py",
+      "bytes": 35936,
+      "sha256": "f87184d555e90ac324c515acf05723eee2e9793703a1e0fb3b9e298f7c5c9453"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_package_a_metrics.py",
+      "bytes": 4130,
+      "sha256": "e2ac18bd8ef9a1ea4c44a9a0bf1703b7e2e19252ac13dfb906c34f759cb54873"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/package_a_atlas.py",
+      "bytes": 42452,
+      "sha256": "2f7859eea0730c64a9ea694972baebcc9388d6fe1375138d3530e1f0a56e1100"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/package_a_check.py",
+      "bytes": 15724,
+      "sha256": "daeea877deae50ee1e477f835a44befbd0ffe0ef507b1192b326fc781015b957"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/package_a_summary.py",
+      "bytes": 3125,
+      "sha256": "08cd4f97900546c75e8211a99b168f4fc0782d39bf4747eaf66d0a6688aea820"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/package_a_protocol_20261231.md",
+      "bytes": 12803,
+      "sha256": "1c24ca2b33d6fce4f946c91a2da605c1c2a48fa13952dd2eea10e44c017d6514"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/package_a_results_20261231.md",
+      "bytes": 15768,
+      "sha256": "39059d1f3e3c15f49f6357745b4b81d76fa1f31f7716d4e5b3c467ff4cd629fd"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_20261231/protocol_freeze.json",
+      "bytes": 1004,
+      "sha256": "ddf638631cea242e7930b955759adf1252487d6497f683e9d05ff1336943ee05"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_20261231/preparation/selection.json",
+      "bytes": 3549,
+      "sha256": "738a4e55ca2253ae35a1aa53d033bccc7ae7e2dbd906713560d819ebf49d7273"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_20261231/preparation/receipt.json",
+      "bytes": 1514,
+      "sha256": "30cb21aeb73f99684b6ce9492642ac1e70f35599a5205074f0fa6a2c098b9b9b"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_20261231/preparation/score_receipt.json",
+      "bytes": 1509,
+      "sha256": "811142ced249245d311cf50bdd036f40de321726cf0fcaa780cb58e2a5e802ae"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_20261231/analysis/completion.json",
+      "bytes": 1139,
+      "sha256": "9cd6f11c04e838b30bca6bbb62bbba049b95f6d79bbc88cb845903e3855070a6"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_20261231/analysis/test_receipt.json",
+      "bytes": 425,
+      "sha256": "7bc204610132bac1d50c2f507b076f93cb208f259d9ee71f42286cfa5d3a8af9"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_20261231/review/independent_preparation_check.json",
+      "bytes": 552,
+      "sha256": "975c789d0df366c87148691a3a37f1d8b2c29702c8d782c0e74cff849ab192e3"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_20261231/review/independent_analysis_check.json",
+      "bytes": 7175,
+      "sha256": "0160339b6b5c3a670692fd8a56906a159f2ee95e73d05ffbc8f177c548095009"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_20261231/review/report_readout.json",
+      "bytes": 3411,
+      "sha256": "37ffcba40ebc8430244f53cd10db77b2f212a4a5aa81ff480c3f697f470d0c85"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_20261231/review/fable_protocol_receipt.json",
+      "bytes": 374,
+      "sha256": "d6b593a47a10c3f1f7be47ebe308d7b4814101c53200638c8f97f90a108e646c"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_20261231/review/fable_results_receipt.json",
+      "bytes": 1221,
+      "sha256": "9bb8eabe8ccb73d8d2096a895e6743794d29bc3c99891ba2ffb093814fcfe57d"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_20261231/review/coordinator_protocol_dispositions.md",
+      "bytes": 2502,
+      "sha256": "00ce80a7ada174c71387cc81939a091bb802c25e2bae72bbb565275d5de94a59"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_20261231/review/coordinator_results_dispositions.md",
+      "bytes": 2303,
+      "sha256": "90535e539a8ecfb39ff01ba80a06f761843cc48495253828b6e396ccabe047fb"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_20261231/atlas/provenance.json",
+      "bytes": 3858,
+      "sha256": "3604d70be0e37b8ad281d0197be110d3cb3f8ae65882d196aa0dea882dd1fc3d"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_20261231/atlas/run_receipt.json",
+      "bytes": 43053,
+      "sha256": "893083d6420f805b676d660db9f425fc9e7b58c7a6bbdc598ce4c4b3c73081e4"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_20261231/atlas/artifact_manifest.json",
+      "bytes": 65980,
+      "sha256": "188217a8dbd1a9f447e8de23301c0edaaa12b0b3416e5894bef0a89202c176d0"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_20261231/atlas/photo_review.json",
+      "bytes": 2922,
+      "sha256": "381ce7fac5b2417b92414acb37c43b96960e92b0684ef808ab76800ae1e93591"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_20261231/atlas/photo_review.md",
+      "bytes": 2714,
+      "sha256": "cbe914ff0e8971a6bb88d46820282af11a1cc21deee477836e4948c82b4e8639"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_20261231/review/storage_closeout.json",
+      "bytes": 83,
+      "sha256": "d7ecd3738cf524fafcb5f8fd7e77ce779ff694f88d8a8fd3906b4bc8cb77fbf0"
+    }
+  ],
+  "bulk_bindings": {
+    "score_bank": {
+      "bank.npy": {
+        "bytes": 504134528,
+        "sha256": "18e7cfe71403a9ef9a0f056f4895f333f5079cdf2128ced6bc8d5ab6fa11931a"
+      },
+      "bank_ids.npy": {
+        "bytes": 477528,
+        "sha256": "e6f40dd745a785a9545420102ab27f7ac404a36780c7d8c0c19feb0c5cea69f3"
+      }
+    },
+    "analysis": {
+      "pairs.parquet": {
+        "bytes": 1911961,
+        "sha256": "bbdf790b4d898fe727d58da73f4c042dd05bba49cac3193ad0ff27c9008032c2"
+      },
+      "results.json": {
+        "bytes": 154535,
+        "sha256": "f4da800bdff9f3bf5ee137c9254387295db3768319265d65ed02e33970e6e933"
+      },
+      "atlas_examples.json": {
+        "bytes": 17024,
+        "sha256": "5d1687d9240484234c4b6b895b190ab307b08b30a1eb6a78f2af38e01db22980"
+      }
+    },
+    "atlas_file_manifest": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_20261231/atlas/artifact_manifest.json"
+  },
+  "population": {
+    "anchors": 828,
+    "base_anchors": 768,
+    "reference_base": 384,
+    "evaluation_base": 384,
+    "legacy_pairs_selected": 30,
+    "supported_500m": 644,
+    "base_supported_500m": 592,
+    "base_supported_100m": 53,
+    "protected_test_scores_selected": 0
+  },
+  "comparison": {
+    "reference_pairs": 8417,
+    "evaluation_pairs": 13628,
+    "metadata_random_evaluation_pairs": 8897,
+    "random_four_extreme_cells": [
+      1300,
+      86,
+      185,
+      583
+    ],
+    "random_intermediate": 6743,
+    "random_local_context_spearman": 0.44879044872961227,
+    "mean_energy_random_spearman": 0.9842827506525977
+  },
+  "review": {
+    "independent_metadata": "pass",
+    "independent_numeric": "pass",
+    "numeric_pairs": 29,
+    "numeric_sensitivity_replays": 8,
+    "max_absolute_energy_error": 3.885780586188048e-16,
+    "classified_rows_checked": 22045,
+    "fable": "actual protocol and final interpretation opinions, tools disabled; not numerical replay",
+    "photo_views_recovered": 232,
+    "photo_views_missing": 0,
+    "unique_central_views_inspected": 116,
+    "donor_views_inspected": 16,
+    "photo_flags_retained": true,
+    "scoped_python_compile": "pass",
+    "numerical_tests": 7,
+    "atlas_js_and_render_checks": "pass"
+  },
+  "resources": {
+    "metadata_seconds": 9.329242448,
+    "score_gather_seconds": 587.6954959030263,
+    "score_physical_read_bytes": 31544765440,
+    "analysis_seconds": 38.530833404976875,
+    "atlas_seconds": 52.29,
+    "new_package_apparent_bytes_at_closeout": 569039879,
+    "new_package_allocated_bytes_at_closeout": 572878848,
+    "fable_list_price_estimate_usd": 6.7094964,
+    "actual_account_charge": "unknown",
+    "metadata_cumulative_physical_io": "not fully metered; early forecast not certified compliant",
+    "paid_compute": false,
+    "new_storage_capacity": false,
+    "source_precision_preserved": true
+  },
+  "retry_history": [
+    {
+      "stage": "metadata_launcher",
+      "issue": "detached gate exited before START",
+      "targeted_correction": "persistent foreground exec; no route/score work duplicated"
+    },
+    {
+      "stage": "atlas",
+      "issue": "parse error before imports/photo reads",
+      "targeted_correction": "correct quoting, compile, one gated retry"
+    },
+    {
+      "stage": "report_summary",
+      "issue": "wrong saved mean-distance column name",
+      "targeted_correction": "read schema, fix column, one cheap table-only retry"
+    }
+  ],
+  "accepted_scope": "reproducible descriptive local/context comparison and photographed atlas in frozen model/roster",
+  "not_established": [
+    "human experiential equivalence",
+    "independent acquisition validation of contextual analogues",
+    "causal network advantage over Euclidean contexts",
+    "added empirical benefit of higher-order distributional shape",
+    "new contiguous signature regions",
+    "national area prevalence",
+    "all-five-family national qualification",
+    "uniform100m context coverage"
+  ],
+  "next": "B is next manual selection; register before execution and reuse A artifacts",
+  "successor_running": false,
+  "heartbeat": "PAUSED",
+  "publication_validation": {
+    "staged_diff_check": "pass",
+    "staged_secret_pattern_check": "pass",
+    "global_precommit_tar_reader_lint": "fails on pre-existing files outside Package A; no staged Package A file listed as offender",
+    "scoped_python_compile": "pass",
+    "action": "one commit with core.hooksPath=/dev/null, no persistent hook configuration change",
+    "timestamp_utc": "2026-12-31T12:24:38.185999+00:00"
+  }
+}

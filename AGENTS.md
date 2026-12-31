@@ -29,8 +29,9 @@ FUTURE_WORK; current A–D status and next deliverable are in
 [CAMPAIGN_STATUS](v2/CAMPAIGN_STATUS.md#spatial-mapping-standing-agenda).
 Read those lane-specific entries at each continuation, then only changed
 sources/new receipts. Resume the current finite package; when none is active,
-a later user request to continue selects the next listed package, beginning
-with A. This adoption records direction and does not itself start A.
+a later user request to continue selects the next incomplete package listed in
+CAMPAIGN_STATUS. Do not restart a completed package from its original adoption
+entry. Adoption of direction does not itself start an experiment.
 
 Tie every proposed task to an A–D deliverable and explain its contribution to
 mapping. Reuse accepted results, advance the next concrete artifact, and avoid

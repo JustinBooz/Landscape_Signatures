@@ -7,20 +7,20 @@
 **User-adopted 30 December 2026; persistent for this spatial chat.** The
 [literature-backed agenda](FUTURE_WORK.md#research-agenda-landscape-signatures-through-pedestrian-relationships-30-december-2026)
 is the scientific direction. The existing national conditioner is complete;
-A–D are future analyses, not completed scientific results or an automatic queue.
+Package A is complete at descriptive scope; B–D remain proposed, not an automatic queue.
 
 | Package | Current state | Concrete handoff |
 |---|---|---|
-| A — Distant analogues and counterexamples | **Next; not started or registered** | Mapped atlas of the four local/context similarity cases, full-vector context distributions, photographic evidence, scale profiles and coverage/failure accounting. |
-| B — Persistence, sequences and branches | Proposed; follows A | Route strips and maps of persistence, transitions and branch differences, with support/acquisition sensitivity and an explicit path population. |
+| A — Distant analogues and counterexamples | **COMPLETE, 31 December; descriptive sampled-population scope** | [Report, atlas and checkpoint](package_a_results_20261231.md): all four cases, full-vector distances, photographed examples, scale/support sensitivity and retained acquisition flags. |
+| B — Persistence, sequences and branches | **Next manual selection; not started** | Route strips and maps of persistence, transitions and branch differences, with support/acquisition sensitivity and an explicit path population. |
 | C — Candidate signature regions | Proposed; follows B | Connected cores and transition bands, independently checked stability/support, plus a separate map of noncontiguous recurrence. |
 | D — National production of retained outputs | Proposed; products selected after A–C | Declared national map products and coverage, measured costs, provenance/support layers and explicit remainder. |
 
-**Resume rule:** on a later user request to continue this chat, begin A unless
-another package is explicitly selected. Once a package is active, resume it
-from its last verified artifact. Each package ends with evidence and a user
-handoff. No new experiment is running from adoption alone; heartbeat remains
-paused. Shared ledger: `orchestrator.json` →
+**Resume rule:** A is closed; do not repeat its preparation or unchanged checks.
+A later user request to continue this chat selects B unless another package is
+explicitly named. Register B before execution and reuse A’s checked scores,
+contexts and acquisition/support flags. Each package ends with evidence and a
+user handoff. No successor is running; heartbeat remains paused. Shared ledger: `orchestrator.json` →
 `spatial_panorama_graph_20261230.standing_agenda_20261230`. The separate Step 9
 chat owns panorama/family qualification; reuse its accepted evidence.
 
