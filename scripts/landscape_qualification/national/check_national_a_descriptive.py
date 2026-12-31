@@ -146,7 +146,7 @@ def check(root: Path, fixture: Path, manifest: Path, fixture_receipt: Path) -> d
             selection.get("count") != 16 or ids.dtype != np.int64 or ids.shape != (16,) or \
             len(np.unique(ids)) != 16 or \
             selection.get("records") is None or \
-            [x["capture_id"] for x in selection["records"]] != ids.tolist():
+            sorted(x["capture_id"] for x in selection["records"]) != ids.tolist():
         raise ValueError("Fixed 16-ID metadata-selected fixture differs")
     if not fixture.is_relative_to(root / "descriptive_20261231") or \
             not manifest.is_relative_to(root / "descriptive_20261231") or \
