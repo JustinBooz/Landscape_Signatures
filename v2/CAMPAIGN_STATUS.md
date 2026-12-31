@@ -7,20 +7,18 @@
 **User-adopted 30 December 2026; persistent for this spatial chat.** The
 [literature-backed agenda](FUTURE_WORK.md#research-agenda-landscape-signatures-through-pedestrian-relationships-30-december-2026)
 is the scientific direction. The existing national conditioner is complete;
-Package A is complete at descriptive scope; B–D remain proposed, not an automatic queue.
+Package A’s sampled result is complete; its user-selected national expansion is active. B–D remain proposed, not an automatic queue.
 
 | Package | Current state | Concrete handoff |
 |---|---|---|
-| A — Distant analogues and counterexamples | **COMPLETE, 31 December; descriptive sampled-population scope** | [Report, atlas and checkpoint](package_a_results_20261231.md): all four cases, full-vector distances, photographed examples, scale/support sensitivity and retained acquisition flags. |
-| B — Persistence, sequences and branches | **Next manual selection; not started** | Route strips and maps of persistence, transitions and branch differences, with support/acquisition sensitivity and an explicit path population. |
+| A — Distant analogues and counterexamples | **NATIONAL EXPANSION ACTIVE, 31 December; sampled result retained** | [National protocol](package_a_national_protocol_20261231.md): census all 2,172,447 panoramas; materialize four-scale contexts for all 1,298,354 eligible public-network anchors, then qualify nationwide retrieval. [Sampled A](package_a_results_20261231.md) remains complete at its original scope. |
+| B — Persistence, sequences and branches | **After expanded A; not started** | Route strips and maps of persistence, transitions and branch differences, with support/acquisition sensitivity and an explicit path population. |
 | C — Candidate signature regions | Proposed; follows B | Connected cores and transition bands, independently checked stability/support, plus a separate map of noncontiguous recurrence. |
 | D — National production of retained outputs | Proposed; products selected after A–C | Declared national map products and coverage, measured costs, provenance/support layers and explicit remainder. |
 
-**Resume rule:** A is closed; do not repeat its preparation or unchanged checks.
-A later user request to continue this chat selects B unless another package is
-explicitly named. Register B before execution and reuse A’s checked scores,
-contexts and acquisition/support flags. Each package ends with evidence and a
-user handoff. No successor is running; heartbeat remains paused. Shared ledger: `orchestrator.json` →
+**National A execution, 31 December:** the [bound checkpoint](qualification_package_a_national_checkpoint_20261231.json) records the running finite field job: source-bank gathering → fixed real fixture → independent numerical gate → all four context scales. The actual Fable design review is retained. Retrieval is built, its restart/integrity corrections passed independent code review, and its national run and final coverage/search product remain unfinished. Read live phase receipts instead of repeating preparation.
+
+**Resume rule:** continue the selected national expansion of A. Read its [frozen protocol](package_a_national_protocol_20261231.md), ledger key `package_a_national_20261231` and new phase receipts; reuse the completed sampled A without repeating unchanged checks. National A is not complete until the fields, qualified search/inspection product and measured coverage/cost evidence are delivered. B remains unstarted. Each selected package ends with a user handoff; heartbeat remains paused. Shared ledger: `orchestrator.json` →
 `spatial_panorama_graph_20261230.standing_agenda_20261230`. The separate Step 9
 chat owns panorama/family qualification; reuse its accepted evidence.
 

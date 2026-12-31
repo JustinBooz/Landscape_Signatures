@@ -1,0 +1,49 @@
+# Spatial Package A: national expansion
+
+Selected 31 December 2026 by the user's requests to dramatically scale up Package A and ideally process the whole dataset and country. This is the spatial mapping programme: distant local and pedestrian-context analogues in the existing October model. The completed sampled A remains a separate accepted result. This expansion ends before B; automation stays paused.
+
+## Target and population
+
+Account for every one of the 2,172,447 panoramas in the bound national catalog. Preserve protected tracks, original image exclusions, identity gates and continuous LV95 observation positions. Perspective frames do not become panoramas. Protected track-3 scores are never selected. Local-only, partial-view, prohibited, ambiguous and unmatched rows remain explicit in coverage accounting.
+
+Materialize contexts for **every score-accessible, complete-four, identity-safe panorama with a matched public pedestrian attachment within 10 m**, including tracks 0, 1 and 2. The metadata census gives 1,298,354 anchors: 1,012,449 fit, 146,021 selection and 139,884 calibration. Inclusion of tracks 1/2 is descriptive mapping, not fitting or independent validation. Context donors remain identity-eligible fit-only complete-four panoramas. Exclude self/identity and the anchor's recorded group before any aggregation. Recorded groups are dependence identifiers, not verified acquisition campaigns.
+
+Use the existing October model `9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475`, all 2,112 original coordinates, the audited national graph and original attachment/index receipts. No new model, PCA, whitening, feature extraction, paid compute or source-data change is involved. These are the October capture means with their established measurement limits, not a new claim of continuous heading invariance.
+
+## National context fields
+
+For every eligible anchor, route once to 1,000 m and summarize cumulative outbound public-network contexts at **100, 250, 500 and 1,000 m**. Retain exact segment positions, directed connectivity, barriers and existing access rules. Attachment offsets are not invented walkable connectors. A radius-limited search is not global disconnection.
+
+Each scale requires at least eight distinct donors and two recorded groups. Otherwise its field is missing, with explicit reason and counts. Give each donor group equal total mass and each capture in its group equal mass. Compute the **exact full-donor weighted mean in all 2,112 coordinates**, weighted total trace variance, donor/group counts, original-weight effective size, source composition and acquisition support. These use all eligible donors, without the 128-donor cap. Source values remain float32; reductions and stored means/variance are float64. No per-coordinate variance tensor is required for A.
+
+Separately retain the existing Package A's deterministic 500 m distribution representation: all vectors with exact weights up to 128 donors; above that threshold 128 draws with replacement under the group-equal weights. Preserve its seed, donor ordering and duplicate draws. Store IDs and float64 weights, with exact-versus-sampled status. This supports full joint empirical energy calculations, not a replacement of the original metric by a mean. Exact full-donor means and sampled-distribution means must have different field names. A national exact mean need not equal the original A's sampled mean.
+
+Process in finite resumable chunks. Keep a compact, protected-safe source-precision bank for these consumers, gathered in source-shard order to avoid repeating the old sparse HDD reads. It is an execution layout, not a duplicate disaster-recovery backup. Bind it to original capture IDs/model/eligibility; leave the authoritative source intact. Source row reads require an explicit allowed-ID gate before indexing payloads.
+
+## Nationwide comparison catalogue
+
+The comparison target is distant recurrence for every supported anchor, not every possible pair. Partners must differ in recorded group and be at least 100 km away in LV95. Preserve continuous distances and all support rather than labelling lower quartiles as perceptual equivalence. Keep same-provider and cross-provider results distinct; Mapillary codes 1 and 2 share a provider family. Retain original source codes too.
+
+Build indexed candidate retrieval in the full native coordinates for local vectors and 500 m context means. No national N-by-N computation or matrix, no reduced-dimensional scientific metric. Any float32 search copy of float64 context means is a candidate-generation proxy only: retain float64 fields and recompute final distances from them. Approximate retrieval must be labelled; it is not exhaustive nearest-neighbour certification. Constrained recall must be assessed against exact full-reference searches for a fixed geography/source/support-stratified query panel, with the same distance/group and list-diversity filters. A pooled recall number cannot conceal deficient source/support strata. Index configuration, panel IDs, candidate-list sizes, recall admission criteria and escalation rule must be frozen in a retrieval supplement **before indexing or searching new field outcomes**. This implementation supplement is part of this authorized national A package, not another user-selected experiment.
+
+Retain raw rankings and a diversity display with at most one match per recorded group and occupied 1 km cell. The cell is only an anti-duplication display rule, not the spatial resolution of a signature or a landscape boundary. Report how many captures/groups/cells enter each list and incoming-match concentration. Match-provider and context-support-aware outcome-blind distant controls accompany per-anchor similarities. Do not report these capture counts as national area prevalence or independent observations.
+
+Full-vector empirical energy distance keeps its original definition and float64 arithmetic. It can refine retrieved pairs or be computed on demand from the retained distributions. Mean-based national screens must be labelled as such, with an explicitly registered verification population for any claim that their rankings approximate energy rankings. A high correlation from sampled A does not certify that equivalence nationally. No energy value is fabricated for an uncomputed comparison.
+
+## Inspection, checks and finite stopping point
+
+The deliverable is national fields, coverage/support maps and a searchable comparison catalogue, with exact local photographs available for requested records. It is not a promise that millions of photographs have been manually reviewed. Missing imagery remains missing; no nearby substitutions. Preserve the sampled A's acquisition/season/lens/vehicle flags and expose source/year/season/composition alongside each national result. Additional photographic flags do not silently rewrite the source population.
+
+Before the full field run, independently check changed weighted reductions on a small real fixture, donor and protected-access gates, checkpoint resume behaviour, and source-row parity. Compare the overlapping original A's donor IDs/weights and exact small-context means without rerunning that scientific experiment. Test partial chunks and fail-closed binding mismatches. Reuse accepted graph/projection tests; no repeated full graph audit. Independently check changed retrieval and numerical paths once, then check only changes/failures.
+
+Completion means every catalog row accounted for; every eligible anchor assigned completed or explicit failed/unsupported status at all four scales; source precision preserved; a usable national search/inspection product with measured retrieval limits; source/composition/support/concentration reporting; actual Fable opinion plus independent numerical checks; and durable source/report/receipts. Launching or scheduling the job is not completion. Do not automatically start B, C, D or restart a heartbeat.
+
+## Resources and execution
+
+Use the existing workstation and EXTERNAL_2 (576 GiB available at preflight). The four full-precision mean fields for 1,298,354 anchors require about 87.75 GB before chunk overhead; a complete allowed panorama bank is at most 16.44 GB; primary donor-ID/weight arrays about 2.66 GB. Allow headroom for metadata, index/provenance and output verification. These are coordinator forecasts, not user monetary caps. Do not create all-scale per-axis variance tensors or permanent duplicate backups.
+
+The initial 256 geography/source-stratified routing probe measured median 20.1 ms, p95 137.1 ms, mean 36.1 ms per 1 km query in warm-cache conditions. It samples fit anchors and does not certify a nationwide mean runtime. Start with eight fork workers sharing read-only graph/bank, one numerical-library thread each, and small checkpoint chunks. Adapt to measured memory and I/O pressure; avoid overlapping independent HDD gathers. Preserve live services/GPU0; use available GPU1 for bounded later comparison batches. Enter heavy jobs through the existing memory gate. Record wall time, process I/O, peak memory, source/output bytes and checkpoint progress; update an ETA from observed completed chunks.
+
+No arbitrary 48-hour agent run or open-ended review loop: production is a deterministic finite job with terminal receipts. Use economical bounded Sol workers and the existing actual Claude Fable session. At most three workers including Claude, no recursive agents or duplicate jobs. Diagnose failures; allow one targeted retry, then change or simplify the failing approach. Materialization, retrieval and inspection remain one selected national A with explicit phase status, not claimed complete at the first launch.
+
+Evidence root: `/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/`. Shared ledger key: `spatial_panorama_graph_20261230.package_a_national_20261231`.

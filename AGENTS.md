@@ -33,6 +33,8 @@ a later user request to continue selects the next incomplete package listed in
 CAMPAIGN_STATUS. Do not restart a completed package from its original adoption
 entry. Adoption of direction does not itself start an experiment.
 
+The user reopened A on 31 December to cover the whole national panorama dataset where eligible; the [national expansion protocol](v2/package_a_national_protocol_20261231.md) and campaign ledger govern that active work. The completed sampled A is retained. Do not jump to B while national A is active.
+
 Tie every proposed task to an A–D deliverable and explain its contribution to
 mapping. Reuse accepted results, advance the next concrete artifact, and avoid
 open-ended engineering, repeated unchanged verification or general redesign.
