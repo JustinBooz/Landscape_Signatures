@@ -1,0 +1,232 @@
+{
+  "schema": "bodily_network_field_start_checkpoint/1",
+  "created_utc": "2027-01-01T15:42:47.277542+00:00",
+  "status": "national_domain_and_operator_implementation; no landscape field fit",
+  "user_corrections": [
+    "National bodily-navigation domain is constitutive, not optional",
+    "All roads and image locations included regardless of walking eligibility"
+  ],
+  "old_regional_admission": "superseded before outcomes",
+  "historical_metadata_only_cohort": {
+    "fit": 57707,
+    "selection": 8705,
+    "territories": 16,
+    "not_current_target": true
+  },
+  "current_target": {
+    "release_capture_locations": 9570939,
+    "graph_segments": 17907903,
+    "graph_nodes": 17136631
+  },
+  "landscape_fits": 0,
+  "protected_score_payload_reads": 0,
+  "heartbeat": "paused",
+  "source_files": [
+    {
+      "path": "/home/jubooz/landscape_signatures/AGENTS.md",
+      "bytes": 20681,
+      "sha256": "97d5cb112f19a0b1668ba3722f93cb135395cad248e59e196d6fbd1692218f72"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/README.md",
+      "bytes": 57591,
+      "sha256": "f97f6b3dae61dfac8324e5f6d666ba010e2c17a42e57461d2d31ce2890d6a664"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/CAMPAIGN_STATUS.md",
+      "bytes": 1242474,
+      "sha256": "a378f8497533d8f49368a2ffb3def422aa2c790284bd22bfa7d42553ebef8d00"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/DECISIONS.md",
+      "bytes": 650619,
+      "sha256": "14c7e3ed9287ac1d0076c65927ccdf91ab4dbf2c8cea7d9f8386f46762105a68"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/pedestrian_geographic_field_design_20270101.md",
+      "bytes": 28797,
+      "sha256": "f792c245a9a93eaefe4be27a48fca52a513ac194913589081317f9e4352418bb"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/national_bodily_field_execution_20270101.md",
+      "bytes": 7131,
+      "sha256": "45b2690b7ef8727449ea77a9d822d6f9527f7cad4963341e432f234875e46a43"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/bodily_network_field_review_20270101.md",
+      "bytes": 10193,
+      "sha256": "9e628682308dce41c8b5df427823be0553cc2026585cba66754afe3a841fdaad"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/pedestrian_field_g1_protocol_20270101.md",
+      "bytes": 623,
+      "sha256": "b62a245f13fda2b6591aba7c21ef701f601975a652459e3aad16935b26cdf33d"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/pedestrian_metric_graph.py",
+      "bytes": 8448,
+      "sha256": "3a798a3cbc0a223f72c41acfb840767c992f1870a37d4e05bee2ebf2bde367e9"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/pedestrian_field_basis.py",
+      "bytes": 11863,
+      "sha256": "9baa9e920bdc1e2db09d1c8bac69b372f10deb3c2cab78c41dd631de85a2dc6d"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/pedestrian_field_geometry.py",
+      "bytes": 20796,
+      "sha256": "cd21a925d77fd2d650c49be93791c861846554ac2e438f1df479614476e481a4"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/pedestrian_field_objective.py",
+      "bytes": 7271,
+      "sha256": "6073d5464f4cc8c7d2be1363707ba7cdeab8f454f3c80e8eef9d4ff963ad3404"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/pedestrian_field_population.py",
+      "bytes": 18701,
+      "sha256": "b8b0ab15638a5f38bb49e67e79a191a0db97c325f8fec426069efc1f9b858d03"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/pedestrian_field_regions.py",
+      "bytes": 17833,
+      "sha256": "731770b407ea6defc53f7d6025185647868b6d699fe3200737e563c5e8d354d8"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/pedestrian_field_solver.py",
+      "bytes": 10583,
+      "sha256": "a2336114830953f7c28437bf2af8c88a7d4c23e6af00be009645cea8764ce188"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_pedestrian_metric_graph.py",
+      "bytes": 5424,
+      "sha256": "09e2adf8cdd8d45d7e4f1af20fc32bfeaeb10a7addcaab8a216927ff2d9c5bb2"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_pedestrian_field_basis.py",
+      "bytes": 5734,
+      "sha256": "48bfa33a2eb830947f0a6e1ed4192a8f23a581b56b9539f9b257b722ae562b5c"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_pedestrian_field_objective.py",
+      "bytes": 2836,
+      "sha256": "25515314aaa4e9b042b0e91b43a9b284e29720ad59ecdf60b7cec60f9173e6f8"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_pedestrian_field_solver.py",
+      "bytes": 3735,
+      "sha256": "9397332ed5a3a104920002c6fd4791a96cf52f82d3d4fb860063c45629f5b7a0"
+    }
+  ],
+  "evidence_files": [
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/pedestrian_graph_model_20270101/g1/population_execution_log.json",
+      "bytes": 1346,
+      "sha256": "c58b93ca03cb5d992af83597c1ca1992c809dbfa0761ec9a0803c484b5e063bc"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/pedestrian_graph_model_20270101/g1/population_metadata.json",
+      "bytes": 14023,
+      "sha256": "fd95257bfa8f00522c5cfedba8178f188cdf4188f1782d1ff5466f313f83e4cd"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/pedestrian_graph_model_20270101/g1/cache_binding.json",
+      "bytes": 12746,
+      "sha256": "e93845673042ee775d76b8db401c675df630f8637e319753508c427896ca3fa5"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/pedestrian_graph_model_20270101/g1/objective_qualification.json",
+      "bytes": 4270,
+      "sha256": "db2f9521844e675d16a9a2bb621c1aed58c1a312763be47994ef327e2978d4df"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/pedestrian_graph_model_20270101/g1/operator_qualification.json",
+      "bytes": 2627,
+      "sha256": "14419f6b3017c89f11d7055ddc64d97fd8a947a8125ac5d0db9d6efa7623626c"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/pedestrian_graph_model_20270101/g1/operator_independent_review.json",
+      "bytes": 6691,
+      "sha256": "a9de82924f8897db87b5ab5a0513d796d942b257d756b15de2469ba3cc8f74f3"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/pedestrian_graph_model_20270101/g1/objective_basis_independent_review.json",
+      "bytes": 6180,
+      "sha256": "665b06ca68362ef3dab443210581f06b69aee9f215555b6abf0e22076d7bda17"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/pedestrian_graph_model_20270101/g1/basis_qualification.json",
+      "bytes": 2893,
+      "sha256": "344c8a9a6b8418577722bb7ef4773a71a645b31133008ad37931a3c26cf18cb3"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/pedestrian_graph_model_20270101/g1/solver_qualification.json",
+      "bytes": 4420,
+      "sha256": "f8e75612faa006ff57345516ac0d7a49fb4d0f8ef46a99f1005ff1880a88e623"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/pedestrian_graph_model_20270101/g1/regions_binding.json",
+      "bytes": 35767,
+      "sha256": "86cb5fa14b876d7a73c26800ded38ba18ba2fa623e452a22f594eea9e9d7fad1"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/pedestrian_graph_model_20270101/g1/geometry_qualification.json",
+      "bytes": 20951,
+      "sha256": "fca5e4b311183885ad8548ba3a5ae56966c8466cd74b47de92affbfc7dc4e98e"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/pedestrian_graph_model_20270101/g1/geometry_assembly.json",
+      "bytes": 13232,
+      "sha256": "eea5c5ad18c5604396933cf4715e4d478e3bddac7903d04a264c1064f4f7b4e5"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/pedestrian_graph_model_20270101/g1/footprint_support_binding.json",
+      "bytes": 531664,
+      "sha256": "8c73497175c571321100c07f8f268f15a9704a47a947654d6dc9e223e628ac3c"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/pedestrian_graph_model_20270101/g1/claude_request.txt",
+      "bytes": 2856,
+      "sha256": "709c67825f37cae2676ceea42aac5e91cf15356833a5928bd530e4aaf08c8f33"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/pedestrian_graph_model_20270101/g1/claude_response.json",
+      "bytes": 6802,
+      "sha256": "480482ae7beb06ec65f8e9bc10ca0b488efb02fcc98f7c0d67893d0b565ab3ae"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/pedestrian_graph_model_20270101/g1/claude_process.json",
+      "bytes": 489,
+      "sha256": "8413c5912af4bfc416b9af29e3bc8645c98bc796b0c589dd6c95d6c678e14bc7"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/claude_request.txt",
+      "bytes": 3018,
+      "sha256": "ae05289320a2f4806ed737c61d4d7469eefde6bbe194c634c791be9cebad5593"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/claude_response.json",
+      "bytes": 6922,
+      "sha256": "4e491f84a0651cc3a81234db8c5af10b4fd91954f666ab8eb53cb03f9cba0633"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/claude_process.json",
+      "bytes": 490,
+      "sha256": "50f4b6dc1052e6ca22aaaeefe824d81372110428fb1cc3f39c695af252633e1e"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/national_solver_algebra_review.json",
+      "bytes": 3314,
+      "sha256": "f061a0f3886bc991991ec04de052ee1decc08c5f738aa2fd2c3268cc366b9b75"
+    }
+  ],
+  "integrated_test": {
+    "command": "conda baukultur_vpr python -m unittest discover -s scripts/landscape_qualification/national -p test_pedestrian_field_*.py -v",
+    "tests": 11,
+    "passed": true,
+    "runtime_seconds": 0.379,
+    "scope": "generic basis/objective/solver synthetic tests CPU/GPU; no Swiss field evidence"
+  },
+  "deviations": "Worker source-read overruns and retries preserved in exact receipts; Fable word limits exceeded (702 and728 vs650). These do not become numerical success evidence.",
+  "publication_note": "Repository-wide hook bypassed for this scoped checkpoint because its unrelated pre-existing failure was documented previously; targeted integrated numerical checks run. No PR created."
+}

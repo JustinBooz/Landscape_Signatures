@@ -1,8 +1,18 @@
+> **Superseded scope/access policy, 1 January 2027:** the user replaced the regional admission gate with construction of the national bodily-navigation field, including non-pedestrian roads and all image locations. Follow [the current execution contract](national_bodily_field_execution_20270101.md). The mathematical discussion below is retained design history; its public/strict access gates and G1/G2 selection boundaries no longer govern the new field. No regional landscape fit was run.
+
 # A geographic field of visual qualities shaped by pedestrian access
 
-**1 January 2027 · spatial mapping lane · design v0.3 · no fitting or national inference started.**
+**1 January 2027 · spatial mapping lane · design v0.4 · G1 selected; input binding; no landscape fits yet.**
 
-This design replaces the architectural recommendations in the [earlier relational design](pedestrian_graph_model_objective_validation_20270101.md). The user now explicitly permits fine-tuning or retraining the geographic component. The target is the national geographic field itself: learn how existing visual qualities extend, change and connect through pedestrian-accessible space. Route descriptions, analogues and regionalization are consumers of that field, not substitutes for it. The current finite package ends at this design and review; execution requires the next user-managed selection.
+This design replaces the architectural recommendations in the [earlier relational design](pedestrian_graph_model_objective_validation_20270101.md). The user now explicitly permits fine-tuning or retraining the geographic component. The target is the national geographic field itself: learn how existing visual qualities extend, change and connect through pedestrian-accessible space. Route descriptions, analogues and regionalization are consumers of that field, not substitutes for it. The user has now selected G1 execution. Its [protocol](pedestrian_field_g1_protocol_20270101.md) governs the bounded regional experiment; G2 national fitting remains unselected.
+
+## Constitutive pedestrian domain — user amendment
+
+Pedestrian topology is the spatial structure on which a landscape signature is defined. The learned object is the organization of the frozen visual qualities along paths, across branches and through transitions. It is not merely an extra neighbourhood row or a planar prediction displayed on a road.
+
+Keep three levels separate: **definition** (the field lives on accessible pedestrian space), **estimator adequacy** (it reconstructs withheld observations within registered tolerances), and **learned structure** (its persistence, changes and arm relations are supported by observations rather than imposed by graph geometry or smoothing). Topology itself is measured input; the visual field and its relations are learned. The total field on edges is the signature; broad coordinate terms are context and have no unique causal attribution to access.
+
+Agreement with a planar control can be a valid empirical finding and does not disqualify the domain. Improvement over P*/J0 is required for predictive/access-specific advantage claims, not for this constitutive definition. A failed estimator ends in one diagnosed development-only revision or an unresolved result; it does not authorize restarting the catalogue. Freeze a final evaluation set before development and keep it unseen through any revision.
 
 ## Recommendation
 
@@ -124,13 +134,11 @@ Also report:
 - **Map support:** error versus nearest permitted observation distance, attachment quality, graph gaps and supported network length. Fine output spacing is not fine empirical resolution.
 - **Transition localization:** bands bounded by actual observation spacing and positional uncertainty. No metre-precision boundaries from sparse captures.
 
-Primary acceptance requires a supported, practically meaningful advantage of J over **both J0 and P*** on the discordant strata, non-inferiority to P* on concordant/stable intervals, acceptable original reconstruction/calibration and no junction-null failure. Predeclare the two comparisons jointly or hierarchically; beating a poor placebo alone does not justify replacing the coordinate field. Set effect thresholds, non-inferiority margins, populations and uncertainty procedures in the execution protocol **before fitting**. This design cannot invent defensible numerical margins or power without the retained-cache/support census.
+The execution protocol separates estimator adequacy from claims of access-specific advantage. Keep non-inferiority to P* on concordant/stable intervals, original reconstruction quality, calibrated uncertainty and topology-null safeguards. Set numerical margins and population rules before fitting. Require an advantage over both J0 and P* on geometry-discordant strata before claiming an access-specific predictive benefit; equal outcomes do not reject pedestrian space as the domain.
 
-The result has three explicit branches:
+Learned structural claims additionally need planted-structure recovery, a group-preserving spatial null, withheld contiguous intervals/arms and independent acquisition corroboration where available. Produce transition/persistent/unresolved interval states only with calibrated uncertainty and observation support. Lack of evidence or prior smoothness is unresolved, not persistence. Prior/posterior variance reduction alone is a support diagnostic, not evidence that visual structure was learned; the capture-average objective is not automatically a probabilistic likelihood.
 
-- **J improves on J0 and P* in the primary strata and passes the safeguards:** admit the access-conditioned head at demonstrated scope and consider national fitting.
-- **J and J0 are practically equivalent, or evidence is insufficient:** do not claim that access improved the learned visual field. Retain the planar model; graph-indexed changes and candidate descriptions remain possible, explicitly labelled as that narrower product. A scientifically useful representational choice does not prove predictive gain.
-- **J degrades P* or creates unsupported junction/barrier effects:** reject this head. Consider one diagnosed correction only if evidence points to a specific remediable cause; do not automatically escalate to a larger neural model.
+The finite decisions are: **admit this estimator with an explicit claim level**, **one diagnosed correction on development data with a still-sealed final check**, or **report the field/structure as unresolved**. Unavailable acquisition replication limits a structural claim; it is not silently replaced by within-run withholding. National deployment requires a later explicit G2 choice.
 
 Visibility remains deferred: two riverbanks can be visually similar despite a long walking detour. Failure of access-based prediction would not invalidate the user's interest in access-indexed geography, nor would it justify pretending the proposed learned geometry succeeded.
 
@@ -150,7 +158,7 @@ Use a compact graph operator and a controlled spatial basis, streamed sufficient
 
 | Package | Deliverable and stopping condition | Contribution |
 |---|---|---|
-| **G1: regional head comparison** (next selectable) | Bind saved state, retained sufficient statistics, allowed groups and graph support; freeze one finite regional protocol; implement P*/J0/J plus inexpensive zero-change/interpolation references; run it once with independent numerical review and Fable interpretation. Deliver comparative maps, change/reconstruction/calibration tables, support, measured costs and admit/reject/inconclusive decision. If exact inputs are missing or cost requires new extraction, stop with the quantified choice before that work. | Direct test of B and the field required for C; determines whether national D is justified. |
+| **G1: regional field experiment** (selected) | Bind saved state, retained sufficient statistics, allowed groups and graph support; freeze one finite regional protocol; implement P*/J0/J plus inexpensive zero-change/interpolation references; run it once with independent numerical review and Fable interpretation. Deliver comparative maps, change/reconstruction/calibration tables, support, measured costs and admit/reject/inconclusive decision. If exact inputs are missing or cost requires new extraction, stop with the quantified choice before that work. | Direct test of B and the field required for C; determines whether national D is justified. |
 | **G2: national head fit and supported maps** (unselected) | Apply an admitted method to the full allowed panorama population with resumable streaming; produce support/uncertainty and transitions; report coverage and reserved evaluation under its registered access rules. | National B/D; no catalogue restart. |
 | **G3: candidate regions and analogues** (unselected) | Independently corroborate candidate contiguous cores/bands and distant recurring profiles; publish qualified map products. | A/C from the admitted field. |
 
@@ -162,4 +170,4 @@ No new empirical outcome is established by this design. The implementation route
 
 Two bounded Sol Medium reviews inspected the geographic interface and validation design. The interface review read 84,000 bytes of named sources and identified the sufficient-statistic requirement. The validation report's missing-file comment referred to an incorrectly named file; the existing `national_model_conditioning_20261230.md` was read by the coordinator and remains valid evidence. The reviews are design assistance, not numerical validation.
 
-Actual Claude Fable review of the focused geographic-field proposal, its exact input binding and coordinator dispositions are retained in the [review record](pedestrian_geographic_field_review_20270101.md). The [checkpoint](qualification_pedestrian_geographic_field_design_checkpoint_20270101.json) binds the final documents, sources and measured review costs. This v0.3 is not retroactively covered by the earlier v0.1 review checkpoint.
+Actual Claude Fable review of the focused geographic-field proposal, its exact input binding and coordinator dispositions are retained in the [review record](pedestrian_geographic_field_review_20270101.md). The [checkpoint](qualification_pedestrian_geographic_field_design_checkpoint_20270101.json) binds the final documents, sources and measured review costs. The v0.3 checkpoint remains its historical binding. The v0.4 constitutive-domain amendment and actual follow-up review are bound separately in the G1 record; neither is retroactively covered by an earlier review.

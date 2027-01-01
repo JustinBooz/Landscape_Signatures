@@ -1,0 +1,3 @@
+# G1 regional protocol superseded before outcome fitting
+
+**1 January 2027.** The user rejected the small regional admission framing and clarified that the national bodily-navigation network is constitutive of the signature, including roads not legally open to pedestrians. The [national field execution contract](national_bodily_field_execution_20270101.md) now governs this lane. No actual regional landscape fit was run. The sixteen public-access region bindings and synthetic/numerical implementation checks remain preserved as historical engineering fixtures, not the scientific population or a gate on national work.
