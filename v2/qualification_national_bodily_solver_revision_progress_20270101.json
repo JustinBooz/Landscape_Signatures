@@ -7869,6 +7869,301 @@
         "actual_account_charges_verified": false,
         "protected_outcome_reads": 0
       }
+    },
+    "connections/source_extension/acquisition_receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/source_extension/acquisition_receipt.json",
+      "bytes": 4323,
+      "sha256": "1b7e2529074e1ba72ad967e48cac1b629d8eac4a32a2baa48e08a044a7dafc54",
+      "receipt": {
+        "stage": "/media/jubooz/DISK_1/landscape_qualification_20270101/geofabrik_neighbors_261229_v1",
+        "source_date": "2026-12-29",
+        "files": {
+          "france": {
+            "path": "/media/jubooz/DISK_1/landscape_qualification_20270101/geofabrik_neighbors_261229_v1/france-261229.osm.pbf",
+            "url": "https://download.geofabrik.de/europe/france/france-261229.osm.pbf",
+            "resolved_url": "https://download.geofabrik.de/europe/france/france-261229.osm.pbf",
+            "bytes": 5144091284,
+            "last_modified": "Wed, 30 Dec 2026 00:35:40 GMT",
+            "official_md5": "f749d59cfcbc2101b2d454d8435204ba",
+            "etag": "\"1329c9a94-663cf1613e97f\"",
+            "pinned_mirror_ip": "95.216.245.233",
+            "computed_md5": "f749d59cfcbc2101b2d454d8435204ba",
+            "sha256": "b72a26a27f564296cbb6a6011b27dc460d448cbff587e5ec550e889c755a551b",
+            "pbf_replication_timestamp": "2026-12-29T21:22:51Z",
+            "verified": true
+          },
+          "italy": {
+            "path": "/media/jubooz/DISK_1/landscape_qualification_20270101/geofabrik_neighbors_261229_v1/italy-261229.osm.pbf",
+            "url": "https://download.geofabrik.de/europe/italy/italy-261229.osm.pbf",
+            "resolved_url": "https://download.geofabrik.de/europe/italy/italy-261229.osm.pbf",
+            "bytes": 2266763221,
+            "last_modified": "Wed, 30 Dec 2026 00:05:37 GMT",
+            "official_md5": "4f22829386457187e02582894b674131",
+            "etag": "\"871c0fd5-663ceaaa571a4\"",
+            "pinned_mirror_ip": "95.216.245.185",
+            "computed_md5": "4f22829386457187e02582894b674131",
+            "sha256": "bd6fd3971409a97cc2f57d3b8a67018ebf3e0fcd04c77bd06ad621bf16f128f8",
+            "pbf_replication_timestamp": "2026-12-29T21:22:51Z",
+            "verified": true
+          },
+          "germany": {
+            "path": "/media/jubooz/DISK_1/landscape_qualification_20270101/geofabrik_neighbors_261229_v1/germany-261229.osm.pbf",
+            "url": "https://download.geofabrik.de/europe/germany/germany-261229.osm.pbf",
+            "resolved_url": "https://download.geofabrik.de/europe/germany/germany-261229.osm.pbf",
+            "bytes": 4912921784,
+            "last_modified": "Wed, 30 Dec 2026 00:44:27 GMT",
+            "official_md5": "cee25656a141d96d4ba788d3032cc6d1",
+            "etag": "\"124d53cb8-663cf35825ea7\"",
+            "pinned_mirror_ip": "95.216.245.233",
+            "computed_md5": "cee25656a141d96d4ba788d3032cc6d1",
+            "sha256": "69bf0bc0dc07759bff7d36d6dded9b31583c7c9848473660d821af832147e46a",
+            "pbf_replication_timestamp": "2026-12-29T21:22:51Z",
+            "verified": true
+          },
+          "austria": {
+            "path": "/media/jubooz/DISK_1/landscape_qualification_20270101/geofabrik_neighbors_261229_v1/austria-261229.osm.pbf",
+            "url": "https://download.geofabrik.de/europe/austria/austria-261229.osm.pbf",
+            "resolved_url": "https://download.geofabrik.de/europe/austria/austria-261229.osm.pbf",
+            "bytes": 819129723,
+            "last_modified": "Wed, 30 Dec 2026 00:04:11 GMT",
+            "official_md5": "6f58153723f6a6c58121ee48150aaf19",
+            "etag": "\"30d2ed7b-663cea57d5589\"",
+            "pinned_mirror_ip": "95.216.245.233",
+            "computed_md5": "6f58153723f6a6c58121ee48150aaf19",
+            "sha256": "ad5c64629e706d3a385ca2d30d9ed6f042fe2fdafbb2e13357ea297581b7c75f",
+            "pbf_replication_timestamp": "2026-12-29T21:22:51Z",
+            "verified": true
+          },
+          "liechtenstein": {
+            "path": "/media/jubooz/DISK_1/landscape_qualification_20270101/geofabrik_neighbors_261229_v1/liechtenstein-261229.osm.pbf",
+            "url": "https://download.geofabrik.de/europe/liechtenstein/liechtenstein-261229.osm.pbf",
+            "resolved_url": "https://download.geofabrik.de/europe/liechtenstein/liechtenstein-261229.osm.pbf",
+            "bytes": 3532274,
+            "last_modified": "Wed, 30 Dec 2026 00:45:23 GMT",
+            "official_md5": "fabafff9581aace85f5bb23b828ab0cb",
+            "etag": "\"35e5f2-663cf38dd6e8c\"",
+            "pinned_mirror_ip": "95.216.245.233",
+            "computed_md5": "fabafff9581aace85f5bb23b828ab0cb",
+            "sha256": "fe9e44e0c50f3402acdc1fafa1c677b5922031b7eb16905f9902076b5fd14d3f",
+            "pbf_replication_timestamp": "2026-12-29T21:22:51Z",
+            "verified": true
+          }
+        },
+        "source_bytes_expected": 13146438286,
+        "download_attempts": {
+          "france": 2,
+          "italy": 1,
+          "germany": 1,
+          "austria": 1,
+          "liechtenstein": 1
+        },
+        "note": "No graph or field-domain mutation.",
+        "free_bytes_after_file": 138454388736,
+        "complete": true
+      }
+    },
+    "connections/source_extension/pbf_header_receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/source_extension/pbf_header_receipt.json",
+      "bytes": 2503,
+      "sha256": "dcabde431795f82934b37adcefcb657961ee79b0c74041649c551fadde365cae",
+      "receipt": {
+        "checked_utc": "2027-01-01T19:18:25.563966+00:00",
+        "headers": {
+          "switzerland": {
+            "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/spatial_panorama_graph_20261230/pedestrian_implementation/raw/switzerland-261229.osm.pbf",
+            "osmosis_replication_timestamp": "2026-12-29T21:22:51Z",
+            "osmosis_replication_sequence_number": 5015,
+            "osmosis_replication_base_url": "https://download.geofabrik.de/europe/switzerland/updates"
+          },
+          "france": {
+            "path": "/media/jubooz/DISK_1/landscape_qualification_20270101/geofabrik_neighbors_261229_v1/france-261229.osm.pbf",
+            "osmosis_replication_timestamp": "2026-12-29T21:22:51Z",
+            "osmosis_replication_sequence_number": 5014,
+            "osmosis_replication_base_url": "https://download.geofabrik.de/europe/france/updates"
+          },
+          "italy": {
+            "path": "/media/jubooz/DISK_1/landscape_qualification_20270101/geofabrik_neighbors_261229_v1/italy-261229.osm.pbf",
+            "osmosis_replication_timestamp": "2026-12-29T21:22:51Z",
+            "osmosis_replication_sequence_number": 5014,
+            "osmosis_replication_base_url": "https://download.geofabrik.de/europe/italy/updates"
+          },
+          "germany": {
+            "path": "/media/jubooz/DISK_1/landscape_qualification_20270101/geofabrik_neighbors_261229_v1/germany-261229.osm.pbf",
+            "osmosis_replication_timestamp": "2026-12-29T21:22:51Z",
+            "osmosis_replication_sequence_number": 5014,
+            "osmosis_replication_base_url": "https://download.geofabrik.de/europe/germany/updates"
+          },
+          "austria": {
+            "path": "/media/jubooz/DISK_1/landscape_qualification_20270101/geofabrik_neighbors_261229_v1/austria-261229.osm.pbf",
+            "osmosis_replication_timestamp": "2026-12-29T21:22:51Z",
+            "osmosis_replication_sequence_number": 5015,
+            "osmosis_replication_base_url": "https://download.geofabrik.de/europe/austria/updates"
+          },
+          "liechtenstein": {
+            "path": "/media/jubooz/DISK_1/landscape_qualification_20270101/geofabrik_neighbors_261229_v1/liechtenstein-261229.osm.pbf",
+            "osmosis_replication_timestamp": "2026-12-29T21:22:51Z",
+            "osmosis_replication_sequence_number": 5014,
+            "osmosis_replication_base_url": "https://download.geofabrik.de/europe/liechtenstein/updates"
+          }
+        },
+        "scope": "PBF headers only; no object-way overlap or geometry scan",
+        "interpretation": "Regional replication sequence numbers are source-specific. Common timestamp does not prove identical overlapping object versions or content."
+      }
+    },
+    "connections/source_extension/footprint_receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/source_extension/footprint_receipt.json",
+      "bytes": 1366,
+      "sha256": "d81840694d2c83b91e2f1d721cf90148200ec1b87590dc946086c72a61142de3",
+      "receipt": {
+        "population": {
+          "all": 9570939,
+          "unsupported": 102946,
+          "uncovered": 0,
+          "uncovered_unsupported": 0
+        },
+        "release_bounds_lv95_m": [
+          2483507.8805685043,
+          1072452.6450037956,
+          2833078.4529447556,
+          1298549.3898391724
+        ],
+        "source_polygon_area_km2": {
+          "switzerland": 41935.95453056915,
+          "france": 788820.517582543,
+          "italy": 737632.9880559839,
+          "germany": 392408.57919482957,
+          "austria": 85427.39913058352,
+          "liechtenstein": 165.07188842200594
+        },
+        "source_union_area_km2": 2034915.4257089552,
+        "release_convex_hull_area_km2": 57853.37768148148,
+        "release_hull_buffer_10km_area_km2": 67319.19517036017,
+        "release_hull_buffer_50km_area_km2": 111455.12376556975,
+        "hull_inside_source_union_area_fraction": 0.9999999999999999,
+        "hull_buffer_10km_inside_source_union_area_fraction": 0.9999999999999998,
+        "hull_buffer_50km_inside_source_union_area_fraction": 1.0000000000000004,
+        "source_polygon_date_caveat": "Official current polygons fetched 2027-01-01; archived PBF sources dated 2026-12-29.",
+        "buffer_use": "Resource diagnostic only; neither buffer is adopted as a model field domain or model scale.",
+        "status_code_unsupported": 4,
+        "correction": "Initial receipt used status==0, which is absent; corrected by 96-chunk status-only scan. Full union point check unchanged (all release points covered)."
+      }
+    },
+    "connections/source_extension/polygon_overlap_receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/source_extension/polygon_overlap_receipt.json",
+      "bytes": 1465,
+      "sha256": "0738739cbd8f249ff8d20e47a7fc7f5b8871d4c724271a224e780441abf15edf",
+      "receipt": {
+        "pairwise_positive_overlaps": [
+          {
+            "countries": [
+              "switzerland",
+              "france"
+            ],
+            "overlap_km2": 692.0077422797798
+          },
+          {
+            "countries": [
+              "switzerland",
+              "italy"
+            ],
+            "overlap_km2": 968.8548058426352
+          },
+          {
+            "countries": [
+              "switzerland",
+              "germany"
+            ],
+            "overlap_km2": 261.7180132415358
+          },
+          {
+            "countries": [
+              "switzerland",
+              "austria"
+            ],
+            "overlap_km2": 154.80887409474934
+          },
+          {
+            "countries": [
+              "switzerland",
+              "liechtenstein"
+            ],
+            "overlap_km2": 12.049331115244605
+          },
+          {
+            "countries": [
+              "france",
+              "italy"
+            ],
+            "overlap_km2": 7485.066520060741
+          },
+          {
+            "countries": [
+              "france",
+              "germany"
+            ],
+            "overlap_km2": 410.2923294961993
+          },
+          {
+            "countries": [
+              "italy",
+              "austria"
+            ],
+            "overlap_km2": 711.8258205548897
+          },
+          {
+            "countries": [
+              "germany",
+              "austria"
+            ],
+            "overlap_km2": 767.2185091858802
+          },
+          {
+            "countries": [
+              "austria",
+              "liechtenstein"
+            ],
+            "overlap_km2": 18.22626378671759
+          }
+        ],
+        "meaning": "Published source polygons overlap geographically; this is not a measured duplicate OSM object count or proof of archived-PBF overlap.",
+        "polygon_date": "2027-01-01",
+        "pbf_date": "2026-12-29"
+      }
+    },
+    "connections/source_extension/coordinator_source_review.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/source_extension/coordinator_source_review.json",
+      "bytes": 1457,
+      "sha256": "b5d3a26792cf4a37944e7574a855da4a7265a1acd81eacec5e3623030f287e04",
+      "receipt": {
+        "schema": "source_acquisition_coordinator_review/1",
+        "source_path": "scripts/landscape_qualification/national/bodily_source_extension.py",
+        "source_sha256": "3ccce01cff1118eeea53f5d1b8b3c79e0c24198cd9b09dfcfa023204b701063b",
+        "source_bytes_read": 12104,
+        "acceptance_inspected": [
+          "source-specific pinned HTTP metadata checked before transfer",
+          "curl continuation with preserved partial files",
+          "exact final size and official MD5 checked before rename",
+          "SHA256 and internal PBF date recorded",
+          "disk floor before each transfer",
+          "existing graph unchanged"
+        ],
+        "limitations": [
+          "Previously receipted files reuse existing path without another hash; retained provenance, not an independent second content replay.",
+          "Internal header checks same date; exact timestamps/version overlap must be compared in handoff.",
+          "Stale 30-minute deadline error string despite registration-driven revised deadline; execution uses revised value."
+        ],
+        "national_data_reads": 0,
+        "source_mutation": false,
+        "full_archive_rehash_by_coordinator": false,
+        "status": "complete_receipt_and_file_size_readback_passed",
+        "completed_utc": "2027-01-01T19:19:42.605108+00:00",
+        "all_five_unique_archive_bytes": 13146438286,
+        "free_bytes_after_file": 138454388736,
+        "bulk_hash_replayed": false,
+        "original_graph_changed": false,
+        "actual_source_overlap_and_geometry_audit": "unrun",
+        "wire_bytes_independently_metered": false
+      }
     }
   },
   "source_bindings": {
@@ -7967,11 +8262,14 @@
     "scripts/landscape_qualification/national/test_bodily_energy_solver.py": {
       "bytes": 4266,
       "sha256": "f49936d5105acb56f8100268f2351d0e1d7dd8708407ff667c616fab00acc3a9"
+    },
+    "scripts/landscape_qualification/national/bodily_source_extension.py": {
+      "bytes": 12104,
+      "sha256": "3ccce01cff1118eeea53f5d1b8b3c79e0c24198cd9b09dfcfa023204b701063b"
     }
   },
   "running": [
-    "Registered20step original-CPU energy-minimizing actual H0 comparison",
-    "Same-date neighboring network source acquisition"
+    "Registered20step original-CPU energy-minimizing actual H0 comparison"
   ],
   "remaining": [
     "Converged original H and coupled Q paths",
@@ -7979,5 +8277,5 @@
     "Complete optimizer readiness and measured duration before fulltrainingdecision"
   ],
   "caution": "The fixed-cycle gate failed. Accurate B probes do not establish H convergence. Source polygon mismatch does not establish every nearest-road connection.",
-  "updated_utc": "2027-01-01T19:10:15.129616+00:00"
+  "updated_utc": "2027-01-01T19:19:42.606828+00:00"
 }
