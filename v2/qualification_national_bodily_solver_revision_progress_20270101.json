@@ -2498,6 +2498,1557 @@
         ],
         "next": "Finish already registered actualH and nationalchainB diagnostics; use measured result to choose one finite successor or explicit blocker."
       }
+    },
+    "national_flexible_v1/receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/national_flexible_v1/receipt.json",
+      "sha256": "e8485a5cbfd14bbff8444829bf09b21285087e811d1f03296423f88a73849b5c",
+      "bytes": 28988,
+      "receipt": {
+        "schema": "bodily_flexible_probe/1",
+        "status": "not_converged",
+        "protected_outcome_reads": 0,
+        "full_training": false,
+        "registration": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/national_flexible_registration.json",
+        "attempts": 1,
+        "cases": [
+          {
+            "name": "actual_H0",
+            "status": "finished",
+            "checkpoints": [
+              {
+                "iteration": 1,
+                "fresh_relative_residual": 0.9996193482511774,
+                "elapsed_s": 83.8576466939412
+              },
+              {
+                "iteration": 2,
+                "fresh_relative_residual": 0.999513265400873,
+                "elapsed_s": 149.3166570898611
+              },
+              {
+                "iteration": 3,
+                "fresh_relative_residual": 0.9994749363330867,
+                "elapsed_s": 209.06327271088958
+              },
+              {
+                "iteration": 4,
+                "fresh_relative_residual": 0.9991803023006399,
+                "elapsed_s": 272.55981066985987
+              },
+              {
+                "iteration": 5,
+                "fresh_relative_residual": 0.9991223043386604,
+                "elapsed_s": 340.06032867496833
+              },
+              {
+                "iteration": 6,
+                "fresh_relative_residual": 0.9988910232095436,
+                "elapsed_s": 397.85307586286217
+              },
+              {
+                "iteration": 7,
+                "fresh_relative_residual": 0.9988383976555447,
+                "elapsed_s": 468.78785502398387
+              },
+              {
+                "iteration": 8,
+                "fresh_relative_residual": 0.9987958284020558,
+                "elapsed_s": 532.8314124809112
+              },
+              {
+                "iteration": 9,
+                "fresh_relative_residual": 0.9987539295575073,
+                "elapsed_s": 597.1931912759319
+              },
+              {
+                "iteration": 10,
+                "fresh_relative_residual": 0.9987379623876351,
+                "elapsed_s": 659.3789448628668
+              },
+              {
+                "iteration": 11,
+                "fresh_relative_residual": 0.9987378389316541,
+                "elapsed_s": 726.9000189879443
+              },
+              {
+                "iteration": 12,
+                "fresh_relative_residual": 0.9986245596611918,
+                "elapsed_s": 788.8862494339701
+              },
+              {
+                "iteration": 13,
+                "fresh_relative_residual": 0.9986239161196039,
+                "elapsed_s": 860.8818234689534
+              },
+              {
+                "iteration": 14,
+                "fresh_relative_residual": 0.9985999175475185,
+                "elapsed_s": 926.1084717418998
+              },
+              {
+                "iteration": 15,
+                "fresh_relative_residual": 0.9985945235711332,
+                "elapsed_s": 983.6932509748731
+              },
+              {
+                "iteration": 16,
+                "fresh_relative_residual": 0.9985682907719771,
+                "elapsed_s": 1043.2946806938853
+              },
+              {
+                "iteration": 17,
+                "fresh_relative_residual": 0.9985614727951113,
+                "elapsed_s": 1118.4323587748222
+              },
+              {
+                "iteration": 18,
+                "fresh_relative_residual": 0.998551258948373,
+                "elapsed_s": 1186.3377829638775
+              },
+              {
+                "iteration": 19,
+                "fresh_relative_residual": 0.9985349818978971,
+                "elapsed_s": 1256.6184878789354
+              },
+              {
+                "iteration": 20,
+                "fresh_relative_residual": 0.9985336070125127,
+                "elapsed_s": 1319.5015162539203
+              },
+              {
+                "iteration": 21,
+                "fresh_relative_residual": 0.9985336070122577,
+                "elapsed_s": 1402.6938456869684
+              },
+              {
+                "iteration": 22,
+                "fresh_relative_residual": 0.9985336069601366,
+                "elapsed_s": 1462.1356595309917
+              },
+              {
+                "iteration": 23,
+                "fresh_relative_residual": 0.9985333210954018,
+                "elapsed_s": 1512.012096436927
+              },
+              {
+                "iteration": 24,
+                "fresh_relative_residual": 0.9985331811260952,
+                "elapsed_s": 1567.783180216793
+              },
+              {
+                "iteration": 25,
+                "fresh_relative_residual": 0.9985331626565243,
+                "elapsed_s": 1627.6594254809897
+              },
+              {
+                "iteration": 26,
+                "fresh_relative_residual": 0.9985325522466868,
+                "elapsed_s": 1697.1808563889936
+              },
+              {
+                "iteration": 27,
+                "fresh_relative_residual": 0.9985325013024449,
+                "elapsed_s": 1757.2070745828096
+              },
+              {
+                "iteration": 28,
+                "fresh_relative_residual": 0.9985281194657107,
+                "elapsed_s": 1817.534939887002
+              },
+              {
+                "iteration": 29,
+                "fresh_relative_residual": 0.9985258753740951,
+                "elapsed_s": 1881.0808698108885
+              },
+              {
+                "iteration": 30,
+                "fresh_relative_residual": 0.9985253139466266,
+                "elapsed_s": 1945.745350975776
+              },
+              {
+                "iteration": 31,
+                "fresh_relative_residual": 0.9985251395245753,
+                "elapsed_s": 2006.958050667774
+              },
+              {
+                "iteration": 32,
+                "fresh_relative_residual": 0.9985075215772283,
+                "elapsed_s": 2075.058398048859
+              },
+              {
+                "iteration": 33,
+                "fresh_relative_residual": 0.9984980579103612,
+                "elapsed_s": 2138.3542897629086
+              },
+              {
+                "iteration": 34,
+                "fresh_relative_residual": 0.9984975250843118,
+                "elapsed_s": 2198.5491146978457
+              },
+              {
+                "iteration": 35,
+                "fresh_relative_residual": 0.9984921676360697,
+                "elapsed_s": 2254.5447976049036
+              },
+              {
+                "iteration": 36,
+                "fresh_relative_residual": 0.9984921262971997,
+                "elapsed_s": 2316.344933582004
+              },
+              {
+                "iteration": 37,
+                "fresh_relative_residual": 0.9984858275875153,
+                "elapsed_s": 2378.258382684784
+              },
+              {
+                "iteration": 38,
+                "fresh_relative_residual": 0.9984779105505857,
+                "elapsed_s": 2439.6199627588503
+              },
+              {
+                "iteration": 39,
+                "fresh_relative_residual": 0.9984713207861141,
+                "elapsed_s": 2503.8731158038136
+              },
+              {
+                "iteration": 40,
+                "fresh_relative_residual": 0.99846839113561,
+                "elapsed_s": 2566.2316815708764
+              }
+            ],
+            "solver": {
+              "converged": false,
+              "iterations": 40,
+              "fresh_relative_residual": 0.99846839113561,
+              "elapsed_s": 2566.5601436709985,
+              "checkpoints": [
+                {
+                  "iteration": 1,
+                  "fresh_relative_residual": 0.9996193482511774,
+                  "elapsed_s": 83.8576466939412
+                },
+                {
+                  "iteration": 2,
+                  "fresh_relative_residual": 0.999513265400873,
+                  "elapsed_s": 149.3166570898611
+                },
+                {
+                  "iteration": 3,
+                  "fresh_relative_residual": 0.9994749363330867,
+                  "elapsed_s": 209.06327271088958
+                },
+                {
+                  "iteration": 4,
+                  "fresh_relative_residual": 0.9991803023006399,
+                  "elapsed_s": 272.55981066985987
+                },
+                {
+                  "iteration": 5,
+                  "fresh_relative_residual": 0.9991223043386604,
+                  "elapsed_s": 340.06032867496833
+                },
+                {
+                  "iteration": 6,
+                  "fresh_relative_residual": 0.9988910232095436,
+                  "elapsed_s": 397.85307586286217
+                },
+                {
+                  "iteration": 7,
+                  "fresh_relative_residual": 0.9988383976555447,
+                  "elapsed_s": 468.78785502398387
+                },
+                {
+                  "iteration": 8,
+                  "fresh_relative_residual": 0.9987958284020558,
+                  "elapsed_s": 532.8314124809112
+                },
+                {
+                  "iteration": 9,
+                  "fresh_relative_residual": 0.9987539295575073,
+                  "elapsed_s": 597.1931912759319
+                },
+                {
+                  "iteration": 10,
+                  "fresh_relative_residual": 0.9987379623876351,
+                  "elapsed_s": 659.3789448628668
+                },
+                {
+                  "iteration": 11,
+                  "fresh_relative_residual": 0.9987378389316541,
+                  "elapsed_s": 726.9000189879443
+                },
+                {
+                  "iteration": 12,
+                  "fresh_relative_residual": 0.9986245596611918,
+                  "elapsed_s": 788.8862494339701
+                },
+                {
+                  "iteration": 13,
+                  "fresh_relative_residual": 0.9986239161196039,
+                  "elapsed_s": 860.8818234689534
+                },
+                {
+                  "iteration": 14,
+                  "fresh_relative_residual": 0.9985999175475185,
+                  "elapsed_s": 926.1084717418998
+                },
+                {
+                  "iteration": 15,
+                  "fresh_relative_residual": 0.9985945235711332,
+                  "elapsed_s": 983.6932509748731
+                },
+                {
+                  "iteration": 16,
+                  "fresh_relative_residual": 0.9985682907719771,
+                  "elapsed_s": 1043.2946806938853
+                },
+                {
+                  "iteration": 17,
+                  "fresh_relative_residual": 0.9985614727951113,
+                  "elapsed_s": 1118.4323587748222
+                },
+                {
+                  "iteration": 18,
+                  "fresh_relative_residual": 0.998551258948373,
+                  "elapsed_s": 1186.3377829638775
+                },
+                {
+                  "iteration": 19,
+                  "fresh_relative_residual": 0.9985349818978971,
+                  "elapsed_s": 1256.6184878789354
+                },
+                {
+                  "iteration": 20,
+                  "fresh_relative_residual": 0.9985336070125127,
+                  "elapsed_s": 1319.5015162539203
+                },
+                {
+                  "iteration": 21,
+                  "fresh_relative_residual": 0.9985336070122577,
+                  "elapsed_s": 1402.6938456869684
+                },
+                {
+                  "iteration": 22,
+                  "fresh_relative_residual": 0.9985336069601366,
+                  "elapsed_s": 1462.1356595309917
+                },
+                {
+                  "iteration": 23,
+                  "fresh_relative_residual": 0.9985333210954018,
+                  "elapsed_s": 1512.012096436927
+                },
+                {
+                  "iteration": 24,
+                  "fresh_relative_residual": 0.9985331811260952,
+                  "elapsed_s": 1567.783180216793
+                },
+                {
+                  "iteration": 25,
+                  "fresh_relative_residual": 0.9985331626565243,
+                  "elapsed_s": 1627.6594254809897
+                },
+                {
+                  "iteration": 26,
+                  "fresh_relative_residual": 0.9985325522466868,
+                  "elapsed_s": 1697.1808563889936
+                },
+                {
+                  "iteration": 27,
+                  "fresh_relative_residual": 0.9985325013024449,
+                  "elapsed_s": 1757.2070745828096
+                },
+                {
+                  "iteration": 28,
+                  "fresh_relative_residual": 0.9985281194657107,
+                  "elapsed_s": 1817.534939887002
+                },
+                {
+                  "iteration": 29,
+                  "fresh_relative_residual": 0.9985258753740951,
+                  "elapsed_s": 1881.0808698108885
+                },
+                {
+                  "iteration": 30,
+                  "fresh_relative_residual": 0.9985253139466266,
+                  "elapsed_s": 1945.745350975776
+                },
+                {
+                  "iteration": 31,
+                  "fresh_relative_residual": 0.9985251395245753,
+                  "elapsed_s": 2006.958050667774
+                },
+                {
+                  "iteration": 32,
+                  "fresh_relative_residual": 0.9985075215772283,
+                  "elapsed_s": 2075.058398048859
+                },
+                {
+                  "iteration": 33,
+                  "fresh_relative_residual": 0.9984980579103612,
+                  "elapsed_s": 2138.3542897629086
+                },
+                {
+                  "iteration": 34,
+                  "fresh_relative_residual": 0.9984975250843118,
+                  "elapsed_s": 2198.5491146978457
+                },
+                {
+                  "iteration": 35,
+                  "fresh_relative_residual": 0.9984921676360697,
+                  "elapsed_s": 2254.5447976049036
+                },
+                {
+                  "iteration": 36,
+                  "fresh_relative_residual": 0.9984921262971997,
+                  "elapsed_s": 2316.344933582004
+                },
+                {
+                  "iteration": 37,
+                  "fresh_relative_residual": 0.9984858275875153,
+                  "elapsed_s": 2378.258382684784
+                },
+                {
+                  "iteration": 38,
+                  "fresh_relative_residual": 0.9984779105505857,
+                  "elapsed_s": 2439.6199627588503
+                },
+                {
+                  "iteration": 39,
+                  "fresh_relative_residual": 0.9984713207861141,
+                  "elapsed_s": 2503.8731158038136
+                },
+                {
+                  "iteration": 40,
+                  "fresh_relative_residual": 0.99846839113561,
+                  "elapsed_s": 2566.2316815708764
+                }
+              ]
+            },
+            "original_fresh_relative_residual": 0.99846839113561,
+            "action_discrepancy_relative_rhs": 3.2856857099370153e-15,
+            "original_objective": 1.351192252601614e-07,
+            "converged": false
+          }
+        ],
+        "available_before_bytes": 112067809280,
+        "amg": {
+          "method": "observation-shifted auxiliary second-order PyAMG; two symmetric V cycles",
+          "exact_H_unchanged": true,
+          "spectral_bound_claimed": false,
+          "forecast": {
+            "n": 17136631,
+            "graph_nnz": 52941873,
+            "r_nnz": 10856267,
+            "estimated_live_bytes": 7474730340,
+            "guard_bytes": 25769803776,
+            "admitted": true,
+            "scope": "retained CSR + 5x B hierarchy/setup allowance + 12 scalar vectors; excludes fit cache and GPU copies"
+          },
+          "b_nnz": 52941873,
+          "b_bytes": 703849004,
+          "levels": 6,
+          "level_nnz": [
+            52941873,
+            19260991,
+            6448996,
+            1730803,
+            346521,
+            50496
+          ],
+          "operator_complexity": 1.5258183253169,
+          "coarse_nnz": 50496,
+          "coarse_largest_component": 2776,
+          "coarse_dense_fill_forecast_bytes": 123301184,
+          "build_seconds": 43.77137952297926
+        },
+        "memory_count": {
+          "n": 17136631,
+          "scalar_vector_bytes": 137093048,
+          "mixed_vector_bytes": 274186096,
+          "retained_m_s_r_bytes": 1606519740,
+          "explicit_mixed_block_csr_lower_bytes": 2815396016,
+          "scalar_fgmres_basis_bytes": 5620814968,
+          "mixed_fgmres_basis_bytes": 11241629936,
+          "note": "FGMRES basis counts V[restart+1] and Z[restart]; add residual, work, AMG hierarchy and setup scratch"
+        },
+        "setup_seconds": 47.38240185007453,
+        "preconditioner_calls": 40,
+        "preconditioner_seconds": 2499.0385565219913,
+        "inner_iterations": 1277,
+        "preconditioner_history": [
+          {
+            "call": 1,
+            "seconds": 82.39967679907568,
+            "stages": [
+              {
+                "iterations": 16,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008436555280474641
+              },
+              {
+                "iterations": 26,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008898352546920668
+              }
+            ]
+          },
+          {
+            "call": 2,
+            "seconds": 64.46594520215876,
+            "stages": [
+              {
+                "iterations": 7,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008789406787850379
+              },
+              {
+                "iterations": 26,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008737517416730595
+              }
+            ]
+          },
+          {
+            "call": 3,
+            "seconds": 58.69501251215115,
+            "stages": [
+              {
+                "iterations": 6,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008551485974436459
+              },
+              {
+                "iterations": 24,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009687521811846712
+              }
+            ]
+          },
+          {
+            "call": 4,
+            "seconds": 62.38921742094681,
+            "stages": [
+              {
+                "iterations": 8,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009525948938195187
+              },
+              {
+                "iterations": 24,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008833448096950171
+              }
+            ]
+          },
+          {
+            "call": 5,
+            "seconds": 66.26650598086417,
+            "stages": [
+              {
+                "iterations": 8,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008061927254919676
+              },
+              {
+                "iterations": 26,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009241237603361122
+              }
+            ]
+          },
+          {
+            "call": 6,
+            "seconds": 56.51725365011953,
+            "stages": [
+              {
+                "iterations": 5,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009270232648640079
+              },
+              {
+                "iterations": 24,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008179615413279604
+              }
+            ]
+          },
+          {
+            "call": 7,
+            "seconds": 69.59691342106089,
+            "stages": [
+              {
+                "iterations": 9,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009174924734687761
+              },
+              {
+                "iterations": 27,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009009372606707828
+              }
+            ]
+          },
+          {
+            "call": 8,
+            "seconds": 62.5901211660821,
+            "stages": [
+              {
+                "iterations": 6,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009651184252019378
+              },
+              {
+                "iterations": 26,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009129946528387628
+              }
+            ]
+          },
+          {
+            "call": 9,
+            "seconds": 62.89010196109302,
+            "stages": [
+              {
+                "iterations": 8,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008148963562503862
+              },
+              {
+                "iterations": 24,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.000808093788585495
+              }
+            ]
+          },
+          {
+            "call": 10,
+            "seconds": 60.61695246305317,
+            "stages": [
+              {
+                "iterations": 7,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.000886939199246841
+              },
+              {
+                "iterations": 24,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009720323345380644
+              }
+            ]
+          },
+          {
+            "call": 11,
+            "seconds": 65.89564938214608,
+            "stages": [
+              {
+                "iterations": 8,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008668095345468477
+              },
+              {
+                "iterations": 26,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009986373603783753
+              }
+            ]
+          },
+          {
+            "call": 12,
+            "seconds": 60.26182766095735,
+            "stages": [
+              {
+                "iterations": 8,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009554050051658326
+              },
+              {
+                "iterations": 23,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009013882069533196
+              }
+            ]
+          },
+          {
+            "call": 13,
+            "seconds": 70.13335694605485,
+            "stages": [
+              {
+                "iterations": 9,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0007595780942996411
+              },
+              {
+                "iterations": 27,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0007770563875891165
+              }
+            ]
+          },
+          {
+            "call": 14,
+            "seconds": 63.32801954681054,
+            "stages": [
+              {
+                "iterations": 8,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009101060653551631
+              },
+              {
+                "iterations": 25,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008032382022230823
+              }
+            ]
+          },
+          {
+            "call": 15,
+            "seconds": 55.662704488961026,
+            "stages": [
+              {
+                "iterations": 7,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.000956475202694302
+              },
+              {
+                "iterations": 22,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009693266199382934
+              }
+            ]
+          },
+          {
+            "call": 16,
+            "seconds": 57.556252834852785,
+            "stages": [
+              {
+                "iterations": 8,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009298502935121627
+              },
+              {
+                "iterations": 22,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.000977947886389624
+              }
+            ]
+          },
+          {
+            "call": 17,
+            "seconds": 72.99367508594878,
+            "stages": [
+              {
+                "iterations": 12,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008951691279185039
+              },
+              {
+                "iterations": 26,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008777903481978712
+              }
+            ]
+          },
+          {
+            "call": 18,
+            "seconds": 65.7096191579476,
+            "stages": [
+              {
+                "iterations": 9,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009880975266290137
+              },
+              {
+                "iterations": 25,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008126785054567023
+              }
+            ]
+          },
+          {
+            "call": 19,
+            "seconds": 67.93189774500206,
+            "stages": [
+              {
+                "iterations": 12,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008925402351353441
+              },
+              {
+                "iterations": 23,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009914785685764458
+              }
+            ]
+          },
+          {
+            "call": 20,
+            "seconds": 60.57032779394649,
+            "stages": [
+              {
+                "iterations": 10,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008559314779807167
+              },
+              {
+                "iterations": 21,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009190275761483354
+              }
+            ]
+          },
+          {
+            "call": 21,
+            "seconds": 81.6948432479985,
+            "stages": [
+              {
+                "iterations": 16,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008446936570914512
+              },
+              {
+                "iterations": 26,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008900103159162492
+              }
+            ]
+          },
+          {
+            "call": 22,
+            "seconds": 58.3987977320794,
+            "stages": [
+              {
+                "iterations": 6,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008768854825969972
+              },
+              {
+                "iterations": 24,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008813681411072709
+              }
+            ]
+          },
+          {
+            "call": 23,
+            "seconds": 48.83005572203547,
+            "stages": [
+              {
+                "iterations": 4,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0007071578372654938
+              },
+              {
+                "iterations": 21,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0007144928225537808
+              }
+            ]
+          },
+          {
+            "call": 24,
+            "seconds": 54.65326417284086,
+            "stages": [
+              {
+                "iterations": 5,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0007970777048830459
+              },
+              {
+                "iterations": 23,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008106413696860619
+              }
+            ]
+          },
+          {
+            "call": 25,
+            "seconds": 58.6898027791176,
+            "stages": [
+              {
+                "iterations": 6,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008857858185053665
+              },
+              {
+                "iterations": 24,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008958686143186557
+              }
+            ]
+          },
+          {
+            "call": 26,
+            "seconds": 68.15088126179762,
+            "stages": [
+              {
+                "iterations": 8,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009213616559062723
+              },
+              {
+                "iterations": 27,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008078197791968356
+              }
+            ]
+          },
+          {
+            "call": 27,
+            "seconds": 58.67868158197962,
+            "stages": [
+              {
+                "iterations": 6,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0007821628075545152
+              },
+              {
+                "iterations": 24,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008787812458659094
+              }
+            ]
+          },
+          {
+            "call": 28,
+            "seconds": 58.882085161982104,
+            "stages": [
+              {
+                "iterations": 8,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0006506537996914293
+              },
+              {
+                "iterations": 22,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0007886007259867936
+              }
+            ]
+          },
+          {
+            "call": 29,
+            "seconds": 62.0296031658072,
+            "stages": [
+              {
+                "iterations": 8,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008077023170943191
+              },
+              {
+                "iterations": 24,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008760070321157257
+              }
+            ]
+          },
+          {
+            "call": 30,
+            "seconds": 62.894052698044106,
+            "stages": [
+              {
+                "iterations": 8,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0006871014989396623
+              },
+              {
+                "iterations": 24,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009617785214802402
+              }
+            ]
+          },
+          {
+            "call": 31,
+            "seconds": 59.32745993905701,
+            "stages": [
+              {
+                "iterations": 6,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.000957642596258134
+              },
+              {
+                "iterations": 21,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009195851805596321
+              }
+            ]
+          },
+          {
+            "call": 32,
+            "seconds": 66.10528070409782,
+            "stages": [
+              {
+                "iterations": 8,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.000974191356224841
+              },
+              {
+                "iterations": 22,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008788717264579591
+              }
+            ]
+          },
+          {
+            "call": 33,
+            "seconds": 61.481070613954216,
+            "stages": [
+              {
+                "iterations": 8,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008592472361157259
+              },
+              {
+                "iterations": 23,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008846655332272108
+              }
+            ]
+          },
+          {
+            "call": 34,
+            "seconds": 58.28862463403493,
+            "stages": [
+              {
+                "iterations": 6,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008480560116644466
+              },
+              {
+                "iterations": 24,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008374494963957826
+              }
+            ]
+          },
+          {
+            "call": 35,
+            "seconds": 53.98589176405221,
+            "stages": [
+              {
+                "iterations": 7,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009473436212462231
+              },
+              {
+                "iterations": 21,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009829022109836525
+              }
+            ]
+          },
+          {
+            "call": 36,
+            "seconds": 59.6697640940547,
+            "stages": [
+              {
+                "iterations": 8,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008045716502774727
+              },
+              {
+                "iterations": 23,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0008738742732301129
+              }
+            ]
+          },
+          {
+            "call": 37,
+            "seconds": 59.864025943912566,
+            "stages": [
+              {
+                "iterations": 6,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009727377162715107
+              },
+              {
+                "iterations": 25,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009110763722254432
+              }
+            ]
+          },
+          {
+            "call": 38,
+            "seconds": 58.96506770304404,
+            "stages": [
+              {
+                "iterations": 8,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0007763858906997774
+              },
+              {
+                "iterations": 22,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009775312097210249
+              }
+            ]
+          },
+          {
+            "call": 39,
+            "seconds": 61.948047102894634,
+            "stages": [
+              {
+                "iterations": 9,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0007246854517686977
+              },
+              {
+                "iterations": 23,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009539789285840208
+              }
+            ]
+          },
+          {
+            "call": 40,
+            "seconds": 60.03022527997382,
+            "stages": [
+              {
+                "iterations": 9,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0007764206379967662
+              },
+              {
+                "iterations": 22,
+                "scipy_info": 0,
+                "fresh_relative_residual": 0.0009743424911885487
+              }
+            ]
+          }
+        ],
+        "elapsed_s": 2622.8578870659694,
+        "peak_host_rss_bytes": 14099148800,
+        "gpu_peak_reserved_bytes": 2795503616
+      }
+    },
+    "national_chain_H_registration.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/national_chain_H_registration.json",
+      "sha256": "441d40db23c3f8bf28547b4d13a494d7be3f0c8822319f06d37b827ff4a1c023",
+      "bytes": 6334,
+      "receipt": {
+        "schema": "bodily_chain_flexible_registration/1",
+        "status": "registered_before_run",
+        "registered_utc": "2027-01-01T18:45:09.322270+00:00",
+        "source_bindings": {
+          "M": {
+            "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/operator/M_p1.npz",
+            "bytes": 703850261
+          },
+          "S": {
+            "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/operator/S_p1.npz",
+            "bytes": 703850261
+          },
+          "R": {
+            "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_readiness/observation/R_network.npz",
+            "bytes": 198822989
+          },
+          "rhs": {
+            "path": "/media/jubooz/DISK_1/landscape_bodily_solver_20270101/h68/rhs_H4.npy",
+            "bytes": 548372320
+          },
+          "qualified_B": {
+            "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/national_chain_B_v1/receipt.json",
+            "bytes": 15107,
+            "sha256": "7b65237aca34a9c39e195d69b7e241d910f26279c40f5856ef8e1d49f23f3bc7"
+          },
+          "implementation": {
+            "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/chain_H_implementation/receipt.json",
+            "bytes": 1164,
+            "sha256": "dc28e3980377c29d0af3bea1178b25e4f3d8a0e7a7582f8ef2e82b7f713b32e9"
+          },
+          "bodily_chain_inverse.py": {
+            "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_chain_inverse.py",
+            "bytes": 5824,
+            "sha256": "68b48e92e5ac5c4afa3ca3bb03ff123fad19ce60c2c1cb7e028d0c7b5f6805c4"
+          },
+          "bodily_chain_flexible_probe.py": {
+            "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_chain_flexible_probe.py",
+            "bytes": 12614,
+            "sha256": "12efdd3015a09a71b6c9a325498838a36965c9ad73b1c265baa4d88224465173"
+          },
+          "bodily_stable_chain_preconditioner.py": {
+            "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_stable_chain_preconditioner.py",
+            "bytes": 17105,
+            "sha256": "5c315dcb4a4616159b3342a2876f19a548e2b3e3847237a62f67fbb8886ecc99"
+          },
+          "bodily_chain_preconditioner.py": {
+            "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_chain_preconditioner.py",
+            "bytes": 14510,
+            "sha256": "344b12eeb924b9ed094f130d9c20ab21b27311df8edf9fb90f3008552447ee87"
+          },
+          "bodily_chain_auxiliary_probe.py": {
+            "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_chain_auxiliary_probe.py",
+            "bytes": 12297,
+            "sha256": "0067ebdcec394ff15d7dfdd8bcff6ecc54c53fada9a0289518069d92356c3213"
+          },
+          "bodily_metric_operator.py": {
+            "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_metric_operator.py",
+            "bytes": 16977,
+            "sha256": "474a4acfbbeda65da8b572b6f6e6d225478b8b1e5e43db398c65a8c14512132e"
+          },
+          "bodily_conditional_solver.py": {
+            "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_conditional_solver.py",
+            "bytes": 10215,
+            "sha256": "756a3ec12c7553389abb554ffa06c61feb03e789752445f19cb3e5870cef437b"
+          },
+          "bodily_solver_revision.py": {
+            "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_solver_revision.py",
+            "bytes": 17958,
+            "sha256": "e684f213e58c5667ea5cafefd688539f4d2fdd0287026645b49bc9f0270687be"
+          },
+          "bodily_fixed_gpu_operator.py": {
+            "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_fixed_gpu_operator.py",
+            "bytes": 2498,
+            "sha256": "0ed307becb9f1ef74d45d0f99ceb09f00b329866fcba9981f0c63a973cfaa031"
+          },
+          "bodily_gpu_resource_probe.py": {
+            "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_gpu_resource_probe.py",
+            "bytes": 12794,
+            "sha256": "e7aea4ecdd550f031fb52667d9dc5ffc14bee5d1fd5f627fc20c336ff9603112"
+          }
+        },
+        "n": 17136631,
+        "kappa": 0.001,
+        "lambda": 110.0333503301481,
+        "rhs_norm": 0.0002674286424885181,
+        "output": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/national_chain_H_v1",
+        "seed": 20270101,
+        "cpu_threads": 8,
+        "gpu_index": 0,
+        "gpu_uuid": "bfdab0cf-4304-7dd7-249f-c0be6e58f310",
+        "restart": 20,
+        "maxiter": 20,
+        "rtol": 1e-08,
+        "inner_rtol": 1e-08,
+        "inner_maxiter": 200,
+        "min_available_host_bytes": 42949672960,
+        "minimum_headroom_bytes": 17179869184,
+        "forecast_peak_host_bytes": 25769803776,
+        "forecast_gpu_bytes": 4294967296,
+        "forecast_wall_seconds": 1800,
+        "max_wall_seconds": 5400,
+        "operational_limit_source": "Coordinator safeguard from finite20*2*200 inneriterations and measured~0.4s reducediteration, with setup/actions/I/O allowance; not a user cap. GPU/CPU measured receipts govern any adjustment.",
+        "logical_source_read_allowance_bytes": 2300000000,
+        "source_file_bytes": 2155034894,
+        "output_forecast_bytes": 350000000,
+        "configuration_state": "Q fixed at zero for this conditionalH0 test; full2,112output model not fit",
+        "full_training": false,
+        "protected_outcome_reads": 0,
+        "data_deleted": false,
+        "heartbeat": "paused",
+        "website_inference": "remains_offline",
+        "scientific_objective_changed": false,
+        "coordinator_review": "Four sourcefixturetests, rootsourceinspection, previous independent stablechain/driver numericaloracle; actualFable methodreview beforelaunch. No tenstepplateaustop.",
+        "review_dispositions": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/chain_H_review/dispositions.json",
+        "failure_policy": "Preserve lastcompleted Hcandidate; report originalCPU residual and GPUdiscrepancy after numericalfailure/iterationlimit. STOP/headroom/wall stops preserve checkpoint without addingreferencecompute. No automaticretry.",
+        "interpretation": "This combines changedauxiliaryrepresentation/hierarchy and tighterinneraccuracy, not a singlevariablecausalablation. Even1e-8 B residual doesnot exclude amplifiederror. A20stepfailure doesnot prove universalnonconvergence."
+      }
+    },
+    "chain_H_implementation/receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/chain_H_implementation/receipt.json",
+      "sha256": "dc28e3980377c29d0af3bea1178b25e4f3d8a0e7a7582f8ef2e82b7f713b32e9",
+      "bytes": 1164,
+      "receipt": {
+        "schema": "chain_H_implementation/1",
+        "status": "implemented_fixture_passed_not_nationally_run",
+        "source_bindings": {
+          "bodily_chain_inverse.py": {
+            "bytes": 5824,
+            "sha256": "68b48e92e5ac5c4afa3ca3bb03ff123fad19ce60c2c1cb7e028d0c7b5f6805c4"
+          },
+          "bodily_chain_flexible_probe.py": {
+            "bytes": 12614,
+            "sha256": "12efdd3015a09a71b6c9a325498838a36965c9ad73b1c265baa4d88224465173"
+          },
+          "test_bodily_chain_inverse.py": {
+            "bytes": 4944,
+            "sha256": "5d799f9ab5d5b295ddbf6ba65bbe44ffda5e4f08005971033a294f50de06cb4f"
+          }
+        },
+        "fixture_test": {
+          "command": "/home/jubooz/anaconda3/envs/baukultur_vpr/bin/python -m pytest -q scripts/landscape_qualification/national/test_bodily_chain_inverse.py",
+          "passed": 4,
+          "failed": 0,
+          "elapsed_seconds": 3.55
+        },
+        "national_data_reads": 0,
+        "national_h_runs": 0,
+        "scalar_vector_bytes": 137093048,
+        "fgmres_41_vector_count_bytes": 5620814968,
+        "host_engineering_forecast_gib": [
+          20,
+          24
+        ],
+        "national_registration_owner": "coordinator",
+        "original_H_acceptance_relative_residual": 1e-08,
+        "original_CPU_mass_solve_rtol": 1e-13,
+        "inner_B_fresh_relative_residual": 1e-08,
+        "inner_B_maxiter_per_stage": 200,
+        "outer_maxiter": 20
+      }
+    },
+    "checkpoint_evidence_v2/evidence.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/checkpoint_evidence_v2/evidence.json",
+      "sha256": "3366c25302643c782bce5e990671d8347a6c63c218c1d572a37f4fe2a2c2c044",
+      "bytes": 10473,
+      "receipt": {
+        "schema": "solver_checkpoint_evidence/1",
+        "source_read_accounting": {
+          "whitelisted_inputs": 7,
+          "unique_source_bytes": 156508,
+          "estimated_cumulative_bytes_read": 615594,
+          "allowance_bytes": 400000,
+          "allowance_breached": true,
+          "cause": "Repeated parsing to extract exact fields and hashes; no more source reads or retries performed."
+        },
+        "inputs": [
+          {
+            "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/national_flexible_v1/receipt.json",
+            "bytes": 28988,
+            "sha256": "e8485a5cbfd14bbff8444829bf09b21285087e811d1f03296423f88a73849b5c"
+          },
+          {
+            "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/national_chain_B_v1/receipt.json",
+            "bytes": 15107,
+            "sha256": "7b65237aca34a9c39e195d69b7e241d910f26279c40f5856ef8e1d49f23f3bc7"
+          },
+          {
+            "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/national_chain_H_registration.json",
+            "bytes": 6334,
+            "sha256": "441d40db23c3f8bf28547b4d13a494d7be3f0c8822319f06d37b827ff4a1c023"
+          },
+          {
+            "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/chain_H_implementation/receipt.json",
+            "bytes": 1164,
+            "sha256": "dc28e3980377c29d0af3bea1178b25e4f3d8a0e7a7582f8ef2e82b7f713b32e9"
+          },
+          {
+            "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/chain_H_review/dispositions.json",
+            "bytes": 1522,
+            "sha256": "466d7e44d2cc985642c82d5752a8809a817d66bea86d526b7a546a09296b00c8"
+          },
+          {
+            "path": "/media/jubooz/landscape_signatures/v2/qualification_national_bodily_solver_revision_progress_20270101.json",
+            "bytes": 101975,
+            "sha256": "3352f60fb657493bfabcb4e6084ff981c038eef0a8d639e7f83d58c604c03203",
+            "updated_utc": "2027-01-01T18:39:03.284133+00:00"
+          },
+          {
+            "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/q_optimizer_storage.json",
+            "bytes": 1418,
+            "sha256": "bca695c138fdb55de46fbbb186335377eb63e1ca3232e4f24ec9e267d5eed1da"
+          }
+        ],
+        "first_flexible_H0": {
+          "state": "completed diagnostic; not converged",
+          "population_n": 17136631,
+          "outer_iterations": 40,
+          "fresh_original_H_relative_residual": 0.99846839113561,
+          "original_objective": 1.351192252601614e-07,
+          "GPU_vs_original_action_discrepancy_relative_rhs": 3.2856857099370153e-15,
+          "elapsed_seconds": 2622.8578870659694,
+          "solver_elapsed_seconds": 2566.5601436709985,
+          "setup_seconds": 47.38240185007453,
+          "preconditioner_calls": 40,
+          "preconditioner_seconds": 2499.0385565219913,
+          "inner_iterations": 1277,
+          "peak_host_rss_bytes": 14099148800,
+          "GPU_peak_reserved_bytes": 2795503616,
+          "available_host_bytes_before": 112067809280,
+          "AMG": {
+            "method": "observation-shifted auxiliary second-order PyAMG; two symmetric V cycles",
+            "levels": 6,
+            "operator_complexity": 1.5258183253169,
+            "build_seconds": 43.77137952297926,
+            "spectral_bound_claimed": false
+          },
+          "full_training": false,
+          "protected_outcome_reads": 0,
+          "provenance": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/national_flexible_v1/receipt.json"
+        },
+        "completed_chain_B": {
+          "state": "completed diagnostic; not a full H solve or training",
+          "stages": [
+            {
+              "name": "actual_stage1",
+              "iterations": 85,
+              "physical_relative_residual": 5.405107334167755e-09,
+              "supplied_CSR_relative_residual": 5.4051071803680855e-09,
+              "reduced_physical_relative_residual": 5.51399372537655e-09,
+              "normwise_infinity_backward_error": 1.6770786023713697e-13,
+              "seconds": 39.53212131909095
+            },
+            {
+              "name": "actual_stage2",
+              "iterations": 95,
+              "physical_relative_residual": 9.323681582082706e-09,
+              "supplied_CSR_relative_residual": 9.32368204218467e-09,
+              "reduced_physical_relative_residual": 4.739673495470121e-09,
+              "normwise_infinity_backward_error": 3.8288188631600864e-14,
+              "seconds": 42.78831392689608
+            },
+            {
+              "name": "hotspot_stage1",
+              "iterations": 35,
+              "physical_relative_residual": 3.748415921245962e-09,
+              "supplied_CSR_relative_residual": 3.74841592048148e-09,
+              "reduced_physical_relative_residual": 2.046193524216864e-07,
+              "normwise_infinity_backward_error": 4.861108088634916e-13,
+              "seconds": 17.620203933911398
+            },
+            {
+              "name": "hotspot_stage2",
+              "iterations": 60,
+              "physical_relative_residual": 1.6092025423580555e-09,
+              "supplied_CSR_relative_residual": 1.6095496491829246e-09,
+              "reduced_physical_relative_residual": 2.1479423031041164e-10,
+              "normwise_infinity_backward_error": 1.1148352760440233e-16,
+              "seconds": 28.38728218106553
+            }
+          ],
+          "chain": {
+            "original_nodes": 17136631,
+            "retained_nodes": 2388425,
+            "interior_nodes": 14748206,
+            "chains": 2027184,
+            "longest_chain": 1705,
+            "array_bytes": 1041751068,
+            "CSR_bytes": 695503892,
+            "persistent_total_bytes": 1737254960,
+            "negative_offdiagonal_pairs": 5,
+            "forced_retained_endpoints": 10,
+            "max_cross_abs_disagreement": 3.3306690738754696e-16,
+            "max_cross_relative_disagreement": 7.579593470239943e-15,
+            "accumulated_rounding_chains": 0
+          },
+          "AMG": {
+            "levels": 4,
+            "operator_complexity": 1.651281699630558,
+            "build_seconds": 4.975784088950604,
+            "coarse_nnz": 75834
+          },
+          "chain_setup_seconds": 7.099905502982438,
+          "elapsed_seconds": 143.06374546792358,
+          "peak_host_rss_bytes": 7946235904,
+          "available_host_bytes_before": 101365067776,
+          "max_pair_asymmetry": 0.0,
+          "constant_action_relative_error": 0.0,
+          "cross_symmetry_relative_defect": 1.7198190438050494e-10,
+          "all_stages_met_1e-8": true,
+          "full_H_solve": false,
+          "full_training": false,
+          "protected_outcome_reads": 0,
+          "provenance": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/national_chain_B_v1/receipt.json"
+        },
+        "chain_H": {
+          "state": "registered_before_run; implementation fixture passed; national run not claimed here",
+          "registration_utc": "2027-01-01T18:45:09.322270+00:00",
+          "registered_configuration": {
+            "n": 17136631,
+            "kappa": 0.001,
+            "lambda": 110.0333503301481,
+            "rhs_norm": 0.0002674286424885181,
+            "seed": 20270101,
+            "restart": 20,
+            "maxiter": 20,
+            "rtol": 1e-08,
+            "inner_rtol": 1e-08,
+            "inner_maxiter": 200,
+            "cpu_threads": 8,
+            "gpu_uuid": "bfdab0cf-4304-7dd7-249f-c0be6e58f310",
+            "forecast_peak_host_bytes": 25769803776,
+            "forecast_gpu_bytes": 4294967296,
+            "forecast_wall_seconds": 1800,
+            "max_wall_seconds": 5400,
+            "logical_source_read_allowance_bytes": 2300000000,
+            "source_file_bytes": 2155034894,
+            "full_training": false,
+            "protected_outcome_reads": 0,
+            "website_inference": "remains_offline",
+            "heartbeat": "paused"
+          },
+          "implementation_fixture": {
+            "status": "implemented_fixture_passed_not_nationally_run",
+            "fixture_tests_passed": 4,
+            "fixture_tests_failed": 0,
+            "fixture_seconds": 3.55,
+            "national_data_reads": 0,
+            "national_H_runs": 0,
+            "original_H_acceptance_relative_residual": 1e-08,
+            "original_CPU_mass_solve_rtol": 1e-13,
+            "inner_B_fresh_relative_residual": 1e-08,
+            "inner_B_maxiter_per_stage": 200,
+            "outer_maxiter": 20
+          },
+          "source_bindings": {
+            "qualified_B_receipt_sha256": "7b65237aca34a9c39e195d69b7e241d910f26279c40f5856ef8e1d49f23f3bc7",
+            "implementation_receipt_sha256": "dc28e3980377c29d0af3bea1178b25e4f3d8a0e7a7582f8ef2e82b7f713b32e9",
+            "bodily_chain_inverse.py": "68b48e92e5ac5c4afa3ca3bb03ff123fad19ce60c2c1cb7e028d0c7b5f6805c4",
+            "bodily_chain_flexible_probe.py": "12efdd3015a09a71b6c9a325498838a36965c9ad73b1c265baa4d88224465173",
+            "bodily_stable_chain_preconditioner.py": "5c315dcb4a4616159b3342a2876f19a548e2b3e3847237a62f67fbb8886ecc99",
+            "bodily_chain_preconditioner.py": "344b12eeb924b9ed094f130d9c20ab21b27311df8edf9fb90f3008552447ee87",
+            "bodily_chain_auxiliary_probe.py": "0067ebdcec394ff15d7dfdd8bcff6ecc54c53fada9a0289518069d92356c3213",
+            "bodily_metric_operator.py": "474a4acfbbeda65da8b572b6f6e6d225478b8b1e5e43db398c65a8c14512132e",
+            "bodily_conditional_solver.py": "756a3ec12c7553389abb554ffa06c61feb03e789752445f19cb3e5870cef437b",
+            "bodily_solver_revision.py": "e684f213e58c5667ea5cafefd688539f4d2fdd0287026645b49bc9f0270687be",
+            "bodily_fixed_gpu_operator.py": "0ed307becb9f1ef74d45d0f99ceb09f00b329866fcba9981f0c63a973cfaa031",
+            "bodily_gpu_resource_probe.py": "e7aea4ecdd550f031fb52667d9dc5ffc14bee5d1fd5f627fc20c336ff9603112"
+          },
+          "review": {
+            "status": "review_complete_disposed_before_H_launch",
+            "accepted_cautions": [
+              "20-step finite diagnostic; no early plateau stop",
+              "flexible outer method suitable for adaptive inner inverses",
+              "only original-H residual 1e-8 certifies column",
+              "P<=H<=3P proof pertains to a different unshifted construction"
+            ],
+            "rejected_claims": [
+              "single-variable ablation",
+              "B residual removes all amplified inner error",
+              "one action discrepancy establishes universal floor",
+              "energy/Euclidean trends uniquely identify failure mechanism"
+            ],
+            "full_training_authorized": false
+          }
+        },
+        "q_optimizer_memory_status": {
+          "state": "analytical accounting only; no optimizer admission",
+          "nodes": 17136631,
+          "coordinates": 64,
+          "q_vector_bytes": 8773955072,
+          "full_HQ_field_bytes": 289540517376,
+          "six_short_recurrence_vectors_bytes": 52643730432,
+          "restart20_FGMRES_basis_only_bytes": 359732157952,
+          "measured_prior_Q_action_peak_host_bytes": 23915622400,
+          "measured_prior_Q_action_peak_GPU_bytes": 12069109760,
+          "missing": [
+            "converged scalar path and effective Q preconditioner",
+            "complete optimizer buffer lifetimes and aliasing",
+            "fresh original fully coupled residual for actual Q RHS",
+            "resolved network geometry and observation rebuild",
+            "end-to-end alternation/output lifetime"
+          ]
+        },
+        "progress_snapshot": {
+          "status": "in_progress_not_final_handoff",
+          "full_training_ready": false,
+          "full_training_launched": false,
+          "website_inference": "leave_offline",
+          "heartbeat": "paused",
+          "running_at_snapshot": [
+            "First actual H0 finite40-step diagnostic",
+            "Same-date neighboring network source acquisition",
+            "More accurate H0 successor implementation; not launched"
+          ],
+          "remaining": [
+            "Converged original H and coupled Q paths",
+            "Complete verified source coverage and geometry/storage accounting",
+            "Complete optimizer readiness and measured duration before fulltrainingdecision"
+          ],
+          "caution": "Fixed-cycle gate failed. Accurate B probes do not establish H convergence. Source polygon mismatch does not establish every nearest-road connection."
+        }
+      }
     }
   },
   "source_bindings": {
@@ -2572,12 +4123,24 @@
     "scripts/landscape_qualification/national/test_bodily_stable_chain_preconditioner.py": {
       "sha256": "509dcb0c95ae7f4534823701cd581e24bf1c933e21c9e3c0dbae59df1d0feef4",
       "bytes": 6589
+    },
+    "scripts/landscape_qualification/national/bodily_chain_inverse.py": {
+      "sha256": "68b48e92e5ac5c4afa3ca3bb03ff123fad19ce60c2c1cb7e028d0c7b5f6805c4",
+      "bytes": 5824
+    },
+    "scripts/landscape_qualification/national/bodily_chain_flexible_probe.py": {
+      "sha256": "12efdd3015a09a71b6c9a325498838a36965c9ad73b1c265baa4d88224465173",
+      "bytes": 12614
+    },
+    "scripts/landscape_qualification/national/test_bodily_chain_inverse.py": {
+      "sha256": "5d799f9ab5d5b295ddbf6ba65bbe44ffda5e4f08005971033a294f50de06cb4f",
+      "bytes": 4944
     }
   },
   "running": [
-    "First actual H0 finite40-step diagnostic",
+    "Registered20step accurate-chain actual H0 diagnostic",
     "Same-date neighboring network source acquisition",
-    "More accurate H0 successor implementation; not launched"
+    "Low-memory energy-minimizing solver candidate implementation; no national run"
   ],
   "remaining": [
     "Converged original H and coupled Q paths",
@@ -2585,5 +4148,5 @@
     "Complete optimizer readiness and measured duration before fulltrainingdecision"
   ],
   "caution": "The fixed-cycle gate failed. Accurate B probes do not establish H convergence. Source polygon mismatch does not establish every nearest-road connection.",
-  "updated_utc": "2027-01-01T18:39:03.284133+00:00"
+  "updated_utc": "2027-01-01T18:54:05.325903+00:00"
 }
