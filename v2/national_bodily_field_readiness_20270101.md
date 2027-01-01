@@ -31,7 +31,7 @@ For the coupled Q system, partition output coordinates across devices and preser
 
 Under the user's authorization, three inference services were stopped and confirmed inactive: `gp-landscape-index-public.service`, `landscape-index-20261019.service`, and `biel-visual-graph-local.service`. Available RAM increased from 101.02 GB to **112.50 GB (104.78 GiB)** in the immediate snapshots. No compute process held GPU memory before shutdown; the gain is host capacity and prevention of on-demand inference contention, not a measured VRAM release. Desktop, static pages, tunnels and unrelated numerical work were left running. Models, unit configurations and data remain intact. These inference endpoints are unavailable while the services are stopped.
 
-To restore them after the training resource window: `bash /media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/readiness/restart_inference_services.sh`. The corresponding `service_pause.json` records before/after states and the exact restart command. They remain stopped at this checkpoint; restoration is not silently claimed.
+**Updated user instruction, 1 January: leave website inference offline.** Do not restore these services after the resource checkpoint. Preserve `readiness/restart_inference_services.sh` for a later explicit request; the corresponding `service_pause.json` records the original before/after states and recovery command.
 
 ## October evidence and what changes
 
