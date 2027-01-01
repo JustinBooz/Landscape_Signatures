@@ -1,0 +1,217 @@
+{
+  "schema": "package_a_catalogue_checkpoint/1",
+  "status": "running_not_complete",
+  "snapshot_utc": "2027-01-01T00:34:17.499261+00:00",
+  "scope": "spatial mapping Package A countrywide local/context500 analogue catalogue",
+  "authorization": "Use more workers and as many workstation resources as you need",
+  "eligible_local_queries": 1298354,
+  "available_context500_queries": 1296650,
+  "applicable_searches": 7785012,
+  "axes": 2112,
+  "selected_numerical_workers": 12,
+  "scaling_searches_per_count": 1152,
+  "scaling_counts": [
+    16,
+    24,
+    8,
+    20,
+    12
+  ],
+  "selected_warm_wall_seconds": 137.41691734013148,
+  "planning": {
+    "supported_projection_days": 10.894775632339485,
+    "supported_searches": 7779900,
+    "unprojected_zero_context_local_searches": 5112,
+    "caveat": "broader-panel source/support/provider planning estimate, not measured national completion or a speedup; production overhead and geographic ordering vary"
+  },
+  "checks": {
+    "synthetic_tests": 9,
+    "fixed_smoke_searches": 96,
+    "maximum_final_distance_error": 0,
+    "resume_files_unchanged": 2,
+    "independent_scaling_and_smoke": "accepted",
+    "first_production_shard": "schema/hash/identity/precision/counts, row eligibility and separate diversity group/cell uniqueness pass; checker limitation and coordinator completion retained",
+    "initial_match_slots_checked": 1536,
+    "initial_diversity_lists_checked_separately": 96
+  },
+  "live": {
+    "unit": "landscape-spatial-a-catalogue-20270101.service",
+    "writer_pid": 2756217,
+    "started_utc": "2027-01-01T00:24:19.961555+00:00",
+    "progress": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/full/progress.json",
+    "job_receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/production_job/production_attempt1.json"
+  },
+  "snapshot": {
+    "applicable_searches_completed": 5952,
+    "attempt_rows_completed": 992,
+    "binding_sha256": "ad3ef1235010745326ae668ef85af895056a53921196527b414463a8d7774916",
+    "chunks_completed": 62,
+    "complete": false,
+    "context500_queries_completed": 992,
+    "diverse_shortfalls": 0,
+    "elapsed_seconds_this_attempt": 594.7334489340428,
+    "eta_method": "elapsed_work_extrapolation_only; capture-ID order has variable geography and cost",
+    "eta_seconds": 777807.0330402899,
+    "mem_available_bytes": 76370194432,
+    "paused_reason": null,
+    "raw_shortfalls": 0,
+    "resource_snapshot": {
+      "cgroup_current_bytes": 31198932992,
+      "cgroup_events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0,
+        "sock_throttled": 0
+      },
+      "cgroup_high_bytes": 77309411328,
+      "cgroup_max_bytes": 85899345920,
+      "cgroup_path": "/sys/fs/cgroup/user.slice/user-652631.slice/user@652631.service/app.slice/landscape-spatial-a-catalogue-20270101.service",
+      "mem_available_bytes": 76370194432
+    },
+    "rows_completed": 992,
+    "schema": "national_a_catalogue_progress/1",
+    "target_chunks": 81148,
+    "target_rows": 1298354,
+    "updated_unix": 1798763657.48168
+  },
+  "evidence": [
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/package_a_catalogue_protocol_20270101.md",
+      "bytes": 8300,
+      "sha256": "4677bd53363d219a58efbb44613875ed3407c8bc2e528199a8df06dac47ad0ae"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/binding.json",
+      "bytes": 1442,
+      "sha256": "ad3ef1235010745326ae668ef85af895056a53921196527b414463a8d7774916"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/tiled_20261231/scaling.json",
+      "bytes": 1178,
+      "sha256": "2cbd1a8c353c2fd75c8e0c001f14527f9b2f4c0ee750d4be4805aff719aa62b9"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/scaling_job/job_attempt1.json",
+      "bytes": 1683,
+      "sha256": "5d15ecaa06b1e7e9ab7000686dbd1011e5a06c6bc46fc7f67889eaeb26823a44"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/smoke_job/job_attempt1.json",
+      "bytes": 3796,
+      "sha256": "fac024c875c3685d2a87fc7a9dae0f8dfbc4e63c7f55d77d804af3c9d682bed5"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/review/empirical_launch_acceptance.json",
+      "bytes": 2606,
+      "sha256": "34c97e8ee285e95fa5cf371b91bf3dcc640eeb93b62cbdafd4705b9baf3cbb58"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/review/independent_persistence_review.md",
+      "bytes": 3543,
+      "sha256": "c06b6fdb78a538c5bb820afc0117350fc8105655005fe3ffd2163d1edf383e8f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/review/wrapper_review.md",
+      "bytes": 914,
+      "sha256": "2e59d5d0601c0684f57b45b9e59588262dba852777efc7a5642aa339d30d3337"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/review/fable_receipt.json",
+      "bytes": 343,
+      "sha256": "a4c00f4df17ba908a9fd5e047d814d045e38b1e6f16d17d1b1e1cf2d8f0236f0"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/review/design_disposition.md",
+      "bytes": 2265,
+      "sha256": "99ee918fd09956f105b76a74d2e6367376e72275ffdf6deb9d0f2c5e98120742"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/review/scaling_io_investigation.json",
+      "bytes": 818,
+      "sha256": "06d01fc7213dca7fbe6ea71f988dabbbf0650f3602526acc32e45f79206d6cc0"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/production_job/execution_plan.json",
+      "bytes": 3689,
+      "sha256": "915c01665158882b7e980c6fa6788ff6a4cfacbc4a71807ade71b8553dbe5a59"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/production_job/launch.sh",
+      "bytes": 890,
+      "sha256": "c84743811fecff26f8c13029139777195ce51b7a970669c1aa650fd62834ac8f"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/production_job/launch_service_snapshot.json",
+      "bytes": 2978,
+      "sha256": "bea95535f988e4f2305dde40c0de74f434feecd7ae8b62f11776fb8dba3fcb3d"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/production_job/launch_progress_snapshot.json",
+      "bytes": 4130,
+      "sha256": "2cb331080eaca35a6d018b673a679b218504687c1a79c3187b54fa50c9db24ba"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/review/initial_production_shard.json",
+      "bytes": 2320,
+      "sha256": "570363e48137a25516274761886f93722eba1d63c1a0eaf0bc45cb1cb6e76608"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/review/initial_production_eligibility_retry.json",
+      "bytes": 3299,
+      "sha256": "70d6a2cade6954b3ff733bb1cc35af45284f72d2ab4a3a94dd922f7845cb02bd"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/review/coordinator_first_shard_diversity.json",
+      "bytes": 832,
+      "sha256": "3a59489101c357647c46ca79ecf80396550c1cea0f286ec50b3302c68964ed01"
+    }
+  ],
+  "source_commits": [
+    "8aaa19f",
+    "92f95de",
+    "6633f77",
+    "63cafd0"
+  ],
+  "resources": {
+    "gate_available_gib": 80,
+    "memory_high_gib": 72,
+    "memory_max_gib": 80,
+    "host_available_floor_gib": 16,
+    "cpu_quota": null,
+    "rationale": "measured cgroup footprint and full input payload plus headroom; coordinator physical safeguards, not user-set spending caps"
+  },
+  "retry_history": {
+    "numerical_production_attempt": 1,
+    "numerical_production_retries": 0,
+    "first_shard_checker": "Initial query-row cache indexing error; one corrected metadata retry passed row eligibility but checked only combined diversity tuples. Coordinator completed two omitted separate uniqueness assertions without numerical replay. All original receipts retained.",
+    "checker_read_accounting": {
+      "initial_coordinator_bytes": 256000000,
+      "targeted_retry_additional_bytes": 200000000,
+      "coordinator_completion_additional_bytes": 200000000,
+      "conservative_metadata_roster_payload_bytes": 431090070,
+      "source": "bounded coordinator allowances, not user-set monetary limits",
+      "numerical_production_retries": 0
+    }
+  },
+  "fable": {
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "session": "b0b0ced5-3b12-4bcd-9717-09847026c6dc",
+    "review_seconds": 32.286796149099246,
+    "list_price_estimate_usd": 10.1922866,
+    "actual_charge": "unknown"
+  },
+  "remaining": [
+    "Complete numerical catalogue",
+    "Exhaustive coverage and binding accounting",
+    "Summaries and shortfalls",
+    "Countrywide browsable comparison product",
+    "Final Package A evidence handoff"
+  ],
+  "heartbeat": "paused",
+  "automatic_B_D": false,
+  "package_a_complete": false
+}
