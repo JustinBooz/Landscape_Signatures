@@ -7,6 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 import re
+from threading import BoundedSemaphore
 from urllib.parse import parse_qs, urlsplit
 
 import numpy as np
@@ -15,6 +16,10 @@ HERE = Path(__file__).resolve().parent
 HTML = HERE / 'national_a_catalogue_viewer.html'
 DEFAULT_ROOT = Path('/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231')
 IMAGE_NAME = re.compile(r'^[A-Za-z0-9_-]+\.jpg$')
+
+
+class PhotoBusy(Exception):
+    """One exact-photo request is already being served."""
 
 
 def digest(path: Path) -> str:
@@ -40,6 +45,7 @@ class CatalogueViewer:
         self.anchor_path = self.root / 'materialized' / 'anchors.npy'
         self.photo_cache = self.catalogue / 'inspection_photos'
         self.photo_loader = photo_loader
+        self.photo_slot = BoundedSemaphore(1)
         self.binding = json.loads(self.binding_path.read_text())
         self.scope_binding = json.loads(self.scope_path.read_text())
         if self.binding.get('schema') != 'national_a_catalogue_binding/1' or self.scope_binding.get('schema') != 'national_a_catalogue_scope/1' or self.scope_binding.get('mode') != 'full':
@@ -130,9 +136,14 @@ class CatalogueViewer:
             except ImportError:
                 from package_a_atlas import retrieve_photos
             loader = retrieve_photos
-        self.photo_cache.mkdir(parents=True, exist_ok=True)
-        requested = [capture_id, *partner_ids]
-        photos = loader(requested, self.photo_cache, cached_only=cached_only)
+        if not self.photo_slot.acquire(blocking=False):
+            raise PhotoBusy('Another photograph request is running. Please retry shortly.')
+        try:
+            self.photo_cache.mkdir(parents=True, exist_ok=True)
+            requested = [capture_id, *partner_ids]
+            photos = loader(requested, self.photo_cache, cached_only=cached_only)
+        finally:
+            self.photo_slot.release()
         if set(photos) != set(requested):
             raise ValueError('Exact photo adapter omitted requested capture identity')
         return {'status': 'ready', 'cached_only': cached_only,
@@ -142,6 +153,10 @@ class CatalogueViewer:
 
 def handler(viewer: CatalogueViewer):
     class Handler(BaseHTTPRequestHandler):
+        def end_headers(self):
+            self.send_header('X-Robots-Tag', 'noindex, nofollow')
+            super().end_headers()
+
         def send_json(self, code, obj):
             body = json.dumps(obj, allow_nan=False).encode()
             self.send_response(code)
@@ -206,6 +221,8 @@ def handler(viewer: CatalogueViewer):
                                        [int(x) for x in data.get('partner_ids', [])],
                                        cached_only=data.get('cached_only', True))
                 self.send_json(200, result)
+            except PhotoBusy as exc:
+                self.send_json(429, {'error': str(exc)})
             except (KeyError, ValueError, IndexError, OSError, json.JSONDecodeError) as exc:
                 self.send_json(400, {'error': str(exc)})
 

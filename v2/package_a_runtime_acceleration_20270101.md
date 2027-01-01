@@ -41,7 +41,7 @@ The first full-search attempt stopped at the coordinator's initial 35 GiB RSS gu
 
 ## Useful work delivered concurrently
 
-The [partial catalogue viewer](http://127.0.0.1:8768/) now reads completed, receipted shards while the writer continues. Enter an eligible capture ID, for example `1002`, and switch between local scores and 500 m context, target providers, and raw/diverse lists. It links the national context map and offers exact-capture photographs through the existing adapter. Cached-only is the default; no photographs were fetched during this implementation/review.
+The [partial catalogue viewer](https://catalogue.landscape-signatures.com/) now reads completed, receipted shards while the writer continues. Enter an eligible capture ID, for example `1002`, and switch between local scores and 500 m context, target providers, and raw/diverse lists. It links the national context map and offers exact-capture photographs through the existing adapter. Cached-only is the default; no photographs were fetched during this implementation/review.
 
 Independent review passed all four tests, including all sixteen queries in the first saved shard. Coordinator browser checks confirmed rendered local and context lists, while backend checks distinguished ready, pending and outside-roster IDs. The viewer exposes partial results; capture-ID order is not a representative sample for national inference. Production summaries and exhaustive coverage still await the complete catalogue.
 
@@ -59,4 +59,15 @@ Authoritative output root: `/media/jubooz/EXTERNAL_2/landscape_qualification_202
 - `review/partial_viewer_review_20270101.json` and `review/partial_viewer_launch_20270101.json`: independent source/fixture checks and observed launch/UI checks.
 - `review/acceleration_fable_20270101/receipt.json`: unavailable Claude review, not an endorsement.
 
-The authoritative catalogue service remains `landscape-spatial-a-catalogue-20270101.service`. The lightweight localhost viewer is `landscape-spatial-a-catalogue-viewer-20270101.service`. Completed shards remain preserved. The next finite acceleration check is CPU-only timing confirmation with a closing baseline; the GPU library conflict is deferred. Any production transition still requires measured benefit and a source-bound resumable handoff. No faster national ETA is accepted from these partial timings.
+The authoritative catalogue service remains `landscape-spatial-a-catalogue-20270101.service`. The viewer now runs under the persistent `landscape-national-catalogue-viewer.service`; its original transient unit `landscape-spatial-a-catalogue-viewer-20270101.service` was stopped during remote deployment. Completed shards remain preserved. The next finite acceleration check is CPU-only timing confirmation with a closing baseline; the GPU library conflict is deferred. Any production transition still requires measured benefit and a source-bound resumable handoff. No faster national ETA is accepted from these partial timings.
+
+
+## Remote access deployed, 1 January 2027
+
+The partial catalogue is available at https://catalogue.landscape-signatures.com/ and links to https://catalogue-map.landscape-signatures.com/. A dedicated Cloudflare Tunnel proxies these two existing localhost applications; catalogue data remains on this workstation. The workstation must remain awake and connected. No production computation or scientific population changed.
+
+The viewer and tunnel are enabled user services, `landscape-national-catalogue-viewer.service` and `landscape-national-catalogue-tunnel.service`, with automatic restart on failure. Their unit files live in `~/.config/systemd/user/`. The dedicated tunnel is `slsig-national-catalogue` (`8d7e289c-362f-4905-ac95-8837933eb981`), with configuration and credentials outside Git in `~/.cloudflared/landscape-catalogue.yml` and the referenced credential file. The existing context-map service and index tunnel remain unchanged. Only the catalogue viewer and its new tunnel were made persistent by this deployment.
+
+Public HTTPS verification loaded capture `1002` and its eight saved local Google matches in a browser; the linked map status API also returned ready. All four existing viewer tests passed. The map link now uses HTTPS. The catalogue sends a search-engine noindex header and accepts only one concurrent exact-photo request; further photo requests receive a retry response. Photograph recovery reads existing local archives through the established adapter, which already serializes recovery and caps archive readers. The viewer is publicly reachable without login; noindex is not access control.
+
+Deployment evidence and source hashes: `review/cloudflare_deployment_20270101.json` under the catalogue output root. To inspect or restart these two services, use `systemctl --user status` or `systemctl --user restart` with their names. Tunnel commands must specify `--config ~/.cloudflared/landscape-catalogue.yml`; the default Cloudflare configuration belongs to another tunnel.
