@@ -1613,6 +1613,891 @@
         "protected_outcome_reads": 0,
         "full_training": false
       }
+    },
+    "chain_preconditioner/receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/chain_preconditioner/receipt.json",
+      "sha256": "89951465bde200b33e57a861f6965789d5494864f36ad5f827b8e3fda0099ae3",
+      "bytes": 2106,
+      "receipt": {
+        "status": "fixture_certified_candidate_only",
+        "national_data_read": false,
+        "national_run": false,
+        "source": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_chain_preconditioner.py",
+        "test": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/test_bodily_chain_preconditioner.py",
+        "test_command": "/home/jubooz/anaconda3/envs/baukultur_vpr/bin/python -m pytest -q scripts/landscape_qualification/national/test_bodily_chain_preconditioner.py",
+        "test_result": "4 passed in 1.49 s",
+        "test_process_elapsed_seconds": 1.78,
+        "test_process_peak_rss_kb": 222604,
+        "fixture_scope": "independent dense P1 B oracle; national kappa/lambda and ~1e-9 R shift; 3-5 mm and 5 km edges; signed off-diagonal; parallel paths; pure degree-2 cycle; disconnected and self-loop components; constant/smooth/random RHS; 10000-node traversal; known constant solution; pivot guards",
+        "main_fixture": {
+          "nodes": 16,
+          "retained": 10,
+          "interior": 6,
+          "chains": 4,
+          "schur_relative_frobenius_error": 1.3526719303682591e-17,
+          "schur_max_absolute_error": 2.220446049250313e-16,
+          "persistent_bytes": 1308
+        },
+        "weak_constant_mode_fixture": {
+          "nodes": 64,
+          "edge_length_m": 0.003,
+          "rdiag": 1e-09,
+          "schur_relative_frobenius_error": 2.027859951456533e-14,
+          "schur_max_absolute_error": 1.7053025658242404e-13,
+          "schur_constant_row_max_absolute_error": 2.184918912462308e-13,
+          "schur_constant_row_relative_error": 4.0993145911842586e-08,
+          "schur_min_eigenvalue": 5.329961628053326e-06,
+          "b_condition_number_approx": 8000239304.795987,
+          "constant_rhs_fresh_original_b_relative_residual": 4.2981520598697533e-07,
+          "dense_original_b_constant_rhs_relative_residual": 2.858538343496751e-07,
+          "known_constant_solution_max_forward_error": 1.2523264647512633e-09,
+          "known_constant_solution_fresh_original_b_relative_residual": 5.778785941951195e-07
+        },
+        "limits": "No national retained-system AMG, timing or original-B accuracy is established; the fixture-only direct solve rejects fresh residual above 1e-8."
+      }
+    },
+    "stable_chain_preconditioner/receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/stable_chain_preconditioner/receipt.json",
+      "sha256": "e04517dc913bdc9fbd2e188206bbaaf208ecf46154f0726c4d129d51604cf490",
+      "bytes": 3312,
+      "receipt": {
+        "status": "fixture_passed_national_not_admitted",
+        "national_data_read": false,
+        "national_solve_launched": false,
+        "source_sha256": "5c315dcb4a4616159b3342a2876f19a548e2b3e3847237a62f67fbb8886ecc99",
+        "test_sha256": "509dcb0c95ae7f4534823701cd581e24bf1c933e21c9e3c0dbae59df1d0feef4",
+        "prior_supplied_csr_source_sha256": "344b12eeb924b9ed094f130d9c20ab21b27311df8edf9fb90f3008552447ee87",
+        "prior_supplied_csr_test_sha256": "feeedb37764833246b23591c3771e8846094f766ab8d108661f3dd5d689c9504",
+        "test_command": "/home/jubooz/anaconda3/envs/baukultur_vpr/bin/python -m pytest -q scripts/landscape_qualification/national/test_bodily_stable_chain_preconditioner.py scripts/landscape_qualification/national/test_bodily_chain_preconditioner.py",
+        "test_result": "8 passed in 3.65s",
+        "test_process_elapsed_seconds": 4.0,
+        "test_process_peak_rss_kb": 261432,
+        "reference": "70-digit mpmath solve of represented conductances and physical ground; independent dense element and Schur action fixtures",
+        "tiny_chain_64": {
+          "kappa": 0.001,
+          "lambda": 110.0333503301481,
+          "edge_length_m": 0.003,
+          "rdiag": 1e-09,
+          "retained_nodes": 2,
+          "interior_nodes": 62,
+          "known_constant_solution": {
+            "max_forward_error": 5.171107986257084e-11,
+            "stable_physical_b_relative_residual": 5.1711152007103195e-11,
+            "supplied_csr_relative_residual": 6.485017101539795e-08,
+            "normwise_backward_error": 6.472464098527025e-21
+          },
+          "all_ones_rhs": {
+            "stable_physical_b_relative_residual": 2.458436736588238e-07,
+            "supplied_csr_relative_residual": 2.827296549232345e-07,
+            "normwise_backward_error": 3.072954558773537e-17,
+            "relative_forward_error_to_70_digit_reference": 5.171104261747967e-11
+          },
+          "smooth_rhs_stable_relative_residual": 5.200201018733979e-08,
+          "seeded_random_rhs_stable_relative_residual": 4.551020665687569e-09
+        },
+        "signed_fixture": {
+          "nodes": 10,
+          "retained_nodes": 5,
+          "interior_nodes": 5,
+          "chains": 2,
+          "negative_conductance_pairs": 1,
+          "forced_retained_endpoints": 2,
+          "known_constant_stable_relative_residual": 4.575015563126564e-12,
+          "all_ones_rhs_stable_relative_residual": 5.831899166514333e-11,
+          "max_relative_forward_error_to_70_digit_reference": 6.733897990120682e-12
+        },
+        "long_chain_10000": {
+          "interior_nodes": 9998,
+          "input_pair_asymmetry": 0.0,
+          "effective_endpoint_coupling": 5.705899570765247e-15,
+          "boundary_cross_absolute_disagreement": 1.741016017822773e-27,
+          "boundary_cross_relative_disagreement": 3.0512559785362834e-13,
+          "chains_exceeding_original_64epsilon_guard": 1,
+          "known_constant_solution_max_forward_error": 0.0,
+          "known_constant_solution_stable_relative_residual": 0.0,
+          "persistent_bytes": 920020
+        },
+        "retry_history": "One targeted correction after the 10000-node fixture exposed rejection by the original 64epsilon cross-response guard; replaced with documented length-aware relative guard capped at 1e-8 and retained/counts every coupling. Input pair symmetry guard unchanged.",
+        "qualification": "Fixture-only. Stable physical B is an auxiliary preconditioner representation and is not byte-identical to supplied CSR. National AMG/B and H convergence are untested; all-ones RHS in tiny-chain fixture fails 1e-8 fresh relative residual."
+      }
+    },
+    "stable_chain_driver_check/independent_receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/stable_chain_driver_check/independent_receipt.json",
+      "sha256": "645153b3f68f1e5c616480ee27baa163d9ec268f640751a483387ba40bffc0bc",
+      "bytes": 1978,
+      "receipt": {
+        "status": "passed",
+        "national_inputs": false,
+        "nodes": 19,
+        "action_relative_error": 3.3866560543962325e-16,
+        "schur_relative_error": 1.916077027084251e-15,
+        "independent_original_B_residual": 1.009199727170122e-13,
+        "relative_forward_error": 1.3970784236357805e-13,
+        "driver_stage": {
+          "name": "observation_like",
+          "rhs_norm": 0.0009113727729834701,
+          "status": "target_met",
+          "iterations": 1,
+          "condense_seconds": 0.07546058017760515,
+          "target_hits": {
+            "0.001": {
+              "iteration": 1,
+              "physical_relative_residual": 3.406290079162972e-14,
+              "elapsed_s": 1.0313916550949216
+            },
+            "1e-06": {
+              "iteration": 1,
+              "physical_relative_residual": 3.406290079162972e-14,
+              "elapsed_s": 1.0313916550949216
+            },
+            "1e-08": {
+              "iteration": 1,
+              "physical_relative_residual": 3.406290079162972e-14,
+              "elapsed_s": 1.0313916550949216
+            }
+          },
+          "checkpoints": [
+            {
+              "iteration": 1,
+              "physical_relative_residual": 3.406290079162972e-14,
+              "elapsed_s": 1.0313916550949216
+            }
+          ],
+          "scipy_info": "fresh_physical_target",
+          "physical_relative_residual": 3.406290079162972e-14,
+          "supplied_CSR_relative_residual": 1.0113898991000368e-13,
+          "reduced_physical_relative_residual": 8.7866594015406905e-16,
+          "normwise_infinity_backward_error": 1.2678581131821743e-17,
+          "stage_seconds": 1.0320170209743083,
+          "peak_rss_bytes": 4097015808
+        },
+        "amg": {
+          "build_seconds": 0.00021443492732942104,
+          "levels": 1,
+          "level_nnz": [
+            12
+          ],
+          "operator_complexity": 1.0,
+          "coarse_nnz": 12,
+          "coarse_largest_component": 4,
+          "coarse_dense_fill_forecast_bytes": 288
+        },
+        "source_bindings": {
+          "bodily_stable_chain_preconditioner.py": "5c315dcb4a4616159b3342a2876f19a548e2b3e3847237a62f67fbb8886ecc99",
+          "bodily_chain_auxiliary_probe.py": "ecff5379366a4e694b81ec96c28311599b4f29a46a37d6e327c646a28f1a9859"
+        }
+      }
+    },
+    "national_chain_B_registration.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/national_chain_B_registration.json",
+      "sha256": "1ba605ad0c43a1b5aa98c88030184cd7e0d9d7d467bd2f693200421cbc2e82f3",
+      "bytes": 4845,
+      "receipt": {
+        "schema": "bodily_chain_auxiliary_probe_registration/1",
+        "status": "registered_before_run",
+        "registered_utc": "2027-01-01T18:31:22.431290+00:00",
+        "sources": {
+          "M": {
+            "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/operator/M_p1.npz",
+            "bytes": 703850261,
+            "mtime_ns": 1798818344526052489
+          },
+          "S": {
+            "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/operator/S_p1.npz",
+            "bytes": 703850261,
+            "mtime_ns": 1798818344837058381
+          },
+          "R": {
+            "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_readiness/observation/R_network.npz",
+            "bytes": 198822989,
+            "mtime_ns": 1798822440274080684
+          },
+          "rhs": {
+            "path": "/media/jubooz/DISK_1/landscape_bodily_solver_20270101/h68/rhs_H4.npy",
+            "bytes": 548372320,
+            "mtime_ns": 1798824926225033100
+          },
+          "diagnosis": {
+            "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/action_diagnosis/receipt.json",
+            "bytes": 9277,
+            "mtime_ns": 1798824940967383964,
+            "sha256": "0d4c8358fd5eadac2c470eb0202f452d8b236ccaca7522fcc7de5521173bf6d7"
+          },
+          "driver": {
+            "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_chain_auxiliary_probe.py",
+            "bytes": 12297,
+            "mtime_ns": 1798828282256109852,
+            "sha256": "0067ebdcec394ff15d7dfdd8bcff6ecc54c53fada9a0289518069d92356c3213"
+          },
+          "stable_chain": {
+            "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_stable_chain_preconditioner.py",
+            "bytes": 17105,
+            "mtime_ns": 1798828122178153787,
+            "sha256": "5c315dcb4a4616159b3342a2876f19a548e2b3e3847237a62f67fbb8886ecc99"
+          },
+          "chain_walk": {
+            "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_chain_preconditioner.py",
+            "bytes": 14510,
+            "mtime_ns": 1798826986521398726,
+            "sha256": "344b12eeb924b9ed094f130d9c20ab21b27311df8edf9fb90f3008552447ee87"
+          }
+        },
+        "n": 17136631,
+        "kappa": 0.001,
+        "lambda": 110.0333503301481,
+        "rhs_norm": 0.0002674286424885181,
+        "output": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/national_chain_B_v1",
+        "seed": 20270101,
+        "cpu_threads": 8,
+        "target_rtol": 1e-08,
+        "continuation_rtol": 1e-06,
+        "maxiter_per_stage": 100,
+        "minimum_available_bytes": 42949672960,
+        "minimum_headroom_bytes": 17179869184,
+        "forecast_peak_host_bytes": 21474836480,
+        "forecast_wall_seconds": 1200,
+        "wall_forecast_source": "Coordinator estimate from compiled chain reduction and previous 471s B probe; not a user cap. Finite iteration/accuracy and resource stops apply.",
+        "logical_source_read_allowance_bytes": 2300000000,
+        "source_file_bytes": 2154949020,
+        "output_forecast_bytes": 1000000000,
+        "source_precisions_changed": false,
+        "scientific_domain_changed": false,
+        "protected_outcome_reads": 0,
+        "full_H_solve": false,
+        "full_training": false,
+        "admission_rationale": "Physical constant identity and independent 19-node branch/cycle/signed-edge Schur/solve check passed. The 64-node allones-RHS strict-residual failure is retained: this is a national attainable-accuracy diagnostic, not a universal1e-8 certificate.",
+        "prior_attempts": "New auxiliary physical representation after measured fixed-cycle and converged original-B probes; no overwritten attempt. One targeted retry only after diagnosed implementation failure; remaining allowance must be counted.",
+        "fixtures": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/stable_chain_preconditioner/receipt.json",
+        "independent_driver_fixture": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/stable_chain_driver_check/independent_receipt.json",
+        "driver_review": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/stable_chain_preconditioner/driver_review.md",
+        "review_dispositions": [
+          "atol0 and exact national shapes/positive-mass constraint; zero-mass fallback not applicable to bound population",
+          "physical represented row infinity norm corrected",
+          "finite/nonnegative observation diagonal checked before comparison CSR",
+          "STOP/headroom before stages and every5iters; finite100iter/stage; no hard wall cutoff from forecast",
+          "Hash only small code/diagnosis sources; large sources reuse prior bindings and current path/size checks. Recorded mtime is provenance, not an independently enforced content check."
+        ]
+      }
+    },
+    "national_chain_B_v1/receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/national_chain_B_v1/receipt.json",
+      "sha256": "7b65237aca34a9c39e195d69b7e241d910f26279c40f5856ef8e1d49f23f3bc7",
+      "bytes": 15107,
+      "receipt": {
+        "schema": "bodily_chain_auxiliary_probe/1",
+        "status": "completed_diagnostic",
+        "stages": [
+          {
+            "name": "actual_stage1",
+            "rhs_norm": 0.9999999999999939,
+            "status": "target_met",
+            "iterations": 85,
+            "condense_seconds": 0.34468697919510305,
+            "target_hits": {
+              "0.001": {
+                "iteration": 15,
+                "physical_relative_residual": 0.000597538331264132,
+                "elapsed_s": 8.401336445007473
+              },
+              "1e-06": {
+                "iteration": 60,
+                "physical_relative_residual": 9.984084976413111e-07,
+                "elapsed_s": 27.150136904092506
+              },
+              "1e-08": {
+                "iteration": 85,
+                "physical_relative_residual": 5.405107334167755e-09,
+                "elapsed_s": 37.53547376021743
+              }
+            },
+            "checkpoints": [
+              {
+                "iteration": 1,
+                "physical_relative_residual": 0.30882583145718673,
+                "elapsed_s": 2.3740132672246546
+              },
+              {
+                "iteration": 5,
+                "physical_relative_residual": 0.027039139866502814,
+                "elapsed_s": 4.207633096026257
+              },
+              {
+                "iteration": 10,
+                "physical_relative_residual": 0.003209624268203507,
+                "elapsed_s": 6.304999553132802
+              },
+              {
+                "iteration": 15,
+                "physical_relative_residual": 0.000597538331264132,
+                "elapsed_s": 8.401336445007473
+              },
+              {
+                "iteration": 20,
+                "physical_relative_residual": 0.00016878645165131992,
+                "elapsed_s": 10.476376360049471
+              },
+              {
+                "iteration": 25,
+                "physical_relative_residual": 6.960000795205707e-05,
+                "elapsed_s": 12.56027276115492
+              },
+              {
+                "iteration": 30,
+                "physical_relative_residual": 4.031103527525374e-05,
+                "elapsed_s": 14.645724337082356
+              },
+              {
+                "iteration": 35,
+                "physical_relative_residual": 2.8360312276865766e-05,
+                "elapsed_s": 16.718009618110955
+              },
+              {
+                "iteration": 40,
+                "physical_relative_residual": 2.0053796151462234e-05,
+                "elapsed_s": 18.79279871005565
+              },
+              {
+                "iteration": 45,
+                "physical_relative_residual": 1.2018510879927156e-05,
+                "elapsed_s": 20.8877729291562
+              },
+              {
+                "iteration": 50,
+                "physical_relative_residual": 5.489042034683756e-06,
+                "elapsed_s": 22.985437461175025
+              },
+              {
+                "iteration": 55,
+                "physical_relative_residual": 2.5752263077220365e-06,
+                "elapsed_s": 25.075479447143152
+              },
+              {
+                "iteration": 60,
+                "physical_relative_residual": 9.984084976413111e-07,
+                "elapsed_s": 27.150136904092506
+              },
+              {
+                "iteration": 65,
+                "physical_relative_residual": 3.1615707360305047e-07,
+                "elapsed_s": 29.213586246129125
+              },
+              {
+                "iteration": 70,
+                "physical_relative_residual": 1.1094236978710017e-07,
+                "elapsed_s": 31.29457681113854
+              },
+              {
+                "iteration": 75,
+                "physical_relative_residual": 4.379799394243275e-08,
+                "elapsed_s": 33.36568638100289
+              },
+              {
+                "iteration": 80,
+                "physical_relative_residual": 1.6040415268191397e-08,
+                "elapsed_s": 35.44819155102596
+              },
+              {
+                "iteration": 85,
+                "physical_relative_residual": 5.405107334167755e-09,
+                "elapsed_s": 37.53547376021743
+              }
+            ],
+            "scipy_info": "fresh_physical_target",
+            "physical_relative_residual": 5.405107334167755e-09,
+            "supplied_CSR_relative_residual": 5.4051071803680855e-09,
+            "reduced_physical_relative_residual": 5.51399372537655e-09,
+            "normwise_infinity_backward_error": 1.6770786023713697e-13,
+            "stage_seconds": 39.53212131909095,
+            "peak_rss_bytes": 7946235904
+          },
+          {
+            "name": "actual_stage2",
+            "rhs_norm": 19532.638608794285,
+            "status": "target_met",
+            "iterations": 95,
+            "condense_seconds": 0.2766295268665999,
+            "target_hits": {
+              "0.001": {
+                "iteration": 30,
+                "physical_relative_residual": 0.0008417562288464142,
+                "elapsed_s": 13.730767267057672
+              },
+              "1e-06": {
+                "iteration": 75,
+                "physical_relative_residual": 6.517982274048563e-07,
+                "elapsed_s": 32.51702862489037
+              },
+              "1e-08": {
+                "iteration": 95,
+                "physical_relative_residual": 9.323681582082706e-09,
+                "elapsed_s": 40.869045827072114
+              }
+            },
+            "checkpoints": [
+              {
+                "iteration": 1,
+                "physical_relative_residual": 1.3330714844869656,
+                "elapsed_s": 1.387218307936564
+              },
+              {
+                "iteration": 5,
+                "physical_relative_residual": 0.18931792158978508,
+                "elapsed_s": 3.2636877668555826
+              },
+              {
+                "iteration": 10,
+                "physical_relative_residual": 0.027285329362090924,
+                "elapsed_s": 5.356428956845775
+              },
+              {
+                "iteration": 15,
+                "physical_relative_residual": 0.006743204522595629,
+                "elapsed_s": 7.440394032979384
+              },
+              {
+                "iteration": 20,
+                "physical_relative_residual": 0.0026444320258790397,
+                "elapsed_s": 9.526604506885633
+              },
+              {
+                "iteration": 25,
+                "physical_relative_residual": 0.0013144178459519448,
+                "elapsed_s": 11.623948646010831
+              },
+              {
+                "iteration": 30,
+                "physical_relative_residual": 0.0008417562288464142,
+                "elapsed_s": 13.730767267057672
+              },
+              {
+                "iteration": 35,
+                "physical_relative_residual": 0.0006291363767894435,
+                "elapsed_s": 15.79902734188363
+              },
+              {
+                "iteration": 40,
+                "physical_relative_residual": 0.00040706196239113175,
+                "elapsed_s": 17.872884274926037
+              },
+              {
+                "iteration": 45,
+                "physical_relative_residual": 0.00020715833178062347,
+                "elapsed_s": 19.942093051970005
+              },
+              {
+                "iteration": 50,
+                "physical_relative_residual": 9.820298545823864e-05,
+                "elapsed_s": 22.054644315037876
+              },
+              {
+                "iteration": 55,
+                "physical_relative_residual": 4.1437943286201316e-05,
+                "elapsed_s": 24.109017547918484
+              },
+              {
+                "iteration": 60,
+                "physical_relative_residual": 1.4402312645313808e-05,
+                "elapsed_s": 26.2102922659833
+              },
+              {
+                "iteration": 65,
+                "physical_relative_residual": 5.457810979117084e-06,
+                "elapsed_s": 28.328658961923793
+              },
+              {
+                "iteration": 70,
+                "physical_relative_residual": 1.9692216658210814e-06,
+                "elapsed_s": 30.437104874057695
+              },
+              {
+                "iteration": 75,
+                "physical_relative_residual": 6.517982274048563e-07,
+                "elapsed_s": 32.51702862489037
+              },
+              {
+                "iteration": 80,
+                "physical_relative_residual": 1.9599407276341248e-07,
+                "elapsed_s": 34.59665009006858
+              },
+              {
+                "iteration": 85,
+                "physical_relative_residual": 5.6741443320768886e-08,
+                "elapsed_s": 36.66883052093908
+              },
+              {
+                "iteration": 90,
+                "physical_relative_residual": 1.9796315258752804e-08,
+                "elapsed_s": 38.7843805749435
+              },
+              {
+                "iteration": 95,
+                "physical_relative_residual": 9.323681582082706e-09,
+                "elapsed_s": 40.869045827072114
+              }
+            ],
+            "scipy_info": "fresh_physical_target",
+            "physical_relative_residual": 9.323681582082706e-09,
+            "supplied_CSR_relative_residual": 9.32368204218467e-09,
+            "reduced_physical_relative_residual": 4.739673495470121e-09,
+            "normwise_infinity_backward_error": 3.8288188631600864e-14,
+            "stage_seconds": 42.78831392689608,
+            "peak_rss_bytes": 7946235904
+          },
+          {
+            "name": "hotspot_stage1",
+            "rhs_norm": 0.9999999999999999,
+            "status": "target_met",
+            "iterations": 35,
+            "condense_seconds": 0.28991338494233787,
+            "target_hits": {
+              "0.001": {
+                "iteration": 10,
+                "physical_relative_residual": 0.00010805455088976286,
+                "elapsed_s": 5.347518953029066
+              },
+              "1e-06": {
+                "iteration": 20,
+                "physical_relative_residual": 4.584590068253457e-07,
+                "elapsed_s": 9.508782831020653
+              },
+              "1e-08": {
+                "iteration": 35,
+                "physical_relative_residual": 3.748415921245962e-09,
+                "elapsed_s": 15.710371328983456
+              }
+            },
+            "checkpoints": [
+              {
+                "iteration": 1,
+                "physical_relative_residual": 0.009179816826271114,
+                "elapsed_s": 1.406747380970046
+              },
+              {
+                "iteration": 5,
+                "physical_relative_residual": 0.0014528489933625167,
+                "elapsed_s": 3.2684371990617365
+              },
+              {
+                "iteration": 10,
+                "physical_relative_residual": 0.00010805455088976286,
+                "elapsed_s": 5.347518953029066
+              },
+              {
+                "iteration": 15,
+                "physical_relative_residual": 6.742418741536398e-06,
+                "elapsed_s": 7.431039877934381
+              },
+              {
+                "iteration": 20,
+                "physical_relative_residual": 4.584590068253457e-07,
+                "elapsed_s": 9.508782831020653
+              },
+              {
+                "iteration": 25,
+                "physical_relative_residual": 1.2288483455847226e-07,
+                "elapsed_s": 11.561812068102881
+              },
+              {
+                "iteration": 30,
+                "physical_relative_residual": 1.5669102424795724e-08,
+                "elapsed_s": 13.641558964038268
+              },
+              {
+                "iteration": 35,
+                "physical_relative_residual": 3.748415921245962e-09,
+                "elapsed_s": 15.710371328983456
+              }
+            ],
+            "scipy_info": "fresh_physical_target",
+            "physical_relative_residual": 3.748415921245962e-09,
+            "supplied_CSR_relative_residual": 3.74841592048148e-09,
+            "reduced_physical_relative_residual": 2.046193524216864e-07,
+            "normwise_infinity_backward_error": 4.861108088634916e-13,
+            "stage_seconds": 17.620203933911398,
+            "peak_rss_bytes": 7946235904
+          },
+          {
+            "name": "hotspot_stage2",
+            "rhs_norm": 185.61537074096182,
+            "status": "target_met",
+            "iterations": 60,
+            "condense_seconds": 0.28692882414907217,
+            "target_hits": {
+              "0.001": {
+                "iteration": 25,
+                "physical_relative_residual": 8.582005501260503e-05,
+                "elapsed_s": 11.702112672151998
+              },
+              "1e-06": {
+                "iteration": 40,
+                "physical_relative_residual": 8.054755928191271e-07,
+                "elapsed_s": 17.98883979814127
+              },
+              "1e-08": {
+                "iteration": 60,
+                "physical_relative_residual": 1.6092025423580555e-09,
+                "elapsed_s": 26.443665373139083
+              }
+            },
+            "checkpoints": [
+              {
+                "iteration": 1,
+                "physical_relative_residual": 5.914903882219315,
+                "elapsed_s": 1.3889151071198285
+              },
+              {
+                "iteration": 5,
+                "physical_relative_residual": 0.6781011797442031,
+                "elapsed_s": 3.265310563147068
+              },
+              {
+                "iteration": 10,
+                "physical_relative_residual": 0.04817523652965547,
+                "elapsed_s": 5.370883356081322
+              },
+              {
+                "iteration": 15,
+                "physical_relative_residual": 0.00976333083634773,
+                "elapsed_s": 7.4693900172133
+              },
+              {
+                "iteration": 20,
+                "physical_relative_residual": 0.0012861550026769793,
+                "elapsed_s": 9.573508888017386
+              },
+              {
+                "iteration": 25,
+                "physical_relative_residual": 8.582005501260503e-05,
+                "elapsed_s": 11.702112672151998
+              },
+              {
+                "iteration": 30,
+                "physical_relative_residual": 1.0031358560378303e-05,
+                "elapsed_s": 13.803349011112005
+              },
+              {
+                "iteration": 35,
+                "physical_relative_residual": 2.9109874564196845e-06,
+                "elapsed_s": 15.887600818183273
+              },
+              {
+                "iteration": 40,
+                "physical_relative_residual": 8.054755928191271e-07,
+                "elapsed_s": 17.98883979814127
+              },
+              {
+                "iteration": 45,
+                "physical_relative_residual": 1.2040436647282316e-07,
+                "elapsed_s": 20.066950266016647
+              },
+              {
+                "iteration": 50,
+                "physical_relative_residual": 3.373399468183845e-08,
+                "elapsed_s": 22.274888176005334
+              },
+              {
+                "iteration": 55,
+                "physical_relative_residual": 1.0226822985146837e-08,
+                "elapsed_s": 24.34097451600246
+              },
+              {
+                "iteration": 60,
+                "physical_relative_residual": 1.6092025423580555e-09,
+                "elapsed_s": 26.443665373139083
+              }
+            ],
+            "scipy_info": "fresh_physical_target",
+            "physical_relative_residual": 1.6092025423580555e-09,
+            "supplied_CSR_relative_residual": 1.6095496491829246e-09,
+            "reduced_physical_relative_residual": 2.1479423031041164e-10,
+            "normwise_infinity_backward_error": 1.1148352760440233e-16,
+            "stage_seconds": 28.38728218106553,
+            "peak_rss_bytes": 7946235904
+          }
+        ],
+        "cases": [
+          {
+            "name": "actual",
+            "energy": 68536.3997995224,
+            "positive_energy": true
+          },
+          {
+            "name": "hotspot",
+            "energy": 30.51335211805781,
+            "positive_energy": true
+          }
+        ],
+        "full_H_solve": false,
+        "full_training": false,
+        "protected_outcome_reads": 0,
+        "auxiliary_representation": "physical grounding and symmetric conductances",
+        "original_objective_unchanged": true,
+        "available_before_bytes": 101365067776,
+        "chain": {
+          "original_nodes": 17136631,
+          "retained_nodes": 2388425,
+          "interior_nodes": 14748206,
+          "chains": 2027184,
+          "negative_offdiagonal_pairs": 5,
+          "forced_retained_endpoints": 10,
+          "max_cross_abs_disagreement": 3.3306690738754696e-16,
+          "max_cross_rel_disagreement": 7.579593470239943e-15,
+          "accumulated_rounding_chain_count": 0,
+          "longest_chain": 1705,
+          "array_bytes": 1041751068,
+          "csr_bytes": 695503892,
+          "persistent_total_bytes": 1737254960
+        },
+        "chain_setup_seconds": 7.099905502982438,
+        "max_pair_asymmetry": 0.0,
+        "max_pair_relative_asymmetry": 0.0,
+        "constant_action_relative_error": 0.0,
+        "reduced_amg": {
+          "build_seconds": 4.975784088950604,
+          "levels": 4,
+          "level_nnz": [
+            8618673,
+            4681802,
+            855548,
+            75834
+          ],
+          "operator_complexity": 1.651281699630558,
+          "coarse_nnz": 75834,
+          "coarse_largest_component": 1477,
+          "coarse_dense_fill_forecast_bytes": 34904736
+        },
+        "elapsed_s": 143.06374546792358,
+        "cross_symmetry_relative_defect": 1.7198190438050494e-10,
+        "all_stages_met_1e_8": true,
+        "peak_rss_bytes": 7946235904
+      }
+    },
+    "chain_review/dispositions.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/chain_review/dispositions.json",
+      "sha256": "2f472d8536cc57f4da4aa003224bf401624e5ba3b38b94c0127db0ebdf0b6b2f",
+      "bytes": 1501,
+      "receipt": {
+        "status": "actual_review_complete_independently_disposed",
+        "session_id": "69e5ffa9-bb14-4db9-89ac-98e13e635bc1",
+        "model": "claude-fable-5-2",
+        "effort": "medium",
+        "requested_max_words": 600,
+        "actual_words": 653,
+        "output_limit_met": false,
+        "cumulative_cli_list_price_usd": 3.4776304000000002,
+        "previous_cumulative_list_price_usd": 2.861861,
+        "incremental_list_price_estimate_usd": 0.6157694,
+        "actual_account_charge_verified": false,
+        "no_duplicate_worker": true,
+        "empirical_convergence_certified": false,
+        "dispositions": {
+          "accept": [
+            "Exact-arithmetic supplied-CSR Schur construction is plausible and passed tiny dense fixtures; keep empirical precision failure.",
+            "Auxiliary physical row-sum/difference formulation is an appropriate next finite fixture; original H/objective unchanged.",
+            "Retain endpoints of nonpositive conductance; signed long edges require explicit accounting.",
+            "Check pairwise symmetry and cross-term tolerance without loose absolute flooring."
+          ],
+          "qualify": [
+            "Toy residual/condition evidence does not establish a universal national precision floor.",
+            "Neither inability of all possible refinement schemes nor absence of any chain implementation error is proven.",
+            "Current inner B tolerance is 1e-3; stagnation does not isolate failure of B/H spectral equivalence."
+          ],
+          "next": "Independent stable-physical auxiliary fixture; no national pass or full training follows from review."
+        }
+      }
+    },
+    "chain_H_review/dispositions.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/chain_H_review/dispositions.json",
+      "sha256": "466d7e44d2cc985642c82d5752a8809a817d66bea86d526b7a546a09296b00c8",
+      "bytes": 1522,
+      "receipt": {
+        "status": "review_complete_disposed_before_H_launch",
+        "session_id": "69e5ffa9-bb14-4db9-89ac-98e13e635bc1",
+        "model": "claude-fable-5-2",
+        "effort": "medium",
+        "requested_words": 400,
+        "actual_words": 455,
+        "incremental_cli_list_price_estimate_usd": 0.28655900000000045,
+        "actual_account_charge_verified": false,
+        "accepted": [
+          "Use full finite20-step diagnostic; remove10-step0.9stagnation stop before registration. A plateau is not proof of eventual nonconvergence.",
+          "Flexible outer method is appropriate for adaptive inner inverses.",
+          "Record original-vs-GPU action discrepancy at finaliterate; only originalH1e-8 certifies thiscolumn.",
+          "P<=H<=3P proof applies to the different unshiftedB0/fullR construction, not the running shiftedauxiliary."
+        ],
+        "not_accepted": [
+          "This changes onlyonevariable: physical auxiliaryrepresentation/chainhierarchy and accuracy allchange; no isolatedcausalablation claimed.",
+          "ResidualB1e-8 rulesoutall innererror as a contributor: amplification stillrequires qualification.",
+          "One CPU/GPU discrepancy establishes an unattainablefloor: it is an iterate/action-specific discrepancy, not a universal bound.",
+          "Energy and Euclidean trends uniquely identify preconditioner failure or Krylov-normcause."
+        ],
+        "cost_choice": "Do not double runtime by adding an extra preconditioner application everyouterstep. Log directional v\u00b7Pre(v) from existingapplications only; not an original residualnorm.",
+        "full_training_authorized": false
+      }
+    },
+    "independent_solver_review/fixture_results.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/independent_solver_review/fixture_results.json",
+      "sha256": "299a6b9670ae38c24c0215af268c19f4420c8d51c7d9edd218163eef5af2011c",
+      "bytes": 1542,
+      "receipt": {
+        "nodes": 6,
+        "minimum_edge_m": 0.00754,
+        "rhs_cases_70digit": [
+          {
+            "case": "known_constant",
+            "rhs_norm": 0.000244954796937054,
+            "double_mixed_original_H_relative_residual_70digit": 0.00011377271798319053,
+            "double_mixed_forward_error_vs_70digit": 1.3401170540521608e-13,
+            "reference_original_H_relative_residual": 6.861657294761668e-62,
+            "double_mixed_relative_error_vs_known_one": 1.3401090185894753e-13
+          },
+          {
+            "case": "smooth_observation_Ry",
+            "rhs_norm": 5.240705952456956e-05,
+            "double_mixed_original_H_relative_residual_70digit": 1.648052864559686e-05,
+            "double_mixed_forward_error_vs_70digit": 1.387336768716915e-13,
+            "reference_original_H_relative_residual": 2.3963808985795066e-62,
+            "double_mixed_relative_error_vs_known_one": null
+          }
+        ],
+        "mass_lumped_normalized_spectrum": [
+          0.3333333333333336,
+          0.9999999999999996
+        ],
+        "sampled_H_over_P_Rayleigh_range": [
+          1.5495315102351945,
+          1.9377611469537772
+        ],
+        "rhs_norm": 0.0002674286424885181,
+        "cond_original_H_2norm": 27615743011158.543,
+        "cond_physical_mixed_K_2norm": 42671437.31845726,
+        "relative_expanded_vs_schur_action_error": 1.1748078242014814e-16,
+        "mixed_direct_solve_original_relative_residual": 2.0784062843395874e-14,
+        "perturbed_mixed_relative_residual": 1.0000000000118771e-09,
+        "perturbed_original_relative_residual": 0.0004110931107183884,
+        "schur_residual_identity_relative_error": 5.296906812972932e-15,
+        "bottom_residual_amplification": 411093.11070820905
+      }
+    },
+    "independent_solver_review/coordinator_disposition.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/independent_solver_review/coordinator_disposition.json",
+      "sha256": "816798960e55fe3b047ef7278ee0fb2245a0b0cb992fd29d6f0303f6d6717895",
+      "bytes": 1209,
+      "receipt": {
+        "review_complete": true,
+        "accepted": [
+          "The exact ideal-P1 mass inequality gives P<=H<=3P for P=R+lambda*B*D^-1*B with B=S+kappa\u00b2M; this is not the current shifted-B preconditioner.",
+          "Mixed-system residuals alone do not certify the original Schur residual.",
+          "The stiff-mode planted fixture is not representative merely because its RHS norm matches the national column.",
+          "Added constant and smooth-forcing fixtures have small forward errors but miss strict unscaled residuals; preserve all cases."
+        ],
+        "qualification": [
+          "The high-precision toy reference uses the represented assembled B matrix, whereas the national authority uses the expanded physical difference-S action. Label the toy as rounded assembled-operator evidence, not an independent replay of the full national physical H.",
+          "P inverse cost and national performance are unmeasured; no new nationalP experiment is admitted from this review.",
+          "No global precision floor, geographic conclusion, tolerance change or full training is authorized."
+        ],
+        "next": "Finish already registered actualH and nationalchainB diagnostics; use measured result to choose one finite successor or explicit blocker."
+      }
     }
   },
   "source_bindings": {
@@ -1667,18 +2552,38 @@
     "scripts/landscape_qualification/national/test_bodily_solver_revision.py": {
       "sha256": "ccb07e82cdb3ec675d7431d9d55692a13bd49d5fc1a78964e6b8cd2c2bc0664a",
       "bytes": 8019
+    },
+    "scripts/landscape_qualification/national/bodily_chain_preconditioner.py": {
+      "sha256": "344b12eeb924b9ed094f130d9c20ab21b27311df8edf9fb90f3008552447ee87",
+      "bytes": 14510
+    },
+    "scripts/landscape_qualification/national/bodily_stable_chain_preconditioner.py": {
+      "sha256": "5c315dcb4a4616159b3342a2876f19a548e2b3e3847237a62f67fbb8886ecc99",
+      "bytes": 17105
+    },
+    "scripts/landscape_qualification/national/bodily_chain_auxiliary_probe.py": {
+      "sha256": "0067ebdcec394ff15d7dfdd8bcff6ecc54c53fada9a0289518069d92356c3213",
+      "bytes": 12297
+    },
+    "scripts/landscape_qualification/national/test_bodily_chain_preconditioner.py": {
+      "sha256": "feeedb37764833246b23591c3771e8846094f766ab8d108661f3dd5d689c9504",
+      "bytes": 7039
+    },
+    "scripts/landscape_qualification/national/test_bodily_stable_chain_preconditioner.py": {
+      "sha256": "509dcb0c95ae7f4534823701cd581e24bf1c933e21c9e3c0dbae59df1d0feef4",
+      "bytes": 6589
     }
   },
   "running": [
-    "national actual-H0 flexible solve",
-    "source acquisition",
-    "chain preconditioner implementation"
+    "First actual H0 finite40-step diagnostic",
+    "Same-date neighboring network source acquisition",
+    "More accurate H0 successor implementation; not launched"
   ],
   "remaining": [
-    "original residual qualification",
-    "exact source overlap/node/storage counts",
-    "fully coupled Q optimizer and actual Q convergence",
-    "complete fit duration measured"
+    "Converged original H and coupled Q paths",
+    "Complete verified source coverage and geometry/storage accounting",
+    "Complete optimizer readiness and measured duration before fulltrainingdecision"
   ],
-  "caution": "The fixed-cycle gate failed. Accurate B probes do not establish H convergence. Source polygon mismatch does not establish every nearest-road connection."
+  "caution": "The fixed-cycle gate failed. Accurate B probes do not establish H convergence. Source polygon mismatch does not establish every nearest-road connection.",
+  "updated_utc": "2027-01-01T18:39:03.284133+00:00"
 }
