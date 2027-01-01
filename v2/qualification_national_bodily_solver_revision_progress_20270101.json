@@ -1,7 +1,7 @@
 {
   "schema": "qualification_national_bodily_solver_revision_progress/1",
   "created_utc": "2027-01-01T18:07:54.460330+00:00",
-  "status": "in_progress_not_final_handoff",
+  "status": "bounded_diagnostic_finished_training_blocked",
   "full_training_ready": false,
   "full_training_launched": false,
   "website_inference": "leave_offline",
@@ -8164,6 +8164,86 @@
         "actual_source_overlap_and_geometry_audit": "unrun",
         "wire_bytes_independently_metered": false
       }
+    },
+    "energy_solver_candidate/national_energy_H0_v1/receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/energy_solver_candidate/national_energy_H0_v1/receipt.json",
+      "bytes": 358329,
+      "sha256": "c462c2e20fadecbc99bbac847a5a9c828c7b1326d705c7c3b041fc0c37df808d",
+      "summary": {
+        "elapsed_s": 1700.2723538181745,
+        "cpu_seconds": 1759.905828554,
+        "peak_host_rss_bytes": 7390244864,
+        "original_action_count": 62,
+        "original_action_elapsed_s": 473.75028431625105,
+        "preconditioner_elapsed_s": 1207.6527991658077,
+        "process_physical_read_bytes": 73728,
+        "performed": true,
+        "fresh_original_relative_residual": 15.14698125678243,
+        "original_objective": -0.001369566773214192,
+        "converged": false,
+        "iterations": 20,
+        "accepted_negative_increments": 20,
+        "fallbacks": 0,
+        "maximum_B_residual": 9.700665128521513e-09,
+        "checkpoint_bytes": 137093176,
+        "status": "outer_limit"
+      }
+    },
+    "final_energy_evidence_check/receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/final_energy_evidence_check/receipt.json",
+      "bytes": 2266,
+      "sha256": "ae20d245dfe1c084321291637abad7a905972b1a4b531a72db58198cac711338",
+      "data": {
+        "schema": "final_energy_evidence_check/1",
+        "scope": "Bounded artifact/code consistency check; no independent numerical replay",
+        "model": "gpt-6-sol",
+        "effort": "medium",
+        "source_read_bytes": 383044,
+        "source_read_limit_bytes": 500000,
+        "walltime_seconds": "approximately 1 second of measured tool execution; analyst time not instrumented",
+        "named_sources_checked": 4,
+        "source_hashes": {
+          "bodily_energy_solver.py": "54671b6101ae874e0721e393e392caa9ce7810f2c822d1e3854efbd122fd6aac",
+          "bodily_energy_probe.py": "bc7d8ad688bd5bf9d7a5090171cfce731aa47651e09c83bf7b58a76fcc1ece30"
+        },
+        "registration_hash_match_for_named_code": true,
+        "driver_final_check_verified_in_source": "run_energy_case loads saved checkpoint, checks shape and exact equality to returned iterate, applies measured original action, recomputes relative residual and objective, and requires outer convergence plus fresh residual <= registered rtol.",
+        "receipt_top_level_observed": {
+          "status": "outer_limit",
+          "checkpoint_count": 20,
+          "elapsed_s": 1700.2723538181745,
+          "original_action_count": 62,
+          "original_action_elapsed_s": 473.75028431625105,
+          "peak_host_rss_bytes": 7390244864,
+          "converged": false
+        },
+        "coordinator_checked_not_independently_reverified": {
+          "negative_original_objective_increments": 20,
+          "fallbacks": 0,
+          "physical_B_stages_at_or_below_1e-8": 40,
+          "maximum_physical_B_stage_residual": 9.700665128521513e-09,
+          "final_residual": 15.14698125678243,
+          "final_objective": -0.001369566773214192
+        },
+        "registered_acceptance": {
+          "outer_steps_max": 20,
+          "fresh_original_relative_residual_max": 1e-08,
+          "inner_physical_relative_residual_max": 1e-08,
+          "full_training": false
+        },
+        "interpretation": "The bounded scalar comparison completed its 20 allowed steps but failed the fresh original-H residual threshold. The negative objective improves on zero; this is no trained field and does not prove the model impossible.",
+        "limitation": "One read of each named file consumed 383044 source bytes. Detailed extraction output was truncated; no source reread was permitted. The 20 increment, 40 stage, final residual and objective values are coordinator-checked, not independent findings of this check."
+      }
+    },
+    "services_offline_final.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/services_offline_final.json",
+      "bytes": 598,
+      "sha256": "e20be8243d56fc170807502647ca30d5084b895718737d796ed07be6197730dd"
+    },
+    "connections/source_extension/acquisition_and_audit_handoff.md": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/source_extension/acquisition_and_audit_handoff.md",
+      "bytes": 8872,
+      "sha256": "dfb792d8adbfbeedd330e75d610465f2cf8db4f65eb9b9ef65bd55a8a7c2c7f4"
     }
   },
   "source_bindings": {
@@ -8268,14 +8348,33 @@
       "sha256": "3ccce01cff1118eeea53f5d1b8b3c79e0c24198cd9b09dfcfa023204b701063b"
     }
   },
-  "running": [
-    "Registered20step original-CPU energy-minimizing actual H0 comparison"
-  ],
+  "running": [],
   "remaining": [
-    "Converged original H and coupled Q paths",
-    "Complete verified source coverage and geometry/storage accounting",
-    "Complete optimizer readiness and measured duration before fulltrainingdecision"
+    "Original-H convergence under preserved objective and registered acceptance criterion",
+    "Fully coupled Q optimizer: complete memory admission and measured convergence",
+    "Neighbor-source road coverage/duplicate audit, graph adoption and explicit connection treatment",
+    "Measured full-training duration only after these requirements pass"
   ],
-  "caution": "The fixed-cycle gate failed. Accurate B probes do not establish H convergence. Source polygon mismatch does not establish every nearest-road connection.",
-  "updated_utc": "2027-01-01T19:19:42.606828+00:00"
+  "caution": "Energy improvement is not convergence. Failed finite comparisons do not prove impossibility, a universal precision floor, or a unique cause. Source archives do not establish corrected connections.",
+  "updated_utc": "2027-01-01T19:42:02.380873+00:00",
+  "energy_H_final": {
+    "elapsed_s": 1700.2723538181745,
+    "cpu_seconds": 1759.905828554,
+    "peak_host_rss_bytes": 7390244864,
+    "original_action_count": 62,
+    "original_action_elapsed_s": 473.75028431625105,
+    "preconditioner_elapsed_s": 1207.6527991658077,
+    "process_physical_read_bytes": 73728,
+    "performed": true,
+    "fresh_original_relative_residual": 15.14698125678243,
+    "original_objective": -0.001369566773214192,
+    "converged": false,
+    "iterations": 20,
+    "accepted_negative_increments": 20,
+    "fallbacks": 0,
+    "maximum_B_residual": 9.700665128521513e-09,
+    "checkpoint_bytes": 137093176
+  },
+  "conditional_state": "Actual H content column0 with Q fixed at zero; not Q optimization",
+  "handoff": "Registered comparisons finished; no automatic successor or full fit"
 }
