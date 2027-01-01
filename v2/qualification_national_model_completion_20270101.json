@@ -1,0 +1,190 @@
+{
+  "schema": "national_model_completion_checkpoint/1",
+  "updated_utc": "2027-01-01T21:38:20.641687+00:00",
+  "status": "implementation_batch_complete_model_unfinished",
+  "target": "One nationally coupled geographic head on the frozen visual model, checked original-objective accuracy and supported national maps. Failed diagnostics are intermediate evidence.",
+  "brief": "v2/national_bodily_solver_revision_20270101.md",
+  "selection": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/selection.json",
+  "established": {
+    "geometry_audit": "Reuse closed six-source audit; no replay or new national data reads in this batch.",
+    "node_inventory_union": 23855831,
+    "node_inventory_is_active_graph_upper_bound": true,
+    "float64_final_bank_upper_bound_bytes": 403068120576,
+    "Data_2_free_bytes_at_snapshot": 869124538368,
+    "independent_arithmetic": "Exact node-union and coefficient arithmetic checked by coordinator.",
+    "implemented": "Matrix-free mixed system; fixed SPD inverse interface; fresh original, constraint and mixed residual acceptance; rejection receipts; zero default restarts.",
+    "unit_tests": {
+      "passed": 3,
+      "seconds": 0.036,
+      "meaning": "Implementation checks, not national solver qualification."
+    },
+    "independent_diagonal_max_abs_error": 5.329070518200751e-15
+  },
+  "numerical_outcomes": [
+    {
+      "case": "line",
+      "accepted": true,
+      "fresh_original_H_relative_residual": 1.6856130400890572e-10,
+      "fresh_scaled_constraint_residual": 1.0667330496839247e-10,
+      "fresh_mixed_relative_residual": 1.3297840786007886e-12,
+      "total_cycles": 2,
+      "iterations": 7
+    },
+    {
+      "case": "branch",
+      "accepted": true,
+      "fresh_original_H_relative_residual": 8.921240868951203e-09,
+      "fresh_scaled_constraint_residual": 4.5191091501006993e-10,
+      "fresh_mixed_relative_residual": 1.9147014241639266e-11,
+      "total_cycles": 4,
+      "iterations": 9
+    },
+    {
+      "case": "disconnected",
+      "accepted": false,
+      "fresh_original_H_relative_residual": 1.2974779596595447e-08,
+      "fresh_scaled_constraint_residual": 5.978766309598898e-10,
+      "fresh_mixed_relative_residual": 1.1160093274665958e-11,
+      "total_cycles": 5,
+      "iterations": 11
+    },
+    {
+      "case": "synthetic_0.0001m",
+      "accepted": false,
+      "fresh_original_H_relative_residual": 32.11856964042816,
+      "fresh_scaled_constraint_residual": 3.4461539627179064e-07,
+      "fresh_mixed_relative_residual": 1.0385230930572e-08,
+      "total_cycles": 5,
+      "iterations": 10
+    }
+  ],
+  "review": {
+    "mixed_algebra": "Accepted: exact Schur complement preserves original objective under symmetric operator assumptions. No national convergence claim.",
+    "Fable_inverse": "Fixed symmetric block inverses are the selected implementation direction for the mixed candidate. The proposed chain/multigrid construction is not yet implemented or certified; global-alpha spectral adequacy is unresolved.",
+    "Fable_unverified_numbers": "Do not adopt the approximately 78% zero-observation-node fraction, illustrative eigenvalue/iteration claims as national measurements, or six-x-vector memory as complete Q64 workspace.",
+    "independent_guard": "Added finite joint mixed residual <=1e-8 in addition to unchanged original-H and scaled-constraint thresholds; checked once after this correction.",
+    "independent_stale_default": "The review observed default max_restarts=4 before worker finalization. Final default is zero; the synthetic fixtures explicitly register up to five total cycles, 120 cumulative iterations.",
+    "tiny_edge": "The 0.0001 m synthetic adversary differs from the earlier 0.00754 m fixture. Neither failure establishes a national precision floor.",
+    "memory": "The twelve-vector estimate is a conservative accounting forecast, not measured peak RAM. Array aliases can overlap; operator/preconditioner workspaces add more. The generic unsharded Q64 path is not launchable on this workstation.",
+    "completion": "A working model remains the target. No national solve, graph adoption, fitted coefficients or learned map was produced by this implementation batch."
+  },
+  "resources": {
+    "tiny_coordinator_checks_seconds": 0.060984896030277014,
+    "node_scan_seconds": 1.654634749982506,
+    "node_scan_peak_live_bytes": 617984000,
+    "node_scan_physical_IO": "unmetered; one ID-field traversal and one primary-key scan",
+    "unsharded_Q64_memory_forecast": {
+      "scipy_version_inspected": "1.17.1",
+      "scipy_minres_live_mixed_vector_equivalents": 9,
+      "wrapper_additional_mixed_vector_equivalents": 3,
+      "scalar_mixed_vector_bytes": 381693296,
+      "scalar_twelve_vector_bytes": 4580319552,
+      "q64_mixed_vector_bytes": 24428370944,
+      "q64_twelve_vector_bytes": 293140451328,
+      "excludes": "matvec/preconditioner temporaries, arrays in linear actions, sparse M/R, multigrid hierarchy and output"
+    },
+    "Fable": {
+      "session_id": "69e5ffa9-bb14-4db9-89ac-98e13e635bc1",
+      "returncode": 0,
+      "wall_seconds": 58.779999051010236,
+      "max_rss_kib": 164128,
+      "model": "claude-fable-5-2",
+      "effort": "medium",
+      "retry_count": 0,
+      "request_bytes": 1924,
+      "request_sha256": "9d640c8d436fd6fea8b7bf85a3ddbf4790753612936522f0dd48be690037c2f3",
+      "timeout_seconds": 600,
+      "timeout_source": "Coordinator single-review safeguard, not monetary user cap",
+      "completed_utc": "2027-01-01T21:30:13.361321+00:00",
+      "reported_CLI_cost_estimate_usd": 6.561183400000001,
+      "actual_charge_or_credit_use": "not independently verified; CLI value is an estimate, no user-set dollar cap"
+    }
+  },
+  "workers": [
+    {
+      "task": "mixed solver implementation",
+      "model": "gpt-6-sol",
+      "effort": "medium",
+      "state": "finished"
+    },
+    {
+      "task": "node/storage inventory and disjoint implementation review",
+      "model": "gpt-6-sol",
+      "effort": "medium",
+      "state": "finished"
+    },
+    {
+      "task": "mixed formulation review in saved spatial session",
+      "model": "claude-fable-5-2",
+      "effort": "medium",
+      "state": "finished"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/selection.json",
+      "bytes": 3122,
+      "sha256": "3b8af6dd36fee9f72e42278490b0f3b35fc3e11da5a5f4ee4c1fe72c80793c12"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/mixed_fixture_receipt.json",
+      "bytes": 3850,
+      "sha256": "b903eaf2fca32cbacb5646fe4eeb780a425e52e907ecc334abf0fb9f00431790"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/coordinator_mixed_fixture_check.json",
+      "bytes": 18400,
+      "sha256": "d10d9a34d8b98d92f74a143d66fa3c895b555018ef34dda346af2106bc1ac41a"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/independent_mixed_review.json",
+      "bytes": 4871,
+      "sha256": "929abc2613058cbb87e102d2177ba0e8504fcf1ee63ab2029ac216944ca318db"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/coordinator_review_disposition.json",
+      "bytes": 1579,
+      "sha256": "5c9de20c7e91617e358227c89e13bf3a69b60cd16029f200f4dbb7945bee1d6a"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/claude_process.json",
+      "bytes": 490,
+      "sha256": "053d568cf34b97570bb85c797b1f60555ce01c24c965e85e2bec322b6d328b83"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/claude_response.json",
+      "bytes": 5478,
+      "sha256": "952d38940993db6843c2ee06087831681989507ba990adb2a77947e37602dcf3"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/graph_completion_plan_20270101.json",
+      "bytes": 8249,
+      "sha256": "208a0071cf1a1ccecccd0880f2bfb5480e15f8ba0991a2db9df2bb6423cfbf6d"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/graph_completion_node_overlap_20270101.json",
+      "bytes": 823,
+      "sha256": "2a7a508e349d588005ad44856d1626dbc15f1a0784035c1ce15551effa63f2d9"
+    }
+  ],
+  "source_sha256": {
+    "scripts/landscape_qualification/national/bodily_mixed_solver.py": "0dbcb5f98de960b5cccca8dc5f67693b951e336b93e848be2f3839247e28b9b0",
+    "scripts/landscape_qualification/national/test_bodily_mixed_solver.py": "bd709203df0bdae99240a0c81b8d1b202dd4f71b9771b0219b079140af190b66"
+  },
+  "next_deliverable": "Implement the fixed symmetric inverse/scaling and a Q64 execution layout that preserves full coupling; demonstrate fresh original-H/Q accuracy and measured complete memory before national fitting. Reuse existing geometry and do not replay closed audits.",
+  "remaining_sequence": [
+    "Qualify the original-objective national H/Q solver and measured execution layout.",
+    "Freeze and integrate the national graph/uncertain attachment binding, retaining every release location.",
+    "Fit the national head and deliver held-out accuracy plus supported maps."
+  ],
+  "needs_user_decision_now": false,
+  "national_training_started": false,
+  "active_workers": 0,
+  "queued_jobs": [],
+  "website_inference": "remain offline",
+  "heartbeat": "remain paused",
+  "catalogue": "remain stopped",
+  "separate_panorama_lane": "unchanged",
+  "protected_test_outcomes": "unopened",
+  "source_data": "unchanged"
+}
