@@ -15,6 +15,7 @@ import time
 
 import numpy as np
 import scipy.sparse as sp
+from scipy.sparse.linalg import splu
 from threadpoolctl import threadpool_limits
 
 from bodily_completion_factor_probe import (start_memory_watchdog, memory_snapshot,
@@ -36,6 +37,19 @@ MAX_REFINEMENT = 6
 BASE = Path('/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101')
 OUT = BASE/'solver_revision/model_completion_20270101/national_mixed_v1'
 GATE_TOKEN = {'admit':'direct_mixed_LU', 'registration_id':'national_direct_mixed_H0_20270101_v1'}
+OUT_AMD = BASE/'solver_revision/model_completion_20270101/national_mixed_amd_v1'
+GATE_TOKEN_AMD = {'admit':'direct_mixed_LU',
+                  'registration_id':'national_direct_mixed_H0_AMD_20270101_v1'}
+ORDER_MMD = 'MMD_AT_PLUS_A'
+ORDER_AMD = 'CHOLMOD_AMD_SUPERLU_NATURAL'
+
+
+def ordering_contract(ordering: str) -> tuple[Path, dict]:
+    if ordering == ORDER_MMD:
+        return OUT, GATE_TOKEN
+    if ordering == ORDER_AMD:
+        return OUT_AMD, GATE_TOKEN_AMD
+    raise ValueError('unsupported registered mixed factor ordering')
 
 
 def atomic_json(path: Path, value: dict) -> None:
@@ -67,15 +81,17 @@ def proc_read_bytes() -> int | None:
 
 
 def validate_registration(reg: dict) -> None:
+    ordering=reg.get('factor_ordering', ORDER_MMD)
+    out, gate_token=ordering_contract(ordering)
     frozen = dict(schema='bodily_mixed_national_registration/1',
         status='registered_not_launched', n=N, kappa=KAPPA,
         **{'lambda':LAM}, rhs_norm=RHS_NORM,
-        output=str(OUT), scalar_column=0, q_count=64,
+        output=str(out), scalar_column=0, q_count=64,
         original_rtol=ORIGINAL_RTOL, mass_rtol=MASS_RTOL,
         mass_maxiter=MASS_MAXITER, max_refinement=MAX_REFINEMENT,
         max_host_rss_bytes=MAX_RSS, minimum_headroom_bytes=MIN_AVAILABLE,
         cpu_threads=8, full_training=False, gpu_used=False,
-        gate_token=GATE_TOKEN)
+        gate_token=gate_token)
     for key, value in frozen.items():
         if reg.get(key) != value:
             raise ValueError(f'frozen mixed national registration mismatch: {key}')
@@ -119,21 +135,98 @@ def wait_for_lu_gate(out: Path, token: dict, *, timeout_s: int = 3600) -> None:
         time.sleep(5)
 
 
-def symbolic_fill_report(K: sp.csc_matrix) -> dict:
-    """AMD symbolic pattern proxy; SuperLU MMD/pivot fill is not bounded."""
+def validate_permutation(p: np.ndarray, n: int) -> np.ndarray:
+    """Validate P=I[p] bijection and store the national order in int32."""
+    p = np.asarray(p)
+    if p.shape != (n,) or not np.issubdtype(p.dtype, np.integer) or n >= 2**31:
+        raise ValueError('invalid AMD permutation shape or dtype')
+    if np.any(p < 0) or np.any(p >= n):
+        raise ValueError('AMD permutation index outside K')
+    p = np.ascontiguousarray(p, dtype=np.int32)
+    if not np.array_equal(np.sort(p), np.arange(n, dtype=np.int32)):
+        raise ValueError('AMD permutation is not a bijection')
+    return p
+
+
+def permutation_hash(p: np.ndarray) -> str:
+    return hashlib.sha256(memoryview(np.ascontiguousarray(p)).cast('B')).hexdigest()
+
+
+class PermutedSuperLU:
+    """Expose original structured order to DirectStructuredMixed.solve_factor."""
+
+    def __init__(self, factor, p: np.ndarray):
+        self.factor = factor
+        self.p = validate_permutation(p, factor.shape[0])
+        self.L, self.U = factor.L, factor.U
+
+    def solve(self, rhs: np.ndarray) -> np.ndarray:
+        rhs = np.asarray(rhs, np.float64)
+        if rhs.ndim == 1 and rhs.shape == (len(self.p),):
+            solved = self.factor.solve(rhs[self.p])
+            result = np.empty_like(solved)
+            result[self.p] = solved
+            return result
+        if rhs.ndim == 2 and rhs.shape[0] == len(self.p):
+            solved = self.factor.solve(rhs[self.p, :])
+            result = np.empty_like(solved)
+            result[self.p, :] = solved
+            return result
+        raise ValueError('permuted LU RHS shape mismatch')
+
+
+def factorize_with_amd(solver: DirectStructuredMixed, p: np.ndarray, *,
+                       expected_sha256: str | None = None) -> None:
+    """Same equilibrated K and pivot threshold, with precomputed AMD order."""
+    if solver.factor is not None:
+        raise RuntimeError('direct factor already exists')
+    p = validate_permutation(p, 2*solver.n)
+    digest = permutation_hash(p)
+    if expected_sha256 is not None and digest != expected_sha256:
+        raise ValueError('AMD permutation hash changed after symbolic admission')
+    D = sp.diags(solver.equilibration, format='csc')
+    scaled = (D @ solver.K @ D).tocsc()
+    ordered = scaled[p, :][:, p].tocsc()
+    started = time.monotonic()
+    raw_factor = splu(ordered, permc_spec='NATURAL', diag_pivot_thresh=0.01)
+    solver.factor_seconds = time.monotonic()-started
+    solver.factor = PermutedSuperLU(raw_factor, p)
+    solver.factor_nnz = int(raw_factor.L.nnz+raw_factor.U.nnz)
+
+
+def symbolic_fill_report(K: sp.csc_matrix, *, ordering: str = ORDER_MMD,
+                         permutation_path: Path | None = None) -> dict:
+    """AMD symbolic proxy and, when selected, its verified reusable P."""
     from sksparse import cholmod
     start = time.monotonic()
     symbolic = cholmod.CholeskyFactor(K, order='amd')
     lnz = int(symbolic.nnz)
     if lnz <= 0:
         raise RuntimeError('symbolic nnz unavailable')
+    permutation = None
+    if ordering == ORDER_AMD:
+        if permutation_path is None:
+            raise ValueError('AMD permutation output path required')
+        if permutation_path.exists():
+            raise FileExistsError('existing AMD permutation cannot be overwritten')
+        p = validate_permutation(symbolic.get_perm(), K.shape[0])
+        temp = permutation_path.with_name(permutation_path.name+'.tmp.npy')
+        np.save(temp, p, allow_pickle=False)
+        os.replace(temp, permutation_path)
+        permutation = dict(path=str(permutation_path), length=len(p),
+                           dtype='int32', sha256=permutation_hash(p),
+                           convention='P=I[p], K_ordered=K[p,:][:,p]')
+    elif ordering != ORDER_MMD:
+        raise ValueError('unknown symbolic/SuperLU ordering')
     rss = memory_snapshot()['rss_bytes']
     forecast = rss + 64*lnz + 8_000_000_000
     del symbolic
     return dict(method='SuiteSparse CHOLMOD AMD symbolic pattern on indefinite K; no numeric Cholesky',
                 symbolic_L_nnz=lnz, elapsed_s=time.monotonic()-start,
-                superlu_ordering='MMD_AT_PLUS_A with numeric pivoting',
-                orderings_differ=True,
+                superlu_ordering=(ORDER_MMD if ordering == ORDER_MMD else
+                                  'NATURAL on symmetrically AMD-permuted equilibrated K; numeric row pivoting retained'),
+                orderings_differ=ordering == ORDER_MMD,
+                permutation=permutation,
                 superlu_fill_forecast_bytes=forecast,
                 forecast_is_bound=False,
                 memory_after=memory_snapshot())
@@ -205,7 +298,8 @@ def solve_injected(solver: DirectStructuredMixed, rhs: np.ndarray,
 def run_registered(registration_path: Path) -> dict:
     reg=json.loads(registration_path.read_text())
     validate_registration(reg)
-    out=OUT
+    factor_ordering=reg.get('factor_ordering',ORDER_MMD)
+    out,_=ordering_contract(factor_ordering)
     out.mkdir(parents=True,exist_ok=True)
     receipt_path=out/'receipt.json'
     if receipt_path.exists():
@@ -221,6 +315,7 @@ def run_registered(registration_path: Path) -> dict:
                  registration=str(registration_path),registration_sha256=source_hash(registration_path),
                  code_sha256=reg['code_sha256'],source_bindings=reg['sources'],
                  logical_national_data_bytes=2_154_895_831,
+                 factor_ordering=factor_ordering,
                  full_training=False,gpu_used=False,scalar_H0_only=True,
                  network_domain='full G',Q_fixed_zero=True,
                  original_operator='fresh expanded consistent-mass Alpha2Action, rtol1e-13 maxiter100',
@@ -278,11 +373,13 @@ def run_registered(registration_path: Path) -> dict:
                            formed_seconds=time.monotonic()-formed,
                            memory_formed=memory_snapshot())
             atomic_json(receipt_path,receipt)
-            symbolic=symbolic_fill_report(solver.K)
+            symbolic=symbolic_fill_report(solver.K,ordering=factor_ordering,
+                     permutation_path=(out/'amd_permutation.npy' if factor_ordering == ORDER_AMD else None))
             receipt.update(status='symbolic_ready',symbolic=symbolic,
                            memory_symbolic=memory_snapshot())
             atomic_json(receipt_path,receipt)
-            gate_token=dict(reg['gate_token'],registration_sha256=source_hash(registration_path),
+            gate_token=dict(reg['gate_token'],factor_ordering=factor_ordering,
+                            registration_sha256=source_hash(registration_path),
                             symbolic_receipt_sha256=source_hash(receipt_path))
             atomic_json(out/'required_lu_admission.json',gate_token)
             if symbolic['superlu_fill_forecast_bytes']>MAX_RSS:
@@ -295,7 +392,12 @@ def run_registered(registration_path: Path) -> dict:
             receipt.update(status='LU_started',memory_before_LU=memory_snapshot())
             atomic_json(receipt_path,receipt)
             factor_started=time.monotonic()
-            solver.factorize()
+            if factor_ordering == ORDER_AMD:
+                p=np.load(symbolic['permutation']['path'],mmap_mode='r',allow_pickle=False)
+                factorize_with_amd(solver,p,expected_sha256=symbolic['permutation']['sha256'])
+                del p
+            else:
+                solver.factorize()
             receipt.update(status='LU_ready',factor_seconds=time.monotonic()-factor_started,
                            factor_nnz=solver.factor_nnz,memory_after_LU=memory_snapshot())
             atomic_json(receipt_path,receipt)

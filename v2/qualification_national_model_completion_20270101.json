@@ -191,8 +191,8 @@
   "protected_test_outcomes": "unopened",
   "source_data": "unchanged",
   "current_progress": {
-    "updated_utc": "2027-01-01T22:12:14.057953+00:00",
-    "status": "national_solver_and_graph_integration_running",
+    "updated_utc": "2027-01-01T22:42:43.567709+00:00",
+    "status": "full_graph_observation_ready_native_factor_allocation_failure_diagnosed",
     "direct_fixtures": "All4 original-accuracy cases pass, with high-precision reference comparison. Fixture success is not national training.",
     "national_matrix": {
       "n": 17136631,
@@ -202,8 +202,16 @@
       "peak_RSS_formation_bytes": 17778700288
     },
     "national_training_started": false,
-    "graph": "candidate union build running; original graphs preserved",
-    "coupled_Q": "memory-bounded solver core in implementation; national solve unrun",
+    "graph": {
+      "nodes": 23816751,
+      "segments": 24851295,
+      "all_release_locations": 9570939,
+      "unresolved_connections": 0,
+      "uncertainty_retained": true,
+      "operator_status": "complete",
+      "field_domain_adopted": false
+    },
+    "coupled_Q": "Full Q64 coupling and mmap solver implemented; small dense-reference and working-set checks pass. National convergence and joint H/Q fit remain unrun.",
     "bindings": [
       {
         "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/scaling_diagnosis.json",
@@ -250,6 +258,84 @@
         "bytes": 1420,
         "sha256": "d1f6af16005a7bb1e5a27f11f035cced7c14e9693322ff05b9885be171b75ef3"
       }
-    ]
+    ],
+    "float64_final_bank_bytes": 402407824896,
+    "new_evidence": [
+      {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/union_domain_operator_v1/domain/complete.json",
+        "bytes": 1349,
+        "sha256": "f533148f7632e21ebe09353342422c3658ad03699432a59cc5c766bbc2af88db"
+      },
+      {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/union_domain_operator_v1/operator/receipt.json",
+        "bytes": 3351,
+        "sha256": "6a8a4b0db759b7725782c1f067c3c93adc97fd6ac224e1e597625b452d849848"
+      },
+      {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/graph_union_build/independent_output_check.json",
+        "bytes": 3102,
+        "sha256": "7e71899387a58717db7c32eafdadbf4f9e753a7743d987316a00dd7c0b0f75f5"
+      },
+      {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/ordering_diagnosis/receipt.json",
+        "bytes": 5862,
+        "sha256": "33a9f8303ffd371f2cfa8c2e6852b2278aab8d4765ceeccdca700f154d2cc960"
+      },
+      {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/q_mmap_working_set.json",
+        "bytes": 2459,
+        "sha256": "3b417bfad995cc318513b80754a1091f388d1f0ada61d879835b42ba055ba602"
+      },
+      {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/union_domain_completion.json",
+        "bytes": 5472,
+        "sha256": "36dbb0d858357c89cf97fbb1629e7d2c900653d014e6ed32246c4e9d7c91388d"
+      },
+      {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/joint_fit_algorithm_review/claude_process.json",
+        "bytes": 381,
+        "sha256": "0eaab9377c745887a8cccb965e42f08fbde82350bd7445480752b93ef353a223"
+      },
+      {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/joint_fit_algorithm_review/dispositions.json",
+        "bytes": 1454,
+        "sha256": "8adba05571bf777a085f048aab9e1b6e12232b39f7b5eaa93f39453086265aee"
+      },
+      {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/cell_coupling_census/receipt.json",
+        "bytes": 4745,
+        "sha256": "036fdbec924caf0324cb3a59bd16f38a6b467e74facde4a5d887dab190e3bbde"
+      },
+      {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/national_mixed_v1/ordering_replacement.json",
+        "bytes": 861,
+        "sha256": "d7b3f3484f08752026e8deefc2322a639f5228ad851e6390de124b42e1ce4585"
+      },
+      {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/national_mixed_amd_v1/receipt.json",
+        "bytes": 4327,
+        "sha256": "cf0f889e4c81af05f45f496e134336b1d32063b5d29a68a4ef6a2d267e4e0b11"
+      }
+    ],
+    "national_scalar_solver": {
+      "MMD": "coordinatorstoppedfororderingreplacement, no numericalresult",
+      "AMD": "libraryMemoryError at17.78GBpeakwith98.74GBavailable; notphysicalRAMexhaustion",
+      "next": "boundednativeallocation/indexdiagnosis; no unmodifiedretry"
+    },
+    "observation": {
+      "all_fit_rows": 6707421,
+      "unresolved_fit_rows": 0,
+      "R_nnz": 11853878,
+      "R_sum": 0.9999999999999901,
+      "status": "complete_full_observation_system"
+    },
+    "joint_algorithm": "Exact streamedH elimination; Q Schur system plus finalH recovery. FulljointphysicalH/Qresidualrequired; independentFablereviewcomplete, densefixturepasses, nationalqualificationpending.",
+    "cell_census": {
+      "uniform_weight_fraction_approx": 0.1061,
+      "nonuniform_weight_fraction_approx": 0.8939,
+      "unique_pattern_lower_bound": 100001,
+      "compression_selected": false,
+      "limit_disclosure": "4.220GBpeak exceedsdecimal4GB cap; below4GiB. Numericalcensusvalid; resourceinterpretationbreachretained."
+    }
   }
 }

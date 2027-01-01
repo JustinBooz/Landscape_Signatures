@@ -1,7 +1,7 @@
 """Exact, reusable P1 attachment moments for the national bodily graph.
 
 This module does not choose fit rows or read visual targets. Segment row IDs are
-the original ``segments.npy`` row namespace; ``u``/``v`` index ``nodes.npy``
+the bound graph's ``segments.npy`` row namespace; ``u``/``v`` index ``nodes.npy``
 without renumbering. Each candidate remains a separate record, including
 parallel geometry, geometric self-loops, and zero-arclength tangencies.
 """
@@ -80,12 +80,12 @@ def build_chunk(domain: Mapping[str, np.ndarray], segments: np.ndarray, *,
     if ptr.shape != (count + 1,) or ptr[0] != 0 or ptr[-1] != len(edge) or np.any(np.diff(ptr) < 0):
         raise ValueError('invalid candidate CSR or capture coverage')
     if len(edge) and (edge.min() < 0 or edge.max() >= len(segments)):
-        raise ValueError('candidate outside original segment row table')
+        raise ValueError('candidate outside bound segment row table')
     if np.any(~np.isfinite(domain['capture_e'])) or np.any(~np.isfinite(domain['capture_n'])):
         raise ValueError('nonfinite coordinate needs explicit upstream resolution')
     required = ('candidate_offset_m', 'candidate_measure_m', 'offset_m', 'status')
     if any(k not in domain for k in required):
-        raise ValueError('missing original attachment metadata')
+        raise ValueError('missing bound attachment metadata')
     if any(len(domain[k]) != len(edge) for k in ('candidate_offset_m', 'candidate_measure_m')):
         raise ValueError('candidate metadata length mismatch')
     if len(domain['offset_m']) != count or len(domain['status']) != count:
@@ -181,7 +181,8 @@ def _proc_io() -> dict[str, int]:
         return {}
 
 
-def write_one_chunk(domain_root: Path, graph_root: Path, out: Path, chunk_index: int) -> dict:
+def write_one_chunk(domain_root: Path, graph_root: Path, out: Path, chunk_index: int,
+                    require_zero_unresolved: bool = False) -> dict:
     """Checkpointed single-chunk writer, for use only after national admission.
 
     This is deliberately single-chunk: no implicit national run or successor.
@@ -193,6 +194,8 @@ def write_one_chunk(domain_root: Path, graph_root: Path, out: Path, chunk_index:
     complete = json.loads((domain_root / 'complete.json').read_text())
     if complete.get('status') != 'complete' or not 0 <= chunk_index < int(complete['chunks']):
         raise ValueError('domain not complete or chunk outside national population')
+    if require_zero_unresolved and int(complete['rows']) != 9_570_939:
+        raise ValueError('new-union admission requires all 9,570,939 release captures')
     graph_manifest_path = graph_root / 'manifest.json'
     bound_graph = complete['binding']['graph_manifest']
     stat = graph_manifest_path.stat()
@@ -217,6 +220,8 @@ def write_one_chunk(domain_root: Path, graph_root: Path, out: Path, chunk_index:
                 saved.get('graph_manifest') != bound_graph or
                 saved.get('sha256') != _sha256(result_path)):
             raise ValueError('existing output binding or checksum differs')
+        if require_zero_unresolved and saved.get('unresolved_connectors') != 0:
+            raise ValueError('existing moment chunk has unresolved new-union connectors')
         return saved
     with np.load(source, allow_pickle=False) as z:
         data = {k: z[k] for k in CHUNK_KEYS}
@@ -229,6 +234,8 @@ def write_one_chunk(domain_root: Path, graph_root: Path, out: Path, chunk_index:
     latent = int(np.sum(result['status'] == STATUS_LATENT))
     if latent != int(np.sum(result['unresolved_connector'])):
         raise ValueError('latent/unresolved coverage differs in certified domain chunk')
+    if require_zero_unresolved and latent:
+        raise ValueError(f'new-union chunk {chunk_index} has {latent} unresolved connectors')
     nonempty = np.flatnonzero(np.diff(result['candidate_ptr']) > 0)
     mass = np.add.reduceat(result['first'].sum(axis=1), result['candidate_ptr'][:-1][nonempty])
     mass_error = float(np.max(np.abs(mass - 1.0))) if len(mass) else 0.0
@@ -268,7 +275,7 @@ def write_one_chunk(domain_root: Path, graph_root: Path, out: Path, chunk_index:
                    peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                    radius_rule='max(10 m, nearest offset + 1 m)',
                    arclength_rule='uniform physical metres, normalized once per capture',
-                   node_index_rule='u/v are nodes.npy row indices; no renumbering')
+                   node_index_rule='u/v are bound nodes.npy row indices; no further renumbering')
     io_end = _proc_io()
     receipt['process_io_delta'] = {k: io_end[k] - io_start[k] for k in io_start.keys() & io_end.keys()}
     receipt_tmp = receipt_path.with_suffix('.json.tmp')
@@ -278,12 +285,13 @@ def write_one_chunk(domain_root: Path, graph_root: Path, out: Path, chunk_index:
 
 
 def write_all_chunks(domain_root: Path, graph_root: Path, out: Path,
-                     workers: int, max_output_bytes: int) -> dict:
+                     workers: int, max_output_bytes: int,
+                     require_zero_unresolved: bool = False) -> dict:
     """Bounded concurrent producer; one attempt per chunk, no blind retries."""
     if not 1 <= workers <= 4 or max_output_bytes <= 0:
         raise ValueError('workers must be 1..4 and output byte allowance positive')
     complete = json.loads((domain_root / 'complete.json').read_text())
-    if complete.get('status') != 'complete' or complete['chunks'] != 96 or complete['rows'] != 9_570_939:
+    if complete.get('status') != 'complete' or int(complete['chunks']) <= 0 or complete['rows'] != 9_570_939:
         raise ValueError('national source domain differs from certified binding')
     started = time.monotonic()
     todo = iter(range(int(complete['chunks'])))
@@ -293,7 +301,8 @@ def write_all_chunks(domain_root: Path, graph_root: Path, out: Path,
         for _ in range(workers):
             i = next(todo, None)
             if i is not None:
-                running[pool.submit(write_one_chunk, domain_root, graph_root, out, i)] = i
+                running[pool.submit(write_one_chunk, domain_root, graph_root, out, i,
+                                    require_zero_unresolved)] = i
         failure = None
         while running:
             done, _ = wait(running, return_when=FIRST_COMPLETED)
@@ -313,26 +322,35 @@ def write_all_chunks(domain_root: Path, graph_root: Path, out: Path,
                 if failure is None:
                     nxt = next(todo, None)
                     if nxt is not None:
-                        running[pool.submit(write_one_chunk, domain_root, graph_root, out, nxt)] = nxt
+                        running[pool.submit(write_one_chunk, domain_root, graph_root, out, nxt,
+                                            require_zero_unresolved)] = nxt
             if failure is not None:
                 for future in running:
                     future.cancel()
                 raise failure
-    ordered = [receipts[i] for i in range(96)]
-    if sum(r['rows'] for r in ordered) != complete['rows'] or sum(r['latent_connectors'] for r in ordered) != 102_946:
-        raise ValueError('national row or latent coverage differs')
-    if any(ordered[i]['row_start'] + ordered[i]['rows'] != ordered[i + 1]['row_start'] for i in range(95)):
+    n_chunks=int(complete['chunks'])
+    ordered = [receipts[i] for i in range(n_chunks)]
+    unresolved_total=sum(r['unresolved_connectors'] for r in ordered)
+    if sum(r['rows'] for r in ordered) != complete['rows']:
+        raise ValueError('national row coverage differs')
+    if require_zero_unresolved and unresolved_total:
+        raise ValueError(f'new-union national moments have {unresolved_total} unresolved connectors')
+    if (ordered[0]['row_start'] != 0 or
+            ordered[-1]['row_start']+ordered[-1]['rows'] != complete['rows'] or
+            any(ordered[i]['row_start'] + ordered[i]['rows'] != ordered[i + 1]['row_start']
+                for i in range(n_chunks-1))):
         raise ValueError('source row namespace has a gap or overlap')
     result = dict(schema='bodily_attachment_moments_national/1', status='complete',
                   domain_binding=complete['binding'], graph_manifest=complete['binding']['graph_manifest'],
-                  output_dir=str(out), chunks=96, rows=complete['rows'],
+                  output_dir=str(out), chunks=n_chunks, rows=complete['rows'],
                   candidates=sum(r['candidate_records'] for r in ordered),
                   positive_intervals=sum(r['positive_intervals'] for r in ordered),
                   tangencies=sum(r['tangencies'] for r in ordered),
                   outside=sum(r['outside'] for r in ordered),
                   atomic_fallbacks=sum(r['atomic_fallbacks'] for r in ordered),
-                  unresolved_connectors=sum(r['unresolved_connectors'] for r in ordered),
+                  unresolved_connectors=unresolved_total,
                   latent_connectors=sum(r['latent_connectors'] for r in ordered),
+                  zero_unresolved_required=require_zero_unresolved,
                   source_npz_bytes=sum(r.get('source_npz_bytes', 0) for r in ordered),
                   indexed_segment_payload_bytes=sum(r.get('indexed_segment_payload_bytes', 0) for r in ordered),
                   output_npz_bytes=sum(r['bytes'] for r in ordered),
@@ -363,15 +381,18 @@ def main() -> None:
     mode.add_argument('--all-chunks', action='store_true')
     parser.add_argument('--workers', type=int, default=3)
     parser.add_argument('--max-output-bytes', type=int, default=4_000_000_000)
+    parser.add_argument('--require-zero-unresolved', action='store_true')
     parser.add_argument('--write', action='store_true', help='explicitly admit this one chunk write')
     args = parser.parse_args()
     if not args.write:
         parser.error('single-chunk persistence requires --write after resource admission')
     if args.all_chunks:
         result = write_all_chunks(args.domain_root, args.graph_root, args.out,
-                                  args.workers, args.max_output_bytes)
+                                  args.workers, args.max_output_bytes,
+                                  args.require_zero_unresolved)
     else:
-        result = write_one_chunk(args.domain_root, args.graph_root, args.out, args.chunk_index)
+        result = write_one_chunk(args.domain_root, args.graph_root, args.out, args.chunk_index,
+                                 args.require_zero_unresolved)
     print(json.dumps(result, sort_keys=True))
 
 

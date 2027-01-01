@@ -1,11 +1,14 @@
 """Small geometry and loss-moment checks; no national data or visual targets."""
 import unittest
+import json
+import hashlib
 
 import numpy as np
+import pytest
 
 from bodily_attachment_moments import (
     KIND_ATOMIC, KIND_INTERVAL, KIND_TANGENT, basis_moments, build_chunk,
-    clipped_interval,
+    clipped_interval, write_one_chunk,
 )
 
 
@@ -103,6 +106,29 @@ class AttachmentMoments(unittest.TestCase):
         out = build_chunk(d, s, chunk_index=0, row_start=0, n_nodes=2)
         self.assertTrue(out['unresolved_connector'][0])
         self.assertEqual(len(out['source_segment_row']), 0)
+
+
+def test_new_union_zero_unresolved_gate_preserves_row_without_output(tmp_path):
+    graph=tmp_path/'union';graph.mkdir()
+    np.save(graph/'nodes.npy',np.zeros(2,dtype=[('node_id','<i8')]))
+    np.save(graph/'segments.npy',np.array([(0,1,0.,0.,20.,0.,20.)],DTYPE))
+    gp=graph/'manifest.json'
+    gp.write_text(json.dumps({'outputs':{name:{'bytes':(graph/name).stat().st_size}
+        for name in ('nodes.npy','segments.npy')}}))
+    stat=gp.stat();binding={'graph_manifest':{'path':str(gp),'bytes':stat.st_size,
+                                             'mtime_ns':stat.st_mtime_ns}}
+    domain=tmp_path/'domain';domain.mkdir()
+    (domain/'complete.json').write_text(json.dumps({'status':'complete','chunks':1,
+        'rows':9_570_939,'binding':binding}))
+    data=chunk(np.empty(0,DTYPE),status=4)
+    data.update(capture_track=np.array([0]),group_id=np.array([1]))
+    source=domain/'chunk_00000.npz';np.savez_compressed(source,**data)
+    (domain/'chunk_00000.json').write_text(json.dumps({'binding':binding,'rows':1,
+        'row_start':0,'sha256':hashlib.sha256(source.read_bytes()).hexdigest()}))
+    out=tmp_path/'moments'
+    with pytest.raises(ValueError,match='unresolved connectors'):
+        write_one_chunk(domain,graph,out,0,require_zero_unresolved=True)
+    assert not (out/'chunk_00000.npz').exists()
 
 
 if __name__ == '__main__':

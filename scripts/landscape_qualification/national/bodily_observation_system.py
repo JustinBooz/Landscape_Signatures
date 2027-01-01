@@ -59,20 +59,43 @@ def sha(path):
     return h.hexdigest()
 
 
-def verify_input_bindings(moments, domain, nodes, edges):
+def verify_input_bindings(moments, domain, operator_receipt, nodes=None, edges=None,
+                          require_zero_unresolved=False):
     """Bind the independently certified products, without replaying data scans."""
     dc=json.loads((domain/'complete.json').read_text())
     mc=json.loads((moments/'complete.json').read_text())
+    if dc.get('status')!='complete' or mc.get('status')!='complete':
+        raise ValueError('domain or moments incomplete')
     graph=dc['binding']['graph_manifest']
     if mc['domain_binding']!=dc['binding'] or mc['graph_manifest']!=graph:
         raise ValueError('moment/domain graph binding mismatch')
+    if dc.get('rows')!=9_570_939 or mc.get('rows')!=dc['rows'] or mc.get('chunks')!=dc['chunks']:
+        raise ValueError('new observation inputs do not cover all release captures')
+    if require_zero_unresolved and mc.get('unresolved_connectors')!=0:
+        raise ValueError('new-union moments retain unresolved connectors')
     gp=Path(graph['path']); st=gp.stat()
     if (st.st_size,st.st_mtime_ns)!=(graph['bytes'],graph['mtime_ns']):
         raise ValueError('bound graph manifest changed')
-    metric=json.loads((domain.parent/'operator'/'receipt.json').read_text())
+    manifest_sha=sha(gp)
+    if graph.get('sha256') is not None and graph['sha256']!=manifest_sha:
+        raise ValueError('registered graph manifest SHA-256 changed')
+    graph_manifest=json.loads(gp.read_text())
+    if graph_manifest.get('status')!='complete':
+        raise ValueError('bound graph is incomplete')
+    for name in ('nodes.npy','segments.npy'):
+        if gp.with_name(name).stat().st_size!=graph_manifest['outputs'][name]['bytes']:
+            raise ValueError(f'bound graph {name} size changed')
+    actual_nodes=int(graph_manifest['nodes']); actual_edges=int(graph_manifest['segments'])
+    if (nodes is not None and nodes!=actual_nodes) or (edges is not None and edges!=actual_edges):
+        raise ValueError('requested graph dimensions differ from bound manifest')
+    metric=json.loads(Path(operator_receipt).read_text())
+    if metric.get('status')!='complete':
+        raise ValueError('new-union metric receipt is incomplete')
+    if metric.get('graph_binding',{}).get('manifest_sha256')!=manifest_sha:
+        raise ValueError('new-union metric graph manifest SHA-256 mismatch')
     if (Path(metric['source'])!=gp.with_name('segments.npy') or
         Path(metric['original_node_table'])!=gp.with_name('nodes.npy') or
-        metric['node_count']!=nodes or metric['census']['segments']!=edges):
+        metric['node_count']!=actual_nodes or metric['census']['segments']!=actual_edges):
         raise ValueError('observation/metric graph identity mismatch')
     for ci in range(int(dc['chunks'])):
         name=f'chunk_{ci:05d}.json'
@@ -81,7 +104,17 @@ def verify_input_bindings(moments, domain, nodes, edges):
                 src['binding']!=dc['binding']):
             raise ValueError('moment chunk source/graph identity mismatch')
     return dict(status='passed',chunks=int(dc['chunks']),graph_manifest=graph,
-                metric_source=metric['source'],metric_nodes=nodes,metric_edges=edges)
+                metric_source=metric['source'],metric_nodes=actual_nodes,metric_edges=actual_edges,
+                operator_receipt=str(Path(operator_receipt).resolve()),
+                zero_unresolved_required=require_zero_unresolved)
+
+
+def observation_receipt_labels(unresolved_fit):
+    if unresolved_fit == 0:
+        return ('complete_full_observation_system',
+                'none; all original fit rows resolved, no G renormalization')
+    return ('complete_network_block_only',
+            'pending; no fit row excluded or G renormalized')
 
 
 def main():
@@ -90,12 +123,16 @@ def main():
     p.add_argument('--domain', type=Path, required=True)
     p.add_argument('--fit', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
-    p.add_argument('--nodes', type=int, default=17136631)
-    p.add_argument('--edges', type=int, default=17907903)
+    p.add_argument('--operator-receipt', type=Path, required=True)
+    p.add_argument('--nodes', type=int)
+    p.add_argument('--edges', type=int)
+    p.add_argument('--require-zero-unresolved', action='store_true')
     a = p.parse_args(); a.out.mkdir(parents=True, exist_ok=True)
     if (a.out/'receipt.json').exists(): raise RuntimeError('completed output exists')
     t = time.monotonic()
-    binding=verify_input_bindings(a.moments,a.domain,a.nodes,a.edges)
+    binding=verify_input_bindings(a.moments,a.domain,a.operator_receipt,a.nodes,a.edges,
+                                  a.require_zero_unresolved)
+    a.nodes=binding['metric_nodes'];a.edges=binding['metric_edges']
     fit_ids = np.load(a.fit/'capture.npy'); weight = np.load(a.fit/'weight.npy')
     delta = np.load(a.fit/'delta.npy'); coords = np.load(a.fit/'coords.npy')
     order = np.argsort(fit_ids, kind='stable')
@@ -141,14 +178,18 @@ def main():
         chunks.append(entry)
         if ci % 8 == 0: print(json.dumps(dict(chunk=ci, elapsed_s=time.monotonic()-t)), flush=True)
     if not seen.all(): raise ValueError(f'missing original fit rows: {int((~seen).sum())}')
+    if a.require_zero_unresolved and unresolved_fit:
+        raise ValueError(f'new-union observation system retains {unresolved_fit} unresolved fit rows')
     R = assemble(diag, off, eu, ev)
     rsum = np.asarray(R.sum(axis=1)).ravel()
     total = float(rsum.sum())
     if not np.isclose(total, resolved_G/G, rtol=1e-12, atol=1e-14):
         raise ValueError('observation mass identity failed')
     dest = a.out/'R_network.npz'; sp.save_npz(dest, R, compressed=False)
-    receipt = dict(schema='bodily_observation_network_block/1', status='complete_network_block_only',
-                   unresolved_full_model_treatment='pending; no fit row excluded or G renormalized',
+    status_label, treatment_label = observation_receipt_labels(unresolved_fit)
+    receipt = dict(schema='bodily_observation_network_block/1',
+                   status=status_label,
+                   unresolved_full_model_treatment=treatment_label,
                    binding=binding,
                    mapping_convention='one entry per original moment capture row; original fit-cache row index, -1 for nonfit',
                    original_fit_rows=len(g), original_G=G, resolved_G=resolved_G,
