@@ -4049,6 +4049,3826 @@
           "caution": "Fixed-cycle gate failed. Accurate B probes do not establish H convergence. Source polygon mismatch does not establish every nearest-road connection."
         }
       }
+    },
+    "national_chain_H_v1/receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/national_chain_H_v1/receipt.json",
+      "bytes": 112816,
+      "sha256": "bdf2cddf85b4c1a4ea8bb45e7a3624960eff50ac10bc3e6f7a9e079c746a7b4e",
+      "receipt": {
+        "schema": "bodily_chain_flexible_probe/1",
+        "status": "not_converged",
+        "registration": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/national_chain_H_registration.json",
+        "protected_outcome_reads": 0,
+        "full_training": false,
+        "original_objective_unchanged": true,
+        "available_before_bytes": 111515717632,
+        "checkpoints": [
+          {
+            "iteration": 1,
+            "fresh_relative_residual": 0.9992068468876898,
+            "elapsed_s": 72.28260993608274,
+            "captured_relative_residual": 0.9992068468876898,
+            "action_calls": 3
+          },
+          {
+            "iteration": 2,
+            "fresh_relative_residual": 0.999076687816796,
+            "elapsed_s": 137.01253356598318,
+            "captured_relative_residual": 0.999076687816796,
+            "action_calls": 5
+          },
+          {
+            "iteration": 3,
+            "fresh_relative_residual": 0.999075830218353,
+            "elapsed_s": 200.30888897413388,
+            "captured_relative_residual": 0.999075830218353,
+            "action_calls": 7
+          },
+          {
+            "iteration": 4,
+            "fresh_relative_residual": 0.9989930712380815,
+            "elapsed_s": 263.11340198502876,
+            "captured_relative_residual": 0.9989930712380815,
+            "action_calls": 9
+          },
+          {
+            "iteration": 5,
+            "fresh_relative_residual": 0.9989587108684244,
+            "elapsed_s": 328.5413581870962,
+            "captured_relative_residual": 0.9989587108684244,
+            "action_calls": 11
+          },
+          {
+            "iteration": 6,
+            "fresh_relative_residual": 0.9988267416111783,
+            "elapsed_s": 392.6369990131352,
+            "captured_relative_residual": 0.9988267416111783,
+            "action_calls": 13
+          },
+          {
+            "iteration": 7,
+            "fresh_relative_residual": 0.998573261576979,
+            "elapsed_s": 455.7823050681036,
+            "captured_relative_residual": 0.998573261576979,
+            "action_calls": 15
+          },
+          {
+            "iteration": 8,
+            "fresh_relative_residual": 0.9985533239508074,
+            "elapsed_s": 518.9699134919792,
+            "captured_relative_residual": 0.9985533239508074,
+            "action_calls": 17
+          },
+          {
+            "iteration": 9,
+            "fresh_relative_residual": 0.9985410974656443,
+            "elapsed_s": 580.6536997919902,
+            "captured_relative_residual": 0.9985410974656443,
+            "action_calls": 19
+          },
+          {
+            "iteration": 10,
+            "fresh_relative_residual": 0.9985391095167385,
+            "elapsed_s": 644.532189443009,
+            "captured_relative_residual": 0.9985391095167385,
+            "action_calls": 21
+          },
+          {
+            "iteration": 11,
+            "fresh_relative_residual": 0.9984751518341425,
+            "elapsed_s": 706.0355187430978,
+            "captured_relative_residual": 0.9984751518341425,
+            "action_calls": 23
+          },
+          {
+            "iteration": 12,
+            "fresh_relative_residual": 0.9982557928445536,
+            "elapsed_s": 761.9615823631175,
+            "captured_relative_residual": 0.9982557928445536,
+            "action_calls": 25
+          },
+          {
+            "iteration": 13,
+            "fresh_relative_residual": 0.9982179779078965,
+            "elapsed_s": 823.1967618579511,
+            "captured_relative_residual": 0.9982179779078965,
+            "action_calls": 27
+          },
+          {
+            "iteration": 14,
+            "fresh_relative_residual": 0.9981817851015726,
+            "elapsed_s": 885.0379389389418,
+            "captured_relative_residual": 0.9981817851015726,
+            "action_calls": 29
+          },
+          {
+            "iteration": 15,
+            "fresh_relative_residual": 0.9980821337957065,
+            "elapsed_s": 947.0759271380957,
+            "captured_relative_residual": 0.9980821337957065,
+            "action_calls": 31
+          },
+          {
+            "iteration": 16,
+            "fresh_relative_residual": 0.9976170458176106,
+            "elapsed_s": 1009.2166199709754,
+            "captured_relative_residual": 0.9976170458176106,
+            "action_calls": 33
+          },
+          {
+            "iteration": 17,
+            "fresh_relative_residual": 0.9966351693201272,
+            "elapsed_s": 1071.672652286943,
+            "captured_relative_residual": 0.9966351693201272,
+            "action_calls": 35
+          },
+          {
+            "iteration": 18,
+            "fresh_relative_residual": 0.9956162626074905,
+            "elapsed_s": 1135.2725287301,
+            "captured_relative_residual": 0.9956162626074905,
+            "action_calls": 37
+          },
+          {
+            "iteration": 19,
+            "fresh_relative_residual": 0.9944322811994817,
+            "elapsed_s": 1197.5919083289336,
+            "captured_relative_residual": 0.9944322811994817,
+            "action_calls": 39
+          },
+          {
+            "iteration": 20,
+            "fresh_relative_residual": 0.9926712824111525,
+            "elapsed_s": 1257.8919350961223,
+            "captured_relative_residual": 0.9926712824111525,
+            "action_calls": 41
+          }
+        ],
+        "chain": {
+          "original_nodes": 17136631,
+          "retained_nodes": 2388425,
+          "interior_nodes": 14748206,
+          "chains": 2027184,
+          "negative_offdiagonal_pairs": 5,
+          "forced_retained_endpoints": 10,
+          "max_cross_abs_disagreement": 3.3306690738754696e-16,
+          "max_cross_rel_disagreement": 7.579593470239943e-15,
+          "accumulated_rounding_chain_count": 0,
+          "longest_chain": 1705,
+          "array_bytes": 1041751068,
+          "csr_bytes": 695503892,
+          "persistent_total_bytes": 1737254960
+        },
+        "reduced_amg": {
+          "build_seconds": 4.350695818895474,
+          "levels": 4,
+          "level_nnz": [
+            8618673,
+            4681802,
+            855548,
+            75834
+          ],
+          "operator_complexity": 1.651281699630558,
+          "coarse_nnz": 75834,
+          "coarse_largest_component": 1477,
+          "coarse_dense_fill_forecast_bytes": 34904736
+        },
+        "setup_seconds": 11.092751879943535,
+        "memory_lower_bound": {
+          "n": 17136631,
+          "scalar_vector_bytes": 137093048,
+          "mixed_vector_bytes": 274186096,
+          "retained_m_s_r_bytes": 1606519740,
+          "explicit_mixed_block_csr_lower_bytes": 2815396016,
+          "scalar_fgmres_basis_bytes": 5620814968,
+          "mixed_fgmres_basis_bytes": 11241629936,
+          "note": "FGMRES basis counts V[restart+1] and Z[restart]; add residual, work, AMG hierarchy and setup scratch"
+        },
+        "preconditioner_history": [
+          {
+            "call": 1,
+            "stages": [
+              {
+                "stage": 1,
+                "iterations": 85,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 5.405107334167755e-09,
+                "reduced_relative_residual": 5.51399372537655e-09,
+                "elapsed_s": 34.18962627998553,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.30882583145718673
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.027039139866502814
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.003209624268203507
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 0.000597538331264132
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 0.00016878645165131992
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 6.960000795205707e-05
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 4.031103527525374e-05
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 2.8360312276865766e-05
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 2.0053796151462234e-05
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 1.2018510879927156e-05
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 5.489042034683756e-06
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 2.5752263077220365e-06
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 9.984084976413111e-07
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 3.1615707360305047e-07
+                  },
+                  {
+                    "iteration": 70,
+                    "physical_relative_residual": 1.1094236978710017e-07
+                  },
+                  {
+                    "iteration": 75,
+                    "physical_relative_residual": 4.379799394243275e-08
+                  },
+                  {
+                    "iteration": 80,
+                    "physical_relative_residual": 1.6040415268191397e-08
+                  },
+                  {
+                    "iteration": 85,
+                    "physical_relative_residual": 5.405107334167755e-09
+                  }
+                ],
+                "status": "passed"
+              },
+              {
+                "stage": 2,
+                "iterations": 95,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 9.323681582082706e-09,
+                "reduced_relative_residual": 4.739673495470121e-09,
+                "elapsed_s": 36.29186172015034,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 1.3330714844869656
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.18931792158978508
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.027285329362090924
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 0.006743204522595629
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 0.0026444320258790397
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 0.0013144178459519448
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 0.0008417562288464142
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 0.0006291363767894435
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 0.00040706196239113175
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 0.00020715833178062347
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 9.820298545823864e-05
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 4.1437943286201316e-05
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 1.4402312645313808e-05
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 5.457810979117084e-06
+                  },
+                  {
+                    "iteration": 70,
+                    "physical_relative_residual": 1.9692216658210814e-06
+                  },
+                  {
+                    "iteration": 75,
+                    "physical_relative_residual": 6.517982274048563e-07
+                  },
+                  {
+                    "iteration": 80,
+                    "physical_relative_residual": 1.9599407276341248e-07
+                  },
+                  {
+                    "iteration": 85,
+                    "physical_relative_residual": 5.6741443320768886e-08
+                  },
+                  {
+                    "iteration": 90,
+                    "physical_relative_residual": 1.9796315258752804e-08
+                  },
+                  {
+                    "iteration": 95,
+                    "physical_relative_residual": 9.323681582082706e-09
+                  }
+                ],
+                "status": "passed"
+              }
+            ],
+            "directional_curvature": 68536.3997995224,
+            "status": "completed"
+          },
+          {
+            "call": 2,
+            "stages": [
+              {
+                "stage": 1,
+                "iterations": 70,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 4.959179394668586e-09,
+                "reduced_relative_residual": 4.462567106771569e-08,
+                "elapsed_s": 27.182492858963087,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.015593787726026207
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.0011617599786450143
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.00015980095066932037
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 3.946509347034488e-05
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 1.0576134197719094e-05
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 3.137556222393242e-06
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 1.7517957871903835e-06
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 1.3527409166013199e-06
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 9.804721704737038e-07
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 4.915579578124462e-07
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 2.1544562286561988e-07
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 1.3176892964808812e-07
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 5.2637980692318705e-08
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 1.4125384359486276e-08
+                  },
+                  {
+                    "iteration": 70,
+                    "physical_relative_residual": 4.959179394668586e-09
+                  }
+                ],
+                "status": "passed"
+              },
+              {
+                "stage": 2,
+                "iterations": 95,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 8.37177738308138e-09,
+                "reduced_relative_residual": 3.2338713959148616e-09,
+                "elapsed_s": 36.21490914118476,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 1.253175062956
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.18955954270499875
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.026012137589705463
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 0.006380541743724375
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 0.0024929808420494155
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 0.0012462988787016079
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 0.0007964477736069677
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 0.0005951350221625164
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 0.00038708176594963006
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 0.0001967993328753053
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 9.306440793267896e-05
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 3.880806494973147e-05
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 1.3731437477808753e-05
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 5.122896818809996e-06
+                  },
+                  {
+                    "iteration": 70,
+                    "physical_relative_residual": 1.8811072610477033e-06
+                  },
+                  {
+                    "iteration": 75,
+                    "physical_relative_residual": 6.213108846332187e-07
+                  },
+                  {
+                    "iteration": 80,
+                    "physical_relative_residual": 1.8769694675571041e-07
+                  },
+                  {
+                    "iteration": 85,
+                    "physical_relative_residual": 5.330895481568824e-08
+                  },
+                  {
+                    "iteration": 90,
+                    "physical_relative_residual": 1.7980285015704693e-08
+                  },
+                  {
+                    "iteration": 95,
+                    "physical_relative_residual": 8.37177738308138e-09
+                  }
+                ],
+                "status": "passed"
+              }
+            ],
+            "directional_curvature": 173.40447049488353,
+            "status": "completed"
+          },
+          {
+            "call": 3,
+            "stages": [
+              {
+                "stage": 1,
+                "iterations": 65,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 8.56139664358641e-09,
+                "reduced_relative_residual": 4.79530529110632e-08,
+                "elapsed_s": 25.62229534611106,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.012880159412786621
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.0006661314245789802
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.000154419790586473
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 5.215760518299604e-05
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 1.242357730771218e-05
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 2.1627357901352187e-06
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 1.1668053726573293e-06
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 1.0933661778794127e-06
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 8.321439182957993e-07
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 2.9307249324782475e-07
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 1.7555852369170329e-07
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 1.5659371597029512e-07
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 5.0792517556080404e-08
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 8.56139664358641e-09
+                  }
+                ],
+                "status": "passed"
+              },
+              {
+                "stage": 2,
+                "iterations": 95,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 7.186747861841935e-09,
+                "reduced_relative_residual": 2.4922070267274256e-09,
+                "elapsed_s": 36.274959926027805,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 1.2995544136826542
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.20499893759113696
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.02645943282906734
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 0.00642579074017509
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 0.0024709944256973517
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 0.0012421238362570243
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 0.0007860542330739031
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 0.0005867724493322027
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 0.0003851695168762035
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 0.00019598733487123684
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 9.295197284776177e-05
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 3.8245374431259676e-05
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 1.3824063773321976e-05
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 4.967054994028794e-06
+                  },
+                  {
+                    "iteration": 70,
+                    "physical_relative_residual": 1.8807997035552355e-06
+                  },
+                  {
+                    "iteration": 75,
+                    "physical_relative_residual": 6.225509769777504e-07
+                  },
+                  {
+                    "iteration": 80,
+                    "physical_relative_residual": 1.8966943370837827e-07
+                  },
+                  {
+                    "iteration": 85,
+                    "physical_relative_residual": 5.266755702707036e-08
+                  },
+                  {
+                    "iteration": 90,
+                    "physical_relative_residual": 1.6322953756562402e-08
+                  },
+                  {
+                    "iteration": 95,
+                    "physical_relative_residual": 7.186747861841935e-09
+                  }
+                ],
+                "status": "passed"
+              }
+            ],
+            "directional_curvature": 50.77683277896631,
+            "status": "completed"
+          },
+          {
+            "call": 4,
+            "stages": [
+              {
+                "stage": 1,
+                "iterations": 65,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 5.240102667772124e-09,
+                "reduced_relative_residual": 1.4329372925345863e-08,
+                "elapsed_s": 25.327104764059186,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.01475021094841337
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.0008371627185044727
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.00025549125548414875
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 6.467775126042943e-05
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 1.3592347621175829e-05
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 2.0712060909399127e-06
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 2.1036174329534743e-06
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 1.3921461629546893e-06
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 5.378571682490645e-07
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 2.3442596373824436e-07
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 2.3352434565543283e-07
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 1.6564826192693287e-07
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 4.001169137318646e-08
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 5.240102667772124e-09
+                  }
+                ],
+                "status": "passed"
+              },
+              {
+                "stage": 2,
+                "iterations": 95,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 2.9445713927280513e-09,
+                "reduced_relative_residual": 6.833957313137931e-10,
+                "elapsed_s": 35.99944998510182,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 1.0180549172643563
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.1704659612914355
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.020159427434028286
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 0.004837720709086226
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 0.0017893892326549456
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 0.0008597762958846455
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 0.0005427241734884332
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 0.00040696269751766323
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 0.0002729362008754663
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 0.00014307454017389924
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 6.92619938082497e-05
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 2.8017960353314233e-05
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 1.0366391085606615e-05
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 3.262285650012113e-06
+                  },
+                  {
+                    "iteration": 70,
+                    "physical_relative_residual": 1.2182180392096431e-06
+                  },
+                  {
+                    "iteration": 75,
+                    "physical_relative_residual": 4.54784538192518e-07
+                  },
+                  {
+                    "iteration": 80,
+                    "physical_relative_residual": 1.414426955962625e-07
+                  },
+                  {
+                    "iteration": 85,
+                    "physical_relative_residual": 3.933861523099734e-08
+                  },
+                  {
+                    "iteration": 90,
+                    "physical_relative_residual": 1.0408744544368898e-08
+                  },
+                  {
+                    "iteration": 95,
+                    "physical_relative_residual": 2.9445713927280513e-09
+                  }
+                ],
+                "status": "passed"
+              }
+            ],
+            "directional_curvature": 37.15924868960735,
+            "status": "completed"
+          },
+          {
+            "call": 5,
+            "stages": [
+              {
+                "stage": 1,
+                "iterations": 70,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 5.177781351436706e-09,
+                "reduced_relative_residual": 1.601899121951801e-08,
+                "elapsed_s": 27.395201643928885,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.022545904761457698
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.0008103590763536829
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.00029283962450486783
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 8.378530338202053e-05
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 1.9045746940435828e-05
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 2.970125436340433e-06
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 2.019941426725592e-06
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 1.6858196793113618e-06
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 1.0686602870175597e-06
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 4.051175135201598e-07
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 3.238678253526334e-07
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 2.6001273312865194e-07
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 7.11896571610855e-08
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 1.0220542272219156e-08
+                  },
+                  {
+                    "iteration": 70,
+                    "physical_relative_residual": 5.177781351436706e-09
+                  }
+                ],
+                "status": "passed"
+              },
+              {
+                "stage": 2,
+                "iterations": 95,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 6.377667936339063e-09,
+                "reduced_relative_residual": 1.733432716826421e-09,
+                "elapsed_s": 36.45354780508205,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 1.2004427422482953
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.18507152644578695
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.026120099191924477
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 0.006291794546472176
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 0.00248816402881829
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 0.0012332910614138045
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 0.0007943067704198856
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 0.0005956486016648721
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 0.0003844017780764081
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 0.00020039803062256139
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 9.4918327160772e-05
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 3.993125654695944e-05
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 1.3684097953227953e-05
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 4.942100970179136e-06
+                  },
+                  {
+                    "iteration": 70,
+                    "physical_relative_residual": 1.8250265637896558e-06
+                  },
+                  {
+                    "iteration": 75,
+                    "physical_relative_residual": 6.238953825936634e-07
+                  },
+                  {
+                    "iteration": 80,
+                    "physical_relative_residual": 1.878868572480271e-07
+                  },
+                  {
+                    "iteration": 85,
+                    "physical_relative_residual": 5.313818144069797e-08
+                  },
+                  {
+                    "iteration": 90,
+                    "physical_relative_residual": 1.5338639092950242e-08
+                  },
+                  {
+                    "iteration": 95,
+                    "physical_relative_residual": 6.377667936339063e-09
+                  }
+                ],
+                "status": "passed"
+              }
+            ],
+            "directional_curvature": 73.90036023230414,
+            "status": "completed"
+          },
+          {
+            "call": 6,
+            "stages": [
+              {
+                "stage": 1,
+                "iterations": 65,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 7.919173434152347e-09,
+                "reduced_relative_residual": 2.8926333984793384e-08,
+                "elapsed_s": 25.94871426699683,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.016327838336349047
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.00063072297890555
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.0002164424442821793
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 6.825946433749516e-05
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 1.5021546684458633e-05
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 2.530833167312918e-06
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 1.5506292744289226e-06
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 1.4106987367029632e-06
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 8.802997940587202e-07
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 3.374486085632127e-07
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 2.558190165696534e-07
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 2.2492022177941273e-07
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 5.576775435733669e-08
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 7.919173434152347e-09
+                  }
+                ],
+                "status": "passed"
+              },
+              {
+                "stage": 2,
+                "iterations": 95,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 5.07226023397497e-09,
+                "reduced_relative_residual": 1.3906142043268181e-09,
+                "elapsed_s": 36.51629096386023,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.9828476600666649
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.16583943777075538
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.019990433997950186
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 0.004905626096351097
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 0.0019047422464853556
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 0.0009587009713320397
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 0.0006137129337436896
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 0.00045885951851123855
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 0.00030026328668217154
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 0.00015610857874274773
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 7.322753962175048e-05
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 3.0037268232669986e-05
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 1.0749065430801692e-05
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 3.875630469882596e-06
+                  },
+                  {
+                    "iteration": 70,
+                    "physical_relative_residual": 1.4656243983999099e-06
+                  },
+                  {
+                    "iteration": 75,
+                    "physical_relative_residual": 4.906126811722893e-07
+                  },
+                  {
+                    "iteration": 80,
+                    "physical_relative_residual": 1.4545123374801593e-07
+                  },
+                  {
+                    "iteration": 85,
+                    "physical_relative_residual": 4.062319215955927e-08
+                  },
+                  {
+                    "iteration": 90,
+                    "physical_relative_residual": 1.2025887074991504e-08
+                  },
+                  {
+                    "iteration": 95,
+                    "physical_relative_residual": 5.07226023397497e-09
+                  }
+                ],
+                "status": "passed"
+              }
+            ],
+            "directional_curvature": 63.98417048605552,
+            "status": "completed"
+          },
+          {
+            "call": 7,
+            "stages": [
+              {
+                "stage": 1,
+                "iterations": 65,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 4.749670337257478e-09,
+                "reduced_relative_residual": 1.5000206749375615e-08,
+                "elapsed_s": 25.427550588035956,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.011353077694159521
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.0007950000892695333
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.0002208399340408701
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 6.485946609767792e-05
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 1.5231381233531813e-05
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 2.4042775989686527e-06
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 1.876264044491893e-06
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 1.2612968890378312e-06
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 3.4219447249043175e-07
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 8.519429997038033e-08
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 9.233821818176754e-08
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 1.0960500300903892e-07
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 3.5223169764044565e-08
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 4.749670337257478e-09
+                  }
+                ],
+                "status": "passed"
+              },
+              {
+                "stage": 2,
+                "iterations": 95,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 4.671942094705509e-09,
+                "reduced_relative_residual": 1.1013610345065024e-09,
+                "elapsed_s": 36.01465787598863,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.8518849746046487
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.17743052147823785
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.013964525224352821
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 0.00343781473588345
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 0.0009348400115823681
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 0.00048300870579624024
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 0.00029085343609659453
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 0.00021613001040101426
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 0.00015153429894998886
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 7.061008430038337e-05
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 3.2423228543038306e-05
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 1.4741929076273021e-05
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 6.2031281520561596e-06
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 1.9866094194537557e-06
+                  },
+                  {
+                    "iteration": 70,
+                    "physical_relative_residual": 7.867110176577495e-07
+                  },
+                  {
+                    "iteration": 75,
+                    "physical_relative_residual": 2.474114151024379e-07
+                  },
+                  {
+                    "iteration": 80,
+                    "physical_relative_residual": 7.939283201885812e-08
+                  },
+                  {
+                    "iteration": 85,
+                    "physical_relative_residual": 2.4239352222765022e-08
+                  },
+                  {
+                    "iteration": 90,
+                    "physical_relative_residual": 1.014785845176121e-08
+                  },
+                  {
+                    "iteration": 95,
+                    "physical_relative_residual": 4.671942094705509e-09
+                  }
+                ],
+                "status": "passed"
+              }
+            ],
+            "directional_curvature": 48.153610787679895,
+            "status": "completed"
+          },
+          {
+            "call": 8,
+            "stages": [
+              {
+                "stage": 1,
+                "iterations": 65,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 6.460531793183507e-09,
+                "reduced_relative_residual": 2.129102114912163e-08,
+                "elapsed_s": 25.37447634898126,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.014539509927145965
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.0007463070285592065
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.00024175624232878666
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 6.754684027635478e-05
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 1.7057218682899767e-05
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 2.842315459467285e-06
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 1.9266638362444874e-06
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 1.4373737146766268e-06
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 5.405816299013039e-07
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 2.0873182304700415e-07
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 1.9669533451325066e-07
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 1.8340918197964476e-07
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 5.1474384619465196e-08
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 6.460531793183507e-09
+                  }
+                ],
+                "status": "passed"
+              },
+              {
+                "stage": 2,
+                "iterations": 95,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 6.357450815274648e-09,
+                "reduced_relative_residual": 1.662004229242249e-09,
+                "elapsed_s": 36.041738003026694,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.9286713546503379
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.14142039670234707
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.017639256779912574
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 0.004056582591896832
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 0.0015440337645452901
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 0.0007855711630208419
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 0.0005111073882241061
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 0.0003838059112845965
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 0.0002500407545382566
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 0.00012288459452751622
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 5.479823133089533e-05
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 2.4519045945736026e-05
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 9.105661240939157e-06
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 3.2489801535048224e-06
+                  },
+                  {
+                    "iteration": 70,
+                    "physical_relative_residual": 1.2193029731417628e-06
+                  },
+                  {
+                    "iteration": 75,
+                    "physical_relative_residual": 4.122514280817441e-07
+                  },
+                  {
+                    "iteration": 80,
+                    "physical_relative_residual": 1.2100576180443873e-07
+                  },
+                  {
+                    "iteration": 85,
+                    "physical_relative_residual": 3.726830059908578e-08
+                  },
+                  {
+                    "iteration": 90,
+                    "physical_relative_residual": 1.3428124944803463e-08
+                  },
+                  {
+                    "iteration": 95,
+                    "physical_relative_residual": 6.357450815274648e-09
+                  }
+                ],
+                "status": "passed"
+              }
+            ],
+            "directional_curvature": 52.75441062687298,
+            "status": "completed"
+          },
+          {
+            "call": 9,
+            "stages": [
+              {
+                "stage": 1,
+                "iterations": 65,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 3.880194263656518e-09,
+                "reduced_relative_residual": 1.4409718540759319e-08,
+                "elapsed_s": 25.61262242286466,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.009778159305106131
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.0006016424111672462
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.00016426792540912366
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 5.834399578209949e-05
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 1.005289075024829e-05
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 1.3595551679916454e-06
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 1.6356191418497154e-06
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 1.046355309340171e-06
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 2.929502900138167e-07
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 9.826145918800348e-08
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 1.2916306059830324e-07
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 1.1481709706860882e-07
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 2.5430837025461435e-08
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 3.880194263656518e-09
+                  }
+                ],
+                "status": "passed"
+              },
+              {
+                "stage": 2,
+                "iterations": 90,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 5.791068630788181e-09,
+                "reduced_relative_residual": 1.2789714895377936e-09,
+                "elapsed_s": 34.22653097193688,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.6846721678687617
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.15221544825905617
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.013535777695187734
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 0.003009179022719986
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 0.0008001326866670096
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 0.00038455615673593763
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 0.0001921110250615492
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 0.00013378083676940158
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 0.0001008432698459306
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 5.756388563445597e-05
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 3.1383964270197464e-05
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 1.3208981951321607e-05
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 4.999238819455594e-06
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 1.7199259605457077e-06
+                  },
+                  {
+                    "iteration": 70,
+                    "physical_relative_residual": 6.583964937369376e-07
+                  },
+                  {
+                    "iteration": 75,
+                    "physical_relative_residual": 2.2593498747293097e-07
+                  },
+                  {
+                    "iteration": 80,
+                    "physical_relative_residual": 6.5037210578491e-08
+                  },
+                  {
+                    "iteration": 85,
+                    "physical_relative_residual": 1.772499271778895e-08
+                  },
+                  {
+                    "iteration": 90,
+                    "physical_relative_residual": 5.791068630788181e-09
+                  }
+                ],
+                "status": "passed"
+              }
+            ],
+            "directional_curvature": 49.06859888009819,
+            "status": "completed"
+          },
+          {
+            "call": 10,
+            "stages": [
+              {
+                "stage": 1,
+                "iterations": 65,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 8.875555278676551e-09,
+                "reduced_relative_residual": 3.477992687705118e-08,
+                "elapsed_s": 25.3307322319597,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.014386284698111053
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.0007258653963192425
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.00020257184154172042
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 6.0705282124497174e-05
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 1.3361451456011437e-05
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 1.9432942149095563e-06
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 1.3137413369325028e-06
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 1.0496641783787753e-06
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 7.089606198267988e-07
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 2.5194562064427335e-07
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 2.2831505004249004e-07
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 1.822527945078093e-07
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 5.212130518704334e-08
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 8.875555278676551e-09
+                  }
+                ],
+                "status": "passed"
+              },
+              {
+                "stage": 2,
+                "iterations": 95,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 7.117937107329226e-09,
+                "reduced_relative_residual": 2.1170801320662954e-09,
+                "elapsed_s": 36.52068023500033,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 1.0374442515358382
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.20295347527197052
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.02118602185437986
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 0.005312031811660314
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 0.0018640864337726142
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 0.0009341270990298085
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 0.0005729249835573074
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 0.0004170223924132516
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 0.0002886329253893994
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 0.00014526306714476132
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 7.316515863367988e-05
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 2.914253851015423e-05
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 1.0574372270961845e-05
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 4.064320007787168e-06
+                  },
+                  {
+                    "iteration": 70,
+                    "physical_relative_residual": 1.4985887582693957e-06
+                  },
+                  {
+                    "iteration": 75,
+                    "physical_relative_residual": 4.55268488944083e-07
+                  },
+                  {
+                    "iteration": 80,
+                    "physical_relative_residual": 1.3759893585043054e-07
+                  },
+                  {
+                    "iteration": 85,
+                    "physical_relative_residual": 3.917074267958997e-08
+                  },
+                  {
+                    "iteration": 90,
+                    "physical_relative_residual": 1.5314345541151465e-08
+                  },
+                  {
+                    "iteration": 95,
+                    "physical_relative_residual": 7.117937107329226e-09
+                  }
+                ],
+                "status": "passed"
+              }
+            ],
+            "directional_curvature": 58.10240374543491,
+            "status": "completed"
+          },
+          {
+            "call": 11,
+            "stages": [
+              {
+                "stage": 1,
+                "iterations": 65,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 4.462248906889606e-09,
+                "reduced_relative_residual": 2.5037573167637464e-08,
+                "elapsed_s": 25.27769503206946,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.0062520623422244225
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.0004201340389876381
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 9.609666562649618e-05
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 3.233347356415036e-05
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 6.785561508255676e-06
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 9.17692500719426e-07
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 7.237152434243781e-07
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 5.189497678444584e-07
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 3.021025470130025e-07
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 1.2044857383141092e-07
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 1.0797639123818208e-07
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 9.071476787151586e-08
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 2.4340904524280087e-08
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 4.462248906889606e-09
+                  }
+                ],
+                "status": "passed"
+              },
+              {
+                "stage": 2,
+                "iterations": 90,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 9.454259715959255e-09,
+                "reduced_relative_residual": 2.1031744275413686e-09,
+                "elapsed_s": 34.2401218181476,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.777366944279307
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.12039976399340309
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.01340108837848536
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 0.00297673310663867
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 0.0010642941710159053
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 0.0005054696021302166
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 0.0003045108519619852
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 0.0002206425586277519
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 0.00015877017579717039
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 8.150632669450613e-05
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 4.028671463163423e-05
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 1.6884386236539357e-05
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 6.1298236191049825e-06
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 2.3647446338937447e-06
+                  },
+                  {
+                    "iteration": 70,
+                    "physical_relative_residual": 8.564891642281703e-07
+                  },
+                  {
+                    "iteration": 75,
+                    "physical_relative_residual": 2.7226004876087084e-07
+                  },
+                  {
+                    "iteration": 80,
+                    "physical_relative_residual": 7.752605529579338e-08
+                  },
+                  {
+                    "iteration": 85,
+                    "physical_relative_residual": 2.343394459744094e-08
+                  },
+                  {
+                    "iteration": 90,
+                    "physical_relative_residual": 9.454259715959255e-09
+                  }
+                ],
+                "status": "passed"
+              }
+            ],
+            "directional_curvature": 44.03314635835727,
+            "status": "completed"
+          },
+          {
+            "call": 12,
+            "stages": [
+              {
+                "stage": 1,
+                "iterations": 50,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 9.858832578874952e-09,
+                "reduced_relative_residual": 5.3601624516048945e-08,
+                "elapsed_s": 19.723540268838406,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.005780900711795505
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.0004859690759729926
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 7.113769021060986e-05
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 3.202675172095151e-05
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 3.7995197082072716e-06
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 6.958232429730218e-07
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 6.049128202443617e-07
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 4.225698160748752e-07
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 1.2095219530589475e-07
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 1.3335969377711285e-08
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 9.858832578874952e-09
+                  }
+                ],
+                "status": "passed"
+              },
+              {
+                "stage": 2,
+                "iterations": 90,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 3.4128172346471574e-09,
+                "reduced_relative_residual": 8.207117778114638e-10,
+                "elapsed_s": 34.12579952389933,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.858921515803694
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.18397706993488366
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.015921736889382747
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 0.0031251927595543475
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 0.000496363943175768
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 0.000173462480176387
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 6.745654752503502e-05
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 4.8334617282056404e-05
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 3.5780685540323774e-05
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 2.258238999770306e-05
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 9.39601103387189e-06
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 3.936228331582127e-06
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 1.7071744676190205e-06
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 7.275608600626184e-07
+                  },
+                  {
+                    "iteration": 70,
+                    "physical_relative_residual": 2.504599703262181e-07
+                  },
+                  {
+                    "iteration": 75,
+                    "physical_relative_residual": 7.53882423626994e-08
+                  },
+                  {
+                    "iteration": 80,
+                    "physical_relative_residual": 2.8044301877835598e-08
+                  },
+                  {
+                    "iteration": 85,
+                    "physical_relative_residual": 1.1680018484408767e-08
+                  },
+                  {
+                    "iteration": 90,
+                    "physical_relative_residual": 3.4128172346471574e-09
+                  }
+                ],
+                "status": "passed"
+              }
+            ],
+            "directional_curvature": 39.97134831769927,
+            "status": "completed"
+          },
+          {
+            "call": 13,
+            "stages": [
+              {
+                "stage": 1,
+                "iterations": 65,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 3.4980040479302404e-09,
+                "reduced_relative_residual": 2.1672336858491005e-08,
+                "elapsed_s": 25.126561949029565,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.006633237549796121
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.000498922106691541
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 7.856195096786463e-05
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 3.0190776001907616e-05
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 4.556316717764736e-06
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 9.520142312262273e-07
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 8.946271537195703e-07
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 6.191714050710876e-07
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 2.4766722013557416e-07
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 1.1945285105579633e-07
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 1.2205277935885894e-07
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 9.311535021964807e-08
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 2.2529158665818437e-08
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 3.4980040479302404e-09
+                  }
+                ],
+                "status": "passed"
+              },
+              {
+                "stage": 2,
+                "iterations": 90,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 8.06721962950267e-09,
+                "reduced_relative_residual": 1.7957282925285476e-09,
+                "elapsed_s": 34.005367441801354,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.9789052187980878
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.20740080757172735
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.016365650480090043
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 0.003922205146755279
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 0.0011394366789305383
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 0.000623187917544055
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 0.00036688135581468707
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 0.0002740401085684031
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 0.00018502906680727441
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 9.24661405377897e-05
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 4.540947764604333e-05
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 1.839196519791053e-05
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 7.10625195541513e-06
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 2.3527002424307694e-06
+                  },
+                  {
+                    "iteration": 70,
+                    "physical_relative_residual": 9.2360113182234e-07
+                  },
+                  {
+                    "iteration": 75,
+                    "physical_relative_residual": 2.959973045774078e-07
+                  },
+                  {
+                    "iteration": 80,
+                    "physical_relative_residual": 9.307513014357402e-08
+                  },
+                  {
+                    "iteration": 85,
+                    "physical_relative_residual": 2.6317610542322558e-08
+                  },
+                  {
+                    "iteration": 90,
+                    "physical_relative_residual": 8.06721962950267e-09
+                  }
+                ],
+                "status": "passed"
+              }
+            ],
+            "directional_curvature": 55.69298348126932,
+            "status": "completed"
+          },
+          {
+            "call": 14,
+            "stages": [
+              {
+                "stage": 1,
+                "iterations": 65,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 3.1426868227402764e-09,
+                "reduced_relative_residual": 2.819115313638821e-08,
+                "elapsed_s": 25.475282784784213,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.0056050134227029836
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.00038006417882951456
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 5.84152866399515e-05
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 1.75565570627347e-05
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 2.9797862930945958e-06
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 5.893556653176735e-07
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 4.1600360472620917e-07
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 3.115567597720818e-07
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 1.8062242133526788e-07
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 9.287186569973504e-08
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 7.302037132758106e-08
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 5.561920996011369e-08
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 1.626723245987677e-08
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 3.1426868227402764e-09
+                  }
+                ],
+                "status": "passed"
+              },
+              {
+                "stage": 2,
+                "iterations": 90,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 6.124123382553913e-09,
+                "reduced_relative_residual": 1.1763233789906114e-09,
+                "elapsed_s": 34.15091914101504,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.8783838277161796
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.15119763976150669
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.012861419875115028
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 0.0028606675444065037
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 0.0007562392465928707
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 0.000362474569186883
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 0.00021594477614255754
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 0.0001598163211764545
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 0.00011501167762037931
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 5.7769070880104156e-05
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 2.7471081714182928e-05
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 1.1943353749825413e-05
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 5.152685200998049e-06
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 1.6441490490612682e-06
+                  },
+                  {
+                    "iteration": 70,
+                    "physical_relative_residual": 6.052325862597758e-07
+                  },
+                  {
+                    "iteration": 75,
+                    "physical_relative_residual": 2.1927070913201155e-07
+                  },
+                  {
+                    "iteration": 80,
+                    "physical_relative_residual": 6.712773342402497e-08
+                  },
+                  {
+                    "iteration": 85,
+                    "physical_relative_residual": 1.7505403023115085e-08
+                  },
+                  {
+                    "iteration": 90,
+                    "physical_relative_residual": 6.124123382553913e-09
+                  }
+                ],
+                "status": "passed"
+              }
+            ],
+            "directional_curvature": 81.84062593920942,
+            "status": "completed"
+          },
+          {
+            "call": 15,
+            "stages": [
+              {
+                "stage": 1,
+                "iterations": 65,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 3.552393962848248e-09,
+                "reduced_relative_residual": 2.8977845268778073e-08,
+                "elapsed_s": 25.333245408022776,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.006002002514798743
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.0004269865731472391
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 5.4338812137698706e-05
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 1.6784310338890373e-05
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 3.0250883828638957e-06
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 7.243723631021434e-07
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 4.438484633468025e-07
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 3.18168444485701e-07
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 2.0306692780379067e-07
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 1.1276070002551088e-07
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 6.748215592140472e-08
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 4.2392480501228955e-08
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 1.4887925206440048e-08
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 3.552393962848248e-09
+                  }
+                ],
+                "status": "passed"
+              },
+              {
+                "stage": 2,
+                "iterations": 90,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 7.272870369460964e-09,
+                "reduced_relative_residual": 1.4579358375644255e-09,
+                "elapsed_s": 34.413195595145226,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.9413541596739644
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.1904179098010714
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.016822992936919422
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 0.003378062192867665
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 0.0009590350329358632
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 0.0005031312010772266
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 0.0002890178591675139
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 0.00021388383227403574
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 0.00015065099874695485
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 7.474007706987886e-05
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 3.485092946682768e-05
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 1.4946855025486821e-05
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 6.254945990258531e-06
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 1.9726684047861503e-06
+                  },
+                  {
+                    "iteration": 70,
+                    "physical_relative_residual": 7.648088023635816e-07
+                  },
+                  {
+                    "iteration": 75,
+                    "physical_relative_residual": 2.723943682406334e-07
+                  },
+                  {
+                    "iteration": 80,
+                    "physical_relative_residual": 8.210849159278369e-08
+                  },
+                  {
+                    "iteration": 85,
+                    "physical_relative_residual": 2.273690848599733e-08
+                  },
+                  {
+                    "iteration": 90,
+                    "physical_relative_residual": 7.272870369460964e-09
+                  }
+                ],
+                "status": "passed"
+              }
+            ],
+            "directional_curvature": 97.64355290633745,
+            "status": "completed"
+          },
+          {
+            "call": 16,
+            "stages": [
+              {
+                "stage": 1,
+                "iterations": 65,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 3.0685719774173353e-09,
+                "reduced_relative_residual": 2.3737028087778486e-08,
+                "elapsed_s": 25.403884021099657,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.005642779631432838
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.00040967582203993875
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 5.0118918272539954e-05
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 1.4685889934457445e-05
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 2.7255652176849758e-06
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 6.489048258643562e-07
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 3.825879994969189e-07
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 2.7834427488418877e-07
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 1.6004691705653314e-07
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 9.805644929132911e-08
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 6.613795962355846e-08
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 4.6965405895630176e-08
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 1.3842387516181896e-08
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 3.0685719774173353e-09
+                  }
+                ],
+                "status": "passed"
+              },
+              {
+                "stage": 2,
+                "iterations": 90,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 6.192479068912231e-09,
+                "reduced_relative_residual": 1.2291018522459835e-09,
+                "elapsed_s": 34.36025462602265,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.9248327399825407
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.15867352900483891
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.013094972184412974
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 0.002957877164649356
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 0.0008454952939545418
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 0.0003916542184461204
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 0.00023821730662547744
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 0.00017807443785257862
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 0.0001242385727226175
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 6.426680979839022e-05
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 2.926480111764693e-05
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 1.2610828847353801e-05
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 5.516717114347843e-06
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 1.6761423946078204e-06
+                  },
+                  {
+                    "iteration": 70,
+                    "physical_relative_residual": 6.336684813857003e-07
+                  },
+                  {
+                    "iteration": 75,
+                    "physical_relative_residual": 2.262663955296019e-07
+                  },
+                  {
+                    "iteration": 80,
+                    "physical_relative_residual": 6.995860004739805e-08
+                  },
+                  {
+                    "iteration": 85,
+                    "physical_relative_residual": 2.076392159035337e-08
+                  },
+                  {
+                    "iteration": 90,
+                    "physical_relative_residual": 6.192479068912231e-09
+                  }
+                ],
+                "status": "passed"
+              }
+            ],
+            "directional_curvature": 74.37820961893112,
+            "status": "completed"
+          },
+          {
+            "call": 17,
+            "stages": [
+              {
+                "stage": 1,
+                "iterations": 65,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 2.6037544908357487e-09,
+                "reduced_relative_residual": 2.1178917725521853e-08,
+                "elapsed_s": 25.65539338486269,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.006056640337519111
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.00043626926811528066
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 5.9697341074874433e-05
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 1.971128773675262e-05
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 3.131049735660216e-06
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 9.125337074031077e-07
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 7.656781607156686e-07
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 3.450950745876034e-07
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 9.630930320389604e-08
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 5.3904112955434464e-08
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 4.677926878217093e-08
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 4.412906767285132e-08
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 1.2958334232054766e-08
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 2.6037544908357487e-09
+                  }
+                ],
+                "status": "passed"
+              },
+              {
+                "stage": 2,
+                "iterations": 90,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 9.048490200271704e-09,
+                "reduced_relative_residual": 1.8088292017757611e-09,
+                "elapsed_s": 34.34379401593469,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.7737056808248687
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.17209144693508027
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.01572204949307956
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 0.0033093558445178046
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 0.0007484823097101595
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 0.00034530361829312794
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 0.00016440934525315228
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 0.00011721611785086775
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 8.720901047536928e-05
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 5.043605238508622e-05
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 2.5614255295236583e-05
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 1.1356992809888753e-05
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 4.79514415711707e-06
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 1.6000950513508405e-06
+                  },
+                  {
+                    "iteration": 70,
+                    "physical_relative_residual": 5.956427422700198e-07
+                  },
+                  {
+                    "iteration": 75,
+                    "physical_relative_residual": 2.1859722353541304e-07
+                  },
+                  {
+                    "iteration": 80,
+                    "physical_relative_residual": 6.752803790040309e-08
+                  },
+                  {
+                    "iteration": 85,
+                    "physical_relative_residual": 2.151333581077155e-08
+                  },
+                  {
+                    "iteration": 90,
+                    "physical_relative_residual": 9.048490200271704e-09
+                  }
+                ],
+                "status": "passed"
+              }
+            ],
+            "directional_curvature": 65.8098747349643,
+            "status": "completed"
+          },
+          {
+            "call": 18,
+            "stages": [
+              {
+                "stage": 1,
+                "iterations": 65,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 3.852471324176344e-09,
+                "reduced_relative_residual": 2.802791680897038e-08,
+                "elapsed_s": 25.190217876108363,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.008011349289568684
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.0005211579589086947
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 7.642311087793453e-05
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 2.5186913689657956e-05
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 4.493391684558551e-06
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 1.323197694883862e-06
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 1.0708666319101295e-06
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 4.805854141586703e-07
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 1.7759330364502298e-07
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 1.1173170201162005e-07
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 8.814999482765086e-08
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 7.416841442397774e-08
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 1.9690609311748533e-08
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 3.852471324176344e-09
+                  }
+                ],
+                "status": "passed"
+              },
+              {
+                "stage": 2,
+                "iterations": 95,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 6.386914876971174e-09,
+                "reduced_relative_residual": 1.3472516932880133e-09,
+                "elapsed_s": 35.88745805900544,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.9564631990148375
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.23927184144729738
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.02123039996754836
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 0.0042834484873416154
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 0.0011287222029406404
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 0.0005668300451377197
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 0.00031792525966632153
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 0.00022837194884104645
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 0.00016747939634246454
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 8.180375993030078e-05
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 4.140890490279842e-05
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 1.7174625484017586e-05
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 6.675325730081174e-06
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 2.420370568690565e-06
+                  },
+                  {
+                    "iteration": 70,
+                    "physical_relative_residual": 9.235676796062602e-07
+                  },
+                  {
+                    "iteration": 75,
+                    "physical_relative_residual": 3.059791017395096e-07
+                  },
+                  {
+                    "iteration": 80,
+                    "physical_relative_residual": 9.869203095288362e-08
+                  },
+                  {
+                    "iteration": 85,
+                    "physical_relative_residual": 3.1833572967090016e-08
+                  },
+                  {
+                    "iteration": 90,
+                    "physical_relative_residual": 1.46130965303989e-08
+                  },
+                  {
+                    "iteration": 95,
+                    "physical_relative_residual": 6.386914876971174e-09
+                  }
+                ],
+                "status": "passed"
+              }
+            ],
+            "directional_curvature": 54.38700193334466,
+            "status": "completed"
+          },
+          {
+            "call": 19,
+            "stages": [
+              {
+                "stage": 1,
+                "iterations": 65,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 3.230038890240965e-09,
+                "reduced_relative_residual": 2.369389724920275e-08,
+                "elapsed_s": 25.49803157709539,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.005897083654704356
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.0003776857059966008
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 5.871990907278665e-05
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 1.6196922076184357e-05
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 3.7433023820167892e-06
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 1.1769096265701162e-06
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 8.129326842802788e-07
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 3.464736975251157e-07
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 1.438494765037727e-07
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 9.297391823593006e-08
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 6.920350836468006e-08
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 5.105102951707729e-08
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 1.2994937626544935e-08
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 3.230038890240965e-09
+                  }
+                ],
+                "status": "passed"
+              },
+              {
+                "stage": 2,
+                "iterations": 90,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 9.168639886732314e-09,
+                "reduced_relative_residual": 2.037701556310437e-09,
+                "elapsed_s": 34.18859025486745,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.6571381134574952
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.1150984313058685
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.010295998315711319
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 0.00216774300477452
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 0.0006609394061212136
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 0.0003215072112350559
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 0.00018900989251063052
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 0.0001374976847110383
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 0.00010074798439038074
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 4.6897207223470434e-05
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 2.26177706509737e-05
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 9.376444675495144e-06
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 3.794729411533485e-06
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 1.37304436032347e-06
+                  },
+                  {
+                    "iteration": 70,
+                    "physical_relative_residual": 5.208040739090196e-07
+                  },
+                  {
+                    "iteration": 75,
+                    "physical_relative_residual": 1.7115155541038262e-07
+                  },
+                  {
+                    "iteration": 80,
+                    "physical_relative_residual": 5.5596356306301644e-08
+                  },
+                  {
+                    "iteration": 85,
+                    "physical_relative_residual": 1.9663713707619868e-08
+                  },
+                  {
+                    "iteration": 90,
+                    "physical_relative_residual": 9.168639886732314e-09
+                  }
+                ],
+                "status": "passed"
+              }
+            ],
+            "directional_curvature": 71.20153816739162,
+            "status": "completed"
+          },
+          {
+            "call": 20,
+            "stages": [
+              {
+                "stage": 1,
+                "iterations": 60,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 7.190656720680826e-09,
+                "reduced_relative_residual": 5.386007088218708e-08,
+                "elapsed_s": 23.486459837062284,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.005966610000922472
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.00045136052113563447
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 4.888544977766894e-05
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 1.4935420404215895e-05
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 2.915644507136574e-06
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 1.178362604880218e-06
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 7.236896354452392e-07
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 2.669228871090787e-07
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 5.5059867710254377e-08
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 2.4525365426819502e-08
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 1.9907731544262277e-08
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 1.787023046192209e-08
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 7.190656720680826e-09
+                  }
+                ],
+                "status": "passed"
+              },
+              {
+                "stage": 2,
+                "iterations": 90,
+                "scipy_info": "fresh_physical_target",
+                "fresh_physical_relative_residual": 5.118062659740948e-09,
+                "reduced_relative_residual": 1.1286068102940705e-09,
+                "elapsed_s": 34.17823984101415,
+                "checkpoints": [
+                  {
+                    "iteration": 1,
+                    "physical_relative_residual": 0.8196035539579641
+                  },
+                  {
+                    "iteration": 5,
+                    "physical_relative_residual": 0.1932382065721616
+                  },
+                  {
+                    "iteration": 10,
+                    "physical_relative_residual": 0.019137594686829518
+                  },
+                  {
+                    "iteration": 15,
+                    "physical_relative_residual": 0.003220773587092623
+                  },
+                  {
+                    "iteration": 20,
+                    "physical_relative_residual": 0.0004686305660421637
+                  },
+                  {
+                    "iteration": 25,
+                    "physical_relative_residual": 0.00014677274874043885
+                  },
+                  {
+                    "iteration": 30,
+                    "physical_relative_residual": 5.415408675158566e-05
+                  },
+                  {
+                    "iteration": 35,
+                    "physical_relative_residual": 2.730735575706343e-05
+                  },
+                  {
+                    "iteration": 40,
+                    "physical_relative_residual": 1.0381738150571641e-05
+                  },
+                  {
+                    "iteration": 45,
+                    "physical_relative_residual": 4.8871532893077735e-06
+                  },
+                  {
+                    "iteration": 50,
+                    "physical_relative_residual": 1.6168960994257608e-06
+                  },
+                  {
+                    "iteration": 55,
+                    "physical_relative_residual": 1.0210049461712785e-06
+                  },
+                  {
+                    "iteration": 60,
+                    "physical_relative_residual": 7.3812145090508e-07
+                  },
+                  {
+                    "iteration": 65,
+                    "physical_relative_residual": 5.203708393935773e-07
+                  },
+                  {
+                    "iteration": 70,
+                    "physical_relative_residual": 2.2013434496598428e-07
+                  },
+                  {
+                    "iteration": 75,
+                    "physical_relative_residual": 8.250627334316878e-08
+                  },
+                  {
+                    "iteration": 80,
+                    "physical_relative_residual": 3.8579015508306694e-08
+                  },
+                  {
+                    "iteration": 85,
+                    "physical_relative_residual": 1.6160629394403894e-08
+                  },
+                  {
+                    "iteration": 90,
+                    "physical_relative_residual": 5.118062659740948e-09
+                  }
+                ],
+                "status": "passed"
+              }
+            ],
+            "directional_curvature": 68.55963400714359,
+            "status": "completed"
+          }
+        ],
+        "elapsed_s": 1279.217758785002,
+        "outer": {
+          "converged": false,
+          "iterations": 20,
+          "fresh_relative_residual": 0.9926712824111525,
+          "elapsed_s": 1258.3789202091284,
+          "checkpoints": [
+            {
+              "iteration": 1,
+              "fresh_relative_residual": 0.9992068468876898,
+              "elapsed_s": 72.28260993608274,
+              "captured_relative_residual": 0.9992068468876898,
+              "action_calls": 3
+            },
+            {
+              "iteration": 2,
+              "fresh_relative_residual": 0.999076687816796,
+              "elapsed_s": 137.01253356598318,
+              "captured_relative_residual": 0.999076687816796,
+              "action_calls": 5
+            },
+            {
+              "iteration": 3,
+              "fresh_relative_residual": 0.999075830218353,
+              "elapsed_s": 200.30888897413388,
+              "captured_relative_residual": 0.999075830218353,
+              "action_calls": 7
+            },
+            {
+              "iteration": 4,
+              "fresh_relative_residual": 0.9989930712380815,
+              "elapsed_s": 263.11340198502876,
+              "captured_relative_residual": 0.9989930712380815,
+              "action_calls": 9
+            },
+            {
+              "iteration": 5,
+              "fresh_relative_residual": 0.9989587108684244,
+              "elapsed_s": 328.5413581870962,
+              "captured_relative_residual": 0.9989587108684244,
+              "action_calls": 11
+            },
+            {
+              "iteration": 6,
+              "fresh_relative_residual": 0.9988267416111783,
+              "elapsed_s": 392.6369990131352,
+              "captured_relative_residual": 0.9988267416111783,
+              "action_calls": 13
+            },
+            {
+              "iteration": 7,
+              "fresh_relative_residual": 0.998573261576979,
+              "elapsed_s": 455.7823050681036,
+              "captured_relative_residual": 0.998573261576979,
+              "action_calls": 15
+            },
+            {
+              "iteration": 8,
+              "fresh_relative_residual": 0.9985533239508074,
+              "elapsed_s": 518.9699134919792,
+              "captured_relative_residual": 0.9985533239508074,
+              "action_calls": 17
+            },
+            {
+              "iteration": 9,
+              "fresh_relative_residual": 0.9985410974656443,
+              "elapsed_s": 580.6536997919902,
+              "captured_relative_residual": 0.9985410974656443,
+              "action_calls": 19
+            },
+            {
+              "iteration": 10,
+              "fresh_relative_residual": 0.9985391095167385,
+              "elapsed_s": 644.532189443009,
+              "captured_relative_residual": 0.9985391095167385,
+              "action_calls": 21
+            },
+            {
+              "iteration": 11,
+              "fresh_relative_residual": 0.9984751518341425,
+              "elapsed_s": 706.0355187430978,
+              "captured_relative_residual": 0.9984751518341425,
+              "action_calls": 23
+            },
+            {
+              "iteration": 12,
+              "fresh_relative_residual": 0.9982557928445536,
+              "elapsed_s": 761.9615823631175,
+              "captured_relative_residual": 0.9982557928445536,
+              "action_calls": 25
+            },
+            {
+              "iteration": 13,
+              "fresh_relative_residual": 0.9982179779078965,
+              "elapsed_s": 823.1967618579511,
+              "captured_relative_residual": 0.9982179779078965,
+              "action_calls": 27
+            },
+            {
+              "iteration": 14,
+              "fresh_relative_residual": 0.9981817851015726,
+              "elapsed_s": 885.0379389389418,
+              "captured_relative_residual": 0.9981817851015726,
+              "action_calls": 29
+            },
+            {
+              "iteration": 15,
+              "fresh_relative_residual": 0.9980821337957065,
+              "elapsed_s": 947.0759271380957,
+              "captured_relative_residual": 0.9980821337957065,
+              "action_calls": 31
+            },
+            {
+              "iteration": 16,
+              "fresh_relative_residual": 0.9976170458176106,
+              "elapsed_s": 1009.2166199709754,
+              "captured_relative_residual": 0.9976170458176106,
+              "action_calls": 33
+            },
+            {
+              "iteration": 17,
+              "fresh_relative_residual": 0.9966351693201272,
+              "elapsed_s": 1071.672652286943,
+              "captured_relative_residual": 0.9966351693201272,
+              "action_calls": 35
+            },
+            {
+              "iteration": 18,
+              "fresh_relative_residual": 0.9956162626074905,
+              "elapsed_s": 1135.2725287301,
+              "captured_relative_residual": 0.9956162626074905,
+              "action_calls": 37
+            },
+            {
+              "iteration": 19,
+              "fresh_relative_residual": 0.9944322811994817,
+              "elapsed_s": 1197.5919083289336,
+              "captured_relative_residual": 0.9944322811994817,
+              "action_calls": 39
+            },
+            {
+              "iteration": 20,
+              "fresh_relative_residual": 0.9926712824111525,
+              "elapsed_s": 1257.8919350961223,
+              "captured_relative_residual": 0.9926712824111525,
+              "action_calls": 41
+            }
+          ],
+          "status": "outer_limit",
+          "captured_action_calls": 42,
+          "saved_checkpoint": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/national_chain_H_v1/latest_actual_H0.npy"
+        },
+        "original_fresh_relative_residual": 0.9926712824111518,
+        "gpu_vs_original_cpu_action_discrepancy_relative_rhs": 1.6554325107601423e-13,
+        "original_objective": -3.1705436960908275e-05,
+        "converged": false,
+        "peak_host_rss_bytes": 14854148096,
+        "gpu_peak_reserved_bytes": 2795503616
+      }
+    },
+    "energy_solver_candidate/national_energy_H0_registration.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/energy_solver_candidate/national_energy_H0_registration.json",
+      "bytes": 4932,
+      "sha256": "c21e9da9c46dab75e5bca4798da49ab1b0ca1e53059d8d626b1bb6f0638e4319",
+      "receipt": {
+        "schema": "bodily_energy_H0_registration/1",
+        "status": "registered_before_run",
+        "source_bindings": {
+          "M": {
+            "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/operator/M_p1.npz",
+            "bytes": 703850261
+          },
+          "S": {
+            "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/operator/S_p1.npz",
+            "bytes": 703850261
+          },
+          "R": {
+            "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_readiness/observation/R_network.npz",
+            "bytes": 198822989
+          },
+          "rhs": {
+            "path": "/media/jubooz/DISK_1/landscape_bodily_solver_20270101/h68/rhs_H4.npy",
+            "bytes": 548372320
+          },
+          "bodily_chain_inverse.py": {
+            "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_chain_inverse.py",
+            "bytes": 5824,
+            "sha256": "68b48e92e5ac5c4afa3ca3bb03ff123fad19ce60c2c1cb7e028d0c7b5f6805c4"
+          },
+          "bodily_stable_chain_preconditioner.py": {
+            "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_stable_chain_preconditioner.py",
+            "bytes": 17105,
+            "sha256": "5c315dcb4a4616159b3342a2876f19a548e2b3e3847237a62f67fbb8886ecc99"
+          },
+          "bodily_chain_auxiliary_probe.py": {
+            "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_chain_auxiliary_probe.py",
+            "bytes": 12297,
+            "sha256": "0067ebdcec394ff15d7dfdd8bcff6ecc54c53fada9a0289518069d92356c3213"
+          },
+          "bodily_metric_operator.py": {
+            "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_metric_operator.py",
+            "bytes": 16977,
+            "sha256": "474a4acfbbeda65da8b572b6f6e6d225478b8b1e5e43db398c65a8c14512132e"
+          },
+          "bodily_energy_solver.py": {
+            "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_energy_solver.py",
+            "bytes": 7185,
+            "sha256": "54671b6101ae874e0721e393e392caa9ce7810f2c822d1e3854efbd122fd6aac"
+          },
+          "bodily_energy_probe.py": {
+            "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_energy_probe.py",
+            "bytes": 12598,
+            "sha256": "bc7d8ad688bd5bf9d7a5090171cfce731aa47651e09c83bf7b58a76fcc1ece30"
+          },
+          "bodily_chain_preconditioner.py": {
+            "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_chain_preconditioner.py",
+            "bytes": 14510,
+            "sha256": "344b12eeb924b9ed094f130d9c20ab21b27311df8edf9fb90f3008552447ee87"
+          }
+        },
+        "n": 17136631,
+        "kappa": 0.001,
+        "lambda": 110.0333503301481,
+        "rhs_norm": 0.0002674286424885181,
+        "output": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/energy_solver_candidate/national_energy_H0_v1",
+        "q_column": 0,
+        "q_count": 64,
+        "maxiter": 20,
+        "rtol": 1e-08,
+        "inner_rtol": 1e-08,
+        "inner_maxiter": 200,
+        "cpu_threads": 8,
+        "min_available_host_bytes": 42949672960,
+        "minimum_headroom_bytes": 17179869184,
+        "max_wall_seconds": 5400,
+        "source_file_bytes": 2154982327,
+        "logical_source_read_allowance_bytes": 2300000000,
+        "output_forecast_bytes": 350000000,
+        "full_training": false,
+        "gpu_used": false,
+        "original_mass_rtol": 1e-13,
+        "coordinator_safeguard": "provisional 5400s wall, 40GiB admission, 16GiB headroom; not a user monetary cap",
+        "conditional_admission": "Only coordinator may launch after current FGMRES20 fails and method reviews pass",
+        "seed": 20270101,
+        "configuration_state": "Q=0 conditional H0 qualification only",
+        "content_column": 0,
+        "forecast_peak_host_bytes": 21474836480,
+        "forecast_wall_seconds": 2400,
+        "registered_utc": "2027-01-01T19:09:26.513187+00:00",
+        "admission": "Coordinator admitted one finite scalar comparison after completed FGMRES20 non-convergence, actual Fable review/dispositions, source validation and independent physical-operator fixture.",
+        "previous_candidate": {
+          "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/national_chain_H_v1/receipt.json",
+          "original_residual": 0.9926712824111518,
+          "original_objective": -3.1705436960908275e-05,
+          "elapsed_s": 1279.217758785002
+        },
+        "method_review": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/energy_solver_review/dispositions.json",
+        "independent_fixture": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/energy_solver_candidate/coordinator_fixture_receipt.json",
+        "protected_outcome_reads": 0,
+        "final_stop": "At20steps, numerical failure or fresh original-H1e-8 convergence: save findings. No implicit successor, fullQ or fullfield fit."
+      }
+    },
+    "energy_solver_candidate/preparation_receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/energy_solver_candidate/preparation_receipt.json",
+      "bytes": 1534,
+      "sha256": "ccc8934f4e5c2336d7073f12bb94deab3bf271325160dfc2d37c16e81a89b0ff",
+      "receipt": {
+        "schema": "bodily_energy_H0_preparation/1",
+        "status": "prepared_not_launched",
+        "registration": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/energy_solver_candidate/national_energy_H0_registration.json",
+        "driver": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_energy_probe.py",
+        "driver_sha256": "e1554e6348db1428979d88985ded8ace7ff96d46ea534ff3d2d479c446559e86",
+        "solver_sha256": "54671b6101ae874e0721e393e392caa9ce7810f2c822d1e3854efbd122fd6aac",
+        "core_test_sha256": "f49936d5105acb56f8100268f2351d0e1d7dd8708407ff667c616fab00acc3a9",
+        "national_source_bytes_read": 0,
+        "national_execution": false,
+        "gpu_used": false,
+        "test_results": {
+          "first_driver_attempt": "failed at source byte-count validation before solver work",
+          "diagnosed_retry": "five core fixtures and injected two-node driver fixture passed",
+          "post_test_change": "fixed national data and output paths in registration validator; not rerun under one-retry limit"
+        },
+        "source_read_account": {
+          "allowance_bytes": 100000,
+          "conservative_estimate_bytes": 170000,
+          "exact_bytes_known": false,
+          "status": "exceeded_allowance",
+          "note": "Combined named source inspection and hash reads across preparation and retry; imports/cache reads were not instrumented. Budget breach is separate from numerical correctness."
+        },
+        "conditional_admission": "Coordinator only, after current FGMRES20 outcome and review dispositions."
+      }
+    },
+    "energy_solver_candidate/coordinator_fixture_receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/energy_solver_candidate/coordinator_fixture_receipt.json",
+      "bytes": 1543,
+      "sha256": "9fae6ff5c22da32f47f6143f53c18d080065bae319828ac4aec06af31d424aa6",
+      "receipt": {
+        "status": "passed",
+        "fixture": "three-node physical consistent-mass/stiffness/R, exact chain AMG preconditioner, dense original-H oracle",
+        "original_dense_relative_residual": 1.1439833963075877e-13,
+        "relative_forward_error": 2.536815002607794e-13,
+        "objective": -0.009381996232642322,
+        "outer_iterations": 3,
+        "actions": 11,
+        "preconditioner_calls": 3,
+        "time_s": 2.511336197843775,
+        "peak_rss_bytes": 4136120320,
+        "national_data_payload_reads": 0,
+        "national_registration_validation": "passed including seed/source byte totals; wrong-path rejection passed",
+        "national_convergence_claimed": false,
+        "implementation_corrections": [
+          "seed20270101 supplied for build_amg",
+          "source total derived from actual source bindings",
+          "chain helper dependency bound"
+        ],
+        "source_bindings": {
+          "bodily_chain_inverse.py": "68b48e92e5ac5c4afa3ca3bb03ff123fad19ce60c2c1cb7e028d0c7b5f6805c4",
+          "bodily_stable_chain_preconditioner.py": "5c315dcb4a4616159b3342a2876f19a548e2b3e3847237a62f67fbb8886ecc99",
+          "bodily_chain_auxiliary_probe.py": "0067ebdcec394ff15d7dfdd8bcff6ecc54c53fada9a0289518069d92356c3213",
+          "bodily_metric_operator.py": "474a4acfbbeda65da8b572b6f6e6d225478b8b1e5e43db398c65a8c14512132e",
+          "bodily_energy_solver.py": "54671b6101ae874e0721e393e392caa9ce7810f2c822d1e3854efbd122fd6aac",
+          "bodily_energy_probe.py": "bc7d8ad688bd5bf9d7a5090171cfce731aa47651e09c83bf7b58a76fcc1ece30",
+          "bodily_chain_preconditioner.py": "344b12eeb924b9ed094f130d9c20ab21b27311df8edf9fb90f3008552447ee87"
+        }
+      }
+    },
+    "energy_solver_review/dispositions.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/energy_solver_review/dispositions.json",
+      "bytes": 1474,
+      "sha256": "74d1af57509b9606907c770a36535e74a2b2edee4d4f6ee99f4b1b635ea5a36e",
+      "receipt": {
+        "status": "actual_fable_review_disposed_before_possible_national_admission",
+        "session_id": "69e5ffa9-bb14-4db9-89ac-98e13e635bc1",
+        "accepted": [
+          "Refuse an existing checkpoint before initializing zero.",
+          "Remove unused action-vector state and recount live buffers.",
+          "Retain CPU original consistent-mass action for this finite comparison; measure cost.",
+          "State rounded fallback recovery, no bitwise restoration claim.",
+          "Log per-application directional Rayleigh diagnostic, with no single-operator condition-number claim."
+        ],
+        "not_adopted": [
+          "Replacing fresh H(actual representable increment) with only a residual-drift monitor.",
+          "Across varying preconditioners, observed ratio spread is not a bound on one fixed national preconditioned operator.",
+          "Objective/residual trends do not uniquely identify the cause or certify viability.",
+          "One failed-iterate CPU/GPU comparison does not establish accuracy everywhere."
+        ],
+        "candidate_authority": "One finite scalar comparison only after current registered run finishes without convergence, implementation/source/resource checks and registration. No fullQ/fulltraining admission.",
+        "requested_words": 450,
+        "actual_words": 541,
+        "wall_seconds": 38.59663840290159,
+        "incremental_cli_list_price_estimate_usd": 0.25158560000000074,
+        "cumulative_cli_list_price_estimate_usd": 4.0157750000000005,
+        "actual_account_charges_verified": false,
+        "protected_outcome_reads": 0
+      }
     }
   },
   "source_bindings": {
@@ -4135,12 +7955,23 @@
     "scripts/landscape_qualification/national/test_bodily_chain_inverse.py": {
       "sha256": "5d799f9ab5d5b295ddbf6ba65bbe44ffda5e4f08005971033a294f50de06cb4f",
       "bytes": 4944
+    },
+    "scripts/landscape_qualification/national/bodily_energy_solver.py": {
+      "bytes": 7185,
+      "sha256": "54671b6101ae874e0721e393e392caa9ce7810f2c822d1e3854efbd122fd6aac"
+    },
+    "scripts/landscape_qualification/national/bodily_energy_probe.py": {
+      "bytes": 12598,
+      "sha256": "bc7d8ad688bd5bf9d7a5090171cfce731aa47651e09c83bf7b58a76fcc1ece30"
+    },
+    "scripts/landscape_qualification/national/test_bodily_energy_solver.py": {
+      "bytes": 4266,
+      "sha256": "f49936d5105acb56f8100268f2351d0e1d7dd8708407ff667c616fab00acc3a9"
     }
   },
   "running": [
-    "Registered20step accurate-chain actual H0 diagnostic",
-    "Same-date neighboring network source acquisition",
-    "Low-memory energy-minimizing solver candidate implementation; no national run"
+    "Registered20step original-CPU energy-minimizing actual H0 comparison",
+    "Same-date neighboring network source acquisition"
   ],
   "remaining": [
     "Converged original H and coupled Q paths",
@@ -4148,5 +7979,5 @@
     "Complete optimizer readiness and measured duration before fulltrainingdecision"
   ],
   "caution": "The fixed-cycle gate failed. Accurate B probes do not establish H convergence. Source polygon mismatch does not establish every nearest-road connection.",
-  "updated_utc": "2027-01-01T18:54:05.325903+00:00"
+  "updated_utc": "2027-01-01T19:10:15.129616+00:00"
 }
