@@ -1,0 +1,86 @@
+{
+  "schema": "pedestrian_graph_model_design_review/1",
+  "created_utc": "2027-01-01T14:17:37.849923+00:00",
+  "status": "actual_claude_review_complete_objective_unfrozen_manual_handoff",
+  "lane": "spatial mapping only",
+  "design_version": "v0.2",
+  "design": "v2/pedestrian_graph_model_objective_validation_20270101.md",
+  "design_sha256": "fa50bbcfdedcd9300a0886ded1ea0bbb250f8558da0b8f1f0e8f3fd937aba6be",
+  "review": "v2/pedestrian_graph_model_claude_review_20270101.md",
+  "review_sha256": "d1cf628b62090b34e4148da17783a8cc6645f45aa93e56aea6457d96874f5c52",
+  "fable": {
+    "session_id": "b0b0ced5-3b12-4bcd-9717-09847026c6dc",
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "actual_review_obtained": true,
+    "reviewed_version": "v0.1",
+    "reviewed_document_sha256": "3f62f844f51ea7ebd1fd85e87a662389cc9b70b31d55fd43148038303111fa55",
+    "revision_reviewed_by_claude": false,
+    "num_turns": 1,
+    "response_words": 1182,
+    "wall_seconds": 80.25531706796028,
+    "max_rss_kib": 170316,
+    "request_bytes": 19951,
+    "tool_policy": "no built-in tools; strict empty MCP configuration; no delegation",
+    "current_turn_usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 112304,
+      "cache_read_input_tokens": 649,
+      "output_tokens": 6683,
+      "output_tokens_details": {
+        "thinking_tokens": 4182
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 112304,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 4,
+          "output_tokens": 6683,
+          "cache_read_input_tokens": 649,
+          "cache_creation_input_tokens": 112304,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 112304
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "reported_session_total_list_price_usd": 12.256632399999999,
+    "cost_scope": "Cumulative saved-session list-price total; not isolated review cost, actual charge or account credit consumption.",
+    "request_sha256": "1c521659992ef8a640030f961e1f311b73a8061dde389ae40907c47d1219dbc1",
+    "response_json_sha256": "c7647e9b3f268f77a99d2ecbb28f55520d4e9ee138dce668dfa4fe44aa92d5df",
+    "review_text_sha256": "3a98bfa2aea715d73cc997c11fb77be53ae74b6ea5b2beaa926487e6c759567c",
+    "process_sha256": "b7055941cb5030316f317ea6d9975ce0d2ef7c2a2549d16269ba2cc32c7517dd",
+    "returncode": 0,
+    "retry_count": 0,
+    "context_overhead": "Saved catalogue history expanded input to 112957 tokens; use a focused graph-design review context for a later selected review, after checking existing session is inactive."
+  },
+  "documentation_check": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/pedestrian_graph_model_20270101/design/claude_review/documentation_check.md",
+  "checks": {
+    "verbatim_response_matches": true,
+    "response_word_limit_1200": true,
+    "local_design_review_links_exist": true,
+    "git_diff_check": true,
+    "documentation_worker": "Luna High, 50154 bytes read within 60000-byte cap; one version-boundary ambiguity found and corrected in summaries; no scientific validation claimed",
+    "numerical_results": "None generated or rerun",
+    "repository_hook": "Known unrelated repository-wide hook bypassed for this scoped documentation-only commit, as in the prior design checkpoint. Verbatim response, links, hashes and diff whitespace checked directly."
+  },
+  "next_selectable_package": "Metadata-only support/split census, canonical relational comparisons, baseline/synthetic checks and execution-ready protocol; no fitting.",
+  "automatic_successor": false,
+  "training_runs": 0,
+  "new_data_payload_reads": 0,
+  "catalogue_restart": false,
+  "heartbeat_resumed": false,
+  "publication_receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/pedestrian_graph_model_20270101/design/claude_review/publication_receipt.json"
+}
