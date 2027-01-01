@@ -1,6 +1,10 @@
 # Package A: countrywide catalogue execution
 
-**Selected 1 January 2027; countrywide production RUNNING.** The current service and first-shard snapshot are recorded below. This report covers the spatial mapping lane only. The [production protocol](package_a_catalogue_protocol_20270101.md) and [accepted retrieval qualification](package_a_tiled_retrieval_results_20270101.md) remain unchanged.
+**Selected and STOPPED BY USER on 1 January 2027.** The historical service and first-shard snapshot are recorded below. This report covers the spatial mapping lane only. The [production protocol](package_a_catalogue_protocol_20270101.md) and [accepted retrieval qualification](package_a_tiled_retrieval_results_20270101.md) remain unchanged.
+
+## Current disposition
+
+The user stopped this exhaustive baseline to prioritize a learned graph model. The service is inactive and its writer exited with code 0 after draining already admitted work: **55,120 captures, 3,445 chunks, 330,522 applicable searches** retained. No completed payload was removed or changed. `STOPPED_BY_USER.json` in the catalogue output root records the clean stop and preserved progress. Do not resume this job from the historical instructions below without a new user selection. The [graph objective/validation design](pedestrian_graph_model_objective_validation_20270101.md) is the current spatial handoff. The following execution/scaling/launch sections are historical evidence.
 
 ## Contribution and population
 
@@ -54,6 +58,6 @@ The transient service does not restart automatically after a reboot or failure. 
 
 ## Remaining handoff
 
-After numerical completion, validate exhaustive query/channel/provider coverage and shard bindings, summarize shortfalls and support, and connect the countrywide catalogue to the comparison viewer. Those finite completion tasks remain part of selected Package A. Existing map and sampled match viewer remain usable meanwhile. National A is **not complete** until that evidence and browsable product are delivered. No successor experiment or automatic heartbeat is started.
+Historical completion requirements, now unselected: after numerical completion, validate exhaustive query/channel/provider coverage and shard bindings, summarize shortfalls and support, and connect the countrywide catalogue to the comparison viewer. Those finite completion tasks remain part of selected Package A. Existing map and sampled match viewer remain usable meanwhile. National A is **not complete** until that evidence and browsable product are delivered. No successor experiment or automatic heartbeat is started.
 
 Evidence is bound in [the execution checkpoint](qualification_package_a_catalogue_checkpoint_20270101.json). Fable's recorded list-price estimate for its 32.29-second review is $10.1923; actual charges/account credits are unknown. No new scientific method, source-score extraction or context materialization was run in this execution package.

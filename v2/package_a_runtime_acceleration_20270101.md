@@ -1,3 +1,5 @@
+**Current disposition, 1 January 2027:** catalogue production was subsequently stopped by the user. Completed comparisons and the remote viewer remain available as an incomplete baseline. The [graph-model objective/validation design](pedestrian_graph_model_objective_validation_20270101.md) now owns the next decision. Runtime observations and acceleration proposals below are historical; no acceleration retry or catalogue resumption is selected.
+
 # National Package A: runtime, acceleration and concurrent inspection
 
 The approximately eleven-day forecast is for the countrywide distant-analogue catalogue. National local scores and pedestrian-context fields already exist. The running catalogue evaluates 7,785,012 applicable searches: 1,298,354 local queries and 1,296,650 supported 500 m context queries, each against three provider families. All 2,112 October-model coordinates and the registered geographic/group exclusions remain in use.
