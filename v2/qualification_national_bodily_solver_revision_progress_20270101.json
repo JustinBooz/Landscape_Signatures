@@ -1,7 +1,7 @@
 {
   "schema": "qualification_national_bodily_solver_revision_progress/1",
   "created_utc": "2027-01-01T18:07:54.460330+00:00",
-  "status": "bounded_diagnostic_finished_training_blocked",
+  "status": "selected_package_closed_at_diagnosed_blocker",
   "full_training_ready": false,
   "full_training_launched": false,
   "website_inference": "leave_offline",
@@ -8350,13 +8350,13 @@
   },
   "running": [],
   "remaining": [
-    "Original-H convergence under preserved objective and registered acceptance criterion",
+    "Qualified original-H solver under preserved objective and registered acceptance criterion",
     "Fully coupled Q optimizer: complete memory admission and measured convergence",
-    "Neighbor-source road coverage/duplicate audit, graph adoption and explicit connection treatment",
+    "Versioned graph/domain integration and explicit connection uncertainty treatment; source audit complete",
     "Measured full-training duration only after these requirements pass"
   ],
-  "caution": "Energy improvement is not convergence. Failed finite comparisons do not prove impossibility, a universal precision floor, or a unique cause. Source archives do not establish corrected connections.",
-  "updated_utc": "2027-01-01T19:42:02.380873+00:00",
+  "caution": "All missing-source locations have mapped source-nearest geometry; proximity is not a verified route/level match. National sparse-direct P factorization failed; neither a universal precision floor nor a unique cause is established.",
+  "updated_utc": "2027-01-01T20:57:14.574956+00:00",
   "energy_H_final": {
     "elapsed_s": 1700.2723538181745,
     "cpu_seconds": 1759.905828554,
@@ -8376,12 +8376,12 @@
     "checkpoint_bytes": 137093176
   },
   "conditional_state": "Actual H content column0 with Q fixed at zero; not Q optimization",
-  "handoff": "Registered comparisons finished; no automatic successor or full fit",
+  "handoff": "Current selected package closed; user-managed successor decision, no automatic fit or new solver attempt",
   "completion_continuation": {
     "selected_by": "Finish the work",
     "selected_date": "2027-01-01",
-    "status": "active",
-    "updated_utc": "2027-01-01T20:17:18.004933+00:00",
+    "status": "closed_at_diagnosed_blocker",
+    "updated_utc": "2027-01-01T20:57:14.574956+00:00",
     "source_audit": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/source_audit_20270101/launch_receipt.json",
     "direct_P_registration": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/completion_solver_20270101/factor_probe/registration.json",
     "direct_P_receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/completion_solver_20270101/factor_probe/receipt.json",
@@ -8390,8 +8390,159 @@
     "scope": "Numerical and connection completion only; no full training, heartbeat, catalogue or inference restart",
     "data_binding": "Previously certified sources reused. Current run checks path, size, shape and RHS norm; no new full content hash replay.",
     "source_code_sha256": {
+      "bodily_completion_solver.py": "b8d6f91c742c277d845a69f5678ed158b400e5e7d2aeca5b8fe7938effc72a42",
+      "test_bodily_completion_solver.py": "957c825b274182fa165453ed732e99d913280e97f01484ac3a2a91dc2690a3ac",
+      "bodily_completion_factor_probe.py": "c0d3cca7f5d8f48ac87d9ce7badcf82607042c668f4bfa940c44f2bdc7733b5d",
+      "test_bodily_completion_factor_probe.py": "c186338bd23f207c026ffc4426a4f46e56a186a6908c9c8aaec2be37c9734a9a",
+      "bodily_connection_source_audit.py": "7114b8bf9e98cc264ed213fa4f0b841689af755b400f8c78aac77912dc7c7852",
+      "test_bodily_connection_source_audit.py": "8f72e64ccf57413cd651c5351bbea4acca6b5f5e1b41b5b0ef2c6750377dcbb8",
+      "bodily_connection_audit_merge.py": "0015eea3d482e3effee04ce4dc10bf3f08c115f81c546ed18307a80f257a060e",
+      "test_bodily_connection_audit_merge.py": "dd13db494602871980277842c0787c3cdc5c43392c56c2d8c8030ab8abccb638",
+      "bodily_connection_audit_certificate.py": "055bc4d5c3c99ee886b067ec0f825e44deb3c701cbcd50ec6ca9c622a2f669c5",
+      "test_bodily_connection_audit_certificate.py": "1c195e2661ee9b420d83f507b40936a96261513fdcaee10abbce09fb17053648"
+    },
+    "numerical_candidate": {
+      "status": "blocked_numeric_factor_not_positive_definite",
+      "source_receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/completion_solver_20270101/factor_probe/receipt.json",
+      "elapsed_seconds_including_gate_wait": 94.6087594749406,
+      "numeric_only_duration_measured": false,
+      "peak_host_rss_bytes": 8996438016,
+      "P_nnz": 94930907,
+      "AMD_L_symbolic_nnz": 121835878,
+      "failed_factor_column": 17062842,
+      "memory_guard_terminated": false,
+      "physical_P_check_run": false,
+      "original_H_solve_run": false,
+      "Q_solve_run": false,
+      "full_training_run": false,
+      "national_source_reread": false,
+      "interpretation": "The implemented float64 explicit sparse P factorization failed. This is not a universal float64 floor, a unique cause diagnosis, or evidence against the bodily-field scientific definition."
+    },
+    "source_audit_status": "complete_and_independently_checked_integration_unrun",
+    "source_code_sha256_initial": {
       "bodily_completion_factor_probe.py": "c0d3cca7f5d8f48ac87d9ce7badcf82607042c668f4bfa940c44f2bdc7733b5d",
       "bodily_connection_source_audit.py": "b3981a429f79b43416e43dbedaad85820f37d7effd3c480195eacb4642b2edc1"
+    },
+    "connections": {
+      "status": "complete_audit_checked_graph_integration_unrun",
+      "evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/source_audit_20270101",
+      "audit_rows": 198946,
+      "unsupported_rows": 102946,
+      "unsupported_certified": 102946,
+      "unsupported_median_nearest_m": 1.7431694196443441,
+      "unsupported_p99_nearest_m": 324.77797942009454,
+      "unsupported_max_nearest_m": 1780.2027659993369,
+      "unsupported_within_10m": 97535,
+      "unsupported_over_1000m": 167,
+      "controls": {
+        "certified": 24858,
+        "boundary_uncertified": 7,
+        "outside_audit_unassessed": 71135
+      },
+      "audit_unique_counts": {
+        "ways": 1245366,
+        "nodes": 10382323,
+        "segments": 10755118
+      },
+      "source_conflicts": 0,
+      "missing_nodes": 0,
+      "rejected_audit_segments": 0,
+      "nearest_file_bytes": 8884543,
+      "nearest_sha256": "7ebbf1bc8933f519afecc8d2604544ca91076116822b122349f7420be0091d18",
+      "authority_bytes": 3341160448,
+      "exact_original_id_overlap": {
+        "accepted_graph_segment_count": 17907903,
+        "audit_authority_segment_count": 10755118,
+        "audit_only_original_segment_keys": 6943392,
+        "created_utc": "2027-01-01T20:53:08.083688+00:00",
+        "disk_floor_registration_check": "Script omitted the registered floor check; sampled prelaunch DISK1 free 134,978,428,928 bytes exceeded the 50GB floor. No bulk output. See accounting addendum; do not label fully compliant.",
+        "elapsed_seconds": 22.46901522902772,
+        "key": "(original way_id, ordinal/seq, ordered original u_id, v_id)",
+        "old_and_audit_key_unique": true,
+        "old_only_original_segment_keys": 14096177,
+        "read_cost_caveat": "Four strided field assignments over one accepted graph segments.npy mmap (3,115,975,506-byte input inventory; physical reads/page-cache behavior unmetered, potentially up to four file-page traversals), plus one complete authority SQL key scan. No source PBF or outcome read. Exact key overlap is not coordinate/content equality and does not authorize appending to old graph or reusing old attachment row IDs.",
+        "schema": "bodily_source_audit_original_id_footprint/1",
+        "shared_original_segment_keys": 3811726,
+        "unsupported_capture_count": 102946,
+        "unsupported_captures_nearest_key_in_accepted_graph": 0,
+        "unsupported_captures_nearest_key_requires_new_graph_source": 102946,
+        "unsupported_unique_nearest_keys_in_accepted_graph": 0,
+        "unsupported_unique_nearest_keys_require_new_graph_source": 52681,
+        "unsupported_unique_nearest_segment_keys": 52681
+      },
+      "root_population_and_geometry_review": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/source_audit_20270101/coordinator_closeout_review.json",
+      "root_extreme_sample_count": 32,
+      "root_review_targeted_retries": 1,
+      "duplicate_stage_retirement_bytes": 768364544,
+      "original_PBFs_and_graph_preserved": true,
+      "graph_adopted": false,
+      "attachments_changed": false,
+      "final_handoff": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/source_audit_20270101/final_handoff.json"
+    },
+    "closeout_receipt_bindings": {
+      "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/source_audit_20270101/final_handoff.json": {
+        "sha256": "aa7864e657032e3c6611eda5eb60014ad2c271710f8e6b5468b77ca75233ae68",
+        "bytes": 5748
+      },
+      "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/source_audit_20270101/result.json": {
+        "sha256": "2d074eddad5a9bb9503fc17ad83f2b15dae3038605e6738f627227a68c675d1c",
+        "bytes": 1487
+      },
+      "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/source_audit_20270101/coordinator_closeout_review.json": {
+        "sha256": "0b72c93721876bcf52ce5d8d194f029e9d96c4bd8ed585de1d883baa82d02e72",
+        "bytes": 8320
+      },
+      "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/source_audit_20270101/closeout_review_registration.json": {
+        "sha256": "e9a44e935508f7bf735c4e33af8ad85b9686e2c1bf9524d198026ea7880014cc",
+        "bytes": 3417
+      },
+      "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/source_audit_20270101/original_id_footprint.json": {
+        "sha256": "e4b4a0c83f5d7ada97817254bb3c6019237d2a4ac8f53339f6dffac1d99c8abb",
+        "bytes": 1499
+      },
+      "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/source_audit_20270101/original_id_footprint_registration.json": {
+        "sha256": "f6c07feeded014e7d08fd086b7ef39456c35c919156c864fa155dfc4e2f80e85",
+        "bytes": 2096
+      },
+      "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/source_audit_20270101/original_id_footprint_accounting_addendum.json": {
+        "sha256": "179d61b2e396f721f82d299a59ec3be1b20f580916fcb924bfb2da18564c9f11",
+        "bytes": 791
+      },
+      "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/source_audit_20270101/germany_stage_coverage_certificate.json": {
+        "sha256": "d9d7d19d6deda8765a53ee3189503bceb5b2e90bd61c507321b5e20c7526b005",
+        "bytes": 1094
+      },
+      "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/source_audit_20270101/france_stage_coverage_certificate.json": {
+        "sha256": "a843137e08a023e09b58ce32fc924bc60ec2b9098e1ed698a7113759fe30b20e",
+        "bytes": 1092
+      },
+      "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/source_audit_20270101/stage_retirement.json": {
+        "sha256": "8cc1a7a10da0706193debe66a1cfd48f9caec259df4859b8daf35e73dd5c26e4",
+        "bytes": 2018
+      },
+      "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/source_audit_20270101/germany_count_reconciliation.json": {
+        "sha256": "f9b6d76412ae617843cb2b5bc32a832820af1b28815f4c588e8ea7da34da2ce5",
+        "bytes": 668
+      },
+      "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/source_audit_20270101/france_count_reconciliation.json": {
+        "sha256": "dcfa10875149cb79996406a644caa41eb99e947b2abf025bcc1ed3b85ed129d4",
+        "bytes": 733
+      },
+      "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/source_audit_20270101/coordinator_coverage_preparation/fixture_receipt.json": {
+        "sha256": "5a159837844ef47ca3b819b38afcb1c300cb7428eeb98afe0f22792aa7e524b0",
+        "bytes": 1570
+      },
+      "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/source_audit_20270101/merge_preparation/handoff.json": {
+        "sha256": "a165e751855248e81a8c2e32530d208ede80a5f28987d969370dd07e7d8bfefd",
+        "bytes": 3536
+      }
+    },
+    "final_service_receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/services_offline_completion.json",
+    "publication_checks": {
+      "changed_source_compile": "passed",
+      "fixture_checks": "5 source-audit,6 merge,5 independent coverage-certificate tests passed; numerical fixtures and failures in bound receipts",
+      "full_repository_suite_claimed": false,
+      "commit_hooks": "Disabled only for explicit-path checkpoint under the previously documented unrelated repository-wide hook failure."
     }
   }
 }

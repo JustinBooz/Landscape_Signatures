@@ -307,13 +307,18 @@ def process_memory_bytes():
     return fields
 
 
-def stream(out,source,probe=False):
+def stream(out,source,probe=False,stage_bulk=None):
     out=Path(out)
     reg=json.loads((out/'registration.json').read_text())
     if source not in SOURCE_ORDER:raise ValueError(source)
     binding=source_binding()
     if binding!=reg['source_binding']:raise RuntimeError('registered source binding changed')
-    bulk=Path(reg['bulk_dir'])
+    bulk=Path(stage_bulk) if stage_bulk is not None else Path(reg['bulk_dir'])
+    if stage_bulk is not None:
+        parent=Path(reg['bulk_dir'])
+        if bulk.parent!=parent or bulk.name!=f'{source}_stage':
+            raise RuntimeError('stage bulk must be source-named child of registered bulk directory')
+        bulk.mkdir(parents=True,exist_ok=True)
     db=connect_db(bulk/'geometry.sqlite')
     progress=db.execute('SELECT ways_done,nodes_done,stats_json FROM source_progress WHERE source=?',(source,)).fetchone()
     if progress and progress[1]:raise RuntimeError(f'{source} already complete; no implicit replay')
@@ -365,7 +370,8 @@ def stream(out,source,probe=False):
         elapsed_seconds=time.monotonic()-t0,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
         proc_memory_bytes=process_memory_bytes(),
         selected_node_count=len(used_nodes),missing_selected_nodes=len(missing),
-        disk_free_after_bytes=live_guard(bulk,free_before,disk_max))
+        disk_free_after_bytes=live_guard(bulk,free_before,disk_max),
+        stage_bulk=str(bulk),merge_status='requires_original_id_content_merge' if stage_bulk is not None else 'authority')
     db.execute('UPDATE source_progress SET nodes_done=1,stats_json=? WHERE source=?',(json.dumps(stats,sort_keys=True),source))
     db.commit();save_json(out/f'{source}_stream_receipt.json',stats)
     return stats
@@ -474,11 +480,12 @@ def main():
     ap.add_argument('--bulk',type=Path,default=BULK)
     ap.add_argument('--source',choices=SOURCE_ORDER)
     ap.add_argument('--probe',action='store_true')
+    ap.add_argument('--stage-bulk',type=Path,help='Isolated source-named child of registered DISK1 bulk; requires exact-ID merge before nearest')
     a=ap.parse_args()
     if a.stage=='prepare':result=prepare(a.out,a.bulk)
     elif a.stage=='stream':
         if a.source is None:ap.error('--source required for stream')
-        result=stream(a.out,a.source,a.probe)
+        result=stream(a.out,a.source,a.probe,a.stage_bulk)
     else:result=nearest(a.out)
     print(json.dumps(result,sort_keys=True),flush=True)
 

@@ -8,10 +8,30 @@ import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
+import bodily_connection_source_audit as audit
 from pyproj import Transformer
 from shapely.geometry import box, mapping
 
 from bodily_connection_source_audit import SOURCE_ORDER, WayAudit, connect_db, control_indices, exact_distance, nearest
+
+
+def test_isolated_stage_path_requires_source_named_registered_child(tmp_path, monkeypatch):
+    out=tmp_path/'evidence';out.mkdir()
+    bulk=tmp_path/'bulk';bulk.mkdir()
+    (out/'registration.json').write_text(json.dumps({'bulk_dir':str(bulk),'source_binding':{}}))
+    monkeypatch.setattr(audit,'source_binding',lambda:{})
+    with pytest.raises(RuntimeError,match='source-named child'):
+        audit.stream(out,'germany',stage_bulk=tmp_path/'unrelated'/'germany_stage')
+    with pytest.raises(RuntimeError,match='source-named child'):
+        audit.stream(out,'germany',stage_bulk=bulk/'france_stage')
+    selected=bulk/'germany_stage'
+    def inspect_db(path):
+        assert path==selected/'geometry.sqlite'
+        raise ValueError('fixture reached isolated database')
+    monkeypatch.setattr(audit,'connect_db',inspect_db)
+    with pytest.raises(ValueError,match='fixture reached isolated database'):
+        audit.stream(out,'germany',stage_bulk=selected)
+    assert selected.is_dir()
 
 
 class Tags(list):
