@@ -22,7 +22,7 @@ For a future much larger sample, compute patch/intermediate fields in bounded ba
 
 ### National A catalogue handoff, 1 January 2027
 
-The descriptive map correction and the [replacement retrieval qualification](package_a_tiled_retrieval_results_20270101.md) are complete. The method and measured resource route are admitted; countrywide catalogue execution remains the next manual task, as recorded in [campaign status](CAMPAIGN_STATUS.md#spatial-mapping-standing-agenda). The qualification's measured estimate, precision-preserving storage plan and limits have one home in its result. Reuse the retained indexes and fields. Further method changes, additional search radii and B–D are not started by this future-work entry.
+The descriptive map correction and the [replacement retrieval qualification](package_a_tiled_retrieval_results_20270101.md) are complete. The method is admitted. The user selected [countrywide catalogue production with higher measured workstation concurrency](package_a_catalogue_protocol_20270101.md) on 1 January; its active implementation/execution belongs in [campaign status](CAMPAIGN_STATUS.md#spatial-mapping-standing-agenda), not this proposal list. The qualification's measured estimate, precision-preserving storage plan and limits have one home in its result. Reuse the retained indexes and fields. Further method changes, additional search radii and B–D are not started by this future-work entry.
 
 ### Scientific proposition
 
