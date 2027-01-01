@@ -1,0 +1,99 @@
+{
+  "schema": "national_a_acceleration_checkpoint/1",
+  "updated_utc": "2027-01-01T10:18:49.012360+00:00",
+  "scope": "Spatial mapping national Package A only",
+  "status": "bounded_runtime_work_closed; production_continues_unchanged",
+  "report": "v2/package_a_runtime_acceleration_20270101.md",
+  "source_sha256": {
+    "scripts/landscape_qualification/national/national_a_catalogue_viewer.py": "42bda592a5e843f0ed04a2cdaa90eec79e277f0dbc2c16e332fc5f52ef9d0317",
+    "scripts/landscape_qualification/national/national_a_catalogue_viewer.html": "853cb8f85b904336de0436eb3d82172e703b22a0119469c2ec5cb167ba2ad7da",
+    "scripts/landscape_qualification/national/test_national_a_catalogue_viewer.py": "6a0253f4d26799aec004e2c6bc8e624598d2d26286a73640522e271085cd81da",
+    "scripts/landscape_qualification/national/probe_catalogue_distance_kernel.py": "0a26757ab5ec7aac91af8ed7ca0e3de60af082abd1326fd3a5d546a08b43b93a",
+    "scripts/landscape_qualification/national/probe_catalogue_search_acceleration.py": "252637039df49d2491afd661f7a9c6e69c278dbc84ebe85012a3554d038045c2"
+  },
+  "evidence_sha256": {
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/review/runtime_diagnostic_20270101.json": "b4ca7fa7b6581df26e75a0492cbf6504a299db561f7cb04df20e0c67fb970a22",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/review/acceleration_probe_review_20270101.json": "8f13e260058c76c13ab5aeb5bd1addad6bdab1e3c30ad1c428cd623593fa1ab6",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/review/acceleration_saved_result_check_20270101.json": "d66fe9c6343cf1fced7bec1fdb0e0830b876d649568202d3d298a388c3f12608",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/review/partial_viewer_review_20270101.json": "d02433f5e7e0e0a5ff0cb8bf91dce18be20e6395370ba332c10b338ec6e3bef9",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/review/partial_viewer_launch_20270101.json": "26f968bfaf246855eccfd72e56757296189bd7e247ef7051cdb57e43fa7bd262",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/review/acceleration_fable_20270101/receipt.json": "7da3221751b496f3c2c1df5c361186d054d97deb35039107824d4004da2581ba",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/acceleration_probe_20270101/registration.json": "a478880737bce762694dbd5daa7bb7c57c17582a6d989ed09bd324e735d5784a",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/acceleration_probe_20270101/results.json": "523a3e9ef795e82b941aaf8c6bc18e4a6193c45b3c1c9ce2c688660b58a2486a",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/search_acceleration_20270101/registration.json": "732115a7ff06d7ea44ecb3588ab82a56184b1d26f52c3bb03d040ccd33aa6116",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/search_acceleration_20270101/results.json": "3488ba827d19c6616d967ca16dd5bb688722c4bb8d3ef94492dfd9b139db1d4d",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/package_a_national_20261231/catalogue_20270101/search_acceleration_20270101/attempt1_archive.json": "7aa680ca0fd30f49830ff4f1050ddac9f5e46ca9880feb2b9b41a786185110a0"
+  },
+  "viewer": {
+    "url": "http://127.0.0.1:8768/",
+    "unit": "landscape-spatial-a-catalogue-viewer-20270101.service",
+    "independent_tests_passed": 4,
+    "browser_and_backend_checks_passed": true,
+    "photos_requested_in_review": false
+  },
+  "full_search": {
+    "complete_CPU_methods": [
+      "baseline_open",
+      "gather128",
+      "kernel128"
+    ],
+    "searches_per_complete_method": 60,
+    "ordered_rank_and_distance_parity": true,
+    "max_distance_error": 0.0,
+    "GPU_and_closing_baseline": "unrun_due_CUDA_library_import_error",
+    "national_speedup": "inconclusive",
+    "production_adoption": false,
+    "attempt1": "35GiB_coordinator_RSS_forecast_exceeded; archived",
+    "retry": {
+      "coordinator_admitted_RSS_GiB": 64,
+      "peak_RSS_KiB": 57564764,
+      "minimum_host_available_bytes": 52464377856
+    },
+    "cumulative_elapsed_seconds": 391.55156539496966,
+    "cumulative_logical_index_plus_vector_bytes": 305059599032
+  },
+  "production_progress_snapshot": {
+    "applicable_searches_completed": 304422,
+    "attempt_rows_completed": 50768,
+    "binding_sha256": "ad3ef1235010745326ae668ef85af895056a53921196527b414463a8d7774916",
+    "chunks_completed": 3173,
+    "complete": false,
+    "context500_queries_completed": 50706,
+    "diverse_shortfalls": 0,
+    "elapsed_seconds_this_attempt": 35623.308807604946,
+    "eta_method": "elapsed_work_extrapolation_only; capture-ID order has variable geography and cost",
+    "eta_seconds": 875416.4304688904,
+    "mem_available_bytes": 75809640448,
+    "paused_reason": null,
+    "raw_shortfalls": 0,
+    "resource_snapshot": {
+      "cgroup_current_bytes": 30187384832,
+      "cgroup_events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0,
+        "sock_throttled": 0
+      },
+      "cgroup_high_bytes": 77309411328,
+      "cgroup_max_bytes": 85899345920,
+      "cgroup_path": "/sys/fs/cgroup/user.slice/user-652631.slice/user@652631.service/app.slice/landscape-spatial-a-catalogue-20270101.service",
+      "mem_available_bytes": 75809640448
+    },
+    "rows_completed": 50768,
+    "schema": "national_a_catalogue_progress/1",
+    "target_chunks": 81148,
+    "target_rows": 1298354,
+    "updated_unix": 1798798686.0570343
+  },
+  "agents": {
+    "implementation_and_review": "Sol Medium",
+    "Claude": "unavailable_auth_expired; no opinion",
+    "active_workers": []
+  },
+  "next_acceleration_check": "CPU-only timing confirmation with closing baseline; GPU environment work deferred",
+  "heartbeat": "paused",
+  "automatic_B_D": false
+}
