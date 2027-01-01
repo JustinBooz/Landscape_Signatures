@@ -20,6 +20,7 @@ REQUIRED_BINDING = frozenset({'n','kappa','lambda','M_sha256','S_sha256',
                               'R_sha256','factor_backend','coordinate_rule'})
 COORDINATE_RULE = 'component_root_constant_plus_nonroot_deviation'
 BACKEND = 'SuiteSparse_UMFPACK64_equilibrated_mixed_K'
+PARDISO_BACKEND = 'oneMKL_PARDISO64_equilibrated_mixed_K'
 
 
 def _check_array(a, n: int, label: str):
@@ -47,7 +48,7 @@ class ScalarFactorAdapter:
             raise ValueError('scalar factor source binding keys differ')
         if (binding['n']!=mixed.n or binding['kappa']!=mixed.kappa or
                 binding['lambda']!=mixed.lam or
-                binding['factor_backend']!=BACKEND or
+                binding['factor_backend'] not in (BACKEND,PARDISO_BACKEND) or
                 binding['coordinate_rule']!=COORDINATE_RULE):
             raise ValueError('registered scalar factor/operator differs')
         for key in ('M_sha256','S_sha256','R_sha256'):
@@ -55,10 +56,19 @@ class ScalarFactorAdapter:
             if not isinstance(digest,str) or len(digest)!=64 or any(c not in '0123456789abcdef' for c in digest):
                 raise ValueError(f'invalid {key}')
         factor=mixed.factor
-        if (not getattr(factor,'is_numeric',False) or
-                getattr(factor,'itype',None)!=np.dtype('int64') or
-                getattr(factor,'shape',None)!=(2*mixed.n,2*mixed.n)):
-            raise RuntimeError('numeric int64 UMFPACK mixed factor required')
+        if binding['factor_backend']==BACKEND:
+            valid=(getattr(factor,'is_numeric',False) and
+                   getattr(factor,'itype',None)==np.dtype('int64') and
+                   getattr(factor,'shape',None)==(2*mixed.n,2*mixed.n))
+        else:
+            from .bodily_pardiso64 import Pardiso64
+            valid=(isinstance(factor,Pardiso64) and factor.state=='factorized' and
+                   factor.n==2*mixed.n and factor.ia.dtype==np.int64 and
+                   factor.ja.dtype==np.int64 and factor.iparm[7]==0 and
+                   factor.iparm[20]==3 and factor.a.dtype==np.float64 and
+                   factor.library.exists())
+        if not valid:
+            raise RuntimeError('bound numeric int64 mixed factor required')
         if not isinstance(max_columns,int) or not 1<=max_columns<=64 or tile_rows<1:
             raise ValueError('invalid batch or tile bound')
         self.mixed=mixed
@@ -67,6 +77,7 @@ class ScalarFactorAdapter:
         self.max_columns=max_columns
         self.tile_rows=int(tile_rows)
         self.factor_id=id(factor)
+        self.backend=binding['factor_backend']
         self.matrix_ids=(id(mixed.M),id(mixed.S),id(mixed.R),id(mixed.K))
         self.scaled_rhs=np.empty(2*self.n,np.float64)
         self.labels=mixed.coords.labels
@@ -81,6 +92,10 @@ class ScalarFactorAdapter:
                 m.n!=self.binding['n'] or m.kappa!=self.binding['kappa'] or
                 m.lam!=self.binding['lambda']):
             raise RuntimeError('scalar factor or bound operator changed')
+        if self.backend==PARDISO_BACKEND and (m.factor.state!='factorized' or
+                m.factor.iparm[7]!=0 or m.factor.iparm[20]!=3 or
+                m.factor.ia.dtype!=np.int64 or m.factor.ja.dtype!=np.int64):
+            raise RuntimeError('PARDISO64 factor state/options changed')
 
     def apply(self, physical_rhs: np.ndarray, out_structured: np.ndarray) -> None:
         """Solve a physical RHS after exactly one T.T transform.
@@ -135,12 +150,12 @@ class ScalarFactorAdapter:
                 self.scaled_rhs[self.roots]=e[self.roots]*sums
             solved=self.mixed.factor.solve(self.scaled_rhs)
             if solved.shape!=(2*self.n,) or not np.isfinite(solved).all():
-                raise FloatingPointError('nonfinite or malformed UMFPACK solution')
+                raise FloatingPointError('nonfinite or malformed scalar factor solution')
             for lo in range(0,self.n,self.tile_rows):
                 hi=min(self.n,lo+self.tile_rows)
                 np.multiply(e[lo:hi],solved[lo:hi],out=out[lo:hi,j])
             del solved
-        self.last_apply=dict(columns=k,backend=BACKEND,
+        self.last_apply=dict(columns=k,backend=self.backend,
                              rhs_coordinate_space='working' if already_transformed else 'physical',
                              original_RHS_transformed=not already_transformed,
                              output_coordinate_rule=COORDINATE_RULE,
@@ -170,5 +185,5 @@ class ScalarFactorAdapter:
             persistent_scaled_rhs_bytes=16*n,transient_factor_result_bytes=16*n,
             component_sum_bytes=8*len(self.roots),
             tile_accumulator_bytes_at_most=8*self.tile_rows+8*len(self.roots),
-            excludes='UMFPACK internal solve workspace, resident sparse K/M/S/R and numeric factor, Python/SciPy overhead',
-            numeric_factor_persistence='process-resident only; this UMFFactor API exposes no verified save/reload method')
+            excludes='factor internal solve workspace, resident sparse K/M/S/R and numeric factor, Python/SciPy overhead',
+            numeric_factor_persistence='process-resident only; no verified save/reload method for bound backend')

@@ -10,7 +10,9 @@ from sksparse.umfpack import UMFControl, UMFFactor
 sys.path.insert(0,str(Path(__file__).parent))
 from scripts.landscape_qualification.national.bodily_mixed_direct import DirectStructuredMixed
 from bodily_mixed_scaling import ScaledMixedFixture, high_precision_reference
-from scripts.landscape_qualification.national.bodily_scalar_factor_adapter import (ScalarFactorAdapter,BACKEND,COORDINATE_RULE)
+from scripts.landscape_qualification.national.bodily_scalar_factor_adapter import (ScalarFactorAdapter,BACKEND,PARDISO_BACKEND,COORDINATE_RULE)
+from scripts.landscape_qualification.national.bodily_pardiso64 import Pardiso64
+from scripts.landscape_qualification.national.bodily_compact_schur import CompactObservedInverse
 from test_bodily_mixed_direct import cases
 
 
@@ -33,6 +35,46 @@ def fixture_adapter(fixture):
 
 
 class ScalarFactorAdapterTest(unittest.TestCase):
+    def test_pardiso64_fixed_working_and_physical_rhs(self):
+        import os
+        if os.environ.get('MKL_NUM_THREADS')!='1':
+            self.skipTest('tiny PARDISO64 fixture requires MKL_NUM_THREADS=1')
+        _,fixture,rhs=cases()[0]
+        mixed=DirectStructuredMixed(fixture.M,fixture.S,fixture.R,fixture.stiffness,
+            kappa=fixture.kappa,lam=fixture.lam,factorize_now=False)
+        D=sp.diags(mixed.equilibration,format='csc')
+        upper=sp.triu(D@mixed.K@D,format='csr')
+        upper.setdiag(upper.diagonal());upper.sort_indices()
+        factor=Pardiso64(upper,threads=1)
+        try:
+            factor.analyze();factor.factorize();mixed.factor=factor
+            binding=dict(n=mixed.n,kappa=mixed.kappa,**{'lambda':mixed.lam},
+                M_sha256='1'*64,S_sha256='2'*64,R_sha256='3'*64,
+                factor_backend=PARDISO_BACKEND,coordinate_rule=COORDINATE_RULE)
+            adapter=ScalarFactorAdapter(mixed,binding,max_columns=2,tile_rows=2)
+            b=np.column_stack((rhs,np.roll(rhs,1)))
+            working=np.column_stack([mixed.coords.transpose(b[:,j]) for j in range(2)])
+            from_physical=np.empty_like(b);from_working=np.empty_like(b)
+            adapter.apply(b,from_physical)
+            adapter.apply_working_rhs(working,from_working)
+            np.testing.assert_allclose(from_working,from_physical,rtol=1e-10,atol=1e-10)
+            for j in range(2):
+                oracle=np.linalg.solve(mixed.K.toarray(),np.r_[working[:,j],np.zeros(mixed.n)])
+                np.testing.assert_allclose(from_working[:,j],oracle[:mixed.n],rtol=1e-7,atol=1e-10)
+            observed=np.unique(np.r_[np.flatnonzero(np.diff(mixed.R.indptr)),mixed.R.indices])
+            compact=CompactObservedInverse(adapter,observed,max_columns=2,tile_rows=2)
+            compact_out=np.empty((len(observed),2))
+            compact.apply(b[observed],compact_out)
+            physical=np.empty_like(b);adapter.reconstruct_physical(from_physical,physical)
+            np.testing.assert_allclose(compact_out,physical[observed],rtol=1e-7,atol=1e-10)
+            self.assertEqual(adapter.last_apply['backend'],PARDISO_BACKEND)
+            factor.iparm[7]=1
+            with self.assertRaisesRegex(RuntimeError,'options changed'):
+                adapter.apply_working_rhs(working,from_working)
+        finally:
+            factor.iparm[7]=0
+            factor.free()
+
     def test_multicolumn_mixed_dense_oracle_and_memory_contract(self):
         _,fixture,rhs=cases()[0]
         mixed,adapter=fixture_adapter(fixture)

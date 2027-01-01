@@ -1,6 +1,6 @@
 {
   "schema": "national_model_completion_checkpoint/1",
-  "updated_utc": "2027-01-01T21:38:20.641687+00:00",
+  "updated_utc": "2027-01-01T23:45:44.544500+00:00",
   "status": "implementation_batch_complete_model_unfinished",
   "target": "One nationally coupled geographic head on the frozen visual model, checked original-objective accuracy and supported national maps. Failed diagnostics are intermediate evidence.",
   "brief": "v2/national_bodily_solver_revision_20270101.md",
@@ -171,7 +171,7 @@
     "scripts/landscape_qualification/national/bodily_mixed_solver.py": "0dbcb5f98de960b5cccca8dc5f67693b951e336b93e848be2f3839247e28b9b0",
     "scripts/landscape_qualification/national/test_bodily_mixed_solver.py": "bd709203df0bdae99240a0c81b8d1b202dd4f71b9771b0219b079140af190b66"
   },
-  "next_deliverable": "Complete national H0 numerical solve, integrate graph/all-release attachments, qualify coupled Q, then fit and map the full head under registered validation.",
+  "next_deliverable": "Complete the national parallel scalar factor and original-equation solve, then retain a qualified factor for full H/Q Schur fitting and supported maps.",
   "remaining_sequence": [
     "Qualify the original-objective national H/Q solver and measured execution layout.",
     "Freeze and integrate the national graph/uncertain attachment binding, retaining every release location.",
@@ -478,5 +478,19 @@
     "unresolved_positive_rows": 0,
     "acceptance_remaining": "National original-capture QQ/cross comparison; actual factor and compact Schur gates; full fit and held-out maps"
   },
-  "latest_actual_fable_review": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/compact_cell_algorithm_review/dispositions.json"
+  "latest_actual_fable_review": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/compact_cell_algorithm_review/dispositions.json",
+  "resident_cell_operator": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/cell_cuda_national_v1/receipt.json",
+    "sha256": "e509ca8dbb8a800a5bfb7bf7bbe3a565466cf2ab235c858d2f3e549a6c82105d",
+    "status": "passed_operator_accuracy_and_cost_probe",
+    "relative_L2_QQ_error": 1.6899493802364517e-15,
+    "Q_to_H128_seconds": 3.4340611558873206,
+    "H128_to_Q_seconds": 3.8840663679875433,
+    "full2048_coupling_extrapolation_seconds": 117.09004038199782,
+    "extrapolation_is_complete_training_time": false,
+    "wall_seconds": 122.60097036301158,
+    "peak_host_RSS_bytes": 38601236480,
+    "peak_GPU_allocated_bytes": 21414422016,
+    "no_outcomes_read": true
+  }
 }
