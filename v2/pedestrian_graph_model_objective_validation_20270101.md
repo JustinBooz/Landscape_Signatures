@@ -2,6 +2,8 @@
 
 **1 January 2027 · spatial mapping lane · design v0.2 following actual Claude critique. The learning objective remains unfrozen; this is not an execution registration.**
 
+**Governing clarification after this review:** the user targets the geographic model itself: its spatial relationships should be conditioned by what mapped pedestrian access affords, supporting fine-resolution signature geography and transition zones. The next revision must identify how to extend the existing coordinate-based geographic head. Ordered-profile descriptions and comparisons below are candidate measurements/validation instruments; a standalone profile-comparison product does not fulfil this clarified target. See the 1 January ruling in [DECISIONS](DECISIONS.md). No fitting or new numerical package is selected by this clarification.
+
 The user stopped exhaustive fixed-radius catalogue production and selected objective and validation design for a graph-based model. No training, new extraction, protected-score access, new backbone/SAE, national graph inference or automated successor is authorized by this design. Existing visual measurements, graph attachments, completed context fields and catalogue shards remain retained. The separate panorama/family lane is unchanged.
 
 ## Scientific question and deliverable

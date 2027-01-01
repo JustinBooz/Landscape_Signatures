@@ -8,6 +8,8 @@
 
 ## Spatial mapping standing agenda
 
+**Latest clarification, after the Claude review:** the user targets the learned national geographic structure itself, conditioned by pedestrian connectivity, barriers and access, to spatialize signatures and transition zones at fine resolution. The next design revision must locate this intervention in the October geographic model and define spatial validation. Route-profile comparisons remain candidate instruments within that goal. No fitting, numerical successor or catalogue restart has been selected; the prior metadata/comparison package is not an automatic next action.
+
 **Standing agenda adopted 30 December; active selection changed 1 January.** The user stopped national A catalogue production and selected graph-model objective and validation design. Existing local scores, graph and descriptive fields remain baselines. Actual [Claude critique of v0.1 and coordinator dispositions](pedestrian_graph_model_claude_review_20270101.md) are complete. The coordinator's [revised v0.2 design](pedestrian_graph_model_objective_validation_20270101.md), not reviewed by Claude, withdraws masked prediction as the preferred objective and requires a defined comparison of ordered pedestrian-network relationships before choosing a learned contribution. The learning objective remains unfrozen; training is not registered or running. The next selectable package is a metadata-only support/split census, canonical path/profile-query definitions, baseline/synthetic checks and an execution-ready pilot protocol. No automatic successor or heartbeat.
 
 | Package | Current state | Concrete handoff |
