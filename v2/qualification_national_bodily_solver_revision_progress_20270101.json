@@ -8376,5 +8376,22 @@
     "checkpoint_bytes": 137093176
   },
   "conditional_state": "Actual H content column0 with Q fixed at zero; not Q optimization",
-  "handoff": "Registered comparisons finished; no automatic successor or full fit"
+  "handoff": "Registered comparisons finished; no automatic successor or full fit",
+  "completion_continuation": {
+    "selected_by": "Finish the work",
+    "selected_date": "2027-01-01",
+    "status": "active",
+    "updated_utc": "2027-01-01T20:17:18.004933+00:00",
+    "source_audit": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/source_audit_20270101/launch_receipt.json",
+    "direct_P_registration": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/completion_solver_20270101/factor_probe/registration.json",
+    "direct_P_receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/completion_solver_20270101/factor_probe/receipt.json",
+    "independent_check": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/completion_solver_20270101/independent_factor_check/summary_receipt.json",
+    "claude_dispositions": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/completion_review_20270101/dispositions.json",
+    "scope": "Numerical and connection completion only; no full training, heartbeat, catalogue or inference restart",
+    "data_binding": "Previously certified sources reused. Current run checks path, size, shape and RHS norm; no new full content hash replay.",
+    "source_code_sha256": {
+      "bodily_completion_factor_probe.py": "c0d3cca7f5d8f48ac87d9ce7badcf82607042c668f4bfa940c44f2bdc7733b5d",
+      "bodily_connection_source_audit.py": "b3981a429f79b43416e43dbedaad85820f37d7effd3c480195eacb4642b2edc1"
+    }
+  }
 }
