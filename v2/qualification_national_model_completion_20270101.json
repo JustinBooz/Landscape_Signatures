@@ -451,5 +451,32 @@
         "sha256": "877feb06e4c60e53270d49151bf712c2af5ad47f792d900ee66e663823321a91"
       }
     ]
-  }
+  },
+  "selection_acquisition_metadata": {
+    "status": "checked_no_outcomes_read",
+    "fit_rows": 6707421,
+    "selection_rows": 965185,
+    "selection_known_sequence_unshared_with_fit": 795420,
+    "selection_unknown_sequence": 169765,
+    "selection_known_sequence_shared_with_fit": 0,
+    "selection_group_shared_with_fit": 0,
+    "scope": "Exact source-code plus nonempty sequence-ID pairs; distinct/missing sequence IDs do not certify independent campaigns",
+    "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/selection_sequence_overlap.json",
+    "code": "scripts/landscape_qualification/national/bodily_selection_sequence_overlap.py"
+  },
+  "cell_observation_cache": {
+    "status": "complete_all_fit_rows_float64",
+    "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/cell_observation_build_v1/complete.json",
+    "compact_structural_nodes": 4214114,
+    "shared_pattern_nnz": 11853878,
+    "values_payload_bytes": 6069185536,
+    "wall_seconds": 163.15725496294908,
+    "max_R_entry_error": 6.261267546103788e-18,
+    "R_l1_error": 3.6475591043785175e-16,
+    "R_sum_error": 0.0,
+    "max_symmetry_error": 0.0,
+    "unresolved_positive_rows": 0,
+    "acceptance_remaining": "National original-capture QQ/cross comparison; actual factor and compact Schur gates; full fit and held-out maps"
+  },
+  "latest_actual_fable_review": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/compact_cell_algorithm_review/dispositions.json"
 }
