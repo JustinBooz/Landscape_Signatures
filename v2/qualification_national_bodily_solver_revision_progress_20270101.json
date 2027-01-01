@@ -1,0 +1,1684 @@
+{
+  "schema": "qualification_national_bodily_solver_revision_progress/1",
+  "created_utc": "2027-01-01T18:07:54.460330+00:00",
+  "status": "in_progress_not_final_handoff",
+  "full_training_ready": false,
+  "full_training_launched": false,
+  "website_inference": "leave_offline",
+  "heartbeat": "paused",
+  "protected_outcome_reads": 0,
+  "report": "v2/national_bodily_solver_revision_20270101.md",
+  "completed_evidence": {
+    "action_diagnosis/receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/action_diagnosis/receipt.json",
+      "sha256": "0d4c8358fd5eadac2c470eb0202f452d8b236ccaca7522fcc7de5521173bf6d7",
+      "bytes": 9277,
+      "receipt": {
+        "schema": "bodily_action_diagnosis/1",
+        "status": "complete",
+        "original_failed_receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_readiness/solver/national_v3/receipt.json",
+        "rhs_path": "/media/jubooz/DISK_1/landscape_bodily_solver_20270101/h68/rhs_H4.npy",
+        "rhs_norm": 0.0002674286424885181,
+        "iterate_norm": 122.03359346893784,
+        "actions": [
+          {
+            "mass_rtol": 1e-10,
+            "seconds": 6.298274892847985,
+            "fresh_relative_residual": 2453.976976227209,
+            "mass_solve": {
+              "iterations": 18,
+              "scipy_info": 0,
+              "relative_residual": 3.1809433071199617e-11,
+              "requested_rtol": 1e-10,
+              "converged": true
+            },
+            "penalty_norm": 0.656263733236919,
+            "observation_norm": 0.00025348252161435205,
+            "normal_objective": -0.0011135919054908426
+          },
+          {
+            "mass_rtol": 1e-13,
+            "seconds": 7.50686384504661,
+            "fresh_relative_residual": 2453.9769762568008,
+            "mass_solve": {
+              "iterations": 23,
+              "scipy_info": 0,
+              "relative_residual": 4.449359174656457e-14,
+              "requested_rtol": 1e-13,
+              "converged": true
+            },
+            "penalty_norm": 0.6562637332448329,
+            "observation_norm": 0.00025348252161435205,
+            "normal_objective": -0.001113591905491108,
+            "action_difference_over_rhs_norm": 1.1443626276040027e-07
+          }
+        ],
+        "top32_residual_squared_fraction": 0.9125009341441634,
+        "top32": [
+          {
+            "node_row": 8953760,
+            "residual": -0.338531340695372,
+            "M_row_sum": 0.09160147901492659,
+            "S_diag": 21.84791480238296,
+            "R_diag": 0.0,
+            "value": -0.06337981662953601,
+            "rhs": 0.0
+          },
+          {
+            "node_row": 8953754,
+            "residual": -0.2515641736889772,
+            "M_row_sum": 0.0856393047731539,
+            "S_diag": 23.42075019228477,
+            "R_diag": 0.0,
+            "value": -0.0633678715182929,
+            "rhs": 0.0
+          },
+          {
+            "node_row": 8953755,
+            "residual": 0.1953270886143399,
+            "M_row_sum": 0.08085380372312567,
+            "S_diag": 24.73616357302121,
+            "R_diag": 0.0,
+            "value": -0.06336855499099699,
+            "rhs": 0.0
+          },
+          {
+            "node_row": 8953762,
+            "residual": 0.19306502124270472,
+            "M_row_sum": 0.43181379592703134,
+            "S_diag": 12.493900187394292,
+            "R_diag": 0.0,
+            "value": -0.0633809813952785,
+            "rhs": 0.0
+          },
+          {
+            "node_row": 8953759,
+            "residual": 0.17625795270541572,
+            "M_row_sum": 0.10324096483909642,
+            "S_diag": 19.530763134244943,
+            "R_diag": 0.0,
+            "value": -0.06337911160221976,
+            "rhs": 0.0
+          },
+          {
+            "node_row": 8953757,
+            "residual": 0.1431344019963465,
+            "M_row_sum": 0.08728386229141989,
+            "S_diag": 23.024251174619273,
+            "R_diag": 0.0,
+            "value": -0.06336974865189805,
+            "rhs": 0.0
+          },
+          {
+            "node_row": 8953756,
+            "residual": -0.11015853739221991,
+            "M_row_sum": 0.08094261717007453,
+            "S_diag": 24.70918911012729,
+            "R_diag": 0.0,
+            "value": -0.06336919104654629,
+            "rhs": 0.0
+          },
+          {
+            "node_row": 5496153,
+            "residual": 0.09924405538053595,
+            "M_row_sum": 1.164935933888906,
+            "S_diag": 11.53059469314975,
+            "R_diag": 0.0,
+            "value": -0.0633674924045839,
+            "rhs": 0.0
+          },
+          {
+            "node_row": 16554184,
+            "residual": 0.08836548951715861,
+            "M_row_sum": 0.057319776864596474,
+            "S_diag": 84.27619071532523,
+            "R_diag": 6.992054867873698e-10,
+            "value": -0.04073941284366814,
+            "rhs": 6.011830766499056e-11
+          },
+          {
+            "node_row": 8953758,
+            "residual": -0.07881047732154935,
+            "M_row_sum": 0.5086406582227587,
+            "S_diag": 11.796881390819273,
+            "R_diag": 0.0,
+            "value": -0.06337014971863901,
+            "rhs": 0.0
+          },
+          {
+            "node_row": 226820,
+            "residual": -0.0784933499119487,
+            "M_row_sum": 3.470934122299422,
+            "S_diag": 74.53887688461454,
+            "R_diag": 3.6240014532500514e-08,
+            "value": -0.04073933025587437,
+            "rhs": 2.640617968532207e-09
+          },
+          {
+            "node_row": 8953657,
+            "residual": 0.07283101777756637,
+            "M_row_sum": 0.11000958287432297,
+            "S_diag": 18.263141005464234,
+            "R_diag": 0.0,
+            "value": -0.0632063433390535,
+            "rhs": 0.0
+          },
+          {
+            "node_row": 17039673,
+            "residual": -0.07118973174952023,
+            "M_row_sum": 0.11513229925371317,
+            "S_diag": 58.1080070731916,
+            "R_diag": 1.7989332953207492e-10,
+            "value": -0.043332139496057256,
+            "rhs": -3.697420613793501e-12
+          },
+          {
+            "node_row": 5616470,
+            "residual": 0.06538671936221122,
+            "M_row_sum": 4.364965293955518,
+            "S_diag": 53.49536665139254,
+            "R_diag": 6.8202246034471136e-09,
+            "value": -0.043332092083996056,
+            "rhs": -1.4017884434670345e-10
+          },
+          {
+            "node_row": 8953663,
+            "residual": -0.05180342133788657,
+            "M_row_sum": 0.24238981017364866,
+            "S_diag": 8.252178060379837,
+            "R_diag": 0.0,
+            "value": -0.06323664968784241,
+            "rhs": 0.0
+          },
+          {
+            "node_row": 8953747,
+            "residual": -0.047089788462205566,
+            "M_row_sum": 0.22876912584249454,
+            "S_diag": 8.743218878771494,
+            "R_diag": 0.0,
+            "value": -0.06333657903351114,
+            "rhs": 0.0
+          },
+          {
+            "node_row": 8953741,
+            "residual": 0.04701029040938487,
+            "M_row_sum": 0.26222678895165324,
+            "S_diag": 7.839480278820667,
+            "R_diag": 0.0,
+            "value": -0.06331827027400844,
+            "rhs": 0.0
+          },
+          {
+            "node_row": 8953782,
+            "residual": -0.04616534660938129,
+            "M_row_sum": 0.190988674869295,
+            "S_diag": 10.484572665296497,
+            "R_diag": 0.0,
+            "value": -0.0634757086296247,
+            "rhs": 0.0
+          },
+          {
+            "node_row": 8953748,
+            "residual": 0.045668730210631774,
+            "M_row_sum": 0.22905124690222603,
+            "S_diag": 8.73225823746672,
+            "R_diag": 0.0,
+            "value": -0.06333585063288315,
+            "rhs": 0.0
+          },
+          {
+            "node_row": 13871237,
+            "residual": -0.043305073084627416,
+            "M_row_sum": 0.06881800422832515,
+            "S_diag": 53.636498510699596,
+            "R_diag": 2.799800214202756e-10,
+            "value": -0.012814555329713519,
+            "rhs": 6.764968387519564e-12
+          },
+          {
+            "node_row": 8953787,
+            "residual": -0.04300933375984937,
+            "M_row_sum": 1.085352377865005,
+            "S_diag": 10.23035549823842,
+            "R_diag": 0.0,
+            "value": -0.06320573197994483,
+            "rhs": 0.0
+          },
+          {
+            "node_row": 8953740,
+            "residual": -0.042606116765290136,
+            "M_row_sum": 0.22252618454771206,
+            "S_diag": 8.989894740194295,
+            "R_diag": 0.0,
+            "value": -0.06331923660413814,
+            "rhs": 0.0
+          },
+          {
+            "node_row": 8953676,
+            "residual": -0.04148304401107787,
+            "M_row_sum": 0.10057890602929397,
+            "S_diag": 19.91555456169257,
+            "R_diag": 0.0,
+            "value": -0.0631935253579321,
+            "rhs": 0.0
+          },
+          {
+            "node_row": 8953662,
+            "residual": 0.040589629711495025,
+            "M_row_sum": 0.2469148732482045,
+            "S_diag": 8.100411646047132,
+            "R_diag": 0.0,
+            "value": -0.06323538339410914,
+            "rhs": 0.0
+          },
+          {
+            "node_row": 8953556,
+            "residual": 0.04000730783303562,
+            "M_row_sum": 0.11897206317055663,
+            "S_diag": 17.0622357344791,
+            "R_diag": 0.0,
+            "value": -0.06319395917577005,
+            "rhs": 0.0
+          },
+          {
+            "node_row": 8953779,
+            "residual": -0.039898037903614576,
+            "M_row_sum": 0.2760638273082378,
+            "S_diag": 7.4212679510625605,
+            "R_diag": 0.0,
+            "value": -0.0634695533032882,
+            "rhs": 0.0
+          },
+          {
+            "node_row": 8953783,
+            "residual": 0.03789188373011515,
+            "M_row_sum": 0.2115068515281526,
+            "S_diag": 9.49673070636241,
+            "R_diag": 0.0,
+            "value": -0.06347528322231671,
+            "rhs": 0.0
+          },
+          {
+            "node_row": 15944630,
+            "residual": -0.03692465595357118,
+            "M_row_sum": 0.005558275004176734,
+            "S_diag": 89.95596648677474,
+            "R_diag": 0.0,
+            "value": -0.014995864800551406,
+            "rhs": 0.0
+          },
+          {
+            "node_row": 10228803,
+            "residual": 0.03692431724557693,
+            "M_row_sum": 2.4063750648706503,
+            "S_diag": 90.16422894233172,
+            "R_diag": 0.0,
+            "value": -0.01499586495346256,
+            "rhs": 0.0
+          },
+          {
+            "node_row": 8953778,
+            "residual": 0.036242695379977784,
+            "M_row_sum": 0.252070007025093,
+            "S_diag": 7.977684967274761,
+            "R_diag": 0.0,
+            "value": -0.06346902400804982,
+            "rhs": 0.0
+          },
+          {
+            "node_row": 7951763,
+            "residual": 0.03622421226536536,
+            "M_row_sum": 2.1325330000775162,
+            "S_diag": 45.20663610530932,
+            "R_diag": 8.753543512920145e-09,
+            "value": -0.012814571266775706,
+            "rhs": 2.1766499594840457e-10
+          },
+          {
+            "node_row": 8953690,
+            "residual": -0.03314292678403127,
+            "M_row_sum": 0.08165797877253417,
+            "S_diag": 24.536580130441777,
+            "R_diag": 0.0,
+            "value": -0.06317435458471739,
+            "rhs": 0.0
+          }
+        ],
+        "source_sha256": "1eec80aa5eb5b9db4c4abcef06925fd2a758e1c0b9ef89d8f6200cadca6f2cea",
+        "full_training": false,
+        "another_solve": false,
+        "protected_outcome_reads": 0,
+        "wall_seconds": 22.709144116844982,
+        "peak_rss_kib": 4960912
+      }
+    },
+    "preconditioner_probe/receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/preconditioner_probe/receipt.json",
+      "sha256": "6c9ad77c2ac7fc07ad269b98d72556a963a611c0b61363c6730c26b9c4bec675",
+      "bytes": 7001,
+      "receipt": {
+        "schema": "bodily_auxiliary_probe/1",
+        "status": "complete_no_admitted_candidate",
+        "source_sizes": {
+          "M_p1.npz": 703850261,
+          "S_p1.npz": 703850261,
+          "R_network.npz": 198822989,
+          "rhs_H4.npy": 548372320,
+          "action_diagnosis_receipt.json": 9277
+        },
+        "logical_source_bytes": 2154905108,
+        "available_before_bytes": 112204103680,
+        "cycles": [
+          1,
+          3,
+          5,
+          9
+        ],
+        "cases": [
+          {
+            "cycles": 1,
+            "actual_rhs": {
+              "stages": [
+                {
+                  "cycles": 1,
+                  "recurrence_relative_residual": 0.3464832374968983,
+                  "fresh_relative_residual": 0.3464832374968983
+                },
+                {
+                  "cycles": 1,
+                  "recurrence_relative_residual": 1.331843602334785,
+                  "fresh_relative_residual": 1.331843602334785
+                }
+              ],
+              "preconditioned_energy": 56253.42785777315
+            },
+            "hotspot": {
+              "stages": [
+                {
+                  "cycles": 1,
+                  "recurrence_relative_residual": 0.11662058599216289,
+                  "fresh_relative_residual": 0.11662058599216289
+                },
+                {
+                  "cycles": 1,
+                  "recurrence_relative_residual": 8.662769593281977,
+                  "fresh_relative_residual": 8.662769593281977
+                }
+              ],
+              "preconditioned_energy": 4.788507331946221
+            },
+            "bilinear_cross_actual_hotspot": -5.221499114056684,
+            "bilinear_cross_hotspot_actual": -5.221499114056655,
+            "relative_bilinear_symmetry_defect": 5.476153597138797e-17,
+            "elapsed_s": 56.47870995197445,
+            "current_rss_bytes": 5904879616,
+            "peak_rss_bytes": 10600189952,
+            "passes_registered_gate": false
+          },
+          {
+            "cycles": 3,
+            "actual_rhs": {
+              "stages": [
+                {
+                  "cycles": 3,
+                  "recurrence_relative_residual": 0.13019309866969436,
+                  "fresh_relative_residual": 0.13019309866969442
+                },
+                {
+                  "cycles": 3,
+                  "recurrence_relative_residual": 0.6977854432822487,
+                  "fresh_relative_residual": 0.6977854432822507
+                }
+              ],
+              "preconditioned_energy": 66530.21602229924
+            },
+            "hotspot": {
+              "stages": [
+                {
+                  "cycles": 3,
+                  "recurrence_relative_residual": 0.06704577046845277,
+                  "fresh_relative_residual": 0.06704577046845059
+                },
+                {
+                  "cycles": 3,
+                  "recurrence_relative_residual": 5.501360756474845,
+                  "fresh_relative_residual": 5.501360756475337
+                }
+              ],
+              "preconditioned_energy": 14.091452072970242
+            },
+            "bilinear_cross_actual_hotspot": -4.249808035913333,
+            "bilinear_cross_hotspot_actual": -4.249808035910235,
+            "relative_bilinear_symmetry_defect": 3.199553322318039e-15,
+            "elapsed_s": 79.72799864481203,
+            "current_rss_bytes": 5904883712,
+            "peak_rss_bytes": 10600189952,
+            "passes_registered_gate": false
+          },
+          {
+            "cycles": 5,
+            "actual_rhs": {
+              "stages": [
+                {
+                  "cycles": 5,
+                  "recurrence_relative_residual": 0.07847055559811361,
+                  "fresh_relative_residual": 0.07847055559811357
+                },
+                {
+                  "cycles": 5,
+                  "recurrence_relative_residual": 0.44942364056983136,
+                  "fresh_relative_residual": 0.4494236405698316
+                }
+              ],
+              "preconditioned_energy": 67603.1909813209
+            },
+            "hotspot": {
+              "stages": [
+                {
+                  "cycles": 5,
+                  "recurrence_relative_residual": 0.045699269808737376,
+                  "fresh_relative_residual": 0.04569926980873544
+                },
+                {
+                  "cycles": 5,
+                  "recurrence_relative_residual": 4.0968010086353726,
+                  "fresh_relative_residual": 4.096801008637597
+                }
+              ],
+              "preconditioned_energy": 19.36171450337497
+            },
+            "bilinear_cross_actual_hotspot": -3.3435313758431446,
+            "bilinear_cross_hotspot_actual": -3.34353137584975,
+            "relative_bilinear_symmetry_defect": 5.773544192400886e-15,
+            "elapsed_s": 117.45442387997173,
+            "current_rss_bytes": 5904896000,
+            "peak_rss_bytes": 10600189952,
+            "passes_registered_gate": false
+          },
+          {
+            "cycles": 9,
+            "actual_rhs": {
+              "stages": [
+                {
+                  "cycles": 9,
+                  "recurrence_relative_residual": 0.0410443159051754,
+                  "fresh_relative_residual": 0.04104431590517534
+                },
+                {
+                  "cycles": 9,
+                  "recurrence_relative_residual": 0.23885508978857448,
+                  "fresh_relative_residual": 0.23885508978857328
+                }
+              ],
+              "preconditioned_energy": 68179.3892489946
+            },
+            "hotspot": {
+              "stages": [
+                {
+                  "cycles": 9,
+                  "recurrence_relative_residual": 0.02035279863158447,
+                  "fresh_relative_residual": 0.020352798631582056
+                },
+                {
+                  "cycles": 9,
+                  "recurrence_relative_residual": 2.608733298769323,
+                  "fresh_relative_residual": 2.6087332987689633
+                }
+              ],
+              "preconditioned_energy": 24.816473097566814
+            },
+            "bilinear_cross_actual_hotspot": -2.5727332467302415,
+            "bilinear_cross_hotspot_actual": -2.5727332467303086,
+            "relative_bilinear_symmetry_defect": 5.155260141204506e-17,
+            "elapsed_s": 185.21800970798358,
+            "current_rss_bytes": 5904904192,
+            "peak_rss_bytes": 10600189952,
+            "passes_registered_gate": false
+          }
+        ],
+        "full_H_solve": false,
+        "full_training": false,
+        "protected_outcome_reads": 0,
+        "bindings": {
+          "n": 17136631,
+          "m_nnz": 52941873,
+          "s_nnz": 52941873,
+          "r_nnz": 10856267,
+          "actual_rhs_original_norm": 0.0002674286424885181,
+          "hotspot_support": 32,
+          "kappa": 0.001,
+          "lambda_value": 110.0333503301481
+        },
+        "load_seconds": 0.8186265148688108,
+        "rss_after_load_bytes": 2006675456,
+        "amg": {
+          "method": "observation-shifted auxiliary second-order PyAMG; two symmetric V cycles",
+          "exact_H_unchanged": true,
+          "spectral_bound_claimed": false,
+          "forecast": {
+            "n": 17136631,
+            "graph_nnz": 52941873,
+            "r_nnz": 10856267,
+            "estimated_live_bytes": 7474730340,
+            "guard_bytes": 25769803776,
+            "admitted": true,
+            "scope": "retained CSR + 5x B hierarchy/setup allowance + 12 scalar vectors; excludes fit cache and GPU copies"
+          },
+          "b_nnz": 52941873,
+          "b_bytes": 703849004,
+          "levels": 6,
+          "level_nnz": [
+            52941873,
+            19260991,
+            6448996,
+            1730803,
+            346521,
+            50496
+          ],
+          "operator_complexity": 1.5258183253169,
+          "coarse_nnz": 50496,
+          "coarse_largest_component": 2776,
+          "coarse_dense_fill_forecast_bytes": 123301184,
+          "build_seconds": 45.15266136289574
+        },
+        "rss_after_amg_bytes": 4923109376,
+        "b_nnz": 52941873,
+        "rss_after_B_bytes": 5630300160,
+        "selected_cycles": null,
+        "elapsed_s": 185.21855255379342,
+        "peak_rss_bytes": 10600189952
+      }
+    },
+    "preconditioner_converged_probe/receipt.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/preconditioner_converged_probe/receipt.json",
+      "sha256": "a133d00a16a5c13633154913f78b5fb534ca5feb7eea5ba35f679323b242ca5d",
+      "bytes": 12355,
+      "receipt": {
+        "schema": "bodily_auxiliary_converged_probe/1",
+        "status": "complete_both_cases",
+        "source_sizes": {
+          "M_p1.npz": 703850261,
+          "S_p1.npz": 703850261,
+          "R_network.npz": 198822989,
+          "rhs_H4.npy": 548372320,
+          "action_diagnosis_receipt.json": 9277,
+          "previous_preconditioner_receipt.json": 7001
+        },
+        "logical_source_bytes": 2154912109,
+        "available_before_bytes": 112053383168,
+        "stages": [
+          {
+            "name": "actual_rhs_B_inverse_1",
+            "rhs_norm": 0.9999999999999939,
+            "status": "converged",
+            "iterations": 57,
+            "target_hits": {
+              "1e-3": {
+                "iteration": 16,
+                "elapsed_s": 34.41414758609608,
+                "fresh_relative_residual": 0.0008453748776138488
+              },
+              "1e-6": {
+                "iteration": 57,
+                "elapsed_s": 122.29061613907106,
+                "fresh_relative_residual": 9.250210747936289e-07
+              }
+            },
+            "checkpoints": [
+              {
+                "iteration": 1,
+                "fresh_relative_residual": 0.3685132798489031,
+                "elapsed_s": 2.3134876729454845
+              },
+              {
+                "iteration": 5,
+                "fresh_relative_residual": 0.036974559184485375,
+                "elapsed_s": 10.842304283985868
+              },
+              {
+                "iteration": 10,
+                "fresh_relative_residual": 0.005242369761935861,
+                "elapsed_s": 21.47244001692161
+              },
+              {
+                "iteration": 15,
+                "fresh_relative_residual": 0.0010823989336267133,
+                "elapsed_s": 32.23001994006336
+              },
+              {
+                "iteration": 20,
+                "fresh_relative_residual": 0.0003532416222990891,
+                "elapsed_s": 43.02569505898282
+              },
+              {
+                "iteration": 25,
+                "fresh_relative_residual": 0.00015137244758838605,
+                "elapsed_s": 53.795620213029906
+              },
+              {
+                "iteration": 30,
+                "fresh_relative_residual": 8.342040804309829e-05,
+                "elapsed_s": 64.5326325930655
+              },
+              {
+                "iteration": 35,
+                "fresh_relative_residual": 5.5536768669626856e-05,
+                "elapsed_s": 75.11551770800725
+              },
+              {
+                "iteration": 40,
+                "fresh_relative_residual": 3.10052021810517e-05,
+                "elapsed_s": 85.81394800497219
+              },
+              {
+                "iteration": 45,
+                "fresh_relative_residual": 1.1096719536031967e-05,
+                "elapsed_s": 96.46097176708281
+              },
+              {
+                "iteration": 50,
+                "fresh_relative_residual": 4.222987978396694e-06,
+                "elapsed_s": 107.27973435097374
+              },
+              {
+                "iteration": 55,
+                "fresh_relative_residual": 1.546762564194533e-06,
+                "elapsed_s": 118.0897004629951
+              },
+              {
+                "iteration": 57,
+                "fresh_relative_residual": 9.250210747936289e-07,
+                "elapsed_s": 122.29061613907106
+              }
+            ],
+            "scipy_info": "stopped_on_fresh_1e-6",
+            "fresh_original_B_relative_residual": 9.250210747936289e-07,
+            "stage_seconds": 122.52641070913523,
+            "cumulative_wall_seconds": 170.07048502913676,
+            "current_rss_bytes": 5765165056,
+            "peak_rss_bytes": 10597416960
+          },
+          {
+            "name": "actual_rhs_B_inverse_2",
+            "rhs_norm": 19532.63852507949,
+            "status": "converged",
+            "iterations": 68,
+            "target_hits": {
+              "1e-3": {
+                "iteration": 26,
+                "elapsed_s": 55.184794139117,
+                "fresh_relative_residual": 0.000896680340288219
+              },
+              "1e-6": {
+                "iteration": 68,
+                "elapsed_s": 144.59841523203067,
+                "fresh_relative_residual": 7.941822889025642e-07
+              }
+            },
+            "checkpoints": [
+              {
+                "iteration": 1,
+                "fresh_relative_residual": 1.5134534446057037,
+                "elapsed_s": 2.2697278291452676
+              },
+              {
+                "iteration": 5,
+                "fresh_relative_residual": 0.2541236265134646,
+                "elapsed_s": 10.624887630110607
+              },
+              {
+                "iteration": 10,
+                "fresh_relative_residual": 0.037638671423231074,
+                "elapsed_s": 21.164722529007122
+              },
+              {
+                "iteration": 15,
+                "fresh_relative_residual": 0.010328306670719904,
+                "elapsed_s": 31.76125833601691
+              },
+              {
+                "iteration": 20,
+                "fresh_relative_residual": 0.0032240503363164938,
+                "elapsed_s": 42.37030144012533
+              },
+              {
+                "iteration": 25,
+                "fresh_relative_residual": 0.0011090984416755106,
+                "elapsed_s": 53.041912246029824
+              },
+              {
+                "iteration": 30,
+                "fresh_relative_residual": 0.00038268564907994047,
+                "elapsed_s": 63.69884230219759
+              },
+              {
+                "iteration": 35,
+                "fresh_relative_residual": 0.0001884301515861231,
+                "elapsed_s": 74.34511278709397
+              },
+              {
+                "iteration": 40,
+                "fresh_relative_residual": 0.00011836012277378804,
+                "elapsed_s": 85.01988214813173
+              },
+              {
+                "iteration": 45,
+                "fresh_relative_residual": 6.187611780261757e-05,
+                "elapsed_s": 95.59121190221049
+              },
+              {
+                "iteration": 50,
+                "fresh_relative_residual": 3.495623285807496e-05,
+                "elapsed_s": 106.20577938505448
+              },
+              {
+                "iteration": 55,
+                "fresh_relative_residual": 1.805506956901707e-05,
+                "elapsed_s": 116.85894970502704
+              },
+              {
+                "iteration": 60,
+                "fresh_relative_residual": 6.702896446489284e-06,
+                "elapsed_s": 127.42203540122136
+              },
+              {
+                "iteration": 65,
+                "fresh_relative_residual": 1.7539286737305026e-06,
+                "elapsed_s": 138.15442863106728
+              },
+              {
+                "iteration": 68,
+                "fresh_relative_residual": 7.941822889025642e-07,
+                "elapsed_s": 144.59841523203067
+              }
+            ],
+            "scipy_info": "stopped_on_fresh_1e-6",
+            "fresh_original_B_relative_residual": 7.941822889025642e-07,
+            "stage_seconds": 144.8363236130681,
+            "cumulative_wall_seconds": 314.9333239030093,
+            "current_rss_bytes": 6039388160,
+            "peak_rss_bytes": 10597416960
+          },
+          {
+            "name": "hotspot_B_inverse_1",
+            "rhs_norm": 0.9999999999999999,
+            "status": "converged",
+            "iterations": 29,
+            "target_hits": {
+              "1e-3": {
+                "iteration": 13,
+                "elapsed_s": 27.622971741948277,
+                "fresh_relative_residual": 0.0006408397327590608
+              },
+              "1e-6": {
+                "iteration": 29,
+                "elapsed_s": 61.51919947494753,
+                "fresh_relative_residual": 8.052929148917686e-07
+              }
+            },
+            "checkpoints": [
+              {
+                "iteration": 1,
+                "fresh_relative_residual": 0.4210943128809443,
+                "elapsed_s": 2.277066625887528
+              },
+              {
+                "iteration": 5,
+                "fresh_relative_residual": 0.015431094905241862,
+                "elapsed_s": 10.718062327010557
+              },
+              {
+                "iteration": 10,
+                "fresh_relative_residual": 0.00198359446643788,
+                "elapsed_s": 21.19867484481074
+              },
+              {
+                "iteration": 15,
+                "fresh_relative_residual": 0.0002839383655534656,
+                "elapsed_s": 31.854670898988843
+              },
+              {
+                "iteration": 20,
+                "fresh_relative_residual": 3.647793037821677e-05,
+                "elapsed_s": 42.48458561184816
+              },
+              {
+                "iteration": 25,
+                "fresh_relative_residual": 3.819140048587276e-06,
+                "elapsed_s": 53.03800112684257
+              },
+              {
+                "iteration": 29,
+                "fresh_relative_residual": 8.052929148917686e-07,
+                "elapsed_s": 61.51919947494753
+              }
+            ],
+            "scipy_info": "stopped_on_fresh_1e-6",
+            "fresh_original_B_relative_residual": 8.052929148917686e-07,
+            "stage_seconds": 61.75301806582138,
+            "cumulative_wall_seconds": 376.720652516,
+            "current_rss_bytes": 6313607168,
+            "peak_rss_bytes": 10597416960
+          },
+          {
+            "name": "hotspot_B_inverse_2",
+            "rhs_norm": 185.6152652262103,
+            "status": "converged",
+            "iterations": 44,
+            "target_hits": {
+              "1e-3": {
+                "iteration": 24,
+                "elapsed_s": 51.45250475523062,
+                "fresh_relative_residual": 0.0009147998670012029
+              },
+              "1e-6": {
+                "iteration": 44,
+                "elapsed_s": 94.28061749623157,
+                "fresh_relative_residual": 8.034621564674862e-07
+              }
+            },
+            "checkpoints": [
+              {
+                "iteration": 1,
+                "fresh_relative_residual": 15.26945431503453,
+                "elapsed_s": 2.26296797208488
+              },
+              {
+                "iteration": 5,
+                "fresh_relative_residual": 3.961631469757526,
+                "elapsed_s": 10.73549280804582
+              },
+              {
+                "iteration": 10,
+                "fresh_relative_residual": 0.458448113314497,
+                "elapsed_s": 21.494184534065425
+              },
+              {
+                "iteration": 15,
+                "fresh_relative_residual": 0.06369496566987619,
+                "elapsed_s": 32.10659632808529
+              },
+              {
+                "iteration": 20,
+                "fresh_relative_residual": 0.008560677244244303,
+                "elapsed_s": 42.80126826604828
+              },
+              {
+                "iteration": 25,
+                "fresh_relative_residual": 0.0006326351415342815,
+                "elapsed_s": 53.58141989004798
+              },
+              {
+                "iteration": 30,
+                "fresh_relative_residual": 0.00010205913141078662,
+                "elapsed_s": 64.1882830800023
+              },
+              {
+                "iteration": 35,
+                "fresh_relative_residual": 1.4584269579455614e-05,
+                "elapsed_s": 75.05363263608888
+              },
+              {
+                "iteration": 40,
+                "fresh_relative_residual": 3.313440050398679e-06,
+                "elapsed_s": 85.78936900105327
+              },
+              {
+                "iteration": 44,
+                "fresh_relative_residual": 8.034621564674862e-07,
+                "elapsed_s": 94.28061749623157
+              }
+            ],
+            "scipy_info": "stopped_on_fresh_1e-6",
+            "fresh_original_B_relative_residual": 8.034621564674862e-07,
+            "stage_seconds": 94.51214489922859,
+            "cumulative_wall_seconds": 471.25967057212256,
+            "current_rss_bytes": 6313631744,
+            "peak_rss_bytes": 10597416960
+          }
+        ],
+        "cases": [
+          {
+            "name": "actual_rhs",
+            "stage_iterations": [
+              57,
+              68
+            ],
+            "preconditioned_energy": 68536.39960155336,
+            "energy_positive": true
+          },
+          {
+            "name": "hotspot",
+            "stage_iterations": [
+              29,
+              44
+            ],
+            "preconditioned_energy": 30.51333619032539,
+            "energy_positive": true
+          }
+        ],
+        "full_H_solve": false,
+        "full_training": false,
+        "gpu_used": false,
+        "protected_outcome_reads": 0,
+        "bindings": {
+          "n": 17136631,
+          "m_nnz": 52941873,
+          "s_nnz": 52941873,
+          "r_nnz": 10856267,
+          "actual_rhs_original_norm": 0.0002674286424885181,
+          "hotspot_support": 32,
+          "kappa": 0.001,
+          "lambda_value": 110.0333503301481,
+          "rho": 4.401334013205924e-09
+        },
+        "load_seconds": 0.8213645971845835,
+        "rss_after_load_bytes": 2006802432,
+        "amg": {
+          "method": "observation-shifted auxiliary second-order PyAMG; two symmetric V cycles",
+          "exact_H_unchanged": true,
+          "spectral_bound_claimed": false,
+          "forecast": {
+            "n": 17136631,
+            "graph_nnz": 52941873,
+            "r_nnz": 10856267,
+            "estimated_live_bytes": 7474730340,
+            "guard_bytes": 25769803776,
+            "admitted": true,
+            "scope": "retained CSR + 5x B hierarchy/setup allowance + 12 scalar vectors; excludes fit cache and GPU copies"
+          },
+          "b_nnz": 52941873,
+          "b_bytes": 703849004,
+          "levels": 6,
+          "level_nnz": [
+            52941873,
+            19260991,
+            6448996,
+            1730803,
+            346521,
+            50496
+          ],
+          "operator_complexity": 1.5258183253169,
+          "coarse_nnz": 50496,
+          "coarse_largest_component": 2776,
+          "coarse_dense_fill_forecast_bytes": 123301184,
+          "build_seconds": 44.707848449004814
+        },
+        "rss_after_amg_bytes": 4920131584,
+        "b_nnz": 52941873,
+        "rss_after_B_bytes": 5627641856,
+        "cross_bilinear_symmetry": {
+          "u_P_v": -1.74204023054594,
+          "v_P_u": -1.7420299560685066,
+          "relative_defect": 7.104839189190437e-09
+        },
+        "all_completed_energies_positive": true,
+        "elapsed_s": 471.322218648158,
+        "peak_rss_bytes": 10597416960
+      }
+    },
+    "preconditioner_converged_probe/degree_diagnostic.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/preconditioner_converged_probe/degree_diagnostic.json",
+      "sha256": "3a07399c7cdfe050638dc2df74f313faec3e5690185320da8c39452b2e7372c8",
+      "bytes": 1260,
+      "receipt": {
+        "schema": "bodily_degree_diagnostic/1",
+        "status": "complete",
+        "source": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/operator/S_p1.npz",
+        "source_size_bytes": 703850261,
+        "node_count": 17136631,
+        "S_nnz": 52941873,
+        "nonzero_diagonal_nodes": 17136631,
+        "unique_off_diagonal_neighbor_pairs": 17902621,
+        "positive_degree_nodes": 17136631,
+        "degree_two_nodes": 14748901,
+        "degree_two_fraction_all": 0.860665144741694,
+        "degree_two_fraction_positive": 0.860665144741694,
+        "degree_max": 10,
+        "degree_quantiles": {
+          "0": 1.0,
+          "0.25": 2.0,
+          "0.5": 2.0,
+          "0.75": 2.0,
+          "0.9": 3.0,
+          "0.95": 3.0,
+          "0.99": 4.0,
+          "0.999": 4.0,
+          "1": 10.0
+        },
+        "degree_counts_0_to_10": {
+          "0": 0,
+          "1": 584652,
+          "2": 14748901,
+          "3": 1497670,
+          "4": 298083,
+          "5": 6617,
+          "6": 618,
+          "7": 72,
+          "8": 14,
+          "9": 3,
+          "10": 1
+        },
+        "degree_above_10": 0,
+        "definition": "Unique off-diagonal neighboring node IDs in assembled S; parallel segments contribute weight but only one neighbor. This does not alter original graph identities.",
+        "elapsed_s": 0.9324223389849067,
+        "peak_rss_bytes": 971161600,
+        "graph_modified": false,
+        "condensation_performed": false
+      }
+    },
+    "connections/boundary_diagnosis.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/boundary_diagnosis.json",
+      "sha256": "52b2c71a6eb5ec0c34063958cdcf58289ab890bd6c654c6723eabd1ffdea7732",
+      "bytes": 6934,
+      "receipt": {
+        "boundary_file_bytes": 18151,
+        "boundary_sha256": "74d0fa307a314e68a1778e2ad8719e555cd708f8b3dc1fddd066de2683a018a9",
+        "boundary_url": "https://download.geofabrik.de/europe/switzerland.geojson",
+        "boundary_utc_last_modified": "Fri, 01 Jan 2027 00:07:26 GMT",
+        "caution": "2027-01-01 polygon is two days newer than bound PBF; boundary relationship diagnoses extract support, not exact road eligibility or a human route. Preserve all 102946 locations.",
+        "control_boundary": 0,
+        "control_count": 96000,
+        "control_definition": "first 1000 status 1-3 rows in each of 96 chunks, outcome blind",
+        "control_inside": 91022,
+        "control_outside": 4978,
+        "control_signed_boundary_distance_m_quantiles": [
+          -12294.798885683827,
+          2140.9785973317935,
+          19964.103647080206,
+          47307.110945421045,
+          69157.27621027605
+        ],
+        "input_domain_file_bytes": 805223742,
+        "inside_distance_m_quantiles": [],
+        "inside_examples": [],
+        "latent_boundary": 0,
+        "latent_count": 102946,
+        "latent_inside": 0,
+        "latent_outside": 102946,
+        "latent_signed_boundary_distance_m_quantiles": [
+          -32643.14130068502,
+          -29327.24146160384,
+          -22151.59241079738,
+          -17991.51522858377,
+          -14262.782169858612,
+          -11936.061694423137,
+          -10175.794727860419,
+          -2581.3835292797758,
+          -1547.6026182265857
+        ],
+        "original_pbf_date": "2026-12-29",
+        "original_pbf_local_md5": "2624c293a4e78b57fb6391a467cda936",
+        "original_pbf_official_md5": "2624c293a4e78b57fb6391a467cda936",
+        "outside_distance_m_quantiles": [
+          1547.6026182265857,
+          10175.794727860419,
+          11936.061694423137,
+          14262.782169858612,
+          17991.51522858377,
+          22151.59241079738,
+          29327.24146160384,
+          32643.14130068502
+        ],
+        "peak_rss_kib": 88536,
+        "projected_polygon_bounds_lv95": [
+          2485295.8712008186,
+          1075095.820930267,
+          2834119.037544794,
+          1296244.6826809763
+        ],
+        "schema": "bodily_boundary_diagnosis/1",
+        "source_stats": {
+          "0": {
+            "boundary": 0,
+            "inside": 0,
+            "outside": 31222,
+            "signed_boundary_distance_m_quantiles": [
+              -31922.947942958464,
+              -23158.68025303063,
+              -18697.664902680484,
+              -15094.848741282633,
+              -12568.749008838035,
+              -11014.134333886375,
+              -1555.947680619549
+            ],
+            "total": 31222
+          },
+          "1": {
+            "boundary": 0,
+            "inside": 0,
+            "outside": 3918,
+            "signed_boundary_distance_m_quantiles": [
+              -28584.40721620009,
+              -19760.851880344293,
+              -17956.342754747806,
+              -13546.74583561923,
+              -11022.105439931085,
+              -2526.911988968928,
+              -1547.6026182265857
+            ],
+            "total": 3918
+          },
+          "3": {
+            "boundary": 0,
+            "inside": 0,
+            "outside": 24160,
+            "signed_boundary_distance_m_quantiles": [
+              -31919.25262287162,
+              -21328.12802578264,
+              -17315.37740082277,
+              -13955.17559052095,
+              -11309.626843483042,
+              -6807.322144618606,
+              -1555.743940244788
+            ],
+            "total": 24160
+          },
+          "6": {
+            "boundary": 0,
+            "inside": 0,
+            "outside": 43646,
+            "signed_boundary_distance_m_quantiles": [
+              -32643.14130068502,
+              -21795.986540308986,
+              -17976.460847084425,
+              -13932.360575148454,
+              -11897.264861273858,
+              -10050.254139790588,
+              -1828.101929283065
+            ],
+            "total": 43646
+          }
+        },
+        "status": "complete",
+        "top_source_cells": [
+          {
+            "cell_e": 137,
+            "cell_n": 55,
+            "count": 7703,
+            "outside": true,
+            "source": 6
+          },
+          {
+            "cell_e": 126,
+            "cell_n": 56,
+            "count": 6974,
+            "outside": true,
+            "source": 6
+          },
+          {
+            "cell_e": 134,
+            "cell_n": 54,
+            "count": 6198,
+            "outside": true,
+            "source": 6
+          },
+          {
+            "cell_e": 134,
+            "cell_n": 54,
+            "count": 5555,
+            "outside": true,
+            "source": 0
+          },
+          {
+            "cell_e": 126,
+            "cell_n": 56,
+            "count": 5111,
+            "outside": true,
+            "source": 3
+          },
+          {
+            "cell_e": 137,
+            "cell_n": 55,
+            "count": 4847,
+            "outside": true,
+            "source": 0
+          },
+          {
+            "cell_e": 133,
+            "cell_n": 54,
+            "count": 4812,
+            "outside": true,
+            "source": 0
+          },
+          {
+            "cell_e": 134,
+            "cell_n": 54,
+            "count": 4221,
+            "outside": true,
+            "source": 3
+          },
+          {
+            "cell_e": 139,
+            "cell_n": 61,
+            "count": 4000,
+            "outside": true,
+            "source": 6
+          },
+          {
+            "cell_e": 138,
+            "cell_n": 55,
+            "count": 3540,
+            "outside": true,
+            "source": 6
+          },
+          {
+            "cell_e": 138,
+            "cell_n": 61,
+            "count": 3507,
+            "outside": true,
+            "source": 6
+          },
+          {
+            "cell_e": 138,
+            "cell_n": 55,
+            "count": 3057,
+            "outside": true,
+            "source": 0
+          },
+          {
+            "cell_e": 137,
+            "cell_n": 55,
+            "count": 2816,
+            "outside": true,
+            "source": 3
+          },
+          {
+            "cell_e": 138,
+            "cell_n": 61,
+            "count": 2777,
+            "outside": true,
+            "source": 0
+          },
+          {
+            "cell_e": 137,
+            "cell_n": 54,
+            "count": 2719,
+            "outside": true,
+            "source": 6
+          },
+          {
+            "cell_e": 133,
+            "cell_n": 55,
+            "count": 2618,
+            "outside": true,
+            "source": 0
+          },
+          {
+            "cell_e": 138,
+            "cell_n": 55,
+            "count": 2475,
+            "outside": true,
+            "source": 3
+          },
+          {
+            "cell_e": 136,
+            "cell_n": 54,
+            "count": 2365,
+            "outside": true,
+            "source": 6
+          },
+          {
+            "cell_e": 133,
+            "cell_n": 54,
+            "count": 2265,
+            "outside": true,
+            "source": 6
+          },
+          {
+            "cell_e": 138,
+            "cell_n": 61,
+            "count": 2215,
+            "outside": true,
+            "source": 3
+          },
+          {
+            "cell_e": 133,
+            "cell_n": 54,
+            "count": 2163,
+            "outside": true,
+            "source": 3
+          },
+          {
+            "cell_e": 137,
+            "cell_n": 54,
+            "count": 1987,
+            "outside": true,
+            "source": 0
+          },
+          {
+            "cell_e": 137,
+            "cell_n": 55,
+            "count": 1832,
+            "outside": true,
+            "source": 1
+          },
+          {
+            "cell_e": 126,
+            "cell_n": 56,
+            "count": 1775,
+            "outside": true,
+            "source": 0
+          },
+          {
+            "cell_e": 133,
+            "cell_n": 55,
+            "count": 1723,
+            "outside": true,
+            "source": 6
+          },
+          {
+            "cell_e": 133,
+            "cell_n": 55,
+            "count": 1349,
+            "outside": true,
+            "source": 3
+          },
+          {
+            "cell_e": 139,
+            "cell_n": 61,
+            "count": 1190,
+            "outside": true,
+            "source": 0
+          },
+          {
+            "cell_e": 136,
+            "cell_n": 54,
+            "count": 1024,
+            "outside": true,
+            "source": 0
+          },
+          {
+            "cell_e": 139,
+            "cell_n": 61,
+            "count": 952,
+            "outside": true,
+            "source": 3
+          },
+          {
+            "cell_e": 137,
+            "cell_n": 54,
+            "count": 862,
+            "outside": true,
+            "source": 3
+          }
+        ],
+        "wall_seconds": 2.2002493077889085
+      }
+    },
+    "connections/segment_length.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/connections/segment_length.json",
+      "sha256": "c63528284eb17df2432ae4c30d8c95825525401dbc13f74efc2180e907eb5f03",
+      "bytes": 1210,
+      "receipt": {
+        "counts_below_m": {
+          "0.01": 12,
+          "0.1": 386,
+          "1.0": 173014,
+          "10.0": 9086947
+        },
+        "interpretation": "Original positive-length geometry retained. Descriptive lengths do not themselves diagnose solver failure or authorize deletion/coarsening.",
+        "logical_read_upper_bytes": 3115975506,
+        "max_m": 5181.582781150761,
+        "min_positive_m": 0.007540997853959861,
+        "peak_rss_kib": 3409900,
+        "positive_finite_count": 17907903,
+        "process_io_delta": {
+          "cancelled_write_bytes": 0,
+          "rchar": 9122,
+          "read_bytes": 0,
+          "syscr": 5,
+          "syscw": 0,
+          "wchar": 0,
+          "write_bytes": 0
+        },
+        "quantile_probabilities": [
+          0,
+          1e-06,
+          1e-05,
+          0.0001,
+          0.001,
+          0.01,
+          0.1,
+          0.5,
+          0.9,
+          0.99,
+          1
+        ],
+        "quantiles_m": [
+          0.007540997853959861,
+          0.011118139840888929,
+          0.06329163956352565,
+          0.17494665861837794,
+          0.42257046193263337,
+          1.0135283153832317,
+          2.94561381208697,
+          9.816987511076924,
+          35.00204016789418,
+          98.95411452218599,
+          5181.582781150761
+        ],
+        "schema": "bodily_segment_length_diagnosis/1",
+        "segment_count": 17907903,
+        "source_bytes": 3115975506,
+        "status": "complete",
+        "wall_seconds": 0.5045000929385424
+      }
+    },
+    "q_optimizer_storage.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/q_optimizer_storage.json",
+      "sha256": "bca695c138fdb55de46fbbb186335377eb63e1ca3232e4f24ec9e267d5eed1da",
+      "bytes": 1418,
+      "receipt": {
+        "schema": "bodily_q_optimizer_storage/1",
+        "created_utc": "2027-01-01T17:52:35.697476+00:00",
+        "scope": "Analytical state count; not a measured optimizer admission",
+        "nodes": 17136631,
+        "coordinates": 64,
+        "dtype": "float64",
+        "q_vector_bytes": 8773955072,
+        "scalar_vector_bytes": 137093048,
+        "full_HQ_field_bytes": 289540517376,
+        "short_recurrence_six_vectors_bytes": 52643730432,
+        "short_recurrence_vectors": [
+          "x",
+          "b",
+          "r",
+          "p",
+          "z",
+          "Ap"
+        ],
+        "fgmres_restart20_basis_only_bytes": 359732157952,
+        "fgmres_restart20_basis_excludes": [
+          "x",
+          "b",
+          "r",
+          "w",
+          "candidate",
+          "AMG hierarchy",
+          "observation/GPU workspaces"
+        ],
+        "measured_prior_Q_action_peak_host_bytes": 23915622400,
+        "measured_prior_Q_action_peak_GPU_bytes": 12069109760,
+        "measured_prior_action_used_two_full_Q_vectors": true,
+        "missing_for_admission": [
+          "Converged scalar path and effective Q preconditioner",
+          "Count actual lifetime and buffer aliasing in complete Q optimizer",
+          "Fresh original fully coupled residual for actual Q RHS",
+          "Resolved network geometry and observation rebuild",
+          "Measure end-to-end alternation and output lifetime"
+        ],
+        "recommendation": "Do not allocate restart20 full-Q FGMRES. Implement a qualified short-recurrence or explicitly disk-backed alternative only after scalar convergence; retaining64x64 Q coupling is required."
+      }
+    },
+    "claude_accounting.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/claude_accounting.json",
+      "sha256": "80b1b1097eed9fba12a462be95d315fcd6952659f426cf4b7a3ffdd2836dc75b",
+      "bytes": 390,
+      "receipt": {
+        "session_id": "69e5ffa9-bb14-4db9-89ac-98e13e635bc1",
+        "model": "claude-fable-5-2",
+        "effort": "medium",
+        "calls": 1,
+        "previous_cumulative_list_price_usd": 2.4327168,
+        "cumulative_list_price_usd": 2.861861,
+        "incremental_list_price_estimate_usd": 0.4291442000000001,
+        "actual_account_charge": "unknown",
+        "requested_words": 650,
+        "words": 676,
+        "word_limit_exceeded": true
+      }
+    },
+    "national_flexible_registration.json": {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/national_flexible_registration.json",
+      "sha256": "40ee580fc5cb6e0a62a59b47f5e0378c8964de582b6dbeda0d633e4d9ba79bc0",
+      "bytes": 4030,
+      "receipt": {
+        "schema": "bodily_flexible_probe_registration/1",
+        "status": "registered_before_run",
+        "created_utc": "2027-01-01T17:58:16.058404+00:00",
+        "output": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/national_flexible_v1",
+        "source_bindings": {
+          "M": {
+            "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/operator/M_p1.npz",
+            "bytes": 703850261
+          },
+          "S": {
+            "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/operator/S_p1.npz",
+            "bytes": 703850261
+          },
+          "R": {
+            "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_readiness/observation/R_network.npz",
+            "bytes": 198822989
+          },
+          "rhs": {
+            "path": "/media/jubooz/DISK_1/landscape_bodily_solver_20270101/h68/rhs_H4.npy",
+            "bytes": 548372320
+          },
+          "bodily_flexible_probe": {
+            "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_flexible_probe.py",
+            "bytes": 6589,
+            "sha256": "05235468e56d36fa36b5bad456bd4215f95448a5bb3239ab4288b64871184b31"
+          },
+          "bodily_solver_revision": {
+            "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_solver_revision.py",
+            "bytes": 17958,
+            "sha256": "e684f213e58c5667ea5cafefd688539f4d2fdd0287026645b49bc9f0270687be"
+          },
+          "bodily_conditional_solver": {
+            "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_conditional_solver.py",
+            "bytes": 10215,
+            "sha256": "756a3ec12c7553389abb554ffa06c61feb03e789752445f19cb3e5870cef437b"
+          },
+          "bodily_fixed_gpu_operator": {
+            "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_fixed_gpu_operator.py",
+            "bytes": 2498,
+            "sha256": "0ed307becb9f1ef74d45d0f99ceb09f00b329866fcba9981f0c63a973cfaa031"
+          },
+          "bodily_metric_operator": {
+            "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_metric_operator.py",
+            "bytes": 16977,
+            "sha256": "474a4acfbbeda65da8b572b6f6e6d225478b8b1e5e43db398c65a8c14512132e"
+          },
+          "bodily_gpu_resource_probe": {
+            "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_gpu_resource_probe.py",
+            "bytes": 12794,
+            "sha256": "e7aea4ecdd550f031fb52667d9dc5ffc14bee5d1fd5f627fc20c336ff9603112"
+          }
+        },
+        "logical_source_read_allowance_bytes": 2300000000,
+        "source_budget_basis": "One load of existing M/S/R and cached RHS, small source hash checks; no original visual cache reread",
+        "min_available_host_bytes": 42949672960,
+        "forecast_host_bytes": 25769803776,
+        "forecast_GPU_bytes": 4294967296,
+        "cpu_threads": 8,
+        "gpu_uuid": "61309012-c7a0-80d7-a6cf-9e2fdc232bef",
+        "kappa": 0.001,
+        "lambda": 110.0333503301481,
+        "rhs_norm": 0.0002674286424885181,
+        "inner_rtol": 0.001,
+        "inner_maxiter": 300,
+        "rtol": 1e-08,
+        "restart": 20,
+        "maxiter": 40,
+        "cases": [
+          "actual_H0"
+        ],
+        "forecast_seconds": 4000,
+        "resource_source": "Coordinator forecast from actual two-stage B times34.41+55.18s at1e-3; 40 outer steps plus actions/orthogonalization/setup. Not a user time or monetary cap.",
+        "precision": "float64; fixed degree30 GPU mass polynomial; independent original CPU mass solve1e-13 for final acceptance",
+        "acceptance": "Original full H fresh residual<=1e-8 AND fixed action convergence; original objective and action discrepancy reported. This is one conditional H column, not full training.",
+        "reason": "The B probe supports accurate variable preconditioning. FGMRES permits variable1e-3 inner tolerance without relaxing original H tolerance.",
+        "retry_policy": "No automatic retry; one diagnosed correction only with preserved first receipt and cumulative accounting",
+        "protected_outcome_reads": 0,
+        "full_training": false
+      }
+    }
+  },
+  "source_bindings": {
+    "scripts/landscape_qualification/national/bodily_auxiliary_probe.py": {
+      "sha256": "09351105810ac0ccf941c0f4caefd23259166f089a649c856204b0dd21f6b258",
+      "bytes": 8810
+    },
+    "scripts/landscape_qualification/national/bodily_auxiliary_converged_probe.py": {
+      "sha256": "5a7d02f367e07e17b13e5a50de6516ad02be7943c1caefdc1bc5917a9f456fd8",
+      "bytes": 10548
+    },
+    "scripts/landscape_qualification/national/bodily_boundary_diagnosis.py": {
+      "sha256": "389f1ae613e8b4736c017e019abc94316b03400745af91d5134fed605a4fbe2b",
+      "bytes": 5783
+    },
+    "scripts/landscape_qualification/national/bodily_connection_diagnosis.py": {
+      "sha256": "9133b12bf97be4ebfaa28559a5310a5a69451d5423b3c4b8fa631ea555ff47f7",
+      "bytes": 6544
+    },
+    "scripts/landscape_qualification/national/bodily_fixed_gpu_operator.py": {
+      "sha256": "0ed307becb9f1ef74d45d0f99ceb09f00b329866fcba9981f0c63a973cfaa031",
+      "bytes": 2498
+    },
+    "scripts/landscape_qualification/national/bodily_fixed_pcg.py": {
+      "sha256": "65f78fda8a5941966afece22d4cfefadc30b9a7bd96aeb56435a3a1e760524c7",
+      "bytes": 2127
+    },
+    "scripts/landscape_qualification/national/bodily_flexible_probe.py": {
+      "sha256": "05235468e56d36fa36b5bad456bd4215f95448a5bb3239ab4288b64871184b31",
+      "bytes": 6589
+    },
+    "scripts/landscape_qualification/national/bodily_segment_length_diagnosis.py": {
+      "sha256": "15451dd5d276c6edab518aebd87c778ed846f38ec731d7fd162e52d913947866",
+      "bytes": 2344
+    },
+    "scripts/landscape_qualification/national/bodily_solver_action_diagnosis.py": {
+      "sha256": "1eec80aa5eb5b9db4c4abcef06925fd2a758e1c0b9ef89d8f6200cadca6f2cea",
+      "bytes": 3500
+    },
+    "scripts/landscape_qualification/national/bodily_solver_revision.py": {
+      "sha256": "e684f213e58c5667ea5cafefd688539f4d2fdd0287026645b49bc9f0270687be",
+      "bytes": 17958
+    },
+    "scripts/landscape_qualification/national/test_bodily_fixed_gpu_operator.py": {
+      "sha256": "2135d2f9cde9d62bdab59944687a2245e9e7f501d4ed330405955aa0bfac1e8f",
+      "bytes": 1028
+    },
+    "scripts/landscape_qualification/national/test_bodily_fixed_pcg.py": {
+      "sha256": "10619d94eb5881a904fd419ea02481d337b18898f5329d36a5893b91f8f90252",
+      "bytes": 596
+    },
+    "scripts/landscape_qualification/national/test_bodily_solver_revision.py": {
+      "sha256": "ccb07e82cdb3ec675d7431d9d55692a13bd49d5fc1a78964e6b8cd2c2bc0664a",
+      "bytes": 8019
+    }
+  },
+  "running": [
+    "national actual-H0 flexible solve",
+    "source acquisition",
+    "chain preconditioner implementation"
+  ],
+  "remaining": [
+    "original residual qualification",
+    "exact source overlap/node/storage counts",
+    "fully coupled Q optimizer and actual Q convergence",
+    "complete fit duration measured"
+  ],
+  "caution": "The fixed-cycle gate failed. Accurate B probes do not establish H convergence. Source polygon mismatch does not establish every nearest-road connection."
+}
