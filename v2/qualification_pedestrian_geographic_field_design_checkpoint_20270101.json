@@ -1,0 +1,279 @@
+{
+  "schema": "pedestrian_geographic_field_design/1",
+  "created_utc": "2027-01-01T14:55:34.718754+00:00",
+  "status": "design_complete_at_manual_handoff_no_fitting",
+  "scope": "Spatial mapping lane only. Frozen visual state; proposed geographic-head refit.",
+  "design_version": "v0.3",
+  "design_artifacts": [
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/pedestrian_geographic_field_design_20270101.md",
+      "bytes": 26716,
+      "sha256": "ddea5e51d49754f8e087b342c3e121aecf1f10b9d3587af981b6348c353e6946"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/pedestrian_geographic_field_review_20270101.md",
+      "bytes": 13613,
+      "sha256": "4bb64b288921636a9d80768f2b83256990d2a4bbe8b9f24f8e68e6a96bff68f6"
+    }
+  ],
+  "source_bindings": [
+    {
+      "path": "/home/jubooz/landscape_signatures/graph_pipeline/explanatory_axes/multilevel/geo.py",
+      "bytes": 26422,
+      "sha256": "5667f7c68776512b2791aa1c818008e3d129bc81cedd690d6fcb8255f36baa99"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/graph_pipeline/explanatory_axes/multilevel/geo_local.py",
+      "bytes": 49605,
+      "sha256": "a62c93e621143628443d5c0a62dbc2cfe320524b2250621b07e22303e6633e9e"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/graph_pipeline/explanatory_axes/multilevel/geo_heads.py",
+      "bytes": 119522,
+      "sha256": "44903292abcb988ee5ca019fb3b57e5e4a130a003a80b1b344ff91f249823e17"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/graph_pipeline/explanatory_axes/multilevel/model.py",
+      "bytes": 122008,
+      "sha256": "7c5a442f14d799f2d5c1ddee49de813b288501abc2c46d4e73ee7dca9c6597a9"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/graph_pipeline/explanatory_axes/multilevel/place.py",
+      "bytes": 10422,
+      "sha256": "3f67d92ec324c9ec03fa2ea1cbc3081d6a4897f1e94ec54eb94cb9c5f5420d81"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/multilevel_axis_amendment_20261002.md",
+      "bytes": 40331,
+      "sha256": "08b31454d67032ef10b5809a3ed772b67fb4802bba3e9522602e0fe85bba92ff"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/national_model_conditioning_20261230.md",
+      "bytes": 10366,
+      "sha256": "6a09efdb4ed93c06dba847bf9ae32b4af9b96856d16dda51712342b67d787ab7"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/national_network_conditioning_contract_20261230.md",
+      "bytes": 6551,
+      "sha256": "4335d27dcc8a28717dd025f78aeccf7273c27d02991c2fb35f3092779c6dfe74"
+    }
+  ],
+  "base_commit": "8f1749eae19abde32f3e9395405e94a9e515095b",
+  "workers": [
+    {
+      "name": "geographic_head_interface_design",
+      "model": "gpt-6-sol",
+      "effort": "medium",
+      "status": "completed",
+      "read_bytes": 84000,
+      "read_limit_bytes": 85000,
+      "report": {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/pedestrian_graph_model_20270101/geometry_design/interface_review.md",
+        "bytes": 6823,
+        "sha256": "81446dd5ef69bc4dc59e93e991a18918e946aa8a666872b4cf7ea97e81e97930"
+      },
+      "scope": "Source interface; no empirical validation",
+      "retry_count": 0
+    },
+    {
+      "name": "geographic_field_validation_design",
+      "model": "gpt-6-sol",
+      "effort": "medium",
+      "status": "completed",
+      "read_bytes": null,
+      "read_limit_bytes": 50000,
+      "read_cost_status": "Exact total not itemized in report; report retained; do not claim precisely measured read cost.",
+      "report": {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/pedestrian_graph_model_20270101/geometry_design/validation_review.md",
+        "bytes": 8343,
+        "sha256": "5eee0111f55ec7f44579dc837177821cc7a5bbcc4880b9ae516a6e34c2c167a0"
+      },
+      "scope": "Validation proposal; misnamed-source missing-file statement corrected",
+      "retry_count": 0
+    },
+    {
+      "name": "geographic_design_documentation_check",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "status": "completed",
+      "read_bytes": 45392,
+      "read_limit_bytes": 55000,
+      "report": {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/pedestrian_graph_model_20270101/geometry_design/documentation_check.md",
+        "bytes": 2526,
+        "sha256": "b2b327462f057121440e0fd3cbf1033c986bcfae1017ee223c02bd2e679fb080"
+      },
+      "scope": "Documentation consistency only",
+      "findings_disposition": "Pending checkpoint links resolved by this file; external report references replaced with absolute navigable links; no repeated worker review.",
+      "retry_count": 0
+    }
+  ],
+  "claude": {
+    "schema": "pedestrian_geographic_field_review/1",
+    "created_utc": "2027-01-01T14:52:40.351350+00:00",
+    "process": {
+      "session_id": "69e5ffa9-bb14-4db9-89ac-98e13e635bc1",
+      "started_utc": "2027-01-01T14:48:09.586890+00:00",
+      "wall_seconds": 78.76597341615707,
+      "max_rss_kib": 234496,
+      "returncode": 0,
+      "retry_count": 0,
+      "model": "claude-fable-5-2",
+      "effort": "medium",
+      "tools": "none",
+      "timeout_seconds": 600,
+      "timeout_source": "Coordinator operational safeguard for one bounded design-review turn; not user monetary cap",
+      "request_sha256": "936310af5fd476f90fbdd5347ed0c3fc7a94327f83c5d24bc89dd3983f58b727",
+      "request_bytes": 8045
+    },
+    "session_id": "69e5ffa9-bb14-4db9-89ac-98e13e635bc1",
+    "model_usage": {
+      "claude-fable-5-2": {
+        "inputTokens": 2,
+        "outputTokens": 6882,
+        "cacheReadInputTokens": 649,
+        "cacheCreationInputTokens": 5631,
+        "webSearchRequests": 0,
+        "costUSD": 0.36552180000000006,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 4118,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 5631,
+        "canonicalModel": "claude-fable-5-2",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 5631,
+      "cache_read_input_tokens": 649,
+      "output_tokens": 6882,
+      "output_tokens_details": {
+        "thinking_tokens": 4118
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 5631,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 6882,
+          "cache_read_input_tokens": 649,
+          "cache_creation_input_tokens": 5631,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 5631
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "num_turns": 1,
+    "response_words": 1207,
+    "word_target": 1100,
+    "word_target_exceeded": true,
+    "word_limit_source": "Coordinator output-length limit; overrun reported, no repeat review",
+    "total_list_price_usd": 0.36552180000000006,
+    "actual_charge_usd": null,
+    "exact_response_sha256": "76f186f5754a8fbc03adfa4ccb451b40ec5b0457778222faf1db1bbdeeb5a7d5",
+    "verbatim_file_sha256": "de6c7fb65c7044a5b77082197dcce36647e4d047c195aa57138a0a16a7c5b686",
+    "response_json_sha256": "69c368ba0a7b56aaac71df116bb9ce04bfea1fd612d8d4c7f0f7fc9c9c4241c8",
+    "final_design_reviewed_in_full": false,
+    "disposition": "Final design incorporates reviewed proposal critique; no subsequent review of edited final document."
+  },
+  "review_packet": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/pedestrian_graph_model_20270101/geometry_design/claude_review/request.txt",
+    "bytes": 8045,
+    "sha256": "936310af5fd476f90fbdd5347ed0c3fc7a94327f83c5d24bc89dd3983f58b727"
+  },
+  "review_process": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/pedestrian_graph_model_20270101/geometry_design/claude_review/process.json",
+    "bytes": 539,
+    "sha256": "52516ce527d6f792d4c336fd278df85d936d75073c1fa7f5ff9b5cbe64433df1"
+  },
+  "review_verbatim": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/pedestrian_graph_model_20270101/geometry_design/claude_review/review_verbatim.md",
+    "bytes": 8155,
+    "sha256": "de6c7fb65c7044a5b77082197dcce36647e4d047c195aa57138a0a16a7c5b686"
+  },
+  "retained_source_model_hash": "9cccd25cb95570f75faa3edb8a9c27758342b907a4432e4f9a48af210dd1d475",
+  "source_model_hash_status": "Bound by existing national release; weight payload not reopened in this design.",
+  "planned_models": [
+    "P*: fresh coordinate-only",
+    "J0: coordinate plus proximity control graph",
+    "J: coordinate plus pedestrian graph"
+  ],
+  "primary_decision": "J must improve on J0 and P* on predeclared geometry-discordant strata; non-inferiority on broader stable/concordant intervals, original reconstruction/calibration and junction safeguards. Margins/populations frozen in G1 before fitting.",
+  "resource_snapshot": {
+    "timing": "Read-only snapshot during this design turn; not a reservation",
+    "logical_cpus": 24,
+    "mem_total_kib": 131127052,
+    "mem_available_kib": 98790228,
+    "swap_total_kib": 0,
+    "gpu": [
+      {
+        "name": "RTX 5090",
+        "memory_total_mib": 32607,
+        "memory_free_mib": 31402
+      },
+      {
+        "name": "RTX 4090",
+        "memory_total_mib": 24564,
+        "memory_free_mib": 24068
+      }
+    ],
+    "free_GiB": {
+      "EXTERNAL_2": 342.43,
+      "EXTERNAL_1": 79.68,
+      "DISK_1": 143.4
+    }
+  },
+  "training_runs": 0,
+  "data_payload_reads": 0,
+  "protected_scores_opened": false,
+  "unique_data_deleted": false,
+  "new_heartbeat": false,
+  "catalogue_resumed": false,
+  "automatic_successor": false,
+  "next_selectable_package": "G1: bounded regional geographic-head comparison, including exact cache/state/group binding, frozen protocol, small implementation reference, one comparative fit/validation and reviewed maps/costs.",
+  "next_package_status": "unselected",
+  "literature": [
+    {
+      "title": "Gaussian Whittle-Matern fields on metric graphs",
+      "url": "https://arxiv.org/abs/2205.06163"
+    },
+    {
+      "title": "Statistical inference for Gaussian Whittle-Matern fields on metric graphs",
+      "url": "https://arxiv.org/abs/2304.10372"
+    },
+    {
+      "title": "Isotropic covariance functions on graphs and their edges",
+      "url": "https://arxiv.org/abs/1710.01295"
+    },
+    {
+      "title": "MetricGraph authors implementation reference",
+      "url": "https://davidbolin.github.io/MetricGraph/articles/random_fields.html"
+    }
+  ],
+  "checks": {
+    "numerical_tests": "No numerical path changed; no empirical experiment rerun.",
+    "documentation_worker": "Completed; final local-link checks performed by coordinator after receipt creation.",
+    "repository_hook": "Scoped documentation publication will bypass known unrelated repository-wide hook; direct link, hash, verbatim-response and whitespace checks required.",
+    "local_links_checked": 12,
+    "local_links_resolve": true,
+    "verbatim_review_matches": true,
+    "git_diff_check": true,
+    "design_hashes_match": true
+  }
+}

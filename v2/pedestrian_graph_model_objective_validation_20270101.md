@@ -1,5 +1,7 @@
 # Learning visual relationships on the pedestrian graph
 
+**Superseded design:** the current [geographic-field design v0.3](pedestrian_geographic_field_design_20270101.md) replaces the architectural recommendations below following the user’s explicit geographic-head clarification. This v0.2 is retained for provenance; its route-encoder objective and absolute-coordinate exclusion do not govern the new head.
+
 **1 January 2027 · spatial mapping lane · design v0.2 following actual Claude critique. The learning objective remains unfrozen; this is not an execution registration.**
 
 **Governing clarification after this review:** the user targets the geographic model itself: its spatial relationships should be conditioned by what mapped pedestrian access affords, supporting fine-resolution signature geography and transition zones. The next revision must identify how to extend the existing coordinate-based geographic head. Ordered-profile descriptions and comparisons below are candidate measurements/validation instruments; a standalone profile-comparison product does not fulfil this clarified target. See the 1 January ruling in [DECISIONS](DECISIONS.md). No fitting or new numerical package is selected by this clarification.
