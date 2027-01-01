@@ -1,0 +1,216 @@
+{
+  "schema": "national_bodily_field_readiness/1",
+  "completed_utc": "2027-01-01T16:32:57.516497+00:00",
+  "status": "preliminary_capacity_assessment_complete",
+  "full_training_ready": false,
+  "full_training_runs": 0,
+  "outcome_bytes_read": 0,
+  "population": "Whole 17,136,631-node national all-road/body-navigation domain; numerical probes only",
+  "source_and_evidence": [
+    {
+      "path": "/home/jubooz/landscape_signatures/scripts/landscape_qualification/national/bodily_gpu_resource_probe.py",
+      "bytes": 12794,
+      "sha256": "e7aea4ecdd550f031fb52667d9dc5ffc14bee5d1fd5f627fc20c336ff9603112"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/national_bodily_field_readiness_20270101.md",
+      "bytes": 16471,
+      "sha256": "f5e2ae9695acc64ee0f59e63eda7fbe690d4fee55ff756e3c50726e1bfb80953"
+    },
+    {
+      "path": "/home/jubooz/landscape_signatures/v2/qualification_national_bodily_domain_checkpoint_20270101.json",
+      "bytes": 11419,
+      "sha256": "29abfb0790f687a2e9dabd7a04292ff7482efcb67df7c13d617de5f6eca485cb"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/readiness/registration.json",
+      "bytes": 1018,
+      "sha256": "d51be3d3d0f8778b261665d78ea2a76c4243e67b1a9c5cf86902c13bc5a1823b"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/readiness/hardware.json",
+      "bytes": 1160,
+      "sha256": "9112f4c0b05763f6f1d154daee6d87e84ce7a0189eb26237ae2cfe6f87022b18"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/readiness/allocation_table.json",
+      "bytes": 5796,
+      "sha256": "99ae6c309ea5df7839335b12c780ac7ce5c2ac10f72b7cc4a2d6972d140ee806"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/readiness/october_resource_audit.md",
+      "bytes": 5497,
+      "sha256": "68c90503846c13ac5c5d92f0ac459e8fadd51baaea6eab39198ef595fdbb0b9a"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/readiness/training_memory_plan.md",
+      "bytes": 5912,
+      "sha256": "25e15af654934ffcb43325ed1043cc132fadcf8a7a38d907067e7db620044861"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/readiness/claude_request.txt",
+      "bytes": 3265,
+      "sha256": "6866adca6146fe2fd41b963e1882b9c5b935bf5fc63c0a9dad6f60fe7cee74ed"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/readiness/claude_response.json",
+      "bytes": 8107,
+      "sha256": "0b8748b8bad8babd34a33dfa9c4da8f2fc34ac2599f27b083fb786b7f89f66c6"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/readiness/claude_review_accounting.json",
+      "bytes": 751,
+      "sha256": "2dba1f339fb9ff94849d248efbe59d6da053b7f6f1da5c274133a11f0d81fec3"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/readiness/gpu_probe/configuration.json",
+      "bytes": 1660,
+      "sha256": "c42a9a03ea40619835e24ade5053a51c06577a642e9676a829eb7198dd74cc3b"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/readiness/gpu_probe/national_v1/receipt.json",
+      "bytes": 6630,
+      "sha256": "87c4e5f6d412316a3eff84de0514386f84a7a6af6baa3481684a44259f7fbbad"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/readiness/gpu_probe/coordinator_independent_check.json",
+      "bytes": 544,
+      "sha256": "432652781602d6e29c2aaac7f41b2d9d9ef4b9e3596045e6c29d9ef247278fe1"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/readiness/gpu_dual_probe/configuration.json",
+      "bytes": 2197,
+      "sha256": "a4101840ec63e85ab4825149f38e89d99175b2adb05e746e2159372a9e1dfd76"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/readiness/gpu_dual_probe/bodily_gpu_resource_probe_single_snapshot.py",
+      "bytes": 11714,
+      "sha256": "94d0cb4f6a6a0a213fcac8cbe9e6dae638db776ffd59ab3369d0fde33e874a7c"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/readiness/gpu_dual_probe/run_dual.py",
+      "bytes": 7951,
+      "sha256": "78c7e2dca025a5219eae3dc3cceb66e8f55849580b5dbd747afbd455acc4e389"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/readiness/gpu_dual_probe/summary.md",
+      "bytes": 2976,
+      "sha256": "10228c12d5260c0d4c25df4886533208cfed7369be6ca1c80101907c2abcbefd"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/readiness/gpu_dual_probe/coordinator_source_check.json",
+      "bytes": 830,
+      "sha256": "5ead6acd694c2b8701dc32b8af3aabee01848d5c5cf1a02fdbac509dacb98fba"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/readiness/gpu_dual_probe/5090_receipt.json",
+      "bytes": 2951,
+      "sha256": "5f62bca2a9a78ef3915ed596bb4b22bbf18034f9fd472b19e65d0e3edf065d1e"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/readiness/gpu_dual_probe/4090_receipt.json",
+      "bytes": 2864,
+      "sha256": "f1e3668fe0cef4676702a06e318881fa3c07c9f58342adcf7893c11b59026c77"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/readiness/gpu_dual_probe/dual_receipt.json",
+      "bytes": 704,
+      "sha256": "610d91519543eb0d114c0c916670d8a24cd8e0f89c78c0c8b1936a634947dad8"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/readiness/transfer_registration.json",
+      "bytes": 727,
+      "sha256": "d0bac116d26f6ed805850283ae780046a105b5c1f719cd20bc2f896a2e14b37e"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/readiness/transfer_probe.py",
+      "bytes": 1880,
+      "sha256": "7801706da7c7738b43470d9980eb89f42bafaddfb725d0dbf8b815ec12f54266"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/readiness/transfer_receipt.json",
+      "bytes": 1542,
+      "sha256": "9bb6d3416c434d8ca894176c65908f417cadfe2686324f4276edd99d4c2d5815"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/readiness/service_pause.json",
+      "bytes": 2484,
+      "sha256": "dd601793746aac06b01059e32ffb7ad84e040ce968e1b1596d1e11eaf9adb5c9"
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/readiness/restart_inference_services.sh",
+      "bytes": 160,
+      "sha256": "fe6822a874a2f1febad84cdd312d8583bbb5b4e554c65bedb879bc197beee3ae"
+    }
+  ],
+  "measured": {
+    "gpu4090_first_8column_seconds": 0.9798538468312472,
+    "dual_coordinate_actions": 240,
+    "dual_span_seconds": 12.002154571004212,
+    "dual_coordinate_actions_per_second": 19.99640969295727,
+    "dual_peaks_reserved_bytes": {
+      "5090": 22695378944,
+      "4090": 12824084480
+    },
+    "transfer_GB_per_second": {
+      "4090_to_5090": 12.611918759698705,
+      "5090_to_4090": 12.695498995014535
+    },
+    "available_host_bytes_after_inference_stop": 112504160256,
+    "full_output_float64_bytes": 289540517376
+  },
+  "independent_checks": [
+    "Coordinator dense 133-node direct-solve comparison, including parallel edges/isolates/padded columns",
+    "CPU seeded scalar norm/energy reference on national GPU blocks",
+    "Unchanged numerical function ASTs across two-card binding changes",
+    "Coordinator recomputed concurrent span, source-read total and checked all numerical receipt statuses"
+  ],
+  "reviews": {
+    "sol_medium": [
+      "October resource allocation audit",
+      "whole-training allocation plan and bounded GPU implementation"
+    ],
+    "claude_fable": {
+      "session_id": "69e5ffa9-bb14-4db9-89ac-98e13e635bc1",
+      "actual_review": true,
+      "wall_seconds": 126.90479686995968,
+      "retry_count": 0,
+      "incremental_list_price_estimate_usd": 0.547757,
+      "verified_actual_charge": false,
+      "output_limit_deviation": "931 words versus requested 900; preserved and disclosed"
+    }
+  },
+  "retries": [
+    "5090 tiny oracle: incorrect active CUDA device, fixed explicit current-device binding; one targeted retry passed. No full-national retries."
+  ],
+  "read_accounting": {
+    "single_gpu_logical_input_bytes": 1407700522,
+    "dual_gpu_logical_input_bytes": 2815401044,
+    "transfer_data": "synthetic only",
+    "october_audit_exact_source_read_bytes": null,
+    "october_audit_limit_note": "Bounded named-file source audit; exact read-cost meter absent from returned report, so no exact source-byte claim."
+  },
+  "service_state": {
+    "three_inference_units": "stopped_and_confirmed_inactive",
+    "restart_script": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/readiness/restart_inference_services.sh",
+    "models_and_configurations": "preserved",
+    "desktop_static_pages_tunnels": "unchanged"
+  },
+  "next_checkpoint": {
+    "name": "complete national conditional-solve readiness",
+    "deliverable": "Exact attachment observation moments, sized preconditioner, actual H conditional solve and full coupled Q action/solve, measured I/O and coupled convergence; then whole-training memory and duration range",
+    "uses_both_gpus": true,
+    "gpu_state_sharding": "eligible; coupled operator and communication cost must be preserved/measured",
+    "full_training_launch": "after complete-solver resource decision, not started here"
+  },
+  "limits": [
+    "Penalty timing is not full-training runtime",
+    "Cross-card copies are not a distributed-solver benchmark",
+    "Output storage is not optimizer peak memory",
+    "Exact cause of October cloud escalation not established by bounded audit",
+    "No scientific improvement or learned field claimed"
+  ],
+  "heartbeat": "paused",
+  "paid_compute": "none",
+  "active_workers": []
+}
