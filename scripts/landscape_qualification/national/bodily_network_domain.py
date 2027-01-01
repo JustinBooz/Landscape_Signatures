@@ -303,10 +303,31 @@ def run_chunks(source,graph,out,chunk_rows=100000,start_chunk=0,stop_chunk=None,
                                            protected_score_payloads_read=False))
 
 
+def validate_graph_manifest(graph_root: Path, expected_sha256: str | None = None) -> dict:
+    """Bind an explicitly registered graph generation; retain legacy default."""
+    path = Path(graph_root) / 'manifest.json'
+    payload = path.read_bytes()
+    manifest = json.loads(payload)
+    if manifest.get('status') != 'complete':
+        raise RuntimeError('Graph/index generation is not complete')
+    if expected_sha256 is None:
+        if manifest.get('segments') != 17_907_903:
+            raise RuntimeError('New graph generation requires its registered manifest SHA256')
+    else:
+        if (len(expected_sha256) != 64 or
+                any(c not in '0123456789abcdef' for c in expected_sha256.lower()) or
+                hashlib.sha256(payload).hexdigest() != expected_sha256.lower()):
+            raise RuntimeError('Registered graph manifest SHA256 differs')
+        if not isinstance(manifest.get('segments'), int) or manifest['segments'] <= 0:
+            raise RuntimeError('Invalid registered graph segment count')
+    return manifest
+
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--source',type=Path,default=R/'release/places/capture_locations.parquet')
     ap.add_argument('--graph',type=Path,default=N/'graph')
+    ap.add_argument('--graph-manifest-sha256',help='Required registered hash for a new graph generation')
     ap.add_argument('--out',type=Path,default=D)
     ap.add_argument('--benchmark',action='store_true')
     ap.add_argument('--run',action='store_true')
@@ -320,10 +341,8 @@ def main():
     files=[args.source,args.graph/'manifest.json',args.graph/'segments.npy',args.graph/'cell_keys.npy',
            args.graph/'cell_ptr.npy',args.graph/'cell_edges.npy']
     sizes={str(p):p.stat().st_size for p in files}
-    manifest=json.loads((args.graph/'manifest.json').read_text())
+    manifest=validate_graph_manifest(args.graph,args.graph_manifest_sha256)
     pf=pq.ParquetFile(args.source)
-    if manifest['status']!='complete' or manifest['segments']!=17_907_903:
-        raise RuntimeError('Retained graph generation differs')
     if pf.metadata.num_rows!=9_570_939 or not set(COLS).issubset(pf.schema_arrow.names):
         raise RuntimeError('Release capture population/schema differs')
     projected_bytes=sum(pf.metadata.row_group(i).column(pf.schema_arrow.names.index(c)).total_compressed_size

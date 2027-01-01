@@ -17,6 +17,7 @@ Q. The original node-index -> node_id table stays in nodes.npy.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import resource
@@ -28,6 +29,11 @@ import scipy.sparse as sp
 from numba import njit, prange
 from scipy.sparse import csgraph
 from scipy.sparse.linalg import LinearOperator, cg
+
+try:
+    from .bodily_network_domain import validate_graph_manifest
+except ImportError:
+    from bodily_network_domain import validate_graph_manifest
 
 
 SEGMENTS = Path('/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/national_network_conditioning_20261230/graph/segments.npy')
@@ -169,17 +175,36 @@ def _proc_read_bytes() -> int:
     return -1
 
 
-def run_full(out: Path, kappa: float = 0.001, rtol: float = 1e-10) -> dict:
+def run_full(out: Path, kappa: float = 0.001, rtol: float = 1e-10,
+             *, graph: Path | None = None, graph_manifest_sha256: str | None = None) -> dict:
+    graph = SEGMENTS.parent if graph is None else Path(graph)
+    if graph != SEGMENTS.parent and graph_manifest_sha256 is None:
+        raise RuntimeError('new graph generation requires registered manifest SHA256')
+    manifest = validate_graph_manifest(graph, graph_manifest_sha256)
+    manifest_path = graph/'manifest.json'
+    manifest_sha256 = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+    segments_path, nodes_path = graph/'segments.npy', graph/'nodes.npy'
+    graph_binding = dict(graph_root=str(graph), manifest=str(manifest_path),
+                         manifest_sha256=manifest_sha256,
+                         registered_manifest_sha256=graph_manifest_sha256,
+                         manifest_segments=int(manifest['segments']),
+                         segments=str(segments_path), nodes=str(nodes_path),
+                         segments_bytes=segments_path.stat().st_size,
+                         nodes_bytes=nodes_path.stat().st_size)
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.monotonic()
     io0 = _proc_read_bytes()
-    nodes = np.load(NODES, mmap_mode='r', allow_pickle=False)
+    nodes = np.load(nodes_path, mmap_mode='r', allow_pickle=False)
     n = len(nodes)
-    u, v, length, census = load_edges_once(SEGMENTS, n)
+    u, v, length, census = load_edges_once(segments_path, n)
     t_read = time.monotonic()
-    if census['invalid_lengths'] or census['invalid_endpoints']:
-        receipt = dict(schema='bodily_metric_operator/1', status='blocked_invalid_original_segment',
-                       node_count=n, census=census, source=str(SEGMENTS))
+    generation_mismatch = census['segments'] != manifest['segments']
+    if census['invalid_lengths'] or census['invalid_endpoints'] or generation_mismatch:
+        receipt = dict(schema='bodily_metric_operator/1',
+                       status=('blocked_graph_generation_mismatch' if generation_mismatch
+                               else 'blocked_invalid_original_segment'),
+                       node_count=n, census=census, source=str(segments_path),
+                       graph_binding=graph_binding)
         (out/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
         return receipt
     M, S = assemble_p1(u, v, length, n)
@@ -197,18 +222,35 @@ def run_full(out: Path, kappa: float = 0.001, rtol: float = 1e-10) -> dict:
     ones = np.ones(n, dtype=np.float64)
     s1 = S @ ones
     expected = kappa ** 4 * (M @ ones)
-    actual = action(ones, rtol=rtol)
-    constant_check = dict(stiffness_constant_max_abs=float(np.max(np.abs(s1))),
-                          Q_constant_relative_error=float(np.linalg.norm(actual - expected) /
-                                                          max(np.linalg.norm(expected), 1e-300)),
-                          mass_solve=dict(action.last_mass_solve))
+    check_error = None
+    try:
+        actual = action(ones, rtol=rtol)
+        constant_check = dict(stiffness_constant_max_abs=float(np.max(np.abs(s1))),
+                              Q_constant_relative_error=float(np.linalg.norm(actual - expected) /
+                                                              max(np.linalg.norm(expected), 1e-300)),
+                              mass_solve=dict(action.last_mass_solve))
+    except Exception as exc:
+        actual = None
+        constant_check = dict(stiffness_constant_max_abs=float(np.max(np.abs(s1))),
+                              Q_constant_relative_error=None,
+                              mass_solve=action.last_mass_solve,
+                              error_type=type(exc).__name__, error=str(exc))
+        check_error = f'constant: {type(exc).__name__}: {exc}'
     t_constant = time.monotonic()
     # Counter-based seeded probe, independent of file order and without score values.
     rng = np.random.default_rng(20270101)
     probe = rng.standard_normal(n)
-    q_probe = action(probe, rtol=rtol)
-    seeded_check = dict(seed=20270101, input_norm=float(np.linalg.norm(probe)),
-                        output_norm=float(np.linalg.norm(q_probe)), mass_solve=dict(action.last_mass_solve))
+    try:
+        q_probe = action(probe, rtol=rtol)
+        seeded_check = dict(seed=20270101, input_norm=float(np.linalg.norm(probe)),
+                            output_norm=float(np.linalg.norm(q_probe)),
+                            mass_solve=dict(action.last_mass_solve))
+    except Exception as exc:
+        q_probe = None
+        seeded_check = dict(seed=20270101, input_norm=float(np.linalg.norm(probe)),
+                            output_norm=None, mass_solve=action.last_mass_solve,
+                            error_type=type(exc).__name__, error=str(exc))
+        check_error = (check_error+'; ' if check_error else '') + f'seeded: {type(exc).__name__}: {exc}'
     t_seeded = time.monotonic()
     del ones, s1, expected, actual, probe, q_probe
 
@@ -224,8 +266,15 @@ def run_full(out: Path, kappa: float = 0.001, rtol: float = 1e-10) -> dict:
             saved[name] = dict(path=str(path), bytes=path.stat().st_size)
     t_save = time.monotonic()
     io1 = _proc_read_bytes()
-    receipt = dict(schema='bodily_metric_operator/1', status='complete', source=str(SEGMENTS),
-                   original_node_table=str(NODES), node_index_rule='matrix row i = nodes.npy[i].node_id',
+    checks_passed = (check_error is None and
+                     constant_check['Q_constant_relative_error'] is not None and
+                     constant_check['Q_constant_relative_error'] <= 1e-8 and
+                     bool(seeded_check['mass_solve']['converged']))
+    receipt = dict(schema='bodily_metric_operator/1',
+                   status='complete' if checks_passed else 'failed_metric_check',
+                   check_error=check_error, source=str(segments_path),
+                   graph_binding=graph_binding,
+                   original_node_table=str(nodes_path), node_index_rule='matrix row i = nodes.npy[i].node_id',
                    policy='all original segments; no access/direction/barrier/road-class filters; parallel contributions retained',
                    node_count=n, census=census, connected_components=int(comp_count),
                    singleton_components=singleton_components, massless_nodes=massless_nodes,
@@ -312,6 +361,8 @@ if __name__ == '__main__':
     parser.add_argument('--out', type=Path, default=OUTPUT)
     parser.add_argument('--kappa', type=float, default=0.001)
     parser.add_argument('--rtol', type=float, default=1e-10)
+    parser.add_argument('--graph', type=Path, help='Full-run graph generation; requires its registered manifest SHA256')
+    parser.add_argument('--graph-manifest-sha256', help='Registered SHA256 of the full-run graph manifest')
     args = parser.parse_args()
     if sum((args.full, args.replay_saved_constant, args.stable_saved)) != 1:
         raise SystemExit('Pass exactly one of --full, --replay-saved-constant, --stable-saved')
@@ -321,11 +372,12 @@ if __name__ == '__main__':
     if existing:
         raise SystemExit('Preserve existing outputs; choose a new versioned --out: ' + ', '.join(existing))
     if args.full:
-        result = run_full(args.out, args.kappa, args.rtol)
+        result = run_full(args.out, args.kappa, args.rtol,
+                          graph=args.graph, graph_manifest_sha256=args.graph_manifest_sha256)
     elif args.replay_saved_constant:
         result = replay_saved_constant(args.out, args.kappa, args.rtol)
     else:
         result = run_stable_saved(args.out, args.kappa, args.rtol)
     print(json.dumps(result, indent=2))
-    if result.get('status') == 'failed':
+    if result.get('status', '').startswith('failed'):
         raise SystemExit(1)

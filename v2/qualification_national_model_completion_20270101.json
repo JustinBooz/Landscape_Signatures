@@ -171,7 +171,7 @@
     "scripts/landscape_qualification/national/bodily_mixed_solver.py": "0dbcb5f98de960b5cccca8dc5f67693b951e336b93e848be2f3839247e28b9b0",
     "scripts/landscape_qualification/national/test_bodily_mixed_solver.py": "bd709203df0bdae99240a0c81b8d1b202dd4f71b9771b0219b079140af190b66"
   },
-  "next_deliverable": "Implement the fixed symmetric inverse/scaling and a Q64 execution layout that preserves full coupling; demonstrate fresh original-H/Q accuracy and measured complete memory before national fitting. Reuse existing geometry and do not replay closed audits.",
+  "next_deliverable": "Complete national H0 numerical solve, integrate graph/all-release attachments, qualify coupled Q, then fit and map the full head under registered validation.",
   "remaining_sequence": [
     "Qualify the original-objective national H/Q solver and measured execution layout.",
     "Freeze and integrate the national graph/uncertain attachment binding, retaining every release location.",
@@ -179,12 +179,77 @@
   ],
   "needs_user_decision_now": false,
   "national_training_started": false,
-  "active_workers": 0,
-  "queued_jobs": [],
+  "active_workers": 2,
+  "queued_jobs": [
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/national_mixed_v1/launch.json",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/graph_union_build/launch.json"
+  ],
   "website_inference": "remain offline",
   "heartbeat": "remain paused",
   "catalogue": "remain stopped",
   "separate_panorama_lane": "unchanged",
   "protected_test_outcomes": "unopened",
-  "source_data": "unchanged"
+  "source_data": "unchanged",
+  "current_progress": {
+    "updated_utc": "2027-01-01T22:12:14.057953+00:00",
+    "status": "national_solver_and_graph_integration_running",
+    "direct_fixtures": "All4 original-accuracy cases pass, with high-precision reference comparison. Fixture success is not national training.",
+    "national_matrix": {
+      "n": 17136631,
+      "K_nnz": 211551463,
+      "K_bytes": 2675710608,
+      "formation_seconds": 16.154459211044014,
+      "peak_RSS_formation_bytes": 17778700288
+    },
+    "national_training_started": false,
+    "graph": "candidate union build running; original graphs preserved",
+    "coupled_Q": "memory-bounded solver core in implementation; national solve unrun",
+    "bindings": [
+      {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/scaling_diagnosis.json",
+        "bytes": 6226,
+        "sha256": "351c61d9ef7d358543364b7af62f406da6e32f7f1c666740e14ccd589380ddda"
+      },
+      {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/direct_mixed_fixture_receipt.json",
+        "bytes": 4825,
+        "sha256": "2b5df80a415a7f5f852bc7ba6a7ffb5b591f722eac7d07b8c9085f163038f3e4"
+      },
+      {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/direct_mixed_independent_review.json",
+        "bytes": 4187,
+        "sha256": "7ff61bc3b5b8de99348300fb705a5a6ba8cc020e09bc93d90c77c2f34800dc8c"
+      },
+      {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/national_mixed_v1/registration.json",
+        "bytes": 2678,
+        "sha256": "9800799e92208f8a32eafeb9f4f4aff13dd067f0f808e39d119bbc6beb4f4c72"
+      },
+      {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/national_mixed_v1/launch.json",
+        "bytes": 1481,
+        "sha256": "42280a2eba8d623ea03b8f708fb21a7d52fc28acd82be63672144c544c7aaedd"
+      },
+      {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/national_mixed_v1/independent_driver_review.json",
+        "bytes": 4681,
+        "sha256": "ece18298787c04cef5188cc99b2f46b16f12a87a9fa02387789ecf55fa855418"
+      },
+      {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/graph_union_registration.json",
+        "bytes": 2678,
+        "sha256": "b8c801a16552799077d5fb229b028b5d5c83ff80408229c5c41518b325170162"
+      },
+      {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/graph_union_build/implementation_handoff.json",
+        "bytes": 7335,
+        "sha256": "752efb77f25a7117a892cc646796f287f8d1a8a58343b0d0c23be1a1cc59bfa3"
+      },
+      {
+        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/graph_union_build/launch.json",
+        "bytes": 1420,
+        "sha256": "d1f6af16005a7bb1e5a27f11f035cced7c14e9693322ff05b9885be171b75ef3"
+      }
+    ]
+  }
 }

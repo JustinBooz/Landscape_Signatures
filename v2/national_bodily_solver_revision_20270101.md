@@ -10,8 +10,8 @@ The finish line is one trained national geographic component on the frozen Octob
 
 | Order | Work and concrete deliverable | Current state |
 |---|---|---|
-| 1 | **Make the solver reliable.** Preserve the original objective, qualify the original H solve and fully coupled Q64 solve, and measure complete memory and runtime. | An equivalent mixed formulation is implemented and reviewed by Fable. Simple fixtures pass; disconnected and extreme short-edge fixtures still fail the original accuracy check. It is not ready for national fitting. |
-| 2 | **Finish the network binding.** Produce a versioned graph and attachments for every release location, preserving true identities, grade separation and uncertain connections. | Geometry audit and storage plan finished; integration unrun. The audit buffer is not automatically the field boundary. |
+| 1 | **Make the solver reliable.** Preserve the original objective, qualify the original H solve and fully coupled Q64 solve, and measure complete memory and runtime. | The corrected mixed direct solver passes all four original-accuracy fixtures, including disconnected and very short edges. The national run has assembled its matrix; measured factorization and the national accuracy check are running prerequisites. |
+| 2 | **Finish the network binding.** Produce a versioned graph and attachments for every release location, preserving true identities, grade separation and uncertain connections. | Geometry audit and storage plan finished. The reviewed versioned union build is running. The audit buffer is not automatically the field boundary. |
 | 3 | **Train and deliver the model.** Fit the national head, check held-out accuracy under the retained partition rules, and export supported maps. | Pending the two prerequisites. A full-fit duration is not yet measured. |
 
 I own the equivalent numerical method, batching and disk-placement decisions. I will ask you only if completion requires changing the scientific objective, coverage, precision or resource restrictions. National fitting requires a registered, measured solver and memory check; another successful unit-test run alone is insufficient.
