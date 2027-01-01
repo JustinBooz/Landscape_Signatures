@@ -40,8 +40,12 @@ GATE_TOKEN = {'admit':'direct_mixed_LU', 'registration_id':'national_direct_mixe
 OUT_AMD = BASE/'solver_revision/model_completion_20270101/national_mixed_amd_v1'
 GATE_TOKEN_AMD = {'admit':'direct_mixed_LU',
                   'registration_id':'national_direct_mixed_H0_AMD_20270101_v1'}
+OUT_UMF64 = BASE/'solver_revision/model_completion_20270101/national_mixed_umf64_v1'
+GATE_TOKEN_UMF64 = {'admit':'direct_mixed_UMFPACK64',
+                    'registration_id':'national_direct_mixed_H0_UMF64_20270101_v1'}
 ORDER_MMD = 'MMD_AT_PLUS_A'
 ORDER_AMD = 'CHOLMOD_AMD_SUPERLU_NATURAL'
+ORDER_UMF64 = 'UMFPACK64_NATIVE_SYMMETRIC_AMD'
 
 
 def ordering_contract(ordering: str) -> tuple[Path, dict]:
@@ -49,6 +53,8 @@ def ordering_contract(ordering: str) -> tuple[Path, dict]:
         return OUT, GATE_TOKEN
     if ordering == ORDER_AMD:
         return OUT_AMD, GATE_TOKEN_AMD
+    if ordering == ORDER_UMF64:
+        return OUT_UMF64, GATE_TOKEN_UMF64
     raise ValueError('unsupported registered mixed factor ordering')
 
 
@@ -83,6 +89,8 @@ def proc_read_bytes() -> int | None:
 def validate_registration(reg: dict) -> None:
     ordering=reg.get('factor_ordering', ORDER_MMD)
     out, gate_token=ordering_contract(ordering)
+    if ordering == ORDER_UMF64 and reg.get('factor_ordering') != ORDER_UMF64:
+        raise ValueError('UMFPACK64 ordering must be explicit')
     frozen = dict(schema='bodily_mixed_national_registration/1',
         status='registered_not_launched', n=N, kappa=KAPPA,
         **{'lambda':LAM}, rhs_norm=RHS_NORM,
@@ -173,6 +181,75 @@ class PermutedSuperLU:
             result[self.p, :] = solved
             return result
         raise ValueError('permuted LU RHS shape mismatch')
+
+
+def int64_csc(matrix: sp.spmatrix) -> sp.csc_matrix:
+    """Give UMFPACK its 64-bit API, even for a fixture-sized matrix."""
+    result = matrix.tocsc(copy=True)
+    result.sum_duplicates()
+    result.sort_indices()
+    result.indices = result.indices.astype(np.int64, copy=False)
+    result.indptr = result.indptr.astype(np.int64, copy=False)
+    if result.indices.dtype != np.int64 or result.indptr.dtype != np.int64:
+        raise RuntimeError('UMFPACK input is not 64-bit indexed')
+    return result
+
+
+def umfpack_symbolic_report(solver: DirectStructuredMixed) -> dict:
+    """Native UMFPACK symmetric AMD; no numeric factorization before gate."""
+    from sksparse.umfpack import UMFControl, UMFFactor
+    if solver.factor is not None or hasattr(solver, '_pending_umf64'):
+        raise RuntimeError('mixed factor or symbolic analysis already exists')
+    started = time.monotonic()
+    D = sp.diags(solver.equilibration, format='csc')
+    scaled = int64_csc(D @ solver.K @ D)
+    control = UMFControl(strategy='symmetric', ordering_method='amd',
+                         row_scale='none', ir_steps=0, droptol=0.0)
+    factor = UMFFactor(scaled, control=control)
+    if factor.is_numeric or factor.itype != np.dtype('int64'):
+        raise RuntimeError('UMFPACK symbolic did not retain int64 nonnumeric state')
+    info = factor.info
+    if info.ordering_used != 'amd' or info.strategy_used != 'symmetric':
+        raise RuntimeError('UMFPACK did not honor registered native symmetric AMD')
+    estimate = int(info.peak_memory_estimate * info.size_of_unit)
+    if estimate <= 0:
+        raise RuntimeError('UMFPACK numeric peak estimate unavailable')
+    solver._pending_umf64 = factor
+    # The factor retains its symbolic input; keep the exact CSC explicitly so
+    # numeric factorize(A) cannot silently act on a changed matrix.
+    solver._pending_umf64_matrix = scaled
+    rss = memory_snapshot()['rss_bytes']
+    return dict(method='SuiteSparse UMFPACK int64 symbolic on equilibrated K; numeric not called',
+                ordering='native UMFPACK symmetric AMD; differs from CHOLMOD AMD permutation',
+                user_permutation_reused=False, int_index_dtype=str(factor.itype),
+                K_scaled_nnz=int(scaled.nnz),
+                K_scaled_csc_bytes=int(scaled.data.nbytes+scaled.indices.nbytes+scaled.indptr.nbytes),
+                symbolic_lnz_estimate=int(info.lnz_estimate),
+                symbolic_unz_estimate=int(info.unz_estimate),
+                symbolic_peak_bytes=int(info.symbolic_peak_memory*info.size_of_unit),
+                numeric_peak_estimate_bytes=estimate,
+                numeric_peak_estimate_is_bound=False,
+                factor_fill_forecast_bytes=rss+estimate+8_000_000_000,
+                forecast_is_bound=False,
+                elapsed_s=time.monotonic()-started,memory_after=memory_snapshot())
+
+
+def factorize_with_umfpack64(solver: DirectStructuredMixed) -> None:
+    """Complete only a previously admitted int64 symbolic factorization."""
+    if solver.factor is not None or not hasattr(solver, '_pending_umf64'):
+        raise RuntimeError('UMFPACK64 symbolic state missing or already numeric')
+    factor = solver._pending_umf64
+    scaled = solver._pending_umf64_matrix
+    if factor.itype != np.dtype('int64') or scaled.indices.dtype != np.int64 or scaled.indptr.dtype != np.int64:
+        raise RuntimeError('UMFPACK64 index contract changed')
+    started = time.monotonic()
+    factor.factorize(scaled)
+    solver.factor_seconds = time.monotonic()-started
+    if not factor.is_numeric or factor.itype != np.dtype('int64'):
+        raise RuntimeError('UMFPACK64 numeric factor unavailable')
+    solver.factor = factor
+    solver.factor_nnz = int(factor.lnz+factor.unz)
+    del solver._pending_umf64, solver._pending_umf64_matrix
 
 
 def factorize_with_amd(solver: DirectStructuredMixed, p: np.ndarray, *,
@@ -373,8 +450,11 @@ def run_registered(registration_path: Path) -> dict:
                            formed_seconds=time.monotonic()-formed,
                            memory_formed=memory_snapshot())
             atomic_json(receipt_path,receipt)
-            symbolic=symbolic_fill_report(solver.K,ordering=factor_ordering,
-                     permutation_path=(out/'amd_permutation.npy' if factor_ordering == ORDER_AMD else None))
+            if factor_ordering == ORDER_UMF64:
+                symbolic=umfpack_symbolic_report(solver)
+            else:
+                symbolic=symbolic_fill_report(solver.K,ordering=factor_ordering,
+                         permutation_path=(out/'amd_permutation.npy' if factor_ordering == ORDER_AMD else None))
             receipt.update(status='symbolic_ready',symbolic=symbolic,
                            memory_symbolic=memory_snapshot())
             atomic_json(receipt_path,receipt)
@@ -382,12 +462,14 @@ def run_registered(registration_path: Path) -> dict:
                             registration_sha256=source_hash(registration_path),
                             symbolic_receipt_sha256=source_hash(receipt_path))
             atomic_json(out/'required_lu_admission.json',gate_token)
-            if symbolic['superlu_fill_forecast_bytes']>MAX_RSS:
+            forecast=symbolic.get('factor_fill_forecast_bytes',
+                                  symbolic.get('superlu_fill_forecast_bytes'))
+            if forecast>MAX_RSS:
                 receipt['status']='LU_not_admitted_forecast'
                 return receipt
             wait_for_lu_gate(out,gate_token,timeout_s=reg['gate_timeout_s'])
             if mem_available_bytes()<MIN_AVAILABLE+max(0,
-                 symbolic['superlu_fill_forecast_bytes']-memory_snapshot()['rss_bytes']):
+                 forecast-memory_snapshot()['rss_bytes']):
                 raise MemoryError('LU admission lost host headroom')
             receipt.update(status='LU_started',memory_before_LU=memory_snapshot())
             atomic_json(receipt_path,receipt)
@@ -396,6 +478,8 @@ def run_registered(registration_path: Path) -> dict:
                 p=np.load(symbolic['permutation']['path'],mmap_mode='r',allow_pickle=False)
                 factorize_with_amd(solver,p,expected_sha256=symbolic['permutation']['sha256'])
                 del p
+            elif factor_ordering == ORDER_UMF64:
+                factorize_with_umfpack64(solver)
             else:
                 solver.factorize()
             receipt.update(status='LU_ready',factor_seconds=time.monotonic()-factor_started,
