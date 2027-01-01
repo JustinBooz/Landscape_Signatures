@@ -1,0 +1,70 @@
+{
+  "status": "accepted_after_text_corrections",
+  "review_type": "interpretation and scope only; no new numerical validation",
+  "model": "claude-fable-5-2",
+  "effort": "medium",
+  "service_tier": "standard",
+  "session_id": "913e7248-0117-48d0-b9cd-e7b36395f459",
+  "review_words": 817,
+  "requested_max_words": 750,
+  "word_limit_met": false,
+  "process": {
+    "returncode": 0,
+    "wall_seconds": 50.17511275806464
+  },
+  "changes": {
+    "A": "Added equal-capture weighting, 62.3% source composition without treating count share as variance contribution, acquisition effects in both components, and exact exchangeability references.",
+    "B": "Added earlier 0.371212 and new 0.088126 estimates with their DIFFERENT estimators and populations; did not accept a formal failure-to-transfer claim.",
+    "C": "Changed heading to a descriptive panel statement; explicitly bound 119/137 pairs and median date-gap bounds to accepted expanded source report.",
+    "D": "Clarified 1km cell summaries, sampling/acquisition contributions, and no distribution-shape conclusion.",
+    "E": "Added near-colocated different-date pairing and selected43areas to abstract.",
+    "minor": "Marked photographs as post-outcome extremes, used two providers rather than independence, and pre-specified rather than preregistered in matrix."
+  },
+  "not_accepted": {
+    "seed_change": "Reviewer repeated a provisional-discussion discrepancy already resolved in the accepted report: 10000 draws and base seed20261230 frozen before feature access; cross-provider index2 adds200. No post-outcome change and no new deviation.",
+    "magnitude_transfer": "Numerically lower new Google estimate is reported, but different estimators/populations preclude formal transfer failure or causal comparison."
+  },
+  "decision": "No additional experiment needed for restricted descriptive/measurement-qualified paper; stronger temporal, content-incremental, national-prevalence or human claims require their own evidence.",
+  "total_cost_usd_note": "CLI total_cost_usd and modelUsage are cumulative resumed-session list-price estimates, not verified Task14 charges; no task-dollar claim made.",
+  "call_usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 18601,
+    "cache_read_input_tokens": 237553,
+    "output_tokens": 4768,
+    "output_tokens_details": {
+      "thinking_tokens": 2961
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18601,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 4768,
+        "cache_read_input_tokens": 237553,
+        "cache_creation_input_tokens": 18601,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 18601
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "review_did_not_access": [
+    "raw scientific data",
+    "new model extraction",
+    "web",
+    "tools",
+    "protected outcomes"
+  ]
+}

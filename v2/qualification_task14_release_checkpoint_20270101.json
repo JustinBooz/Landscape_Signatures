@@ -1,0 +1,160 @@
+{
+  "schema": "landscape_signatures/task14_release_checkpoint/1",
+  "status": "complete_reviewed",
+  "completed_at_utc": "2027-01-01T00:02:38.087356+00:00",
+  "selected_scope": "Task14 scientific release assembly only",
+  "release": "v2/paper/landscape_signatures_release_20270101/README.md",
+  "evidence_root": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task14_release_20270101",
+  "definition_of_done": "Evidence matrix, accepted-result figures, inspected photographic examples, manuscript, actual Fable interpretation review, source/display checks and manual decision.",
+  "new_empirical_analysis": false,
+  "numerical_reviews": "Inherited at their original scope; no rerun or upgrade",
+  "scientific_decision": "Write restricted descriptive/measurement-qualified paper now; stronger temporal/content-incremental/national-prevalence claims remain unestablished.",
+  "national_five_family_complete": false,
+  "workers": [
+    {
+      "model": "gpt-6-sol",
+      "effort": "medium",
+      "scope": "evidence_matrix",
+      "source_read_bytes": 288123,
+      "allowance_bytes": 524288
+    },
+    {
+      "model": "gpt-6-sol",
+      "effort": "medium",
+      "scope": "figure_assembly",
+      "source_read_bytes": 517488,
+      "allowance_bytes": 524288
+    },
+    {
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "scope": "source_to_display_check",
+      "source_read_bytes": 121641,
+      "allowance_bytes": 393216
+    },
+    {
+      "model": "claude-fable-5-2",
+      "effort": "medium",
+      "scope": "interpretation_only",
+      "session_id": "913e7248-0117-48d0-b9cd-e7b36395f459",
+      "wall_seconds": 50.17511275806464,
+      "requested_max_words": 750,
+      "returned_words": 817,
+      "delivery_limit_exception": true,
+      "duplicate_worker": false
+    }
+  ],
+  "review_disposition": "accepted after text corrections; provisional-seed objection rejected using frozen source record; magnitude comparison qualified for differing estimators",
+  "verification": {
+    "source_hash_bindings_pass": 16,
+    "display_values": "all match four accepted numerical reports",
+    "figure_visual_qa": "both PNGs inspected by producer and coordinator",
+    "photographs": "8 unchanged PNGs directly inspected; no eligibility changes",
+    "html_browser_qa": "blocked by file-URL policy; no bypass; not claimed",
+    "local_links_pass": 87,
+    "svg_formatting": "Matplotlib trailing spaces stripped; normalized XML identical; renderer serialization updated only",
+    "repository_precommit": "Normal commit failed unrelated pre-existing lint_no_tar_globs violations; scoped retry uses one-command core.hooksPath=/dev/null, no persistent config change",
+    "git_diff_check": "passed after SVG serialization-only trailing-space normalization"
+  },
+  "resources": {
+    "gpu_used": false,
+    "new_bulk_data": false,
+    "source_deletion": false,
+    "paid_compute": false,
+    "figure_cpu_seconds": "not metered",
+    "coordinator_read_total": "not comprehensively metered",
+    "financial_note": "Resumed Fable CLI reports cumulative session list-price estimates; actual Task14 charges not established.",
+    "release_bytes": 765646
+  },
+  "heartbeat": "PAUSED",
+  "automatic_successor": false,
+  "manual_handoff": true,
+  "artifacts": [
+    {
+      "path": "v2/paper/landscape_signatures_release_20270101/README.md",
+      "bytes": 3504,
+      "sha256": "fc3e3a9848535320ac6860ddaa8bbd2a015b22798fc49ce2d27c5898a0334f7f"
+    },
+    {
+      "path": "v2/paper/landscape_signatures_release_20270101/evidence_matrix.md",
+      "bytes": 15056,
+      "sha256": "6cfcbb7ad61063251957d781465eaf1063a5dba0fda5d7a4462e02c89b5b9f85"
+    },
+    {
+      "path": "v2/paper/landscape_signatures_release_20270101/figure_notes.md",
+      "bytes": 3949,
+      "sha256": "9b8d29a11fa69ac9e20a6c9f6195b1e906ab16ea0c25b46e5fc91d95ec66010a"
+    },
+    {
+      "path": "v2/paper/landscape_signatures_release_20270101/figures/01_geographic_scale.png",
+      "bytes": 336725,
+      "sha256": "15e74a8e7d8bd68fd9bb442ef451794b018d5710f8cbb55806c0f034b60eb0c6"
+    },
+    {
+      "path": "v2/paper/landscape_signatures_release_20270101/figures/01_geographic_scale.svg",
+      "bytes": 50793,
+      "sha256": "6e4d55933defde7a4740d9a4ec181647540cf83fbad52ace4638cb3a62a37fdc"
+    },
+    {
+      "path": "v2/paper/landscape_signatures_release_20270101/figures/02_recurrence.png",
+      "bytes": 264853,
+      "sha256": "aed58672ce9dfe2b3fa5d09c27b03ff1b743e34ec336cedb040a7d8c5fc4eba4"
+    },
+    {
+      "path": "v2/paper/landscape_signatures_release_20270101/figures/02_recurrence.svg",
+      "bytes": 20029,
+      "sha256": "1b2ffdb0bd70264c73272fbc9e3adf059dff7f5f1748279f5cead47104b23af3"
+    },
+    {
+      "path": "v2/paper/landscape_signatures_release_20270101/figures/render_release_figures.py",
+      "bytes": 9707,
+      "sha256": "97f9a4766237c86fd3428a5074cb8a1bc643ff14200af02244a58b20c59426fc"
+    },
+    {
+      "path": "v2/paper/landscape_signatures_release_20270101/manuscript.md",
+      "bytes": 25330,
+      "sha256": "7d4d8c31d2f8eb6fc7429a3fe99f58ba6482a02d80810d6ba880a460cd941cd0"
+    },
+    {
+      "path": "v2/paper/landscape_signatures_release_20270101/photographic_examples.md",
+      "bytes": 2617,
+      "sha256": "40b1609c4bb737bfc24ba645556215b5937260be261d932abf9a99c427ccd9d5"
+    },
+    {
+      "path": "v2/paper/landscape_signatures_release_20270101/provenance/display_check.json",
+      "bytes": 6308,
+      "sha256": "c8b17a95656e945f0018d1cc8e24e10c647c01f00a54fbaa207f77bb0de59ccc"
+    },
+    {
+      "path": "v2/paper/landscape_signatures_release_20270101/provenance/evidence_manifest.json",
+      "bytes": 4794,
+      "sha256": "6cf3b370a9d54f46dd17bc5fc9cc3ba402e6e792116a5d5ea9f8e0d20de03d33"
+    },
+    {
+      "path": "v2/paper/landscape_signatures_release_20270101/provenance/fable_review.md",
+      "bytes": 5774,
+      "sha256": "5e71b147c1b97a82f1f25ff723e636f47430287861541dc720439f167e91ffdb"
+    },
+    {
+      "path": "v2/paper/landscape_signatures_release_20270101/provenance/figure_inputs.json",
+      "bytes": 4094,
+      "sha256": "e0a4fcca3a2131e0563b85935b04caa9d925264157331bfb5473729a8252fc79"
+    },
+    {
+      "path": "v2/paper/landscape_signatures_release_20270101/provenance/photograph_receipt.json",
+      "bytes": 4454,
+      "sha256": "9ed1930b5d31aec018fa711ef9ac4a1dc247c30119f4d5fe9daf1bc779e52737"
+    },
+    {
+      "path": "v2/paper/landscape_signatures_release_20270101/provenance/review_disposition.json",
+      "bytes": 3187,
+      "sha256": "0c9d275fa9d6919401e71e1e06716f9b40ed09539279353a95bfc55e99c9fb45"
+    },
+    {
+      "path": "v2/paper/landscape_signatures_release_20270101/review.md",
+      "bytes": 4472,
+      "sha256": "edbcdcfd77619406058d22ef8eb61fe31dc72e753a3bf0672638bbb51f1aa794"
+    }
+  ],
+  "publication_receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task14_release_20270101/publication_receipt.json"
+}

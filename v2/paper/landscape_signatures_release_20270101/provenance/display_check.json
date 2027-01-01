@@ -1,0 +1,243 @@
+{
+  "task": "Task14 finite release display QA",
+  "status": "pass_with_one_manifest_scope_note",
+  "scope": "Source-to-display consistency only; not independent scientific validation.",
+  "input_file": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task14_release_20270101/figure_inputs.json",
+    "bytes": 4094,
+    "sha256": "e0a4fcca3a2131e0563b85935b04caa9d925264157331bfb5473729a8252fc79"
+  },
+  "checked_plot_values": {
+    "figure1_population": {
+      "captures": 2829796,
+      "views": 5047131,
+      "scales_m": [
+        500,
+        1000,
+        2000,
+        5000
+      ]
+    },
+    "figure1_hq_percent": {
+      "primary": {
+        "H": [
+          40.08,
+          33.51,
+          27.25,
+          20.51
+        ],
+        "Q": [
+          39.53,
+          33.55,
+          27.3,
+          19.83
+        ]
+      },
+      "common_google_apple": {
+        "H": [
+          42.93,
+          33.8,
+          25.5,
+          17.51
+        ],
+        "Q": [
+          41.32,
+          31.42,
+          22.27,
+          13.43
+        ]
+      },
+      "equal_base_cell_mass": {
+        "H": [
+          61.27,
+          42.8,
+          29.58,
+          19.8
+        ],
+        "Q": [
+          55.7,
+          36.47,
+          23.2,
+          13.65
+        ]
+      }
+    },
+    "figure1_native_percent": {
+      "primary": {
+        "DINOv3-7B": [
+          34.07,
+          27.44,
+          21.41,
+          15.37
+        ],
+        "AIM": [
+          35.59,
+          29.16,
+          23.22,
+          16.46
+        ],
+        "V-JEPA2": [
+          31.81,
+          25.74,
+          20.3,
+          14.32
+        ]
+      },
+      "common_google_apple_endpoints": {
+        "DINOv3-7B": [
+          43.53,
+          16.2
+        ],
+        "AIM": [
+          34.91,
+          10.52
+        ],
+        "V-JEPA2": [
+          28.35,
+          9.56
+        ]
+      },
+      "equal_base_cell_mass_endpoints": {
+        "DINOv3-7B": [
+          55.16,
+          14.54
+        ],
+        "AIM": [
+          58.11,
+          12.5
+        ],
+        "V-JEPA2": [
+          55.31,
+          12.9
+        ]
+      }
+    },
+    "figure1_common_support": {
+      "captures": 336414,
+      "base_cells": 23327
+    },
+    "figure2_native_arrangement": {
+      "primary": {
+        "score": 0.390011,
+        "interval": [
+          0.326235,
+          0.445016
+        ],
+        "quartets": 161,
+        "areas": 43,
+        "blocks": 29,
+        "positive_areas": 41
+      },
+      "temporal": [
+        {
+          "arm": "Apple dates",
+          "score": 0.17641,
+          "quartets": 21,
+          "areas": 10,
+          "blocks": 8,
+          "interval": null
+        },
+        {
+          "arm": "Google dates",
+          "score": 0.088126,
+          "quartets": 9,
+          "areas": 7,
+          "blocks": 6,
+          "interval": null
+        }
+      ]
+    },
+    "figure2_attention": {
+      "primary": [
+        {
+          "layer": 12,
+          "score": 0.4931,
+          "interval": [
+            0.3417,
+            0.6444
+          ],
+          "quartets": 161,
+          "areas": 43,
+          "blocks": 29
+        },
+        {
+          "layer": 18,
+          "score": 0.4745,
+          "interval": [
+            0.3151,
+            0.6339
+          ],
+          "quartets": 161,
+          "areas": 43,
+          "blocks": 29
+        }
+      ],
+      "temporal": [
+        {
+          "layer": 12,
+          "arm": "Apple dates",
+          "score": 0.0557,
+          "interval": null
+        },
+        {
+          "layer": 18,
+          "arm": "Apple dates",
+          "score": 0.2091,
+          "interval": null
+        },
+        {
+          "layer": 12,
+          "arm": "Google dates",
+          "score": 0.1227,
+          "interval": null
+        },
+        {
+          "layer": 18,
+          "arm": "Google dates",
+          "score": -0.0219,
+          "interval": null
+        }
+      ]
+    }
+  },
+  "source_bindings": [
+    {
+      "path": "v2/step13_scale_variation_results_20261231.md",
+      "bytes": 15551,
+      "sha256": "18348a658c0c6a91c190297517c5bfb7b20b7b706615945d4ccdd6f29d9fc6e3",
+      "checked": "H/Q primary and both sensitivity traces, population, views, scale labels and common-provider support; all match."
+    },
+    {
+      "path": "v2/step13_native_scale_results_20261231.md",
+      "bytes": 11735,
+      "sha256": "24863d469bb555bdb3b45bc1909498ffac69af22d8474b8bbe3df0e62cba8920",
+      "checked": "Three native primary traces and common-provider/equal-cell endpoints; all match."
+    },
+    {
+      "path": "v2/step9_expanded_results_20261231.md",
+      "bytes": 19364,
+      "sha256": "cc45de0a7f2162c4534fc008eaecb4164471d3ee65685ba63a5b0b3c7bffe978",
+      "checked": "Native arrangement primary estimate, geographic interval, temporal estimates, quartet/area/block support; all match."
+    },
+    {
+      "path": "v2/ar_transfer_results_20270101.md",
+      "bytes": 15097,
+      "sha256": "9638e2e8b76f309613234a0ac342773abdcaf39d95140a4e09881a8a6bf824e2",
+      "checked": "Attention primary estimates/bands/support and temporal estimates; all match."
+    }
+  ],
+  "renderer": {
+    "path": "v2/paper/landscape_signatures_release_20270101/figures/render_release_figures.py",
+    "bytes": 9604,
+    "sha256": "b8e3a4842c8adcda29f2c8881b768ab7b40eb8cf470d0d7a8c14e79c4f8d97f9",
+    "finding": "Loads figure_inputs.json, validates its schema and bound source sizes/hashes, then plots supplied values. No fitting, recomputation of measurements, or new inferential operation. Figure 1 joins supplied scale estimates and explicitly labels lines as not fitted trends; Figure 2 renders supplied points and intervals."
+  },
+  "mismatches_or_unsupported_claims": [],
+  "scope_note": "figure_inputs.json also binds v2/step9_final_claim_reuse_contract_20261231.md (15,011 bytes, SHA-256 56ddb8562586db2281965891b5ce720f1135eef8cc035e1a25525391243c2c69). This file is outside the supplied whitelist and was not read or independently checked. The renderer does validate its binding at runtime. No plotted numeric field was attributed to it.",
+  "measured_named_source_read_bytes": {
+    "first_read_all_six": 75445,
+    "targeted_excerpt_reads": 46196,
+    "cumulative_excluding_AGENTS": 121641
+  },
+  "output_limit_bytes": 8192
+}

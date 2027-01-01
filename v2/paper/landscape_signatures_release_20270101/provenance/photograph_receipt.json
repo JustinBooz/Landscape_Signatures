@@ -1,0 +1,77 @@
+{
+  "schema": "task14_photo_examples/1",
+  "selection_source": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/ar_transfer_20261231/photographic_examples_receipt.json",
+  "selection_source_sha256": "869a2d4f05ea1f7378276aa365c3e1f6ddd7a33ed84492fc29ff7dbf87828fe0",
+  "images": [
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/views_v1/captures/23352dc79081dab2d4f946fb73e2e9e956f740f33f998f1543c2e9f8e230a885/authentic/A/p0000_s0.png",
+      "sha256": "cb0b77143afb2cd55eddb1ad40ddf9eeff51effad76289956cfd9889e0278bdd",
+      "area_id": "FRESH-STL09-A3",
+      "role": "Place P, observation 1",
+      "view": "layoutA,phase0,slot0",
+      "visually_inspected": true
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/views_v1/captures/73ef6e127743f4c69f141d09c254e07d360bc860f70ce1d34e652af1da883d97/authentic/A/p0000_s0.png",
+      "sha256": "5b3a1090efec0d602252975ac509f10146d7f9466e1e4ce082c21718ee642321",
+      "area_id": "FRESH-STL09-A3",
+      "role": "Place Q, observation 1",
+      "view": "layoutA,phase0,slot0",
+      "visually_inspected": true
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/views_v1/captures/f190fd06f23a910ae06629372d428320053c0a3c88a91d3f803f3cfba00d65e2/authentic/A/p0000_s0.png",
+      "sha256": "5baeaad05a228e38e946708e7c85445f1bd4f74e684c48fddff24babfc972587",
+      "area_id": "FRESH-STL09-A3",
+      "role": "Place P, observation 2",
+      "view": "layoutA,phase0,slot0",
+      "visually_inspected": true
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/views_v1/captures/07c6aa5038f495344d26c63c2b252d99a04dbb4e853640440f1227629eb7aef0/authentic/A/p0000_s0.png",
+      "sha256": "736f2528eeda593ee2bd3afa40d954d4c2565deb2d9a4f8771a278ec6d22e136",
+      "area_id": "FRESH-STL09-A3",
+      "role": "Place Q, observation 2",
+      "view": "layoutA,phase0,slot0",
+      "visually_inspected": true
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/views_v1/captures/bfe7e92b550b265cde3f8e5e1c685493f21b7e78038e2144832800ef896253ec/authentic/A/p0000_s0.png",
+      "sha256": "935ce39cf1da49aea8d6a4003ecc35ee6e4bd617ea2bd0170d86d38fd9f3ec25",
+      "area_id": "FRESH-STL04-A2",
+      "role": "Place P, observation 1",
+      "view": "layoutA,phase0,slot0",
+      "visually_inspected": true
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/views_v1/captures/b274ac65eb52defb46e0bdd370d010dd90ea8aecd51db8013d3eba5003d75770/authentic/A/p0000_s0.png",
+      "sha256": "ddde3fc1a2caaa51673c9d5253bcb555e069b9339787df240adee3032b0760f4",
+      "area_id": "FRESH-STL04-A2",
+      "role": "Place Q, observation 1",
+      "view": "layoutA,phase0,slot0",
+      "visually_inspected": true
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/views_v1/captures/09f0ff031161340f18c9b9e1bf4362782334ea8df51d5d14f2f11123d9ac25c6/authentic/A/p0000_s0.png",
+      "sha256": "50c0ba55c93d5d46d4091d42164bef870304e5910e489b8eb9df0fbac797a742",
+      "area_id": "FRESH-STL04-A2",
+      "role": "Place P, observation 2",
+      "view": "layoutA,phase0,slot0",
+      "visually_inspected": true
+    },
+    {
+      "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/step9_decisive_expansion_20261230/views_v1/captures/5780f971183d6f010dd3ab501b121d232ec46ceadcfa1f767ba3942aff7664c4/authentic/A/p0000_s0.png",
+      "sha256": "5f27f75e24fbc0b85b50cde536873f29d72b3d32581e25346213dbb581d6e7d1",
+      "area_id": "FRESH-STL04-A2",
+      "role": "Place Q, observation 2",
+      "view": "layoutA,phase0,slot0",
+      "visually_inspected": true
+    }
+  ],
+  "new_image_measurements": false,
+  "eligibility_changes": false,
+  "byte_reencoding": false,
+  "browser_qa": "Blocked file URL; no bypass; source PNGs directly viewed",
+  "local_html": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/task14_release_20270101/photographs.html",
+  "caption_source": "/home/jubooz/landscape_signatures/v2/paper/landscape_signatures_release_20270101/photographic_examples.md"
+}

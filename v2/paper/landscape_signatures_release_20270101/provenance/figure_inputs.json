@@ -1,0 +1,41 @@
+{
+  "schema": "landscape_signatures_release_figures/1",
+  "status": "accepted_report_values_only",
+  "sources": {
+    "v2/step13_scale_variation_results_20261231.md": {"sha256": "18348a658c0c6a91c190297517c5bfb7b20b7b706615945d4ccdd6f29d9fc6e3", "bytes": 15551},
+    "v2/step13_native_scale_results_20261231.md": {"sha256": "24863d469bb555bdb3b45bc1909498ffac69af22d8474b8bbe3df0e62cba8920", "bytes": 11735},
+    "v2/step9_expanded_results_20261231.md": {"sha256": "cc45de0a7f2162c4534fc008eaecb4164471d3ee65685ba63a5b0b3c7bffe978", "bytes": 19364},
+    "v2/ar_transfer_results_20270101.md": {"sha256": "9638e2e8b76f309613234a0ac342773abdcaf39d95140a4e09881a8a6bf824e2", "bytes": 15097},
+    "v2/step9_final_claim_reuse_contract_20261231.md": {"sha256": "56ddb8562586db2281965891b5ce720f1135eef8cc035e1a25525391243c2c69", "bytes": 15011}
+  },
+  "figure1": {
+    "population": {"captures": 2829796, "views": 5047131, "scope": "admitted photographed development territory"},
+    "scales_m": [500, 1000, 2000, 5000],
+    "metric": "between-cell trace / total trace, percent; each representation has its own denominator",
+    "hq": {
+      "H": {"primary": [40.08, 33.51, 27.25, 20.51], "common_google_apple": [42.93, 33.80, 25.50, 17.51], "equal_base_cell_mass": [61.27, 42.80, 29.58, 19.80]},
+      "Q": {"primary": [39.53, 33.55, 27.30, 19.83], "common_google_apple": [41.32, 31.42, 22.27, 13.43], "equal_base_cell_mass": [55.70, 36.47, 23.20, 13.65]}
+    },
+    "native": {
+      "DINOv3-7B": {"primary": [34.07, 27.44, 21.41, 15.37], "common_google_apple_endpoints": [43.53, 16.20], "equal_base_cell_mass_endpoints": [55.16, 14.54]},
+      "AIM": {"primary": [35.59, 29.16, 23.22, 16.46], "common_google_apple_endpoints": [34.91, 10.52], "equal_base_cell_mass_endpoints": [58.11, 12.50]},
+      "V-JEPA2": {"primary": [31.81, 25.74, 20.30, 14.32], "common_google_apple_endpoints": [28.35, 9.56], "equal_base_cell_mass_endpoints": [55.31, 12.90]}
+    },
+    "common_google_apple_population": {"captures": 336414, "base_cells": 23327},
+    "interpretation": "weighting sensitivity changes estimand; common-provider support changes population; no land-area prevalence or encoder importance ranking"
+  },
+  "figure2": {
+    "native_arrangement": {
+      "operator": "native DINOv3-7B within-ring sector-permutation-centered arrangement",
+      "primary": {"arm": "Apple–Google", "score": 0.390011, "interval": [0.326235, 0.445016], "interval_label": "approximate geographic 95% interval", "quartets": 161, "areas": 43, "blocks": 29, "positive_areas": 41},
+      "temporal": [{"arm": "Apple dates", "score": 0.176410, "quartets": 21, "areas": 10, "blocks": 8, "interval": null}, {"arm": "Google dates", "score": 0.088126, "quartets": 9, "areas": 7, "blocks": 6, "interval": null}]
+    },
+    "model_attention": {
+      "operator": "ViT-L/DINO.txt patch-conditional CLS attention; separate layer-specific endpoint",
+      "primary": [{"layer": 12, "arm": "Apple–Google", "score": 0.4931, "interval": [0.3417, 0.6444], "interval_label": "approximate simultaneous 95% band, fifteen fixed endpoints", "quartets": 161, "areas": 43, "blocks": 29}, {"layer": 18, "arm": "Apple–Google", "score": 0.4745, "interval": [0.3151, 0.6339], "interval_label": "approximate simultaneous 95% band, fifteen fixed endpoints", "quartets": 161, "areas": 43, "blocks": 29}],
+      "temporal": [{"layer": 12, "arm": "Apple dates", "score": 0.0557, "quartets": 21, "areas": 10, "blocks": 8, "interval": null}, {"layer": 18, "arm": "Apple dates", "score": 0.2091, "quartets": 21, "areas": 10, "blocks": 8, "interval": null}, {"layer": 12, "arm": "Google dates", "score": 0.1227, "quartets": 9, "areas": 7, "blocks": 6, "interval": null}, {"layer": 18, "arm": "Google dates", "score": -0.0219, "quartets": 9, "areas": 7, "blocks": 6, "interval": null}]
+    },
+    "interval_rule": "Temporal intervals suppressed below ten occupied 20 km blocks; no temporal interval may be inferred",
+    "comparison_rule": "Panels use distinct operators and interval constructions; do not compare magnitudes as a family ranking"
+  }
+}

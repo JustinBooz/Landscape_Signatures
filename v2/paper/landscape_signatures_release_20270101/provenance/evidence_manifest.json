@@ -1,0 +1,121 @@
+{
+  "schema": "landscape_signatures/task14_evidence_manifest/1",
+  "date": "2027-01-01",
+  "role": "release evidence and scope binding; no new numerical result",
+  "output": {
+    "path": "/home/jubooz/landscape_signatures/v2/paper/landscape_signatures_release_20270101/evidence_matrix.md",
+    "bytes": 15056,
+    "sha256": "6cfcbb7ad61063251957d781465eaf1063a5dba0fda5d7a4462e02c89b5b9f85"
+  },
+  "sources": [
+    {
+      "path": "v2/step9_final_claim_reuse_contract_20261231.md",
+      "bytes": 15011,
+      "sha256": "56ddb8562586db2281965891b5ce720f1135eef8cc035e1a25525391243c2c69"
+    },
+    {
+      "path": "v2/step13_scale_variation_results_20261231.md",
+      "bytes": 15551,
+      "sha256": "18348a658c0c6a91c190297517c5bfb7b20b7b706615945d4ccdd6f29d9fc6e3"
+    },
+    {
+      "path": "v2/step13_native_scale_results_20261231.md",
+      "bytes": 11735,
+      "sha256": "24863d469bb555bdb3b45bc1909498ffac69af22d8474b8bbe3df0e62cba8920"
+    },
+    {
+      "path": "v2/ar_transfer_results_20270101.md",
+      "bytes": 15097,
+      "sha256": "9638e2e8b76f309613234a0ac342773abdcaf39d95140a4e09881a8a6bf824e2"
+    },
+    {
+      "path": "v2/step9_expanded_results_20261231.md",
+      "bytes": 19364,
+      "sha256": "cc45de0a7f2162c4534fc008eaecb4164471d3ee65685ba63a5b0b3c7bffe978"
+    },
+    {
+      "path": "v2/step9_arrangement_control_20261230.md",
+      "bytes": 10073,
+      "sha256": "cfadf7f017bd8e420a551cf981e3ca9c4ff0f8bf75d81eb90aeecfee18beccba"
+    },
+    {
+      "path": "v2/october_models_review_20261230.md",
+      "bytes": 11101,
+      "sha256": "811b4ae0087f0ab82cf212cbd37f5eabd261e9a66ca528be8f32cd2d8e9aa040"
+    },
+    {
+      "path": "v2/task5_construct_relevance_20261230.md",
+      "bytes": 4946,
+      "sha256": "ef7b0859e0bbdf4be2b5048eff102f6e507dc26ad2650dc59ff62d7b66928dc2"
+    },
+    {
+      "path": "v2/task6_provider_recurrence_20261230.md",
+      "bytes": 7512,
+      "sha256": "14509475b7028d271205333576aee744b22cba3df5a995c1b57e7effdae9d015"
+    },
+    {
+      "path": "v2/task9_conditional_results_20261230.md",
+      "bytes": 9744,
+      "sha256": "c1e64c665d3707e3441826fbbdd5f2c6d5b1486bcfa177bbd763d8baec6816fa"
+    },
+    {
+      "path": "v2/task1_geographic_stability_20261229.md",
+      "bytes": 8551,
+      "sha256": "b6dccd23e8c5a45ce4b73eb1599e484c06a2d37c39d028b04e187ab75dab749d"
+    }
+  ],
+  "read_accounting": {
+    "source_unique_bytes": 128685,
+    "logical_source_read_bytes": 288123,
+    "allowance_bytes": 524288,
+    "note": "Initial one-pass content display omitted seven outputs; one diagnosed binding/extract pass reread the 11 named files (128685 bytes), and a final targeted content display read four previously omitted short sources (30753 bytes). No source outside the whitelist was read for this assembly."
+  },
+  "claim_source_keys": {
+    "archive_and_family_contract": [
+      "step9_final_claim_reuse_contract_20261231.md"
+    ],
+    "dense_area_recurrence": [
+      "task6_provider_recurrence_20261230.md"
+    ],
+    "dense_native_scale": [
+      "step13_native_scale_results_20261231.md"
+    ],
+    "positioned_hq_scale": [
+      "step13_scale_variation_results_20261231.md",
+      "october_models_review_20261230.md"
+    ],
+    "positioned_panorama_transfer": [
+      "step9_expanded_results_20261231.md",
+      "step9_arrangement_control_20261230.md"
+    ],
+    "sparse_finite_panel": [
+      "step9_final_claim_reuse_contract_20261231.md",
+      "step9_arrangement_control_20261230.md"
+    ],
+    "attention_and_relationship_transfer": [
+      "ar_transfer_results_20270101.md"
+    ],
+    "conditional_incremental_limit": [
+      "task9_conditional_results_20261230.md"
+    ],
+    "mapped_type_geographic_stability": [
+      "task1_geographic_stability_20261229.md"
+    ],
+    "step5_construct_limit": [
+      "task5_construct_relevance_20261230.md"
+    ]
+  },
+  "checkpoint_references_from_reports_not_replayed": [
+    "v2/qualification_task1_geographic_stability_checkpoint_20261229.json",
+    "v2/qualification_task6_provider_recurrence_checkpoint_20261230.json",
+    "v2/qualification_task9_conditional_checkpoint_20261230.json",
+    "v2/qualification_ar_transfer_checkpoint_20270101.json"
+  ],
+  "boundary": "National archive, admitted development population, selected panorama panel, and mapped-cell analyses are distinct. Five-family national coverage and national prevalence are not claimed.",
+  "worker_original_output": {
+    "path": "/home/jubooz/landscape_signatures/v2/paper/landscape_signatures_release_20270101/evidence_matrix.md",
+    "bytes": 15088,
+    "sha256": "87a42b827d44083155686bcf9dd4154888fae8b709b3dfdbd9cc7de66fa31ec0"
+  },
+  "integration_note": "Coordinator narrowed within-category claim and used pre-specified wording after interpretation review; no numerical source change."
+}
