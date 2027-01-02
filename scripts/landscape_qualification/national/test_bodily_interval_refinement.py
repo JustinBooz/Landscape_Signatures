@@ -97,8 +97,18 @@ class IntervalRefinementTests(unittest.TestCase):
         # lower correction must be visible, not hidden by a scaled exact pair.
         w+=np.random.default_rng(41).normal(size=w.shape)*1e-3
         roots=np.asarray(base.coords.roots[base.coords.labels],np.int32)
+        u_reused=u.copy();w_reused=w.copy()
         with tempfile.TemporaryDirectory() as td:
             receipt=refine_columns(inverse,work,u,w,roots,np.sum(M,axis=1),directory=td,threads=1)
+            reused=refine_columns(inverse,work,u_reused,w_reused,roots,np.sum(M,axis=1),
+                directory=td,threads=1,residual_scratch=r,factor_rhs_scratch=fr)
+            np.testing.assert_array_equal(u_reused,u)
+            np.testing.assert_array_equal(w_reused,w)
+            self.assertTrue(reused['caller_residual_scratch'])
+            self.assertTrue(reused['caller_factor_rhs_scratch'])
+            with self.assertRaisesRegex(ValueError,'must not alias'):
+                refine_columns(inverse,work,u_reused,w_reused,roots,np.sum(M,axis=1),
+                    directory=td,threads=1,residual_scratch=fr,factor_rhs_scratch=fr)
         self.assertEqual(receipt['additional_factor_calls'],4)
         self.assertEqual(receipt['lower_correction_sign'],'minus_s2')
         with mp.workdps(100):

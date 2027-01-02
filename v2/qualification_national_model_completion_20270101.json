@@ -1,7 +1,7 @@
 {
   "schema": "national_model_completion_checkpoint/1",
-  "updated_utc": "2027-01-02T01:49:23.427607+00:00",
-  "status": "fixed_national_refinement_complete_pending_independent_accuracy",
+  "updated_utc": "2027-01-02T01:55:30.896357+00:00",
+  "status": "energy_bound_qualified_original_residual_evaluation_under_diagnosis",
   "target": "One nationally coupled geographic head on the frozen visual model, checked original-objective accuracy and supported national maps. Failed diagnostics are intermediate evidence.",
   "brief": "v2/national_bodily_solver_revision_20270101.md",
   "selection": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/selection.json",
@@ -181,7 +181,7 @@
     "scripts/landscape_qualification/national/bodily_mixed_solver.py": "0dbcb5f98de960b5cccca8dc5f67693b951e336b93e848be2f3839247e28b9b0",
     "scripts/landscape_qualification/national/test_bodily_mixed_solver.py": "bd709203df0bdae99240a0c81b8d1b202dd4f71b9771b0219b079140af190b66"
   },
-  "next_deliverable": "Correct the localized scalar factor error at unchanged tolerance, then execute the registered five full-population H8 candidate comparisons.",
+  "next_deliverable": "Bound the same original Euclidean residual from the saved mixed residuals before admitting frozen H8 comparisons; no tolerance change.",
   "remaining_sequence": [
     "Qualify the original-objective national H/Q solver and measured execution layout.",
     "Freeze and integrate the national graph/uncertain attachment binding, retaining every release location.",
@@ -205,7 +205,7 @@
   "protected_test_outcomes": "unopened",
   "source_data": "unchanged",
   "current_progress": {
-    "national_factor": "Direct pivot13 factor complete and resident; fixed two outer residual corrections completed in43.27s, independent original-H check pending",
+    "national_factor": "F6 rigorous H-energy error bound passed; original Euclidean diagnostic still fails. Independent review is testing whether its mass solve is amplified by the outer stiffness action.",
     "projection": "complete fullfit/selectionH8",
     "compact_H_RHS": "complete all2048columns,16immutablefloat64shards",
     "production": "Full H2048/Q64 fitting awaits scalar/candidate qualification; map exporter prepared, not national map output",
@@ -345,14 +345,23 @@
     "legacy_original_H_Euclidean_residual": 1.0574052123655334e-05
   },
   "fixed_refinement": {
-    "status": "pending_independent_accuracy",
+    "status": "certified_original_Euclidean_failure_candidate_unscored",
     "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/H0_interval_refinement_v2/result/receipt.json",
     "registered_command": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/H0_interval_refinement_v2/registration.json",
     "outer_corrections": 2,
     "inner_passes": 2,
     "factor_calls_total": 6,
     "original_accuracy_gate": 1e-08,
-    "prior_failed_numeric_and_integration_evidence_retained": true
+    "prior_failed_numeric_and_integration_evidence_retained": true,
+    "certificate": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/H0_interval_refinement_certificate_v2/result/column_0.json",
+    "relative_H_energy_error_upper": 1.6329787014218577e-10,
+    "legacy_original_Euclidean_residual": 6.638444157023696e-06,
+    "national_fitting_admitted": false,
+    "original_Euclidean_certified_interval": [
+      6.63844495835903e-06,
+      6.6384451415518445e-06
+    ],
+    "independent_original_residual_receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/original_residual_diagnostic_v2/result/receipt.json"
   },
   "constant_baselines": {
     "status": "complete_train_only",
@@ -360,5 +369,25 @@
     "candidates": 5,
     "max_original_normal_residual": 8.053373294061077e-17,
     "selection_or_test_used": false
+  },
+  "candidate_outcomes": {
+    "1000m": {
+      "status": "unscored_numerical_qualification_failed",
+      "candidate_index": 4,
+      "inverse_kappa_metres": 1000,
+      "original_relative_Euclidean_lower": 6.63844495835903e-06,
+      "original_relative_Euclidean_upper": 6.6384451415518445e-06,
+      "criterion": 1e-08,
+      "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/original_residual_diagnostic_v2/result/receipt.json",
+      "receipt_sha256": "ef6503ab3d67bca1fd3fe0523a282844f38ec6e69ba8b249d45ae3d7b5faec5b",
+      "scope": "Saved H0 after fixedF6 failed; no H8 or selection score accepted",
+      "next": "Other four frozen candidates; no scale grid extension or tolerance change",
+      "utc": "2027-01-02T02:10:44.701862+00:00"
+    }
+  },
+  "current_execution": {
+    "candidate_inverse_kappa_m": 10,
+    "factor_registration": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/national_sheared_factor_10m_v1/registration.json",
+    "status": "factor_queued_original_gate_unchanged"
   }
 }

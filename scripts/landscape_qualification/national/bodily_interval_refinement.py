@@ -55,7 +55,8 @@ def compile_transpose(directory):
 
 
 def refine_columns(inverse, upper_rhs, u, w, roots, row_upper, *,
-                   directory, threads=8, outer_corrections=2):
+                   directory, threads=8, outer_corrections=2,
+                   residual_scratch=None, factor_rhs_scratch=None):
     """In-place fixed refinement of an existing two-pass structured solution.
 
     upper_rhs is already T' b. Interval evaluation uses zero physical load;
@@ -77,7 +78,20 @@ def refine_columns(inverse, upper_rhs, u, w, roots, row_upper, *,
     lib=compile_evaluator(Path(directory)/'interval');trans=compile_transpose(Path(directory)/'transpose')
     zero=np.zeros(n,np.float64)
     du=np.empty_like(u);dw=np.empty_like(w);upper=np.empty_like(u);lower=np.empty_like(w)
-    residual=np.empty((2*n,k),np.float64);factor_rhs=np.empty((2*n,k),np.float64,order='F')
+    residual=(np.empty((2*n,k),np.float64) if residual_scratch is None
+              else residual_scratch)
+    factor_rhs=(np.empty((2*n,k),np.float64,order='F') if factor_rhs_scratch is None
+                else factor_rhs_scratch)
+    if (not isinstance(residual,np.ndarray) or residual.shape!=(2*n,k)
+        or residual.dtype!=np.float64 or not residual.flags.writeable
+        or not isinstance(factor_rhs,np.ndarray) or factor_rhs.ndim!=2
+        or factor_rhs.shape[0]!=2*n or not k<=factor_rhs.shape[1]<=inverse.max_columns
+        or factor_rhs.dtype!=np.float64 or not factor_rhs.flags.writeable
+        or not factor_rhs.flags.f_contiguous):
+        raise ValueError('distinct correctly shaped writable residual/factor scratch required')
+    buffers=(upper_rhs,u,w,residual,factor_rhs)
+    if any(np.shares_memory(a,b) for i,a in enumerate(buffers) for b in buffers[i+1:]):
+        raise ValueError('refinement input/output/scratch must not alias')
     history=[];p=ct.POINTER(ct.c_double)
     for step in range(outer_corrections):
         peak=0.
@@ -101,6 +115,8 @@ def refine_columns(inverse, upper_rhs, u, w, roots, row_upper, *,
         history.append(dict(outer=step+1,working_residual_max=peak,inner_solve=solve))
     return dict(schema='bodily_interval_refinement/1',outer_corrections=2,
                 fixed_inner_passes=2,additional_factor_calls=4,
+                caller_residual_scratch=residual_scratch is not None,
+                caller_factor_rhs_scratch=factor_rhs_scratch is not None,
                 lower_correction_sign='minus_s2',history=history,accuracy_admitted=False)
 
 
