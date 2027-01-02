@@ -1,7 +1,7 @@
 {
   "schema": "national_model_completion_checkpoint/1",
-  "updated_utc": "2027-01-02T00:40:39.248657+00:00",
-  "status": "national_factor_correction_active_model_unfinished",
+  "updated_utc": "2027-01-02T00:55:47.372420+00:00",
+  "status": "national_sheared_factor_running_accuracy_revision_under_review",
   "target": "One nationally coupled geographic head on the frozen visual model, checked original-objective accuracy and supported national maps. Failed diagnostics are intermediate evidence.",
   "brief": "v2/national_bodily_solver_revision_20270101.md",
   "selection": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/selection.json",
@@ -181,7 +181,7 @@
     "scripts/landscape_qualification/national/bodily_mixed_solver.py": "0dbcb5f98de960b5cccca8dc5f67693b951e336b93e848be2f3839247e28b9b0",
     "scripts/landscape_qualification/national/test_bodily_mixed_solver.py": "bd709203df0bdae99240a0c81b8d1b202dd4f71b9771b0219b079140af190b66"
   },
-  "next_deliverable": "Complete the national parallel scalar factor and original-equation solve, then retain a qualified factor for full H/Q Schur fitting and supported maps.",
+  "next_deliverable": "A certified national scalar solve and measured factor throughput, then the five registered full-population scale comparisons.",
   "remaining_sequence": [
     "Qualify the original-objective national H/Q solver and measured execution layout.",
     "Freeze and integrate the national graph/uncertain attachment binding, retaining every release location.",
@@ -365,5 +365,25 @@
     "wall_seconds": 148.06,
     "peak_RSS_GB": 7.92,
     "prior_GPU_failures_retained": true
+  },
+  "selection_attachment_inputs": {
+    "status": "complete_after_one_targeted_recovery",
+    "rows": 965185,
+    "candidates": 3010819,
+    "oracle_relative_l2": 1.397e-16,
+    "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/first_estimator_selection_inputs_v1/complete.json",
+    "initial_failure": "final path-identity check after all outputs written; retained and recovered without rebuilding outputs"
+  },
+  "numerical_acceptance_revision": {
+    "status": "prospective_not_adopted",
+    "old_Euclidean_failures_preserved": true,
+    "high_precision_evidence": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/mixed_factor_conditioning_review.json",
+    "proposal": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/accuracy_revision_proposal.json",
+    "national_coercivity_witness": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/coercivity_witness_v1/complete.json",
+    "frozen_candidate_coercivity_lower": 0.9925649906952905,
+    "actual_Fable_second_review": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/energy_acceptance_fable_review/response.json",
+    "actual_Fable_second_review_state": "running",
+    "national_factor_registration": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/national_sheared_factor_v1/registration.json",
+    "objective_population_precision_unchanged": true
   }
 }
