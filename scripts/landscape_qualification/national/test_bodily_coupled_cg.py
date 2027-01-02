@@ -3,6 +3,8 @@ import json
 import hashlib
 import tempfile
 import unittest
+from unittest.mock import patch
+from types import SimpleNamespace
 from pathlib import Path
 
 import numpy as np
@@ -57,6 +59,39 @@ class CoupledCGTest(unittest.TestCase):
 
     def action_array(self, x):
         return (self.A @ x.ravel()).reshape(self.shape)
+
+    def test_periodic_refresh_saves_actions_with_fresh_final_oracle(self):
+        with tempfile.TemporaryDirectory() as d:
+            binding=self.binding(rtol=1e-8)
+            binding.update(working_rtol=1e-11,residual_refresh_interval=5)
+            physical_calls=[]
+            def physical(x):
+                value=float(np.linalg.norm(self.b-self.action_array(x))/np.linalg.norm(self.b))
+                physical_calls.append(value)
+                return value
+            rep=solve_coupled_pcg(self.b,self.action,self.precondition,Path(d),
+                rtol=1e-8,working_rtol=1e-11,residual_refresh_interval=5,
+                maxiter=40,physical_residual=physical,system_binding=binding,total_maxiter=40)
+            self.assertTrue(rep['converged'],rep)
+            self.assertTrue(rep['relative_residual_is_fresh'])
+            self.assertLessEqual(rep['relative_residual'],1e-11)
+            self.assertLess(self.calls,2*rep['iteration'])
+            self.assertEqual(len(physical_calls),1)
+            meta=json.loads((Path(d)/'checkpoint.json').read_text())
+            x=np.fromfile(Path(d)/meta['file'],dtype=np.float64).reshape(self.shape)
+            np.testing.assert_allclose(x,self.exact,rtol=1e-9,atol=1e-11)
+            changed=dict(binding,residual_refresh_interval=7)
+            with self.assertRaisesRegex(ValueError,'binding differs'):
+                solve_coupled_pcg(self.b,self.action,self.precondition,Path(d),
+                    rtol=1e-8,working_rtol=1e-11,residual_refresh_interval=7,
+                    maxiter=40,physical_residual=physical,system_binding=changed,total_maxiter=40)
+
+    def test_accelerated_schedule_requires_frozen_binding(self):
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaisesRegex(ValueError,'registered working tolerance'):
+                solve_coupled_pcg(self.b,self.action,self.precondition,Path(d),
+                    rtol=1e-12,residual_refresh_interval=5,maxiter=40,
+                    physical_action=self.action,system_binding=self.binding(),total_maxiter=40)
 
     def test_stop_resume_keeps_iterate_and_restarts_direction(self):
         with tempfile.TemporaryDirectory() as d:
@@ -260,6 +295,39 @@ class CoupledCGTest(unittest.TestCase):
                                   physical_action=self.action, working_set=policy,
                                   system_binding=self.binding(), total_maxiter=40)
             self.assertEqual(list(Path(d).iterdir()), [])
+
+    def test_memory_floor_stop_resumes_from_valid_checkpoint(self):
+        with tempfile.TemporaryDirectory() as d:
+            base=Path(d)
+            low=MMapWorkingSetPolicy(max_new_disk_bytes=7*self.b.nbytes,
+                available_bytes=lambda:15<<30)
+            first=solve_coupled_pcg(self.b,self.action,self.precondition,base,
+                rtol=1e-12,maxiter=40,physical_action=self.action,working_set=low,
+                system_binding=self.binding(),total_maxiter=40)
+            self.assertEqual(first['status'],'resource_stopped',first)
+            self.assertEqual(first['iteration'],0)
+            enough=MMapWorkingSetPolicy(max_new_disk_bytes=7*self.b.nbytes,
+                available_bytes=lambda:32<<30)
+            final=solve_coupled_pcg(self.b,self.action,self.precondition,base,
+                rtol=1e-12,maxiter=40,physical_action=self.action,working_set=enough,
+                system_binding=self.binding(),total_maxiter=40)
+            self.assertTrue(final['converged'],final)
+            self.assertEqual(final['physical_checked_iteration'],final['iteration'])
+            meta=json.loads((base/'checkpoint.json').read_text())
+            self.assertTrue(meta['relative_residual_is_fresh'])
+
+    def test_disk_resume_counts_only_allocated_bound_workspace(self):
+        with tempfile.TemporaryDirectory() as d:
+            base=Path(d);size=32768
+            for name in ('x.dat','r.dat','z.dat','p.dat','ap.dat','x_00000001.bin'):
+                (base/name).write_bytes(b'0'*size)
+            policy=MMapWorkingSetPolicy(max_new_disk_bytes=7*size)
+            with patch('scripts.landscape_qualification.national.bodily_coupled_cg.shutil.disk_usage',
+                       return_value=SimpleNamespace(free=2*size)):
+                with self.assertRaisesRegex(ValueError,'physical disk free'):
+                    policy.preflight(base,size)
+                policy.preflight(base,size,existing_bound=True)
+                self.assertEqual(policy.stats['preflight_additional_bytes'],size)
 
 
 if __name__ == '__main__': unittest.main()

@@ -53,8 +53,9 @@ class CompactObservedInverse:
     The bound scalar factor is the full graph mixed K in component coordinates.
     We embed physical compact b at observed nodes, apply T.T *once* to the
     upper mixed RHS, solve the unchanged equilibrated factor, and extract
-    physical E T u. No full n×Hblock array is created. ``factor.solve`` returns
-    one transient 2n vector per column. This is a fixed linear inverse only
+    physical E T u. No full n×Hblock array is created. Opt-in PARDISO mode
+    uses the scalar adapter's declared 2n×batch scratch and one transient
+    factor result of the same shape. This is a fixed linear inverse only
     while ScalarFactorAdapter's bound factor and matrices remain unchanged.
     """
 
@@ -95,44 +96,56 @@ class CompactObservedInverse:
             raise ValueError('physical compact RHS must be two dimensional')
         b = _matrix(b, (self.count, b.shape[1]), 'physical_compact_rhs')
         out = _matrix(out_compact, b.shape, 'out_compact', writable=True)
-        _no_alias(b, out, self.scalar.scaled_rhs)
+        _no_alias(b, out, self.scalar.batch_rhs if self.scalar.batch_rhs is not None
+                  else self.scalar.scaled_rhs)
         if not 1 <= b.shape[1] <= self.max_columns:
             raise ValueError('compact column count exceeds declared bound')
         scalar = self.scalar
         scalar._fixed()
         e = scalar.equilibration
-        rhs = scalar.scaled_rhs
-        for j in range(b.shape[1]):
+        for first in range(0,b.shape[1],scalar.batch_columns):
+            count=min(scalar.batch_columns,b.shape[1]-first)
+            rhs=(scalar.batch_rhs[:,:count] if scalar.batch_rhs is not None
+                 else scalar.scaled_rhs[:,None])
             rhs.fill(0.)
-            for lo in range(0, self.count, self.tile_rows):
-                hi = min(lo+self.tile_rows, self.count)
-                ids = self.observed[lo:hi]
-                values = b[lo:hi, j]
-                if not np.isfinite(values).all():
-                    raise FloatingPointError('nonfinite compact physical H RHS')
-                rhs[ids] = e[ids] * values
-            # T.T b: root slot receives all nonroot physical derivatives.
-            for lo in range(0, self.count, self.tile_rows):
-                hi = min(lo+self.tile_rows, self.count)
-                mask = self.nonroot[lo:hi]
-                if np.any(mask):
-                    roots = self.roots[lo:hi][mask]
-                    values = b[lo:hi, j][mask]
-                    np.add.at(rhs, roots, e[roots] * values)
-            solved = scalar.mixed.factor.solve(rhs)
-            if solved.shape != (2*self.n,) or not np.isfinite(solved).all():
+            for local in range(count):
+                j=first+local
+                for lo in range(0,self.count,self.tile_rows):
+                    hi=min(lo+self.tile_rows,self.count)
+                    ids=self.observed[lo:hi]
+                    values=b[lo:hi,j]
+                    if not np.isfinite(values).all():
+                        raise FloatingPointError('nonfinite compact physical H RHS')
+                    rhs[ids,local]=e[ids]*values
+                # Physical compact b receives T.T exactly once, including
+                # nonroot contributions to its component root.
+                for lo in range(0,self.count,self.tile_rows):
+                    hi=min(lo+self.tile_rows,self.count)
+                    mask=self.nonroot[lo:hi]
+                    if np.any(mask):
+                        roots=self.roots[lo:hi][mask]
+                        values=b[lo:hi,j][mask]
+                        np.add.at(rhs[:,local],roots,e[roots]*values)
+            solved=scalar.mixed.factor.solve(rhs if scalar.batch_rhs is not None
+                                             else scalar.scaled_rhs)
+            if (solved.shape!=((2*self.n,count) if scalar.batch_rhs is not None
+                               else (2*self.n,)) or not np.isfinite(solved).all()):
                 raise FloatingPointError('nonfinite or malformed full-graph mixed solution')
-            for lo in range(0, self.count, self.tile_rows):
-                hi = min(lo+self.tile_rows, self.count)
-                roots = self.roots[lo:hi]
-                ids = self.observed[lo:hi]
-                out[lo:hi, j] = e[roots] * solved[roots]
-                mask = self.nonroot[lo:hi]
-                if np.any(mask):
-                    out[lo:hi, j][mask] += e[ids[mask]] * solved[ids[mask]]
+            for local in range(count):
+                j=first+local
+                solution=solved[:,local] if scalar.batch_rhs is not None else solved
+                for lo in range(0,self.count,self.tile_rows):
+                    hi=min(lo+self.tile_rows,self.count)
+                    roots=self.roots[lo:hi];ids=self.observed[lo:hi]
+                    out[lo:hi,j]=e[roots]*solution[roots]
+                    mask=self.nonroot[lo:hi]
+                    if np.any(mask):
+                        out[lo:hi,j][mask]+=e[ids[mask]]*solution[ids[mask]]
             del solved
         scalar._fixed()
         self.last_apply = dict(columns=b.shape[1], observed_nodes=self.count,
+            native_batch_columns=scalar.batch_columns,
+            native_factor_calls=(b.shape[1]+scalar.batch_columns-1)//scalar.batch_columns,
             graph_nodes=self.n, physical_compact_rhs=True,
             transform='T.T E.T then unchanged full mixed factor, extract E T',
             full_h_block_allocated=False, original_physical_residual_checked=False)
@@ -142,8 +155,9 @@ class CompactObservedInverse:
             raise ValueError('compact column count exceeds declared bound')
         return dict(compact_input_bytes=8*self.count*columns,
             compact_output_bytes=8*self.count*columns,
-            persistent_2n_rhs_bytes=16*self.n,
-            transient_2n_factor_solution_bytes=16*self.n,
+            persistent_2n_rhs_bytes=16*self.n*self.scalar.batch_columns,
+            transient_2n_factor_solution_bytes=16*self.n*self.scalar.batch_columns,
+            native_batch_columns=self.scalar.batch_columns,
             full_n_by_hblock_bytes=0,
             excludes='numeric factor, sparse M/S/R/K, UMFPACK internal workspace')
 

@@ -33,15 +33,16 @@ def _check_array(a, n: int, label: str):
 class ScalarFactorAdapter:
     """Fixed factor; physical or working RHS in, structured solution out.
 
-    The caller owns input/output n×k arrays. This class owns one persistent
-    2n float64 RHS (16n bytes). Each factor.solve returns a transient 2n
-    float64 array (another 16n bytes), and UMFPACK may allocate internal
-    workspace. Component sums are accumulated in O(component_count) memory
-    from row tiles, avoiding an implicit n×k transform. Maximum k defaults 8.
+    The caller owns input/output n×k arrays. Default mode owns one 2n RHS.
+    Opt-in PARDISO mode uses a declared Fortran 2n×batch RHS (caller supplied
+    or explicitly allocated) and one transient 2n×batch factor result. No
+    full n×k transform is implicit. Factor/internal finite-check workspace is
+    additional. Component sums use O(component_count) row-tile memory.
     """
 
     def __init__(self, mixed: DirectStructuredMixed, binding: Mapping[str, object],
-                 *, max_columns: int = 8, tile_rows: int = 65_536):
+                 *, max_columns: int = 8, tile_rows: int = 65_536,
+                 batch_columns: int = 1, batch_rhs: np.ndarray | None = None):
         if not isinstance(mixed,DirectStructuredMixed) or mixed.factor is None:
             raise RuntimeError('numeric DirectStructuredMixed factor required')
         if set(binding)!=REQUIRED_BINDING:
@@ -71,6 +72,10 @@ class ScalarFactorAdapter:
             raise RuntimeError('bound numeric int64 mixed factor required')
         if not isinstance(max_columns,int) or not 1<=max_columns<=64 or tile_rows<1:
             raise ValueError('invalid batch or tile bound')
+        if (not isinstance(batch_columns,int) or not 1<=batch_columns<=max_columns or
+                (batch_columns>1 and binding['factor_backend']!=PARDISO_BACKEND) or
+                (batch_columns==1 and batch_rhs is not None)):
+            raise ValueError('native multirhs batches require PARDISO64 and declared bound')
         self.mixed=mixed
         self.binding=dict(binding)
         self.n=mixed.n
@@ -79,7 +84,24 @@ class ScalarFactorAdapter:
         self.factor_id=id(factor)
         self.backend=binding['factor_backend']
         self.matrix_ids=(id(mixed.M),id(mixed.S),id(mixed.R),id(mixed.K))
-        self.scaled_rhs=np.empty(2*self.n,np.float64)
+        self.batch_columns=batch_columns
+        if batch_columns>1:
+            if batch_rhs is None:
+                batch_rhs=np.empty((2*self.n,batch_columns),dtype=np.float64,order='F')
+                self.batch_rhs_owned=True
+            else:
+                batch_rhs=np.asarray(batch_rhs)
+                if (batch_rhs.shape!=(2*self.n,batch_columns) or
+                        batch_rhs.dtype!=np.float64 or not batch_rhs.flags.f_contiguous or
+                        not batch_rhs.flags.writeable):
+                    raise ValueError('caller batch_rhs must be writable Fortran float64 (2n,batch)')
+                self.batch_rhs_owned=False
+            self.batch_rhs=batch_rhs
+            self.scaled_rhs=batch_rhs[:,0]
+        else:
+            self.batch_rhs=None
+            self.batch_rhs_owned=True
+            self.scaled_rhs=np.empty(2*self.n,np.float64)
         self.labels=mixed.coords.labels
         self.roots=mixed.coords.roots
         self.equilibration=mixed.equilibration
@@ -102,7 +124,8 @@ class ScalarFactorAdapter:
 
         Fill out=T^-1 H^-1 b, preserving constant/deviation coordinates.
 
-        No k-column temporary is created. The caller must not alias arrays.
+        Only the declared native 2n×batch scratch is used. Inputs and outputs
+        must not alias it or each other.
         This operation is linear only while the factor and bound K remain fixed.
         """
         self._apply_rhs(physical_rhs,out_structured,already_transformed=False)
@@ -120,7 +143,8 @@ class ScalarFactorAdapter:
                    *, already_transformed: bool) -> None:
         """Fill structured upper-left mixed solution from the chosen RHS space.
 
-        No k-column temporary is created. The caller must not alias arrays.
+        Only the declared native 2n×batch scratch is used. The caller must
+        not alias arrays.
         This operation is linear only while the factor and bound K remain fixed.
         """
         self._fixed()
@@ -132,8 +156,13 @@ class ScalarFactorAdapter:
         if np.shares_memory(b,out):
             raise ValueError('RHS and structured output may not alias')
         e=self.equilibration
-        self.scaled_rhs[self.n:]=0.
-        for j in range(k):
+        for first in range(0,k,self.batch_columns):
+          count=min(self.batch_columns,k-first)
+          batch=(self.batch_rhs[:,:count] if self.batch_rhs is not None else
+                 self.scaled_rhs[:,None])
+          batch[self.n:,:]=0.
+          for local in range(count):
+            j=first+local
             # A physical RHS needs T.T: nonroots are unchanged and each root
             # becomes its component sum. A working RHS has already had T.T.
             sums=None if already_transformed else np.zeros(len(self.roots),np.float64)
@@ -145,17 +174,23 @@ class ScalarFactorAdapter:
                 if sums is not None:
                     sums+=np.bincount(self.labels[lo:hi],weights=tile,
                                       minlength=len(self.roots))
-                np.multiply(tile,e[lo:hi],out=self.scaled_rhs[lo:hi])
+                np.multiply(tile,e[lo:hi],out=batch[lo:hi,local])
             if sums is not None:
-                self.scaled_rhs[self.roots]=e[self.roots]*sums
-            solved=self.mixed.factor.solve(self.scaled_rhs)
-            if solved.shape!=(2*self.n,) or not np.isfinite(solved).all():
+                batch[self.roots,local]=e[self.roots]*sums
+          solved=self.mixed.factor.solve(batch if self.batch_rhs is not None else self.scaled_rhs)
+          if (solved.shape!=((2*self.n,count) if self.batch_rhs is not None else (2*self.n,))
+                  or not np.isfinite(solved).all()):
                 raise FloatingPointError('nonfinite or malformed scalar factor solution')
+          for local in range(count):
+            j=first+local
             for lo in range(0,self.n,self.tile_rows):
                 hi=min(self.n,lo+self.tile_rows)
-                np.multiply(e[lo:hi],solved[lo:hi],out=out[lo:hi,j])
-            del solved
+                column=solved[lo:hi,local] if self.batch_rhs is not None else solved[lo:hi]
+                np.multiply(e[lo:hi],column,out=out[lo:hi,j])
+          del solved
         self.last_apply=dict(columns=k,backend=self.backend,
+                             native_batch_columns=self.batch_columns,
+                             native_factor_calls=(k+self.batch_columns-1)//self.batch_columns,
                              rhs_coordinate_space='working' if already_transformed else 'physical',
                              original_RHS_transformed=not already_transformed,
                              output_coordinate_rule=COORDINATE_RULE,
@@ -182,7 +217,10 @@ class ScalarFactorAdapter:
         n=self.n
         return dict(nodes=n,columns=columns,
             caller_input_bytes=8*n*columns,caller_output_bytes=8*n*columns,
-            persistent_scaled_rhs_bytes=16*n,transient_factor_result_bytes=16*n,
+            persistent_scaled_rhs_bytes=16*n*self.batch_columns,
+            transient_factor_result_bytes=16*n*self.batch_columns,
+            native_batch_columns=self.batch_columns,
+            caller_owned_batch_rhs=not self.batch_rhs_owned,
             component_sum_bytes=8*len(self.roots),
             tile_accumulator_bytes_at_most=8*self.tile_rows+8*len(self.roots),
             excludes='factor internal solve workspace, resident sparse K/M/S/R and numeric factor, Python/SciPy overhead',

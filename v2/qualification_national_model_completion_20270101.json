@@ -1,7 +1,7 @@
 {
   "schema": "national_model_completion_checkpoint/1",
-  "updated_utc": "2027-01-02T00:21:25.915939+00:00",
-  "status": "implementation_batch_complete_model_unfinished",
+  "updated_utc": "2027-01-02T00:40:39.248657+00:00",
+  "status": "national_factor_correction_active_model_unfinished",
   "target": "One nationally coupled geographic head on the frozen visual model, checked original-objective accuracy and supported national maps. Failed diagnostics are intermediate evidence.",
   "brief": "v2/national_bodily_solver_revision_20270101.md",
   "selection": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/selection.json",
@@ -56,6 +56,16 @@
       "fresh_mixed_relative_residual": 1.0385230930572e-08,
       "total_cycles": 5,
       "iterations": 10
+    },
+    {
+      "method": "national_pardiso_nomatch_v2",
+      "status": "failed_accuracy",
+      "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/national_mixed_pardiso_nomatch_v2/receipt.json",
+      "bare_H_relative_residual": 286615.4299132843,
+      "refinement_final_H_relative_residual": 608902156655003.0,
+      "perturbed_pivots": 18778957,
+      "peak_RSS_GB": 64.643493888,
+      "wall_seconds": 393.54658897407353
     }
   ],
   "review": {
@@ -180,9 +190,9 @@
   "needs_user_decision_now": false,
   "national_training_started": false,
   "active_workers": [
-    "connection_audit_completion: v2factorlaunch",
-    "source_audit_merge: compactHbankpreparationcomplete",
-    "ClaudeFable: exactcoupledsolverintegrationreview"
+    "CPU full-population projection",
+    "Mixed-factor conditioning analysis",
+    "Weighted-matching factor preparation"
   ],
   "queued_jobs": [
     "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/national_mixed_pardiso_nomatch_v2/launch.json",
@@ -195,17 +205,11 @@
   "protected_test_outcomes": "unopened",
   "source_data": "unchanged",
   "current_progress": {
-    "status": "original_objective_full_model_unfinished",
-    "ordering": "full_union_no_match_phase11_completed93.56s; v2 numeric_run_queued_after_corrected_incremental_memory_guard",
-    "failed_or_stopped": [
-      "old-domainUMFsuperseded",
-      "originalmatchingPARDISOsuperseded",
-      "no-matchv1 stoppedbefore numericfor double-countedmemoryadmission",
-      "projectionv1 stopped at15.34GBRSS due12GiBcoordinatorforecastguard; targetedv2uses24GiB"
-    ],
-    "selection": "scientificpolicyfrozen; fullfit/selectionH8projectionv2queued; no candidatesfitted/scored",
-    "production": "fullcoupledcodepassesdensefixture; actualFablereviewrunning; native8RHS batchingprepared; compactHbankpilotprepared",
-    "next": "qualifyfullunionnumericfactor andmeasured8RHS thenfinite5smoothnessproxies andfullHQfit"
+    "national_factor": "No-match failed; matching3 prepared but held; exactshear and numericalaccuracycorrection under independent qualification",
+    "projection": "complete fullfit/selectionH8",
+    "compact_H_RHS": "complete all2048columns,16immutablefloat64shards",
+    "production": "Actual Fable resume blockers fixed and root targeted tests passed; nationally unqualified",
+    "no_candidates_fitted_or_scored": true
   },
   "latest_numerical_progress": {
     "utc": "2027-01-01T23:15:06.351549+00:00",
@@ -293,7 +297,7 @@
     "unresolved_positive_rows": 0,
     "acceptance_remaining": "National original-capture QQ/cross comparison; actual factor and compact Schur gates; full fit and held-out maps"
   },
-  "latest_actual_fable_review": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/first_estimator_policy_review/dispositions.json",
+  "latest_actual_fable_review": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/joint_production_fable_review/dispositions.json",
   "resident_cell_operator": {
     "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/cell_cuda_national_v1/receipt.json",
     "sha256": "e509ca8dbb8a800a5bfb7bf7bbe3a565466cf2ab235c858d2f3e549a6c82105d",
@@ -332,5 +336,34 @@
     "original_off_support_nonzero": 0,
     "wall_seconds": 47.62,
     "peak_RSS_GB": 5.92
+  },
+  "compact_H_RHS": {
+    "status": "complete",
+    "shape": [
+      4214114,
+      2048
+    ],
+    "precision": "float64",
+    "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/compact_H_rhs_v1/complete.json",
+    "sha256": "5081fe6fa5d1dcac596075c949bb59a66dacdc3b67ae7222b3f809ca124341e0",
+    "output_bytes": 69044045824,
+    "first128_independent_H0_relative_L2": 1.5306467937705653e-15,
+    "first8_independent_CPU_relative_L2": 1.2812293809562424e-15,
+    "finish_wall_seconds": 271.17772126197815,
+    "finish_peak_RSS_bytes": 6181244928,
+    "sampled_GPU_used_bytes": 19954401280,
+    "sixteen_shard_metadata_and_receipt_hashes_checked": true
+  },
+  "full_fit_selection_H8_projection": {
+    "status": "complete",
+    "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/first_estimator_projection_cpu_v1/complete.json",
+    "sha256": "a20dbd5428dbc38e70c1743a895bffec01c035db83923a08130f505a7b64e591",
+    "fit_rows": 6707421,
+    "selection_rows": 965185,
+    "fit_directdot_relative_L2": 5.391963e-16,
+    "selection_directdot_relative_L2": 4.826461e-16,
+    "wall_seconds": 148.06,
+    "peak_RSS_GB": 7.92,
+    "prior_GPU_failures_retained": true
   }
 }

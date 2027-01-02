@@ -32,6 +32,7 @@ import math
 import mmap
 import os
 import shutil
+import re
 from pathlib import Path
 from typing import Callable
 
@@ -40,6 +41,10 @@ import numpy as np
 
 class Breakdown(RuntimeError):
     """A nonfinite value or invalid SPD/preconditioner curvature was detected."""
+
+
+class ResourceStop(MemoryError):
+    """A resource floor requires a resumable stop, not numerical rejection."""
 
 
 def _available_memory_bytes() -> int:
@@ -95,15 +100,25 @@ class MMapWorkingSetPolicy:
                           last_available_bytes=None, last_process_rss_bytes=None,
                           process_io_start=_process_io_bytes(), process_io_end=None)
 
-    def preflight(self, workspace: Path, vector_bytes: int) -> None:
+    def preflight(self, workspace: Path, vector_bytes: int, *, existing_bound=False) -> None:
         # Five live internal vectors plus two snapshot files at commit peak.
         required = 7 * vector_bytes
         free = shutil.disk_usage(workspace).free
+        existing=0
+        if existing_bound:
+            for path in workspace.iterdir():
+                if (path.name in {'x.dat','r.dat','z.dat','p.dat','ap.dat'} or
+                        re.fullmatch(r'x_[0-9]{8}\.bin(?:\.tmp)?',path.name)):
+                    if path.is_file() and not path.is_symlink():
+                        existing += min(path.stat().st_size,path.stat().st_blocks*512)
+        additional=max(0,required-min(required,existing))
         self.stats.update(preflight_required_bytes=required,
-                          preflight_disk_free_bytes=free)
+                          preflight_disk_free_bytes=free,
+                          preflight_existing_bound_allocated_bytes=existing,
+                          preflight_additional_bytes=additional)
         if required > self.max_new_disk_bytes:
             raise ValueError('core workspace exceeds declared max_new_disk_bytes')
-        if free - required < self.min_disk_free_bytes:
+        if free - additional < self.min_disk_free_bytes:
             raise ValueError('insufficient physical disk free for core workspace')
 
     def register(self, name: str, array: np.memmap, *, writable: bool = True,
@@ -153,9 +168,9 @@ class MMapWorkingSetPolicy:
                           last_process_rss_bytes=rss_after,
                           process_io_end=_process_io_bytes())
         if available_after < self.floor_available_bytes:
-            raise Breakdown('global available memory below registered floor after eviction')
+            raise ResourceStop('global available memory below registered floor after eviction')
         if self.max_resident_bytes is not None and rss_after > self.max_resident_bytes:
-            raise Breakdown('process RSS exceeds registered limit after eviction')
+            raise ResourceStop('process RSS exceeds registered limit after eviction')
 
 
 def _atomic_json(path: Path, data: dict) -> None:
@@ -210,11 +225,18 @@ def _array_sha256(value: np.ndarray, rows: int) -> str:
 
 
 def _binding_sha256(binding: dict, b: np.ndarray, rows: int, rtol: float,
-                    total_maxiter: int, physical_action, physical_residual) -> str:
+                    total_maxiter: int, physical_action, physical_residual,
+                    working_rtol: float, residual_refresh_interval: int) -> str:
     if not isinstance(binding, dict):
         raise ValueError('explicit system_binding dictionary required')
     required = {'rhs_id', 'rhs_sha256', 'operator_id', 'preconditioner_id',
                 'physical_action_id', 'source_sha256', 'rtol', 'total_maxiter'}
+    if (working_rtol != rtol or residual_refresh_interval != 1 or
+            'working_rtol' in binding or 'residual_refresh_interval' in binding):
+        required |= {'working_rtol', 'residual_refresh_interval'}
+        if (binding.get('working_rtol') != working_rtol or
+                binding.get('residual_refresh_interval') != residual_refresh_interval):
+            raise ValueError('registered working tolerance/refresh interval differs')
     if set(binding) != required:
         raise ValueError(f'system_binding keys must equal {sorted(required)}')
     for key in ('rhs_id', 'operator_id', 'preconditioner_id'):
@@ -248,7 +270,7 @@ def _binding_sha256(binding: dict, b: np.ndarray, rows: int, rtol: float,
 
 def _checkpoint(path: Path, x: np.ndarray, iteration: int, relative: float | None,
                 rows: int, previous: str | None, binding: dict,
-                binding_sha256: str) -> str:
+                binding_sha256: str, relative_is_fresh: bool | None = None) -> str:
     name = f'x_{iteration:08d}.bin'
     target = path / name
     temp = path / (name + '.tmp')
@@ -262,6 +284,7 @@ def _checkpoint(path: Path, x: np.ndarray, iteration: int, relative: float | Non
     os.replace(temp, target)
     _atomic_json(path / 'checkpoint.json', dict(shape=list(x.shape), dtype='float64',
                 iteration=iteration, relative_residual=relative, file=name,
+                relative_residual_is_fresh=relative_is_fresh,
                 snapshot_sha256=digest.hexdigest(), system_binding=binding,
                 binding_sha256=binding_sha256))
     if previous and previous != name:
@@ -296,6 +319,7 @@ def solve_coupled_pcg(
     stop_requested: Callable[[], bool] | None = None,
     working_set: MMapWorkingSetPolicy | None = None,
     system_binding: dict, total_maxiter: int,
+    working_rtol: float | None = None, residual_refresh_interval: int = 1,
 ) -> dict:
     """Solve one coupled SPD system; return status and durable checkpoint path.
 
@@ -304,6 +328,10 @@ def solve_coupled_pcg(
     the last committed x and restarts the CG direction from its fresh residual.
     ``stopped``, ``limit``, ``failed`` and working-only passes are never converged.
     The immutable binding is checked before opening mapped workspace files.
+    Optional periodic fresh residuals save one expensive operator application
+    per ordinary iteration. A fresh residual is always required before any
+    convergence claim. A residual replacement exceeding 10% of its fresh
+    norm (or the working tolerance floor) restarts the CG direction.
     """
     b = np.asarray(b)
     if b.ndim != 2 or b.dtype != np.float64 or not b.flags.c_contiguous:
@@ -312,12 +340,15 @@ def solve_coupled_pcg(
         raise ValueError('coupled system requires nodes and at least two coordinates')
     if not (0 < rtol < 1) or maxiter < 0 or tile_rows < 1 or total_maxiter < 1:
         raise ValueError('invalid rtol, maxiter or tile_rows')
+    working_rtol = rtol if working_rtol is None else working_rtol
+    if (not 0 < working_rtol <= rtol or
+            not isinstance(residual_refresh_interval, int) or residual_refresh_interval < 1):
+        raise ValueError('working tolerance must be <= physical tolerance; positive refresh interval')
     binding_sha256 = _binding_sha256(system_binding, b, tile_rows, rtol,
-                                     total_maxiter, physical_action, physical_residual)
+                                     total_maxiter, physical_action, physical_residual,
+                                     working_rtol, residual_refresh_interval)
     workspace = Path(workspace)
     workspace.mkdir(parents=True, exist_ok=True)
-    if working_set is not None:
-        working_set.preflight(workspace, b.nbytes)
     meta_path = workspace / 'checkpoint.json'
     binding_path = workspace / 'binding.json'
     bound = dict(system_binding=system_binding, binding_sha256=binding_sha256)
@@ -338,12 +369,14 @@ def solve_coupled_pcg(
         # A crash before the first committed checkpoint left only transient
         # working files. They are safe to reinitialize under this same binding.
         allowed = {'binding.json', 'x.dat', 'r.dat', 'z.dat', 'p.dat', 'ap.dat',
-                   'x_00000000.bin', 'x_00000000.bin.tmp'}
+                   'x_00000000.bin', 'x_00000000.bin.tmp', 'report.json'}
         if any(item.name not in allowed for item in workspace.iterdir()):
             raise ValueError('unexpected files in pre-checkpoint bound workspace')
     elif any(workspace.iterdir()):
         raise ValueError('unbound workspace files; preserve and diagnose before reuse')
-    else:
+    if working_set is not None:
+        working_set.preflight(workspace, b.nbytes,existing_bound=binding_path.exists())
+    if not binding_path.exists():
         _atomic_json(binding_path, bound)
     x, r, z, p, ap = [np.memmap(workspace / (name + '.dat'), dtype='float64',
                                mode='w+', shape=b.shape)
@@ -365,7 +398,9 @@ def solve_coupled_pcg(
                   checkpoint=str(meta_path), shape=list(b.shape),
                   internal_full_vectors=5, external_rhs_full_vectors=1,
                   system_binding_sha256=binding_sha256, physical_verified=False,
-                  total_maxiter=total_maxiter)
+                  total_maxiter=total_maxiter, working_rtol=working_rtol,
+                  residual_refresh_interval=residual_refresh_interval,
+                  fresh_working_actions=0, residual_replacement_restarts=0)
     try:
         if previous is None:
             previous = _checkpoint(workspace, x, iteration, None, tile_rows, None,
@@ -376,13 +411,16 @@ def solve_coupled_pcg(
             raise ValueError('zero RHS needs a separately defined relative criterion')
         bnorm = math.sqrt(bnorm2)
         action(x, z)
+        report['fresh_working_actions'] += 1
         _finite(z, tile_rows, 'A(x)')
         _residual(r, b, z, tile_rows)
         relative = math.sqrt(_dot(r, r, tile_rows)) / bnorm
         report['relative_residual'] = relative
+        report['relative_residual_is_fresh'] = True
         if working_set is not None:
             working_set.maybe_evict('initial_residual', ('z', 'ap'))
         def physical_ok() -> bool:
+            report['physical_checked_iteration'] = iteration
             if physical_residual is not None:
                 # Callback evaluates the original equation with its own bound
                 # physical RHS. It must treat x as read-only and return a
@@ -410,7 +448,7 @@ def solve_coupled_pcg(
                 _residual(r, b, z, tile_rows)
             return phys <= rtol
 
-        if relative <= rtol:
+        if relative <= working_rtol:
             if physical_ok():
                 report.update(status='converged', converged=True)
             elif physical_action is None and physical_residual is None:
@@ -439,19 +477,38 @@ def solve_coupled_pcg(
                     raise Breakdown('invalid step length')
                 _axpy(x, alpha, p, tile_rows)
                 _finite(x, tile_rows, 'iterate')
-                action(x, z)
-                _finite(z, tile_rows, 'fresh A(x)')
-                _residual(r, b, z, tile_rows)
+                _axpy(r, -alpha, ap, tile_rows)
                 relative = math.sqrt(_dot(r, r, tile_rows)) / bnorm
                 iteration += 1
+                refreshed = (iteration % residual_refresh_interval == 0 or
+                             relative <= working_rtol)
+                restart_direction = False
+                if refreshed:
+                    action(x, z)
+                    report['fresh_working_actions'] += 1
+                    _finite(z, tile_rows, 'fresh A(x)')
+                    gap2 = norm2 = 0.0
+                    for sl in _tiles(b.shape[0], tile_rows):
+                        fresh = b[sl]-z[sl]
+                        gap = fresh-r[sl]
+                        gap2 += float(np.einsum('ij,ij->',gap,gap))
+                        norm2 += float(np.einsum('ij,ij->',fresh,fresh))
+                        r[sl] = fresh
+                    relative = math.sqrt(norm2)/bnorm
+                    restart_direction = (residual_refresh_interval > 1 and
+                        math.sqrt(gap2) > 0.1*max(math.sqrt(norm2),working_rtol*bnorm))
+                    if restart_direction:
+                        report['residual_replacement_restarts'] += 1
                 report.update(iteration=iteration,
                               iterations_this_call=report['iterations_this_call'] + 1,
-                              relative_residual=relative)
+                              relative_residual=relative,
+                              relative_residual_is_fresh=refreshed,
+                              physical_verified=False,physical_relative_residual=None)
                 previous = _checkpoint(workspace, x, iteration, relative, tile_rows,
-                                       previous, system_binding, binding_sha256)
+                                       previous, system_binding, binding_sha256,refreshed)
                 if working_set is not None:
                     working_set.maybe_evict('committed_iteration', ('z', 'ap'))
-                if relative <= rtol:
+                if refreshed and relative <= working_rtol:
                     if physical_ok():
                         report.update(status='converged', converged=True)
                         break
@@ -467,7 +524,7 @@ def solve_coupled_pcg(
                 rz_new = _dot(r, z, tile_rows)
                 if rz_new <= 0:
                     raise Breakdown('nonpositive preconditioned residual curvature')
-                beta = rz_new / rz
+                beta = 0.0 if restart_direction else rz_new / rz
                 if not math.isfinite(beta) or beta < 0:
                     raise Breakdown('invalid CG recurrence')
                 for sl in _tiles(b.shape[0], tile_rows):
@@ -480,6 +537,8 @@ def solve_coupled_pcg(
                     if iteration >= total_maxiter else 'invocation maxiter reached'))
             if maxiter == 0 and report['status'] == 'failed':
                 report.update(status='limit', reason='invocation maxiter reached')
+    except ResourceStop as exc:
+        report.update(status='resource_stopped',reason=f'{type(exc).__name__}: {exc}')
     except Exception as exc:
         report.update(status='failed', reason=f'{type(exc).__name__}: {exc}')
     if working_set is not None:
