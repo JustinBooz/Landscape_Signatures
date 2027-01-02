@@ -1,0 +1,80 @@
+{
+  "schema": "national_bodily_first_estimator/1",
+  "registered_utc": "2027-01-02T00:02:23.362517+00:00",
+  "status": "scientific_policy_frozen_before_selection_outcomes_execution_pending_measured_solver",
+  "question": "Fit the first full national bodily-navigation geographic head on the frozen October visual state.",
+  "population": {
+    "fit": 6707421,
+    "selection": 965185,
+    "graph_nodes": 23816751,
+    "frozen_fit_binding": "3def9a88c61ae94263901e11cb89fcfef0219009d3f55edd8513a34f5216982d",
+    "selection_cache": "96c84c3e98e471287c257aaff883e564d41a29d6a752f22a814bf4c61f88d5f6",
+    "calibration": "unused; no same-basis cache bound",
+    "protected_test": "one evaluation after chosen parameters, model and map support rules are frozen; preserve existing access contract"
+  },
+  "estimator": {
+    "H_width": 2048,
+    "Q_width": 64,
+    "coefficient_dtype": "float64",
+    "field": "continuous piecewise-linear on full retained multigraph, component constant/deviation coordinates",
+    "objective": "original g/G-weighted integrated H/Q cell quadratic plus shared lambda Alpha2 spatial penalty",
+    "attachment": "uniform physical arclength over existing full candidate supports; integrated expected quadratic; no image or access exclusions"
+  },
+  "selection": {
+    "candidate_inverse_kappa_metres": [
+      10,
+      30,
+      100,
+      300,
+      1000
+    ],
+    "kappa_definition": "1 / listed length, in inverse metres",
+    "lambda_formula": "median positive entries of (R_train @ 1)/(M @ 1) divided by (40*kappa**4)",
+    "shared_lambda_H_Q": true,
+    "factor_40": "coordinator-selected outcome-blind normalization convention; not an inferred physical scale",
+    "H_projection": {
+      "columns": 8,
+      "seed": 20270102,
+      "method": "thin QR of numpy default_rng standard_normal((2048,8)); store exact float64 matrix and hash before outcome projection"
+    },
+    "proxy_Q": 0,
+    "score": "original-weight expected squared error of projected saved H linear statistic over attachment moments; unknown projected within-capture target variance is constant across candidates",
+    "absolute_score_label": "H-only surrogate MSE, not full reconstruction loss",
+    "choice": "minimum pooled mean weighted selection proxy loss over numerically qualified candidates; exact ties choose larger inverse kappa length",
+    "maximum_candidates": 5,
+    "automatic_extension": false,
+    "candidate_failure": "retain as unscored with reason; never score an unaccepted solution. All failures block training. Adjacent unscored candidates or boundary winner are disclosed as a computationally or grid-limited first estimator.",
+    "stability_reports": [
+      "per-projection candidate scores and argmins",
+      "known-sequence subset and unknown-sequence subset",
+      "paired 20km LV95 block bootstrap score differences with500 fixed-seed resamples",
+      "known source+sequence clustered score differences",
+      "support-distance stratified score profiles"
+    ],
+    "no_refit_on_selection": true
+  },
+  "validation": {
+    "model_residual": "fresh original physical H-own, Q-own and combined relative residual <=1e-8; frozen accurate scalar inverse and cross-coupling checks",
+    "baseline": "train-only constant field in same original objective; preserve original October model and scores",
+    "map_support": [
+      "continuous network distance to nearest fitting interval",
+      "components without positive fit mass",
+      "ambiguous vertical attachment and offset flags",
+      "graph-domain extension and boundary flags"
+    ],
+    "interpretation_limits": [
+      "proxy-selected scale is not certified optimal for full Q or each H coordinate",
+      "inverse kappa is a model parameter, not demonstrated empirical map resolution",
+      "no access-specific advantage or human experiential claim without corresponding evidence",
+      "source sequence metadata does not certify independent campaigns"
+    ]
+  },
+  "resources": {
+    "hardware": "existing workstation and disks only; website inference offline",
+    "execution_registration": "bind observed factor and batch costs, live memory/disk placement and numerical stop rules before launching proxies/fullfit",
+    "full_fits": 1,
+    "symbolic_reuse": "only after exact sparsity pattern and backend scaling/matching semantics verified; not presumed",
+    "selected_numeric_factor": "retain or reconstruct from frozen configuration; no unverified factor serialization"
+  },
+  "actual_fable_review": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/first_estimator_policy_review/claude_response.json"
+}

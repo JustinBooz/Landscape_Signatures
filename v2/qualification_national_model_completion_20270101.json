@@ -1,6 +1,6 @@
 {
   "schema": "national_model_completion_checkpoint/1",
-  "updated_utc": "2027-01-01T23:45:44.544500+00:00",
+  "updated_utc": "2027-01-02T00:21:25.915939+00:00",
   "status": "implementation_batch_complete_model_unfinished",
   "target": "One nationally coupled geographic head on the frozen visual model, checked original-objective accuracy and supported national maps. Failed diagnostics are intermediate evidence.",
   "brief": "v2/national_bodily_solver_revision_20270101.md",
@@ -179,10 +179,14 @@
   ],
   "needs_user_decision_now": false,
   "national_training_started": false,
-  "active_workers": 2,
+  "active_workers": [
+    "connection_audit_completion: v2factorlaunch",
+    "source_audit_merge: compactHbankpreparationcomplete",
+    "ClaudeFable: exactcoupledsolverintegrationreview"
+  ],
   "queued_jobs": [
-    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/national_mixed_v1/launch.json",
-    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/graph_union_build/launch.json"
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/national_mixed_pardiso_nomatch_v2/launch.json",
+    "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/projection_v2_gate.json"
   ],
   "website_inference": "remain offline",
   "heartbeat": "remain paused",
@@ -191,206 +195,17 @@
   "protected_test_outcomes": "unopened",
   "source_data": "unchanged",
   "current_progress": {
-    "updated_utc": "2027-01-01T22:54:34.153930+00:00",
-    "status": "umfpack64_symbolic_running_joint_fit_inputs_prepared",
-    "direct_fixtures": "All4 original-accuracy cases pass, with high-precision reference comparison. Fixture success is not national training.",
-    "national_matrix": {
-      "n": 17136631,
-      "K_nnz": 211551463,
-      "K_bytes": 2675710608,
-      "formation_seconds": 16.154459211044014,
-      "peak_RSS_formation_bytes": 17778700288
-    },
-    "national_training_started": false,
-    "graph": {
-      "nodes": 23816751,
-      "segments": 24851295,
-      "all_release_locations": 9570939,
-      "unresolved_connections": 0,
-      "uncertainty_retained": true,
-      "operator_status": "complete",
-      "field_domain_adopted": false
-    },
-    "coupled_Q": "Full Q64 coupling and mmap solver implemented; small dense-reference and working-set checks pass. National convergence and joint H/Q fit remain unrun.",
-    "bindings": [
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/scaling_diagnosis.json",
-        "bytes": 6226,
-        "sha256": "351c61d9ef7d358543364b7af62f406da6e32f7f1c666740e14ccd589380ddda"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/direct_mixed_fixture_receipt.json",
-        "bytes": 4825,
-        "sha256": "2b5df80a415a7f5f852bc7ba6a7ffb5b591f722eac7d07b8c9085f163038f3e4"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/direct_mixed_independent_review.json",
-        "bytes": 4187,
-        "sha256": "7ff61bc3b5b8de99348300fb705a5a6ba8cc020e09bc93d90c77c2f34800dc8c"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/national_mixed_v1/registration.json",
-        "bytes": 2678,
-        "sha256": "9800799e92208f8a32eafeb9f4f4aff13dd067f0f808e39d119bbc6beb4f4c72"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/national_mixed_v1/launch.json",
-        "bytes": 1481,
-        "sha256": "42280a2eba8d623ea03b8f708fb21a7d52fc28acd82be63672144c544c7aaedd"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/national_mixed_v1/independent_driver_review.json",
-        "bytes": 4681,
-        "sha256": "ece18298787c04cef5188cc99b2f46b16f12a87a9fa02387789ecf55fa855418"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/graph_union_registration.json",
-        "bytes": 2678,
-        "sha256": "b8c801a16552799077d5fb229b028b5d5c83ff80408229c5c41518b325170162"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/graph_union_build/implementation_handoff.json",
-        "bytes": 7335,
-        "sha256": "752efb77f25a7117a892cc646796f287f8d1a8a58343b0d0c23be1a1cc59bfa3"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/graph_union_build/launch.json",
-        "bytes": 1420,
-        "sha256": "d1f6af16005a7bb1e5a27f11f035cced7c14e9693322ff05b9885be171b75ef3"
-      }
+    "status": "original_objective_full_model_unfinished",
+    "ordering": "full_union_no_match_phase11_completed93.56s; v2 numeric_run_queued_after_corrected_incremental_memory_guard",
+    "failed_or_stopped": [
+      "old-domainUMFsuperseded",
+      "originalmatchingPARDISOsuperseded",
+      "no-matchv1 stoppedbefore numericfor double-countedmemoryadmission",
+      "projectionv1 stopped at15.34GBRSS due12GiBcoordinatorforecastguard; targetedv2uses24GiB"
     ],
-    "float64_final_bank_bytes": 402407824896,
-    "new_evidence": [
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/union_domain_operator_v1/domain/complete.json",
-        "bytes": 1349,
-        "sha256": "f533148f7632e21ebe09353342422c3658ad03699432a59cc5c766bbc2af88db"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/union_domain_operator_v1/operator/receipt.json",
-        "bytes": 3351,
-        "sha256": "6a8a4b0db759b7725782c1f067c3c93adc97fd6ac224e1e597625b452d849848"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/graph_union_build/independent_output_check.json",
-        "bytes": 3102,
-        "sha256": "7e71899387a58717db7c32eafdadbf4f9e753a7743d987316a00dd7c0b0f75f5"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/ordering_diagnosis/receipt.json",
-        "bytes": 5862,
-        "sha256": "33a9f8303ffd371f2cfa8c2e6852b2278aab8d4765ceeccdca700f154d2cc960"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/q_mmap_working_set.json",
-        "bytes": 2459,
-        "sha256": "3b417bfad995cc318513b80754a1091f388d1f0ada61d879835b42ba055ba602"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/union_domain_completion.json",
-        "bytes": 5472,
-        "sha256": "36dbb0d858357c89cf97fbb1629e7d2c900653d014e6ed32246c4e9d7c91388d"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/joint_fit_algorithm_review/claude_process.json",
-        "bytes": 381,
-        "sha256": "0eaab9377c745887a8cccb965e42f08fbde82350bd7445480752b93ef353a223"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/joint_fit_algorithm_review/dispositions.json",
-        "bytes": 1454,
-        "sha256": "8adba05571bf777a085f048aab9e1b6e12232b39f7b5eaa93f39453086265aee"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/cell_coupling_census/receipt.json",
-        "bytes": 4745,
-        "sha256": "036fdbec924caf0324cb3a59bd16f38a6b467e74facde4a5d887dab190e3bbde"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/national_mixed_v1/ordering_replacement.json",
-        "bytes": 861,
-        "sha256": "d7b3f3484f08752026e8deefc2322a639f5228ad851e6390de124b42e1ce4585"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/national_mixed_amd_v1/receipt.json",
-        "bytes": 4327,
-        "sha256": "cf0f889e4c81af05f45f496e134336b1d32063b5d29a68a4ef6a2d267e4e0b11"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/superlu_failure_diagnosis.json",
-        "bytes": 4434,
-        "sha256": "d9f4c8557d943df27052749e7b229d8767a6ae153bed0fcbbfa317d5a9bdbc11"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/umfpack_national_preparation.json",
-        "bytes": 5694,
-        "sha256": "a0e78c845d962388c4e64729217732f5d44e1191dad732936f9741726c632bbe"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/national_mixed_umf64_v1/launch.json",
-        "bytes": 1093,
-        "sha256": "ee01b430225512985d36f231307e8519f832d74227c4692bf2343bd3a4ddbbdb"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/fit_rhs_column_cache_v1/tiles.json",
-        "bytes": 9356,
-        "sha256": "3125672c4d387f06214cc78109c89c00caaa97ec0f650593275c87ca6e033df3"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/fit_inputs_bound.json",
-        "bytes": 89180,
-        "sha256": "ec3ec04f72adbc58e331379b5d8fdd72991d558f678a0c9e1e9bbf17a7921f15"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/union_domain_operator_v1/support_v1/receipt.json",
-        "bytes": 5006,
-        "sha256": "b876d3457e22304fbbb2b8dd0fe26cbdc0b2514fbb8ffc66aa890258234f5fbc"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/joint_schur_core.json",
-        "bytes": 2048,
-        "sha256": "4feabe564c2a8cf8f8584bc9ce95295dea985febdbe20833bbe8e0ed1cff3f77"
-      }
-    ],
-    "national_scalar_solver": {
-      "SuperLU": "nativeallocationfailure; possible32bitsizeoverflow diagnosed independently, no physicalRAMexhaustion",
-      "UMFPACK64": "int64float64symbolicphase running; numeric admission pending",
-      "acceptance": "originalH1e-8 and strictmass checks unchanged"
-    },
-    "observation": {
-      "all_fit_rows": 6707421,
-      "unresolved_fit_rows": 0,
-      "R_nnz": 11853878,
-      "R_sum": 0.9999999999999901,
-      "status": "complete_full_observation_system"
-    },
-    "joint_algorithm": "Exact streamedH elimination; Q Schur system plus finalH recovery. FulljointphysicalH/Qresidualrequired; independentFablereviewcomplete, densefixturepasses, nationalqualificationpending.",
-    "cell_census": {
-      "uniform_weight_fraction_approx": 0.1061,
-      "nonuniform_weight_fraction_approx": 0.8939,
-      "unique_pattern_lower_bound": 100001,
-      "compression_selected": false,
-      "limit_disclosure": "4.220GBpeak exceedsdecimal4GB cap; below4GiB. Numericalcensusvalid; resourceinterpretationbreachretained."
-    },
-    "full_h_column_cache": {
-      "status": "complete_bitwise_verified",
-      "source_values": 14166073152,
-      "float32_bytes": 56664292608,
-      "logical_sha256": "3c3bec928583c17d372cad75dfbe36a86dbde7417fc12e10c65421921a273235",
-      "wall_s": 583.48,
-      "peak_RSS_KiB": 1319092,
-      "source_reads_bytes": 113328585216,
-      "output_verification_reads_bytes": 56664292608,
-      "temporary_layout_not_backup": true
-    },
-    "support": {
-      "nodes": 23816751,
-      "components": 16073,
-      "components_without_fit_mass": 9958,
-      "nodes_in_components_without_fit_mass": 109973,
-      "nodes_without_direct_fit_mass": 19602637,
-      "interpretation": "Originalweightedfitmass/physicalarclength; notcalibrateduncertainty or visualfield."
-    }
+    "selection": "scientificpolicyfrozen; fullfit/selectionH8projectionv2queued; no candidatesfitted/scored",
+    "production": "fullcoupledcodepassesdensefixture; actualFablereviewrunning; native8RHS batchingprepared; compactHbankpilotprepared",
+    "next": "qualifyfullunionnumericfactor andmeasured8RHS thenfinite5smoothnessproxies andfullHQfit"
   },
   "latest_numerical_progress": {
     "utc": "2027-01-01T23:15:06.351549+00:00",
@@ -478,7 +293,7 @@
     "unresolved_positive_rows": 0,
     "acceptance_remaining": "National original-capture QQ/cross comparison; actual factor and compact Schur gates; full fit and held-out maps"
   },
-  "latest_actual_fable_review": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/compact_cell_algorithm_review/dispositions.json",
+  "latest_actual_fable_review": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/first_estimator_policy_review/dispositions.json",
   "resident_cell_operator": {
     "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/cell_cuda_national_v1/receipt.json",
     "sha256": "e509ca8dbb8a800a5bfb7bf7bbe3a565466cf2ab235c858d2f3e549a6c82105d",
@@ -492,5 +307,30 @@
     "peak_host_RSS_bytes": 38601236480,
     "peak_GPU_allocated_bytes": 21414422016,
     "no_outcomes_read": true
+  },
+  "support_distance": {
+    "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/support_distance_v1/complete.json",
+    "sha256": "73f7f9640b9072a80f7a107071852061a18eaab3e20c2b3d6923fd750a579694",
+    "status": "complete",
+    "finite_nodes": 23706778,
+    "nodes_without_fit_in_component": 109973,
+    "fullgraph_Bellman_max_error_m": 0.0,
+    "checked_segments": 24851295,
+    "wall_seconds": 33.400061840889975,
+    "peak_rss_bytes": 7803469824,
+    "interpretation": "Distance to nearest fitting interval, not calibrated uncertainty or human experience."
+  },
+  "first_estimator_policy": "national_bodily_first_estimator_20270102.json",
+  "first_moment_map": {
+    "status": "complete",
+    "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/first_moment_build_v1/complete.json",
+    "sha256": "7e6a2854f763e210efe5d9689e9c759613d1aef139e3398d51a13755677b2a3b",
+    "fit_rows": 6707421,
+    "observed_nodes": 4214114,
+    "stored_CSR_entries": 41421456,
+    "H0_global_relative_L2": 9.74e-17,
+    "original_off_support_nonzero": 0,
+    "wall_seconds": 47.62,
+    "peak_RSS_GB": 5.92
   }
 }
