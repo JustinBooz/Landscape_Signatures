@@ -33,6 +33,8 @@ def run(reg_path):
     for name,h in reg['code_sha256'].items():
         if sha256(Path(__file__).parent/name)!=h: raise ValueError(f'changed code: {name}')
     n=int(reg['n']);kappa=float(reg['kappa']);lam=float(reg['lambda']);threads=reg['threads']
+    numeric_pivot=int(reg.get('numeric_pivot_exponent',8))
+    if numeric_pivot not in (8,13): raise ValueError('unregistered symmetric pivot exponent')
     if int(os.environ.get('MKL_NUM_THREADS','0'))!=threads: raise ValueError('MKL threads differ')
     start=time.monotonic();rec={'schema':'bodily_sheared_national/1','status':'loading',
         'registration_sha256':sha256(reg_path),'full_training':False,'n':n,
@@ -73,9 +75,24 @@ def run(reg_path):
                 host_available_bytes=int(mem_available_bytes()),
                 process_guard_bytes=reg['max_rss_bytes'],host_floor_bytes=reg['min_available_bytes'])
             rec['numeric_memory_admission']=admission
+            factor.iparm[9]=numeric_pivot
             t=time.monotonic();factor.factorize()
             rec.update(status='numeric_ready',phase22=factor.phase_info[22],
-                       numeric_seconds=time.monotonic()-t,memory_numeric=memory_snapshot())
+                       numeric_seconds=time.monotonic()-t,memory_numeric=memory_snapshot(),
+                       numeric_pivot_exponent=numeric_pivot)
+            numeric_receipt={'schema':'bodily_sheared_numeric_factor/1',
+                'status':'factorized_resident_pending_independent_accuracy',
+                'registration_sha256':sha256(reg_path),
+                'phase11_sha256':sha256(out/'phase11.json'),
+                'source_coefficients':{key:reg['sources'][key] for key in ('M','S','R')},
+                'n':n,'kappa':kappa,'lambda':lam,'K_nnz':rec['K_nnz'],
+                'upper_nnz':rec['upper_nnz'],'pivot_exponent':numeric_pivot,
+                'phase22':factor.phase_info[22],
+                'iparm':{str(i):int(factor.iparm[i]) for i in (3,7,9,10,12,20,38)},
+                'factor_resident_at_receipt':True,
+                'accuracy_admitted':False}
+            atomic_json(out/'numeric_factor.json',numeric_receipt)
+            rec['numeric_factor_sha256']=sha256(out/'numeric_factor.json')
             atomic_json(out/'receipt.json',rec)
             inverse=FixedShearedInverse(shear,factor,max_columns=8)
             b=np.asarray(np.load(reg['sources']['h0']['path'],mmap_mode='r')[:,0]).copy()
@@ -123,27 +140,55 @@ def run(reg_path):
                 # factor. Its code and inputs are checked before a single call;
                 # no successor is inferred from H0 or interval completion.
                 for command in sorted(out.glob('resident_command_*.json')):
-                    if command.name in handled or command.name.endswith('.result.json'): continue
-                    cmd=json.loads(command.read_text())
-                    if cmd['parent_registration_sha256']!=sha256(reg_path):
-                        raise ValueError('resident command parent binding differs')
-                    path=Path(cmd['module_path']).resolve()
-                    if path.parent!=Path(__file__).resolve().parent or not path.name.startswith('bodily_') or path.suffix!='.py':
-                        raise ValueError('resident successor outside national source directory')
-                    for file,digest in cmd['code_sha256'].items():
-                        if sha256(Path(file))!=digest: raise ValueError('resident successor source changed')
-                    if str(path) not in cmd['code_sha256']:
-                        raise ValueError('successor entry point is unbound')
-                    for source in cmd['sources'].values():
-                        if binding(Path(source['path']))!=source: raise ValueError('resident successor input changed')
-                    if cmd['max_rss_bytes']>reg['max_rss_bytes'] or cmd['min_available_bytes']<reg['min_available_bytes']:
-                        raise ValueError('successor exceeds resident resource envelope')
-                    spec=importlib.util.spec_from_file_location('_bodily_resident_successor',path)
-                    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
-                    answer=module.run_resident(base=base,shear=shear,factor=factor,inverse=inverse,
-                                               registration=cmd,output=Path(cmd['output']))
-                    atomic_json(command.with_suffix('.result.json'),answer)
-                    handled.add(command.name)
+                    if (command.name in handled or command.name.endswith(
+                            ('.result.json','.acknowledge.json',
+                             '.required_acknowledgement.json'))): continue
+                    try:
+                        cmd=json.loads(command.read_text())
+                        if cmd['parent_registration_sha256']!=sha256(reg_path):
+                            raise ValueError('resident command parent binding differs')
+                        path=Path(cmd['module_path']).resolve()
+                        if path.parent!=Path(__file__).resolve().parent or not path.name.startswith('bodily_') or path.suffix!='.py':
+                            raise ValueError('resident successor outside national source directory')
+                        for file,digest in cmd['code_sha256'].items():
+                            if sha256(Path(file))!=digest: raise ValueError('resident successor source changed')
+                        if str(path) not in cmd['code_sha256']:
+                            raise ValueError('successor entry point is unbound')
+                        for source in cmd['sources'].values():
+                            if binding(Path(source['path']))!=source: raise ValueError('resident successor input changed')
+                        if cmd['max_rss_bytes']>reg['max_rss_bytes'] or cmd['min_available_bytes']<reg['min_available_bytes']:
+                            raise ValueError('successor exceeds resident resource envelope')
+                        spec=importlib.util.spec_from_file_location('_bodily_resident_successor',path)
+                        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+                        answer=module.run_resident(base=base,shear=shear,factor=factor,inverse=inverse,
+                                                   registration=cmd,output=Path(cmd['output']))
+                        atomic_json(command.with_suffix('.result.json'),answer)
+                        handled.add(command.name)
+                    except Exception as e:
+                        failure={'schema':'bodily_resident_command_failure_hold/1',
+                                 'status':'resident_command_failed_hold',
+                                 'command_sha256':sha256(command),
+                                 'failure':type(e).__name__+': '+str(e),
+                                 'factor_integrity_verified':False}
+                        atomic_json(command.with_suffix('.result.json'),failure)
+                        rec.update(status='resident_command_failed_hold',resident_failure=failure)
+                        atomic_json(out/'receipt.json',rec)
+                        ack=out/(command.stem+'.acknowledge.json')
+                        required={'acknowledge':'resident_command_failed_hold',
+                                  'command_sha256':failure['command_sha256'],
+                                  'failure_result_sha256':sha256(command.with_suffix('.result.json')),
+                                  'factor_integrity_verified_by_driver':False}
+                        atomic_json(out/(command.stem+'.required_acknowledgement.json'),required)
+                        while not ack.exists() and not (out/'release_factor.json').exists() and not (out/'STOP').exists():
+                            time.sleep(10)
+                        if ack.exists():
+                            if json.loads(ack.read_text())!=required:
+                                raise ValueError('resident failure acknowledgement differs')
+                            handled.add(command.name)
+                            rec.update(status='resident_failure_acknowledged_factor_unverified')
+                            atomic_json(out/'receipt.json',rec)
+                        else:
+                            break
                 time.sleep(10)
             rec.update(status='factor_released',elapsed_seconds=time.monotonic()-start,
                        memory_final=memory_snapshot())

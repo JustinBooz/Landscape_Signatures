@@ -1,7 +1,7 @@
 {
   "schema": "national_model_completion_checkpoint/1",
-  "updated_utc": "2027-01-02T00:55:47.372420+00:00",
-  "status": "national_sheared_factor_running_accuracy_revision_under_review",
+  "updated_utc": "2027-01-02T01:49:23.427607+00:00",
+  "status": "fixed_national_refinement_complete_pending_independent_accuracy",
   "target": "One nationally coupled geographic head on the frozen visual model, checked original-objective accuracy and supported national maps. Failed diagnostics are intermediate evidence.",
   "brief": "v2/national_bodily_solver_revision_20270101.md",
   "selection": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/selection.json",
@@ -76,7 +76,7 @@
     "independent_stale_default": "The review observed default max_restarts=4 before worker finalization. Final default is zero; the synthetic fixtures explicitly register up to five total cycles, 120 cumulative iterations.",
     "tiny_edge": "The 0.0001 m synthetic adversary differs from the earlier 0.00754 m fixture. Neither failure establishes a national precision floor.",
     "memory": "The twelve-vector estimate is a conservative accounting forecast, not measured peak RAM. Array aliases can overlap; operator/preconditioner workspaces add more. The generic unsharded Q64 path is not launchable on this workstation.",
-    "completion": "A working model remains the target. No national solve, graph adoption, fitted coefficients or learned map was produced by this implementation batch."
+    "completion": "National union graph and all release attachments are adopted; full fitting inputs and train-only baselines are complete. No national candidate score or final H2048/Q64 coefficient bank is accepted yet."
   },
   "resources": {
     "tiny_coordinator_checks_seconds": 0.060984896030277014,
@@ -181,7 +181,7 @@
     "scripts/landscape_qualification/national/bodily_mixed_solver.py": "0dbcb5f98de960b5cccca8dc5f67693b951e336b93e848be2f3839247e28b9b0",
     "scripts/landscape_qualification/national/test_bodily_mixed_solver.py": "bd709203df0bdae99240a0c81b8d1b202dd4f71b9771b0219b079140af190b66"
   },
-  "next_deliverable": "A certified national scalar solve and measured factor throughput, then the five registered full-population scale comparisons.",
+  "next_deliverable": "Correct the localized scalar factor error at unchanged tolerance, then execute the registered five full-population H8 candidate comparisons.",
   "remaining_sequence": [
     "Qualify the original-objective national H/Q solver and measured execution layout.",
     "Freeze and integrate the national graph/uncertain attachment binding, retaining every release location.",
@@ -205,71 +205,18 @@
   "protected_test_outcomes": "unopened",
   "source_data": "unchanged",
   "current_progress": {
-    "national_factor": "No-match failed; matching3 prepared but held; exactshear and numericalaccuracycorrection under independent qualification",
+    "national_factor": "Direct pivot13 factor complete and resident; fixed two outer residual corrections completed in43.27s, independent original-H check pending",
     "projection": "complete fullfit/selectionH8",
     "compact_H_RHS": "complete all2048columns,16immutablefloat64shards",
-    "production": "Actual Fable resume blockers fixed and root targeted tests passed; nationally unqualified",
+    "production": "Full H2048/Q64 fitting awaits scalar/candidate qualification; map exporter prepared, not national map output",
     "no_candidates_fitted_or_scored": true
   },
   "latest_numerical_progress": {
-    "utc": "2027-01-01T23:15:06.351549+00:00",
-    "status": "national_cross_adjoint_and_union_rhs_complete_scalar_factor_pending",
-    "training_started": false,
-    "national_cross": {
-      "status": "pass",
-      "fit_captures": 6707421,
-      "absolute_adjoint_difference": 1.734723475976807e-18,
-      "relative_difference": 7.878563071073192e-16,
-      "seconds_q_to_h8": 28.76838120399043,
-      "seconds_h8_to_q": 38.374068146105856,
-      "measured_peak_rss_bytes": 19971235840,
-      "full2048_coupling_extrapolation_seconds": 17188.46703362465,
-      "extrapolation_is_full_training_timing": false
-    },
-    "union_rhs": {
-      "status": "complete_both_physical_rhs",
-      "columns": 65,
-      "wall_seconds": 813.185808547074,
-      "max_partition_identity_error": 6.82e-19
-    },
-    "next": "Finish exact cellwise sparse observation cache and compact GPU action to avoid repeated capture scans; qualify national scalar factor; then freeze measured joint fitting configuration.",
-    "bindings": [
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/joint_cost_probe_v1/receipt.json",
-        "bytes": 2143,
-        "sha256": "7ddb5fbae3d03edc9aa7fa649a382e34ec406b4e889584216256bae48a607fef"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/joint_cost_retry_diagnosis.json",
-        "bytes": 574,
-        "sha256": "ec724e1621025879492dd0ff180a9ed3eb6249e0a09f2b157a250101de851ff7"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/cross_probe_B_binding_check.json",
-        "bytes": 472,
-        "sha256": "409982552fc8afdf80eec291d18964ff8a7a6fa89889774b9f29ade394c2f36a"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/joint_cost_decision.json",
-        "bytes": 1561,
-        "sha256": "e2302144f25b2ee60b9bca838d924bedaa6b1f303e3530aa62d6298d09e1b48e"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/union_rhs_v1/complete.json",
-        "bytes": 3262,
-        "sha256": "b879dddcf9576bca852a948d22a2fb65c1ce832413af5041b74f2cd74eb3cfbc"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/scalar_factor_adapter.json",
-        "bytes": 4924,
-        "sha256": "db7f2bbf58f9661e276fa1b03d28da214cbd50452653c8329c7861ca300acab8"
-      },
-      {
-        "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/umfpack_symbolic_diagnosis.json",
-        "bytes": 3742,
-        "sha256": "877feb06e4c60e53270d49151bf712c2af5ad47f792d900ee66e663823321a91"
-      }
-    ]
+    "factor_status": "resident_same_K_one_perturbed_pivot",
+    "factor_pid": 3130581,
+    "certificate": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/national_energy_certificate_v1/result/receipt.json",
+    "diagnosis": "Targeted residual concentration underway; no candidate or selection score accepted. Native same-matrix pivot-threshold correction is being independently checked.",
+    "H8_RHS_transform": "Corrected physical-to-component transpose before any national candidate fit; independent original-H tiny reference passed."
   },
   "selection_acquisition_metadata": {
     "status": "checked_no_outcomes_read",
@@ -297,7 +244,13 @@
     "unresolved_positive_rows": 0,
     "acceptance_remaining": "National original-capture QQ/cross comparison; actual factor and compact Schur gates; full fit and held-out maps"
   },
-  "latest_actual_fable_review": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/joint_production_fable_review/dispositions.json",
+  "latest_actual_fable_review": {
+    "session_id": "69e5ffa9-bb14-4db9-89ac-98e13e635bc1",
+    "model": "claude-fable-5-2",
+    "status": "complete",
+    "response": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/interval_correction_fable_review/response.json",
+    "dispositions": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/interval_correction_fable_review/coordinator_dispositions.json"
+  },
   "resident_cell_operator": {
     "path": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/cell_cuda_national_v1/receipt.json",
     "sha256": "e509ca8dbb8a800a5bfb7bf7bbe3a565466cf2ab235c858d2f3e549a6c82105d",
@@ -375,15 +328,37 @@
     "initial_failure": "final path-identity check after all outputs written; retained and recovered without rebuilding outputs"
   },
   "numerical_acceptance_revision": {
-    "status": "prospective_not_adopted",
+    "status": "prospective_not_adopted_H0_national_bound_above_target",
     "old_Euclidean_failures_preserved": true,
     "high_precision_evidence": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/mixed_factor_conditioning_review.json",
     "proposal": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/accuracy_revision_proposal.json",
     "national_coercivity_witness": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/coercivity_witness_v1/complete.json",
     "frozen_candidate_coercivity_lower": 0.9925649906952905,
     "actual_Fable_second_review": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/energy_acceptance_fable_review/response.json",
-    "actual_Fable_second_review_state": "running",
+    "actual_Fable_second_review_state": "complete",
     "national_factor_registration": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/national_sheared_factor_v1/registration.json",
-    "objective_population_precision_unchanged": true
+    "objective_population_precision_unchanged": true,
+    "latest_certificate": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/national_energy_certificate_v1/result/receipt.json",
+    "relative_H_energy_error_upper": 8.772731171789007e-06,
+    "threshold": 1e-08,
+    "threshold_passed": false,
+    "legacy_original_H_Euclidean_residual": 1.0574052123655334e-05
+  },
+  "fixed_refinement": {
+    "status": "pending_independent_accuracy",
+    "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/H0_interval_refinement_v2/result/receipt.json",
+    "registered_command": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/H0_interval_refinement_v2/registration.json",
+    "outer_corrections": 2,
+    "inner_passes": 2,
+    "factor_calls_total": 6,
+    "original_accuracy_gate": 1e-08,
+    "prior_failed_numeric_and_integration_evidence_retained": true
+  },
+  "constant_baselines": {
+    "status": "complete_train_only",
+    "receipt": "/media/jubooz/EXTERNAL_2/landscape_qualification_20261223/codex/bodily_network_field_20270101/solver_revision/model_completion_20270101/constant_baseline_v1/complete.json",
+    "candidates": 5,
+    "max_original_normal_residual": 8.053373294061077e-17,
+    "selection_or_test_used": false
   }
 }
